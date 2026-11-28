@@ -460,6 +460,16 @@ try:
     cmj = get('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD,CapMVRVCur,CapMrktCurUSD,SplyCur,SplyExNtv,IssTotUSD,FlowInExNtv,FlowOutExNtv&frequency=1d&start_time=2010-07-18&page_size=10000')['data']
     cm = [(x['time'][:10], float(x['PriceUSD']), float(x['CapMVRVCur']) if x.get('CapMVRVCur') else None, float(x['CapMrktCurUSD']), float(x['SplyCur']),
            float(x['SplyExNtv']) if x.get('SplyExNtv') else None) for x in cmj if x.get('PriceUSD') and x.get('CapMrktCurUSD') and x.get('SplyCur') and x['time'][:10] <= LAST]   # 2026-09-26 修正：CoinMetrics 最新一天常只有 PriceUSD、其餘 null，須一併排除
+    # 2026-11-29 交易所餘額改用「流量推算」：2013–2025 CoinMetrics 的 SplyExNtv 每天都等於前一天 + 淨流入（誤差 < 1 顆），
+    #   2026-02 起兩者分家、到 11 月餘額比自己的流量多漲約 46 萬顆（11/04 一天 +4.1 萬顆、流量只有 −2,400），30 天變化方向和淨流量卡相反；
+    #   CryptoQuant 同期 30 天 −4.2 萬顆，和流量一致。所以從 EX_ANC 起，餘額＝EX_ANC 當天餘額 + 之後每天淨流入；原始值留在 exchange_supply_reported_btc
+    EX_ANC = '2026-01-31'
+    _fl = {x['time'][:10]: float(x['FlowInExNtv']) - float(x['FlowOutExNtv']) for x in cmj if x.get('FlowInExNtv') and x.get('FlowOutExNtv')}
+    _exr = {d_: e for d_, *_, e in cm if e}; _e0 = _exr.get(EX_ANC)
+    if _e0:
+        _acc, _imp = _e0, {}
+        for d_ in sorted(k for k in _fl if k > EX_ANC): _acc += _fl[d_]; _imp[d_] = _acc
+        cm = [r_[:5] + (_imp.get(r_[0]),) if r_[0] > EX_ANC else r_ for r_ in cm]   # 沒有流量的那天記為缺值，不退回原始餘額
     mv = [(d_, pr, m_, mc, sp) for d_, pr, m_, mc, sp, _ in cm if m_]
     # 2026-11-04 自我檢查：同一天各圖的價格統一（原本 CheckOnChain 各張圖自帶價格，11/02 四張圖差到 $70）。Kraken 日線收盤優先（頭版的價格），更早的用 CoinMetrics
     PXC = {d_: pr for d_, pr, *_ in cm}; PXC.update({b_['d']: b_['c'] for b_ in bars})
@@ -491,7 +501,8 @@ try:
                          cycle_mvrv_min_since_2025top=round(min(x[2] for x in mv if x[0] >= '2025-10-06'), 4),
                          exchange_supply_btc=round(ex[-1][1]), exchange_supply_date=ex[-1][0], exchange_supply_share_pct=round(ex[-1][1] / cm[-1][4] * 100, 3),
                          exchange_supply_chg30_pct=round((ex[-1][1] / ex[-31][1] - 1) * 100, 2), exchange_supply_chg7_pct=round((ex[-1][1] / ex[-8][1] - 1) * 100, 2), exchange_supply_chg7_1y_pctile=round(sum((ex[j][1] / ex[j - 7][1] - 1) < (ex[-1][1] / ex[-8][1] - 1) for j in range(len(ex) - 365, len(ex))) / 365 * 100, 1), exchange_supply_chg90_pct=round((ex[-1][1] / ex[-91][1] - 1) * 100, 2),
-                         note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬')
+                         exchange_supply_reported_btc=round(_exr[ex[-1][0]]) if ex[-1][0] in _exr else None, exchange_supply_flow_from=EX_ANC if _e0 else None,
+                         note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬；' + EX_ANC + ' 起用淨流量推算（CoinMetrics 餘額自 2026-02 起和它自己的流量對不起來）')
 except Exception as e: errors.append(f'coinmetrics {e}')
 # G1a. 2026-10-12：頂部三指標（出場框架 P6）改用 CoinMetrics 自算，只晚 1 天（bitcoin-data 版晚約 6 天）。
 #   MVRV Z＝(市值−已實現市值)÷市值的全歷史標準差（到當日為止）；NUPL＝(市值−已實現市值)÷市值；Puell＝當日發行美元÷近 365 日平均。
