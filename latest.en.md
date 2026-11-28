@@ -840,7 +840,7 @@ Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
 Bearish: Exchange supply is 13.47%, +0.97% over 30 days (coins are moving onto exchanges).
 
-What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Address attribution is revised later, so read the direction, not the decimals; the live site has no history for this, so the card shows readings only.
+What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size.
 
 Page: https://daybreak.aronlab.dev/en/charts/exch/
 
