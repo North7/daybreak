@@ -27,8 +27,12 @@ def _get(path, tries=3):
             time.sleep(3 * (k + 1))
 
 
+_MEMO = []   # 2026-11-29 同一次執行裡 etf.py、ETF 持有者成本、各層地址相關都要用，只抓一次
+
+
 def fetch():
     """回傳 ({日期: {代號: 美元}}, 美國現貨 ETF 代號)；只含已回報的日子。失敗就丟例外，呼叫端照常沿用舊資料。"""
+    if _MEMO: return _MEMO[0]
     try: us = {x['ticker'] for x in _get('/list?category=btc') or [] if (x.get('country') or '').lower() == 'us'}
     except Exception: us = None
     pts = []
@@ -44,6 +48,7 @@ def fetch():
         if not any(f.values()): continue
         out[day] = f; funds |= set(f)
     if len(out) < 300: raise RuntimeError(f'CoinMarketCap 只回 {len(out)} 天')
+    _MEMO.append((out, sorted(funds)))
     return out, sorted(funds)
 
 

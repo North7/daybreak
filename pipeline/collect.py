@@ -742,6 +742,12 @@ if WHALES:
         try:   # 2026-11-12 使用者要求：各層 7 日變化的熱力條（whale_strip.py）
             import whale_strip; R['whales']['strip'] = whale_strip.build(BV, LAST)
         except Exception as e: errors.append(f'whale_strip: {e}')
+        try:   # 2026-11-29 使用者「鯨魚圖要加」：各層週變化和價格的相關、漲跌週分開（whale_corr.py）
+            import whale_corr, etf_src
+            try: _ef = {d_: sum(v_.values()) for d_, v_ in etf_src.fetch()[0].items()}
+            except Exception as e: _ef = None; errors.append(f'whale_corr etf: {e}')
+            R['whales']['corr'] = whale_corr.build(BV, LAST, globals().get('PXC'), _ef)
+        except Exception as e: errors.append(f'whale_corr: {e}')
     except Exception as e: errors.append(f'whales: {e}')
 # G2. bitcoin-data 頂部雷達（放在既有 14 個端點之後；免費層文件寫每小時 10 次、每日 15 次，超額時只有這幾格記 null）
 RAD = {'lth-mvrv-zscore': 'lthMvrvZscore', 'supply-in-profit-pct': 'supplyInProfitPct',

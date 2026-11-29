@@ -53,6 +53,8 @@ def exflow(L):
     if x['pct4'] <= 10 and x['out_r90']['med'] > x['base90']['med']: return V('up', '幣在大量離開交易所', 'Coins are leaving exchanges fast', '30 天淨流出在近 4 年最低 10%%；過去這種時候 90 天後中位數 %s，好過任一天的 %s。' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), 'The 30-day outflow is in the lowest tenth of four years; past cases had a 90-day median of %s versus %s on any day.' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), '轉為淨流入', 'A turn to net inflows')
     if x['pct4'] >= 90: return V('down', '幣在大量流入交易所', 'Coins are flooding exchanges', '30 天淨流入在近 4 年最高 10%：潛在賣壓增加。', 'The 30-day inflow is in the top tenth of four years: more coins ready to sell.', '轉為淨流出', 'A turn to net outflows')
     return V('neu', '流量在平常範圍', 'Flows are ordinary', '30 天淨流量不極端；流量本身分不出方向。', 'The 30-day net flow is not extreme; flows alone do not set direction.')
+def whcorr(L):   # 2026-11-29 同一週的相關，沒有回測，不指方向
+    return V('neu', '不指方向', 'No direction', '這是各層地址和價格同一週的相關，說的是誰跟著漲、誰逢低買，沒有回測說之後價格怎麼走。', 'This is a same-week correlation between address tiers and price: who buys strength and who buys dips, with no backtest of what price does next.', '', '')
 def exch(L):
     c = O(L)['exchange']['exchange_supply_chg30_pct']
     return V('up', '交易所存幣在減', 'Exchange balances are falling', '幣被提走保管，潛在賣壓變少。', 'Coins are being withdrawn, which lowers potential selling.', '30 天轉為增加', 'A 30-day increase') if c < 0 else V('down', '交易所存幣在增', 'Exchange balances are rising', '幣在流進交易所，潛在賣壓增加。', 'Coins are moving onto exchanges, which adds potential selling.', '30 天轉為減少', 'A 30-day decrease')
