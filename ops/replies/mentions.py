@@ -104,9 +104,17 @@ def main():
         done = set()
 
     out, gaps = [], []
-    for p in ours:
-        try: conv = fetch(f'https://api.fxtwitter.com/2/conversation/{p["id"]}')
-        except Exception as e: print('讀取失敗', p['id'], e, file=sys.stderr); gaps.append((p, '讀取失敗')); continue
+    # 2026-11-29（Gemini 跑一輪 8 分鐘，大部分花在逐則打 conversation）：留言數是 0、發出超過 1 小時的貼文不打 conversation；
+    # 剩下的用 4 條執行緒一起抓。1 小時內的照打，怕留言數還沒更新；漏的下一輪留言數變了就會抓到。
+    need = [p for p in ours if (p.get('replies') or 0) > 0 or (p.get('created_timestamp') or 0) >= now - 3600]
+    def grab(p):
+        try: return p['id'], fetch(f'https://api.fxtwitter.com/2/conversation/{p["id"]}'), None
+        except Exception as e: return p['id'], None, e
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex: convs = {i: (c, e) for i, c, e in ex.map(grab, need)}
+    for p in need:
+        conv, err = convs[p['id']]
+        if err is not None: print('讀取失敗', p['id'], err, file=sys.stderr); gaps.append((p, '讀取失敗')); continue
         # 2026-11-08：conversation 有時少回留言（hzql7878 回我們給 Murphy 那則，貼文顯示 1 則留言、conversation 回 0 則，
         # 翻 cursor 也是空的），這種只能在瀏覽器打開看。貼文顯示的留言數比讀到的多，就列出來。
         got = len(conv.get('replies') or [])
@@ -141,7 +149,7 @@ def main():
     out.sort(key=lambda o: o.get('posted') or '')
     if a.json:
         json.dump(out, open(a.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'我們最近 {a.since_hours:g} 小時的貼文（最近 {a.reply_hours:g} 小時的留言）＋{a.orig_days:g} 天內原創和置頂文（最近 {a.orig_reply_hours:g} 小時的留言），共 {len(ours)} 則貼文，有 {len(out)} 則還沒接的留言\n')
+    print(f'我們最近 {a.since_hours:g} 小時的貼文（最近 {a.reply_hours:g} 小時的留言）＋{a.orig_days:g} 天內原創和置頂文（最近 {a.orig_reply_hours:g} 小時的留言），共 {len(ours)} 則貼文（有留言、要打開看的 {len(need)} 則），有 {len(out)} 則還沒接的留言\n')
     for i, o in enumerate(out, 1):
         tag = '原創底下' if o['is_original'] else f'我們已回 {o["our_rounds"]} 輪'
         print(f'#{i} @{o["author"]}（{o["followers"] or 0:,} 粉{"，藍勾" if o["verified"] else ""}）{o["posted"]}  {tag}  {o["url"]}')
