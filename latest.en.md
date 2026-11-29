@@ -1,6 +1,6 @@
 # Daybreak · Nov 28, 2026 close edition, No.54
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 137 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 138 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-11-28
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: selling has faded and buyers have backed away furth
 
 BTC close $59,323 (-0.9%)
 
-137 charts. Today: 32 bullish, 46 bearish, 40 neutral, 19 reference charts without a lean.
+138 charts. Today: 32 bullish, 46 bearish, 40 neutral, 20 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -933,6 +933,12 @@ What it shows: Each tier's 30-day net change; the bar is that figure's percentil
 Source: Bitview · 11/28
 
 Page: https://daybreak.aronlab.dev/en/charts/whalet/
+
+### Address tiers: buying strength or dips?
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/whcorr/
 
 ### 7-day balance change by wallet tier
 
