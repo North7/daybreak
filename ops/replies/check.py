@@ -392,7 +392,9 @@ def tone_notes(items):
     if len(c) > max(1, n // 10): out.append(f'對比句（不是 X 是 Y／X 和 Y 是兩回事／not X）{len(c)} 則：{c}，一批裡偶爾一兩次，其他改直述（2026-11-20）')
     # 2026-11-20 使用者（11/19 角度分析）：長度要亂，不少回覆只要一句、20 字上下；角度別都寫成「同意＋補」；方向題別都縮回「不替人答」
     one = [it for it in R if len([x for x in it['reply'].strip().split('\n') if x.strip()]) == 1 and (len(re.sub(r'\s', '', it['reply'])) <= 25 if it.get('lang') != 'en' else len(it['reply']) <= 90)]
-    if n >= 10 and len(one) / n < 0.3: out.append(f'一句話的短回覆（中文 25 字、英文 90 字內）只有 {len(one)}/{n} 則：不少回覆可以像滑手機隨手回的一句（voice.md「回覆角度的 AI 指紋」第 4 條，提醒不擋）')
+    # 2026-11-29 使用者選 Grok 語言分析：本文至少 45 字、兩到三行（取代 11/20「一句話短回覆三成」）
+    short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 45]
+    if short45: out.append(f'回原創的本文不到 45 字 {len(short45)} 則：{short45[:15]}，至少 45 字、兩到三行，最後一句放條件或歷史比例（11/29 使用者選 Grok 的規則）')
     ang = [it['n'] for it in R if it.get('kind') != 'followup' and re.search(r'同意|補|順著', it.get('angle') or '')]
     if len(ang) > max(3, n * 3 // 10): out.append(f'角度寫成「同意／補／順著」{len(ang)} 則：{ang[:15]}…，角度寫態度（吐槽、心涼、好笑、哪點講對、想知道他什麼），不要每則都補一層數據')
     dodge = [it['n'] for it in R if re.search(r'不替人答|不猜|不答|兩種讀法都', it['reply'])]
@@ -400,7 +402,7 @@ def tone_notes(items):
     if share(lambda t: len(DECIMAL.findall(t)) >= 1) > 0.3: out.append(f'帶小數的回覆 {share(lambda t: DECIMAL.search(t)):.0%}，超過三成：能取整就取整')
     # 2026-11-08 使用者：回覆要有深度、嚴謹、有態度、有觀點。「短回覆約三分之一」只看接話；回別人原創太短的另外列出來。
     F = [it['reply'] for it in R if it.get('kind') == 'followup']
-    if len(F) >= 5 and sum(1 for t in F if len(t) <= 40) / len(F) < 0.25: out.append(f'接話裡一行就好的短回覆（40 字內）只有 {sum(1 for t in F if len(t) <= 40) / len(F):.0%}，閒聊可以更短')
+    # 2026-11-29：「接話短回覆四分之一」提醒拿掉（使用者選 Grok：本文至少 45 字）
     # 2026-11-09 使用者：「回覆更是這樣，多說觀點和結論，數據少量支持就行，不然很像數據機器人」。日期（11/06、2025/10）、年份、網址、「200 日均線」「30 天」這種名稱不算數字。
     NUM = re.compile(r'(?<![\d/.])(?!(?:19|20)\d\d(?![\d,]))\d[\d,]*(?:\.\d+)?(?![\d/])(?!-day|-week| ?(?:日|週)均線| ?天)')   # 年份、200 日均線、30 天這種名稱不算
     many = [it['n'] for it in R if len(NUM.findall(re.sub(r'https?://\S+', '', it['reply']))) > 3]
@@ -453,11 +455,11 @@ def tone_notes(items):
            and (it.get('author') or '').lower() not in free]
     # 2026-11-27 使用者：「大帳號不設限」，取消「3 萬粉以上一天 1–2 則」的提醒（1 小時內、一律配圖照舊）
     noimg = [it['n'] for it in big if not it.get('image')]
-    if noimg: out.append(f'3 萬粉以上的回覆沒配圖：{noimg}，曝光型一律配網站圖（真的沒有就在 note 寫原因）')
+    # 2026-11-29 使用者選 Grok：扣掉對方貼文曝光後附圖沒有加分，「3 萬粉以上一律配圖」「1 萬–3 萬粉能配就配」的提醒拿掉，配不配看內容
     # 2026-11-13 使用者同意：配圖門檻從 3 萬粉降到 1 萬粉（依據見私人倉庫 ops/replies/README.md）
     mid = [it['n'] for it in live if it.get('kind') != 'followup' and it.get('mode') != 'quote' and 10000 <= (it.get('followers') or 0) < 30000
            and not it.get('image') and '不配圖' not in (it.get('note') or '')]
-    if mid: out.append(f'1 萬–3 萬粉的回覆沒配圖：{mid}，能配就配；同一張圖今天用過也可以再用（11/27 起），真的沒有同向的圖才在 note 寫「不配圖：原因」')
+
     if any(it.get('image') for it in items):
         many = {k: v for k, v in IMG_USE.items() if len(v) > 3}
         for (k, lang), ns in many.items(): out.append(f'同一張圖 {k}（{lang}）今天用了 {len(ns)} 次：{ns}，可以再用，但看看有沒有更貼的圖、文字別跟前幾則同一個讀法（11/27 使用者：用量按需要增加）')
@@ -479,9 +481,9 @@ def tone_notes(items):
     O = [it for it in R if it.get('kind') != 'followup' and it.get('mode') != 'quote']
     if len(O) >= 6:
         long_ = [it['n'] for it in O if len(it['reply'].strip().split('\n')) >= 3]
-        if len(long_) / len(O) > 0.5: out.append(f'回原創的回覆 {len(long_)}/{len(O)} 則有三行以上：一半以上一兩行就夠，反應、數據、解讀、條件挑一兩樣（voice.md 第四輪）')
+        if len(long_) / len(O) > 0.85: out.append(f'回原創的回覆 {len(long_)}/{len(O)} 則有三行以上：兩到三行就好，整批同一個長度就是模板（voice.md 第四輪；11/29 起門檻放寬）')
         cond = [it['n'] for it in O if re.search(r'(要是|如果|等.{1,25}(才|再)|之前，|\bif\b|\buntil\b|\bonce\b)[^\n]*$', it['reply'].strip(), re.I)]
-        if len(cond) > max(1, len(O) // 5): out.append(f'最後一行是條件句（要是…就／等…才／…之前）{len(cond)} 則：{cond}，一天五分之一就好，講完事實就停（voice.md 第四輪）')
+        if len(cond) / len(O) > 0.8: out.append(f'最後一行是條件句（要是…就／等…才／…之前）{len(cond)} 則：{cond[:15]}，條件句和歷史比例換著用，整批都是條件句就是模板（11/29 使用者選 Grok：最後一句放條件或歷史比例；門檻從五分之一放寬）')
         qo = [it['n'] for it in O if re.match(r'\s*[「"“]', it['reply'])]
         if len(qo) > max(1, len(O) // 5): out.append(f'用「」撿對方原話開頭 {len(qo)} 則：{qo}，一天五分之一就好（voice.md 第四輪）')
     # 2026-11-11 使用者：「絕對不能用模板」。每則算一個形狀（怎麼開、幾行、怎麼收），同一個形狀太多就是模板
@@ -516,8 +518,7 @@ def tone_notes(items):
     if ab2: out.append(f'一則疊兩個以上指標縮寫 {ab2}：一則最多一個指標名，用白話講（「剛買進的那批人連 23 天在賠錢賣」，11/29）')
     guess = [it['n'] for it in R if re.search(r'猜不到|不敢猜|猜不了|押不了|說不準|我不敢|就不敢猜|[^\n，,]{1,8}不知道[，,]', it['reply'])]
     if len(guess) > 2: out.append(f'「X 猜不到，Y 倒是…」{len(guess)} 則：{guess}，連著看像免責機器人，一天兩則就好，其他直接講 Y（11/29）')
-    yield_ = [it['n'] for it in R if re.search(r'(?:^|\n)[^\n，,]{0,8}?(\S{1,6})是\1[，,]|是好事[，,]|(對上了|對得上)[，,]', it['reply'])]
-    if len(yield_) > 2: out.append(f'「A 是 A，只是 B」先讓半步再轉 {len(yield_)} 則：{yield_}，直接講 B（11/29）')
+    # 「A 是 A，只是 B」的提醒 11/29 晚拿掉：使用者選 Grok 的「多用『X 是 X，但 Y』」
     wk = [it['n'] for it in R if re.search(r'週[一二三四五六日][^\n]{0,20}(ETF|IBIT|流出|流入|贖回|申購)|(ETF|IBIT|流出|流入|贖回|申購)[^\n]{0,12}週[一二三四五六日]', it['reply'])]
     if wk: out.append(f'ETF 數據配星期幾 {wk}：寫日期（11/27），不寫星期幾（11/29：11/26 週四感恩節休市，11/27 是週五，6 則寫成週四）')
     big10k = [it['n'] for it in R if re.search(r'(1 ?萬顆以上|萬顆以上|超巨鯨)[^\n]{0,20}(在買|吸|增持|接盤|撿)|(在買|吸|增持|接盤)[^\n]{0,12}(1 ?萬顆以上|萬顆以上)', it['reply'])]
