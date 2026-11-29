@@ -505,8 +505,15 @@ def tone_notes(items):
             for v, m in cc.items():
                 if v not in ('直講', '事實') and m / len(O) > 0.25: out.append(f'{name}「{v}」{m}/{len(O)} 則，超過四分之一：換別的（voice.md 第 0 條）')
     # 2026-11-29 使用者把當天 253 則丟給 Gemini 審稿（voice.md 11/29 條）：單看像真人、排在一起是模板；還有星期寫錯、萬顆層前後矛盾。只提醒、不擋
-    ha = [it['n'] for it in R if re.match(r'\s*(哈|欸)', it['reply'])]
-    if len(ha) > 2: out.append(f'「哈／欸」開頭 {len(ha)} 則：{ha}，一天兩則就好，像在硬裝口語（Gemini 11/29：當天 14 則哈、4 則欸）')
+    ha = [it['n'] for it in R if re.match(r'\s*(哈|欸|對[，,啊])', it['reply'])]
+    if ha: out.append(f'「哈／欸／對，」開頭 {len(ha)} 則：{ha}，第一句直接講事實或判斷（11/29 使用者轉兩份分析）')
+    dao = [it['n'] for it in R if re.search(r'倒(是|還|沒)', it['reply'])]
+    if len(dao) > 5: out.append(f'「X 倒 Y」轉折 {len(dao)} 則：{dao[:12]}，少用（11/29）')
+    pre = [it['n'] for it in R if re.search(r'真(要|的)(砸|賣|跌|拋)[^\n]{0,20}(不會|也就|頂多)', it['reply'])]
+    if pre: out.append(f'接近預判的寫法（真要砸…不會／也就）{pre}：改講已知的事實或日期（11/29）')
+    ABBR = re.compile(r'\b(STH|LTH|SOPR|MVRV|NUPL|CVDD|RSI|ATR|OI|URPD|aSOPR|RHODL|NVT|SSR|CDD|HODL)\b')
+    ab2 = [it['n'] for it in R if len(set(ABBR.findall(it['reply']))) >= 2]
+    if ab2: out.append(f'一則疊兩個以上指標縮寫 {ab2}：一則最多一個指標名，用白話講（「剛買進的那批人連 23 天在賠錢賣」，11/29）')
     guess = [it['n'] for it in R if re.search(r'猜不到|不敢猜|猜不了|押不了|說不準|我不敢|就不敢猜|[^\n，,]{1,8}不知道[，,]', it['reply'])]
     if len(guess) > 2: out.append(f'「X 猜不到，Y 倒是…」{len(guess)} 則：{guess}，連著看像免責機器人，一天兩則就好，其他直接講 Y（11/29）')
     yield_ = [it['n'] for it in R if re.search(r'(?:^|\n)[^\n，,]{0,8}?(\S{1,6})是\1[，,]|是好事[，,]|(對上了|對得上)[，,]', it['reply'])]
