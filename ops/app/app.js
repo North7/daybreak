@@ -76,22 +76,11 @@
   function saveSkip() { try { localStorage.setItem(SK, JSON.stringify(SKIP)); } catch (e) {} }
   function isSkip(k) { return !!SKIP[k] && !isDone(k); }
   // 2026-11-08 成效：一次連發 18 則的那批，每則瀏覽中位數只有 14（分開發的 20–47）。
-  // 記下每則「已回」的時間（只記在這台裝置，daybreak.donetimes：{鍵: 毫秒}），連發太密就在上方提醒。
-  // 2026-11-29 使用者同意（Grok 分析：最多 10 分鐘內連發 37 則，有被降權的風險；回關率和連發多少無關，所以不砍量、只拉開）：
-  // 一場不超過 SESSION 則（相隔 GAP 分鐘以上才算新的一場）、一分鐘不超過 PERMIN 則；取代 11/09 的「一小時 5 則」
-  var TK = 'daybreak.donetimes', DT = {}, SESSION = 20, PERMIN = 2, GAP = 15;
+  // 記下每則「已回」的時間（只記在這台裝置，daybreak.donetimes：{鍵: 毫秒}）（11/29 起不再提醒連發，節奏由使用者自己把控）。
+  var TK = 'daybreak.donetimes', DT = {};
   try { DT = JSON.parse(localStorage.getItem(TK) || '{}'); } catch (e) {}
-  function paceNote() {
-    var now = Date.now(), all = {}; Object.keys(DT).forEach(function (k) { all[k] = DT[k]; }); Object.keys(ONX).forEach(function (k) { all[k] = ONX[k]; });   // X 上的實際發出時間優先
-    var ts = Object.keys(all).filter(function (k) { return k.indexOf('reply:') === 0 && now - all[k] < 6 * 3600e3; }).map(function (k) { return all[k]; }).sort(function (a, b) { return a - b; });
-    if (!ts.length || now - ts[ts.length - 1] >= GAP * 60e3) return '';
-    var run = 1; for (var i = ts.length - 1; i > 0 && ts[i] - ts[i - 1] < GAP * 60e3; i--) run++;   // 這一場已經回了幾則
-    function hhmm(t, sec) { var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + (sec ? ':' + String(d.getSeconds()).padStart(2, '0') : ''); }
-    if (run >= SESSION) return '<span class="warn">這一場已回 ' + run + ' 則，先停 ' + GAP + ' 分鐘，' + hhmm(ts[ts.length - 1] + GAP * 60e3) + ' 之後再開下一場</span>';
-    var m = ts.filter(function (t) { return now - t < 60e3; });
-    if (m.length >= PERMIN) return '<span class="warn">一分鐘內已回 ' + m.length + ' 則，' + hhmm(m[0] + 60e3, true) + ' 之後再回下一則（這一場 ' + run + '／' + SESSION + '）</span>';
-    return run >= SESSION - 5 ? '<span class="note">這一場 ' + run + '／' + SESSION + ' 則</span>' : '';
-  }
+  function paceNote() { return ''; }   // 2026-11-29 使用者：「節奏我自己把控」，連發提醒拿掉（一場 20 則、一分鐘 2 則那版只上線了一下）；已回時間照樣記在 DT
+
   function footHtml(k, reply) {
     var L = reply ? ['已回', '標記已回', '不回'] : ['已發', '標記已發', '不發'];
     if (POSTED[k]) return '<div class="foot"><span class="note">已記錄發出（' + md(POSTED[k]) + '）</span></div>';
