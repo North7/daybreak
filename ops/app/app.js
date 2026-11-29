@@ -75,16 +75,22 @@
   try { SKIP = JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) {}
   function saveSkip() { try { localStorage.setItem(SK, JSON.stringify(SKIP)); } catch (e) {} }
   function isSkip(k) { return !!SKIP[k] && !isDone(k); }
-  // 2026-11-08 成效：一次連發 18 則的那批，每則瀏覽中位數只有 14（分開發的 20–47）。記下每則「已回」的時間，
-  // 一小時內回到 PACE 則就在上方提醒，建議下一批幾點再發。只記在這台裝置（daybreak.donetimes：{鍵: 毫秒}）。
-  var TK = 'daybreak.donetimes', DT = {}, PACE = 5;   // 2026-11-09 晚上：8 → 5（一天 35–40 則、間隔拉開）
+  // 2026-11-08 成效：一次連發 18 則的那批，每則瀏覽中位數只有 14（分開發的 20–47）。
+  // 記下每則「已回」的時間（只記在這台裝置，daybreak.donetimes：{鍵: 毫秒}），連發太密就在上方提醒。
+  // 2026-11-29 使用者同意（Grok 分析：最多 10 分鐘內連發 37 則，有被降權的風險；回關率和連發多少無關，所以不砍量、只拉開）：
+  // 一場不超過 SESSION 則（相隔 GAP 分鐘以上才算新的一場）、一分鐘不超過 PERMIN 則；取代 11/09 的「一小時 5 則」
+  var TK = 'daybreak.donetimes', DT = {}, SESSION = 20, PERMIN = 2, GAP = 15;
   try { DT = JSON.parse(localStorage.getItem(TK) || '{}'); } catch (e) {}
   function paceNote() {
     var now = Date.now(), all = {}; Object.keys(DT).forEach(function (k) { all[k] = DT[k]; }); Object.keys(ONX).forEach(function (k) { all[k] = ONX[k]; });   // X 上的實際發出時間優先
-    var ts = Object.keys(all).filter(function (k) { return k.indexOf('reply:') === 0 && now - all[k] < 3600e3; }).map(function (k) { return all[k]; }).sort(function (a, b) { return a - b; });
-    if (ts.length < PACE) return '';
-    var t = new Date(ts[ts.length - PACE] + 3600e3), hm = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
-    return '<span class="warn">這一小時已回 ' + ts.length + ' 則，下一批建議 ' + hm + ' 之後再發</span>';
+    var ts = Object.keys(all).filter(function (k) { return k.indexOf('reply:') === 0 && now - all[k] < 6 * 3600e3; }).map(function (k) { return all[k]; }).sort(function (a, b) { return a - b; });
+    if (!ts.length || now - ts[ts.length - 1] >= GAP * 60e3) return '';
+    var run = 1; for (var i = ts.length - 1; i > 0 && ts[i] - ts[i - 1] < GAP * 60e3; i--) run++;   // 這一場已經回了幾則
+    function hhmm(t, sec) { var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + (sec ? ':' + String(d.getSeconds()).padStart(2, '0') : ''); }
+    if (run >= SESSION) return '<span class="warn">這一場已回 ' + run + ' 則，先停 ' + GAP + ' 分鐘，' + hhmm(ts[ts.length - 1] + GAP * 60e3) + ' 之後再開下一場</span>';
+    var m = ts.filter(function (t) { return now - t < 60e3; });
+    if (m.length >= PERMIN) return '<span class="warn">一分鐘內已回 ' + m.length + ' 則，' + hhmm(m[0] + 60e3, true) + ' 之後再回下一則（這一場 ' + run + '／' + SESSION + '）</span>';
+    return run >= SESSION - 5 ? '<span class="note">這一場 ' + run + '／' + SESSION + ' 則</span>' : '';
   }
   function footHtml(k, reply) {
     var L = reply ? ['已回', '標記已回', '不回'] : ['已發', '標記已發', '不發'];
