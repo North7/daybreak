@@ -567,6 +567,53 @@ def build(L, N, E, dn, X):
           dz='每一層地址 30 天的淨增減，橫條是這個數字在近 4 年的百分位，直線是中間值 50。下面小字是持幣量，和 7 天、90 天、這一段行情（%s 起）以來的增減。' % ymd(leg),
           de='Each tier\'s 30-day net change; the bar is that figure\'s percentile over the past four years, with the tick at 50. The small print gives holdings and the change over 7 days, 90 days and since this leg began (%s).' % leg)
 
+    def c_whcorr():   # 2026-11-29 使用者「鯨魚圖要加」（回覆 session 轉來、參考 Murphy 的鯨魚分群圖）：whale_corr.py；主圖三組的一年滾動相關，另外兩個檢視是清單
+        x = wh.get('corr')
+        if not x or len(x.get('rows') or []) < 100: return NA('whcorr', '各層地址：跟著漲，還是逢低買？', 'Address tiers: buying strength or dips?', '各層地址和價格的相關（onchain.whales.corr）', 'tier-vs-price correlation (onchain.whales.corr)')
+        from say_data import own
+        c2 = lambda v: '—' if v is None else ('%+.2f' % v).replace('-', '−'); yrs = x['years']; y1 = yrs[-1]; nw = x['now']; ud = x['ud']['cur']; e = x.get('etf')
+        by = {t['key']: t for t in x['yearly']}; ub = {t['key']: t for t in ud['tiers']}
+        ccol = lambda v: 'k2' if v is None or abs(v) < .1 else 'c4' if v > 0 else 'c3'
+        yr_z = lambda t: ' · '.join('%d %s' % (y, c2(v)) for y, v in zip(yrs[:-1], t['c'][:-1])); yr_e = yr_z
+        rows_y = [row(COH[k][0], COH[k][1], c2(by[k]['c'][-1]), ve=c2(by[k]['c'][-1]), col=ccol(by[k]['c'][-1]), bar=min(100, abs(by[k]['c'][-1] or 0) / .6 * 100),
+                      nz='前幾年：' + yr_z(by[k]), ne='Earlier: ' + yr_e(by[k])) for k in reversed(list(COH)) if k in by]
+        rows_u = [row(COH[k][0], COH[k][1], '漲 %s／跌 %s' % (sn(ub[k]['up']), sn(ub[k]['dn'])), ve='Up %s / down %s' % (sn(ub[k]['up']), sn(ub[k]['dn'])),
+                      col='c4' if ub[k]['up'] > ub[k]['dn'] else 'c3', nz='上漲週中位數 %s 顆、下跌週 %s 顆' % (sn(ub[k]['up']), sn(ub[k]['dn'])), ne='Median %s BTC in up weeks, %s in down weeks' % (sn(ub[k]['up']), sn(ub[k]['dn'])))
+                  for k in reversed(list(COH)) if k in ub]
+        if e and e.get('up') is not None:
+            rows_u.append(row('ETF 週淨流量', 'ETF weekly net flow', '漲 %s／跌 %s' % (sn(e['up']), sn(e['dn'])), ve='Up %s / down %s' % (sn(e['up']), sn(e['dn'])), col='ink',
+                              nz='美國現貨 ETF，換成顆。和 1 萬顆以上那層的週變化相關 %s（%s 起 %d 週）' % (c2(e['corr']), e['since'][:7].replace('-', '/'), e['n']),
+                              ne='US spot ETFs in BTC. Correlation with the 10K+ tier\'s weekly change: %s (%d weeks since %s)' % (c2(e['corr']), e['n'], e['since'][:7])))
+        mid_up = ub['100_1k']['up'] > ub['100_1k']['dn']; big_dn = ub['ge10k']['dn'] > ub['ge10k']['up']
+        sz = '一年滾動相關：100–1K 顆 %s、1 萬顆以上 %s、100 顆以下 %s。中型大戶跟著價格加減，最大那層反著走。' % (c2(nw['mid']), c2(nw['big']), c2(nw['small']))
+        se = '52-week correlation: 100–1K BTC %s, 10K+ %s, under 100 BTC %s. Mid-size holders add and trim with price; the largest tier moves the other way.' % (c2(nw['mid']), c2(nw['big']), c2(nw['small']))
+        ez = ('和 ETF 週淨流量的相關是 %s（%s），ETF 流入的週這層反而減少，不是「託管層跟著 ETF 走」。' % (c2(e['corr']), '、'.join('%d 年 %s' % (q['y'], c2(q['c'])) for q in e['years']))) if e else ''
+        ee = ('Its correlation with weekly ETF flows is %s (%s): in ETF inflow weeks this tier tends to shrink, so it is not a custody tier tracking ETFs. ' % (c2(e['corr']), ', '.join('%s in %d' % (c2(q['c']), q['y']) for q in e['years']))) if e else ''
+        card = dict(k='whcorr', zh='各層地址：跟著漲，還是逢低買？', en='Address tiers: buying strength or dips?', hz='100–1K 顆和價格的一年滾動相關', he='100–1K BTC tier vs price, 52-week correlation',
+          f='s2', rows=x['rows'], p=1, rng=0, hero=1, src='Bitview · {d}',
+          ser=[ser(2, zh='100 顆以下', en='Under 100 BTC', col='c3', w=1.2, op=.8), ser(3, zh='100–1K 顆', en='100–1K BTC', col='ac', w=1.9), ser(4, zh='1 萬顆以上', en='10K+ BTC', col='c4', w=1.3, dash='4 3')],
+          refs=[dict(v=0, col='k2', solid=1)],
+          say=own([('100–1K 顆', '100–1K BTC', c2(nw['mid']), c2(nw['mid']), 'neu', '%d 年至今 %s；上漲週中位數 %s 顆、下跌週 %s 顆。' % (y1, c2(by['100_1k']['c'][-1]), sn(ub['100_1k']['up']), sn(ub['100_1k']['dn'])),
+                    '%s so far in %d; median %s BTC in up weeks, %s in down weeks.' % (c2(by['100_1k']['c'][-1]), y1, sn(ub['100_1k']['up']), sn(ub['100_1k']['dn']))),
+                   ('1 萬顆以上', '10K+ BTC', c2(nw['big']), c2(nw['big']), 'neu', ('%d 年起都是負的；' % 2024 if all((v or 0) < 0 for v in by['ge10k']['c'][2:]) else '') + ez,
+                    ee)], sz, se),
+          dz=('這是什麼：每一層地址（依錢包裡有多少顆分層）每週的持幣變化，和同一週價格的漲跌，算相關係數。正的是「價格漲的那幾週這層在加、跌的那幾週在減」，也就是跟著漲；負的是「跌的那幾週在加」，也就是逢低買。'
+              '怎麼看：主圖是一年（52 週）滾動的相關，三條線是 100 顆以下合計（細線）、100–1K 顆（橘線）、1 萬顆以上（虛線），0 是橫線。另外兩個檢視：「分年」看每一層每一年的相關，「漲跌週分開」看上漲週和下跌週各加減多少，最後一列附 ETF。'
+              '要保留的地方：這是同一週的相關，不是預測，沒有回測說翻正或翻負之後價格怎麼走；一年的週數只有 52 個，相關 0.3 上下只說明一小部分。地址不等於人，1 萬顆以上多半是交易所和託管，換錢包也會讓幣在層之間移動。只作讀值。'),
+          de=('What it is: each address tier\'s weekly change in holdings (tiers by how many coins a wallet holds), correlated with the same week\'s price change. Positive means the tier adds in up weeks and trims in down weeks, buying strength; negative means it adds in down weeks, buying dips. '
+              'How to read it: the main chart is the rolling 52-week correlation for three groups: under 100 BTC combined (thin), 100–1K BTC (orange) and 10K+ BTC (dashed), with 0 as the line across. Two more views: "By year" gives every tier\'s correlation each year, and "Up vs down weeks" shows how much each tier added or trimmed, with ETFs in the last row. '
+              'Caveats: these are same-week correlations, not forecasts; there is no backtest of what price does after a sign flip, and a correlation around 0.3 over 52 weeks explains only a little. Addresses are not people: the 10K+ tier is mostly exchanges and custodians, and wallet reshuffles move coins between tiers. A reading only.'))
+        card['modes'] = [dict(mz='一年滾動', me='Rolling 52 weeks'),
+          dict(mz='分年', me='By year', hz='%d 年至今，各層和價格的相關' % y1, he='Correlation with price by tier, %d so far' % y1, hs=dict(v=by['100_1k']['c'][-1], f='s2'), notag=1, src='Bitview · {d}',
+               list=dict(rows=rows_y),
+               dz='每一列是一層地址：大字是 %d 年到現在（%d 週）的相關，長條長度是相關的大小（0.6 填滿），顏色分正負：正的跟著漲、負的逢低買，不到 0.1 是灰色；下面一行是 %d 年起每一年的值。同一層在不同年份會翻正負，所以不要拿一年的值當成那一層的個性。只作讀值。' % (y1, x['nwk_cur'], yrs[0]),
+               de='Each row is a tier: the large figure is the correlation for %d so far (%d weeks); the bar length is the size of the correlation (full at 0.6) and its colour the sign: positive buys strength, negative buys dips, under 0.1 grey; the line below gives each year from %d. The same tier can flip sign from year to year, so one year is not its character. A reading only.' % (y1, x['nwk_cur'], yrs[0])),
+          dict(mz='漲跌週分開', me='Up vs down weeks', hz='%d 年，上漲週和下跌週各層加減多少（中位數，顆）' % y1, he='%d: median weekly change by tier in up and down weeks (BTC)' % y1, hs=dict(v=ub['100_1k']['up'], f='btc'), notag=1, src='Bitview · CoinMarketCap · {d}',
+               list=dict(rows=rows_u),
+               dz='今年 %d 個上漲週、%d 個下跌週，分開算每一層週變化的中位數。顏色和「分年」一樣：青色是上漲週加得比下跌週多（跟著漲），藍色是下跌週加得比較多（逢低買）。最後一列是美國現貨 ETF 的週淨流量（換成顆），拿來對照 1 萬顆以上那層：%s只作讀值。' % (ud['n_up'], ud['n_dn'], ez),
+               de='This year has %d up weeks and %d down weeks; each tier\'s median weekly change is computed separately. Colours match the By year view: teal means it added more in up weeks (buying strength), blue more in down weeks (buying dips). The last row is US spot ETF weekly net flow in BTC, to compare with the 10K+ tier: %sA reading only.' % (ud['n_up'], ud['n_dn'], ee))]
+        return card
+
     def c_supliq():   # 顏色：drawOc 的 ocCol（OC_KIND 裡 illiquid-supply、highly-liquid-supply 都是 s3→c4）
         vz = o.get('viz') or {}; MD = [('illiquid-supply', '非流動性供給', 'Illiquid supply'), ('highly-liquid-supply', '高流動性供給', 'Highly liquid supply')]
         modes = [dict(mz=zh, me=en, rows=vz[k]['rows'], hz=zh + '（顆）', he=en + ' (BTC)', ser=[ser(1, zh=zh, en=en, col='c4', w=1.7)]) for k, zh, en in MD if has(vz.get(k))]
@@ -786,7 +833,7 @@ def build(L, N, E, dn, X):
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
         grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',
-            [c_whale(), c_whalet(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
+            [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
         grp('大環境', 'Macro', '美股、黃金、利率和美元怎麼走', 'What stocks, gold, rates and the dollar are doing', [c_stk(), c_r2y(), c_fed(), c_macro()]),
