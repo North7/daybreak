@@ -42,6 +42,12 @@
   短期＝全體已實現虧損 − 長期（Bitview 的 sth 序列和這個相減完全一樣，不必多抓），兩條都是 7 日合計 ÷ 市值。
   每輪熊市（model.json 週期頂部到底部後 30 天）各取兩條的最高點：前三輪都是短期先到頂（2013-12、2018-02、2022-06），
   長期的最高點晚 5–11 個月、在底部前 3–41 天，大小是短期最高點的 38%／78%／65%。只有三輪，長期的最高點也要事後才知道是不是最高；只作讀值。
+14 長期持有者 NUPL：扣掉老幣，兩種扣法並列（2026-11-29 使用者問長期持有者的圖要不要扣 OG 老幣，比較兩種扣法之後說「兩種都同時要」）：
+  不扣＝Bitview lth_nupl。NUPL＝1 − 成本 ÷ 價格，所以扣掉一批幣之後＝1 −（1 − 不扣）×（扣掉之後的成本 ÷ 不扣的成本），成本＝已實現市值 ÷ 顆數。
+  固定扣＝每天都扣 2009–2012 年最後一次移動、到那天還沒動的幣（vintage_2009..2012），和長文用的一樣，跨輪比較用這條；
+    缺點：2015 年這批幣才放 2–5 年、還是正常的長期持有者，又佔長期持有者的 37%（2018 起 15–22%），2015 會被扣得太深。
+  滾動扣＝扣當天已經放了 10 年以上的幣（age_10y 以上，和 psx、lthx 同一批）；2019 年以前沒有這種幣，2015、2018 等於沒扣，跨輪不能比；
+    扣掉的那堆一年比一年多（現在 361 萬顆、佔長期持有者 22%），開始混進 2015–2016 年幾百美元買的幣。各輪熊底取各條自己的最低點。只作讀值。
 全部只作讀值。Bitview 改序列名稱時（https://bitview.space/api 的 What changed）整組會失敗，collect.py 只記 errors，build.py 沿用前一天的。"""
 import datetime as dt, json, os, subprocess, time
 
@@ -63,7 +69,8 @@ NAMES = ['price_close'] + ['bedrock_unweighted_floor_' + p for p in FP] + ['bedr
     + ['age_%s_transfer_volume_sum_24h' % a for a in A1 + A5] \
     + ['balance_%s_btc_%s' % (t, m) for t in TIERS for m in ('realized_cap', 'supply')] \
     + ['supply_in_profit', 'circulating_supply'] + ['%s_supply%s' % (a, x) for a in OLD10 for x in ('', '_in_profit')] + ['hashrate'] + ['coindays_destroyed_sum_24h'] \
-    + ['lth_supply', 'lth_supply_in_loss'] + ['vintage_%d_supply' % y for y in range(2009, 2013)] + ['lth_realized_loss_sum_24h', 'realized_loss_sum_24h']
+    + ['lth_supply', 'lth_supply_in_loss'] + ['vintage_%d_supply' % y for y in range(2009, 2013)] + ['lth_realized_loss_sum_24h', 'realized_loss_sum_24h'] \
+    + ['lth_nupl', 'lth_realized_cap'] + ['%s_realized_cap' % a for a in OLD10] + ['vintage_%d_realized_cap' % y for y in range(2009, 2013)]
 
 
 def _curl(url):
@@ -394,7 +401,27 @@ def build(last, S=None, pxc=None):
     rows13 += [[dnum(k), round(sl7[k], 3), round(rl[k], 3), R0(px[k])] for k in range(N - 400, N) if sl7[k] is not None and rl[k] is not None and px[k]]
     pair = dict(win=7, s=round(sl7[N - 1], 3), l=round(rl[N - 1], 3), cyc=cyc, rows=rows13)
     lthw = dict(since='2013-01-01', th=.15, gap=90, eps=ev11, now=now11, rows=rows11, shr=shr, pair=pair)
-    return dict(date=last, src='Bitview', link='https://bitview.space', n=len(NAMES), floors=floors, pnl=pnl, dens=dens, old=old, tiers=tiers, psx=psx, lthx=lthx, hrib=hrib, cvdd=cvdd, vddm=vddm, lthw=lthw,
+    # ── 14 長期持有者 NUPL：扣掉老幣（固定扣 2009–2012／滾動扣 10 年以上）──
+    ln_, lrc_, lsu_ = S['lth_nupl'], S['lth_realized_cap'], S['lth_supply']
+    vs_ = lambda i: sum((S['vintage_%d_supply' % y][i] or 0) for y in range(2009, 2013)); vr_ = lambda i: sum((S['vintage_%d_realized_cap' % y][i] or 0) for y in range(2009, 2013))
+    tr_ = lambda i: sum((S['%s_realized_cap' % a][i] or 0) for a in OLD10)
+    a14n = ix('2014-06-01'); nr, nv, nt = [None] * N, [None] * N, [None] * N
+    for i in range(a14n, N):
+        if ln_[i] is None or not lrc_[i] or not lsu_[i]: continue
+        c0 = lrc_[i] / lsu_[i]; cv = (lrc_[i] - vr_(i)) / (lsu_[i] - vs_(i)); ct = (lrc_[i] - tr_(i)) / (lsu_[i] - oq(i, ''))
+        nr[i] = ln_[i]; nv[i] = 1 - (1 - ln_[i]) * cv / c0; nt[i] = 1 - (1 - ln_[i]) * ct / c0
+    if None in (nr[N - 1], nv[N - 1], nt[N - 1], nv[N - 31]): raise RuntimeError('Bitview 長期持有者 NUPL 最新一天缺值')
+    R3n = lambda v: None if v is None else round(v, 3)
+    def nlow(a, b, v):
+        k = min((q for q in range(max(a14n, a), min(N, b + 1)) if v[q] is not None), key=lambda q: v[q]); return dict(d=day(k), dn=dnum(k), v=R3n(v[k]), raw=R3n(nr[k]))
+    nw = [(ix(a), ix(b)) for a, b in [('2014-06-01', '2015-12-31'), ('2018-06-01', '2019-06-30'), ('2022-06-01', '2023-03-31')]] + [(top, N - 1)]   # 三次大底＋這一輪頂部之後（2020 年 3 月不是週期底，不列）
+    nlows = [dict(fix=nlow(a, b, nv), roll=nlow(a, b, nt)) for a, b in nw]
+    lnx = dict(raw=R3n(nr[N - 1]), fix=R3n(nv[N - 1]), roll=R3n(nt[N - 1]), fix30=R3n(nv[N - 31]), roll30=R3n(nt[N - 31]),
+               fix_coins=R0(vs_(N - 1)), fix_share=round(vs_(N - 1) / lsu_[N - 1] * 100, 1), fix_share15=round(vs_(ix('2015-01-14')) / lsu_[ix('2015-01-14')] * 100, 1),
+               roll_coins=R0(oq(N - 1, '')), roll_share=round(oq(N - 1, '') / lsu_[N - 1] * 100, 1), roll_first=next(day(i) for i in range(a14n, N) if oq(i, '')),
+               since='2014-06-01', lows=nlows,
+               rows=[[dnum(i), R0(px[i]), R3n(nr[i]), R3n(nv[i]), R3n(nt[i])] for i in samp(a14n, [ix(q[k]['d']) for q in nlows for k in ('fix', 'roll')]) if nv[i] is not None and px[i]])
+    return dict(date=last, src='Bitview', link='https://bitview.space', n=len(NAMES), floors=floors, pnl=pnl, dens=dens, old=old, tiers=tiers, psx=psx, lthx=lthx, hrib=hrib, cvdd=cvdd, vddm=vddm, lthw=lthw, lnx=lnx,
                 note='損失地板：虧損的幣佔供給的比例到歷史最糟 5%／2%／1%／0.5%／0.1% 時的價格，門檻逐日累積；賺賠分布：各賺賠幅度佔供給 %；集中度：現價 ±5% 內的幣佔供給 %；老幣移動：1 年以上、5 年以上的幣每天移動的顆數（7 日、30 日平均）；獲利供給：全體和扣掉 10 年以上的幣，在獲利的比例（7 日平均）；CVDD：累計（銷毀幣天數 × 價格）÷（創世起天數 × 600 萬）；VDD 倍數：（銷毀幣天數 × 價格）30 日均 ÷ 365 日均；只作讀值')
 
 
