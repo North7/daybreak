@@ -133,6 +133,39 @@ def build(L, N, E, dn, X):
       de='What it is: NUPL is paper profit or loss as a share of market cap: for every unsold coin, gains minus losses at today\'s price, divided by market cap. It is split into long-term holders (coins unmoved for 150+ days) and short-term holders (under 150 days, mostly recent buyers). The fatter long-term holders\' paper profit, the nearer a top; the thinner, the nearer a bottom. '
          'How to read it: the thick line is long-term holders and the thin orange line short-term holders; orange above 0 means recent buyers are in profit as a group, below 0 at a loss. The shading marks five long-term holder bands, cold to hot: below 0 capitulation, 0–0.25 hope, 0.25–0.5 optimism, 0.5–0.75 belief, above 0.75 overheated; circles mark readings at past tops and bottoms. '
          'Caveats: top readings fall every cycle, and this cycle\'s long-term holders never went underwater at the bottom; the bands are a common convention, not a law.')
+    nx_ = (o.get('bvx') or {}).get('lnx')
+    if nx_ and len(nx_.get('rows') or []) > 300:   # 2026-11-29 使用者問長期持有者的圖要不要扣 OG 老幣，比較兩種扣法後說「兩種都同時要」：第二個檢視（bv_more 第 14 段）
+        N3 = lambda v: '0.00' if abs(v) < .005 else ('%+.2f' % v).replace('-', '−'); MV = lambda v: '%.2f' % (1 / (1 - v)); ym_ = lambda d: d[:7].replace('-', '/')
+        lw = nx_['lows']; l15, lpre, lcur = lw[0], lw[1:-1], lw[-1]; t17 = dn('2017-01-01'); wan2 = lambda v: '%d 萬' % round(v / 1e4)
+        bvd = o['bvx']['date']
+        X['hnupl']['modes'] = [dict(mz='不扣', me='All coins'),
+          dict(mz='扣掉老幣', me='Excluding old coins', hz='長期持有者 NUPL，扣掉老幣', he='Long-term holder NUPL, excluding old coins', src='Bitview · %d/%d' % (int(bvd[5:7]), int(bvd[8:10])), srce='Bitview · ' + bvd[5:].replace('-', '/'),
+               f='n3', p=1, hero=1, rows=[r for r in nx_['rows'] if r[0] >= t17],
+               ser=[ser(2, zh='不扣', en='All long-term holders', col='c3', w=1, op=.6), ser(3, zh='固定扣 2009–2012 年的幣', en='Excluding 2009–2012 coins (fixed)', col='c5', w=1.9),
+                    ser(4, zh='滾動扣放了 10 年以上的幣', en='Excluding coins unmoved 10+ years (rolling)', col='c4', w=1.3, dash='4 3')],
+               zones=[dict(lo=None, hi=0, col='c3', zh='低於 0：扣掉之後整體虧損', en='Below 0: at a loss overall once old coins are excluded', nz='扣掉之後整體虧損', ne='a loss overall')],   # nz：讀數不在區間裡時，顯示「離『…』還差多少」
+               marks=[dict(d=q['fix']['dn'], v=q['fix']['v'], col='c5', up=0, zh='%s %s' % (q['fix']['d'][:4], N3(q['fix']['v'])), en='%s %s' % (q['fix']['d'][:4], N3(q['fix']['v']))) for q in lpre + [lcur]],
+               leg=[['c5', '固定扣：各輪熊底的最低點', 'Fixed exclusion: low at each bear bottom', 'ring']],
+               dz=('這是什麼：同一個長期持有者 NUPL，但把成本幾乎是零、多半不會再動的老幣拿掉，看真正可能賣的那些人賺賠多少。兩種扣法一起畫，細線是不扣的。'
+                   '實線是固定扣：每天都扣 2009–2012 年最後一次移動、到那天還沒動的幣（現在 %s顆，佔長期持有者 %s%%）。每輪扣的是同一批幣，跨輪比較看這條。'
+                   '虛線是滾動扣：扣當天已經放了 10 年以上的幣（現在 %s顆，佔 %s%%），和「獲利供給」「長期持有者虧損比例」兩張卡的扣法一樣。'
+                   '怎麼看：現在不扣 %s，固定扣 %s（價格是扣掉之後成本的 %s 倍），滾動扣 %s。固定扣在歷次熊底的最低點：%s；這一輪到目前最低是 %s %s。'
+                   '要保留的地方：兩種扣法各有偏差。固定扣在 2015 年太深：那批幣當時才放 2–5 年，還是正常的長期持有者，又佔了 %s%%，算出來是 %s（價格只有成本的 %s 倍），所以圖從 2017 年畫起。'
+                   '滾動扣在 %s 年以前沒有幣可扣，2018 年那輪和不扣是同一條，跨輪不能比；扣掉的那堆一年比一年多，也開始混進 2015–2016 年幾百美元買的幣。'
+                   '2012 年以後遺失的幣、ETF 託管的幣都還在裡面。只作讀值。') % (
+                   wan2(nx_['fix_coins']), nx_['fix_share'], wan2(nx_['roll_coins']), nx_['roll_share'], N3(nx_['raw']), N3(nx_['fix']), MV(nx_['fix']), N3(nx_['roll']),
+                   '、'.join('%s 年 %s' % (q['fix']['d'][:4], N3(q['fix']['v'])) for q in lpre), ym_(lcur['fix']['d']), N3(lcur['fix']['v']),
+                   nx_['fix_share15'], N3(l15['fix']['v']), MV(l15['fix']['v']), nx_['roll_first'][:4]),
+               de=('What it is: the same long-term holder NUPL with old coins removed, coins that cost almost nothing and mostly never move, to show how the holders who might actually sell are doing. Both exclusions are drawn; the thin line excludes nothing. '
+                   'The solid line is the fixed exclusion: every day it removes coins last moved in 2009–2012 and still unmoved (now %.2fM BTC, %s%% of long-term holders). It removes the same coins in every cycle, so use it to compare cycles. '
+                   'The dashed line is the rolling exclusion: coins unmoved for 10+ years on that day (now %.2fM BTC, %s%%), the same as the Supply in profit and Long-term holders at a loss cards. '
+                   'Reading it: now %s with nothing excluded, %s with the fixed exclusion (price is %s times the cost after excluding) and %s with the rolling one. Fixed-exclusion lows at past bear bottoms: %s; this cycle\'s low so far is %s in %s. '
+                   'Caveats: each exclusion is biased. The fixed one is too deep in 2015: those coins were only 2–5 years old then, still ordinary long-term holders, and made up %s%%, giving %s (price at %s times cost), so the chart starts in 2017. '
+                   'The rolling one has nothing to remove before %s, so the 2018 cycle matches the unadjusted line and cycles cannot be compared; the pile grows every year and now includes coins bought for a few hundred dollars in 2015–2016. '
+                   'Coins lost after 2012 and coins held by ETF custodians are still included. A reading only.') % (
+                   nx_['fix_coins'] / 1e6, nx_['fix_share'], nx_['roll_coins'] / 1e6, nx_['roll_share'], N3(nx_['raw']), N3(nx_['fix']), MV(nx_['fix']), N3(nx_['roll']),
+                   ', '.join('%s in %s' % (N3(q['fix']['v']), q['fix']['d'][:4]) for q in lpre), N3(lcur['fix']['v']), ym_(lcur['fix']['d']),
+                   nx_['fix_share15'], N3(l15['fix']['v']), MV(l15['fix']['v']), nx_['roll_first'][:4]))]
     av = o.get('avgd')   # 2026-11-15 離成本線和均線多遠（oc_extra.avg_viz）：走勢一張（綜合／快和慢），九條線各自的百分位一張
     if av:
         AVN = dict(pl=('冪律', 'Power law'), ctp=('Cointime 價格', 'Cointime price'), tmm=('真實市場均價', 'True market mean'), rp=('實現價', 'Realized price'), v365=('365 天鏈上均價', '365-day on-chain average price'),
