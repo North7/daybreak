@@ -504,6 +504,20 @@ def tone_notes(items):
             cc = Counter(shape(it['reply'])[i] for it in O)
             for v, m in cc.items():
                 if v not in ('直講', '事實') and m / len(O) > 0.25: out.append(f'{name}「{v}」{m}/{len(O)} 則，超過四分之一：換別的（voice.md 第 0 條）')
+    # 2026-11-29 使用者把當天 253 則丟給 Gemini 審稿（voice.md 11/29 條）：單看像真人、排在一起是模板；還有星期寫錯、萬顆層前後矛盾。只提醒、不擋
+    ha = [it['n'] for it in R if re.match(r'\s*(哈|欸)', it['reply'])]
+    if len(ha) > 2: out.append(f'「哈／欸」開頭 {len(ha)} 則：{ha}，一天兩則就好，像在硬裝口語（Gemini 11/29：當天 14 則哈、4 則欸）')
+    guess = [it['n'] for it in R if re.search(r'猜不到|不敢猜|猜不了|押不了|說不準|我不敢|就不敢猜|[^\n，,]{1,8}不知道[，,]', it['reply'])]
+    if len(guess) > 2: out.append(f'「X 猜不到，Y 倒是…」{len(guess)} 則：{guess}，連著看像免責機器人，一天兩則就好，其他直接講 Y（11/29）')
+    yield_ = [it['n'] for it in R if re.search(r'(?:^|\n)[^\n，,]{0,8}?(\S{1,6})是\1[，,]|是好事[，,]|(對上了|對得上)[，,]', it['reply'])]
+    if len(yield_) > 2: out.append(f'「A 是 A，只是 B」先讓半步再轉 {len(yield_)} 則：{yield_}，直接講 B（11/29）')
+    wk = [it['n'] for it in R if re.search(r'週[一二三四五六日][^\n]{0,20}(ETF|IBIT|流出|流入|贖回|申購)|(ETF|IBIT|流出|流入|贖回|申購)[^\n]{0,12}週[一二三四五六日]', it['reply'])]
+    if wk: out.append(f'ETF 數據配星期幾 {wk}：寫日期（11/27），不寫星期幾（11/29：11/26 週四感恩節休市，11/27 是週五，6 則寫成週四）')
+    big10k = [it['n'] for it in R if re.search(r'(1 ?萬顆以上|萬顆以上|超巨鯨)[^\n]{0,20}(在買|吸|增持|接盤|撿)|(在買|吸|增持|接盤)[^\n]{0,12}(1 ?萬顆以上|萬顆以上)', it['reply'])]
+    if big10k: out.append(f'把萬顆以上地址寫成在買 {big10k}：這層多半是交易所和託管，跟 ETF 還反著走（whcorr，2024 起 −0.40），不寫成有人在買（11/29 #132 跟其他則自相矛盾）')
+    mainland = {'松口': '鬆口', '放松': '放鬆', '彩票': '樂透／彩券', '视频': '影片', '质量': '品質'}
+    mw = [(it['n'], w) for it in R for w in mainland if w in it['reply']]
+    if mw: out.append('大陸用語或簡體：' + '、'.join(f'#{n}「{w}」→{mainland[w]}' for n, w in mw) + '（11/29）')
     heads = {}
     orig = [it for it in R if it.get('kind') != 'followup']   # 第三輪：回原創的回覆整批太平就提醒
     if len(orig) >= 6:
