@@ -515,6 +515,15 @@ def tone_notes(items):
     if wk: out.append(f'ETF 數據配星期幾 {wk}：寫日期（11/27），不寫星期幾（11/29：11/26 週四感恩節休市，11/27 是週五，6 則寫成週四）')
     big10k = [it['n'] for it in R if re.search(r'(1 ?萬顆以上|萬顆以上|超巨鯨)[^\n]{0,20}(在買|吸|增持|接盤|撿)|(在買|吸|增持|接盤)[^\n]{0,12}(1 ?萬顆以上|萬顆以上)', it['reply'])]
     if big10k: out.append(f'把萬顆以上地址寫成在買 {big10k}：這層多半是交易所和託管，跟 ETF 還反著走（whcorr，2024 起 −0.40），不寫成有人在買（11/29 #132 跟其他則自相矛盾）')
+    # 2026-11-29 使用者同意 Gemini 第 3 條：同一個讀數一天最多 3 次（11/27 的規則一直在，只是沒有提醒；Gemini 看到 7.9 萬、16 次只有 4 次漲在主頁刷屏）
+    RD = re.compile(r'(?<![\d/.–到])[−-]?\d[\d,]*(?:\.\d+)?\s?(?:萬顆|萬美元|萬|億美元|億|%|顆|個百分點|倍|次只有 ?\d+ ?次)(?!\s?(?:以上|以下|那層|那檔|級|到|–|-))')
+    seen = {}
+    for it in R:
+        for tok in set(m.group(0).replace(' ', '') for m in RD.finditer(re.sub(r'https?://\S+', '', it['reply']))):
+            if re.fullmatch(r'\d+萬', tok): continue   # 6 萬、10 萬這種整數價位不算讀數
+            seen.setdefault(tok, []).append(it['n'])
+    rep = {k: v for k, v in seen.items() if len(v) > 3}
+    if rep: out.append('同一個讀數超過 3 則：' + '、'.join(f'{k} {len(v)} 則 {v[:8]}' for k, v in sorted(rep.items(), key=lambda kv: -len(kv[1]))[:8]) + '，一天最多 3 則，之後換讀數或改閒聊角度（2026-11-27 規則、11/29 使用者再確認）')
     mainland = {'松口': '鬆口', '放松': '放鬆', '彩票': '樂透／彩券', '视频': '影片', '质量': '品質'}
     mw = [(it['n'], w) for it in R for w in mainland if w in it['reply']]
     if mw: out.append('大陸用語或簡體：' + '、'.join(f'#{n}「{w}」→{mainland[w]}' for n, w in mw) + '（11/29）')
