@@ -509,6 +509,8 @@ def tone_notes(items):
     # 2026-11-29 使用者把當天 253 則丟給 Gemini 審稿（voice.md 11/29 條）：單看像真人、排在一起是模板；還有星期寫錯、萬顆層前後矛盾。只提醒、不擋
     ha = [it['n'] for it in R if re.match(r'\s*(哈|欸|對[，,啊])', it['reply'])]
     if ha: out.append(f'「哈／欸／對，」開頭 {len(ha)} 則：{ha}，第一句直接講事實或判斷（11/29 使用者轉兩份分析）')
+    yd = [it['n'] for it in R if re.search(r'要等[^\n]{0,40}(才|再)', it['reply'].strip().split('\n')[-1])]
+    if len(R) >= 9 and len(yd) > len(R) // 3: out.append(f'最後一行「要等…才算」{len(yd)}/{len(R)} 則：{yd[:15]}，超過三分之一就是模板；條件句、歷史比例、事實講完就停，三種換著用（11/29 Gemini 那批 32/70）')
     dao = [it['n'] for it in R if re.search(r'倒(是|還|沒)', it['reply'])]
     if len(dao) > 5: out.append(f'「X 倒 Y」轉折 {len(dao)} 則：{dao[:12]}，少用（11/29）')
     pre = [it['n'] for it in R if re.search(r'真(要|的)(砸|賣|跌|拋)[^\n]{0,20}(不會|也就|頂多)', it['reply'])]
