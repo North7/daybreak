@@ -4,6 +4,146 @@
  "edition": 54,
  "items": [
   {
+   "n": 137,
+   "status": "send",
+   "url": "https://x.com/Lisheng99668/status/2126868142806667546",
+   "id": "2126868142806667546",
+   "author": "Lisheng99668",
+   "name": "Lisheng99668",
+   "followers": 6291,
+   "posted": "2026-11-29T02:37:35Z",
+   "lang": "zh",
+   "angle": "年底前難",
+   "summary": "接話：問年底前實質利率能不能回落、還是要等 Fed 松口",
+   "reply": "年底前我看難，Fed 下個月是要升息，不是松口\n實質利率這個月反而又爬了 9 個基點，到 2.73%",
+   "sources": "latest flows dfii10：2.73%（11/25），20 筆 +9bp；notes：12 月升息已被定價",
+   "note": "原作者接話、他問問題；升息機率今天已用 4 次，不寫數字",
+   "style": "口語版",
+   "take": "Fed 還在收",
+   "kind": "followup",
+   "order": 1
+  },
+  {
+   "n": 138,
+   "status": "send",
+   "url": "https://x.com/YeJia48038/status/2126867629776523588",
+   "id": "2126867629776523588",
+   "author": "YeJia48038",
+   "name": "YeJia48038",
+   "followers": 1377,
+   "posted": "2026-11-29T02:35:32Z",
+   "lang": "zh",
+   "angle": "吐槽：搬過去的在賣",
+   "summary": "接話：「真的 搬去美國了🫪」",
+   "reply": "搬過去的那批正在往外搬啦，Coinbase 7 天淨主動賣 3,293 顆",
+   "sources": "notes flows：Coinbase 7 天淨主動賣 3,293 顆（Coinalyze）",
+   "note": "原作者接話，第 2 輪，短接",
+   "style": "口語版",
+   "take": "美國那邊賣最兇",
+   "kind": "followup",
+   "order": 2
+  },
+  {
+   "n": 139,
+   "status": "send",
+   "url": "https://x.com/Leon_Web3cnt/status/2126870380245872754",
+   "id": "2126870380245872754",
+   "author": "Leon_Web3cnt",
+   "name": "Leon_Web3cnt",
+   "followers": 2284,
+   "posted": "2026-11-29T02:46:28Z",
+   "lang": "zh",
+   "angle": "不像守、像下車",
+   "summary": "接話：大戶都在防守、沒必要硬剛",
+   "reply": "大戶這個月其實在減，長期持有者也連 116 天淨減\n比較像慢慢下車，不太像在守",
+   "sources": "notes whale：大戶這個月在減持、中型最多；長期持有者 30 日淨部位連 116 天淨減（bitcoin-data，11/27）",
+   "note": "原作者接話，第 2 輪；「沒必要硬剛」是動作，不接",
+   "style": "口語版",
+   "take": "大戶在減",
+   "kind": "followup",
+   "order": 3
+  },
+  {
+   "n": 140,
+   "status": "send",
+   "url": "https://x.com/zhoujinyuanfafa/status/2126881410229387265",
+   "id": "2126881410229387265",
+   "author": "zhoujinyuanfafa",
+   "name": "zhoujinyuanfafa",
+   "followers": 7418,
+   "posted": "2026-11-29T03:30:18Z",
+   "lang": "zh",
+   "angle": "閒聊",
+   "summary": "接話：原創底下打招呼「来啦朋友，上午好」",
+   "reply": "早啊，週日這盤安靜到有點想睡",
+   "sources": "—",
+   "note": "原創底下閒聊，回一句短的",
+   "style": "口語版",
+   "take": "閒聊",
+   "kind": "followup",
+   "order": 4
+  },
+  {
+   "n": 141,
+   "status": "skip",
+   "url": "https://x.com/zhoujinyuanfafa/status/2126881286249971942",
+   "id": "2126881286249971942",
+   "author": "zhoujinyuanfafa",
+   "name": "zhoujinyuanfafa",
+   "followers": 7418,
+   "posted": "2026-11-29T03:29:48Z",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "接話：「原来如此」",
+   "reply": "",
+   "sources": "—",
+   "note": "按讚就好：只有附和，原作者那串已講完",
+   "style": "口語版",
+   "take": "",
+   "kind": "followup",
+   "order": 5
+  },
+  {
+   "n": 142,
+   "status": "skip",
+   "url": "https://x.com/xuri1717/status/2126882082983149918",
+   "id": "2126882082983149918",
+   "author": "xuri1717",
+   "name": "xuri1717",
+   "followers": 2106,
+   "posted": "2026-11-29T03:32:58Z",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "接話：週一量能不能站回高點",
+   "reply": "",
+   "sources": "—",
+   "note": "按讚就好：別人貼文底下第 3 輪、沒問問題",
+   "style": "口語版",
+   "take": "",
+   "kind": "followup",
+   "order": 6
+  },
+  {
+   "n": 143,
+   "status": "skip",
+   "url": "https://x.com/wangjun10257/status/2126878720850026602",
+   "id": "2126878720850026602",
+   "author": "wangjun10257",
+   "name": "wangjun10257",
+   "followers": 1397,
+   "posted": "2026-11-29T03:19:37Z",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "接話：把我們原創的句子換字重講一遍",
+   "reply": "",
+   "sources": "—",
+   "note": "按讚就好：幾乎照抄我們的原句（「缺的就是这条买路」），像機器帳號",
+   "style": "口語版",
+   "take": "",
+   "kind": "followup",
+   "order": 7
+  },
+  {
    "n": 80,
    "status": "send",
    "url": "https://x.com/ai_9684xtpa/status/2126857179026317415",
@@ -26,7 +166,7 @@
     },
     "title": "Hyperliquid 大帳戶淨空 4,124 顆"
    },
-   "order": 1
+   "order": 8
   },
   {
    "n": 81,
@@ -51,7 +191,7 @@
     },
     "title": "ETF 近 20 個交易日淨流出 57.6 億美元"
    },
-   "order": 2
+   "order": 9
   },
   {
    "n": 82,
@@ -76,7 +216,7 @@
     },
     "title": "30 日均算力跌破 60 日均，第 4 天"
    },
-   "order": 3
+   "order": 10
   },
   {
    "n": 83,
@@ -95,7 +235,7 @@
    "note": "★ 2 小時內（截止 12:02）；Grok 1005 #3；曝光型配網站圖（老幣移動）",
    "style": "口語版",
    "take": "老幣沒在慌",
-   "order": 4,
+   "order": 11,
    "image": {
     "site": {
      "k": "oldc",
@@ -122,7 +262,7 @@
    "style": "口語版",
    "take": "規則是選的、要能機械化",
    "kind": "followup",
-   "order": 5
+   "order": 12
   },
   {
    "n": 85,
@@ -142,7 +282,7 @@
    "style": "口語版",
    "take": "套牢盤懸在上面",
    "kind": "followup",
-   "order": 6
+   "order": 13
   },
   {
    "n": 86,
@@ -162,7 +302,7 @@
    "style": "口語版",
    "take": "流出段還沒停",
    "kind": "followup",
-   "order": 7
+   "order": 14
   },
   {
    "n": 87,
@@ -182,7 +322,7 @@
    "style": "口語版",
    "take": "流出在加速",
    "kind": "followup",
-   "order": 8
+   "order": 15
   },
   {
    "n": 88,
@@ -202,7 +342,7 @@
    "style": "口語版",
    "take": "換手沒完",
    "kind": "followup",
-   "order": 9
+   "order": 16
   },
   {
    "n": 89,
@@ -222,7 +362,7 @@
    "style": "口語版",
    "take": "閒聊",
    "kind": "followup",
-   "order": 10
+   "order": 17
   },
   {
    "n": 90,
@@ -242,7 +382,7 @@
    "style": "口語版",
    "take": "閒聊",
    "kind": "followup",
-   "order": 11
+   "order": 18
   },
   {
    "n": 91,
@@ -262,7 +402,7 @@
    "style": "口語版",
    "take": "散戶擠多",
    "kind": "followup",
-   "order": 12
+   "order": 19
   },
   {
    "n": 92,
@@ -282,7 +422,7 @@
    "style": "口語版",
    "take": "槓桿沒洗完",
    "kind": "followup",
-   "order": 13
+   "order": 20
   },
   {
    "n": 93,
@@ -302,7 +442,7 @@
    "style": "口語版",
    "take": "閒聊",
    "kind": "followup",
-   "order": 14
+   "order": 21
   },
   {
    "n": 94,
@@ -322,7 +462,7 @@
    "style": "口語版",
    "take": "",
    "kind": "followup",
-   "order": 15
+   "order": 22
   },
   {
    "n": 95,
@@ -342,7 +482,7 @@
    "style": "口語版",
    "take": "",
    "kind": "followup",
-   "order": 16
+   "order": 23
   },
   {
    "n": 96,
@@ -362,7 +502,7 @@
    "style": "口語版",
    "take": "",
    "kind": "followup",
-   "order": 17
+   "order": 24
   },
   {
    "n": 97,
@@ -382,7 +522,7 @@
    "style": "口語版",
    "take": "",
    "kind": "followup",
-   "order": 18
+   "order": 25
   },
   {
    "n": 98,
@@ -401,7 +541,7 @@
    "note": "Grok 1005 #5；升息機率不接",
    "style": "口語版",
    "take": "債市早定價",
-   "order": 19
+   "order": 26
   },
   {
    "n": 99,
@@ -426,7 +566,7 @@
     },
     "title": "恐懼貪婪 10，比 2018 年以來 99% 的日子都冷"
    },
-   "order": 20
+   "order": 27
   },
   {
    "n": 100,
@@ -445,7 +585,7 @@
    "note": "Grok 1005 #7",
    "style": "口語版",
    "take": "鏈上賣壓在退",
-   "order": 21
+   "order": 28
   },
   {
    "n": 101,
@@ -464,7 +604,7 @@
    "note": "Grok 1005 #8；閒聊不配圖、不放數字",
    "style": "口語版",
    "take": "閒聊",
-   "order": 22
+   "order": 29
   },
   {
    "n": 102,
@@ -483,7 +623,7 @@
    "note": "Grok 1005 #9；生產成本今天已 2 次，換 Hashprice",
    "style": "口語版",
    "take": "挖礦不划算",
-   "order": 23
+   "order": 30
   },
   {
    "n": 103,
@@ -502,7 +642,7 @@
    "note": "Grok 1005 #10；ETF 成本已滿 3 次，換 8 日合計",
    "style": "口語版",
    "take": "流出在加速",
-   "order": 24
+   "order": 31
   },
   {
    "n": 104,
@@ -521,7 +661,7 @@
    "note": "Grok 1005 #11；他的回測和操作建議不接",
    "style": "口語版",
    "take": "鯊魚層在出",
-   "order": 25
+   "order": 32
   },
   {
    "n": 105,
@@ -540,7 +680,7 @@
    "note": "Grok 1005 #12（原文是股幣背離，不是大戶）",
    "style": "口語版",
    "take": "錢在走不是在等",
-   "order": 26
+   "order": 33
   },
   {
    "n": 106,
@@ -559,7 +699,7 @@
    "note": "Grok 1005 #13；心理題用情緒數據",
    "style": "口語版",
    "take": "壓力在老手身上",
-   "order": 27
+   "order": 34
   },
   {
    "n": 107,
@@ -578,7 +718,7 @@
    "note": "Grok 1005 #14",
    "style": "口語版",
    "take": "自身週線還弱",
-   "order": 28
+   "order": 35
   },
   {
    "n": 108,
@@ -597,7 +737,7 @@
    "note": "Grok 1005 #15",
    "style": "口語版",
    "take": "時間段一換就反過來",
-   "order": 29
+   "order": 36
   },
   {
    "n": 109,
@@ -616,7 +756,7 @@
    "note": "Grok 1005 #16；Grok 串",
    "style": "口語版",
    "take": "難度上調不代表什麼",
-   "order": 30
+   "order": 37
   },
   {
    "n": 110,
@@ -635,7 +775,7 @@
    "note": "Grok 1005 #17；Grok 串",
    "style": "口語版",
    "take": "美國管道在退",
-   "order": 31
+   "order": 38
   },
   {
    "n": 111,
@@ -654,7 +794,7 @@
    "note": "Grok 1005 #18；ETF 成本已滿 3 次，換穩定幣；轉美股的建議不接",
    "style": "口語版",
    "take": "增量還沒出現",
-   "order": 32
+   "order": 39
   },
   {
    "n": 112,
@@ -673,7 +813,7 @@
    "note": "Grok 1005 #19；抄底題不答",
    "style": "口語版",
    "take": "還不是週期最慘",
-   "order": 33
+   "order": 40
   },
   {
    "n": 113,
@@ -692,7 +832,7 @@
    "note": "Grok 1005 #20；簡介導流照寫",
    "style": "口語版",
    "take": "槓桿沒退",
-   "order": 34
+   "order": 41
   },
   {
    "n": 114,
@@ -711,7 +851,7 @@
    "note": "Grok 1005 #21；56,600 那條線不接",
    "style": "口語版",
    "take": "全體還沒痛到",
-   "order": 35
+   "order": 42
   },
   {
    "n": 115,
@@ -730,7 +870,7 @@
    "note": "Grok 1005 #22",
    "style": "口語版",
    "take": "不能直接套 2022",
-   "order": 36
+   "order": 43
   },
   {
    "n": 116,
@@ -749,7 +889,7 @@
    "note": "Grok 1005 #23",
    "style": "口語版",
    "take": "成本墊高",
-   "order": 37
+   "order": 44
   },
   {
    "n": 117,
@@ -768,7 +908,7 @@
    "note": "Grok 註 1 補寫（熟帳號）",
    "style": "口語版",
    "take": "投降很慢",
-   "order": 38
+   "order": 45
   },
   {
    "n": 118,
@@ -787,7 +927,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；短接不放數字",
    "style": "口語版",
    "take": "閒聊",
-   "order": 39
+   "order": 46
   },
   {
    "n": 119,
@@ -806,7 +946,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；區間價位不接",
    "style": "口語版",
    "take": "防跌破",
-   "order": 40
+   "order": 47
   },
   {
    "n": 120,
@@ -831,7 +971,7 @@
     },
     "title": "30 天期賣權比買權貴 8.4 點"
    },
-   "order": 41
+   "order": 48
   },
   {
    "n": 121,
@@ -850,7 +990,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；價位推演不接",
    "style": "口語版",
    "take": "還在熬",
-   "order": 42
+   "order": 49
   },
   {
    "n": 122,
@@ -869,7 +1009,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；繁中",
    "style": "口語版",
    "take": "短線在認賠",
-   "order": 43
+   "order": 50
   },
   {
    "n": 123,
@@ -888,7 +1028,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；同題放寬",
    "style": "口語版",
    "take": "穩定幣更合理",
-   "order": 44
+   "order": 51
   },
   {
    "n": 124,
@@ -913,7 +1053,7 @@
     },
     "title": "現貨 ETF 連 8 個交易日淨流出"
    },
-   "order": 45
+   "order": 52
   },
   {
    "n": 125,
@@ -932,7 +1072,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；無數據",
    "style": "口語版",
    "take": "閒聊",
-   "order": 46
+   "order": 53
   },
   {
    "n": 126,
@@ -951,7 +1091,7 @@
    "note": "Grok 註 1 補寫（熟帳號）",
    "style": "口語版",
    "take": "中層在出",
-   "order": 47
+   "order": 54
   },
   {
    "n": 127,
@@ -976,7 +1116,7 @@
     },
     "title": "BTC 自 9/28 以來對美股和黃金"
    },
-   "order": 48
+   "order": 55
   },
   {
    "n": 128,
@@ -995,7 +1135,7 @@
    "note": "Grok 註 1 補寫（熟帳號）",
    "style": "口語版",
    "take": "原生熊市",
-   "order": 49
+   "order": 56
   },
   {
    "n": 129,
@@ -1020,7 +1160,7 @@
     },
     "title": "頂部後第 418 天：這輪 −52.5%，前幾輪 −76% 以上"
    },
-   "order": 50
+   "order": 57
   },
   {
    "n": 130,
@@ -1039,7 +1179,7 @@
    "note": "Grok 註 1 補寫（熟帳號）；Grok 串",
    "style": "口語版",
    "take": "贖回交割",
-   "order": 51
+   "order": 58
   },
   {
    "n": 131,
@@ -1064,7 +1204,7 @@
     },
     "title": "極度恐懼之後 30 天中位數 −6.1%"
    },
-   "order": 52
+   "order": 59
   },
   {
    "n": 132,
@@ -1089,7 +1229,7 @@
     },
     "title": "1 萬顆以上 30 天 +8.4 萬，下面兩層在減"
    },
-   "order": 53
+   "order": 60
   },
   {
    "n": 133,
@@ -1114,7 +1254,7 @@
     },
     "title": "11/27 現貨 ETF 淨流出 3.89 億美元"
    },
-   "order": 54
+   "order": 61
   },
   {
    "n": 134,
@@ -1139,7 +1279,7 @@
     },
     "title": "淨已實現損益一年合計 −115.4 萬顆"
    },
-   "order": 55
+   "order": 62
   },
   {
    "n": 135,
@@ -1158,7 +1298,7 @@
    "note": "固定名單 4c",
    "style": "口語版",
    "take": "不是第一次",
-   "order": 56
+   "order": 63
   },
   {
    "n": 136,
@@ -1177,11 +1317,11 @@
    "note": "固定名單 4c",
    "style": "口語版",
    "take": "籌碼在散",
-   "order": 57
+   "order": 64
   },
   {
    "n": 31,
-   "order": 58,
+   "order": 65,
    "status": "send",
    "url": "https://x.com/FLS_OTC/status/2126846643773514219",
    "id": "2126846643773514219",
@@ -1206,7 +1346,7 @@
   },
   {
    "n": 32,
-   "order": 59,
+   "order": 66,
    "status": "send",
    "url": "https://x.com/Stanleysobest/status/2126840062113697890",
    "id": "2126840062113697890",
@@ -1231,7 +1371,7 @@
   },
   {
    "n": 33,
-   "order": 60,
+   "order": 67,
    "status": "send",
    "url": "https://x.com/Jmapprotocol/status/2126841421965721687",
    "id": "2126841421965721687",
@@ -1256,7 +1396,7 @@
   },
   {
    "n": 34,
-   "order": 61,
+   "order": 68,
    "status": "send",
    "url": "https://x.com/dianbaobao/status/2126849107499389105",
    "id": "2126849107499389105",
@@ -1275,7 +1415,7 @@
   },
   {
    "n": 35,
-   "order": 62,
+   "order": 69,
    "status": "send",
    "url": "https://x.com/jack1191484/status/2126843115252433213",
    "id": "2126843115252433213",
@@ -1294,7 +1434,7 @@
   },
   {
    "n": 36,
-   "order": 63,
+   "order": 70,
    "status": "send",
    "url": "https://x.com/MwosIJsXMEQ35tz/status/2126842703732510742",
    "id": "2126842703732510742",
@@ -1313,7 +1453,7 @@
   },
   {
    "n": 37,
-   "order": 64,
+   "order": 71,
    "status": "send",
    "url": "https://x.com/Timon_spirit/status/2126818321743917547",
    "id": "2126818321743917547",
@@ -1332,7 +1472,7 @@
   },
   {
    "n": 38,
-   "order": 65,
+   "order": 72,
    "status": "send",
    "url": "https://x.com/caishen_da/status/2126846863081120218",
    "id": "2126846863081120218",
@@ -1351,7 +1491,7 @@
   },
   {
    "n": 39,
-   "order": 66,
+   "order": 73,
    "status": "send",
    "url": "https://x.com/AndyJYGood68/status/2126843379409690946",
    "id": "2126843379409690946",
@@ -1370,7 +1510,7 @@
   },
   {
    "n": 40,
-   "order": 67,
+   "order": 74,
    "status": "send",
    "url": "https://x.com/Ricardo_7967/status/2126842666826543489",
    "id": "2126842666826543489",
@@ -1389,7 +1529,7 @@
   },
   {
    "n": 41,
-   "order": 68,
+   "order": 75,
    "status": "send",
    "url": "https://x.com/Stanllll6o/status/2126846567709905218",
    "id": "2126846567709905218",
@@ -1408,7 +1548,7 @@
   },
   {
    "n": 42,
-   "order": 69,
+   "order": 76,
    "status": "send",
    "url": "https://x.com/Leon_Web3cnt/status/2126843593801212049",
    "id": "2126843593801212049",
@@ -1427,7 +1567,7 @@
   },
   {
    "n": 43,
-   "order": 70,
+   "order": 77,
    "status": "send",
    "url": "https://x.com/zhouyangcn/status/2126843955182702672",
    "id": "2126843955182702672",
@@ -1446,7 +1586,7 @@
   },
   {
    "n": 44,
-   "order": 71,
+   "order": 78,
    "status": "send",
    "url": "https://x.com/BTC2033_/status/2126844480888406042",
    "id": "2126844480888406042",
@@ -1465,7 +1605,7 @@
   },
   {
    "n": 45,
-   "order": 72,
+   "order": 79,
    "status": "send",
    "url": "https://x.com/goosegoosedodo/status/2126828707440623722",
    "id": "2126828707440623722",
@@ -1484,7 +1624,7 @@
   },
   {
    "n": 46,
-   "order": 73,
+   "order": 80,
    "status": "send",
    "url": "https://x.com/LeeAIStack/status/2126828966740930821",
    "id": "2126828966740930821",
@@ -1503,7 +1643,7 @@
   },
   {
    "n": 47,
-   "order": 74,
+   "order": 81,
    "status": "send",
    "url": "https://x.com/BlessedHannah21/status/2126724882268635237",
    "id": "2126724882268635237",
@@ -1522,7 +1662,7 @@
   },
   {
    "n": 48,
-   "order": 75,
+   "order": 82,
    "status": "send",
    "url": "https://x.com/YeJia48038/status/2126743425383063893",
    "id": "2126743425383063893",
@@ -1541,7 +1681,7 @@
   },
   {
    "n": 49,
-   "order": 76,
+   "order": 83,
    "status": "send",
    "url": "https://x.com/White_Dec12/status/2126706644688253064",
    "id": "2126706644688253064",
@@ -1560,7 +1700,7 @@
   },
   {
    "n": 50,
-   "order": 77,
+   "order": 84,
    "status": "send",
    "url": "https://x.com/john1478855/status/2126707175158636901",
    "id": "2126707175158636901",
@@ -1579,7 +1719,7 @@
   },
   {
    "n": 51,
-   "order": 78,
+   "order": 85,
    "status": "send",
    "url": "https://x.com/Kelly88Eth/status/2126850128388428037",
    "id": "2126850128388428037",
@@ -1598,7 +1738,7 @@
   },
   {
    "n": 52,
-   "order": 79,
+   "order": 86,
    "status": "send",
    "url": "https://x.com/thevernaldawn/status/2126847930170798558",
    "id": "2126847930170798558",
@@ -1617,7 +1757,7 @@
   },
   {
    "n": 53,
-   "order": 80,
+   "order": 87,
    "status": "send",
    "url": "https://x.com/PPai_Crypto/status/2126846350348460163",
    "id": "2126846350348460163",
@@ -1642,7 +1782,7 @@
   },
   {
    "n": 54,
-   "order": 81,
+   "order": 88,
    "status": "send",
    "url": "https://x.com/xwbbb8/status/2126846605210902788",
    "id": "2126846605210902788",
@@ -1661,7 +1801,7 @@
   },
   {
    "n": 55,
-   "order": 82,
+   "order": 89,
    "status": "send",
    "url": "https://x.com/PumpVaultBase/status/2126844386335961293",
    "id": "2126844386335961293",
@@ -1680,7 +1820,7 @@
   },
   {
    "n": 56,
-   "order": 83,
+   "order": 90,
    "status": "send",
    "url": "https://x.com/yuechen166/status/2126844009847108000",
    "id": "2126844009847108000",
@@ -1699,7 +1839,7 @@
   },
   {
    "n": 57,
-   "order": 84,
+   "order": 91,
    "status": "send",
    "url": "https://x.com/MoonMoon2289/status/2126841216490701002",
    "id": "2126841216490701002",
@@ -1724,7 +1864,7 @@
   },
   {
    "n": 58,
-   "order": 85,
+   "order": 92,
    "status": "send",
    "url": "https://x.com/mcf0310/status/2126840677782946037",
    "id": "2126840677782946037",
@@ -1743,7 +1883,7 @@
   },
   {
    "n": 59,
-   "order": 86,
+   "order": 93,
    "status": "send",
    "url": "https://x.com/Lisheng99668/status/2126840661953626397",
    "id": "2126840661953626397",
@@ -1762,7 +1902,7 @@
   },
   {
    "n": 60,
-   "order": 87,
+   "order": 94,
    "status": "send",
    "url": "https://x.com/pigclean66/status/2126838803767955741",
    "id": "2126838803767955741",
@@ -1781,7 +1921,7 @@
   },
   {
    "n": 61,
-   "order": 88,
+   "order": 95,
    "status": "send",
    "url": "https://x.com/web3_888/status/2126836900031807509",
    "id": "2126836900031807509",
@@ -1800,7 +1940,7 @@
   },
   {
    "n": 62,
-   "order": 89,
+   "order": 96,
    "status": "send",
    "url": "https://x.com/JinDianZiAI/status/2126836039025111143",
    "id": "2126836039025111143",
@@ -1825,7 +1965,7 @@
   },
   {
    "n": 63,
-   "order": 90,
+   "order": 97,
    "status": "send",
    "url": "https://x.com/maobidao/status/2126834843434828265",
    "id": "2126834843434828265",
@@ -1844,7 +1984,7 @@
   },
   {
    "n": 64,
-   "order": 91,
+   "order": 98,
    "status": "send",
    "url": "https://x.com/AndySniper11/status/2126833612104601774",
    "id": "2126833612104601774",
@@ -1863,7 +2003,7 @@
   },
   {
    "n": 65,
-   "order": 92,
+   "order": 99,
    "status": "send",
    "url": "https://x.com/HHY0310/status/2126831177566965772",
    "id": "2126831177566965772",
@@ -1882,7 +2022,7 @@
   },
   {
    "n": 66,
-   "order": 93,
+   "order": 100,
    "status": "send",
    "url": "https://x.com/yff5188/status/2126828490389643505",
    "id": "2126828490389643505",
@@ -1907,7 +2047,7 @@
   },
   {
    "n": 67,
-   "order": 94,
+   "order": 101,
    "status": "send",
    "url": "https://x.com/jinjie21638/status/2126826084692091344",
    "id": "2126826084692091344",
@@ -1926,7 +2066,7 @@
   },
   {
    "n": 68,
-   "order": 95,
+   "order": 102,
    "status": "send",
    "url": "https://x.com/zuopun777/status/2126823902114709742",
    "id": "2126823902114709742",
@@ -1945,7 +2085,7 @@
   },
   {
    "n": 69,
-   "order": 96,
+   "order": 103,
    "status": "send",
    "url": "https://x.com/DrHashClub/status/2126814375764009224",
    "id": "2126814375764009224",
@@ -1970,7 +2110,7 @@
   },
   {
    "n": 70,
-   "order": 97,
+   "order": 104,
    "status": "send",
    "url": "https://x.com/BlockcastNews/status/2126724905634767093",
    "id": "2126724905634767093",
@@ -1989,7 +2129,7 @@
   },
   {
    "n": 71,
-   "order": 98,
+   "order": 105,
    "status": "send",
    "url": "https://x.com/0xCW9999/status/2126677042716426420",
    "id": "2126677042716426420",
@@ -2008,7 +2148,7 @@
   },
   {
    "n": 72,
-   "order": 99,
+   "order": 106,
    "status": "send",
    "url": "https://x.com/huangmi12916508/status/2126848877815112101",
    "id": "2126848877815112101",
@@ -2027,7 +2167,7 @@
   },
   {
    "n": 73,
-   "order": 100,
+   "order": 107,
    "status": "send",
    "url": "https://x.com/Xingge888668/status/2126838300946370591",
    "id": "2126838300946370591",
@@ -2046,7 +2186,7 @@
   },
   {
    "n": 74,
-   "order": 101,
+   "order": 108,
    "status": "send",
    "url": "https://x.com/btc_vee/status/2126844216571768869",
    "id": "2126844216571768869",
@@ -2065,7 +2205,7 @@
   },
   {
    "n": 75,
-   "order": 102,
+   "order": 109,
    "status": "send",
    "url": "https://x.com/huangmi12916508/status/2126850057731445086",
    "id": "2126850057731445086",
@@ -2085,7 +2225,7 @@
   },
   {
    "n": 76,
-   "order": 103,
+   "order": 110,
    "status": "send",
    "url": "https://x.com/serlo123/status/2126847082111938579",
    "id": "2126847082111938579",
@@ -2105,7 +2245,7 @@
   },
   {
    "n": 77,
-   "order": 104,
+   "order": 111,
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2126841109540421830",
    "id": "2126841109540421830",
@@ -2125,7 +2265,7 @@
   },
   {
    "n": 1,
-   "order": 105,
+   "order": 112,
    "status": "send",
    "url": "https://x.com/falaofafa/status/2126720932945498307",
    "id": "2126720932945498307",
@@ -2145,7 +2285,7 @@
   },
   {
    "n": 2,
-   "order": 106,
+   "order": 113,
    "status": "send",
    "url": "https://x.com/xiaowuxiaowu66/status/2126725777362448716",
    "id": "2126725777362448716",
@@ -2165,7 +2305,7 @@
   },
   {
    "n": 3,
-   "order": 107,
+   "order": 114,
    "status": "send",
    "url": "https://x.com/xuri1717/status/2126743696867799088",
    "id": "2126743696867799088",
@@ -2185,7 +2325,7 @@
   },
   {
    "n": 4,
-   "order": 108,
+   "order": 115,
    "status": "send",
    "url": "https://x.com/awk715/status/2126753585727971417",
    "id": "2126753585727971417",
@@ -2205,7 +2345,7 @@
   },
   {
    "n": 5,
-   "order": 109,
+   "order": 116,
    "status": "send",
    "url": "https://x.com/serlo123/status/2126836602286772695",
    "id": "2126836602286772695",
@@ -2225,7 +2365,7 @@
   },
   {
    "n": 6,
-   "order": 110,
+   "order": 117,
    "status": "send",
    "url": "https://x.com/Xingge888668/status/2126824004237365686",
    "id": "2126824004237365686",
@@ -2245,7 +2385,7 @@
   },
   {
    "n": 7,
-   "order": 111,
+   "order": 118,
    "status": "send",
    "url": "https://x.com/yonghao131419/status/2126819602370113787",
    "id": "2126819602370113787",
@@ -2264,7 +2404,7 @@
   },
   {
    "n": 8,
-   "order": 112,
+   "order": 119,
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2126824097166549349",
    "id": "2126824097166549349",
@@ -2283,7 +2423,7 @@
   },
   {
    "n": 9,
-   "order": 113,
+   "order": 120,
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2126833289571054018",
    "id": "2126833289571054018",
@@ -2302,7 +2442,7 @@
   },
   {
    "n": 10,
-   "order": 114,
+   "order": 121,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/falaofafa/status/2126720765034979342",
@@ -2320,7 +2460,7 @@
   },
   {
    "n": 11,
-   "order": 115,
+   "order": 122,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/onegaventures/status/2126722117500912122",
@@ -2338,7 +2478,7 @@
   },
   {
    "n": 12,
-   "order": 116,
+   "order": 123,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/9ececo/status/2126727205078380917",
@@ -2356,7 +2496,7 @@
   },
   {
    "n": 13,
-   "order": 117,
+   "order": 124,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/yabuliskiclub/status/2126697902521352251",
@@ -2374,7 +2514,7 @@
   },
   {
    "n": 14,
-   "order": 118,
+   "order": 125,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/jw1124520/status/2126340708118536637",
@@ -2392,7 +2532,7 @@
   },
   {
    "n": 15,
-   "order": 119,
+   "order": 126,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/onegaventures/status/2126662286106562906",
@@ -2410,7 +2550,7 @@
   },
   {
    "n": 16,
-   "order": 120,
+   "order": 127,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/Dolphintry/status/2126667744091471918",
@@ -2428,7 +2568,7 @@
   },
   {
    "n": 17,
-   "order": 121,
+   "order": 128,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/yabuliskiclub/status/2126676910935584793",
@@ -2446,7 +2586,7 @@
   },
   {
    "n": 18,
-   "order": 122,
+   "order": 129,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/Yechenhenshuai/status/2126679754787221888",
@@ -2464,7 +2604,7 @@
   },
   {
    "n": 19,
-   "order": 123,
+   "order": 130,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/Xingge888668/status/2126681800269533383",
@@ -2482,7 +2622,7 @@
   },
   {
    "n": 20,
-   "order": 124,
+   "order": 131,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/broadchain_info/status/2126689319050268845",
@@ -2500,7 +2640,7 @@
   },
   {
    "n": 21,
-   "order": 125,
+   "order": 132,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/linjiu321/status/2126691083287667039",
@@ -2518,7 +2658,7 @@
   },
   {
    "n": 22,
-   "order": 126,
+   "order": 133,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/MacroLeadX/status/2126691122001105350",
@@ -2536,7 +2676,7 @@
   },
   {
    "n": 23,
-   "order": 127,
+   "order": 134,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/lifumq/status/2126693901344113148",
@@ -2554,7 +2694,7 @@
   },
   {
    "n": 24,
-   "order": 128,
+   "order": 135,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/yabuliskiclub/status/2126694072559784335",
@@ -2572,7 +2712,7 @@
   },
   {
    "n": 25,
-   "order": 129,
+   "order": 136,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/lishu7843/status/2126700886722556225",
@@ -2590,7 +2730,7 @@
   },
   {
    "n": 26,
-   "order": 130,
+   "order": 137,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/Wallet_Journey/status/2126706547967533444",
@@ -2608,7 +2748,7 @@
   },
   {
    "n": 27,
-   "order": 131,
+   "order": 138,
    "status": "skip",
    "kind": "followup",
    "url": "https://x.com/serlo123/status/2125808477021053399",
@@ -2626,7 +2766,7 @@
   },
   {
    "n": 28,
-   "order": 132,
+   "order": 139,
    "status": "send",
    "url": "https://x.com/serlo123/status/2126838424623849478",
    "id": "2126838424623849478",
@@ -2646,7 +2786,7 @@
   },
   {
    "n": 29,
-   "order": 133,
+   "order": 140,
    "status": "send",
    "url": "https://x.com/Ic3z20/status/2126838974761373984",
    "id": "2126838974761373984",
@@ -2666,7 +2806,7 @@
   },
   {
    "n": 30,
-   "order": 134,
+   "order": 141,
    "status": "send",
    "url": "https://x.com/Ic3z20/status/2126846275966714065",
    "id": "2126846275966714065",
@@ -2686,7 +2826,7 @@
   },
   {
    "n": 78,
-   "order": 135,
+   "order": 142,
    "status": "send",
    "url": "https://x.com/serlo123/status/2126860039046795606",
    "id": "2126860039046795606",
@@ -2706,7 +2846,7 @@
   },
   {
    "n": 79,
-   "order": 136,
+   "order": 143,
    "status": "send",
    "url": "https://x.com/Dragonhau66/status/2126862614164615349",
    "id": "2126862614164615349",
