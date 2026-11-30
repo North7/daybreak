@@ -95,23 +95,26 @@ def main():
             if a.get('screen_name', '').lower() != acc['handle'].lower() or s.get('replying_to'):
                 continue                                         # 轉推別人、或回覆別人
             hrs = (now - (s.get('created_timestamp') or 0)) / 3600
-            if hrs > o.hours or s['id'] in skip:
+            # 必看帳號（must）時間窗至少 24 小時：哪一輪沒跑或漏掉，下一輪還撿得回來（2026-12-01 使用者：「必看帳號就是不能擋的」）
+            if hrs > (max(o.hours, 24) if acc.get('must') else o.hours) or s['id'] in skip:
                 continue
             text = s.get('text') or ''
             q = (s.get('quote') or {}).get('text') or ''
             lang = (s.get('lang') or '')
             lang = 'zh' if lang.startswith('zh') or (lang in ('ja', 'und', 'qme', 'qht') and re.search(r'[一-鿿]', text)) else lang
             why = []
-            if lang not in ('zh', 'en'): why.append(f'語言 {lang}')
-            if (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
-            if SPAM.search(text): why.append('像廣告或導流')
+            must = bool(acc.get('must'))
+            if must: pass   # 必看帳號一條都不擋：語言、粉絲、廣告、主題、大帳號時效都不看，只要還沒寫過就列出來
+            elif lang not in ('zh', 'en'): why.append(f'語言 {lang}')
+            if not must and (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
+            if not must and SPAM.search(text): why.append('像廣告或導流')
             tps = topics(text + ' ' + q)
             # 2026-12-01：Murphy 11/30 20:17 那則（ATS 轉深色）只寫「鲸鱼」「交易所的余额」，主題對不上被濾掉，三輪都沒抓到。
             # 必看（must）帳號不看主題、也不要求本文寫出比特幣（他常省略），只擋語言和廣告；其他帳號照舊
-            if acc.get('must'): pass
+            if must: pass
             elif not BTC.search(text + ' ' + q): why.append('沒講比特幣')
             elif not tps: why.append('沒有對得上的主題')
-            if (a.get('followers') or 0) > 500_000 and hrs > 1: why.append('大帳號超過 1 小時')
+            if not must and (a.get('followers') or 0) > 500_000 and hrs > 1: why.append('大帳號超過 1 小時')
             sc, parts = score(acc, s, hrs, tps)
             rows.append({'must': bool(acc.get('must')) and not why, 'score': sc, 'parts': parts, 'why': why, 'acc': acc, 's': s,
                          'hrs': hrs, 'lang': lang, 'tps': tps,
