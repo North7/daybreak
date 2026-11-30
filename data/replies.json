@@ -5,6 +5,595 @@
  "items": [
   {
    "status": "send",
+   "url": "https://x.com/CG_BRC20/status/2127219762296184889",
+   "id": "2127219762296184889",
+   "author": "CG_BRC20",
+   "name": "CG_BRC20",
+   "followers": 43758,
+   "posted": "Mon Nov 30 01:54:47 +0000 2026",
+   "lang": "zh",
+   "angle": "那筆天價手續費是個案",
+   "summary": "11.30 饼子热点：区块 978066 一笔约 0.9797 BTC 几乎全成手续费（扫币机器人 RBF 竞价）；Solo 池 75 TH/s 出块；Saylor 晒图仍是 851,305 枚；铭文协议消息",
+   "reply": "那 0.98 顆是機器人互搶的個案，整條鏈看手續費只佔礦工收入 0.71%，礦工幾乎全靠區塊補貼在撐\n12/12 那次難度調整，預估會往下調 10.6%\n真降下來，撐住的礦機會好過一點",
+   "sources": "onchain.mining 11/29（mempool.space）：fee_share 0.71%、wk_chg −4.86%、diff_next −10.61%（retarget 12/12）",
+   "note": "★ 2 小時內（截止 11:54）；inbox 1005 表一 #1；4.4 萬粉、曝光型 60 分鐘內；不接銘文、AI 那幾段；不配圖：一句話講得完",
+   "style": "口語版",
+   "take": "個案不代表鏈上熱，礦工收入幾乎沒手續費",
+   "n": 102,
+   "order": 1
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/MoontokOfficial/status/2127213524388905091",
+   "id": "2127213524388905091",
+   "author": "MoontokOfficial",
+   "name": "MoontokOfficial",
+   "followers": 17950,
+   "posted": "Mon Nov 30 01:30:00 +0000 2026",
+   "lang": "zh",
+   "angle": "接 ETF 紀錄那條",
+   "summary": "早报：美国现货 BTC ETF 11 月净流出约 55 亿美元创纪录；币安上线港股；21 位密码学家成立审查组；POTS 被盗；YZi Labs 投资",
+   "reply": "55 億這個紀錄，換成連續 20 個交易日來算更難看，合計流出 57.6 億美元，已經比今年 6 月那段最深的 56.4 億還多\n6 月那段拖了快兩個月才收，這段到 11/27 才走了 14 個交易日",
+   "sources": "flows.etf20 11/27（CoinMarketCap）：sum −5,756、2026-05-22 那段 min −5,638、n 40；這段 n 14",
+   "note": "inbox 1005 表一 #2；早報挑第 1 條 ETF 接",
+   "style": "口語版",
+   "take": "紀錄是真的，而且還沒走到 6 月那段的長度",
+   "n": 103,
+   "order": 2
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/suyu2018block/status/2127218867437191545",
+   "id": "2127218867437191545",
+   "author": "suyu2018block",
+   "name": "suyu2018block",
+   "followers": 14099,
+   "posted": "Mon Nov 30 01:51:14 +0000 2026",
+   "lang": "zh",
+   "angle": "爆倉數字對不上",
+   "summary": "11/30 隔夜：BTC ETH SOL 震荡下跌，近 26 万人爆仓、多头损失超 105 亿美元；美股期货回吐；黄金白银领涨",
+   "reply": "多頭爆倉 105 億這個數大得不太對勁\nCoinalyze 彙整五家交易所，11/29 多單才被強平 3,900 萬美元，空單 5,570 萬反而更多\n這份會少報，拿來比多空還行",
+   "sources": "deriv.liq_vol 11/29（Coinalyze）：day long 39.0、short 55.7（百萬美元）；note：會少報、適合比多空",
+   "note": "inbox 1005 表一 #3；客氣更正數字口徑，不接美股、金銀那幾條",
+   "style": "口語版",
+   "take": "被清的是空單比較多",
+   "n": 104,
+   "order": 3
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/where_iszack/status/2127222613005217992",
+   "id": "2127222613005217992",
+   "author": "where_iszack",
+   "name": "where_iszack",
+   "followers": 4395,
+   "posted": "Mon Nov 30 02:06:07 +0000 2026",
+   "lang": "zh",
+   "angle": "接資金敏感",
+   "summary": "暴论：美股代币化和 USDC 是币圈终点；BTC 以后还有希望但现在在熊市，一旦美股开跌 BTC 就是资金敏感资产；不如学美股期权",
+   "reply": "資金敏感這點數字上很明顯，11/18 起 Nasdaq 跌的日子 BTC 跌它的 116.9%，漲的日子只跟 75.7%，美股一晃它先被賣",
+   "sources": "flows.ndx_cap 11/27（FRED）：uc 75.7、dc 116.9、since 2026-11-18",
+   "note": "inbox 1005 表一 #4；不接期權那句；今天第 4 次用跟漲跟跌，之後換讀數",
+   "style": "口語版",
+   "take": "先賣的就是它",
+   "n": 105,
+   "order": 4
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/Dajilucky/status/2127217251845870011",
+   "id": "2127217251845870011",
+   "author": "Dajilucky",
+   "name": "Dajilucky",
+   "followers": 3396,
+   "posted": "Mon Nov 30 01:44:49 +0000 2026",
+   "lang": "zh",
+   "angle": "答他的問題：看 ETF",
+   "summary": "股市抢反弹、BTC 还没等到新钱；ETF 11 月净流出近 55 亿；空头回补能推反弹但不等于增量资金；问更看 ETF 资金还是价格",
+   "reply": "空頭回補不等於新錢，11/29 就是現成例子，合約那邊買進 2,763 顆，現貨盤反而是賣方\n等 ETF 申贖翻正那天，才看得出有沒有新錢",
+   "sources": "deriv.taker 11/29（Coinalyze）：perp d1 +2,763、spot d1 −270",
+   "note": "inbox 1005 表一 #5；他問 ETF 還是價格，直接答 ETF；不接 6 萬、5.8 萬點位",
+   "style": "口語版",
+   "take": "反彈是合約推的",
+   "n": 106,
+   "order": 5
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/Herowhale/status/2127222343588335733",
+   "id": "2127222343588335733",
+   "author": "Herowhale",
+   "name": "Herowhale",
+   "followers": 2811,
+   "posted": "Mon Nov 30 02:05:03 +0000 2026",
+   "lang": "zh",
+   "angle": "誰比較痛",
+   "summary": "MSCI 明天踢出 Strategy、Metaplanet，两家合计 89.5 万枚；被定性为非经营性实体；影响在后面的被动调仓",
+   "reply": "非經營性實體這個定性，Metaplanet 比 Strategy 更難受，4.4 萬顆的成本 88,551，照 11/29 收盤帳面虧 32%\n被動調倉賣的是股票\n會不會傳到幣價，看兩家之後還發不發得出股票買幣",
+   "sources": "flows.treasury 11/29（CoinGecko）：Strategy 851,305 顆成本 75,446、Metaplanet 44,000 顆成本 88,551；收盤 59,954 → −20.5%、−32.3%",
+   "note": "inbox 1005 表一 #6；簡介導流（放寬）；MSCI 今天第 4 則，換 Metaplanet 帳面角度",
+   "style": "口語版",
+   "take": "Metaplanet 更痛",
+   "n": 107,
+   "order": 6
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/Rod_9988/status/2127222162079813829",
+   "id": "2127222162079813829",
+   "author": "Rod_9988",
+   "name": "Rod_9988",
+   "followers": 425,
+   "posted": "Mon Nov 30 02:04:19 +0000 2026",
+   "lang": "zh",
+   "angle": "接他的比喻",
+   "summary": "美股一周 +6%、大饼还在 6 万趴着；ETF 流出 54 亿；美股开香槟币圈在 ICU；问最后一跌还是刚开始，押哪边",
+   "reply": "美股開香檳、BTC 在 ICU，兩邊其實還綁著，30 天相關係數 0.73，美股漲它只跟一點、跌就跟滿",
+   "sources": "flows.fred 11/27（FRED）：NASDAQCOM corr30 0.733",
+   "note": "inbox 1005 表一 #7；300 粉放寬；押哪邊不接",
+   "style": "口語版",
+   "take": "沒分家，只是不對稱",
+   "n": 108,
+   "order": 7
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/tatsuno1022/status/2127218991873577170",
+   "id": "2127218991873577170",
+   "author": "tatsuno1022",
+   "name": "tatsuno1022",
+   "followers": 312,
+   "posted": "Mon Nov 30 01:51:44 +0000 2026",
+   "lang": "zh",
+   "angle": "拆開每天看",
+   "summary": "ETF 上周净流出 16.4 亿、连续第五周；四个交易日都流出，IBIT 约 13.42 亿；本周首个交易日看是否仍集中在 IBIT",
+   "reply": "16.4 億拆開看，最多的一天 5.7 億、最少 2.3 億，天天在流，可沒有哪一天大到像恐慌\n比較像一批人排著隊慢慢走",
+   "sources": "flows.etf 11/23–11/27（CoinMarketCap）：−569.7、−234.5、−453.0、−389.0 百萬美元，合計 −1,646",
+   "note": "inbox 1005 表一 #8；300 粉放寬；不接 IBIT 個別基金",
+   "style": "口語版",
+   "take": "慢慢走，不是恐慌",
+   "n": 109,
+   "order": 8
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/pushu011/status/2127221584511611120",
+   "id": "2127221584511611120",
+   "author": "pushu011",
+   "name": "pushu011",
+   "followers": 804,
+   "posted": "Mon Nov 30 02:02:02 +0000 2026",
+   "lang": "zh",
+   "angle": "接月線收官",
+   "summary": "11 月最后一天 BTC 摸回 6 万；11/29 收 58,760、本月约 −24%；收官日能否站稳 6 万；问月线收在哪",
+   "reply": "照 11/29 收盤 59,954 算，這個月是 −22.6%\n今天收在 6 萬上下，都還是 2013 年起第二深的 11 月，比它深的只有 2018 年那次，跌了 37%",
+   "sources": "price.monthly 11/29：mtd −22.58%、11 月 13 次、worst −36.99%（2018）；2019 年 11 月約 −17%",
+   "note": "inbox 1005 表一 #9；他寫 58,760／−24% 是別家口徑，我們寫自己的；不猜月線收哪",
+   "style": "口語版",
+   "take": "怎麼收都是第二深",
+   "n": 110,
+   "order": 9
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/CoinGod88/status/2127221960270623196",
+   "id": "2127221960270623196",
+   "author": "CoinGod88",
+   "name": "CoinGod88",
+   "followers": 865,
+   "posted": "Mon Nov 30 02:03:31 +0000 2026",
+   "lang": "zh",
+   "angle": "單筆跟整體分開",
+   "summary": "EmberCN：2274 枚 BTC 从 Liquid 撤出、大部分进入 Bitfinex，占 TVL 近 48%，可能带来短期流动性压力；关注交易所库存",
+   "reply": "2,274 顆進 Bitfinex 是單筆，交易所整體還在往外流，30 天淨流出 4.6 萬顆\n11/28 單日是淨流入 3,775 顆，這個月像這樣一天翻過來的不少",
+   "sources": "flows.exflow 11/28（CoinMetrics）：net +3,775、s30 −46,396；交易所餘額不用（CoinMetrics 餘額有誤）",
+   "note": "inbox 1005 表一 #10；Grok 給的交易所餘額 225.4 萬顆不用，改 exflow",
+   "style": "口語版",
+   "take": "整體還在往外",
+   "n": 111,
+   "order": 10
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/BlocKnight21/status/2127214794067652776",
+   "id": "2127214794067652776",
+   "author": "BlocKnight21",
+   "name": "BlocKnight21",
+   "followers": 453,
+   "posted": "Mon Nov 30 01:35:03 +0000 2026",
+   "lang": "zh",
+   "angle": "全部穩定幣也在縮",
+   "summary": "CryptoQuant：ETH＋Tron USDT 约 1,745 亿，60 天少 81 亿（−4.4%），2022 年 8 月来最严重；收缩期 BTC 之后 60 天平均 −9.5%；Tether 销毁 40 亿但流通只少 4.91 亿",
+   "reply": "USDT 以外的也一起在縮，全部美元穩定幣 30 天少了 5.54%、大約 165 億美元，DefiLlama 算的是流通量，銷毀那筆影響不到這組",
+   "sources": "flows.stables 11/29（DefiLlama）：usd_b 280.7、chg30 −5.54%（−16.5B）、chg7 −0.59%",
+   "note": "inbox 1005 表一 #11；300 粉放寬；長文挑流通量那段接",
+   "style": "口語版",
+   "take": "不只 USDT",
+   "n": 112,
+   "order": 11
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/followin_io_zh/status/2127218773715472479",
+   "id": "2127218773715472479",
+   "author": "followin_io_zh",
+   "name": "followin_io_zh",
+   "followers": 26066,
+   "posted": "Mon Nov 30 01:50:52 +0000 2026",
+   "lang": "zh",
+   "angle": "鏈上看不到恐慌",
+   "summary": "密码学传闻时间线：11/15 ECDSA 传言→整数分解→VP≠VNP→Aaronson 澄清→CIRG 21 位专家→马斯克「听好几个人说过」；没有可复核的 RSA-2048 破解；BTC 的 ECDSA/Schnorr 需单独评估",
+   "reply": "傳言燒了兩週，拿最久的那批人一點都沒被嚇動，5 年以上的老幣週日總共才移動 399 顆，近年的中位數是 525\n要是真有人在搬舊地址，這個數字會先跳起來",
+   "sources": "日報 11/29（Bitview）：5 年以上老幣移動 399 顆、近年中位數 525",
+   "note": "inbox 1005 表一 #12；2.6 萬粉；不評論 ECDSA 技術細節",
+   "style": "口語版",
+   "take": "老幣沒動",
+   "n": 113,
+   "order": 12
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/ktx_intern/status/2127221689570443593",
+   "id": "2127221689570443593",
+   "author": "ktx_intern",
+   "name": "ktx_intern",
+   "followers": 445,
+   "posted": "Mon Nov 30 02:02:27 +0000 2026",
+   "lang": "zh",
+   "angle": "15 分鐘線放大到一週",
+   "summary": "58,695 弹到 60,380，下调反弹预期；Coinbase 两个一刻钟成交 313、383 枚，价格越走越低；58,000 有人接",
+   "reply": "量大價低放到一週也看得到，Coinbase 這 7 天淨主動賣 4,807 顆，前一天才 3,293 顆，美國那邊越賣越多\n等這條 7 天的賣量開始縮，美國的買盤才算回來",
+   "sources": "deriv.taker 11/29（Coinalyze）：cb d7 −4,807；日報 11/28 為 −3,293",
+   "note": "inbox 1005 表一 #13；簡介導流放寬；不接 6 萬回踩那段；4,807 今天第 4 次，之後換讀數",
+   "style": "口語版",
+   "take": "美國越賣越多",
+   "n": 114,
+   "order": 13
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/wuhe_bp/status/2127218574016282997",
+   "id": "2127218574016282997",
+   "author": "wuhe_bp",
+   "name": "wuhe_bp",
+   "followers": 1952,
+   "posted": "Mon Nov 30 01:50:04 +0000 2026",
+   "lang": "zh",
+   "angle": "跟 2022 比位置",
+   "summary": "周线八连阴、历史第二次；上次 2022 Luna 连 9 根跌 37%；这次 86.5k 到 60k；自己定投照旧；问第 9 根红绿",
+   "reply": "同樣 8 根，位置差很多\n2022 那次連陰的時候，價格已經在下降的 200 日均線下面待了好幾個月，這次收盤連在線下才 11 天",
+   "sources": "cycle.stage 11/29：sma200 71,608、below_falling_run 11、below_run 18",
+   "note": "inbox 1005 表一 #14；簡介導流放寬；不押紅綠、不接他的定投",
+   "style": "口語版",
+   "take": "位置不一樣",
+   "n": 115,
+   "order": 14
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/BeyondOrbitX/status/2127213064948699160",
+   "id": "2127213064948699160",
+   "author": "BeyondOrbitX",
+   "name": "BeyondOrbitX",
+   "followers": 691,
+   "posted": "Mon Nov 30 01:28:11 +0000 2026",
+   "lang": "zh",
+   "angle": "他們自己也套著",
+   "summary": "BTC 本月跌超 20%，ETF 净流出约 57.8 亿、最大单月；ETF 赎回和链上筹码结构不是一回事；问底部信号还是流动性没走完",
+   "reply": "ETF 這群人本身就套著\n推算平均成本 78,971，照 11/29 收盤帳面虧 24%，連 16 天在成本下面\n以前帳面虧最深是 6/30 的 26.4%，現在離那個深度差不到 3 個點",
+   "sources": "flows.etfcost 11/27（推算、不含 GBTC）：cost 78,971、gap_now −24.1、run 16、min_gap −26.4（2026-06-30）",
+   "note": "inbox 1005 表一 #15；他問底部還是沒走完，不給結論，給離 6 月那次多遠",
+   "style": "口語版",
+   "take": "離 6 月最深只差一點",
+   "n": 116,
+   "order": 15
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/chaofandie/status/2127215782778331646",
+   "id": "2127215782778331646",
+   "author": "chaofandie",
+   "name": "chaofandie",
+   "followers": 2477,
+   "posted": "Mon Nov 30 01:38:59 +0000 2026",
+   "lang": "zh",
+   "angle": "OI 沒有大降",
+   "summary": "btc 日报：周末波动变大上下插针；Coinbase 停止砸盘；空头平仓不少、OI 大幅下降推动昨晚上涨；只看 AI 板块、美债十年、原油",
+   "reply": "OI 大幅下降這點，換成顆數看沒有，11/29 七家交易所未平倉 32.8 萬顆，7 天反而多了 1.1%，30 天才少 3.2%\n昨晚那段漲，新開的多單佔得比回補的空單多",
+   "sources": "deriv.oi_hist 11/29（Coinalyze，七家）：btc 328,438、chg7 +1.1%、chg30 −3.2%",
+   "note": "inbox 1005 表一 #16；簡介導流放寬；不接三件宏觀",
+   "style": "口語版",
+   "take": "漲的是新多單",
+   "n": 117,
+   "order": 16
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/BtcEthtrader/status/2127222088956281023",
+   "id": "2127222088956281023",
+   "author": "BtcEthtrader",
+   "name": "BtcEthtrader",
+   "followers": 3722,
+   "posted": "Mon Nov 30 02:04:02 +0000 2026",
+   "lang": "zh",
+   "angle": "波動率也在縮",
+   "summary": "8h 级别去掉插针影线，BTC 波动收敛三角震荡，成交量一波波缩小",
+   "reply": "收斂在波動率上也看得到，7 天實際波動年化 24%，30 天那條是 46%，差不多砍半\n週末那幾根針看著嚇人，算進日線其實沒那麼大",
+   "sources": "price.vol 11/29：rv7 24.11、rv30 46.41、rv7_rv30 0.52",
+   "note": "inbox 1005 表一 #17；簡介導流放寬；不接三角往哪邊破",
+   "style": "口語版",
+   "take": "針大、波動小",
+   "n": 118,
+   "order": 17
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/qinglong357/status/2127218652865032257",
+   "id": "2127218652865032257",
+   "author": "qinglong357",
+   "name": "qinglong357",
+   "followers": 1702,
+   "posted": "Mon Nov 30 01:50:23 +0000 2026",
+   "lang": "zh",
+   "angle": "成交還沒跟上",
+   "summary": "早盘滑到 5.9 万下方后回到 60,019；回踩守住整数关口且现货成交跟上，反弹才有延续基础",
+   "reply": "現貨成交跟上這條，目前還沒看到，11/29 那根量是週六的 1.65 倍，可只有近 20 天平均的 87%\n等回踩那天量能衝過 20 天平均，才算你說的跟上",
+   "sources": "price.bar 11/29（Kraken）：l 58,200、vol_vs_prev 1.65、vol_vs_20dma 0.873",
+   "note": "inbox 1005 表一 #18；簡介導流放寬；不接 5.9 萬點位",
+   "style": "口語版",
+   "take": "量比平常少",
+   "n": 119,
+   "order": 18
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/chinaz1974/status/2127221575388897373",
+   "id": "2127221575388897373",
+   "author": "chinaz1974",
+   "name": "chinaz1974",
+   "followers": 1696,
+   "posted": "Mon Nov 30 02:02:00 +0000 2026",
+   "lang": "zh",
+   "angle": "換一把週線的尺",
+   "summary": "比特币历史上已完成的周线连续 8 连阴及以上只出现过 1 次，本周继续收阴后成为历史第 2 次",
+   "reply": "連陰數的是顏色，換成 50 週均線看，收盤已經連 4 週在線下，11/08 那週跌破的\n去年 11 月跌破那次，在線下待了 44 週",
+   "sources": "cycle.levels.w50 11/29：run 4、cross 2026-11-08、breaks 2025-11-16 weeks 44",
+   "note": "inbox 1005 表一 #19；簡介導流放寬；週線分數那個角度今天 Navigator 用過，改 50 週線",
+   "style": "口語版",
+   "take": "跌破才第 4 週",
+   "n": 120,
+   "order": 19
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/Conservative_Dh/status/2127188406211838336",
+   "id": "2127188406211838336",
+   "author": "Conservative_Dh",
+   "name": "Conservative_Dh",
+   "followers": 621,
+   "posted": "Sun Nov 29 23:50:11 +0000 2026",
+   "lang": "zh",
+   "angle": "鏈上也沒慌",
+   "summary": "马斯克只说「听过」RSA-2048 被破解，不是证实；没有公开分解或论文；BTC ETH 用 secp256k1；美股期货周日开盘没有恐慌缺口",
+   "reply": "期貨沒缺口，鏈上也沒人慌著認賠，週日的已實現虧損只有 2.9 億美元，11/20 那天是 28.4 億\n要是真出事，這個數字會先跳回 11/20 那種量級",
+   "sources": "日報 11/29（Bitview）：全網單日已實現虧損 2.9 億、11/20 為 28.4 億",
+   "note": "inbox 1005 表一 #20；繁中；簡介導流放寬；2.9 億今天第 4 次，之後換讀數",
+   "style": "口語版",
+   "take": "沒變成認賠",
+   "n": 121,
+   "order": 20
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/serlo123/status/2127222217608200413",
+   "id": "2127222217608200413",
+   "author": "serlo123",
+   "name": "serlo123",
+   "followers": 10056,
+   "posted": "Mon Nov 30 02:04:33 +0000 2026",
+   "lang": "zh",
+   "angle": "這位置在模型裡很少見",
+   "summary": "STH-RP 71,952；动态标准差通道 −1.5σ 60,761、−2σ 56,065；已跌破 −1.5σ，在 −1.5σ 至 −2σ 之间盘整",
+   "reply": "−2σ 那條 Daybreak 算在 56,076，跟你的 56,065 只差 11 美元，現在 z 值是 −1.59\n同一個模型看近 4 年，價格掉到 −1σ 以下的日子只有 8.5%",
+   "sources": "onchain.sth_bands 11/29（Bitview，4 年窗）：sth 71,952、z −1.59、band −2 56,076、below1_pct 8.5",
+   "note": "4c 固定名單；1 萬粉、曝光 577；同一個模型對數字，不接區間盤整",
+   "style": "口語版",
+   "take": "少見的位置",
+   "n": 122,
+   "order": 21
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/market_beggar/status/2127218441966993416",
+   "id": "2127218441966993416",
+   "author": "market_beggar",
+   "name": "market_beggar",
+   "followers": 21853,
+   "posted": "Mon Nov 30 01:49:33 +0000 2026",
+   "lang": "zh",
+   "angle": "上面那格的人",
+   "summary": "URPD：58~67K 堆积约 322 万枚已具筑底基础；75~85K 329 万枚，三周减少 86 万枚，仍是最大堆积区、有引力；58~67K 换手可能完成周期性筑底",
+   "reply": "75~85K 吐了 86 萬枚，最上面那格還是最重，84–86K 到 11/28 還壓著 99.6 萬枚，58–60K 這格才 50.8 萬\n那一格的人照 11/29 收盤，帳面虧將近 30%",
+   "sources": "chips.urpd 11/28：84–86K 995,556、58–60K 507,589；59,954÷85,000 −29.5%",
+   "note": "4c 固定名單；2.2 萬粉、曝光 2,338、繁中；接他的引力：上面那格的人；不接築底結論；不配圖：他自己附了 URPD",
+   "style": "口語版",
+   "take": "引力也是解套壓力",
+   "n": 123,
+   "order": 22
+  },
+  {
+   "status": "send",
+   "url": "https://x.com/paulxue1979/status/2127220779075133761",
+   "id": "2127220779075133761",
+   "author": "paulxue1979",
+   "name": "paulxue1979",
+   "followers": 4769,
+   "posted": "Mon Nov 30 01:58:50 +0000 2026",
+   "lang": "zh",
+   "angle": "回答他分不出來的那件事",
+   "summary": "长文：美股反弹 BTC 还在等买盘；ETF 四个交易日流出 16.43 亿；难以分辨涨幅来自现货买盘还是空头平仓；看月末调仓、利率、新渠道",
+   "reply": "你分不出來的那件事，拉到 7 天比較清楚，三家大所永續淨主動買約 1 萬顆，現貨同期淨賣 2,973 顆\n這週的反彈幾乎是合約扛的，現貨那條轉成淨買之前，「更高價位有人接」還看不到",
+   "sources": "deriv.taker 11/29（Coinalyze）：perp d7 +10,028、spot d7 −2,973（Binance、Coinbase、Bybit）",
+   "note": "4c 固定名單；今天第 1 則；接他第二段「現貨買盤還是空頭平倉」",
+   "style": "口語版",
+   "take": "合約扛的",
+   "n": 124,
+   "order": 23
+  },
+  {
+   "status": "send",
+   "kind": "followup",
+   "url": "https://x.com/huangmi12916508/status/2127220467564171761",
+   "id": "2127220467564171761",
+   "author": "huangmi12916508",
+   "name": "huangmi12916508",
+   "followers": 4634,
+   "posted": "Mon Nov 30 01:57:35 +0000 2026",
+   "lang": "zh",
+   "angle": "回他兩個問題",
+   "summary": "那就清楚了，免费的都有水分、准的又要钱。正文那 153 万，要么删掉具体数改说「一大堆套在60到64」，要么标一句免费口径仅供参考。你自己平时看 URPD 是凑合看，还是有啥免费办法粗粗剔一下？",
+   "reply": "改成區間比較穩，具體顆數最容易被挑\nURPD 我看形狀不看顆數，交易所轉帳會把現價附近那幾格灌大，那幾格打個折看，離現價遠的比較可信",
+   "sources": "URPD 免費口徑含交易所內部轉帳，近現價格子偏大",
+   "note": "接話；他原創底下第 5 輪，他問問題",
+   "style": "口語版",
+   "take": "看形狀不看顆數",
+   "n": 125,
+   "order": 24
+  },
+  {
+   "status": "send",
+   "kind": "followup",
+   "url": "https://x.com/huangmi12916508/status/2127228543428092118",
+   "id": "2127228543428092118",
+   "author": "huangmi12916508",
+   "name": "huangmi12916508",
+   "followers": 4634,
+   "posted": "Mon Nov 30 02:29:41 +0000 2026",
+   "lang": "zh",
+   "angle": "答哪家",
+   "summary": "获利供给 44.2% 跟卡在半坡一个意思；5万3.2 是全市场平均成本；CoinMetrics 52,974 是 Realized Price 吧？你平时盯哪家的这条线？",
+   "reply": "同一把尺沒錯，Daybreak 上那條就是 CoinMetrics 的已實現價格，11/29 在 52,969\n差兩百多塊就是取數日子不一樣",
+   "sources": "cycle.levels rp 52,969（CoinMetrics，11/29）",
+   "note": "接話；回我們 #74，他問用哪家",
+   "style": "口語版",
+   "take": "同一把尺",
+   "n": 126,
+   "order": 25
+  },
+  {
+   "status": "send",
+   "kind": "followup",
+   "url": "https://x.com/xiaoguodunzhou/status/2127226108416569763",
+   "id": "2127226108416569763",
+   "author": "xiaoguodunzhou",
+   "name": "xiaoguodunzhou",
+   "followers": 2308,
+   "posted": "Mon Nov 30 02:20:00 +0000 2026",
+   "lang": "zh",
+   "angle": "順著熬",
+   "summary": "套牢的多，割肉的少，还得熬。",
+   "reply": "熬也是有人邊熬邊買，1 到 10 顆那層到 11/28 已經連 31 天在加",
+   "sources": "小戶 1–10 顆層 11/28 連 31 天增加（同 #72 讀數）",
+   "note": "接話；他原創底下第 2 輪；短接",
+   "style": "口語版",
+   "take": "小戶在買",
+   "n": 127,
+   "order": 26
+  },
+  {
+   "status": "send",
+   "kind": "followup",
+   "url": "https://x.com/Yi888C/status/2127227228618686849",
+   "id": "2127227228618686849",
+   "author": "Yi888C",
+   "name": "Yi888C",
+   "followers": 16686,
+   "posted": "Mon Nov 30 02:24:27 +0000 2026",
+   "lang": "zh",
+   "angle": "順著他看大戶",
+   "summary": "散户全线做多、头部大户反手压空；大户空单一天缩了 1,730 颗算是好兆头，继续盯什么时候彻底翻多",
+   "reply": "縮了 1,730 顆，前 2,000 大戶的空單還是比多單多 2,000 顆上下，離翻多還有一段",
+   "sources": "deriv.hl_whales（Hyperliquid 前 2,000）：空 9,832、多 7,823（同 #61）",
+   "note": "接話；Daodao_chain 帖底下，他第 1 輪接我們",
+   "style": "口語版",
+   "take": "還有一段",
+   "n": 128,
+   "order": 27
+  },
+  {
+   "status": "skip",
+   "kind": "followup",
+   "url": "https://x.com/DoggieKing_eth/status/2127217928785563899",
+   "id": "2127217928785563899",
+   "author": "DoggieKing_eth",
+   "name": "DoggieKing_eth",
+   "followers": 1437,
+   "posted": "Mon Nov 30 01:47:30 +0000 2026",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "感谢分享",
+   "reply": "",
+   "sources": "",
+   "note": "按讚就好：純道謝",
+   "n": 129,
+   "order": 28
+  },
+  {
+   "status": "skip",
+   "kind": "followup",
+   "url": "https://x.com/qilinxiongdi/status/2127218900597428255",
+   "id": "2127218900597428255",
+   "author": "qilinxiongdi",
+   "name": "qilinxiongdi",
+   "followers": 388,
+   "posted": "Mon Nov 30 01:51:22 +0000 2026",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "是的，现在是重要的两个指标之一了，另一个就是mstr！",
+   "reply": "",
+   "sources": "",
+   "note": "按讚就好：別人貼文底下第 3 輪、沒問問題",
+   "n": 130,
+   "order": 29
+  },
+  {
+   "status": "skip",
+   "kind": "followup",
+   "url": "https://x.com/Tomson667799/status/2127226153656283256",
+   "id": "2127226153656283256",
+   "author": "Tomson667799",
+   "name": "Tomson667799",
+   "followers": 8810,
+   "posted": "Mon Nov 30 02:20:11 +0000 2026",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "对的对的",
+   "reply": "",
+   "sources": "",
+   "note": "按讚就好：純附和",
+   "n": 131,
+   "order": 30
+  },
+  {
+   "status": "skip",
+   "kind": "followup",
+   "url": "https://x.com/GPPY666/status/2127227378011390062",
+   "id": "2127227378011390062",
+   "author": "GPPY666",
+   "name": "GPPY666",
+   "followers": 1239,
+   "posted": "Mon Nov 30 02:25:03 +0000 2026",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "对，两边放一起看才知道是小水管还是新管道，这个角度挺好。",
+   "reply": "",
+   "sources": "",
+   "note": "按讚就好：第 4 輪、沒問問題",
+   "n": 132,
+   "order": 31
+  },
+  {
+   "status": "send",
    "url": "https://x.com/hellosuoha/status/2127192235762725072",
    "id": "2127192235762725072",
    "author": "hellosuoha",
@@ -20,7 +609,7 @@
    "style": "口語版",
    "take": "上下掃是永續在推，現貨沒跟",
    "n": 49,
-   "order": 1
+   "order": 32
   },
   {
    "status": "optional",
@@ -45,7 +634,7 @@
     "title": "和前幾輪比：頂部之後"
    },
    "n": 50,
-   "order": 2
+   "order": 33
   },
   {
    "status": "send",
@@ -64,7 +653,7 @@
    "style": "口語版",
    "take": "派發是前面那段，這週這層在接",
    "n": 51,
-   "order": 3
+   "order": 34
   },
   {
    "status": "send",
@@ -83,7 +672,7 @@
    "style": "口語版",
    "take": "他在逆著賺錢的那批大戶坐",
    "n": 52,
-   "order": 4
+   "order": 35
   },
   {
    "status": "send",
@@ -102,7 +691,7 @@
    "style": "口語版",
    "take": "針收走的是槓桿，不是新買家的籌碼",
    "n": 53,
-   "order": 5
+   "order": 36
   },
   {
    "status": "send",
@@ -129,7 +718,7 @@
    "mode": "quote",
    "kind": "reply",
    "n": 54,
-   "order": 6,
+   "order": 37,
    "quote": "On-chain, the same idea is realized price, now about $53K\nThe recent low held about 10% above it\nEvery prior bear bottom traded below that line before it was done\n\n#Bitcoin #BTC #onchain"
   },
   {
@@ -149,7 +738,7 @@
    "style": "口語版",
    "take": "關機價看機型，舊機已經在關",
    "n": 55,
-   "order": 7
+   "order": 38
   },
   {
    "status": "send",
@@ -168,7 +757,7 @@
    "style": "口語版",
    "take": "撤回是口頭的，線還沒破",
    "n": 56,
-   "order": 8
+   "order": 39
   },
   {
    "status": "send",
@@ -187,7 +776,7 @@
    "style": "口語版",
    "take": "被賣的是股，少掉的是買幣的人",
    "n": 57,
-   "order": 9
+   "order": 40
   },
   {
    "status": "send",
@@ -206,7 +795,7 @@
    "style": "口語版",
    "take": "K 線連陰不等於週線翻空",
    "n": 58,
-   "order": 10
+   "order": 41
   },
   {
    "status": "send",
@@ -225,7 +814,7 @@
    "style": "口語版",
    "take": "紀錄是真的，兩家口徑都確認",
    "n": 59,
-   "order": 11
+   "order": 42
   },
   {
    "status": "send",
@@ -244,7 +833,7 @@
    "style": "口語版",
    "take": "這一刀砍在股票，幣這邊看融資",
    "n": 60,
-   "order": 12
+   "order": 43
   },
   {
    "status": "send",
@@ -263,7 +852,7 @@
    "style": "口語版",
    "take": "車上擠的是散戶，大帳戶在另一邊",
    "n": 61,
-   "order": 13
+   "order": 44
   },
   {
    "status": "send",
@@ -282,7 +871,7 @@
    "style": "口語版",
    "take": "美股回暖沒帶來美國買盤",
    "n": 62,
-   "order": 14
+   "order": 45
   },
   {
    "status": "send",
@@ -301,7 +890,7 @@
    "style": "口語版",
    "take": "換一把尺，現在剛好卡在成本上",
    "n": 63,
-   "order": 15
+   "order": 46
   },
   {
    "status": "send",
@@ -320,7 +909,7 @@
    "style": "口語版",
    "take": "8% 比歷史機率還低",
    "n": 64,
-   "order": 16
+   "order": 47
   },
   {
    "status": "send",
@@ -339,7 +928,7 @@
    "style": "口語版",
    "take": "不是分家，是只跟跌",
    "n": 65,
-   "order": 17
+   "order": 48
   },
   {
    "status": "send",
@@ -358,7 +947,7 @@
    "style": "口語版",
    "take": "鏈上沒看到恐慌",
    "n": 66,
-   "order": 18
+   "order": 49
   },
   {
    "status": "send",
@@ -377,7 +966,7 @@
    "style": "口語版",
    "take": "ETF 那批人套著在退",
    "n": 67,
-   "order": 19
+   "order": 50
   },
   {
    "status": "send",
@@ -396,7 +985,7 @@
    "style": "口語版",
    "take": "老幣沒在跑",
    "n": 68,
-   "order": 20
+   "order": 51
   },
   {
    "status": "send",
@@ -415,7 +1004,7 @@
    "style": "口語版",
    "take": "沒分家，只是跟不上",
    "n": 69,
-   "order": 21
+   "order": 52
   },
   {
    "status": "send",
@@ -434,7 +1023,7 @@
    "style": "口語版",
    "take": "兩條成本線他都抓對了",
    "n": 70,
-   "order": 22
+   "order": 53
   },
   {
    "status": "send",
@@ -453,7 +1042,7 @@
    "style": "口語版",
    "take": "它補不上 ETF 的洞",
    "n": 71,
-   "order": 23
+   "order": 54
   },
   {
    "status": "send",
@@ -472,7 +1061,7 @@
    "style": "口語版",
    "take": "同意盯資金，現貨還在賣",
    "n": 72,
-   "order": 24
+   "order": 55
   },
   {
    "status": "send",
@@ -491,7 +1080,7 @@
    "style": "口語版",
    "take": "轉正一天不夠",
    "n": 73,
-   "order": 25
+   "order": 56
   },
   {
    "status": "send",
@@ -510,7 +1099,7 @@
    "style": "口語版",
    "take": "套的人多，但還沒投降",
    "n": 74,
-   "order": 26
+   "order": 57
   },
   {
    "status": "send",
@@ -529,7 +1118,7 @@
    "style": "口語版",
    "take": "套的多、賣的少",
    "n": 75,
-   "order": 27
+   "order": 58
   },
   {
    "status": "send",
@@ -548,7 +1137,7 @@
    "style": "口語版",
    "take": "同感",
    "n": 76,
-   "order": 28
+   "order": 59
   },
   {
    "status": "send",
@@ -567,7 +1156,7 @@
    "style": "口語版",
    "take": "多單沒洗掉",
    "n": 77,
-   "order": 29
+   "order": 60
   },
   {
    "status": "send",
@@ -586,7 +1175,7 @@
    "style": "口語版",
    "take": "飛輪已經在慢下來",
    "n": 78,
-   "order": 30
+   "order": 61
   },
   {
    "status": "send",
@@ -605,7 +1194,7 @@
    "style": "口語版",
    "take": "場內美元也在流出",
    "n": 79,
-   "order": 31
+   "order": 62
   },
   {
    "status": "send",
@@ -624,7 +1213,7 @@
    "style": "口語版",
    "take": "情緒是反向，但不快",
    "n": 80,
-   "order": 32
+   "order": 63
   },
   {
    "status": "send",
@@ -643,7 +1232,7 @@
    "style": "口語版",
    "take": "升息已經被定價",
    "n": 81,
-   "order": 33
+   "order": 64
   },
   {
    "status": "send",
@@ -662,7 +1251,7 @@
    "style": "口語版",
    "take": "被迫賣幣的前提不存在",
    "n": 82,
-   "order": 34
+   "order": 65
   },
   {
    "status": "send",
@@ -681,7 +1270,7 @@
    "style": "口語版",
    "take": "冷度像 2022，跌幅不像",
    "n": 83,
-   "order": 35
+   "order": 66
   },
   {
    "status": "send",
@@ -700,7 +1289,7 @@
    "style": "口語版",
    "take": "多單沒洗掉，又補回來",
    "n": 84,
-   "order": 36
+   "order": 67
   },
   {
    "status": "send",
@@ -719,7 +1308,7 @@
    "style": "口語版",
    "take": "大家已經在買保險",
    "n": 85,
-   "order": 37
+   "order": 68
   },
   {
    "status": "send",
@@ -738,7 +1327,7 @@
    "style": "口語版",
    "take": "這個狀態以前多半偏弱",
    "n": 86,
-   "order": 38
+   "order": 69
   },
   {
    "status": "send",
@@ -757,7 +1346,7 @@
    "style": "口語版",
    "take": "現在還在第一段",
    "n": 87,
-   "order": 39
+   "order": 70
   },
   {
    "status": "send",
@@ -776,7 +1365,7 @@
    "style": "口語版",
    "take": "礦工在關機",
    "n": 88,
-   "order": 40
+   "order": 71
   },
   {
    "status": "send",
@@ -795,7 +1384,7 @@
    "style": "口語版",
    "take": "12 月歷史上偏弱",
    "n": 89,
-   "order": 41
+   "order": 72
   },
   {
    "status": "send",
@@ -814,7 +1403,7 @@
    "style": "口語版",
    "take": "這種盤 40 倍活不了",
    "n": 90,
-   "order": 42
+   "order": 73
   },
   {
    "status": "send",
@@ -833,7 +1422,7 @@
    "style": "口語版",
    "take": "量還不夠確認",
    "n": 91,
-   "order": 43
+   "order": 74
   },
   {
    "status": "send",
@@ -852,7 +1441,7 @@
    "style": "口語版",
    "take": "被點名的另一家套更深",
    "n": 92,
-   "order": 44
+   "order": 75
   },
   {
    "status": "send",
@@ -871,7 +1460,7 @@
    "style": "口語版",
    "take": "出清已經開始",
    "n": 93,
-   "order": 45
+   "order": 76
   },
   {
    "status": "send",
@@ -890,7 +1479,7 @@
    "style": "口語版",
    "take": "現實是反過來",
    "n": 94,
-   "order": 46
+   "order": 77
   },
   {
    "status": "send",
@@ -909,7 +1498,7 @@
    "style": "口語版",
    "take": "鏈上對不上這條消息",
    "n": 95,
-   "order": 47
+   "order": 78
   },
   {
    "status": "send",
@@ -928,7 +1517,7 @@
    "style": "口語版",
    "take": "傳言沒證實",
    "n": 96,
-   "order": 48
+   "order": 79
   },
   {
    "status": "send",
@@ -947,7 +1536,7 @@
    "style": "口語版",
    "take": "沒走散，只是只跟跌",
    "n": 97,
-   "order": 49
+   "order": 80
   },
   {
    "status": "send",
@@ -966,7 +1555,7 @@
    "note": "接話；他問問題",
    "style": "口語版",
    "n": 98,
-   "order": 50
+   "order": 81
   },
   {
    "status": "send",
@@ -985,7 +1574,7 @@
    "note": "接話；他問問題；一行短接",
    "style": "口語版",
    "n": 99,
-   "order": 51
+   "order": 82
   },
   {
    "status": "skip",
@@ -1003,7 +1592,7 @@
    "sources": "",
    "note": "按讚就好：第四輪、沒問問題，後半是他自己的操作計畫",
    "n": 100,
-   "order": 52
+   "order": 83
   },
   {
    "status": "skip",
@@ -1021,7 +1610,7 @@
    "sources": "",
    "note": "按讚就好：純附和",
    "n": 101,
-   "order": 53
+   "order": 84
   },
   {
    "n": 47,
@@ -1040,7 +1629,7 @@
    "sources": "site-new hnupl：固定扣 +0.05、不扣 +0.19（11/27）",
    "note": "11/30 補漏（第一版合併時漏寫）；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 54
+   "order": 85
   },
   {
    "n": 48,
@@ -1058,7 +1647,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：他的帖子底下第三輪、沒問問題（「沒有新資金接盤」同意我們上一則）",
-   "order": 55
+   "order": 86
   },
   {
    "n": 45,
@@ -1077,7 +1666,7 @@
    "sources": "etfcost、etf20（Yi888C）；hnupl（mcf0310）",
    "note": "11/30 使用者點名要回；原本因第三輪、沒問問題標按讚；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 56
+   "order": 87
   },
   {
    "n": 46,
@@ -1096,7 +1685,7 @@
    "sources": "etfcost、etf20（Yi888C）；hnupl（mcf0310）",
    "note": "11/30 使用者點名要回；原本因第三輪、沒問問題標按讚；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 57
+   "order": 88
   },
   {
    "n": 16,
@@ -1115,7 +1704,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 58
+   "order": 89
   },
   {
    "n": 17,
@@ -1134,7 +1723,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 59
+   "order": 90
   },
   {
    "n": 18,
@@ -1153,7 +1742,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 60
+   "order": 91
   },
   {
    "n": 19,
@@ -1172,7 +1761,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 61
+   "order": 92
   },
   {
    "n": 20,
@@ -1191,7 +1780,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 62
+   "order": 93
   },
   {
    "n": 21,
@@ -1210,7 +1799,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 63
+   "order": 94
   },
   {
    "n": 22,
@@ -1229,7 +1818,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 64
+   "order": 95
   },
   {
    "n": 23,
@@ -1248,7 +1837,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 65
+   "order": 96
   },
   {
    "n": 24,
@@ -1267,7 +1856,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 66
+   "order": 97
   },
   {
    "n": 25,
@@ -1286,7 +1875,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 67
+   "order": 98
   },
   {
    "n": 26,
@@ -1305,7 +1894,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 68
+   "order": 99
   },
   {
    "n": 27,
@@ -1324,7 +1913,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 69
+   "order": 100
   },
   {
    "n": 28,
@@ -1343,7 +1932,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 70
+   "order": 101
   },
   {
    "n": 29,
@@ -1362,7 +1951,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 71
+   "order": 102
   },
   {
    "n": 30,
@@ -1381,7 +1970,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 72
+   "order": 103
   },
   {
    "n": 31,
@@ -1400,7 +1989,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 73
+   "order": 104
   },
   {
    "n": 32,
@@ -1419,7 +2008,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 74
+   "order": 105
   },
   {
    "n": 33,
@@ -1438,7 +2027,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 75
+   "order": 106
   },
   {
    "n": 34,
@@ -1457,7 +2046,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 76
+   "order": 107
   },
   {
    "n": 35,
@@ -1476,7 +2065,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 77
+   "order": 108
   },
   {
    "n": 36,
@@ -1495,7 +2084,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 78
+   "order": 109
   },
   {
    "n": 37,
@@ -1513,7 +2102,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「哈啊哈，这样啊」",
-   "order": 79
+   "order": 110
   },
   {
    "n": 38,
@@ -1531,7 +2120,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「哦，这样得啊」",
-   "order": 80
+   "order": 111
   },
   {
    "n": 39,
@@ -1549,7 +2138,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「这种已经剔除了」，下一則同一人有內容的另回",
-   "order": 81
+   "order": 112
   },
   {
    "n": 40,
@@ -1567,7 +2156,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「嗯嗯」",
-   "order": 82
+   "order": 113
   },
   {
    "n": 41,
@@ -1585,7 +2174,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「是啊」",
-   "order": 83
+   "order": 114
   },
   {
    "n": 42,
@@ -1603,7 +2192,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「对啊」",
-   "order": 84
+   "order": 115
   },
   {
    "n": 43,
@@ -1621,7 +2210,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：😂",
-   "order": 85
+   "order": 116
   },
   {
    "n": 44,
@@ -1639,7 +2228,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「原来如此」",
-   "order": 86
+   "order": 117
   },
   {
    "n": 1,
@@ -1657,7 +2246,7 @@
    "sources": "deriv.taker 11/29：spot d7 −2,973、cb d7 −4,807（pct 0）、perp d7 +10,028",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 87,
+   "order": 118,
    "take": "反彈靠永續撐，現貨還在賣"
   },
   {
@@ -1676,7 +2265,7 @@
    "sources": "price.bar 11/29：range_pct 4.61、close_pos_pct 64.2、vol_vs_20dma 0.873",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 88,
+   "order": 119,
    "take": "週末量縮，掃出去的那一刺要等量回來驗"
   },
   {
@@ -1695,7 +2284,7 @@
    "sources": "price.bar 11/29 range 4.61%；flows.etf 11/17–11/27 連 8 個交易日淨流出",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 89,
+   "order": 120,
    "take": "晴不晴看 ETF 停不停流"
   },
   {
@@ -1714,7 +2303,7 @@
    "sources": "2018/12 低點 3,200 對 19,700（−84%）、2022/11 15,500 對 69,000（−77%）；11/29 收盤 59,954 對 126,272（−52.5%）",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 90,
+   "order": 121,
    "take": "日期像，深度不像"
   },
   {
@@ -1734,7 +2323,7 @@
    "sources": "onchain.dd；price.vol rv30 46.41、rv30_pct1y 74.8（11/29）",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 91
+   "order": 122
   },
   {
    "n": 6,
@@ -1753,7 +2342,7 @@
    "sources": "flows.rc_liq：chg30 −1.93%、state_run_days 16",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 92
+   "order": 123
   },
   {
    "n": 7,
@@ -1772,7 +2361,7 @@
    "sources": "onchain.rloss：11/20 峰 2,843M、11/28 434M；flows.etf 連 8 個交易日",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 93
+   "order": 124
   },
   {
    "n": 8,
@@ -1791,7 +2380,7 @@
    "sources": "next-sell lthpeak 卡：11/24 高峰的 68%、高峰 46% 套著",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 94
+   "order": 125
   },
   {
    "n": 9,
@@ -1810,7 +2399,7 @@
    "sources": "price.monthly：base 77,437、11/29 收 59,954（−22.6%）；2018 −36.99%；11 月收跌年 12 月 5/5 收跌",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 95
+   "order": 126
   },
   {
    "n": 10,
@@ -1829,7 +2418,7 @@
    "sources": "price.swing：end_level 67,627、close 59,954、ext 58,806",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖；11/30 照 Gemini 審稿改（確實／是真的開頭、幾成、老手、網站→Daybreak、行數、讀數次數）",
    "style": "口語版",
-   "order": 96
+   "order": 127
   },
   {
    "n": 11,
@@ -1847,7 +2436,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：11/27 的舊留言，昨天已列按讚",
-   "order": 97
+   "order": 128
   },
   {
    "n": 12,
@@ -1865,7 +2454,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「持續關注」",
-   "order": 98
+   "order": 129
   }
  ]
 }
