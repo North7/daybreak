@@ -408,13 +408,13 @@ def tone_notes(items):
     if len(ang) > max(3, n * 3 // 10): out.append(f'角度寫成「同意／補／順著」{len(ang)} 則：{ang[:15]}…，角度寫態度（吐槽、心涼、好笑、哪點講對、想知道他什麼），不要每則都補一層數據')
     dodge = [it['n'] for it in R if re.search(r'不替人答|不猜|不答|兩種讀法都', it['reply'])]
     if len(dodge) > 2: out.append(f'「不替人答／不猜」{len(dodge)} 則：{dodge}，方向題可以給一句帶感受的看法（這位置誰都不敢喊），不給價位和買賣就好''')
-    dec = [it['n'] for it in R if DECIMAL.search(it['reply'])]
+    dec = [it['n'] for it in R if DECIMAL.search(re.sub(r'\d+\.\d\s?萬', '', it['reply']))]   # 「7.2 萬」這種價位不算小數
     if len(dec) > max(2, n // 10): out.append(f'帶小數的回覆 {len(dec)} 則：{dec[:15]}，不寫小數，用約數（「快 10 萬顆」「約 20%」）（RULES.md 3-4）')
     # 2026-11-08 使用者：回覆要有深度、嚴謹、有態度、有觀點。「短回覆約三分之一」只看接話；回別人原創太短的另外列出來。
     F = [it['reply'] for it in R if it.get('kind') == 'followup']
     # 2026-11-29：「接話短回覆四分之一」提醒拿掉（使用者選 Grok：本文至少 45 字）
     # 2026-11-09 使用者：「回覆更是這樣，多說觀點和結論，數據少量支持就行，不然很像數據機器人」。日期（11/06、2025/10）、年份、網址、「200 日均線」「30 天」這種名稱不算數字。
-    NUM = re.compile(r'(?<![\d/.])(?!(?:19|20)\d\d(?![\d,]))\d[\d,]*(?:\.\d+)?(?![\d/])(?!-day|-week| ?(?:日|週)均線| ?天)')   # 年份、200 日均線、30 天這種名稱不算
+    NUM = re.compile(r'(?<![\d/.])(?!(?:19|20)\d\d(?![\d,]))\d[\d,]*(?:\.\d+)?(?![\d/])(?!-day|-week| ?(?:日|週)均線| ?天| ?月| ?條| ?則| ?輪| ?年)')   # 年份、200 日均線、30 天、6 月、第 5 條這種名稱不算
     many = [it['n'] for it in R if len(NUM.findall(re.sub(r'https?://\S+', '', it['reply']))) > 2]
     if many: out.append(f'數字超過 2 個：{many[:20]}，一則最多 2 個、大部分 1 個（RULES.md 3-4）')
     # 2026-11-20 使用者：「現在的回覆好像又幾乎沒有數據了，走到另一個灌水的極端」「按照 10% 的比例調整」。沒數字的中文回覆 11/19 是 55%。
