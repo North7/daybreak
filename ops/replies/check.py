@@ -457,10 +457,12 @@ def tone_notes(items):
            and (it.get('author') or '').lower() not in free]
     # 2026-11-27 使用者：「大帳號不設限」，取消「3 萬粉以上一天 1–2 則」的提醒（1 小時內、一律配圖照舊）
     noimg = [it['n'] for it in big if not it.get('image')]
-    # 2026-11-29 使用者選 Grok：扣掉對方貼文曝光後附圖沒有加分，「3 萬粉以上一律配圖」「1 萬–3 萬粉能配就配」的提醒拿掉，配不配看內容
+    # 2026-11-30 使用者：「恢復 1 萬粉以上配圖」（11/29 晚照 Grok 拿掉之後，11/30 早上 76 則回原創只配 2 張，連十幾萬粉的大帳號都沒配）
+    if noimg: out.append(f'3 萬粉以上的回覆沒配圖：{noimg}，曝光型一律配網站圖（真的沒有就在 note 寫原因）')
     # 2026-11-13 使用者同意：配圖門檻從 3 萬粉降到 1 萬粉（依據見私人倉庫 ops/replies/README.md）
     mid = [it['n'] for it in live if it.get('kind') != 'followup' and it.get('mode') != 'quote' and 10000 <= (it.get('followers') or 0) < 30000
            and not it.get('image') and '不配圖' not in (it.get('note') or '')]
+    if mid: out.append(f'1 萬–3 萬粉的回覆沒配圖：{mid}，能配就配；同一張圖今天用過也可以再用，真的沒有同向的圖才在 note 寫「不配圖：原因」（11/30 使用者恢復）')
 
     if any(it.get('image') for it in items):
         many = {k: v for k, v in IMG_USE.items() if len(v) > 3}
