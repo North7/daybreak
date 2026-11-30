@@ -1126,7 +1126,7 @@
   },
   {
    "n": 160,
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/UncleBiaoLabs/status/2127247612525060259",
    "id": "2127247612525060259",
@@ -1135,16 +1135,17 @@
    "followers": 2184,
    "posted": "Mon Nov 30 03:45:27 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "@songpu717 连着 31 天净增这个挺硬的，还跟价格负相关，说明这批人就是跌了才买、涨了不追。筹码这么拿着，底就是一点点垫起来的",
-   "reply": "",
+   "reply": "底就是這樣一點點墊的，1 到 10 顆這層 30 天多了 1.8 萬顆，一天差不多 600 顆在接",
    "sources": "",
-   "note": "按讚就好：同意我們上一則、沒問問題",
-   "order": 52
+   "note": "按讚就好：同意我們上一則、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
+   "order": 52,
+   "style": "口語版"
   },
   {
    "n": 161,
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/XueCheng1041604/status/2127243291641151966",
    "id": "2127243291641151966",
@@ -1153,16 +1154,17 @@
    "followers": 1383,
    "posted": "Mon Nov 30 03:28:17 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "@songpu717 @Wuming_Mr_ 68% 这个读数是关键——量出来了，但没到前三轮那种投降规模。现在更像磨：装死的人在慢慢死心，还没到集体认赔那一步。",
-   "reply": "",
+   "reply": "磨的時候怕的是有人等不及\n認賠量要是又衝回 11/24 那種高度，才是集體認賠那一步",
    "sources": "",
-   "note": "按讚就好：同意我們上一則（同一人另回了兩則）",
-   "order": 53
+   "note": "按讚就好：同意我們上一則（同一人另回了兩則）；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
+   "order": 53,
+   "style": "口語版"
   },
   {
    "n": 162,
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/ColdWaterDai/status/2127221648415948952",
    "id": "2127221648415948952",
@@ -1171,12 +1173,13 @@
    "followers": 7065,
    "posted": "Mon Nov 30 02:02:17 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "@songpu717 @theotangyu 方向还是绑着的，30天相关系数0.73不算低，问题出在幅度不对称：涨的日子只跟75.7%，跌的日子却跌116.9%，弹性全用在下行上了。这说明BTC现在不是不跟纳指，是跟跌不跟涨，弱势里当放大器",
-   "reply": "",
+   "reply": "漲的日子跟滿 100% 那天值得記一下\n這種跟跌不跟漲的狀態，以前出現過的 26 次裡，60 天後收得更高的只有 11 次",
    "sources": "",
-   "note": "按讚就好：把我們的讀數重講一遍、沒問問題",
-   "order": 54
+   "note": "按讚就好：把我們的讀數重講一遍、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
+   "order": 54,
+   "style": "口語版"
   },
   {
    "n": 163,
@@ -1452,7 +1455,7 @@
    "order": 67
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/xuri1717/status/2127229740436361257",
    "id": "2127229740436361257",
@@ -1461,16 +1464,17 @@
    "followers": 2140,
    "posted": "Mon Nov 30 02:34:26 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "你引的這段我認同：與其追著問會不會再跌，不如先想自己最多能承受跌到哪…",
-   "reply": "",
+   "reply": "活下來比抄對重要，這輪 11 月一個月就跌了快 23%\n先把最壞那一段想清楚的人，手才穩得住",
    "sources": "",
-   "note": "按讚就好：TechFlowPost 帖子底下第 3 輪、沒問問題、心態話",
+   "note": "按讚就好：TechFlowPost 帖子底下第 3 輪、沒問問題、心態話；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 145,
-   "order": 68
+   "order": 68,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/xuri1717/status/2127230140145127501",
    "id": "2127230140145127501",
@@ -1479,16 +1483,17 @@
    "followers": 2140,
    "posted": "Mon Nov 30 02:36:02 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "這篇的增量在框架不在結論…資金面還沒亮",
-   "reply": "",
+   "reply": "三層裡資金那層最慢，ETF 還連 8 個交易日在流\n槓桿那層反而先修了一半，最近 7 天被清掉的多空已經差不多",
    "sources": "",
-   "note": "按讚就好：他原帖底下第 4 輪、沒問問題",
+   "note": "按讚就好：他原帖底下第 4 輪、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 146,
-   "order": 69
+   "order": 69,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/787887kyotokyo/status/2127231105501934057",
    "id": "2127231105501934057",
@@ -1497,13 +1502,14 @@
    "followers": 747,
    "posted": "Mon Nov 30 02:39:52 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "大批關機後，就是購買價",
-   "reply": "",
+   "reply": "關機潮多半落在難度下調前後，12/12 預估會降約 11%，那時才看得出到底關了多少",
    "sources": "",
-   "note": "按讚就好：買賣觀點",
+   "note": "按讚就好：買賣觀點；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 147,
-   "order": 70
+   "order": 70,
+   "style": "口語版"
   },
   {
    "status": "send",
@@ -1525,7 +1531,7 @@
    "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/MuyeCrypto/status/2127234473154781196",
    "id": "2127234473154781196",
@@ -1533,17 +1539,18 @@
    "name": "MuyeCrypto",
    "followers": 934,
    "posted": "Mon Nov 30 02:53:15 +0000 2026",
-   "lang": "en",
-   "angle": "按讚就好",
+   "lang": "zh",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "12萬顆這個數字傳得滿天飛，你重對同期地址分層這個動作很關鍵",
-   "reply": "",
+   "reply": "總量最會騙人，同一層含不含交易所，方向能直接相反\n+4.3% 和 −0.5% 就是這樣來的",
    "sources": "",
-   "note": "按讚就好：稱讚、重述原文",
+   "note": "按讚就好：稱讚、重述原文；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 149,
-   "order": 72
+   "order": 72,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/MuyeCrypto/status/2127234543312896329",
    "id": "2127234543312896329",
@@ -1552,16 +1559,17 @@
    "followers": 934,
    "posted": "Mon Nov 30 02:53:31 +0000 2026",
    "lang": "en",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "That $53K realized price line is the one to watch then…",
-   "reply": "",
+   "reply": "2018 and 2022 both closed below it before the turn\nThis time the low has stayed about 10% above, so either the bottom is shallower or that test is still ahead",
    "sources": "",
-   "note": "按讚就好：重述原文",
+   "note": "按讚就好：重述原文；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 150,
-   "order": 73
+   "order": 73,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/MuyeCrypto/status/2127234615052259366",
    "id": "2127234615052259366",
@@ -1570,16 +1578,17 @@
    "followers": 934,
    "posted": "Mon Nov 30 02:53:48 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "永續接住但現貨沒跟上，這個對照很扎心",
-   "reply": "",
+   "reply": "11/21 那次 8 天現貨都沒跟，這次要看今晚美股開盤後，Coinbase 那邊有沒有轉成淨買",
    "sources": "",
-   "note": "按讚就好：重述原文",
+   "note": "按讚就好：重述原文；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 151,
-   "order": 74
+   "order": 74,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/MuyeCrypto/status/2127234713756762564",
    "id": "2127234713756762564",
@@ -1587,17 +1596,18 @@
    "name": "MuyeCrypto",
    "followers": 934,
    "posted": "Mon Nov 30 02:54:12 +0000 2026",
-   "lang": "en",
-   "angle": "按讚就好",
+   "lang": "zh",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "57.6億這個流出量比6月見底那段還深，確實沒見過…",
-   "reply": "",
+   "reply": "靠沒人賣撐住的前低，最怕的就是有人突然要賣\nETF 每天還在吐，是最大的那個變數",
    "sources": "",
-   "note": "按讚就好：重述原文",
+   "note": "按讚就好：重述原文；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 152,
-   "order": 75
+   "order": 75,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/MuyeCrypto/status/2127234796825063533",
    "id": "2127234796825063533",
@@ -1606,16 +1616,17 @@
    "followers": 934,
    "posted": "Mon Nov 30 02:54:32 +0000 2026",
    "lang": "en",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "Half a session and still -$389M is rough…",
-   "reply": "",
+   "reply": "The half-day print made it 8 in a row\nRight now the first inflow day matters more than its size",
    "sources": "",
-   "note": "按讚就好：重述原文",
+   "note": "按讚就好：重述原文；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 153,
-   "order": 76
+   "order": 76,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/serlo123/status/2127237440016633916",
    "id": "2127237440016633916",
@@ -1624,16 +1635,17 @@
    "followers": 10057,
    "posted": "Mon Nov 30 03:05:02 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "兄弟，一句话把最重要信息都指出来了…👍",
-   "reply": "",
+   "reply": "時間這把尺比較少人用，價格跌到哪大家都看得到，待多久才看得出是不是極端",
    "sources": "",
-   "note": "按讚就好：稱讚；同串另一則已回",
+   "note": "按讚就好：稱讚；同串另一則已回；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 154,
-   "order": 77
+   "order": 77,
+   "style": "口語版"
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/pigclean66/status/2127240406576640427",
    "id": "2127240406576640427",
@@ -1642,13 +1654,14 @@
    "followers": 6011,
    "posted": "Mon Nov 30 03:16:49 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "这个数确实高，历史上冲这么高，后面多半没那么顺",
-   "reply": "",
+   "reply": "歷史上多半不順，26 次裡 90 天後收得更高的只有 10 次，中位數 −7%",
    "sources": "",
-   "note": "按讚就好：他原帖底下第 4 輪、沒問問題",
+   "note": "按讚就好：他原帖底下第 4 輪、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 155,
-   "order": 78
+   "order": 78,
+   "style": "口語版"
   },
   {
    "status": "send",
@@ -2216,7 +2229,7 @@
    "order": 106
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/qilinxiongdi/status/2127218900597428255",
    "id": "2127218900597428255",
@@ -2225,13 +2238,14 @@
    "followers": 388,
    "posted": "Mon Nov 30 01:51:22 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "是的，现在是重要的两个指标之一了，另一个就是mstr！",
-   "reply": "",
+   "reply": "MSTR 這條最近也在斷，上週只增持 457 枚，跟全網礦工一天的產量差不多",
    "sources": "",
-   "note": "按讚就好：別人貼文底下第 3 輪、沒問問題",
+   "note": "按讚就好：別人貼文底下第 3 輪、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 130,
-   "order": 107
+   "order": 107,
+   "style": "口語版"
   },
   {
    "status": "skip",
@@ -2252,7 +2266,7 @@
    "order": 108
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/GPPY666/status/2127227378011390062",
    "id": "2127227378011390062",
@@ -2261,13 +2275,14 @@
    "followers": 1239,
    "posted": "Mon Nov 30 02:25:03 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "对，两边放一起看才知道是小水管还是新管道，这个角度挺好。",
-   "reply": "",
+   "reply": "12/02 開盤那幾天的申購量最誠實，記得跟美國現貨 ETF 同一天的流量放一起",
    "sources": "",
-   "note": "按讚就好：第 4 輪、沒問問題",
+   "note": "按讚就好：第 4 輪、沒問問題；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 132,
-   "order": 109
+   "order": 109,
+   "style": "口語版"
   },
   {
    "status": "send",
@@ -3310,7 +3325,7 @@
    "order": 160
   },
   {
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/Yi888C/status/2127208638888489056",
    "id": "2127208638888489056",
@@ -3319,13 +3334,14 @@
    "followers": 16683,
    "posted": "Mon Nov 30 01:10:35 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "105 万不可能一天砸完，又是一场耗几个月的阴跌……分批慢慢定投熬时间了！",
-   "reply": "",
+   "reply": "耗幾個月很有可能，6 月那段就流了兩個月才停\n比起定投節奏，ETF 哪天先停流比較值得盯",
    "sources": "",
-   "note": "按讚就好：第四輪、沒問問題，後半是他自己的操作計畫",
+   "note": "按讚就好：第四輪、沒問問題，後半是他自己的操作計畫；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
    "n": 100,
-   "order": 161
+   "order": 161,
+   "style": "口語版"
   },
   {
    "status": "skip",
@@ -3366,7 +3382,7 @@
   },
   {
    "n": 48,
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/SDW73061693/status/2127203067401785843",
    "id": "2127203067401785843",
@@ -3375,12 +3391,13 @@
    "followers": 5516,
    "posted": "Mon Nov 30 00:48:27 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "@songpu717 没有新资金接盘",
-   "reply": "",
+   "reply": "新錢沒進來，穩定幣也一樣，美元穩定幣 30 天少了快 6%",
    "sources": "",
-   "note": "按讚就好：他的帖子底下第三輪、沒問問題（「沒有新資金接盤」同意我們上一則）",
-   "order": 164
+   "note": "按讚就好：他的帖子底下第三輪、沒問問題（「沒有新資金接盤」同意我們上一則）；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
+   "order": 164,
+   "style": "口語版"
   },
   {
    "n": 45,
@@ -3857,7 +3874,7 @@
   },
   {
    "n": 39,
-   "status": "skip",
+   "status": "send",
    "kind": "followup",
    "url": "https://x.com/butterfly_byq/status/2126948024949833937",
    "id": "2126948024949833937",
@@ -3866,12 +3883,13 @@
    "followers": 378,
    "posted": "Sun Nov 29 07:55:00 +0000 2026",
    "lang": "zh",
-   "angle": "按讚就好",
+   "angle": "主動留言優先回（11/30 使用者）",
    "summary": "@songpu717 这种已经剔除了",
-   "reply": "",
+   "reply": "剔不剔交易所差很多，同一段時間 1,000 到 1 萬顆那層，剔掉是 +4.3%，不剔是 −0.5%",
    "sources": "",
-   "note": "按讚就好：「这种已经剔除了」，下一則同一人有內容的另回",
-   "order": 190
+   "note": "按讚就好：「这种已经剔除了」，下一則同一人有內容的另回；11/30 使用者「別人給我們主動留言的不限制，要優先回」，按讚改回覆；接話不配圖",
+   "order": 190,
+   "style": "口語版"
   },
   {
    "n": 40,
