@@ -1,16 +1,16 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "captions": true,
  "picks": [
   {
-   "id": "market/mon",
-   "chart": "data/picks/market-mon.png",
-   "chart_en": "data/picks/market-mon-en.png",
+   "id": "onchain/cohort",
+   "chart": "data/picks/onchain-cohort.png",
+   "chart_en": "data/picks/onchain-cohort-en.png",
    "name": {
-    "zh": "月度報酬熱力表",
-    "en": "Monthly returns heatmap"
+    "zh": "長短期持有者供給",
+    "en": "Short- and long-term holder supply"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=mon"
+   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
   }
  ]
 }
