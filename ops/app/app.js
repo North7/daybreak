@@ -48,10 +48,24 @@
     String(t || '').split('\n').forEach(function (l) { (/https?:\/\/\S+/.test(l) ? link : keep).push(l); });
     return [keep.join('\n').replace(/\n{3,}/g, '\n\n').trim(), link.join('\n').trim()];
   }
-  function prefetch(k, urls, names) {   // 分享選單要在同一次點擊內叫出，圖要先抓好
-    if (!urls.length) return;
-    Promise.all(urls.map(function (u, i) { return fetch(u).then(function (r) { return r.blob(); }).then(function (b) { return new File([b], names[i], { type: mime(u) }); }); }))
-      .then(function (fs) { FILES[k] = fs; }).catch(function () {});
+  // 分享選單要在同一次點擊內叫出，圖要先抓好。2026-11-30：一打開就同時抓 60 多張（每張 0.3–1 MB），手機上有一張失敗或超時，
+  // 那張卡就永遠停在「圖還在載入」（使用者回報長文和回覆的圖都存不了）。改成：先登記、排隊最多 3 張一起抓、失敗可以重抓；
+  // 回覆的圖等卡片打開才抓，按「存圖」時還沒抓好就馬上開抓。
+  var WANT = {}, PEND = {}, QUEUE = [], ACTIVE = 0;
+  function want(k, urls, names) { if (urls.length) WANT[k] = [urls, names]; }
+  function pump() {
+    while (ACTIVE < 3 && QUEUE.length) {
+      var k = QUEUE.shift(), w = WANT[k]; if (!w || FILES[k]) { delete PEND[k]; continue; }
+      ACTIVE++;
+      Promise.all(w[0].map(function (u, i) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return new File([b], w[1][i], { type: mime(u) }); }); }))
+        .then(function (fs) { FILES[k] = fs; }, function () {})
+        .then(function () { ACTIVE--; delete PEND[k]; pump(); });
+    }
+  }
+  function prefetch(k, urls, names) {
+    if (urls) want(k, urls, names);
+    if (!WANT[k] || FILES[k] || PEND[k]) return;
+    PEND[k] = 1; QUEUE.push(k); pump();
   }
 
   // ---------- 已發／已回（這台裝置） ----------
@@ -273,7 +287,7 @@
     var first = x.mode === 'quote' && q ? 'quote' : modes[0];
     var im = x.image ? img('data/replies/' + x.n + '.png') : '', nm = 'daybreak-reply-' + R.date + '-' + x.n + '.png';
     TEXT[k + '|reply'] = t; TEXT[k + '|quote'] = q; CARDS[k] = x;
-    if (im && !FILES[k + '|reply']) prefetch(k + '|reply', [im], [nm]);
+    if (im) want(k + '|reply', [im], [nm]);   // 打開卡片或按存圖時才抓
     var tags = (x.kind === 'followup' ? '<span class="tag follow">接話</span>' : '') + (x.mode === 'quote' ? '<span class="tag hot">建議引用</span>' : '') +
       (x.status === 'optional' ? '<span class="tag">可選</span>' : '') + '<span class="tag">' + esc(x.angle || '') + '</span>' + '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';
     var h = '<button class="card-h" data-act="toggle"><span class="who"><span class="ord">' + x.n + '</span><span class="name">@' + esc(x.author) + '</span>' +
@@ -333,7 +347,7 @@
   function openCard(card, on) {
     if (!card) return;
     card.classList.toggle('open', on);
-    if (on && card.dataset.key.indexOf('reply:') === 0) loadOrig(CARDS[card.dataset.key]);
+    if (on && card.dataset.key.indexOf('reply:') === 0) { loadOrig(CARDS[card.dataset.key]); prefetch(card.dataset.key + '|reply'); }
   }
   function openFirst(viewId) {
     var c = document.querySelector('#' + viewId + ' > .card:not(.done)');
@@ -345,7 +359,8 @@
     var t = TEXT[k] || '', f = FILES[k], canF = f && navigator.canShare && navigator.canShare({ files: f });
     copy(t).catch(function () {});
     if (MOBILE && navigator.share) {
-      if (f && !canF) toast('圖還在載入，先只帶文字');
+      if (!f) prefetch(k);
+      if (!canF && WANT[k]) toast('圖還在下載，先只帶文字；要帶圖等一兩秒再按');
       toast('在選單裡選 X；文字已複製，沒帶進去就貼上');   // 2026-11-08：網頁沒辦法直接把圖送進 X App，只能透過分享選單
       navigator.share(canF ? { files: f, text: t } : { text: t }).catch(function () {});
       return;
@@ -387,11 +402,12 @@
     if (act === 'app') { copy(TEXT[b.dataset.k] || '').catch(function () {}); toast('文字已複製；配圖先按「存圖」，再從相簿加'); nudge(card); return; }   // 不擋預設：twitter:// 打開 X App 發文框
     if (act === 'save') {
       var f = FILES[b.dataset.k];
-      if (!f || !navigator.canShare || !navigator.canShare({ files: f })) { toast('圖還在載入…'); return; }
+      if (!f) { prefetch(b.dataset.k); toast('圖正在下載，一兩秒後再按一次'); return; }
+      if (!navigator.canShare || !navigator.canShare({ files: f })) { toast('這個瀏覽器不能直接存圖，長按圖片儲存'); return; }
       navigator.share({ files: f }).catch(function () {}); return;
     }
     if (act === 'copyimg') {
-      var fs = FILES[b.dataset.k]; if (!fs) { toast('圖還在載入…'); return; }
+      var fs = FILES[b.dataset.k]; if (!fs) { prefetch(b.dataset.k); toast('圖正在下載，一兩秒後再按一次'); return; }
       navigator.clipboard.write([new ClipboardItem({ 'image/png': fs[+(b.dataset.i || 0)] })]).then(function () { toast('圖片已複製，貼到 X 發文框'); }, function () { toast('複製失敗，改用下載'); });
       return;
     }
