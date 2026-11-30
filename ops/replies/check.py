@@ -218,7 +218,7 @@ def check():
         if not t and not (it.get('mode') == 'quote' and it.get('quote')): err.append(f'{tag} 沒有回覆內容')   # 只引用不回覆的可以留空（2026-11-06）
         if t and it.get('lang') == 'zh' and not it.get('posted') and REPLY_ONLY.search(t): err.append(f'{tag} 回覆 AI 腔（「說明」）：回覆直接把意思講出來，「說明」是長文的動作（voice.md 第四輪，2026-11-11）')
         rlim = 25000 if it.get('long') and not it.get('quote') else 280   # 2026-11-15 使用者要長篇回覆（Premium）：回覆也可以 "long": true，X 先露前 280 字左右，重點放前面
-        if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not (it.get('posted') and ('英文常用名' in e or 'AI 腔' in e or '改成百分數' in e)) and not ('打分數' in e and R.get('date', '') < PRAISE_FROM)]   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
+        if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not ('打分數' in e and R.get('date', '') < PRAISE_FROM)]   # 2026-11-30（Gemini 審稿抓到）：原本用 it.get('posted') 想跳過「已發出」的，但回覆的 posted 存的是對方發文時間、每則都有，AI 腔／英文常用名／百分數三條其實從沒對回覆生效過；replies.json 每天換新，直接全擋   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
         if t and not it.get('long') and ONE_LINE.search(t): err.append(f'{tag} 回覆一行裡有兩句（「{ONE_LINE.search(t).group(0)}」）：每句話換一行，見 voice.md 2026-11-08')
         if HASH.search(t): err.append(f'{tag} 回覆不加 hashtag（引用文和快訊才加）')
         q = it.get('quote')
@@ -424,7 +424,7 @@ def tone_notes(items):
     if q > 0.15: out.append(f'問句收尾 {q:.0%}：不為互動硬塞問句，真的想知道答案才問（2026-11-20 起，取代 11/17「能問就問」）')
     if share(lambda t: re.search(r'[。.]\s*$', t)) > 0.5: out.append('超過一半句尾有句號：手機上打字通常不加')
     # 2026-11-09 第二輪（voice.md「去 AI 味第二輪」）：11/08 禁掉附和開頭之後，第一行長出「X 是真的，但」這種讓步開頭（當天 26%）；第三行「所以」收結論（26%）；口頭禪；長度、行數太整齊
-    CONCEDE = re.compile(r'是真的|沒錯|說得對|說得通|對得上|這點你|這點同意|同意這點|is real|isn\'t the only|isn\'t wrong|fair,? but|^(True|Fair)\b|\bthough$', re.I)
+    CONCEDE = re.compile(r'是真的|確實|^(對|是)[，,]|沒錯|說得對|說得通|對得上|這點你|這點同意|同意這點|is real|isn\'t the only|isn\'t wrong|fair,? but|^(True|Fair)\b|\bthough$', re.I)
     cc = [it['n'] for it in R if CONCEDE.search(it['reply'].strip().split('\n')[0])]
     if len(cc) > max(2, n // 6): out.append(f'第一行讓步開頭（是真的，但／沒錯／說得對／isn\'t the only／though）{len(cc)} 則：{cc}，一天兩三則就好，直接講不同意的點或新東西')
     so = [it['n'] for it in R if re.search(r'(^|\n)(所以|So\b)', it['reply'])]
@@ -437,6 +437,8 @@ def tone_notes(items):
     if pets: out.append('口頭禪：' + '、'.join(pets) + '，換著講（就是／八成／應該是／看起來像／my guess is／probably）')
     Z = [len(re.sub(r'\s', '', it['reply'])) for it in R if it.get('lang') == 'zh']
     if len(Z) >= 8 and pstdev(Z) / mean(Z) < 0.35: out.append(f'中文回覆長度太整齊（{min(Z)}–{max(Z)} 字，CV {pstdev(Z) / mean(Z):.2f}）：要有一行的、也有五行的')
+    la = Counter(len([x for x in it['reply'].strip().split('\n') if x.strip()]) for it in R)   # 11/30 Gemini：34 則全是 2 行，接話也算進來
+    if len(R) >= 10 and la.most_common(1)[0][1] / len(R) > 0.7: out.append(f'全部回覆 {la.most_common(1)[0][1]}/{len(R)} 則都是 {la.most_common(1)[0][0]} 行：接話可以混一些一行的短接、偶爾三行，行數要亂')
     ln = Counter(len(it['reply'].strip().split('\n')) for it in R if it.get('kind') != 'followup')
     if ln and ln.most_common(1)[0][1] / sum(ln.values()) > 0.5: out.append(f'回原創的回覆 {ln.most_common(1)[0][1]}/{sum(ln.values())} 則都是 {ln.most_common(1)[0][0]} 行：行數要亂')
     for it in items:   # 2026-11-06：長貼文那套逐句提醒，回覆和引用也跑
@@ -528,7 +530,7 @@ def tone_notes(items):
     big10k = [it['n'] for it in R if re.search(r'(1 ?萬顆以上|萬顆以上|超巨鯨)[^\n]{0,20}(在買|吸|增持|接盤|撿)|(在買|吸|增持|接盤)[^\n]{0,12}(1 ?萬顆以上|萬顆以上)', it['reply'])]
     if big10k: out.append(f'把萬顆以上地址寫成在買 {big10k}：這層多半是交易所和託管，跟 ETF 還反著走（whcorr，2024 起 −0.40），不寫成有人在買（11/29 #132 跟其他則自相矛盾）')
     # 2026-11-29 使用者同意 Gemini 第 3 條、改成「限制4次」：同一個讀數一天最多 4 則（11/27 是 3 次，一直沒有提醒；Gemini 看到 7.9 萬、16 次只有 4 次漲在主頁刷屏）
-    RD = re.compile(r'(?<![\d/.–到])[−-]?\d[\d,]*(?:\.\d+)?\s?(?:萬顆|萬美元|萬|億美元|億|%|顆|個百分點|倍|次只有 ?\d+ ?次)(?!\s?(?:以上|以下|那層|那檔|級|到|–|-))')
+    RD = re.compile(r'(?<![\d/.–到])[−-]?\d[\d,]*(?:\.\d+)?\s?(?:萬顆|萬美元|萬|億美元|億|%|顆|個百分點|倍|次只有 ?\d+ ?次)(?!\s?(?:以上|以下|那層|那檔|級|到|–|-))|連 ?\d+ ?(?:個交易日|天|週)')   # 11/30：「連 8 個交易日」一天 5 則沒被算到
     seen = {}
     for it in R:
         for tok in set(m.group(0).replace(' ', '') for m in RD.finditer(re.sub(r'https?://\S+', '', it['reply']))):
