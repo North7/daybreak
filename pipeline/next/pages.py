@@ -212,6 +212,14 @@ def how(k, en):
     return out
 
 
+import topics   # 主題頁（topics.py 只 import geo、hans，不會繞回來）
+HUB_OF = {}
+for _h in topics.HUBS:
+    for _sz, _se, _ks in _h['secs']:
+        for _k in _ks:
+            if _h not in HUB_OF.setdefault(_k, []): HUB_OF[_k].append(_h)
+
+
 def chart_page(c, en):
     k = c['k']; pid = CHART_PG[k]; q = PG[pid]; up = '../../../' if en else '../../'
     nm = geo.name(c, en); other = c.get('zh') if en else c.get('en')
@@ -250,6 +258,10 @@ def chart_page(c, en):
     src = c.get('srce' if en else 'src')
     if src: sec.append('<p class="src">%s%s</p>' % ('Source: ' if en else '資料來源：', esc(src)))
     if sec: b.append('<section>%s</section>' % ''.join(sec))
+    hubs = HUB_OF.get(k) or []   # 2026-11-30 GEO 清單：單張圖連回所屬主題頁（主題頁連到圖，圖也連回去）；簡體版由 relink() 換到 zh-hans/
+    if hubs:
+        b.append('<section><h2>%s</h2><ul class="list">%s</ul></section>' % ('Part of' if en else '所屬主題', ''.join(
+            '<li><a class="t" href="%s%s%s/">%s</a></li>' % (up, 'en/' if en else '', h['id'], esc(h['h1e'] if en else h['h1z'])) for h in hubs)))
     sib = [x for x in geo.charts(pid) if x['k'] != k]
     if sib:
         b.append('<section><h2>%s</h2><ul class="list">%s</ul></section>' % (('More on “%s”' % q['qe']) if en else '同一頁的其他圖：%s' % q['qz'],
@@ -450,13 +462,14 @@ def main():
             open(os.path.join(out, 'latest.zh-hans.md'), 'w', encoding='utf-8').write(HANS.convert(md))
         except Exception as ex: print('latest.zh-hans.md skipped', ex)
     urls.append(('brief/', 'en/brief/', ds[-1] if ds else DATE, hz('brief/')))
-    import topics   # 2026-11-25 GEO 主題頁：週期分析、鏈上數據分析、宏觀與資金流、衍生品（見 topics.py）
+    # 2026-11-25 GEO 主題頁：週期分析、鏈上數據分析、宏觀與資金流、衍生品（見 topics.py）
     urls += topics.write_all(out, sys.modules[__name__])
     sm = os.path.join(out, 'sitemap.xml'); s = open(sm, encoding='utf-8').read()
     add = []
     for z, e, lm, *hs in urls:   # 主題頁多一個簡體網址（第 4 欄）
         hs = hs[0] if hs else None
         alt = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (hl, SITE, p) for hl, p in (('zh-Hant', z), ('zh-Hans', hs), ('en', e)) if p and (e or hs))
+        if z and e: alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, e)   # 2026-11-30 和 shell() 的 <head> 一致
         for p in (z, e, hs):
             if p: add.append('<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>\n' % (SITE, p, lm, alt))
     s = s.replace('</urlset>', ''.join(add) + '</urlset>')

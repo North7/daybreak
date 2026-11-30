@@ -187,11 +187,13 @@ page = open(os.path.join(HERE, 'page.html'), encoding='utf-8').read(); assert pa
 #   把當期日期、頭條、摘要（中英）直接寫進 HTML（#oc-static，頁面跑起來就藏起來），另外寫 sitemap.xml
 #   2026-11-20 GEO 第一批：文字版擴大成每張圖的表態和理由、加結構化資料，改由 geo.py 在介紹頁建好之後填（<!--STATIC-->、<!--LDJSON--> 兩個記號留在 HTML 裡給它換）
 assert page.count('<!--STATIC-->') == 1 and page.count('<!--LDJSON-->') == 1
+CS_ALT = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="https://daybreak.aronlab.dev/case-study/%s"/>' % x for x in (('zh-Hant', ''), ('en', 'en/'), ('x-default', 'en/')))
 open(os.path.join(REPO, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + ''.join('<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (u, lm, x) for u, lm, x in (
-        ('https://daybreak.aronlab.dev/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/?lang=en"/>'),
-        ('https://daybreak.aronlab.dev/app/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/app/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/app/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/app/?lang=en"/>'),
-        ('https://daybreak.aronlab.dev/case-study/', '2026-11-19', ''), ('https://daybreak.aronlab.dev/case-study/en/', '2026-11-19', '')))
+        ('https://daybreak.aronlab.dev/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://daybreak.aronlab.dev/"/>'),
+        ('https://daybreak.aronlab.dev/app/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/app/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/app/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/app/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://daybreak.aronlab.dev/app/"/>'),
+        # 2026-11-30 GEO 清單：x-default 和 HTML <head> 一致；案例頁中英互標（x-default＝英文版）
+        ('https://daybreak.aronlab.dev/case-study/', '2026-11-30', CS_ALT), ('https://daybreak.aronlab.dev/case-study/en/', '2026-11-30', CS_ALT)))
     + '</urlset>\n')
 os.makedirs(os.path.join(REPO, 'app'), exist_ok=True)
 def hans_ver():   # 2026-11-25 簡體轉換器（assets/hans.js，pipeline/next/hans.py --js 產生）的版本號；兩頁都用

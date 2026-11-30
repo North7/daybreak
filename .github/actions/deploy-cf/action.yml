@@ -44,8 +44,16 @@ runs:
         git worktree add -f --detach "$SRC" FETCH_HEAD
         echo "部署 main $(git -C "$SRC" rev-parse --short HEAD)"
         # 跟 GitHub Pages 一樣，倉庫裡的檔案都上線（.git、.github、.claude 除外；functions/ 是 Cloudflare 的伺服器端程式，不當靜態檔）
+        # 2026-11-30 GEO 清單：開發用的檔案不上線（README.md 是兩百多 KB 的開發紀錄、pipeline/ 程式、docs/、tests/、ops/ 底下的 .py 和 .md），AI 爬蟲才不會讀到舊說明。
+        #   ops/ 的手機小幫手（HTML、JS、圖）照常上線；pages.py 在 $SRC 跑、寫進 $SITE，排除的只是上傳的資料夾，不影響建置
         mkdir -p "$SITE"
-        rsync -a --exclude='.git' --exclude='.github' --exclude='.claude' --exclude='functions' "$SRC/" "$SITE/"
+        rsync -a --exclude='.git' --exclude='.github' --exclude='.claude' --exclude='/functions' \
+          --exclude='/pipeline' --exclude='/docs' --exclude='/tests' --exclude='/README.md' --exclude='/CLAUDE.local.md' --exclude='/ops/**.py' --exclude='/ops/**.md' "$SRC/" "$SITE/"
+        test -s "$SITE/app/index.html" && test -s "$SITE/ops/post/index.html" && test -s "$SITE/ops/app/app.js" && test ! -e "$SITE/README.md" && test ! -e "$SITE/pipeline"
+        # 2026-11-30 回應標頭：運營小幫手和原始資料不收錄（不擋讀取，數據頁要讀 data/）；公開頁附上 llms.txt 的位置給 AI 爬蟲
+        printf '%s\n' '/ops/*' '  X-Robots-Tag: noindex, nofollow' '/data/*' '  X-Robots-Tag: noindex' \
+          '/' '  Link: <https://daybreak.aronlab.dev/llms.txt>; rel="alternate"; type="text/markdown"' \
+          '/app/*' '  Link: <https://daybreak.aronlab.dev/llms.txt>; rel="alternate"; type="text/markdown"' >> "$SITE/_headers"
         # 舊網址是 north7.github.io/daybreak/…；有人在新網域打了 /daybreak/… 也導回正確位置
         printf '/daybreak /  301\n/daybreak/* /:splat 301\n' >> "$SITE/_redirects"
         # 2026-11-16 舊版（classic.html）對外下線，2026-11-17 從倉庫刪除；/classic 轉回首頁（網址 # 後面的舊代號由首頁轉到新版對應的圖）
