@@ -32,7 +32,7 @@ TOPICS = {
     '賣方衰竭': (r'卖方衰竭|賣方衰竭|seller exhaustion', 'sec'),
     '新買家／老幣': (r'新买家|新買家|first buy|老币|老幣|一年以上', 'ad'),
     '週期': (r'牛市|熊市|周期|週期|cycle|均线|均線|200 ?(日|D|day)|幂律|冪律|power law|减半|減半|halving|金叉|死叉|底部|顶部|頂部', None),
-    '宏觀': (r'美联储|美聯儲|聯準會|\bFed\b|降息|加息|利率|美债|美債|yield|DXY|纳斯达克|那斯達克|nasdaq|选举|選舉|election', None),
+    '宏觀': (r'美联储|美聯儲|聯準會|\bFed\b|降息|加息|利率|美债|美債|yield|DXY|纳斯达克|那斯達克|nasdaq|纳指|納指|标普|標普|S&P|美股|流动性|流動性|选举|選舉|election', None),
 }
 
 
