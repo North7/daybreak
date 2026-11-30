@@ -119,10 +119,28 @@ def _sec_html(en):
     return ''.join(h)
 
 
+# 2026-11-30 GEO 清單：文字版底部的連結從這張表產生（原本寫死，英文和簡體漏了好幾個主題頁）。加主題頁時這裡、topics.py、pages.py footer()、indexnow.py、check.yml 都要加
+HUB_NAV = [('bitcoin-cycle', '比特幣週期分析', '比特币周期分析', 'Bitcoin cycle analysis'),
+           ('bitcoin-onchain', '比特幣鏈上數據分析', '比特币链上数据分析', 'Bitcoin on-chain analysis'),
+           ('bitcoin-macro', '比特幣宏觀分析', '比特币宏观分析', 'Bitcoin macro analysis'),
+           ('bitcoin-etf', '比特幣 ETF 數據分析', '比特币ETF数据分析', 'Bitcoin ETF data analysis'),
+           ('bitcoin-derivatives', '比特幣衍生品數據', '比特币衍生品数据', 'Bitcoin derivatives data')]
+
+
+def nav_links(up):
+    """繁、英、簡三種語言的主題頁、所有圖、每日簡報、Markdown 版（up＝回到網站根目錄的相對路徑）"""
+    a = lambda href, t: '<a href="%s%s">%s</a>' % (up, href, t)
+    o = [a(h + '/', z) for h, z, _, _ in HUB_NAV] + [a('charts/', '比特幣數據與指標（所有圖）'), a('brief/', '比特幣行情分析（每日簡報）')]
+    o += [a('en/%s/' % h, e) for h, _, _, e in HUB_NAV] + [a('en/charts/', 'All charts'), a('en/brief/', 'Daily briefs')]
+    o += [a('zh-hans/%s/' % h, c) for h, _, c, _ in HUB_NAV] + [a('zh-hans/charts/', '比特币数据与指标（所有图）'), a('zh-hans/brief/', '比特币行情分析（每日简报）')]
+    o += [a('llms.txt', 'llms.txt'), a('latest.md', 'latest.md'), a('latest.en.md', 'latest.en.md'), a('latest.zh-hans.md', 'latest.zh-hans.md')]
+    return ' · '.join(o)
+
+
 def static_app():
     return ('<main id="oc-static"><h1>Daybreak · 比特幣每日判讀 · Daily Bitcoin brief</h1><p lang="zh-Hant">%s</p><p lang="en">%s</p>' % (esc(INTRO_ZH), esc(INTRO_EN))
             + _sec_html(False) + _sec_html(True)
-            + '<p><a href="../?intro">Daybreak 是什麼 · What is Daybreak</a> · <a href="../case-study/">Case study</a> · <a href="../bitcoin-cycle/">比特幣週期分析</a> · <a href="../bitcoin-onchain/">比特幣鏈上數據分析</a> · <a href="../bitcoin-macro/">比特幣宏觀分析</a> · <a href="../bitcoin-etf/">比特幣 ETF 數據分析</a> · <a href="../bitcoin-derivatives/">比特幣衍生品數據</a> · <a href="../en/bitcoin-cycle/">Bitcoin cycle analysis</a> · <a href="../en/bitcoin-onchain/">Bitcoin on-chain analysis</a> · <a href="../zh-hans/bitcoin-cycle/">比特币周期分析</a> · <a href="../zh-hans/bitcoin-onchain/">比特币链上数据分析</a> · <a href="../charts/">比特幣數據與指標（所有圖）</a> · <a href="../en/charts/">All charts</a> · <a href="../brief/">比特幣行情分析（每日簡報）</a> · <a href="../en/brief/">Daily briefs</a> · <a href="../latest.md">latest.md</a> · <a href="../latest.en.md">latest.en.md</a></p></main>')
+            + '<p><a href="../?intro">Daybreak 是什麼 · What is Daybreak</a> · <a href="../case-study/">Case study</a> · %s</p></main>' % nav_links('../'))
 
 
 # 2026-11-21 使用者貼 ChatGPT 的回答：它找到網站，但說「無法完整讀取指標清單、資料來源和免費使用限制」（問的是 Glassnode 免費替代）。
@@ -184,7 +202,7 @@ def static_intro():
           '<h2>六個問題</h2><ul>%s</ul>' % ''.join('<li><a href="app/#%s">%s</a>：%s</li>' % (q['id'], esc(q['zh']), esc(q['qz'])) for q in QS),
           '<h2>最新一期：%s 收盤版 No.%s</h2><p><strong>%s</strong></p><p>%s</p><p>%s</p>' % (DZH, ED, esc(BR.get('hz') or ''), esc(BR.get('sz') or ''), tz),
           '<h2>指標一覽</h2>%s<h2>資料來源</h2><p>%s。每張圖都寫出資料來源和日期。</p><h2>常見問題</h2>%s</section>' % (_catalog(False), esc('、'.join(SRCS)), _faq(False)),
-          '<p><a href="app/">Open Daybreak · 打開 Daybreak</a> · <a href="case-study/">Case study</a> · <a href="bitcoin-cycle/">比特幣週期分析</a> · <a href="bitcoin-onchain/">比特幣鏈上數據分析</a> · <a href="bitcoin-macro/">比特幣宏觀分析</a> · <a href="bitcoin-etf/">比特幣 ETF 數據分析</a> · <a href="bitcoin-derivatives/">比特幣衍生品數據</a> · <a href="en/bitcoin-cycle/">Bitcoin cycle analysis</a> · <a href="en/bitcoin-onchain/">Bitcoin on-chain analysis</a> · <a href="zh-hans/bitcoin-cycle/">比特币周期分析</a> · <a href="zh-hans/bitcoin-onchain/">比特币链上数据分析</a> · <a href="zh-hans/bitcoin-macro/">比特币宏观分析</a> · <a href="zh-hans/bitcoin-etf/">比特币ETF数据分析</a> · <a href="zh-hans/bitcoin-derivatives/">比特币衍生品数据</a> · <a href="charts/">比特幣數據與指標（所有圖）</a> · <a href="en/charts/">All charts</a> · <a href="brief/">比特幣行情分析（每日簡報）</a> · <a href="en/brief/">Daily briefs</a> · <a href="llms.txt">llms.txt</a> · <a href="latest.md">latest.md</a> · <a href="latest.en.md">latest.en.md</a></p></main>']
+          '<p><a href="app/">Open Daybreak · 打開 Daybreak</a> · <a href="case-study/">Case study</a> · %s</p></main>' % nav_links('')]
     return ''.join(h)
 
 
@@ -193,18 +211,20 @@ def static_intro():
 KEYWORDS = ('比特幣數據分析, BTC 數據分析, 比特幣數據, 比特幣分析, 比特幣行情分析, 比特幣鏈上數據分析, 比特幣鏈上分析, 比特幣週期分析, 比特幣 ETF 數據分析, 比特幣宏觀分析, 比特幣指標, '
             '比特币数据分析, BTC 数据分析, 比特币数据, 比特币分析, 比特币行情分析, 比特币链上数据分析, 比特币周期分析, 比特币ETF数据分析, 比特币宏观分析, '
             'Bitcoin data analysis, BTC data analysis, Bitcoin analysis, Bitcoin market analysis, Bitcoin on-chain analysis, Bitcoin cycle analysis, Bitcoin ETF data, Bitcoin macro analysis, Bitcoin indicators')
+LANGS = ['zh-Hant', 'zh-Hans', 'en']   # 2026-11-30 三語（簡體 11/25 上線，結構化資料原本還寫兩語）
 PERSON = {'@type': 'Person', '@id': 'https://aronlab.dev/#aron', 'name': 'Aron', 'url': 'https://aronlab.dev/'}
 WEBSITE = {'@type': 'WebSite', '@id': SITE + '#site', 'name': 'Daybreak', 'alternateName': ['Daybreak 比特幣多維判讀', 'Daybreak Bitcoin brief', 'daybreak.aronlab.dev', 'Daybreak (Aron Lab)'], 'url': SITE,
            'keywords': KEYWORDS,
            'disambiguatingDescription': 'Free Bitcoin data analysis website (on-chain, cycle, ETF, macro, derivatives) by Aron at daybreak.aronlab.dev. No token, no trading or signal service; not related to other crypto projects named Daybreak.',
-           'inLanguage': ['zh-Hant', 'en'], 'description': INTRO_EN, 'creator': {'@id': PERSON['@id']}, 'publisher': {'@id': PERSON['@id']}}
+           'inLanguage': LANGS, 'description': INTRO_EN, 'creator': {'@id': PERSON['@id']}, 'publisher': {'@id': PERSON['@id']}}
 
 
 def _ld(graph):
     s = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
     # 2026-11-21 每日簡報的 Atom feed（pipeline/next/pages.py 部署時寫）
     return ('<link rel="alternate" type="application/atom+xml" title="Daybreak · 比特幣每日簡報" href="%sfeed.xml">'
-            '<link rel="alternate" type="application/atom+xml" title="Daybreak · Daily Bitcoin brief" href="%sen/feed.xml">' % (SITE, SITE)
+            '<link rel="alternate" type="application/atom+xml" title="Daybreak · Daily Bitcoin brief" href="%sen/feed.xml">'
+            '<link rel="alternate" type="application/atom+xml" title="Daybreak · 比特币每日简报" href="%szh-hans/feed.xml">' % (SITE, SITE, SITE)
             + '<script type="application/ld+json">%s</script>' % s.replace('</', '<\\/'))
 
 
@@ -217,11 +237,14 @@ def ld_intro():
 def ld_app():
     g = [WEBSITE, PERSON,
          {'@type': 'WebPage', '@id': SITE + 'app/#page', 'url': SITE + 'app/', 'name': 'Daybreak · 比特幣多維判讀 · Bitcoin data analysis', 'isPartOf': {'@id': WEBSITE['@id']},
-          'inLanguage': ['zh-Hant', 'en'], 'dateModified': DATE, 'about': {'@type': 'Thing', 'name': 'Bitcoin', 'sameAs': 'https://en.wikipedia.org/wiki/Bitcoin'},
+          'inLanguage': LANGS, 'dateModified': DATE, 'about': {'@type': 'Thing', 'name': 'Bitcoin', 'sameAs': 'https://en.wikipedia.org/wiki/Bitcoin'},
           'author': {'@id': PERSON['@id']}, 'mainEntity': {'@id': SITE + 'app/#data'}},
          {'@type': 'Dataset', '@id': SITE + 'app/#data', 'name': 'Daybreak Bitcoin indicators', 'url': SITE + 'app/',
           'description': 'Daily readings of %d Bitcoin indicators (on-chain, price structure, derivatives, fund flows, macro sentiment), each marked bullish, bearish or neutral with a reason. Updated every day.' % NCH,
-          'creator': {'@id': PERSON['@id']}, 'dateModified': DATE, 'isAccessibleForFree': True, 'temporalCoverage': '2013-01-01/' + DATE,
+          'creator': {'@id': PERSON['@id']}, 'dateModified': DATE, 'isAccessibleForFree': True, 'temporalCoverage': '2013-01-01/' + DATE, 'inLanguage': LANGS,
+          # 2026-11-30 當期完整判讀的 Markdown 版（三語）當成資料的下載點
+          'distribution': [{'@type': 'DataDownload', 'contentUrl': SITE + f, 'encodingFormat': 'text/markdown', 'inLanguage': l}
+                           for f, l in (('latest.md', 'zh-Hant'), ('latest.en.md', 'en'), ('latest.zh-hans.md', 'zh-Hans'))],
           'variableMeasured': [c.get('en') or c['k'] for c in ALL]},
          {'@type': 'Article', '@id': SITE + 'app/#brief-zh', 'headline': BR.get('hz') or NX.get('headline'), 'description': BR.get('sz') or NX.get('summary'), 'inLanguage': 'zh-Hant',
           'datePublished': DATE, 'dateModified': DATE, 'author': {'@id': PERSON['@id']}, 'publisher': {'@id': PERSON['@id']}, 'isPartOf': {'@id': SITE + 'app/#page'}, 'url': SITE + 'app/?lang=zh'}]
@@ -263,7 +286,7 @@ def md(en):
 
 def llms():
     o = ['# Daybreak', '', '> ' + INTRO_EN, '', INTRO_ZH, '',
-         'Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Bilingual: Traditional Chinese and English. Latest edition: %s close, No.%s.' % (DEN, ED), '',
+         'Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: %s close, No.%s.' % (DEN, ED), '',
          '## Latest reading', '']
     if HE: o += ['%s — %s' % (HE, SE), '']
     o += ['- [Full latest reading, English (Markdown)](%slatest.en.md): headline, six questions, every chart with its lean, reason and source' % SITE,
@@ -290,7 +313,7 @@ def llms():
           '- Every chart is marked bullish, bearish or neutral with a one-line reason. The site makes no trade calls.', '',
           '## Optional', '',
           '- [Sitemap](%ssitemap.xml)' % SITE,
-          '- [Daily brief feed, English (Atom)](%sen/feed.xml) · [中文](%sfeed.xml)' % (SITE, SITE), '']
+          '- [Daily brief feed, English (Atom)](%sen/feed.xml) · [繁體中文](%sfeed.xml) · [简体中文](%szh-hans/feed.xml)' % (SITE, SITE, SITE), '']
     return '\n'.join(o)
 
 

@@ -32,7 +32,9 @@ HUBS = [
          faq=[('比特幣現在在週期的哪個位置？', 'Where is Bitcoin in its cycle right now?', ['dawn', 'stage', 'regime']),
               ('比特幣見底了嗎？底部指標怎麼說？', 'Has Bitcoin bottomed? What do the bottom indicators say?', ['tm', 'rup', 'lthloss', 'sx']),
               ('比特幣離週期頂部還有多遠？', 'How far is Bitcoin from a cycle top?', ['p20', 'pi', 'radar']),
-              ('這一輪和前幾輪週期比起來如何？', 'How does this cycle compare with past cycles?', ['cyccmp', 'dd'])]),
+              ('這一輪和前幾輪週期比起來如何？', 'How does this cycle compare with past cycles?', ['cyccmp', 'dd']),
+              # 2026-11-30 GEO 清單：每月 AI 引用檢查的固定題（ops/geo/README.md 第 9 題）主題頁要有一題直接對上
+              ('Hash Ribbons 指標今天怎麼看比特幣？', 'What does the Hash Ribbons indicator say about Bitcoin today?', ['hashr'])]),
     dict(id='bitcoin-onchain', ch=None,
          nz='鏈上數據分析', ne='On-chain analysis',
          h1z='比特幣鏈上數據分析：持有者成本、獲利與籌碼', h1e='Bitcoin on-chain data analysis: holder cost, profit and supply',
@@ -47,6 +49,7 @@ HUBS = [
                ('礦工', 'Miners', ['miners', 'pcost', 'hashr'])],
          faq=[('比特幣短期持有者的成本現在多少？價格在成本之上還是之下？', 'What is the Bitcoin short-term holder cost basis now, and is price above or below it?', ['sthgap', 'levels']),
               ('現在有多少比特幣在獲利？', 'How much of the Bitcoin supply is in profit right now?', ['psx', 'profit', 'hnupl']),
+              ('比特幣長期持有者現在有多少比例在虧損？', 'What percentage of Bitcoin long-term holders are in loss right now?', ['lthloss']),   # 2026-11-30 固定題第 3 題
               ('長期持有者在賣嗎？', 'Are long-term holders selling?', ['lthnet', 'lthrl', 'oldc']),
               ('大戶在買還是在賣？', 'Are whales buying or selling?', ['whale', 'whalet', 'whcorr']),
               ('交易所的比特幣在流入還是流出？', 'Is bitcoin flowing into or out of exchanges?', ['exflow', 'exch'])]),

@@ -1,4 +1,24 @@
+# 2026-11-30 GEO 清單：搜尋引擎和 AI 搜尋爬蟲都歡迎；運營小幫手（/ops/）、小幫手的即時資料（/ops-live/）和舊的轉址頁不用收錄。
+# 名字列出來的爬蟲和其他爬蟲同一組規則（一個爬蟲只看符合它名字的那一組，分開寫的話擋的規則要每組重抄一次）。
+# /data/ 不擋：數據頁要讀 data/*.js 才畫得出來，Google 渲染頁面時需要；data/ 的檔案改用 X-Robots-Tag: noindex 不收錄（部署時寫的 _headers）。
 User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
+Disallow: /ops/
+Disallow: /ops-live/
+Disallow: /post.html
+Disallow: /pipeline/
+Disallow: /docs/
+Disallow: /tests/
 
 Sitemap: https://daybreak.aronlab.dev/sitemap.xml
