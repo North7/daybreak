@@ -426,7 +426,7 @@ def tone_notes(items):
     # 2026-11-09 第二輪（voice.md「去 AI 味第二輪」）：11/08 禁掉附和開頭之後，第一行長出「X 是真的，但」這種讓步開頭（當天 26%）；第三行「所以」收結論（26%）；口頭禪；長度、行數太整齊
     CONCEDE = re.compile(r'是真的|確實|^(對|是)[，,]|沒錯|說得對|說得通|對得上|這點你|這點同意|同意這點|is real|isn\'t the only|isn\'t wrong|fair,? but|^(True|Fair)\b|\bthough$', re.I)
     cc = [it['n'] for it in R if CONCEDE.search(it['reply'].strip().split('\n')[0])]
-    if len(cc) > max(2, n // 6): out.append(f'第一行讓步開頭（是真的，但／沒錯／說得對／isn\'t the only／though）{len(cc)} 則：{cc}，一天兩三則就好，直接講不同意的點或新東西')
+    if len(cc) > 3: out.append(f'第一行讓步開頭（是真的，但／沒錯／說得對／isn\'t the only／though）{len(cc)} 則：{cc}，一天兩三則就好，直接講不同意的點或新東西')
     so = [it['n'] for it in R if re.search(r'(^|\n)(所以|So\b)', it['reply'])]
     if len(so) > max(3, n // 5): out.append(f'有一行用「所以／So」開頭 {len(so)} 則：{so}，結論已經在第一行，最後一行放細節或留白')
     PET = {'比較像': 2, '真的': 3, '其實': 3, '我覺得': 3, 'to me': 2, 'though': 2, "I don't think": 2}
@@ -529,6 +529,8 @@ def tone_notes(items):
     # 「A 是 A，只是 B」的提醒 11/29 晚拿掉：使用者選 Grok 的「多用『X 是 X，但 Y』」
     wk = [it['n'] for it in R if re.search(r'週[一二三四五六日][^\n]{0,20}(ETF|IBIT|流出|流入|贖回|申購)|(ETF|IBIT|流出|流入|贖回|申購)[^\n]{0,12}週[一二三四五六日]', it['reply'])]
     if wk: out.append(f'ETF 數據配星期幾 {wk}：寫日期（11/27），不寫星期幾（11/29：11/26 週四感恩節休市，11/27 是週五，6 則寫成週四）')
+    wk2 = [it['n'] for it in R if it['n'] not in wk and re.search(r'(?<![下上])週[一二三四五六日][^\n]{0,24}\d[\d,.]*\s?(?:億|萬|顆|%|美元)', it['reply'])]
+    if wk2: out.append(f'數據配星期幾 {wk2}：數據寫日期（11/29），星期只留給還沒發生的事件（11/30 Gemini：週日 3 則）')
     big10k = [it['n'] for it in R if re.search(r'(1 ?萬顆以上|萬顆以上|超巨鯨)[^\n]{0,20}(在買|吸|增持|接盤|撿)|(在買|吸|增持|接盤)[^\n]{0,12}(1 ?萬顆以上|萬顆以上)', it['reply'])]
     if big10k: out.append(f'把萬顆以上地址寫成在買 {big10k}：這層多半是交易所和託管，跟 ETF 還反著走（whcorr，2024 起 −0.40），不寫成有人在買（11/29 #132 跟其他則自相矛盾）')
     # 2026-11-29 使用者同意 Gemini 第 3 條、改成「限制4次」：同一個讀數一天最多 4 則（11/27 是 3 次，一直沒有提醒；Gemini 看到 7.9 萬、16 次只有 4 次漲在主頁刷屏）
