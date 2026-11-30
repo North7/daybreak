@@ -288,7 +288,7 @@
     var im = x.image ? img('data/replies/' + x.n + '.png') : '', nm = 'daybreak-reply-' + R.date + '-' + x.n + '.png';
     TEXT[k + '|reply'] = t; TEXT[k + '|quote'] = q; CARDS[k] = x;
     if (im) want(k + '|reply', [im], [nm]);   // 打開卡片或按存圖時才抓
-    var tags = (x.kind === 'followup' ? '<span class="tag follow">接話</span>' : '') + (x.mode === 'quote' ? '<span class="tag hot">建議引用</span>' : '') +
+    var tags = (x.kind === 'followup' ? (x.thread === 'ours' ? '<span class="tag follow">我的文章</span>' : '<span class="tag follow">接話</span>') : (x.followers || 0) >= 30000 ? '<span class="tag hot">大帳號</span>' : '') + (x.mode === 'quote' ? '<span class="tag hot">建議引用</span>' : '') +
       (x.status === 'optional' ? '<span class="tag">可選</span>' : '') + '<span class="tag">' + esc(x.angle || '') + '</span>' + '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';
     var h = '<button class="card-h" data-act="toggle"><span class="who"><span class="ord">' + x.n + '</span><span class="name">@' + esc(x.author) + '</span>' +
       '<span class="fans">' + fans(x.followers) + ' · ' + ago(x.posted) + '</span>' + tags + '<span class="line2">' + esc(x.summary || '') + '</span></span>' +
@@ -314,7 +314,9 @@
   }
   function renderReplies() {
     var el = document.getElementById('v-replies'); if (!R) return;
-    var items = R.items.slice().sort(function (a, b) { return b.n - a.n; });   // 2026-11-08 使用者：照寫完的先後倒序，最新（n 最大）在最上面
+    // 2026-11-30 使用者：先回我的文章底下的留言，再來大帳號，再來新帳號第一次留言，最後是其他帳號的追問；同一段裡照寫完的先後倒序（n 大的在上）
+    function prio(x) { if (x.kind === 'followup') return x.thread === 'ours' ? 1 : 4; if ((x.followers || 0) >= 30000) return 2; return x.known ? 4 : 3; }
+    var items = R.items.slice().sort(function (a, b) { return prio(a) - prio(b) || b.n - a.n; });
     var act = items.filter(function (x) { return x.status !== 'skip'; }), skip = items.filter(function (x) { return x.status === 'skip'; });
     var todo = act.filter(function (x) { return !isDone(replyKey(x)) && !isSkip(replyKey(x)); }), done = act.filter(function (x) { return isDone(replyKey(x)); }), mine = act.filter(function (x) { return isSkip(replyKey(x)); });
     document.getElementById('b-replies').textContent = todo.length; document.getElementById('b-replies').classList.toggle('zero', !todo.length);

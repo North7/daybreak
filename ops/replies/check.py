@@ -525,6 +525,8 @@ def tone_notes(items):
             for v, m in cc.items():
                 if v not in ('直講', '事實') and m / len(O) > 0.25: out.append(f'{name}「{v}」{m}/{len(O)} 則，超過四分之一：換別的（voice.md 第 0 條）')
     # 2026-11-29 使用者把當天 253 則丟給 Gemini 審稿（voice.md 11/29 條）：單看像真人、排在一起是模板；還有星期寫錯、萬顆層前後矛盾。只提醒、不擋
+    nothread = [it['n'] for it in R if it.get('kind') == 'followup' and it.get('thread') not in ('ours', 'chain')]
+    if nothread: out.append(f'接話沒標 thread {nothread[:15]}：我們原創底下的寫 "thread": "ours"、其他串寫 "chain"，小幫手照這個排先後（2026-11-30 使用者）')
     ha = [it['n'] for it in R if re.match(r'\s*(哈|欸|對[，,啊])', it['reply'])]
     if ha: out.append(f'「哈／欸／對，」開頭 {len(ha)} 則：{ha}，第一句直接講事實或判斷（11/29 使用者轉兩份分析）')
     for who in sorted({it.get('writer') or 'claude' for it in R}):   # 分寫手算：Claude 和 Gemini 各自的習慣不同
