@@ -26,7 +26,7 @@ TOPICS = {
     'ETF 資金': (r'ETF|IBIT|FBTC|贝莱德|貝萊德|blackrock|inflow|outflow|净流|淨流', 'etf'),
     '現貨溢價': (r'coinbase ?(溢价|溢價|premium)|premium|溢价|溢價|折价|折價|场外|場外|美国现货|美國現貨', 'cbp'),
     '槓桿清算': (r'清算|爆仓|爆倉|liquidat|资金费率|資金費率|funding|未平仓|未平倉|open interest|\bOI\b|杠杆|槓桿|leverage|多空比|squeeze|轧空|軋空', 'liq'),
-    '籌碼分布': (r'筹码|籌碼|URPD|短期持有|长期持有|長期持有|\bSTH\b|\bLTH\b|巨鲸|巨鯨|whale|交易所余额|交易所餘額|exchange (reserve|balance)|提币|提幣|withdraw', 'cohort'),
+    '籌碼分布': (r'筹码|籌碼|URPD|短期持有|长期持有|長期持有|\bSTH\b|\bLTH\b|巨鲸|巨鯨|鲸鱼|鯨魚|whale|大户|大戶|交易所.{0,2}(余额|餘額)|exchange (reserve|balance)|提币|提幣|withdraw|增持|减持|減持|\bATS\b|accumulation|卖方|賣方|买方|買方|卖压|賣壓|买盘|買盤', 'cohort'),
     '成本線': (r'成本|cost basis|realized price|实现价格|實現價格|STH-RP|TMMP|true market mean', 'cost'),
     'SOPR／認賠': (r'SOPR|亏损|虧損|认赔|認賠|割肉|capitulat|realized loss', 'sopr'),
     '賣方衰竭': (r'卖方衰竭|賣方衰竭|seller exhaustion', 'sec'),
@@ -106,7 +106,10 @@ def main():
             if (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
             if SPAM.search(text): why.append('像廣告或導流')
             tps = topics(text + ' ' + q)
-            if not BTC.search(text + ' ' + q): why.append('沒講比特幣')
+            # 2026-12-01：Murphy 11/30 20:17 那則（ATS 轉深色）只寫「鲸鱼」「交易所的余额」，主題對不上被濾掉，三輪都沒抓到。
+            # 必看（must）帳號不看主題、也不要求本文寫出比特幣（他常省略），只擋語言和廣告；其他帳號照舊
+            if acc.get('must'): pass
+            elif not BTC.search(text + ' ' + q): why.append('沒講比特幣')
             elif not tps: why.append('沒有對得上的主題')
             if (a.get('followers') or 0) > 500_000 and hrs > 1: why.append('大帳號超過 1 小時')
             sc, parts = score(acc, s, hrs, tps)
