@@ -217,7 +217,7 @@ def check():
         if it.get('lang') not in ('zh', 'en'): err.append(f'{tag} 原文是 {it.get("lang")}：只回中文和英文貼文，請改成 skip')
         if not t and not (it.get('mode') == 'quote' and it.get('quote')): err.append(f'{tag} 沒有回覆內容')   # 只引用不回覆的可以留空（2026-11-06）
         if t and it.get('lang') == 'zh' and not it.get('posted') and REPLY_ONLY.search(t): err.append(f'{tag} 回覆 AI 腔（「說明」）：回覆直接把意思講出來，「說明」是長文的動作（voice.md 第四輪，2026-11-11）')
-        rlim = 25000 if it.get('long') and not it.get('quote') else 280   # 2026-11-15 使用者要長篇回覆（Premium）：回覆也可以 "long": true，X 先露前 280 字左右，重點放前面
+        rlim = 25000 if it.get('long') and not it.get('quote') else 420 if (it.get('followers') or 0) >= 30000 else 280   # 2026-11-15 使用者要長篇回覆（Premium）：回覆也可以 "long": true，X 先露前 280 字左右，重點放前面；2026-11-30 使用者：「大帳號的回覆字數限制可以再提高一點」，3 萬粉以上 280 → 420（約 210 個中文字），重點還是放前 280
         if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not ('打分數' in e and R.get('date', '') < PRAISE_FROM)]   # 2026-11-30（Gemini 審稿抓到）：原本用 it.get('posted') 想跳過「已發出」的，但回覆的 posted 存的是對方發文時間、每則都有，AI 腔／英文常用名／百分數三條其實從沒對回覆生效過；replies.json 每天換新，直接全擋   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
         if t and not it.get('long') and ONE_LINE.search(t): err.append(f'{tag} 回覆一行裡有兩句（「{ONE_LINE.search(t).group(0)}」）：每句話換一行，見 voice.md 2026-11-08')
         if HASH.search(t): err.append(f'{tag} 回覆不加 hashtag（引用文和快訊才加）')

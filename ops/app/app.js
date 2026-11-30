@@ -284,7 +284,8 @@
     if (skip) { b += noteBlock(x.note); return '<article class="card" data-key="' + k + '">' + h + '<div class="card-b">' + b + '</div></article>'; }
     if (modes.length > 1) b += '<div class="seg">' + modes.map(function (m) { return '<button data-act="lang" data-v="' + m + '" class="' + (m === first ? 'on' : '') + '">' + (m === 'reply' ? '回覆' : '引用') + '</button>'; }).join('') + '</div>';
     b += modes.map(function (m) {
-      var tx = m === 'reply' ? t : q, kk = k + '|' + m, lim = m === 'quote' && x.long ? 25000 : 280, w = weight(tx) + (m === 'quote' ? 23 : 0);
+      var tx = m === 'reply' ? t : q, kk = k + '|' + m, lim = m === 'quote' && x.long ? 25000 : (m === 'reply' && (x.followers || 0) >= 30000 ? 420 : 280),   // 2026-11-30 使用者：大帳號回覆字數提高（3 萬粉以上 420）
+           w = weight(tx) + (m === 'quote' ? 23 : 0);
       var cnt = '<div class="count"><span>' + (m === 'quote' ? '引用發文 · 算原創、計入首頁曝光' + (x.long ? ' · 長文，X 先顯示前 280 字左右' : '') : '回覆') + '</span><span class="' + (w > lim ? 'over' : '') + '">' + w + ' / ' + (lim === 25000 ? '25,000' : lim) + '</span></div>';
       var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
         : m === 'reply' ? '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?in_reply_to=' + x.id + '&text=' + encodeURIComponent(tx)) + '" target="_blank" rel="noopener">在 X 回覆</a>'
