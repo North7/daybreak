@@ -188,6 +188,15 @@ def check_longposts():
     zh5 = sorted([it for it in items if it.get('zh') and it.get('title') and it.get('lang', 'zh') == 'zh'], key=lambda it: it.get('time') or '')[-5:]
     qt = [it['id'] for it in zh5 if '？' in it['title'].split('｜')[0]]
     if len({re.sub(r'（[上中下]）\s*$', '', it['title']) for it in zh5 if it['id'] in qt}) >= 2 and any(not it.get('posted') for it in zh5 if it['id'] in qt): notes.append(f'主頁最近 5 篇中文長文有 {len(qt)} 篇標題是問句：{qt}。連著看就是模板（2026-11-20 Gemini 看主頁），換成反直覺結論或第一人稱拆解')
+    # 2026-11-30 使用者：長文第一段要先給結論，但「也不要每個文章都用這個開頭」→ 最近 5 篇中文長文的正文開頭 5 個字一樣就提醒（不擋）
+    def _open5(it):
+        z = (it.get('zh') or '').strip(); tt = (it.get('title') or '').strip()
+        if tt and z.startswith(tt): z = z[len(tt):].strip()
+        return re.sub(r'\s', '', z)[:5]
+    op = {}
+    for it in zh5: op.setdefault(_open5(it), []).append(it['id'])
+    for k, ids in op.items():
+        if k and len(ids) >= 2 and any(not it.get('posted') for it in zh5 if it['id'] in ids): notes.append(f'最近 5 篇中文長文有 {len(ids)} 篇正文用同一個開頭「{k}…」：{ids}。第一段要先給結論，但開頭的說法每篇換（2026-11-30 使用者：也不要每個文章都用這個開頭）')
     closers = [it.get('id') for it in items if CLOSER.search((it.get('zh') or '') + (it.get('en') or ''))]
     if len(closers) >= 2: notes.append(f'長貼文 {len(closers)} 篇都用「這週看幾件事」收尾：{closers}，連著幾篇就是模板，併進結論段或換個寫法')
     return err, notes
