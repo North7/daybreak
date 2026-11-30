@@ -212,7 +212,8 @@ KEYWORDS = ('比特幣數據分析, BTC 數據分析, 比特幣數據, 比特幣
             '比特币数据分析, BTC 数据分析, 比特币数据, 比特币分析, 比特币行情分析, 比特币链上数据分析, 比特币周期分析, 比特币ETF数据分析, 比特币宏观分析, '
             'Bitcoin data analysis, BTC data analysis, Bitcoin analysis, Bitcoin market analysis, Bitcoin on-chain analysis, Bitcoin cycle analysis, Bitcoin ETF data, Bitcoin macro analysis, Bitcoin indicators')
 LANGS = ['zh-Hant', 'zh-Hans', 'en']   # 2026-11-30 三語（簡體 11/25 上線，結構化資料原本還寫兩語）
-PERSON = {'@type': 'Person', '@id': 'https://aronlab.dev/#aron', 'name': 'Aron', 'url': 'https://aronlab.dev/'}
+# 2026-11-30 使用者：「連到我 x 帳號」（分享卡和 twitter:site 本來就寫 @songpu717）；sameAs 讓 AI 把作者和網站認成同一個人
+PERSON = {'@type': 'Person', '@id': 'https://aronlab.dev/#aron', 'name': 'Aron', 'url': 'https://aronlab.dev/', 'sameAs': ['https://x.com/songpu717']}
 WEBSITE = {'@type': 'WebSite', '@id': SITE + '#site', 'name': 'Daybreak', 'alternateName': ['Daybreak 比特幣多維判讀', 'Daybreak Bitcoin brief', 'daybreak.aronlab.dev', 'Daybreak (Aron Lab)'], 'url': SITE,
            'keywords': KEYWORDS,
            'disambiguatingDescription': 'Free Bitcoin data analysis website (on-chain, cycle, ETF, macro, derivatives) by Aron at daybreak.aronlab.dev. No token, no trading or signal service; not related to other crypto projects named Daybreak.',
