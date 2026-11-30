@@ -4,6 +4,43 @@
  "edition": 55,
  "items": [
   {
+   "n": 47,
+   "status": "send",
+   "kind": "followup",
+   "url": "https://x.com/Xingge888668/status/2126999056308437221",
+   "id": "2126999056308437221",
+   "author": "Xingge888668",
+   "name": "COYPTO阿星💎",
+   "followers": 3146,
+   "posted": "Sun Nov 29 11:17:47 +0000 2026",
+   "lang": "zh",
+   "angle": "補漏的接話",
+   "summary": "@songpu717 短期先痛完了，长期还没到投降那步，这轮底可能就差长期那条跟着翻负了。",
+   "reply": "長期那條翻負確實是前三輪大底都有的一步，固定扣掉老幣之後現在是 +0.05，已經貼在打平線上\n不扣的話還是 +0.19，差的就是老幣那批還在撐著平均成本",
+   "sources": "site-new hnupl：固定扣 +0.05、不扣 +0.19（11/27）",
+   "note": "11/30 補漏（第一版合併時漏寫）；接話不配圖",
+   "style": "口語版",
+   "order": 1
+  },
+  {
+   "n": 48,
+   "status": "skip",
+   "kind": "followup",
+   "url": "https://x.com/SDW73061693/status/2127203067401785843",
+   "id": "2127203067401785843",
+   "author": "SDW73061693",
+   "name": "Steven🇺🇸",
+   "followers": 5516,
+   "posted": "Mon Nov 30 00:48:27 +0000 2026",
+   "lang": "zh",
+   "angle": "按讚就好",
+   "summary": "@songpu717 没有新资金接盘",
+   "reply": "",
+   "sources": "",
+   "note": "按讚就好：他的帖子底下第三輪、沒問問題（「沒有新資金接盤」同意我們上一則）",
+   "order": 2
+  },
+  {
    "n": 45,
    "status": "send",
    "kind": "followup",
@@ -20,7 +57,7 @@
    "sources": "etfcost、etf20（Yi888C）；hnupl（mcf0310）",
    "note": "11/30 使用者點名要回；原本因第三輪、沒問問題標按讚；接話不配圖",
    "style": "口語版",
-   "order": 1
+   "order": 3
   },
   {
    "n": 46,
@@ -39,7 +76,7 @@
    "sources": "etfcost、etf20（Yi888C）；hnupl（mcf0310）",
    "note": "11/30 使用者點名要回；原本因第三輪、沒問問題標按讚；接話不配圖",
    "style": "口語版",
-   "order": 2
+   "order": 4
   },
   {
    "n": 16,
@@ -58,7 +95,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 3
+   "order": 5
   },
   {
    "n": 17,
@@ -77,7 +114,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 4
+   "order": 6
   },
   {
    "n": 18,
@@ -96,7 +133,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 5
+   "order": 7
   },
   {
    "n": 19,
@@ -115,7 +152,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 6
+   "order": 8
   },
   {
    "n": 20,
@@ -134,7 +171,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 7
+   "order": 9
   },
   {
    "n": 21,
@@ -153,7 +190,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 8
+   "order": 10
   },
   {
    "n": 22,
@@ -172,7 +209,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 9
+   "order": 11
   },
   {
    "n": 23,
@@ -191,7 +228,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 10
+   "order": 12
   },
   {
    "n": 24,
@@ -210,7 +247,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 11
+   "order": 13
   },
   {
    "n": 25,
@@ -229,7 +266,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 12
+   "order": 14
   },
   {
    "n": 26,
@@ -248,7 +285,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 13
+   "order": 15
   },
   {
    "n": 27,
@@ -267,7 +304,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 14
+   "order": 16
   },
   {
    "n": 28,
@@ -286,7 +323,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 15
+   "order": 17
   },
   {
    "n": 29,
@@ -305,7 +342,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 16
+   "order": 18
   },
   {
    "n": 30,
@@ -324,7 +361,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 17
+   "order": 19
   },
   {
    "n": 31,
@@ -343,7 +380,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 18
+   "order": 20
   },
   {
    "n": 32,
@@ -362,7 +399,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 19
+   "order": 21
   },
   {
    "n": 33,
@@ -381,7 +418,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 20
+   "order": 22
   },
   {
    "n": 34,
@@ -400,7 +437,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 21
+   "order": 23
   },
   {
    "n": 35,
@@ -419,7 +456,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 22
+   "order": 24
   },
   {
    "n": 36,
@@ -438,7 +475,7 @@
    "sources": "見回覆內文；數字出自 data/latest.json 11/29 收盤版（monthly、etf20、etfcost、whales、hnupl、ls_acct、fng、bvx）",
    "note": "11/30 09:0x 補漏：mentions.py 讀我們時間線第 2 頁起 404，昨天傍晚後我們發的回覆底下的留言都沒掃到；用 X 通知頁逐則核對；接話不配圖",
    "style": "口語版",
-   "order": 23
+   "order": 25
   },
   {
    "n": 37,
@@ -456,7 +493,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「哈啊哈，这样啊」",
-   "order": 24
+   "order": 26
   },
   {
    "n": 38,
@@ -474,7 +511,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「哦，这样得啊」",
-   "order": 25
+   "order": 27
   },
   {
    "n": 39,
@@ -492,7 +529,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「这种已经剔除了」，下一則同一人有內容的另回",
-   "order": 26
+   "order": 28
   },
   {
    "n": 40,
@@ -510,7 +547,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「嗯嗯」",
-   "order": 27
+   "order": 29
   },
   {
    "n": 41,
@@ -528,7 +565,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「是啊」",
-   "order": 28
+   "order": 30
   },
   {
    "n": 42,
@@ -546,7 +583,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「对啊」",
-   "order": 29
+   "order": 31
   },
   {
    "n": 43,
@@ -564,7 +601,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：😂",
-   "order": 30
+   "order": 32
   },
   {
    "n": 44,
@@ -582,7 +619,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「原来如此」",
-   "order": 31
+   "order": 33
   },
   {
    "n": 1,
@@ -600,7 +637,7 @@
    "sources": "deriv.taker 11/29：spot d7 −2,973、cb d7 −4,807（pct 0）、perp d7 +10,028",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 32,
+   "order": 34,
    "take": "反彈靠永續撐，現貨還在賣"
   },
   {
@@ -619,7 +656,7 @@
    "sources": "price.bar 11/29：range_pct 4.61、close_pos_pct 64.2、vol_vs_20dma 0.873",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 33,
+   "order": 35,
    "take": "週末量縮，掃出去的那一刺要等量回來驗"
   },
   {
@@ -638,7 +675,7 @@
    "sources": "price.bar 11/29 range 4.61%；flows.etf 11/17–11/27 連 8 個交易日淨流出",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 34,
+   "order": 36,
    "take": "晴不晴看 ETF 停不停流"
   },
   {
@@ -657,7 +694,7 @@
    "sources": "2018/12 低點 3,200 對 19,700（−84%）、2022/11 15,500 對 69,000（−77%）；11/29 收盤 59,954 對 126,272（−52.5%）",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）",
    "style": "口語版",
-   "order": 35,
+   "order": 37,
    "take": "日期像，深度不像"
   },
   {
@@ -677,7 +714,7 @@
    "sources": "onchain.dd；price.vol rv30 46.41、rv30_pct1y 74.8（11/29）",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 36
+   "order": 38
   },
   {
    "n": 6,
@@ -696,7 +733,7 @@
    "sources": "flows.rc_liq：chg30 −1.93%、state_run_days 16",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 37
+   "order": 39
   },
   {
    "n": 7,
@@ -715,7 +752,7 @@
    "sources": "onchain.rloss：11/20 峰 2,843M、11/28 434M；flows.etf 連 8 個交易日",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 38
+   "order": 40
   },
   {
    "n": 8,
@@ -734,7 +771,7 @@
    "sources": "next-sell lthpeak 卡：11/24 高峰的 68%、高峰 46% 套著",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 39
+   "order": 41
   },
   {
    "n": 9,
@@ -753,7 +790,7 @@
    "sources": "price.monthly：base 77,437、11/29 收 59,954（−22.6%）；2018 −36.99%；11 月收跌年 12 月 5/5 收跌",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 40
+   "order": 42
   },
   {
    "n": 10,
@@ -772,7 +809,7 @@
    "sources": "price.swing：end_level 67,627、close 59,954、ext 58,806",
    "note": "11/30 08:4x 使用者「先跑一遍回覆」手動跑（08:30 自動任務沒恢復）；接話不配圖",
    "style": "口語版",
-   "order": 41
+   "order": 43
   },
   {
    "n": 11,
@@ -790,7 +827,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：11/27 的舊留言，昨天已列按讚",
-   "order": 42
+   "order": 44
   },
   {
    "n": 12,
@@ -808,7 +845,7 @@
    "reply": "",
    "sources": "",
    "note": "按讚就好：「持續關注」",
-   "order": 43
+   "order": 45
   }
  ]
 }

@@ -73,6 +73,31 @@ def main():
         if not res or not cur: break
         old_pages = old_pages + 1 if max(t.get('created_timestamp') or 0 for t in res) < t0 else 0
         if old_pages >= 2: break
+    # 2026-11-30：fxtwitter 的 with_replies 只回最新約 20 則、第 2 頁起常 404。一天回 300 則時，
+    # 昨天傍晚以後我們發的回覆全看不到，底下 24 則留言沒接（使用者在通知頁發現）。
+    # 補法：從 replies.json（今天＋git 裡前一天的版本）拿我們回過的對方貼文，打開那串，找我們自己那則回覆。
+    have_ids = {t['id'] for t in ours}
+    targets = set()
+    def _ids_from(js):
+        try: return {str(i.get('id')) for i in json.loads(js).get('items', []) if i.get('status') == 'send' and i.get('id')}
+        except Exception: return set()
+    try: targets |= _ids_from(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8').read())
+    except Exception: pass
+    try:
+        import subprocess
+        day0 = time.strftime('%Y-%m-%d 00:00', time.localtime(now))
+        rev = subprocess.run(['git', '-C', ROOT, 'rev-list', '-1', f'--before={day0}', 'HEAD', '--', 'data/replies.json'], capture_output=True, text=True).stdout.strip()
+        if rev: targets |= _ids_from(subprocess.run(['git', '-C', ROOT, 'show', f'{rev}:data/replies.json'], capture_output=True, text=True).stdout)
+    except Exception as e: print('讀前一天的 replies.json 失敗', e, file=sys.stderr)
+    def _mine_under(tid):
+        try: c = fetch(f'https://api.fxtwitter.com/2/conversation/{tid}')
+        except Exception: return []
+        return [r for r in c.get('replies') or [] if (r.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower()]
+    from concurrent.futures import ThreadPoolExecutor as _TPE
+    with _TPE(6) as ex:
+        for rs in ex.map(_mine_under, sorted(targets)):
+            for r in rs:
+                if r['id'] not in have_ids: ours.append(r); _cache[r['id']] = r; have_ids.add(r['id'])
     answered = {parent_of(t) for t in ours if parent_of(t)}   # 翻到的全部回覆都算（舊留言可能是更早接的）
     ours = list({t['id']: t for t in ours if (t.get('created_timestamp') or 0) >= t0}.values())
     for t in ours: t['_r0'] = r0
