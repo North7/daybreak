@@ -401,21 +401,22 @@ def tone_notes(items):
     if len(c) > max(1, n // 10): out.append(f'對比句（不是 X 是 Y／X 和 Y 是兩回事／not X）{len(c)} 則：{c}，一批裡偶爾一兩次，其他改直述（2026-11-20）')
     # 2026-11-20 使用者（11/19 角度分析）：長度要亂，不少回覆只要一句、20 字上下；角度別都寫成「同意＋補」；方向題別都縮回「不替人答」
     one = [it for it in R if len([x for x in it['reply'].strip().split('\n') if x.strip()]) == 1 and (len(re.sub(r'\s', '', it['reply'])) <= 25 if it.get('lang') != 'en' else len(it['reply']) <= 90)]
-    # 2026-11-29 使用者選 Grok 語言分析：本文至少 45 字、兩到三行（取代 11/20「一句話短回覆三成」）
-    short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 45]
-    if short45: out.append(f'回原創的本文不到 45 字 {len(short45)} 則：{short45[:15]}，至少 45 字、兩到三行，最後一句放條件或歷史比例（11/29 使用者選 Grok 的規則）')
+    # 回覆規則總表 RULES.md 4-1（2026-11-30 定案）：45 字、兩到三行只用在回大帳號；接話和新帳號長短跟著對方
+    short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and (it.get('followers') or 0) >= 30000 and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 45]
+    if short45: out.append(f'回大帳號的本文不到 45 字 {short45[:15]}：大帳號至少 45 字、兩到三行（RULES.md 4-1）')
     ang = [it['n'] for it in R if it.get('kind') != 'followup' and re.search(r'同意|補|順著', it.get('angle') or '')]
     if len(ang) > max(3, n * 3 // 10): out.append(f'角度寫成「同意／補／順著」{len(ang)} 則：{ang[:15]}…，角度寫態度（吐槽、心涼、好笑、哪點講對、想知道他什麼），不要每則都補一層數據')
     dodge = [it['n'] for it in R if re.search(r'不替人答|不猜|不答|兩種讀法都', it['reply'])]
     if len(dodge) > 2: out.append(f'「不替人答／不猜」{len(dodge)} 則：{dodge}，方向題可以給一句帶感受的看法（這位置誰都不敢喊），不給價位和買賣就好''')
-    if share(lambda t: len(DECIMAL.findall(t)) >= 1) > 0.3: out.append(f'帶小數的回覆 {share(lambda t: DECIMAL.search(t)):.0%}，超過三成：能取整就取整')
+    dec = [it['n'] for it in R if DECIMAL.search(it['reply'])]
+    if len(dec) > max(2, n // 10): out.append(f'帶小數的回覆 {len(dec)} 則：{dec[:15]}，不寫小數，用約數（「快 10 萬顆」「約 20%」）（RULES.md 3-4）')
     # 2026-11-08 使用者：回覆要有深度、嚴謹、有態度、有觀點。「短回覆約三分之一」只看接話；回別人原創太短的另外列出來。
     F = [it['reply'] for it in R if it.get('kind') == 'followup']
     # 2026-11-29：「接話短回覆四分之一」提醒拿掉（使用者選 Grok：本文至少 45 字）
     # 2026-11-09 使用者：「回覆更是這樣，多說觀點和結論，數據少量支持就行，不然很像數據機器人」。日期（11/06、2025/10）、年份、網址、「200 日均線」「30 天」這種名稱不算數字。
     NUM = re.compile(r'(?<![\d/.])(?!(?:19|20)\d\d(?![\d,]))\d[\d,]*(?:\.\d+)?(?![\d/])(?!-day|-week| ?(?:日|週)均線| ?天)')   # 年份、200 日均線、30 天這種名稱不算
-    many = [it['n'] for it in R if len(NUM.findall(re.sub(r'https?://\S+', '', it['reply']))) > 3]
-    if many: out.append(f'數字超過 3 個：{many}，第一行先講判斷，數字留一兩個撐它就好（voice.md「觀點為主、數據為輔」）')
+    many = [it['n'] for it in R if len(NUM.findall(re.sub(r'https?://\S+', '', it['reply']))) > 2]
+    if many: out.append(f'數字超過 2 個：{many[:20]}，一則最多 2 個、大部分 1 個（RULES.md 3-4）')
     # 2026-11-20 使用者：「現在的回覆好像又幾乎沒有數據了，走到另一個灌水的極端」「按照 10% 的比例調整」。沒數字的中文回覆 11/19 是 55%。
     # 方向：大部分帶一個對方沒有的讀數撐看法、翻成白話；沒數字的（閒聊、短接話）抓 10% 左右。只提醒、不擋。日期、年份不算數字，「連 192 天」算。
     zh = [it for it in R if it.get('lang') == 'zh']
@@ -425,7 +426,7 @@ def tone_notes(items):
             return bool(re.search(r'\d', t))
         bare = [it for it in zh if not has_num(it['reply'])]
         b = len(bare) / len(zh)
-        if b > 0.12: out.append(f'中文回覆 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，目標 10% 左右：{[it["n"] for it in bare]}。除了閒聊和短接話，原句和吐槽留著，數字接在後面補一個對方沒有的讀數、帶口徑（「ETF 一路在往外流，淨流出快 27 億美元」），不拿數字換掉有語氣的半句（2026-11-20）')
+        if b < 0.2: out.append(f'中文回覆只有 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，目標三成左右：聊天、心情、同意時一句話接就好，不硬塞讀數（RULES.md 3-4，取代 11/20 的 10%）')
     # 2026-11-26 使用者轉 Gemini 評語（#81 AiCoinzh）：「你看 A，還是看 B？」二選一反問收尾是硬塞互動
     ab = [it['n'] for it in R if re.search(r'還是[^\n？?]{1,30}[？?]\s*$|\bor\b[^\n?]{1,40}\?\s*$', it['reply'])]
     if ab: out.append(f'二選一反問收尾（是 A 還是 B？）{len(ab)} 則：{ab}，想知道就直接問一件事，不想知道就停在上一句（voice.md 2026-11-26）')
@@ -471,11 +472,11 @@ def tone_notes(items):
     # 2026-11-27 使用者：「大帳號不設限」，取消「3 萬粉以上一天 1–2 則」的提醒（1 小時內、一律配圖照舊）
     noimg = [it['n'] for it in big if not it.get('image')]
     # 2026-11-30 使用者：「恢復 1 萬粉以上配圖」（11/29 晚照 Grok 拿掉之後，11/30 早上 76 則回原創只配 2 張，連十幾萬粉的大帳號都沒配）
-    if noimg: out.append(f'3 萬粉以上的回覆沒配圖：{noimg}，曝光型一律配網站圖（真的沒有就在 note 寫原因）')
+    if noimg: out.append(f'3 萬粉以上的回覆沒配圖：{noimg}，大帳號先找一張對得上的網站圖，能配就配（RULES.md 5，不強制）')
     # 2026-11-13 使用者同意：配圖門檻從 3 萬粉降到 1 萬粉（依據見私人倉庫 ops/replies/README.md）
     mid = [it['n'] for it in live if it.get('kind') != 'followup' and it.get('mode') != 'quote' and 10000 <= (it.get('followers') or 0) < 30000
            and not it.get('image') and '不配圖' not in (it.get('note') or '')]
-    if mid: out.append(f'1 萬–3 萬粉的回覆沒配圖：{mid}，能配就配；同一張圖今天用過也可以再用，真的沒有同向的圖才在 note 寫「不配圖：原因」（11/30 使用者恢復）')
+    # 1 萬–3 萬粉的沒配圖提醒拿掉：配圖不強制、只有大帳號優先（RULES.md 5，2026-11-30 使用者）
 
     if any(it.get('image') for it in items):
         many = {k: v for k, v in IMG_USE.items() if len(v) > 3}
