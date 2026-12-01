@@ -443,6 +443,30 @@ def build(L, N, E, dn, X):
           dz='已實現市值是每顆幣用最後一次移動時的價格計價後的加總，可以看成全體持有者的總成本。30 日變化大於 0 代表有新資金用更高的價格接手；小於等於 0（橘紅底色）代表新資金停止流入。這只是資金背景，不是買賣訊號。',
           de='Realized cap values every coin at the price it last moved at, so it is roughly the total cost of all holders. A 30-day change above 0 means new money is paying higher prices; at or below 0 (orange-red shading) means inflows have stalled. Background only, not a trading signal.')
 
+    def c_ssro():   # 2026-12-01 使用者看了貝格先生引用的 Glassnode「SSR Oscillator」後說「加這個指標」（ssr_osc.py）
+        x = (f.get('stables') or {}).get('ssr')
+        if not x or len(x.get('rows') or []) < 300: return NA('ssro', '穩定幣供應比率（SSR）震盪指標', 'Stablecoin Supply Ratio (SSR) Oscillator', '穩定幣供應比率（flows.stables.ssr）', 'the stablecoin supply ratio (flows.stables.ssr)')
+        from say_data import own
+        s2 = lambda v: ('%+.2f' % v).replace('-', '−'); p0 = lambda v: ('%+.0f%%' % v).replace('-', '−'); b, bb, s0, s1 = x['base90'], x['blue90'], x['s0'], x['s1']
+        bad0 = [e for e in x['x0'] if e['r90'] is not None and e['r90'] < 0]
+        where = '藍區（比近 200 天便宜）' if x['blue'] else '紅區（比近 200 天貴）'; wheree = 'the blue zone (cheaper than the past 200 days)' if x['blue'] else 'the red zone (dearer than the past 200 days)'
+        return dict(k='ssro', zh='穩定幣供應比率（SSR）震盪指標', en='Stablecoin Supply Ratio (SSR) Oscillator', hz='SSR 在自己 200 天通道裡的位置（幾個標準差）', he='SSR within its own 200-day band (standard deviations)',
+          f='s2', rows=x['rows'], p=1, rng=0, src='CoinMetrics · DefiLlama · {d}',
+          ser=[ser(2, zh='SSR 震盪指標', en='SSR Oscillator', t='sign', base=0, hi='dn', lo='c4', w=1.6)],
+          refs=[dict(v=0, col='k2', solid=1), dict(v=2, col='k2', zh='+2 通道上緣', en='+2 upper band'), dict(v=-2, col='k2', zh='−2 通道下緣', en='−2 lower band')],
+          leg=[['c4', '藍：比近 200 天便宜（穩定幣相對多）', 'Blue: cheaper than the past 200 days (more stablecoins relative to BTC)', 'line'], ['dn', '紅：比近 200 天貴', 'Red: dearer than the past 200 days', 'line']],
+          say=own([('現在', 'Now', s2(x['v']), s2(x['v']), 'neu', '在%s已經 %d 天；30 天前 %s，近一年在 %s 到 %s 之間。' % (where, x['run'], s2(x['v30']), s2(x['lo365']), s2(x['hi365'])), 'In %s for %d days; %s thirty days ago, between %s and %s over the past year.' % (wheree, x['run'], s2(x['v30']), s2(x['lo365']), s2(x['hi365']))),
+                   ('剛轉藍之後', 'After turning blue', '%d / %d' % (s0['up'], s0['n']), '%d / %d' % (s0['up'], s0['n']), 'neu', '由紅轉藍 90 天後上漲的次數，中位數 %s；但 %s。任一天 %d%%、%s。' % (p0(s0['med']), '、'.join('%s 那次 %s' % (e['d'][:7].replace('-', '/'), p0(e['r90'])) for e in bad0), b['upp'], p0(b['med'])),
+                    'Rises 90 days after turning from red to blue, median %s; but %s. Any day: %d%%, %s.' % (p0(s0['med']), ', '.join('%s in %s' % (p0(e['r90']), e['d'][:7]) for e in bad0), b['upp'], p0(b['med']))),
+                   ('藍區的日子', 'Blue-zone days', '%d%%' % bb['upp'], '%d%%' % bb['upp'], 'neu', '90 天後上漲的比例，中位數 %s；和任一天（%d%%）差不多。跌得更深（穿過 −1、−2）也沒有比較好。' % (p0(bb['med']), b['upp']), 'Share up 90 days later, median %s, about the same as any day (%d%%). Deeper readings (below −1 or −2) did no better.' % (p0(bb['med']), b['upp']))],
+                  'SSR 震盪指標 %s，在%s；穩定幣相對 BTC 變多了，但過去在藍區的日子，之後漲跌和平常差不多。' % (s2(x['v']), where), 'The SSR Oscillator is %s, in %s: stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.' % (s2(x['v']), wheree)),
+          dz=('這是什麼：SSR（穩定幣供應比率）＝ BTC 市值 ÷ 美元穩定幣總市值。數字低，代表場邊的穩定幣相對 BTC 多，能買的比較多；數字高則相反。震盪指標看的是 SSR 在自己近 200 天布林通道（200, 2）裡的位置：（今天的 SSR − 200 天平均）÷ 200 天標準差，±2 就是通道上下緣。'
+              '怎麼看：小於 0（藍）是比近 200 天便宜，大於 0（紅）是比近 200 天貴；上面的價格線跟著塗色。這是中期的相對位置，不是週期底部指標。'
+              '要保留的地方：回測（%s 起）：由紅轉藍 %d 次，90 天後 %d 次上漲、中位數 %s，但有 %d 次跌了 19%%–42%%；藍區的日子整體 %d%% 上漲，和任一天的 %d%% 差不多；穿過 −1、−2 也沒有比較好。穩定幣用 DefiLlama 全部美元穩定幣，和 Glassnode 的名單不同，數值不會完全一樣。只作讀值。') % (x['since'][:7].replace('-', '/'), s0['n'], s0['up'], p0(s0['med']), len(bad0), bb['upp'], b['upp']),
+          de=('What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today\'s SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. '
+              'How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. '
+              'Caveats: backtest since %s: turning from red to blue %d times, %d rose 90 days later with a median of %s, but %d fell 19–42%%; blue-zone days overall rose %d%% of the time, about the same as any day (%d%%); readings below −1 or −2 did no better. Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode\'s, so values will not match exactly. A reading only.') % (x['since'][:7], s0['n'], s0['up'], p0(s0['med']), len(bad0), bb['upp'], b['upp']))
+
     def c_stab():   # 顏色：drawFlowCharts 裡 #c-stab 的 oxPane（30 天增減 split:[up, down]＝增加綠、減少紅）
         x = f.get('stables'); m = {r[0]: r[1] for r in (x or {}).get('rows') or []}; rows = []
         for d, v in sorted(m.items()):   # 照現有網站：30 天前那一筆（前後差兩天內都算）
@@ -831,7 +855,7 @@ def build(L, N, E, dn, X):
     return [
         grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_cot()]),
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
-        grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab()]),
+        grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),

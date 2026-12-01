@@ -1399,6 +1399,11 @@ try:
                         rows=[[_dn9(d_), round(v_ / 1e9, 1)] for d_, v_ in sc if d_ >= '2020-01-01'][::-3][::-1],   # 2026-11-09 圖改成上格價格、下格 30 天增減：從近 2 年放寬到 2020 起（每 3 天一點）
                         note='DefiLlama 全部美元穩定幣流通量；只作讀值')
 except Exception as e: errors.append(f'stables {e}')
+# G9a2. 2026-12-01 使用者看了貝格先生的「SSR Oscillator」後說「加這個指標」：穩定幣供應比率（SSR）震盪指標（ssr_osc.py）
+try:
+    if R.get('stables') and globals().get('cm'):
+        import ssr_osc; R['stables']['ssr'] = ssr_osc.build(sc, cm, LAST, globals().get('PXC'))
+except Exception as e: errors.append(f'ssr_osc {e}')
 # G9b. Coinbase 溢價：Coinbase BTC-USD 與 Binance BTC-USDT 每日收盤的價差（%）。正值＝美國買盤較強。
 #   2026-11-12 起扣掉 USDT 對美元的折溢價（cb_premium.py）：USDT-USD 也從 Coinbase 抓，取不到就退回沒扣的算法
 try:

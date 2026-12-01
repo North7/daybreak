@@ -55,6 +55,11 @@ def exflow(L):
     return V('neu', '流量在平常範圍', 'Flows are ordinary', '30 天淨流量不極端；流量本身分不出方向。', 'The 30-day net flow is not extreme; flows alone do not set direction.')
 def whcorr(L):   # 2026-11-29 同一週的相關，沒有回測，不指方向
     return V('neu', '不指方向', 'No direction', '這是各層地址和價格同一週的相關，說的是誰跟著漲、誰逢低買，沒有回測說之後價格怎麼走。', 'This is a same-week correlation between address tiers and price: who buys strength and who buys dips, with no backtest of what price does next.', '', '')
+def ssro(L):   # 2026-12-01 藍區之後和任一天差不多，不指方向
+    x = (F(L).get('stables') or {}).get('ssr') or {}
+    return V('neu', '藍區：穩定幣相對多' if x.get('blue') else '紅區：穩定幣相對少', 'Blue: more stablecoins relative to BTC' if x.get('blue') else 'Red: fewer stablecoins relative to BTC',
+             '比近 200 天便宜，場邊的錢相對多；但過去藍區的日子，之後漲跌和任一天差不多，不指方向。' if x.get('blue') else '比近 200 天貴；過去紅區之後的漲跌和任一天差不多，不指方向。',
+             'Cheaper than the past 200 days, with more money on the sidelines; but past blue-zone days did about as well as any day, so no direction.' if x.get('blue') else 'Dearer than the past 200 days; past red-zone days did about as well as any day, so no direction.', '', '')
 def exch(L):
     c = O(L)['exchange']['exchange_supply_chg30_pct']
     return V('up', '交易所存幣在減', 'Exchange balances are falling', '幣被提走保管，潛在賣壓變少。', 'Coins are being withdrawn, which lowers potential selling.', '30 天轉為增加', 'A 30-day increase') if c < 0 else V('down', '交易所存幣在增', 'Exchange balances are rising', '幣在流進交易所，潛在賣壓增加。', 'Coins are moving onto exchanges, which adds potential selling.', '30 天轉為減少', 'A 30-day decrease')
