@@ -1,16 +1,16 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/cohort",
-   "chart": "data/picks/onchain-cohort.png",
-   "chart_en": "data/picks/onchain-cohort-en.png",
+   "id": "cycle/tmh",
+   "chart": "data/picks/cycle-tmh.png",
+   "chart_en": "data/picks/cycle-tmh-en.png",
    "name": {
-    "zh": "長短期持有者供給",
-    "en": "Short- and long-term holder supply"
+    "zh": "Tidemark 歷史：頂部與底部訊號",
+    "en": "Tidemark history: top and bottom signals"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
+   "link": "https://daybreak.aronlab.dev/app/?k=tmh"
   }
  ]
 }
