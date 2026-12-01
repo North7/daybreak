@@ -1,6 +1,6 @@
 # Daybreak · Nov 30, 2026 close edition, No.56
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 139 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 140 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-11-30
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: the prior low is being held with leverage; long-ter
 
 BTC close $59,538 (-0.7%)
 
-139 charts. Today: 31 bullish, 48 bearish, 41 neutral, 19 reference charts without a lean.
+140 charts. Today: 31 bullish, 48 bearish, 41 neutral, 20 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -923,6 +923,12 @@ What it shows: The 30-day change in all US-dollar stablecoins in circulation, as
 Source: DefiLlama · 11/30
 
 Page: https://daybreak.aronlab.dev/en/charts/stab/
+
+### Stablecoin Supply Ratio (SSR) Oscillator
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
 ### Big holders, 30-day net change
 
