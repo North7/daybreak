@@ -6,6 +6,7 @@ SG = [('深夜', 'Deep night', '底部區', 'bottom zone', 'c3'), ('入夜', 'Ni
 SC = [s[4] for s in SG]
 HG = [(0, 'c3'), (20, 'c4'), (45, 'up'), (70, 'c5'), (90, 'ac'), (100, 'ac')]
 def hcol(v):   # 照現有網站 dwCol：熱度 0/20/45/70/90 對到五個階段色，中間線性內插
+    if v is None: return 'k2'   # 2026-12-01：某一項當天沒資料（CoinMetrics 最新一天的 MVRV 空白），整頁建置不能因此失敗
     v = max(0, min(100, v))
     for i in range(len(HG) - 1):
         if v <= HG[i + 1][0]:
@@ -108,8 +109,10 @@ def build(L, N, E, dn, X):
           'Together they give five stages: heat at %d or below is deep night (bottom zone), %d or above is dusk (overheated); in between, a downward direction is nightfall (falling), an upward one with heat under %d is daybreak (early rise), and %d or more is daylight (rising). '
           'How to read it: the lower panel is weekly heat and the upper one price, both coloured by the stage at the time; circles mark past cycle tops and bottoms, with the heat then. '
           'Caveats: heat is only ranked against four years, so every cycle has a "cheapest" stretch that is not cheap in absolute terms; in the last two cycles valuations peaked before price, so dusk tends to come early; there are only about three cycles since 2013, so the statistics describe history.') % (th['cold'], th['hot'], th['mid'], th['mid']))
-    comp = [row(RGN[c['key']][0], RGN[c['key']][1], c['pct'], f='n0', bar=c['pct'], mk=th['hot'], col=hcol(c['pct']), nz='估值 · 和近 4 年比的排名', ne='Valuation · rank against four years') for c in dw['heat_c']] + \
-           [row(RGN[c['key']][0], RGN[c['key']][1], c['z'], f='s2', nz='趨勢 · 正的往上、負的往下', ne='Trend · positive up, negative down', **zbar(c['z'])) for c in dw['trend_c']]
+    comp = [(row(RGN[c['key']][0], RGN[c['key']][1], c['pct'], f='n0', bar=c['pct'], mk=th['hot'], col=hcol(c['pct']), nz='估值 · 和近 4 年比的排名', ne='Valuation · rank against four years') if c.get('pct') is not None else
+             row(RGN[c['key']][0], RGN[c['key']][1], '—', ve='—', nz='估值 · 今天沒有資料，熱度用其他幾項平均', ne='Valuation · no data today; heat averages the others')) for c in dw['heat_c']] + \
+           [(row(RGN[c['key']][0], RGN[c['key']][1], c['z'], f='s2', nz='趨勢 · 正的往上、負的往下', ne='Trend · positive up, negative down', **zbar(c['z'])) if c.get('z') is not None else
+             row(RGN[c['key']][0], RGN[c['key']][1], '—', ve='—', nz='趨勢 · 今天沒有資料', ne='Trend · no data today')) for c in dw['trend_c']]
     X['dawnc'] = dict(k='dawnc', zh='晨昏指數的組成', en='What the Dawn–Dusk Index is made of', hz='熱度', he='Heat', hs=dict(v=dw['heat'], f='n1'), list=dict(rows=comp),
       dz=('這是什麼：把晨昏指數拆開來看。前五列是熱度的來源，後四列是方向的來源。'
           '怎麼看：估值那五列，每一項和近 4 年比排第幾（0＝近 4 年最便宜，100＝最貴），五個的平均就是熱度，橫條上的直線是黃昏的門檻 %d。趨勢那四列，往右（綠）是往上、往左（紅）是往下，直線是 0，四個合起來決定方向。'
