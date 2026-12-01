@@ -345,9 +345,12 @@ def build(L, N, E, dn, X):
          'Caveats: it uses price alone, and the 2025 top never reached 1; tops are getting milder, so it may get harder to reach.')
     tm = cy['tidemark']; tl = lambda v: 'ac' if v is not None and v >= 70 else 'c5' if v is not None and v >= 50 else 'k2'
     CE = {'鏈上估值': 'On-chain valuation', '持有者行為': 'Holder behaviour', '資金流與機構': 'Flows and institutions', '槓桿與衍生品': 'Leverage and derivatives', '情緒': 'Sentiment'}
-    X['tm'] = dict(k='tm', zh='Tidemark：外部模型的頂部和底部分數', en='Tidemark: an outside model\'s top and bottom scores', hz='頂部分數（0–100，50 進入頂部窗口）', he='Top score (0–100; 50 opens the top window)', hs=dict(v=tm['top']['signal'], f='n1'),
-      list=dict(rows=[row('頂部分數', 'Top score', tm['top']['signal'], f='n1', bar=tm['top']['signal'], mk=[50, 70], bc='ac', nz='50 進入頂部窗口、70 高度警戒', ne='50 opens the top window, 70 is high alert'), row('底部分數', 'Bottom score', tm['bottom']['signal'], f='n1', bar=tm['bottom']['signal'], mk=[50, 70], bc='ac', nz='50 進入底部區、70 強烈底部', ne='50 opens the bottom zone, 70 a strong bottom'),
-                      row('熱度（估值多貴）', 'Heat (how expensive)', tm['top']['heat'], f='n1', bar=tm['top']['heat'], mk=[40, 65], bc='ac'), row('冷度（估值多便宜）', 'Cold (how cheap)', tm['bottom']['cold'], f='n1', bar=tm['bottom']['cold'], bc='ac')] +
+    TMB = tm['bottom']['signal'] > tm['top']['signal']   # 2026-12-01 使用者「daybreak 上的 tidemark 是不是只有頂部訊號」→「改，跟著分數切」：底部分數比較高時，大數字、第一列和歷史圖的預設都換成底部
+    _tr = [row('頂部分數', 'Top score', tm['top']['signal'], f='n1', bar=tm['top']['signal'], mk=[50, 70], bc='ac', nz='50 進入頂部窗口、70 高度警戒', ne='50 opens the top window, 70 is high alert'), row('熱度（估值多貴）', 'Heat (how expensive)', tm['top']['heat'], f='n1', bar=tm['top']['heat'], mk=[40, 65], bc='ac')]
+    _br = [row('底部分數', 'Bottom score', tm['bottom']['signal'], f='n1', bar=tm['bottom']['signal'], mk=[50, 70], bc='ac', nz='50 進入底部區、70 強烈底部', ne='50 opens the bottom zone, 70 a strong bottom'), row('冷度（估值多便宜）', 'Cold (how cheap)', tm['bottom']['cold'], f='n1', bar=tm['bottom']['cold'], bc='ac')]
+    X['tm'] = dict(k='tm', zh='Tidemark：外部模型的頂部和底部分數', en='Tidemark: an outside model\'s top and bottom scores',
+      hz='底部分數（0–100，50 進入底部區）' if TMB else '頂部分數（0–100，50 進入頂部窗口）', he='Bottom score (0–100; 50 opens the bottom zone)' if TMB else 'Top score (0–100; 50 opens the top window)', hs=dict(v=tm['bottom' if TMB else 'top']['signal'], f='n1'),
+      list=dict(rows=([_br[0], _tr[0], _br[1], _tr[1]] if TMB else [_tr[0], _br[0], _tr[1], _br[1]]) +
                      [row(c[0], CE.get(c[0], c[0]), c[1], f='n1', bar=c[1] if c[1] is not None else None, bc='ac' if (c[1] or 0) >= 80 else 'ink', nz='分項' if c[1] is not None else '這一項今天沒有資料', ne='Category' if c[1] is not None else 'No data today') for c in tm['cats']]),
       dz='這是什麼：Tidemark 是外部做的綜合模型，不是我們的指標。它把鏈上估值、持有者行為、資金流、槓桿、情緒等指標各自打分，再加上「離上一輪頂部或底部過了多久」，合成兩個 0–100 的分數：頂部分數量離頂部多近，底部分數量離底部多近。'
          '怎麼看：每一列是一個分數，橫條上的刻度是門檻：頂部 50 進入窗口、70 高度警戒；底部 50 進入底部區、70 強烈底部。下面幾列是各分項（越高越熱），今天沒資料的會標出來。'
@@ -359,7 +362,7 @@ def build(L, N, E, dn, X):
     if th_ and (tm.get('price_date') or tm.get('date')) and th_[-1][0] == dn(tm.get('price_date') or tm['date']) and (tm.get('top') or {}).get('signal') is not None and (tm.get('bottom') or {}).get('signal') is not None:   # 2026-12-01：Tidemark 頁面裡的歷史是逐輪回算的，最後一天和它的即時讀數（上一張卡、讀數、推薦文字用的）會差幾分（11/30 底部 49.2 對 51.5）；最後一點改用即時讀數，圖和字才一致
         tp_, bt_ = tm['top'], tm['bottom']; th_[-1][2:7] = [tp_['signal'], tp_.get('heat', th_[-1][3]), tp_.get('timing', th_[-1][4]), bt_['signal'], bt_.get('cold', th_[-1][6])]
     tmt = [dict(d=dn(d_), col='k2', dash='4 3') for d_ in tm['hist'].get('tops') or []]; tmb = [dict(d=dn(d_), col='k2', dash='4 3') for d_ in tm['hist'].get('bottoms') or []] + ([dict(d=dn(tm['hist']['low']['date']), col='up', dash='1 3', op=.9)] if (tm['hist'].get('low') or {}).get('date') else [])
-    X['tmh'] = dict(k='tmh', zh='Tidemark 分數的歷史', en='Tidemark scores over time',
+    X['tmh'] = dict(k='tmh', zh='Tidemark 分數的歷史', en='Tidemark scores over time', _m=1 if TMB else 0,   # 底部分數比較高時預設打開「底部視角」（_m 是網站記目前檢視的欄位）
       dz='這是什麼：外部模型 Tidemark（見上一張）兩個分數的歷史，2011 年起每週、近一年每天，可以看過去頂部和底部前後分數升到多高、提前多久亮。'
          '怎麼看：「頂部視角」粗線是頂部分數，另一條實線是熱度（估值多貴），灰虛線是時間（離以前頂部出現的時間多近），橫線是 50 窗口和 70 警戒，直虛線是歷次頂部。「底部視角」粗的綠線是底部分數，藍線是冷度（估值多便宜），橫線是 50 底部區，直虛線是歷次底部，綠色點線是這一輪到目前的低點。'
          '要保留的地方：歷史是用現在的規則回算的，不是當時真的這樣亮；有些指標 2012 年底以後才有，之前只有熱度。最後一天用的是 Tidemark 當天的即時讀數（和上一張卡同一個數），回算的歷史在同一天可能差幾分。',
@@ -637,7 +640,7 @@ def build(L, N, E, dn, X):
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
     G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'aviv', 'rrisk', 'pl', 'p6', 'p6v']),
-         grp('頂部訊號', 'Top signals', '離頂部有多近', 'How close to a top', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
+         grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
          grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'dd', 'capeff', 'path', 'long', 'mon'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
