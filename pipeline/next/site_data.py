@@ -252,23 +252,32 @@ def build(L, N, E, dn):
       hs=dict(v=ob['totals']['wide_bid'], f='usdM'), dz='七個交易所每 $1,000 一格的掛單金額（百萬美元）。這是每天 00:05 UTC 的一張快照，掛單隨時可以撤，只能看大概的位置。', de='Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.')
     oh = ob.get('hist') or []
     if len(oh) >= 20:   # 2026-12-01 使用者「可以加圖嗎」「感覺對短期想操作的人有幫助」：掛單簿買賣比的每日走勢（ob_hist.py）
+        OBT = 30   # 2026-12-01 使用者「偏買圖畫不出原文中那種訊號圖嗎」：照 Glassnode 那張，偏買很重的日子把價格線塗綠；只有兩個月資料排不出「前 5%」，用固定門檻：現貨買單比賣單多 30%（買單約是賣單的 1.86 倍）
+        nsig = sum(1 for r in oh if (r[2] or 0) >= OBT); sig_on = (oh[-1][2] or 0) >= OBT
         p1 = lambda v: ('%+.0f%%' % v).replace('-', '−'); lz = lambda v: ('偏買 %.0f%%' % v) if v >= 0 else ('偏賣 %.0f%%' % -v); hz_ = max(oh, key=lambda r: r[2] if r[2] is not None else -99); cur = oh[-1]; m7 = [r[2] for r in oh[-7:] if r[2] is not None]
         spos = sum(1 for r in oh if (r[2] or 0) > 0); d0 = oh[0][0]
         X['bookimb'] = dict(k='bookimb', zh='掛單簿買賣比：下面接的比上面賣的多嗎？', en='Order book balance: more bids below than asks above?', hz='現貨掛單，現價 ±15% 內買單比賣單多幾 %', he='Spot books: how much bids exceed asks within ±15%',
-          f='pct1', rows=[[dn(r[0]), r[1], r[2], r[3], r[4]] for r in oh], p=1, rng=0, src='Coinbase · Bitstamp · Gemini · Bitfinex · Deribit · Kraken · Hyperliquid · {d}',
-          ser=[ser(2, zh='現貨 ±15%', en='Spot ±15%', col='up', w=1.9), ser(3, zh='全部 ±15%（含永續）', en='All venues ±15% (incl. perps)', col='c4', w=1.2, op=.85), ser(4, zh='全部 ±5%（近價）', en='All venues ±5% (near price)', col='k2', w=1, dash='4 3')],
-          refs=[dict(v=0, col='k2', solid=1)],
+          f='pct1', rows=[[dn(r[0]), r[1], r[2], r[3], r[4], 1 if (r[2] or 0) >= OBT else 0] for r in oh], p=1, rng=0, src='Coinbase · Bitstamp · Gemini · Bitfinex · Deribit · Kraken · Hyperliquid · {d}',
+          ser=[ser(2, zh='現貨 ±15%', en='Spot ±15%', col='up', w=1.9, cc=5, cols={1: 'up'}), ser(3, zh='全部 ±15%（含永續）', en='All venues ±15% (incl. perps)', col='c4', w=1.2, op=.85), ser(4, zh='全部 ±5%（近價）', en='All venues ±5% (near price)', col='k2', w=1, dash='4 3')],
+          refs=[dict(v=0, col='k2', solid=1), dict(v=OBT, col='up', zh='%d%% 門檻' % OBT, en='%d%% line' % OBT)],
+          leg=[['up', '價格線變綠：現貨偏買 %d%% 以上的日子' % OBT, 'Green price: days with spot bids %d%%+ ahead' % OBT, 'line']],
           marks=[dict(d=dn(hz_[0]), v=hz_[2], col='up', up=1, zh='%s %s' % (hz_[0][5:].replace('-', '/'), p1(hz_[2])), en='%s %s' % (hz_[0][5:].replace('-', '/'), p1(hz_[2])))],
           say=_own([('現貨 ±15%', 'Spot ±15%', p1(cur[2]), p1(cur[2]), 'neu', '買單 $%dM、賣單 $%dM；%d 天裡 %d 天買單比較多。' % (round(cur[7]), round(cur[8]), len(oh), spos), '$%dM of bids against $%dM of asks; bids led on %d of %d days.' % (round(cur[7]), round(cur[8]), spos, len(oh))),
                     ('最偏買的一天', 'Most bid-heavy day', p1(hz_[2]), p1(hz_[2]), 'neu', '%s，中價 $%s。' % (hz_[0][5:].replace('-', '/'), format(hz_[1], ',')), '%s, mid price $%s.' % (hz_[0], format(hz_[1], ','))),
                     ('近價 ±5%', 'Near price ±5%', p1(cur[4]), p1(cur[4]), 'neu', '含永續的全部掛單；近價幾乎平衡代表偏買的是離現價遠的那一段。' if abs(cur[4]) < 10 else '含永續的全部掛單。', 'All venues including perps; a balanced near book means the bid lean sits further from price.' if abs(cur[4]) < 10 else 'All venues including perps.')],
                    '現貨掛單在現價上下 15%% 內%s；最近 7 天平均%s。' % (lz(cur[2]), lz(sum(m7) / len(m7))), 'Within 15%% of price, spot bids exceed asks by %s; %s on average over the last 7 days.' % (p1(cur[2]), p1(sum(m7) / len(m7)))),
           dz=('這是什麼：每天 00:05 UTC 拍一張掛單簿快照，算現價上下一段範圍內（買單 − 賣單）÷（買單＋賣單）。正的是下面等著買的比上面等著賣的多，負的相反。'
-              '怎麼看：綠色粗線只算四家現貨（Coinbase、Bitstamp、Gemini、Bitfinex）的 ±15%%，是主線；細線再加三家永續（Deribit、Kraken、Hyperliquid）；虛線是近價 ±5%%。圓圈標出最偏買的那天。'
-              '要保留的地方：掛單隨時可以撤，離價格越遠越便宜、越容易撤，「下面有人掛」不等於「接得住」；一天只有一張快照，盤中變化看不到。資料從 %s 開始，只有 %d 天，還不能說現在算不算歷史上少見，也沒有回測。只作讀值。') % (d0.replace('-', '/'), len(oh)),
+              '怎麼看：綠色粗線只算四家現貨（Coinbase、Bitstamp、Gemini、Bitfinex）的 ±15%%，是主線；細線再加三家永續（Deribit、Kraken、Hyperliquid）；虛線是近價 ±5%%。圓圈標出最偏買的那天。上面的價格線變綠的日子，是現貨偏買 %d%% 以上（買單約是賣單的 1.86 倍），參考 Glassnode「深度掛單簿偏買方」那張的畫法；%d 天裡有 %d 天，%s。'
+              '要保留的地方：掛單隨時可以撤，離價格越遠越便宜、越容易撤，「下面有人掛」不等於「接得住」；一天只有一張快照，盤中變化看不到。資料從 %s 開始，只有 %d 天，還不能說現在算不算歷史上少見，也沒有回測；Glassnode 那張是 2020 年以來最偏買的 5%%，我們的 %d%% 是固定門檻，不是同一把尺。只作讀值。') % (OBT, len(oh), nsig, '今天是' if sig_on else '今天不是', d0.replace('-', '/'), len(oh), OBT),
           de=('What it is: one order-book snapshot a day at 00:05 UTC; within a band around price, (bids − asks) ÷ (bids + asks). Positive means more orders waiting to buy below than to sell above; negative the reverse. '
-              'How to read it: the thick green line counts only four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex) within ±15%%, the main line; the thin line adds three perpetual venues (Deribit, Kraken, Hyperliquid); the dashed line is ±5%% near price. The circle marks the most bid-heavy day. '
-              'Caveats: orders can be pulled at any time, and the further from price the cheaper they are to place and pull, so "bids below" is not "support that holds"; one snapshot a day misses intraday moves. Data starts on %s with %d days, too short to say whether today is unusual, and there is no backtest. A reading only.') % (d0, len(oh)))
+              'How to read it: the thick green line counts only four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex) within ±15%%, the main line; the thin line adds three perpetual venues (Deribit, Kraken, Hyperliquid); the dashed line is ±5%% near price. The circle marks the most bid-heavy day. The price line turns green on days when spot bids lead by %d%% or more (bids about 1.86 times asks), after Glassnode\'s deep order-book bid-lean chart; %d of %d days so far, %s. '
+              'Caveats: orders can be pulled at any time, and the further from price the cheaper they are to place and pull, so "bids below" is not "support that holds"; one snapshot a day misses intraday moves. Data starts on %s with %d days, too short to say whether today is unusual, and there is no backtest; Glassnode\'s chart marks its top 5%% since 2020, while our %d%% is a fixed line, not the same yardstick. A reading only.') % (OBT, nsig, len(oh), 'including today' if sig_on else 'not today', d0, len(oh), OBT))
+        if 'bookimb' in X:   # 2026-12-01 同一天：第一個檢視照 Glassnode 那張畫，整張是價格線，偏買 30% 以上的日子塗綠；第二個檢視是原本的比例走勢
+            X['bookimb']['modes'] = [dict(mz='訊號圖', me='Signal chart', hz='BTC 價格，現貨偏買 %d%% 以上的日子塗綠' % OBT, he='BTC price, green on days with spot bids %d%%+ ahead' % OBT, hs=dict(v=oh[-1][1], f='usd0'),
+                                         f='usd0', p=None, one=1, kw=0, dom=None, hero=0, refs=[], marks=[], zones=[],
+                                         leg=[['up', '現貨偏買 %d%% 以上的日子' % OBT, 'Days with spot bids %d%%+ ahead' % OBT, 'line'], ['ink', '其他日子', 'Other days', 'line']],
+                                         ser=[ser(1, zh='BTC 價格', en='BTC price', t='cat', cc=5, cols=['ink', 'up'], w=2, names=[['其他日子', 'Other days'], ['現貨偏買 %d%% 以上' % OBT, 'Spot bids %d%%+ ahead' % OBT]])]),
+                                    dict(mz='買賣比走勢', me='Balance over time')]
     # ── 價位 › 這一段行情 ──
     sw = L['price']['swing']; cur = sw['current']; legs = sw['legs']; d0 = dn(legs[0]['start']) - 20; ds = dn(cur['start'])
     prow = [[r[0], r[1], round((r[1] / cur['p0'] - 1) * 100, 1) if r[0] >= ds else None] for r in L['chips']['stress']['rows'] if r[0] >= d0]
