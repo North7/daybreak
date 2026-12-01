@@ -5,6 +5,28 @@
  "items": [
   {
    "status": "send",
+   "image": null,
+   "lang": "zh",
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "ours",
+   "url": "https://x.com/serlo123/status/2127616443386839377",
+   "id": "2127616443386839377",
+   "author": "serlo123",
+   "name": "serlo123",
+   "followers": 10078,
+   "posted": "Tue Dec 01 04:11:03 +0000 2026",
+   "summary": "接 #56：不是說分析不好，是中間過程挺燒腦",
+   "angle": "中間那段連指標自己都在吵",
+   "take": "中間那段連指標都吵架，2022/6 又磨了 5 個月",
+   "reply": "懂了😂 中間那段連指標自己都在吵架，估值那組說便宜，短期持有者那組說半年後不到一半收漲\n2022/6 那次也是，全部喊便宜之後又磨了 5 個月才落底",
+   "sources": "長文 2026-12-01-34ind：短期持有者組半年後不到一半收漲；2022/6 便宜到 12 個後又磨 5 個月、再跌 17%",
+   "note": "置頂長文底下（接 #56）；使用者點名要回，原本自動任務標按讚就好；講中間過程為什麼燒腦，不背書方向",
+   "n": 75,
+   "order": 1
+  },
+  {
+   "status": "send",
    "image": {
     "site": {
      "k": "dd",
@@ -28,7 +50,7 @@
    "sources": "latest.json onchain.dd ath：value −52.3、high 124,766（2025-10-06）、bottoms 2018-12-15 −83.8、2022-11-21 −76.6；谷底到前高：2018-12→2020-12、2022-11→2024-03（一般歷史）",
    "note": "★ 2 小時內，截止 16:11；Grok inbox-2026-12-01-1405 表一 #1（新帳號、13.3 萬粉）；配 dd",
    "n": 87,
-   "order": 1
+   "order": 2
   },
   {
    "status": "send",
@@ -56,7 +78,7 @@
    "sources": "latest.json flows.etf20：sum −5,127、min −5,756（2026-11-27）、前段 −5,638（2026-06-09）；flows.etfcost 11/30：cost 78,971、gap −24.6%",
    "note": "★ 2 小時內，截止 16:00；Grok inbox-2026-12-01-1405 表二 #1（39 萬粉英文、只引用）；今天引用 1／2",
    "n": 88,
-   "order": 2
+   "order": 3
   },
   {
    "status": "send",
@@ -77,7 +99,7 @@
    "sources": "latest.json flows.etf 11 月合計 −5,126.6 百萬（CoinMarketCap，18／20 天為負）",
    "note": "Grok inbox-2026-12-01-1405 表一 #2（新帳號，@grok 串、11 則回覆）；Strategy 題今天第 3 則",
    "n": 89,
-   "order": 3
+   "order": 4
   },
   {
    "status": "send",
@@ -99,7 +121,7 @@
    "sources": "notes.json 11/30 headline：未平倉增到 34.2 萬顆",
    "note": "Grok inbox-2026-12-01-1405 表一 #3（舊帳號）；穩定幣 30 天今天已用 3 次，只留未平倉",
    "n": 90,
-   "order": 4
+   "order": 5
   },
   {
    "status": "send",
@@ -120,7 +142,7 @@
    "sources": "latest.json price.vol rv7 24.05、rv30 46.24、rv7_rv30 0.52；price.range20_pos_pct 4.8",
    "note": "Grok inbox-2026-12-01-1405 表一 #4（新帳號；簡介導流，只看帖子）",
    "n": 91,
-   "order": 5
+   "order": 6
   },
   {
    "status": "send",
@@ -141,7 +163,7 @@
    "sources": "latest.json onchain.metrics 11/29（bitcoin-data.com）：illiquid-supply 13,752,667、chg30 +6.85%；highly-liquid-supply 3,105,773、chg30 +4.99%、pct_4y 96.8",
    "note": "Grok inbox-2026-12-01-1405 表一 #5（新帳號）",
    "n": 92,
-   "order": 6
+   "order": 7
   },
   {
    "status": "send",
@@ -162,7 +184,7 @@
    "sources": "latest.json onchain.metrics lth-sopr 11/30：0.7772、pct_4y 9.2（Bitview）",
    "note": "固定名單 scan.py --hours 6；實現價今天已用多次，改用 LTH-SOPR",
    "n": 93,
-   "order": 7
+   "order": 8
   },
   {
    "status": "send",
@@ -184,7 +206,7 @@
    "sources": "latest.json onchain.dd close 59,538（11/30）；60,200 為對方的線",
    "note": "mentions.py 接話",
    "n": 94,
-   "order": 8
+   "order": 9
   },
   {
    "status": "send",
@@ -206,7 +228,7 @@
    "sources": "一般歷史：2015、2018–19、2022 價格在實現價下數月；2020-03 數日",
    "note": "mentions.py 接話",
    "n": 95,
-   "order": 9
+   "order": 10
   },
   {
    "status": "send",
@@ -228,7 +250,7 @@
    "sources": "data/cvd_size.json Binance 現貨 ≥10 萬美元兩級合計：最近一次連 3 天淨買結束於 11/11；11/21–11/30 只有 11/22、11/28 為正",
    "note": "mentions.py 接話",
    "n": 96,
-   "order": 10
+   "order": 11
   },
   {
    "status": "send",
@@ -250,7 +272,7 @@
    "sources": "latest.json deriv.liq_vol 11/30：long 46.5、short 21.9 百萬；單頁 /charts/lqv/ 回 200",
    "note": "mentions.py 接話",
    "n": 97,
-   "order": 11
+   "order": 12
   },
   {
    "status": "send",
@@ -272,7 +294,7 @@
    "sources": "Strategy 11/30 公告：回購優先股 2.27 億美元、買幣 7,150 萬美元（今天 #43 用過）",
    "note": "mentions.py 接話",
    "n": 98,
-   "order": 12
+   "order": 13
   },
   {
    "status": "send",
@@ -294,7 +316,7 @@
    "sources": "latest.json flows.etf 11/30 −13.5M（CoinMarketCap）",
    "note": "mentions.py 接話",
    "n": 99,
-   "order": 13
+   "order": 14
   },
   {
    "status": "send",
@@ -321,7 +343,7 @@
    "sources": "latest.json flows.stables 11/30：usd_b 280.4、chg30_usd_b −15.3、chg30_pct −5.18、pct30 2.2（2020-01 起每 3 天一筆、n30 2160）",
    "note": "★ 必看帳號（Murphy），2 小時內，截止 15:28；第 7 節：沒有對得上的山寨幣／Binance 長文（11/19 穩定幣長文主題是利率，且沒有 X 網址），配同源網站圖 stab；同向補充、不背書股票永續占比的推論",
    "n": 77,
-   "order": 14
+   "order": 15
   },
   {
    "status": "send",
@@ -347,7 +369,7 @@
    "sources": "latest.json flows.cb_premium 11/30：pct 0.0031、avg7 −0.0054、avg30 −0.2085、avg30_pct_own 1.2（since 2022-10-23，adj＝扣 USDT 折價）",
    "note": "★ 2 小時內，截止 14:53；4.3 萬粉大帳號；BTC 跑贏美股那個讀數今天已用 3 次，換 Coinbase 溢價",
    "n": 78,
-   "order": 15
+   "order": 16
   },
   {
    "status": "send",
@@ -368,7 +390,7 @@
    "sources": "longposts.json 2026-11-12-msci note：被動持有約 1,300 萬股（Strategy 估）、30 天均量 1,836 萬股",
    "note": "scan.py 2.4 萬粉、第一次回；他的推測對，補量級；不碰他的交易本身",
    "n": 79,
-   "order": 16
+   "order": 17
   },
   {
    "status": "send",
@@ -390,7 +412,7 @@
    "sources": "latest.json flows.etf 11/30 −13.5M；11/17 起 −242.8、−306.5、−631.9、−126.8、−569.7、−234.5、−453.0、−389.0、−13.5；flows.stables chg7_pct −0.52",
    "note": "mentions.py 接話",
    "n": 80,
-   "order": 17
+   "order": 18
   },
   {
    "status": "send",
@@ -412,7 +434,7 @@
    "sources": "cvd_size.json（Binance 現貨）11/24–11/30：<1 千 +80M、1 千–1 萬 +81M；≥10 萬兩級只有 11/28 +2.4M，11/30 −12.1M",
    "note": "mentions.py 接話（第 6 輪）；不帶數字",
    "n": 81,
-   "order": 18
+   "order": 19
   },
   {
    "status": "send",
@@ -434,7 +456,7 @@
    "sources": "承接 #69：latest.json cycle.levels rp 52,896；本則不帶數字",
    "note": "mentions.py 接話（第 3 輪）",
    "n": 82,
-   "order": 19
+   "order": 20
   },
   {
    "status": "send",
@@ -456,7 +478,7 @@
    "sources": "latest.json deriv.liq_vol 11/30 day：long 46.5、short 21.9（百萬美元，Coinalyze）",
    "note": "通知頁補到（mentions.py 沒列，回我們 2127329246586839286 那則）",
    "n": 83,
-   "order": 20
+   "order": 21
   },
   {
    "status": "send",
@@ -478,7 +500,7 @@
    "tone": "edge",
    "note": "scan.py 固定名單；接他昨天「出門證」的比喻",
    "n": 84,
-   "order": 21
+   "order": 22
   },
   {
    "status": "send",
@@ -500,7 +522,7 @@
    "known": true,
    "note": "scan.py；熟帳號（#74 接過話）",
    "n": 85,
-   "order": 22
+   "order": 23
   },
   {
    "status": "skip",
@@ -522,7 +544,7 @@
    "sources": "",
    "note": "純道謝",
    "n": 86,
-   "order": 23
+   "order": 24
   },
   {
    "status": "send",
@@ -543,7 +565,7 @@
    "sources": "latest.json flows.stables：2021-11-11 139.7、11/30 280.4（十億美元）、chg30 −5.18%／−15.3、pct30 2.2；高點 2026-05（Grok 註 2：312.0）",
    "note": "Grok inbox-2026-12-01-1205 表一 #1（新帳號，87 分鐘破 1,000 瀏覽、現在 1,347）；穩定幣 30 天縮今天 market_beggar #41 用過一次，這則不帶 30 天數字",
    "n": 62,
-   "order": 24
+   "order": 25
   },
   {
    "status": "send",
@@ -571,7 +593,7 @@
    "note": "Grok inbox-2026-12-01-1205 表一 #2（新帳號 1.7 萬粉，50 分鐘 28 則回覆在討論）；簡介有 TG 連結但帖子是正常數據帖",
    "tone": "edge",
    "n": 63,
-   "order": 25
+   "order": 26
   },
   {
    "status": "send",
@@ -592,7 +614,7 @@
    "sources": "notes.json 11/30：Nasdaq 100 上漲日 BTC 跟 75.7%、下跌日 116.9%（近 60 個美股交易日，到 11/27）；11/30 Nasdaq +1.4%、BTC −0.69%",
    "note": "Grok inbox-2026-12-01-1205 表一 #3（新帳號 1.5 萬粉，1,255 瀏覽）；跟 Web3Eden01、big_hunter11 同題但讀數不同（跟漲跟跌比例）",
    "n": 64,
-   "order": 26
+   "order": 27
   },
   {
    "status": "send",
@@ -613,7 +635,7 @@
    "sources": "latest.json price.monthly：11 月 n13、worst 2018 −36.99、2026-11 −23.11；flows.etfcost cost 78,971、gap −24.6%（推算、不含 GBTC）",
    "note": "Grok inbox-2026-12-01-1205 表一 #4（新帳號 1.6 萬粉）；11 月排名今天 BitHunterCN #24 用過一次，這是第 2 次；ETF 成本今天第一次用",
    "n": 65,
-   "order": 27
+   "order": 28
   },
   {
    "status": "send",
@@ -634,7 +656,7 @@
    "sources": "notes.json 11/30 events：12/04 非農台北 21:30、Deribit 週選擇權到期（占總未平倉 8.8%）；latest.json flows.rates2y gap 0.74、gap20 0.61",
    "note": "Grok inbox-2026-12-01-1205 表一 #5（新帳號，18 則回覆在討論）；rates2y 今天 Web3Eden01 也提到（那則不帶數字）",
    "n": 66,
-   "order": 28
+   "order": 29
   },
   {
    "status": "send",
@@ -655,7 +677,7 @@
    "sources": "latest.json flows.tbill 11/27 4.17（FRED DTB3）；flows.stables chg7 −0.52%",
    "note": "Grok inbox-2026-12-01-1205 表一 #6（新帳號）",
    "n": 67,
-   "order": 29
+   "order": 30
   },
   {
    "status": "send",
@@ -677,7 +699,7 @@
    "sources": "latest.json price.bar 11/30：l 57,756.5、c 59,538、chg −0.69%；cvd_size.json 11/30：<1 千 +7.6M、1 千–1 萬 +0.7M、1 萬–10 萬 +13.3M、10 萬–100 萬 −11.0M、≥100 萬 −1.1M",
    "note": "mentions.py 接話（第 5 輪）",
    "n": 68,
-   "order": 30
+   "order": 31
   },
   {
    "status": "send",
@@ -699,7 +721,7 @@
    "sources": "latest.json cycle.levels rp 52,896、dist −11.2%；2015、2018、2022 大底 MVRV 都低於 1（歷史常識，方向性）",
    "note": "mentions.py 接話；實現價今天第 3 次（#46、#57），說法不同",
    "n": 69,
-   "order": 31
+   "order": 32
   },
   {
    "status": "send",
@@ -721,7 +743,7 @@
    "sources": "無數字",
    "note": "mentions.py 接話（第 5 輪，他一直在聊紀律，回讀法不回做法）",
    "n": 70,
-   "order": 32
+   "order": 33
   },
   {
    "status": "send",
@@ -744,7 +766,7 @@
    "note": "mentions.py 接話",
    "tone": "edge",
    "n": 71,
-   "order": 33
+   "order": 34
   },
   {
    "status": "send",
@@ -772,7 +794,7 @@
    "note": "Grok inbox-2026-12-01-1205 表一 #8（熟帳號）",
    "known": true,
    "n": 72,
-   "order": 34
+   "order": 35
   },
   {
    "status": "send",
@@ -793,7 +815,7 @@
    "sources": "notes.json 11/30 market：推算多單清算帶 55.9–57.8K、約 2.7 萬顆（Coinalyze，推算）",
    "note": "scan.py 固定名單（4.8 千粉、25 分鐘內）；清算帶今天第 3 次（#15、#40），說法不同",
    "n": 73,
-   "order": 35
+   "order": 36
   },
   {
    "status": "send",
@@ -814,28 +836,6 @@
    "sources": "latest.json cycle.levels lth 48,195（−19.1%）",
    "note": "Grok inbox-2026-12-01-1205 表一 #7（舊帳號＋簡介導流，帖子是行情影片）；不碰實現價（今天已 3 次）",
    "n": 74,
-   "order": 36
-  },
-  {
-   "status": "skip",
-   "image": null,
-   "lang": "zh",
-   "style": "口語版",
-   "kind": "followup",
-   "thread": "chain",
-   "url": "https://x.com/serlo123/status/2127616443386839377",
-   "id": "2127616443386839377",
-   "author": "serlo123",
-   "name": "serlo123",
-   "followers": 10078,
-   "posted": "Tue Dec 01 04:11:03 +0000 2026",
-   "summary": "接 #56：不是說分析不好，是中間過程挺燒腦",
-   "angle": "按讚就好",
-   "take": "",
-   "reply": "",
-   "sources": "",
-   "note": "澄清加稱讚；同一個人 4 分鐘後那則（實現價）有內容，已回那則",
-   "n": 75,
    "order": 37
   },
   {
