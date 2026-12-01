@@ -35,6 +35,15 @@ def fetch(url, tries=3):
             time.sleep(2 + n * 2)
 
 
+def _pinned_from(d):
+    """時間線第 1 頁的 cursor.top 是 base64，裡面帶最上面那則（置頂）的 id。"""
+    import base64, re
+    c = ((d.get('cursor') or {}).get('top')) or ''
+    try: b = base64.urlsafe_b64decode(c + '=' * (-len(c) % 4))
+    except Exception: return set()
+    return {x.decode() for x in re.findall(rb'\d{18,20}', b)}
+
+
 def status(i):
     if i not in _cache:
         try: _cache[i] = fetch(f'https://api.fxtwitter.com/status/{i}').get('tweet') or {}
@@ -105,6 +114,9 @@ def main():
     # 2026-11-28：原創一頁只回 20 則（約 2–3 天），第 2 頁常吃到 404，原本 3 次失敗就默默 break，
     # 11/25 CVDD 長文底下 11/26–11/27 三則留言（MceeyCare、yinghong1388、zhoujinyuanfafa）因此一直沒接，使用者在手機上發現。
     # 改成多試幾次（6 次、間隔拉長），真的讀不到就在輸出最後列出來，不再只印到 stderr。
+    # 2026-12-01：fxtwitter 的時間線不回置頂那則，換置頂後新長文底下的留言整串漏掉（gaudy168，使用者發現）。
+    # 置頂的 id 藏在第 1 頁 cursor.top（base64 裡第一則的 id），解出來當 EVERGREEN 一起掃。
+    pinned = set()
     olds, cur, have, olds_fail = [], None, {t['id'] for t in ours}, None
     for page in range(6):
         q = 'count=50' + (f'&cursor={urllib.parse.quote(cur)}' if cur else '')
@@ -114,14 +126,16 @@ def main():
             print('讀取原創失敗', e, file=sys.stderr); break
         res = [t for t in d.get('results') or [] if (t.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower() and not parent_of(t)]
         olds += res
+        if page == 0: pinned |= _pinned_from(d)
         cur = ((d.get('cursor') or {}).get('bottom'))
         if not res or not cur or max(t.get('created_timestamp') or 0 for t in res) < o0: break
-    for i in EVERGREEN:
+    if pinned: print('置頂：', ', '.join(sorted(pinned)), file=sys.stderr)
+    for i in list(dict.fromkeys(EVERGREEN + sorted(pinned))):
         t = status(i)
         if t: olds.append(t)
     for t in olds:
         if t['id'] in have: continue
-        if t['id'] not in EVERGREEN and (t.get('created_timestamp') or 0) < o0: continue
+        if t['id'] not in EVERGREEN and t['id'] not in pinned and (t.get('created_timestamp') or 0) < o0: continue
         _cache[t['id']] = t; t['_r0'] = ro; ours.append(t); have.add(t['id'])
     try:
         done = {str(i.get('id')) for i in json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('items', [])}
