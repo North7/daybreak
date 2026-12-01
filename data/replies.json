@@ -4,6 +4,31 @@
  "edition": 56,
  "items": [
   {
+   "n": 52,
+   "order": 1,
+   "status": "send",
+   "url": "https://x.com/Murphychen888/status/2127592019434627410",
+   "id": "2127592019434627410",
+   "author": "Murphychen888",
+   "name": "Murphy",
+   "followers": 81989,
+   "posted": "2026-12-01T02:34:00Z",
+   "lang": "zh",
+   "angle": "同向先認，補一天他圖上可能還沒有的：11/30 買 Put 又放大",
+   "take": "收窄有一部分是假期太安靜，11/30 一開又買回來",
+   "summary": "期權情緒：7 日均買 Put 比買 Call 多花的權利金從每天約 3,000 萬收窄到約 700 萬，主要是買 Put 的錢變少；1 週、1 個月偏斜從近 19% 回到 15%、16.5%，仍為正；3 月、7 月偏斜回落後都有反彈；結論是防守情緒比急跌時緩和，不是方向預測",
+   "reply": "我們用 Deribit 逐筆算的也是收窄，只是 11/28、11/29 剛好碰上假期，買 Put 的量小到像沒開盤\n11/30 一開又不一樣，買 Put 花了 4,200 萬美元，是 11/21 以來最多的一天\n你圖 3 的 1 週偏斜，11/30 有沒有跟著翹回去？",
+   "sources": "deriv.prem（Deribit 逐筆，UTC 日）：11/28 put 2.9M、11/29 put 2.8M、11/30 put 42.4M／call 10.4M；11/21 put 45.3M；7 日均差 11/28 −3.5M → 11/30 −10.3M；rr25 30 天 −7.82 → −8.95",
+   "image": {
+    "site": {
+     "k": "prem"
+    },
+    "title": "買權減賣權：11/30 一天 −3,200 萬美元，7 日平均又拉回 −1,000 萬"
+   },
+   "note": "使用者 10:37 貼網址（他 10:34 發）；Murphy 第 7 節：沒有對得上的期權長文，配同源網站圖 prem；他的收窄是對的，不唱反調，補 11/30 一天＋問他答得出的偏斜；不背書 3 月、7 月的類比",
+   "style": "口語版"
+  },
+  {
    "status": "send",
    "lang": "zh",
    "image": null,
@@ -23,7 +48,7 @@
    "note": "接話：我們原創底下",
    "take": "收破那天下面緊接著就是推算的多單清算帶",
    "n": 40,
-   "order": 1
+   "order": 2
   },
   {
    "status": "send",
@@ -49,7 +74,7 @@
    "tone": "edge",
    "take": "SSR 進藍區是 BTC 跌出來的，穩定幣這個月反而變少",
    "n": 41,
-   "order": 2
+   "order": 3
   },
   {
    "status": "send",
@@ -74,7 +99,7 @@
    "note": "Grok inbox 1005 表一 #1；新帳號，發文 40 分鐘 1,355 瀏覽，最先發",
    "take": "「6 萬是頂」要看誰站在 6 萬",
    "n": 42,
-   "order": 3
+   "order": 4
   },
   {
    "status": "send",
@@ -94,7 +119,7 @@
    "note": "Grok inbox 1005 表一 #2；Strategy 題今天第 2 則，到頂",
    "take": "錢大頭花在回購，買幣那頭份量小",
    "n": 43,
-   "order": 4
+   "order": 5
   },
   {
    "status": "send",
@@ -114,7 +139,7 @@
    "note": "Grok inbox 1005 表一 #3；ETF 11/30 口徑有爭議，不碰",
    "take": "囤幣那層還在加，但大戶之間自己在換手",
    "n": 44,
-   "order": 5
+   "order": 6
   },
   {
    "status": "send",
@@ -134,7 +159,7 @@
    "note": "Grok inbox 1005 表一 #4",
    "take": "幾乎每天不誇張，是上市以來最深的一段",
    "n": 45,
-   "order": 6
+   "order": 7
   },
   {
    "status": "send",
@@ -154,7 +179,7 @@
    "note": "固定名單 3 萬粉以下；scan.py 1.0 小時；不接 2022 低點推算跌幅",
    "take": "350 週線跟全體平均成本快疊在一起",
    "n": 46,
-   "order": 7
+   "order": 8
   },
   {
    "status": "send",
@@ -175,7 +200,7 @@
    "note": "Grok inbox 1005 表一 #6（熟）；不接「55k 就是底部」",
    "take": "平均成本拆開差很多",
    "n": 47,
-   "order": 8
+   "order": 9
   },
   {
    "status": "send",
@@ -197,7 +222,7 @@
    "tone": "edge",
    "take": "爆了這麼多人，槓桿反而沒減",
    "n": 48,
-   "order": 9
+   "order": 10
   },
   {
    "status": "send",
@@ -219,7 +244,7 @@
    "note": "接話：他問什麼時候算轉淨買",
    "take": "跌的時候還在買才算數",
    "n": 49,
-   "order": 10
+   "order": 11
   },
   {
    "status": "send",
@@ -242,7 +267,7 @@
    "tone": "edge",
    "take": "多數人是被等走的",
    "n": 50,
-   "order": 11
+   "order": 12
   },
   {
    "status": "send",
@@ -264,7 +289,7 @@
    "note": "接話",
    "take": "會回來，但不會一次回來",
    "n": 51,
-   "order": 12
+   "order": 13
   },
   {
    "status": "send",
@@ -286,7 +311,7 @@
    "image": null,
    "style": "口語版",
    "n": 22,
-   "order": 13
+   "order": 14
   },
   {
    "status": "send",
@@ -308,7 +333,7 @@
    "image": null,
    "style": "口語版",
    "n": 23,
-   "order": 14
+   "order": 15
   },
   {
    "status": "send",
@@ -330,7 +355,7 @@
    "image": null,
    "style": "口語版",
    "n": 24,
-   "order": 15
+   "order": 16
   },
   {
    "status": "send",
@@ -355,7 +380,7 @@
    },
    "style": "口語版",
    "n": 25,
-   "order": 16
+   "order": 17
   },
   {
    "status": "send",
@@ -375,7 +400,7 @@
    "image": null,
    "style": "口語版",
    "n": 26,
-   "order": 17
+   "order": 18
   },
   {
    "status": "send",
@@ -396,7 +421,7 @@
    "style": "口語版",
    "tone": "edge",
    "n": 27,
-   "order": 18
+   "order": 19
   },
   {
    "status": "send",
@@ -416,7 +441,7 @@
    "image": null,
    "style": "口語版",
    "n": 28,
-   "order": 19
+   "order": 20
   },
   {
    "status": "send",
@@ -436,7 +461,7 @@
    "image": null,
    "style": "口語版",
    "n": 29,
-   "order": 20
+   "order": 21
   },
   {
    "status": "send",
@@ -456,7 +481,7 @@
    "image": null,
    "style": "口語版",
    "n": 30,
-   "order": 21
+   "order": 22
   },
   {
    "status": "send",
@@ -476,7 +501,7 @@
    "image": null,
    "style": "口語版",
    "n": 31,
-   "order": 22
+   "order": 23
   },
   {
    "status": "send",
@@ -496,7 +521,7 @@
    "image": null,
    "style": "口語版",
    "n": 39,
-   "order": 23
+   "order": 24
   },
   {
    "status": "send",
@@ -517,7 +542,7 @@
    "style": "口語版",
    "known": true,
    "n": 32,
-   "order": 24
+   "order": 25
   },
   {
    "status": "send",
@@ -539,7 +564,7 @@
    "image": null,
    "style": "口語版",
    "n": 33,
-   "order": 25
+   "order": 26
   },
   {
    "status": "send",
@@ -561,7 +586,7 @@
    "image": null,
    "style": "口語版",
    "n": 34,
-   "order": 26
+   "order": 27
   },
   {
    "status": "send",
@@ -583,7 +608,7 @@
    "image": null,
    "style": "口語版",
    "n": 35,
-   "order": 27
+   "order": 28
   },
   {
    "status": "send",
@@ -609,7 +634,7 @@
    "style": "口語版",
    "known": true,
    "n": 36,
-   "order": 28
+   "order": 29
   },
   {
    "status": "skip",
@@ -631,7 +656,7 @@
    "image": null,
    "style": "口語版",
    "n": 37,
-   "order": 29
+   "order": 30
   },
   {
    "status": "skip",
@@ -653,7 +678,7 @@
    "image": null,
    "style": "口語版",
    "n": 38,
-   "order": 30
+   "order": 31
   },
   {
    "status": "send",
@@ -675,11 +700,11 @@
    "lang": "en",
    "style": "口語版",
    "n": 1,
-   "order": 31
+   "order": 32
   },
   {
    "n": 15,
-   "order": 32,
+   "order": 33,
    "status": "send",
    "url": "https://x.com/yonghao131419/status/2127560179105563007",
    "id": "2127560179105563007",
@@ -700,7 +725,7 @@
   },
   {
    "n": 16,
-   "order": 33,
+   "order": 34,
    "status": "send",
    "url": "https://x.com/looknode_com/status/2127561912649175353",
    "id": "2127561912649175353",
@@ -720,7 +745,7 @@
   },
   {
    "n": 17,
-   "order": 34,
+   "order": 35,
    "status": "send",
    "url": "https://x.com/present5599/status/2127558294659293390",
    "id": "2127558294659293390",
@@ -756,7 +781,7 @@
    "image": null,
    "style": "口語版",
    "n": 13,
-   "order": 35
+   "order": 36
   },
   {
    "status": "send",
@@ -776,11 +801,11 @@
    "image": null,
    "style": "口語版",
    "n": 14,
-   "order": 36
+   "order": 37
   },
   {
    "n": 18,
-   "order": 37,
+   "order": 38,
    "status": "send",
    "url": "https://x.com/thevernaldawn/status/2127411517108949452",
    "id": "2127411517108949452",
@@ -802,7 +827,7 @@
   },
   {
    "n": 19,
-   "order": 38,
+   "order": 39,
    "status": "send",
    "url": "https://x.com/xuri1717/status/2127559901643984954",
    "id": "2127559901643984954",
@@ -824,7 +849,7 @@
   },
   {
    "n": 20,
-   "order": 39,
+   "order": 40,
    "status": "send",
    "url": "https://x.com/xuri1717/status/2127560219119296916",
    "id": "2127560219119296916",
@@ -846,7 +871,7 @@
   },
   {
    "n": 21,
-   "order": 40,
+   "order": 41,
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2127561251727593495",
    "id": "2127561251727593495",
@@ -887,7 +912,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 2,
-   "order": 41
+   "order": 42
   },
   {
    "status": "send",
@@ -909,7 +934,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 3,
-   "order": 42
+   "order": 43
   },
   {
    "status": "send",
@@ -931,7 +956,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 4,
-   "order": 43
+   "order": 44
   },
   {
    "status": "send",
@@ -953,7 +978,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 5,
-   "order": 44
+   "order": 45
   },
   {
    "status": "send",
@@ -976,7 +1001,7 @@
    "style": "口語版",
    "n": 6,
    "tone": "edge",
-   "order": 45
+   "order": 46
   },
   {
    "status": "send",
@@ -998,7 +1023,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 7,
-   "order": 46
+   "order": 47
   },
   {
    "status": "send",
@@ -1020,7 +1045,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 8,
-   "order": 47
+   "order": 48
   },
   {
    "status": "send",
@@ -1042,7 +1067,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 9,
-   "order": 48
+   "order": 49
   },
   {
    "status": "send",
@@ -1064,7 +1089,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 10,
-   "order": 49
+   "order": 50
   },
   {
    "status": "skip",
@@ -1086,7 +1111,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 11,
-   "order": 50
+   "order": 51
   },
   {
    "status": "skip",
@@ -1108,7 +1133,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 12,
-   "order": 51
+   "order": 52
   }
  ]
 }
