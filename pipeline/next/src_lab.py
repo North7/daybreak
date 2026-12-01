@@ -19,6 +19,7 @@ def dyn(L):
     put('liq', lambda: ('Coinalyze · %d 家交易所永續 · 快照 %s %s UTC' % (len(dv['liq_heat']['model']['exch']), _md(dv['liq_heat']['asof']), dv['liq_heat']['asof'][11:16]),
                         'Coinalyze · perpetuals on %d exchanges · snapshot %s %s UTC' % (len(dv['liq_heat']['model']['exch']), _md(dv['liq_heat']['asof']), dv['liq_heat']['asof'][11:16])))
     put('gex', lambda: ('Deribit · %s %s UTC' % (_mdd(dv['gex']['ts']), dv['gex']['ts'][11:16]),) * 2)
+    put('bookimb', lambda: ('7 個交易所 · 每天 00:05 UTC 快照 · %s 起' % _mdd(L['orderbook']['hist'][0][0] + 'T'), '7 venues · daily 00:05 UTC snapshot · since %s' % L['orderbook']['hist'][0][0]))
     put('book', lambda: ('%d 個交易所 · ±15%% · 快照 %s %s UTC' % (len(L['orderbook']['meta']) - 1, _mdd(L['orderbook']['ts']), L['orderbook']['ts'][11:16]),
                          '%d exchanges · ±15%% · snapshot %s %s UTC' % (len(L['orderbook']['meta']) - 1, _mdd(L['orderbook']['ts']), L['orderbook']['ts'][11:16])))
     def strike():

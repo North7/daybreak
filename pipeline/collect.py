@@ -1233,6 +1233,10 @@ try:
                                   wide_bid15_musd=R['orderbook_viz']['totals']['wide_bid'], wide_ask15_musd=R['orderbook_viz']['totals']['wide_ask'],
                                   round_levels={k_: [v_['musd'], v_['rank']] for k_, v_ in rounds.items()}, wide_venues=wide_keys)
 except Exception as e: errors.append(f'orderbook_viz {e}')
+try:   # 2026-12-01 使用者「可以加圖嗎」：掛單簿買賣比每天存一列（ob_hist.py），網站畫走勢
+    if R.get('orderbook_viz'):
+        import ob_hist; R['orderbook_viz']['hist'] = ob_hist.update(R['orderbook_viz'])
+except Exception as e: errors.append(f'ob_hist {e}')
 
 # ---------- G6. 2026-10-02 使用者要求：圖表化（圖表的可讀性比文字強）。不另打 API：沿用本檔已抓的資料，輸出 ex_viz 給頁面常駐圖表區 ----------
 try:
