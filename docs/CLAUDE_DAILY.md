@@ -64,8 +64,9 @@
    {"date": "<bar_date>", "edition": <同 notes>, "picks": [
      {"id": "deriv/gex", "chart": "data/picks/deriv-gex.png", "chart_en": "data/picks/deriv-gex-en.png",
       "why": "為什麼挑這張（給自己看，一句）",
-      "q_zh": "圖上的標題（一句看法）", "zh": "中文解說"}]}
+      "q_zh": "圖上的標題（一句看法）", "zh": "中文解說", "m": 1}]}
    ```
+   - **有好幾個檢視的圖要寫 `m`**（2026-12-01 使用者：「你這個圖配的是頂部訊號的圖，文字說的是底部訊號」：Tidemark 歷史截到預設的頂部視角，解說講底部）：plan 的候選有 `modes`（例如 `0＝頂部視角、1＝底部視角`）時，`m` 填解說講的那一個；沒有 `modes` 的圖不用寫。`check` 會擋。
    - `id` 是 plan 裡的面板 id（`page/key`，沿用舊版的鍵；連結在 plan 的 `link`，新版 `?k=圖代號`）；`chart`／`chart_en` 固定是 `data/picks/<id 的 / 換成 ->.png`、`-en.png`。圖由 GitHub Actions 在你推送後自動截新版首頁那張圖的分享模式、加上問句標題（`share.yml` 跑 `pipeline/picks.py render`），你不用畫。
    - **只寫中文**（2026-11-20 使用者：英文只做大帳號引用，日報和推薦圖表都不再發英文）：不放 `q_en`、`en`。英文圖 Actions 照常出（標題用面板英文名），不用管。
    - **圖上的標題 `q_zh` 是一句看法，不用問句**（2026-11-20 運營主頁連看：「問句＋秒答」「不是 A，是 B」是帳號最明顯的 AI 指紋，見運營 voice.md「不往回走」）：直接給這張圖今天的讀法，帶一點反直覺更好，數字照抄；不寫成問題、不用「不是 A，是 B」、不用「震驚」「必看」。
