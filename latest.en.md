@@ -1,6 +1,6 @@
 # Daybreak · Nov 29, 2026 close edition, No.55
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 138 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 137 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-11-29
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: the prior low found buyers, but they used leverage;
 
 BTC close $59,954 (+1.1%)
 
-138 charts. Today: 31 bullish, 43 bearish, 45 neutral, 19 reference charts without a lean.
+137 charts. Today: 32 bullish, 46 bearish, 41 neutral, 18 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -487,7 +487,7 @@ Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Neutral: The brightest band below is $56.2K–$57.3K (−5.4%) and above $64.6K–$67.6K (+10.2%).
+Bearish: The brightest band below is $56.2K–$57.3K (−5.4%) and above $64.6K–$67.6K (+10.2%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
@@ -714,7 +714,7 @@ Page: https://daybreak.aronlab.dev/en/charts/miners/
 
 ### Production cost
 
-Neutral: The close is 0.1% above the estimated production cost of $59,875; past breaks below it were higher 90 days later in 14 of 14 cases, but the line was fitted on the same history.
+Bullish: The close is 0.1% above the estimated production cost of $59,875; past breaks below it were higher 90 days later in 14 of 14 cases, but the line was fitted on the same history.
 
 What it shows: The estimated cost of mining one bitcoin from difficulty and daily issuance (block subsidy plus fees): 12 × difficulty^0.45 ÷ daily issuance, averaged over 90 days; the model and its parameters come from a public community indicator. Orange bands mark closes below cost; dashed lines are halvings, after which cost roughly doubles over 90 days. The parameters were fitted on the same price history, so the line naturally hugs past lows and the backtest flatters it; a reading, not a signal.
 
@@ -745,9 +745,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $5,756M over the last 20 sessions (through 11/27). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 14.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 11/27
+Source: CoinMarketCap · 11/27 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -1003,7 +1003,7 @@ Page: https://daybreak.aronlab.dev/en/charts/supliq/
 
 ### Spot taker buy − sell (OKX)
 
-Neutral: aggressive buying and selling are near even. OKX spot leaned buy over the week, but sellers led 4 of 7 days on thin volume, and Coinbase spot and large orders are selling, so one venue can't set direction.
+Bearish: Neutral: aggressive buying and selling are near even. OKX spot leaned buy over the week, but sellers led 4 of 7 days on thin volume, and Coinbase spot and large orders are selling, so one venue can't set direction.
 
 What it shows: Market buys minus market sells of spot BTC on OKX. During a drop, taker selling that fades and turns to net buying means fewer people are dumping and someone has started to buy actively. OKX only; daily bars use UTC+8 days, and the hourly view covers the last 7 days with each bar placed at the end of its hour.
 
@@ -1021,7 +1021,7 @@ Page: https://daybreak.aronlab.dev/en/charts/cvdsz/
 
 ### Spot vs perpetual taker flow
 
-Neutral: Over 30 days spot is buying more than normal and perps are selling more than normal; Coinbase spot is selling far more than usual.
+Bearish: Over 30 days spot is buying more than normal and perps are selling more than normal; Coinbase spot is selling far more than usual.
 
 What it shows: The 30-day sum of taker buys minus taker sells (BTC). Spot is Binance + Coinbase + Bybit combined; perpetuals are the USDT contracts on Binance, Bybit, OKX. Perpetual taker selling runs high over time, so compare each line with its dashed median rather than with zero; moves led by spot usually hold better than ones led by perpetuals.
 
