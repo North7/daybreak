@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
  "data_date": "2026-11-30",
- "edition": 55,
+ "edition": 56,
  "items": [
   {
    "status": "send",
@@ -26,6 +26,67 @@
    "order": 1
   },
   {
+   "n": 15,
+   "order": 2,
+   "status": "send",
+   "url": "https://x.com/yonghao131419/status/2127560179105563007",
+   "id": "2127560179105563007",
+   "author": "yonghao131419",
+   "name": "yonghao131419",
+   "followers": 9934,
+   "posted": "2026-12-01T00:27:29Z",
+   "lang": "zh",
+   "angle": "撐前低的是多空一起加槓桿，現貨沒回來",
+   "take": "撐前低的是多空一起加槓桿，現貨沒回來",
+   "summary": "月線連跌、ETF 月流出紀錄、穩定幣縮水、Binance 未平倉逆勢增加；警告購買力收縮、槓桿卻在增加",
+   "reply": "槓桿這條比你寫的還急：昨天未平倉一天又多 1.4 萬顆，主動下單的那方卻翻成賣，多半是新開的空單撞上前低的多單\n現貨一直沒回來，兩邊都借錢頂著這一格，收盤真破了，接手賣的就是強平",
+   "sources": "notes.json findings 2026-11-30-1（Coinalyze 11/30）：全市場未平倉一天 +1.4 萬顆到 34.2 萬、永續淨主動賣 6,042 顆",
+   "image": null,
+   "note": "固定名單 3 萬粉以下；scan.py 0.1 小時",
+   "style": "口語版",
+   "tone": "edge"
+  },
+  {
+   "n": 16,
+   "order": 3,
+   "status": "send",
+   "url": "https://x.com/looknode_com/status/2127561912649175353",
+   "id": "2127561912649175353",
+   "author": "looknode_com",
+   "name": "looknode_com",
+   "followers": 3924,
+   "posted": "2026-12-01T00:34:22Z",
+   "lang": "zh",
+   "angle": "59K 是割肉的和新接手的兩群人的線",
+   "take": "59K 是割肉的和新接手的兩群人的線",
+   "summary": "高位籌碼這週換手止損，在 59K 堆出阻力帶，心理價位錨定在這裡，短期還要磨（附 looknode URPD_ATH_DIFF）",
+   "reply": "上面那層割肉走了，下面接手的是新成本，昨天換手的幣大多落在 6 萬下面這一小段，接的人成本比收盤還低，所以 59K 這條帶子現在同時是兩群人的線，一群等解套，一群剛上車",
+   "sources": "notes.json changes：週一一批幣在 57.8–59.5K 換手，新成本比收盤 59,538 低；短期持有者獲利比例 4.5% → 8.1%（Bitview）",
+   "image": null,
+   "note": "固定名單 3 萬粉以下；scan.py 0.0 小時",
+   "style": "口語版"
+  },
+  {
+   "n": 17,
+   "order": 4,
+   "status": "send",
+   "url": "https://x.com/present5599/status/2127558294659293390",
+   "id": "2127558294659293390",
+   "author": "present5599",
+   "name": "present5599",
+   "followers": 8681,
+   "posted": "2026-12-01T00:20:00Z",
+   "lang": "zh",
+   "angle": "ETF 推上去的那段，現在從反面看最清楚",
+   "take": "ETF 推上去的那段，現在從反面看最清楚",
+   "summary": "楊海坡說加密 2021 見頂、2025 是 ETF 機構推的、跌破 6 萬可能變天花板；問大家是危言聳聽還是看到未來",
+   "reply": "2025 那段是 ETF 推的，這點現在從反面看最清楚：推的人正在退，近 20 個交易日的流出是 ETF 上市以來最深的一段\n6 萬會不會變天花板，先看 ETF 哪天出現連續淨流入，比爭論這行有沒有價值快得多",
+   "sources": "etf.json roll20：11/27 近 20 個交易日 −57.56 億美元，2024-01 起最深（前低 2026-06 −56.38 億）",
+   "image": null,
+   "note": "固定名單 3 萬粉以下；scan.py 0.2 小時；今天第二則回他（另一帖）",
+   "style": "口語版"
+  },
+  {
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2127547897365643529",
    "id": "2127547897365643529",
@@ -43,7 +104,7 @@
    "image": null,
    "style": "口語版",
    "n": 13,
-   "order": 2
+   "order": 5
   },
   {
    "status": "send",
@@ -63,7 +124,96 @@
    "image": null,
    "style": "口語版",
    "n": 14,
-   "order": 3
+   "order": 6
+  },
+  {
+   "n": 18,
+   "order": 7,
+   "status": "send",
+   "url": "https://x.com/thevernaldawn/status/2127411517108949452",
+   "id": "2127411517108949452",
+   "author": "thevernaldawn",
+   "name": "thevernaldawn",
+   "followers": 3959,
+   "posted": "Mon Nov 30 14:36:45 +0000 2026",
+   "lang": "zh",
+   "angle": "這個月流出天數和跌幅一起看",
+   "take": "這個月流出天數和跌幅一起看",
+   "summary": "建議把這個月 ETF 每日淨流出跟 BTC 走勢疊著看",
+   "reply": "疊過，這個月 19 個交易日有 17 天在流出，BTC 同一段收黑 23%，兩條線幾乎沒分開過\n想自己對著看，Daybreak 上有這張：daybreak.aronlab.dev/charts/etf/",
+   "sources": "etf.json 11/02–11/27：19 個交易日 17 天淨流出；notes overview 11 月收黑 23.1%",
+   "image": null,
+   "note": "mentions.py 漏掃（顯示 1 則讀到 0），通知頁補看；10 小時前；附單頁網址（他想看疊圖，今天第 1 則網址）",
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain"
+  },
+  {
+   "n": 19,
+   "order": 8,
+   "status": "send",
+   "url": "https://x.com/xuri1717/status/2127559901643984954",
+   "id": "2127559901643984954",
+   "author": "xuri1717",
+   "name": "xuri1717",
+   "followers": 2216,
+   "posted": "Tue Dec 01 00:26:23 +0000 2026",
+   "lang": "zh",
+   "angle": "斷了也要分是流入還是流出變小",
+   "take": "斷了也要分是流入還是流出變小",
+   "summary": "等 11/30 的 ETF 數字，看連續流出會不會斷，斷了才是情緒轉折第一個訊號",
+   "reply": "昨天的申贖最快明天的日報才看得到\n就算這串斷了，也要分清楚是轉成流入，還是只是流出變小，後面那種還算不上轉折",
+   "sources": "無數字；notes actions：週一 ETF 申贖最快明天日報",
+   "image": null,
+   "note": "接話第 5 輪",
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain"
+  },
+  {
+   "n": 20,
+   "order": 9,
+   "status": "send",
+   "url": "https://x.com/xuri1717/status/2127560219119296916",
+   "id": "2127560219119296916",
+   "author": "xuri1717",
+   "name": "xuri1717",
+   "followers": 2217,
+   "posted": "Tue Dec 01 00:27:39 +0000 2026",
+   "lang": "zh",
+   "angle": "今晚還有數據，針不會少",
+   "take": "今晚還有數據，針不會少",
+   "summary": "跌不可怕、怕沒有說服自己的理由；先想好最壞情況，按自己節奏",
+   "reply": "今晚還有 ISM，針大概不會少，先把最壞那段想好的人，晚上會好睡一點",
+   "sources": "無數字；notes events 12/01 ISM",
+   "image": null,
+   "note": "接話第 5 輪；一句話短接",
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain"
+  },
+  {
+   "n": 21,
+   "order": 10,
+   "status": "send",
+   "url": "https://x.com/paulxue1979/status/2127561251727593495",
+   "id": "2127561251727593495",
+   "author": "paulxue1979",
+   "name": "paulxue1979",
+   "followers": 4783,
+   "posted": "Tue Dec 01 00:31:45 +0000 2026",
+   "lang": "zh",
+   "angle": "守住了，但守的是槓桿",
+   "take": "守住了，但守的是槓桿",
+   "summary": "從收盤沒破的角度看，BTC 似乎還是有底線",
+   "reply": "守是守住了，昨天撐住前低的多半是新開的槓桿，現貨那邊還沒回來，這種底線比看起來薄",
+   "sources": "無數字；notes findings 2026-11-30-1",
+   "image": null,
+   "note": "接話第 2 輪",
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain",
+   "tone": "edge"
   },
   {
    "status": "send",
@@ -85,7 +235,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 2,
-   "order": 4
+   "order": 11
   },
   {
    "status": "send",
@@ -107,7 +257,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 3,
-   "order": 5
+   "order": 12
   },
   {
    "status": "send",
@@ -129,7 +279,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 4,
-   "order": 6
+   "order": 13
   },
   {
    "status": "send",
@@ -151,7 +301,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 5,
-   "order": 7
+   "order": 14
   },
   {
    "status": "send",
@@ -174,7 +324,7 @@
    "style": "口語版",
    "n": 6,
    "tone": "edge",
-   "order": 8
+   "order": 15
   },
   {
    "status": "send",
@@ -196,7 +346,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 7,
-   "order": 9
+   "order": 16
   },
   {
    "status": "send",
@@ -218,7 +368,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 8,
-   "order": 10
+   "order": 17
   },
   {
    "status": "send",
@@ -240,7 +390,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 9,
-   "order": 11
+   "order": 18
   },
   {
    "status": "send",
@@ -262,7 +412,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 10,
-   "order": 12
+   "order": 19
   },
   {
    "status": "skip",
@@ -284,7 +434,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 11,
-   "order": 13
+   "order": 20
   },
   {
    "status": "skip",
@@ -306,7 +456,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 12,
-   "order": 14
+   "order": 21
   }
  ]
 }
