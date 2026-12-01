@@ -145,12 +145,14 @@ def main():
     out, gaps = [], []
     # 2026-11-29（Gemini 跑一輪 8 分鐘，大部分花在逐則打 conversation）：留言數是 0、發出超過 1 小時的貼文不打 conversation；
     # 剩下的用 4 條執行緒一起抓。1 小時內的照打，怕留言數還沒更新；漏的下一輪留言數變了就會抓到。
-    need = [p for p in ours if (p.get('replies') or 0) > 0 or (p.get('created_timestamp') or 0) >= now - 3600]
+    # 2026-12-01 晚：fxtwitter 的留言數會停在 0 好幾個小時（mcf0310、fgchiu、thevernaldawn、PumpVaultBase、Xingge888668 ×3
+    # 都是貼文顯示 0 則、實際有人留言，整串沒打開；使用者在通知頁發現）。留言數不可信，改成全部打開，執行緒加到 8 條。
+    need = list(ours)
     def grab(p):
         try: return p['id'], fetch(f'https://api.fxtwitter.com/2/conversation/{p["id"]}'), None
         except Exception as e: return p['id'], None, e
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(4) as ex: convs = {i: (c, e) for i, c, e in ex.map(grab, need)}
+    with ThreadPoolExecutor(8) as ex: convs = {i: (c, e) for i, c, e in ex.map(grab, need)}
     for p in need:
         conv, err = convs[p['id']]
         if err is not None: print('讀取失敗', p['id'], err, file=sys.stderr); gaps.append((p, '讀取失敗')); continue
