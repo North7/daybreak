@@ -5,6 +5,269 @@
  "items": [
   {
    "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "ours",
+   "url": "https://x.com/BNBMax0g/status/2127578441906311361",
+   "id": "2127578441906311361",
+   "author": "BNBMax0g",
+   "name": "BNBMax0g",
+   "followers": 8264,
+   "posted": "2026-12-01T01:40:03Z",
+   "angle": "收破那天下面緊接著就是推算的多單清算帶",
+   "summary": "回我們未平倉原創：價格跌、槓桿回高檔，前低靠借來的部位守，收破那天的強平才是考驗",
+   "reply": "考驗那天不會有預告，前低下面緊接著就是推算的多單清算帶，大約在 5.6 到 5.8 萬\n週一的低點剛好碰到它上緣就彈回去，下次碰不碰得穿，要看那天現貨有沒有人接",
+   "sources": "notes.json 11/30 market：推算的多單清算帶 55.9–57.8K、約 2.7 萬顆（Coinalyze 推算）；週一的低點剛碰到清算帶上緣就彈回",
+   "note": "接話：我們原創底下",
+   "take": "收破那天下面緊接著就是推算的多單清算帶",
+   "n": 40,
+   "order": 1
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": {
+    "site": {
+     "k": "ssro"
+    },
+    "title": "SSR 震盪指標：藍區第 18 天"
+   },
+   "style": "口語版",
+   "url": "https://x.com/market_beggar/status/2127581098670768577",
+   "id": "2127581098670768577",
+   "author": "market_beggar",
+   "name": "market_beggar",
+   "followers": 21867,
+   "posted": "2026-12-01T01:50:37Z",
+   "angle": "SSR 進藍區是 BTC 跌出來的，穩定幣這個月反而變少",
+   "summary": "SSR Oscillator 進藍區，BTC 重新變成便宜資產，利於 58–67K 換手築底；承認 10/06 用同指標誤判",
+   "reply": "這次進藍區是 BTC 自己跌出來的，穩定幣這個月反而少了約 150 億美元\n買盤的子彈沒有變多，只是價格先掉下來\n我們在 Daybreak 上也回測過這張，2019 年以來藍區的日子之後漲跌跟平常差不多，說的是現在的位置，拿來排時間不太靈",
+   "sources": "latest.json flows.stables 11/30：總量 30 天 −5.18%、−153 億美元；ssr v −0.95、藍區 18 天；blue90 上漲 57% vs base90 58%（2019/11 起）；site-new 12/01 ssro",
+   "note": "固定名單 3 萬粉以下；scan.py 0.7 小時；跟網站卡片一樣不指方向，只拆藍區的來源",
+   "tone": "edge",
+   "take": "SSR 進藍區是 BTC 跌出來的，穩定幣這個月反而變少",
+   "n": 41,
+   "order": 2
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": {
+    "site": {
+     "k": "urpdchg"
+    },
+    "title": "籌碼搬家：58–61K 一週搬進約 50 萬顆"
+   },
+   "style": "口語版",
+   "url": "https://x.com/bclaobai/status/2127576271211450597",
+   "id": "2127576271211450597",
+   "author": "bclaobai",
+   "name": "bclaobai",
+   "followers": 17996,
+   "posted": "2026-12-01T01:31:26Z",
+   "angle": "「6 萬是頂」要看誰站在 6 萬",
+   "summary": "三重 FUD（楊海坡 6 萬是頂、跨境賭博條例、Anthropic 格密碼論文）沒對價格造成衝擊",
+   "reply": "三條裡只有楊海坡那條真跟價格有關，6 萬附近這週是全場最擠的地方，上週剛搬進來約 50 萬顆，都是剛接手的人\n算頂算底，就看這批人跌回成本下面時賣不賣",
+   "sources": "latest.json chips.urpd_chg 11/30 vs 11/23：59,000 +222,347、58,000 +141,859、60,000 +138,736，合計約 50 萬顆（Bitview，鏈上移動不一定是買賣）",
+   "note": "Grok inbox 1005 表一 #1；新帳號，發文 40 分鐘 1,355 瀏覽，最先發",
+   "take": "「6 萬是頂」要看誰站在 6 萬",
+   "n": 42,
+   "order": 3
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/Luckyou00100/status/2127563508464468446",
+   "id": "2127563508464468446",
+   "author": "Luckyou00100",
+   "name": "Luckyou00100",
+   "followers": 8960,
+   "posted": "2026-12-01T00:40:43Z",
+   "angle": "錢大頭花在回購，買幣那頭份量小",
+   "summary": "Strategy 上週增持 1,195 枚、回購 STRC 2.27 億，一半買幣錢來自現金儲備，子彈在變少",
+   "reply": "子彈少是一回事，花在哪更有意思：這週回購優先股花的錢是買幣的 3 倍多\n買幣那頭的份量也小，同一週美國 ETF 流走約 2.7 萬顆，它這筆放在旁邊很難看出來",
+   "sources": "原文：回購 2.27 億 vs 買幣 7,150 萬（約 3.2 倍）；notes.json 11/30 news read：同一週美國現貨 ETF 淨流出約 2.7 萬顆（Bitview · CoinMarketCap）",
+   "note": "Grok inbox 1005 表一 #2；Strategy 題今天第 2 則，到頂",
+   "take": "錢大頭花在回購，買幣那頭份量小",
+   "n": 43,
+   "order": 4
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/freestyle_error/status/2127576917511376962",
+   "id": "2127576917511376962",
+   "author": "freestyle_error",
+   "name": "freestyle_error",
+   "followers": 9797,
+   "posted": "2026-12-01T01:34:00Z",
+   "angle": "囤幣那層還在加，但大戶之間自己在換手",
+   "summary": "6 萬拉鋸、巨鯨 9 月底起囤 121,117 枚，ETF 11/27 流出 3.89 億，散戶割肉、長線資金接盤",
+   "reply": "大戶也不是一條心，千顆級的地址這週多了約 2.3 萬顆，萬顆級的反而少了 1.6 萬，大戶之間自己換手的成分不小，不全是另一頭穩穩接盤",
+   "sources": "latest.json onchain.whales 11/30：1k_10k chg7 +22,867、ge10k chg7 −16,370、100_1k 連續減少（Bitview，地址不等於實體）；121,117 是 CryptoQuant 同層 9/30–11/21，方向和本站一致",
+   "note": "Grok inbox 1005 表一 #3；ETF 11/30 口徑有爭議，不碰",
+   "take": "囤幣那層還在加，但大戶之間自己在換手",
+   "n": 44,
+   "order": 5
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/fengnan6666/status/2127581129159111134",
+   "id": "2127581129159111134",
+   "author": "fengnan6666",
+   "name": "fengnan6666",
+   "followers": 11120,
+   "posted": "2026-12-01T01:50:44Z",
+   "angle": "幾乎每天不誇張，是上市以來最深的一段",
+   "summary": "現貨 BTC ETF 11 月淨流出超過 57 億美元，幾乎每天都在流出",
+   "reply": "「幾乎每天」一點都不誇張，20 個交易日裡 18 天在流出，剩下兩天也只是小幅流入\n連起來算是 ETF 上市以來流得最深的一段，總數各家口徑差幾億，方向沒什麼好爭的",
+   "sources": "data/etf.json：11 月 20 個交易日 18 天流出，流入日 11/04 +74.6、11/16 +9.4 百萬美元，合計 −51.3 億（CoinMarketCap）；flows.etf20 本段最低 −57.6 億在 11/27，深於 2026-06-09 的 −56.4 億",
+   "note": "Grok inbox 1005 表一 #4",
+   "take": "幾乎每天不誇張，是上市以來最深的一段",
+   "n": 45,
+   "order": 6
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/paulxue1979/status/2127577207111565809",
+   "id": "2127577207111565809",
+   "author": "paulxue1979",
+   "name": "paulxue1979",
+   "followers": 4786,
+   "posted": "2026-12-01T01:35:09Z",
+   "angle": "350 週線跟全體平均成本快疊在一起",
+   "summary": "350 週均線約 52,124，2022 年低點貼近當時均線；這輪還差約 12%，看週線收盤",
+   "reply": "這條線現在跟全體持幣的平均成本差不到 1 千美元，兩把尺從完全不同的數算出來卻指著同一個地方，真走到那裡，等於整個市場平均剛好打平",
+   "sources": "latest.json cycle.cm：realized_price 52,965（CoinMetrics 11/29）；cycle.levels rp 52,896（Bitview）；原文 350 週線 52,124",
+   "note": "固定名單 3 萬粉以下；scan.py 1.0 小時；不接 2022 低點推算跌幅",
+   "take": "350 週線跟全體平均成本快疊在一起",
+   "n": 46,
+   "order": 7
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/jkcming/status/2127575914930217437",
+   "id": "2127575914930217437",
+   "author": "jkcming",
+   "name": "jkcming",
+   "followers": 19011,
+   "posted": "2026-12-01T01:30:01Z",
+   "known": true,
+   "angle": "平均成本拆開差很多",
+   "summary": "全網持幣平均成本約 53,000，礦企成本高於現價，55k 附近很可能是底部",
+   "reply": "平均數藏了很多事：最近幾個月進場的人成本在 7 萬多，早就全在水下；長期拿著的那批還在賺\n礦工那句要看機型，舊機才賠，新一點的機器打平點還在下面一大截",
+   "sources": "latest.json cycle.levels 11/30：sth 71,630、lth 48,195；onchain.mining breakeven 17J@0.05 44,474、20J@0.06 62,786",
+   "note": "Grok inbox 1005 表一 #6（熟）；不接「55k 就是底部」",
+   "take": "平均成本拆開差很多",
+   "n": 47,
+   "order": 8
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "url": "https://x.com/K2coinking/status/2127570135074439360",
+   "id": "2127570135074439360",
+   "author": "K2coinking",
+   "name": "K2coinking",
+   "followers": 12015,
+   "posted": "2026-12-01T01:07:03Z",
+   "known": true,
+   "angle": "爆了這麼多人，槓桿反而沒減",
+   "summary": "24 小時全網爆倉 4 億、近 10 萬人，一天方向翻兩次，震盪市",
+   "reply": "全幣種的 4 億裡，BTC 永續週一多空加起來被清不到 7 千萬美元\n在這個月算小的\n爆完人反倒更多，場內的槓桿一顆沒少，換了一批人繼續撐",
+   "sources": "latest.json deriv.liq_vol 11/30：多 46.5、空 21.9 百萬美元；oi_hist 一天 +1.4 萬顆到 34.2 萬顆（Coinalyze）",
+   "note": "Grok inbox 1005 表一 #5（熟）",
+   "tone": "edge",
+   "take": "爆了這麼多人，槓桿反而沒減",
+   "n": 48,
+   "order": 9
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain",
+   "url": "https://x.com/huangmi12916508/status/2127579389500272641",
+   "id": "2127579389500272641",
+   "author": "huangmi12916508",
+   "name": "huangmi12916508",
+   "followers": 4625,
+   "posted": "2026-12-01T01:43:49Z",
+   "angle": "跌的時候還在買才算數",
+   "summary": "淨賣 4,500 顆比溢價值錢，差價回零只是不折價了；啥時候轉淨買才算數？",
+   "reply": "一天翻正我不算，要 Coinbase 連著一週累計轉成淨買，而且最好價格沒漲的那幾天也在買\n跟著漲追進來的不算接盤，跌的時候還在買才是",
+   "sources": "notes.json 11/30：Coinbase 7 天淨賣 4,583 顆（Coinalyze）；本則不帶數字",
+   "note": "接話：他問什麼時候算轉淨買",
+   "take": "跌的時候還在買才算數",
+   "n": 49,
+   "order": 10
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain",
+   "url": "https://x.com/paulxue1979/status/2127581098561724711",
+   "id": "2127581098561724711",
+   "author": "paulxue1979",
+   "name": "paulxue1979",
+   "followers": 4786,
+   "posted": "2026-12-01T01:50:37Z",
+   "angle": "多數人是被等走的",
+   "summary": "需要等市場慢慢走出來🤣",
+   "reply": "慢慢走那段最磨人，多數人不是被跌走的，是被等走的",
+   "sources": "",
+   "note": "接話：短句接",
+   "tone": "edge",
+   "take": "多數人是被等走的",
+   "n": 50,
+   "order": 11
+  },
+  {
+   "status": "send",
+   "lang": "zh",
+   "image": null,
+   "style": "口語版",
+   "kind": "followup",
+   "thread": "chain",
+   "url": "https://x.com/present5599/status/2127584543486161326",
+   "id": "2127584543486161326",
+   "author": "present5599",
+   "name": "present5599",
+   "followers": 8684,
+   "posted": "2026-12-01T02:04:18Z",
+   "angle": "會回來，但不會一次回來",
+   "summary": "資金還會回來的。",
+   "reply": "會回來，只是大概不會一次回來，今年 6 月那段流出跟現在差不多深，從最深那天到慢慢收回來，也磨了 6 週左右",
+   "sources": "latest.json flows.etf20 stretches：2026-05-22 起、最低 −56.4 億在 06-09、07-21 結束（約 6 週）",
+   "note": "接話",
+   "take": "會回來，但不會一次回來",
+   "n": 51,
+   "order": 12
+  },
+  {
+   "status": "send",
    "kind": "followup",
    "thread": "ours",
    "url": "https://x.com/MiraCharts/status/2127563343485698348",
@@ -23,7 +286,7 @@
    "image": null,
    "style": "口語版",
    "n": 22,
-   "order": 1
+   "order": 13
   },
   {
    "status": "send",
@@ -45,7 +308,7 @@
    "image": null,
    "style": "口語版",
    "n": 23,
-   "order": 2
+   "order": 14
   },
   {
    "status": "send",
@@ -67,7 +330,7 @@
    "image": null,
    "style": "口語版",
    "n": 24,
-   "order": 3
+   "order": 15
   },
   {
    "status": "send",
@@ -92,7 +355,7 @@
    },
    "style": "口語版",
    "n": 25,
-   "order": 4
+   "order": 16
   },
   {
    "status": "send",
@@ -112,7 +375,7 @@
    "image": null,
    "style": "口語版",
    "n": 26,
-   "order": 5
+   "order": 17
   },
   {
    "status": "send",
@@ -133,7 +396,7 @@
    "style": "口語版",
    "tone": "edge",
    "n": 27,
-   "order": 6
+   "order": 18
   },
   {
    "status": "send",
@@ -153,7 +416,7 @@
    "image": null,
    "style": "口語版",
    "n": 28,
-   "order": 7
+   "order": 19
   },
   {
    "status": "send",
@@ -173,7 +436,7 @@
    "image": null,
    "style": "口語版",
    "n": 29,
-   "order": 8
+   "order": 20
   },
   {
    "status": "send",
@@ -193,7 +456,7 @@
    "image": null,
    "style": "口語版",
    "n": 30,
-   "order": 9
+   "order": 21
   },
   {
    "status": "send",
@@ -213,7 +476,7 @@
    "image": null,
    "style": "口語版",
    "n": 31,
-   "order": 10
+   "order": 22
   },
   {
    "status": "send",
@@ -233,7 +496,7 @@
    "image": null,
    "style": "口語版",
    "n": 39,
-   "order": 11
+   "order": 23
   },
   {
    "status": "send",
@@ -254,7 +517,7 @@
    "style": "口語版",
    "known": true,
    "n": 32,
-   "order": 12
+   "order": 24
   },
   {
    "status": "send",
@@ -276,7 +539,7 @@
    "image": null,
    "style": "口語版",
    "n": 33,
-   "order": 13
+   "order": 25
   },
   {
    "status": "send",
@@ -298,7 +561,7 @@
    "image": null,
    "style": "口語版",
    "n": 34,
-   "order": 14
+   "order": 26
   },
   {
    "status": "send",
@@ -320,7 +583,7 @@
    "image": null,
    "style": "口語版",
    "n": 35,
-   "order": 15
+   "order": 27
   },
   {
    "status": "send",
@@ -346,7 +609,7 @@
    "style": "口語版",
    "known": true,
    "n": 36,
-   "order": 16
+   "order": 28
   },
   {
    "status": "skip",
@@ -368,7 +631,7 @@
    "image": null,
    "style": "口語版",
    "n": 37,
-   "order": 17
+   "order": 29
   },
   {
    "status": "skip",
@@ -390,7 +653,7 @@
    "image": null,
    "style": "口語版",
    "n": 38,
-   "order": 18
+   "order": 30
   },
   {
    "status": "send",
@@ -412,11 +675,11 @@
    "lang": "en",
    "style": "口語版",
    "n": 1,
-   "order": 19
+   "order": 31
   },
   {
    "n": 15,
-   "order": 20,
+   "order": 32,
    "status": "send",
    "url": "https://x.com/yonghao131419/status/2127560179105563007",
    "id": "2127560179105563007",
@@ -437,7 +700,7 @@
   },
   {
    "n": 16,
-   "order": 21,
+   "order": 33,
    "status": "send",
    "url": "https://x.com/looknode_com/status/2127561912649175353",
    "id": "2127561912649175353",
@@ -457,7 +720,7 @@
   },
   {
    "n": 17,
-   "order": 22,
+   "order": 34,
    "status": "send",
    "url": "https://x.com/present5599/status/2127558294659293390",
    "id": "2127558294659293390",
@@ -493,7 +756,7 @@
    "image": null,
    "style": "口語版",
    "n": 13,
-   "order": 23
+   "order": 35
   },
   {
    "status": "send",
@@ -513,11 +776,11 @@
    "image": null,
    "style": "口語版",
    "n": 14,
-   "order": 24
+   "order": 36
   },
   {
    "n": 18,
-   "order": 25,
+   "order": 37,
    "status": "send",
    "url": "https://x.com/thevernaldawn/status/2127411517108949452",
    "id": "2127411517108949452",
@@ -539,7 +802,7 @@
   },
   {
    "n": 19,
-   "order": 26,
+   "order": 38,
    "status": "send",
    "url": "https://x.com/xuri1717/status/2127559901643984954",
    "id": "2127559901643984954",
@@ -561,7 +824,7 @@
   },
   {
    "n": 20,
-   "order": 27,
+   "order": 39,
    "status": "send",
    "url": "https://x.com/xuri1717/status/2127560219119296916",
    "id": "2127560219119296916",
@@ -583,7 +846,7 @@
   },
   {
    "n": 21,
-   "order": 28,
+   "order": 40,
    "status": "send",
    "url": "https://x.com/paulxue1979/status/2127561251727593495",
    "id": "2127561251727593495",
@@ -624,7 +887,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 2,
-   "order": 29
+   "order": 41
   },
   {
    "status": "send",
@@ -646,7 +909,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 3,
-   "order": 30
+   "order": 42
   },
   {
    "status": "send",
@@ -668,7 +931,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 4,
-   "order": 31
+   "order": 43
   },
   {
    "status": "send",
@@ -690,7 +953,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 5,
-   "order": 32
+   "order": 44
   },
   {
    "status": "send",
@@ -713,7 +976,7 @@
    "style": "口語版",
    "n": 6,
    "tone": "edge",
-   "order": 33
+   "order": 45
   },
   {
    "status": "send",
@@ -735,7 +998,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 7,
-   "order": 34
+   "order": 46
   },
   {
    "status": "send",
@@ -757,7 +1020,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 8,
-   "order": 35
+   "order": 47
   },
   {
    "status": "send",
@@ -779,7 +1042,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 9,
-   "order": 36
+   "order": 48
   },
   {
    "status": "send",
@@ -801,7 +1064,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 10,
-   "order": 37
+   "order": 49
   },
   {
    "status": "skip",
@@ -823,7 +1086,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 11,
-   "order": 38
+   "order": 50
   },
   {
    "status": "skip",
@@ -845,7 +1108,7 @@
    "lang": "zh",
    "style": "口語版",
    "n": 12,
-   "order": 39
+   "order": 51
   }
  ]
 }
