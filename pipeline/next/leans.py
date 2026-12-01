@@ -466,6 +466,8 @@ def book(L):
     if r >= 1.2: return V('up', '下方承接較厚', 'Thicker bids below', '買賣比 %.2f；掛單可以隨時撤，只看大概。' % r, 'Bid/ask ratio %.2f; orders can be pulled, so treat it as rough.' % r, '比值掉到 1 以下', 'A ratio under 1')
     if r <= .83: return V('down', '上方賣單較厚', 'Heavier asks above', '買賣比 %.2f。' % r, 'Bid/ask ratio %.2f.' % r, '比值回到 1 以上', 'A ratio above 1')
     return V('neu', '兩邊差不多', 'Balanced book', '買賣比 %.2f。' % r, 'Bid/ask ratio %.2f.' % r)
+def bookimb(L):   # 2026-12-01 只有兩個月的每日快照、沒有回測，不指方向
+    return V('neu', '不指方向', 'No direction', '現貨掛單偏買只代表下面有人掛單，掛單可以撤；資料只有兩個月，沒有回測。', 'Spot bids leading only shows orders resting below, and they can be pulled; with two months of data there is no backtest.', '', '')
 def legs(L):
     c = L['price']['swing']['current']
     return V('down', '下跌段還沒結束', 'The down leg is not over', '要收盤漲到 %s 才算轉成上漲段。' % usd(c['end_level']), 'It takes a close at %s to turn it into an up leg.' % usd(c['end_level']), '收盤到 %s' % usd(c['end_level']), 'A close at %s' % usd(c['end_level'])) if c['dir'] == 'down' else \
