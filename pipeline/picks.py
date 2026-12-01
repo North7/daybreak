@@ -613,6 +613,28 @@ def _next_catalog():
 
 NEW_MISS = {}
 _OLD, _CAT = _next_catalog()
+
+
+def _next_modes():
+    """2026-12-01 使用者：「你這個圖配的是頂部訊號的圖，文字說的是底部訊號」（Tidemark 歷史卡截到預設的頂部視角）。
+    從 data/next-*.js 讀每張圖的檢視名稱（modes 的 mz），plan 列出來、check 要求有多個檢視的圖寫 m。"""
+    import glob
+    out = {}
+    for f in glob.glob(P('data', 'next-*.js')):
+        try: s = open(f, encoding='utf-8').read()
+        except Exception: continue
+        for m in re.finditer(r'"k":"([a-z0-9_-]+)"', s):
+            k = m.group(1); j = s.find('"modes":[', m.end())
+            nxt = s.find('"k":"', m.end())
+            if j < 0 or (nxt >= 0 and j > nxt) or k in out: continue
+            try: arr, _ = json.JSONDecoder().raw_decode(s, j + len('"modes":'))
+            except Exception: continue
+            names = [x.get('mz') or '' for x in arr if isinstance(x, dict)]
+            if len(names) > 1: out[k] = names
+    return out
+
+
+_MODES = _next_modes()
 for _k, _p in PANELS.items():
     _n = _OLD.get(_p['sel'][3:]); _c = _CAT.get(_n)
     if not _n or not _c: NEW_MISS[_k] = '新版首頁沒有對應的圖'
@@ -673,7 +695,8 @@ def candidates2(L, notes=None):
     out = []
     for k in order:
         p = PANELS[k]
-        out.append(dict(id=k, name=T(p['zh'], p['en']), link=link_of(k),
+        mz = _MODES.get(p.get('k') or '')
+        out.append(dict(id=k, name=T(p['zh'], p['en']), link=link_of(k), modes=[dict(m=i, name=n) for i, n in enumerate(mz)] if mz else None,
                         used=used.get(k), finding=fchart.get(k),
                         signals=[dict(title=s.get('title'), fig=s.get('fig'), means=s.get('means'), hist=s.get('hist'), score=s.get('score')) for s in by.get(k, [])[:3]],
                         data={path: _compact(g(L, path)) for path in p.get('data', []) if g(L, path) is not None}))
@@ -713,6 +736,10 @@ def check2(L, pk):
         if i not in PANELS: errs.append(f'{i}: 不是網站面板（看 plan 的 candidates）'); continue
         if i in NEW_MISS: errs.append(f'{i}: 不推（{NEW_MISS[i]}）'); continue
         if cand[i]['used']: errs.append(f'{i}: {cand[i]["used"]} 已經用過，最近 {RECENT_DAYS} 天不重複')
+        if cand[i].get('modes'):   # 2026-12-01：有好幾個檢視的圖要指定截哪一個，不然會截到第一個（Tidemark 歷史截成頂部視角、文字講底部）
+            ms = cand[i]['modes']; m = p.get('m')
+            if m is None: errs.append(f'{i}: 這張圖有 {len(ms)} 個檢視（' + '、'.join(f'{x["m"]}＝{x["name"]}' for x in ms) + '），picks.json 要寫 "m" 指定截哪一個，要和解說講的同一個')
+            elif not (isinstance(m, int) and 0 <= m < len(ms)): errs.append(f'{i}: m={m} 不對，只有 0–{len(ms) - 1}')
         for k, want in (('chart', f'data/picks/{slug(i)}.png'), ('chart_en', f'data/picks/{slug(i)}-en.png')):
             if p.get(k) != want: errs.append(f'{i}: {k} 應為 {want}')
         for lang in ('zh', 'en'):   # 2026-11-20 英文不再發（英文只做大帳號引用）：只有中文必填，英文有寫才查
@@ -755,14 +782,14 @@ def shoot(items, lang, out_dir):
     """用 ops/post/next_shot.py 截新版首頁的分享模式（16:9、深色，網站自己藏了按鈕和「我們的看法」）。回傳 {out: 路徑}；Chrome 不在或失敗就回空。
     2026-11-16 起不再截舊版 classic.html（site_shot.py）。"""
     import subprocess, tempfile
-    jobs = dict(lang=lang, items=[dict(k=PANELS[k]['k'], out=o, view='share') for k, o in items if PANELS[k].get('k')])
+    jobs = dict(lang=lang, items=[dict(dict(k=PANELS[it[0]]['k'], out=it[1], view='share'), **({'m': it[2]} if len(it) > 2 and it[2] is not None else {})) for it in items if PANELS[it[0]].get('k')])
     if not jobs['items']: return {}
     jf = os.path.join(tempfile.mkdtemp(prefix='picks-'), 'jobs.json'); json.dump(jobs, open(jf, 'w'))
     for n in range(2):   # next_shot.py 自己會重試 3 次（截到不對的畫面就重來）；整支失敗（Chrome 沒起來之類）再從頭跑一次
         try: subprocess.run([sys.executable, P('ops', 'post', 'next_shot.py'), jf, out_dir], check=True, timeout=240); break
         except Exception as e: print('截圖失敗', repr(e), file=sys.stderr)
     else: return {}
-    return {o: os.path.join(out_dir, o + '.png') for _, o in items if os.path.exists(os.path.join(out_dir, o + '.png'))}
+    return {it[1]: os.path.join(out_dir, it[1] + '.png') for it in items if os.path.exists(os.path.join(out_dir, it[1] + '.png'))}
 
 
 def card2(L, notes, shot, q, lang, Fn, out):
@@ -805,17 +832,17 @@ def render2(L, fonts_dir):
     notes, notes_en, pk = load('notes.json'), load('notes.en.json'), load('picks.json')
     cur = bool(pk and pk.get('date') == bar and pk.get('picks'))
     if cur and pk['picks'][0].get('id') in PANELS and (PANELS[pk['picks'][0]['id']].get('k') or PANELS[pk['picks'][0]['id']].get('old')):
-        p = pk['picks'][0]; pid = p['id']; q = {'zh': p.get('q_zh'), 'en': p.get('q_en')}
+        p = pk['picks'][0]; pid = p['id']; q = {'zh': p.get('q_zh'), 'en': p.get('q_en')}; pm = p.get('m')
         print('picks.json', bar, pid)
     else:
         c = [x for x in candidates2(L, notes) if not x['used']]
         if not c: print('沒有候選面板'); return
-        pid = c[0]['id']; q = {}; cur = False
+        pid = c[0]['id']; q = {}; cur = False; pm = None
         print('picks.json 不存在或不是當期，自動挑：', pid)
     od = P('data', 'picks'); os.makedirs(od, exist_ok=True); tmp = tempfile.mkdtemp(prefix='picks-shot-')
     keep = {'index.json', 'history.json'}; s = slug(pid); name = T(PANELS[pid]['zh'], PANELS[pid]['en'])
     for lang, fn in (('zh', f'{s}.png'), ('en', f'{s}-en.png')):
-        shots = shoot([(pid, s + '-' + lang)], lang, tmp)
+        shots = shoot([(pid, s + '-' + lang, pm)], lang, tmp)
         if shots:
             card2(L, notes if lang == 'zh' else notes_en, shots[s + '-' + lang], q.get(lang) or name[lang], lang, Fn, os.path.join(od, fn)); keep.add(fn)
         elif PANELS[pid].get('old') and spec(L, PANELS[pid]['old']):   # 備案：截不到網站原圖，改畫舊版的簡化圖
