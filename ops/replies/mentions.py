@@ -158,7 +158,10 @@ def main():
         if err is not None: print('讀取失敗', p['id'], err, file=sys.stderr); gaps.append((p, '讀取失敗')); continue
         # 2026-11-08：conversation 有時少回留言（hzql7878 回我們給 Murphy 那則，貼文顯示 1 則留言、conversation 回 0 則，
         # 翻 cursor 也是空的），這種只能在瀏覽器打開看。貼文顯示的留言數比讀到的多，就列出來。
-        got = len(conv.get('replies') or [])
+        # 2026-12-02：X 收進「可能的垃圾訊息」的留言 conversation 也讀不到（推薦圖表那則 rex、CRUX），
+        # 原本拿全部回覆數比，我們自己在底下的接話把數字補齊了，就沒列出來。只數別人直接回這則的。
+        got = sum(1 for r in conv.get('replies') or [] if parent_of(r) == p['id']
+                  and (r.get('author') or {}).get('screen_name', '').lower() != HANDLE.lower())
         if (p.get('replies') or 0) > got and (p.get('created_timestamp') or 0) >= r0 - 12 * 3600:
             gaps.append((p, f'顯示 {p.get("replies")} 則留言、讀到 {got} 則'))
         for r in conv.get('replies') or []:
