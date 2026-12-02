@@ -754,11 +754,11 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 ### Spot ETF 20-session net flow
 
-Bearish: Net outflow of $5,537M over the last 20 sessions (through 11/30). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 15.
+Bearish: Net outflow of $5,458M over the last 20 sessions (through 12/1). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 16.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 11/30
+Source: CoinMarketCap · 12/1 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -876,9 +876,9 @@ Page: https://daybreak.aronlab.dev/en/charts/dmd/
 
 ### Cycle capital flows: speculation vs conviction
 
-Bullish: Coins turned over within a month are 10.5% and those unmoved for 1–2 years 36.4%: no speculative frenzy, and the long-term share is rising.
+Bullish: Coins turned over within a month are 10.5% and those unmoved for 1–2 years 36.4%. Of the 6.9-point 30-day rise, 4.5 came from one batch passing the one-year mark on Nov 22, not new long-term buying; net of it the share still rose 2.3 points.
 
-What it shows: Each coin is valued at its purchase cost, then split by holding time. The orange line is coins that changed hands in the last month (speculation, new money), which spiked at past cycle tops; the violet line is coins unmoved for one to two years (conviction), which peaks near bear-market bottoms. Shading marks 45 days either side of past cycle tops and bottoms.
+What it shows: Each coin is valued at its purchase cost, then split by holding time. The orange line is coins that changed hands in the last month (speculation, new money), which spiked at past cycle tops; the violet line is coins unmoved for one to two years (conviction), which peaks near bear-market bottoms. Shading marks 45 days either side of past cycle tops and bottoms. The violet line sometimes jumps in a single day: a large batch moved on the same day a year earlier turning one year old (up) or two (down). That is time passing, not buying or selling, and it is labelled.
 
 Source: Bitview · 12/1
 
