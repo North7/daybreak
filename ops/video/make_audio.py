@@ -25,6 +25,7 @@ LINES = [
 ]
 if len(sys.argv) > 3:  # 第三個參數：每期的旁白 JSON {"base": [...], "lines": [...]}
     _c = json.load(open(sys.argv[3])); BASE, LINES = _c['base'], _c['lines']
+    if _c.get('notes'): NOTES_OVERRIDE = _c['notes']   # Gemini 的導演說明，每期可以自己寫
 
 
 def tts(i, text):
@@ -45,6 +46,7 @@ NOTES = ("### DIRECTOR'S NOTES\n"
          "Pace: lively, slightly fast, a clear pause between paragraphs.\n"
          "Pronounce SPI as the letters S-P-I; say Daybreak and BTC in English.\n"
          "Only read the transcript below.\n\n### TRANSCRIPT\n")
+NOTES = globals().get('NOTES_OVERRIDE', NOTES)
 
 
 def gemini_all(lines):

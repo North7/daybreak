@@ -1,0 +1,153 @@
+{
+ "notes": "### DIRECTOR'S NOTES\nStyle: Taiwanese Mandarin, a friend who follows markets chatting casually, calm and clear, not a news anchor.\nPace: lively, slightly fast, a clear pause between paragraphs.\nSay Daybreak in English.\nOnly read the transcript below.\n\n### TRANSCRIPT\n",
+ "base": [
+  7.5,
+  7.0,
+  9.5,
+  9.5,
+  10.0,
+  10.5,
+  11.0,
+  5.0
+ ],
+ "lines": [
+  "十一月比特幣月線收跌百分之二十三，週線連吞八根陰線，恐懼指數兩週多爬不出二十。我把 Daybreak 上能回溯到二零一一年的週期指標全拉出來，三十四個，跑了一遍。",
+  "每個指標都回去翻，找出讀數跟現在差不多的日子，看之後漲還是跌，四輪週期各算一份再平均。",
+  "估值類十六個指標站在同一邊，有十三個掉進自己近四年最便宜的百分之十。十一月初還是零個，三週就衝到十三。不過它們多半拿價格除以某種成本，一跌就一起往下，別當成十三份獨立證據。",
+  "二零一五年以來，十二個以上同時便宜只出現過四次。前三次離大底只差幾天，第四次是二零二二年六月。從湊滿十二個那天算，一年後四次全部收漲。",
+  "三十四個指標各自回測，一年後收漲的中位數是百分之八十三，半年後只剩六十七。最冷的是短期持有者那組，現價比他們的成本低百分之十七，以前走到這裡，半年後不到一半收漲。",
+  "二十九個指標一起比，歷史上最像現在的日子分成六段，一年後五段收漲。可是其中兩段先再殺一截才落底。最慘的二零一四年十月，半年內再跌百分之四十六，一年後還低百分之二十五。",
+  "這批指標只量位置，給不了時機。看一年以上的人，這種讀數過去多落在大底前後半年內。看一到三個月的人，估值幫不上忙，十一月二十號的收盤低點守不守得住，加上穩定幣三十天什麼時候轉增，比它管用。",
+  "歷史就這三四輪，別當聖旨。純看數據，不是買賣建議。"
+ ],
+ "caps": [
+  [
+   "11 月月線收跌 23%",
+   "週線連吞八根陰線",
+   "恐懼指數兩週多爬不出 20",
+   "Daybreak 上的週期指標全拉出來",
+   "34 個，跑了一遍"
+  ],
+  [
+   "每個指標都回去翻",
+   "找出讀數跟現在差不多的日子",
+   "看之後漲還是跌",
+   "四輪週期各算一份再平均"
+  ],
+  [
+   "估值類 16 個指標站在同一邊",
+   "13 個掉進近 4 年最便宜的 10%",
+   "11 月初還是 0 個",
+   "三週就衝到 13",
+   "它們多半是價格 ÷ 某種成本",
+   "一跌就一起往下",
+   "別當成 13 份獨立證據"
+  ],
+  [
+   "2015 年以來",
+   "12 個以上同時便宜只有 4 次",
+   "前三次離大底只差幾天",
+   "第四次是 2022/6",
+   "湊滿 12 個那天算起",
+   "一年後 4 次全部收漲"
+  ],
+  [
+   "34 個指標各自回測",
+   "一年後收漲，中位數 83%",
+   "半年後只剩 67%",
+   "最冷的是短期持有者那組",
+   "現價比他們的成本低 17%",
+   "以前走到這裡",
+   "半年後不到一半收漲"
+  ],
+  [
+   "29 個指標一起比",
+   "歷史上最像現在的有 6 段",
+   "一年後 5 段收漲",
+   "其中 2 段先再殺一截才落底",
+   "最慘是 2014/10",
+   "半年內再跌 46%",
+   "一年後還低 25%"
+  ],
+  [
+   "這批指標只量位置",
+   "給不了時機",
+   "看一年以上的人",
+   "這種讀數多落在大底前後半年內",
+   "看 1 到 3 個月的人",
+   "估值幫不上忙",
+   "11/20 收盤低點守不守得住",
+   "加上穩定幣 30 天何時轉增",
+   "比它管用"
+  ],
+  [
+   "歷史就這三四輪，別當聖旨",
+   "純看數據，不是買賣建議"
+  ]
+ ],
+ "caps_en": [
+  [
+   "November's monthly candle closed down 23%",
+   "Eight red weekly candles in a row",
+   "Fear & Greed stuck below 20 for 2+ weeks",
+   "I pulled every cycle indicator on Daybreak",
+   "34 of them, and ran them all"
+  ],
+  [
+   "Go back through each indicator",
+   "Find the days with readings like today",
+   "See whether price rose or fell after",
+   "Average across four halving cycles"
+  ],
+  [
+   "16 valuation indicators agree",
+   "13 sit in their cheapest 10% of the past 4 years",
+   "Zero at the start of November",
+   "13 just three weeks later",
+   "Most are price ÷ some cost basis",
+   "So they drop together",
+   "Don't read them as 13 independent signals"
+  ],
+  [
+   "Since 2015",
+   "12+ cheap at once only 4 times",
+   "The first three were days from the bottom",
+   "The fourth was June 2022",
+   "Counting from the day 12 turned cheap",
+   "All 4 were higher a year later"
+  ],
+  [
+   "34 indicators, each backtested on its own",
+   "Higher after one year: median 83%",
+   "After six months: only 67%",
+   "Coldest: the Short-Term Holder group",
+   "Price is 17% below their cost basis",
+   "In the past, from this level",
+   "Fewer than half were higher 6 months later"
+  ],
+  [
+   "29 indicators compared together",
+   "6 past stretches look most like now",
+   "5 of 6 were higher a year later",
+   "But 2 fell further before bottoming",
+   "Worst: October 2014",
+   "Another 46% drop within six months",
+   "Still down 25% a year later"
+  ],
+  [
+   "These indicators measure position",
+   "Not timing",
+   "If you look a year or more ahead",
+   "Readings like this came within 6 months of a major bottom",
+   "If you look 1 to 3 months ahead",
+   "Valuation won't help",
+   "Does the Nov 20 closing low hold?",
+   "When does 30-day stablecoin supply turn up?",
+   "Those matter more"
+  ],
+  [
+   "History is only 3 or 4 cycles. Not gospel.",
+   "Data only, not financial advice"
+  ]
+ ]
+}
