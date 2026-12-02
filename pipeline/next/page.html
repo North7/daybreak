@@ -1482,6 +1482,12 @@ html.share .fl-was { display: none !important; }
      規則：沒有「展開」可以點的字，不設行數上限，高度跟著字走（同 ㊱ 的「內容不能被切」）。適用頁首的答案（.pp-hl）、首頁總結（.br-s）、數字下面的小字（.bp-k small）。
      點了會展開的照舊收起來：卡片讀法 .sy-d、手機清單列 .fs-rp、手機主卡。 */
 .ov.br .br-s, .bp-k small, .pp-hl, .oc-hd.hda .os.front .pp-hl { display: block; -webkit-line-clamp: unset; overflow: visible; }
+/* ㊷ 日報三層（2026-12-02，使用者：「現在每天日報的文字內容，感覺主次不明，文章結構不清楚」）。規則（全文見 docs/CLAUDE_DAILY.md「日報三層」，X 日報、分享圖、這裡同一套）：
+     ① 結論＝頭條一句（.br-h，分享圖大字也是它）② 主要理由＝摘要三句，固定標籤「短線偏X：」「長線偏X：」「轉折點：」，一句一行、標籤加粗
+     ③ 細節＝下面三個價位、各版內容。舊的摘要沒有標籤就照原本整段顯示 */
+.br-s .bs { display: block; }
+.br-s .bs + .bs { margin-top: .45em; }
+.br-s .bs b { font-weight: 600; color: var(--ink); }
 /* ㊳-2 同一天：手機頂部的字標也被切成「DAYBREA」（右邊三顆按鈕 200px，字標那一格只剩 131px，字要 147px）。窄螢幕把字寬、字距、圖示和按鈕間距收一點，字標整個看得到 */
 @media (max-width: 420px) { .oc-top b.oc-logo { font-size: clamp(13px, 3.9vw, 16px); font-stretch: 100%; letter-spacing: .02em; gap: 7px; } .oc-top b.oc-logo svg { width: 22px; height: 22px; } .oc-top > .r { gap: 6px; } }
 /* 2026-11-25 語言切換變成三段（繁／简／EN）後右邊多佔 26px：手機上切換縮成 84px（每段 28px），字標的字級照螢幕寬度算（375px 約 13px、390px 以上和原本差不多），360px 的機子也放得下整個 DAYBREAK */
@@ -1772,6 +1778,10 @@ function initOC() {
   const QS = new URLSearchParams(location.search), SHARE = QS.has('share') ? (QS.get('share') === '45' ? '45' : '169') : '', SHK = QS.get('k') || '', FSC = SHARE ? 1.3 : 1;
   if (SHARE) { document.documentElement.classList.add('share'); document.documentElement.dataset.ratio = SHARE; }
   const reduce = !!SHARE || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), esc = s => String(s).replace(/[<>&]/g, '');
+  /* ㊷ 首頁摘要三句一句一行、標籤加粗（「短線偏空：」「Long-term bullish:」「轉折點：」）；沒有標籤的舊摘要照原本整段 */
+  const sumLines = t => { const x = String(t || ''), zh = /[\u4e00-\u9fff]/.test(x), ps = zh ? x.split(/(?<=。)/) : x.split(/(?<=[.!?])\s+(?=(?:Long[- ]term|Turning point)\b)/), lab = zh ? /^(短線[^：，。、]{1,8}|長線[^：，。、]{1,8}|转折点|轉折點|短线[^：，。、]{1,8}|长线[^：，。、]{1,8})：/ : /^((?:Short|Long)[- ]term [^:.]{1,30}|Turning point):\s*/;
+    const L3 = ps.map(q => q.trim()).filter(Boolean); if (L3.length < 2 || !lab.test(L3[0])) return esc(x);
+    return L3.map(q => { const m = lab.exec(q); return `<span class="bs">${m ? `<b>${esc(m[1])}${zh ? '：' : ':'}</b>${zh ? '' : ' '}${esc(q.slice(m[0].length))}` : esc(q)}</span>`; }).join(''); };
   /* ㉜ 資料來源（2026-11-16，使用者：「從運營角度好好利用這次回覆，產品那邊都可以配合」「先做bitview」）：圖名旁邊寫 Bitview 的地方是連結（另開分頁）；頁尾有一段「資料來源」，
      Bitview 排第一，寫每天抓幾條序列（build.py 直接數）、它是開源的和授權（它自己網站上寫的：程式 MIT、資料 CC BY 4.0，資料要標示來源）。
      開發者的代號 nym21 只寫在這一處（使用者在這邊確認：「寫」；是他公開用的代號，Bitcoin Research Kit 程式庫的主要開發者），其他來源和其他卡片不比照加人名。其他來源只列名字和連結。 */
@@ -2739,7 +2749,7 @@ function initOC() {
         <div class="bp-bar"><span>BTC / USD · ${T('收盤', 'close')} <b id="oc-bpd">${n ? dts(P[n - 1][0]) : ''}</b> UTC</span><span>${T('日漲跌', 'Daily change')} <b style="color:${CV(br.chg >= 0 ? 'up' : 'dn')}">${sgn(br.chg, 2)}%</b></span></div>
         <div class="bp-big" id="oc-bp"><span class="bp-n" id="oc-bpn">${n0(br.close)}</span>${n > 1 ? `<svg class="bp-l" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map((r, i2) => F1(px(i2)) + ',' + F1(py(r[1]))).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line id="oc-bpx" x1="1000" x2="1000" y1="0" y2="300" stroke="var(--ink)" stroke-opacity=".0" vector-effect="non-scaling-stroke"/></svg><i class="bp-dot" id="oc-bpo" style="left:100%;top:${F1(py(P[n - 1][1]) / 3)}%"></i>` : ''}</div>
         <p class="bp-hint">${T('滑過數字，逐日回看近 ' + n + ' 天', 'Move across the number to step back through the last ' + n + ' days')}</p>`;
-      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${esc(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.map(w => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k"><span>${esc(T(w.zh, w.en))}</span><b style="color:${CV(dv < 0 ? 'c3' : 'ac')}">${sgn(dv, 1)}%</b><em>$${n0(w.v)}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
+      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${sumLines(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.map(w => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k"><span>${esc(T(w.zh, w.en))}</span><b style="color:${CV(dv < 0 ? 'c3' : 'ac')}">${sgn(dv, 1)}%</b><em>$${n0(w.v)}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
       { const bx = $('#oc-bp'), nn = $('#oc-bpn'), dd = $('#oc-bpd'), xl = $('#oc-bpx'), dot = $('#oc-bpo'); if (bx && n > 1) { const set = i2 => { const r = P[i2]; nn.textContent = n0(r[1]); dd.textContent = dts(r[0]); dot.style.left = F1(px(i2) / 10) + '%'; dot.style.top = F1(py(r[1]) / 3) + '%'; xl.setAttribute('x1', F1(px(i2))); xl.setAttribute('x2', F1(px(i2))); xl.setAttribute('stroke-opacity', i2 === n - 1 ? '0' : '.35'); };
           bx.onpointermove = e => { const b = bx.getBoundingClientRect(); set(Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left) / b.width * (n - 1))))); }; bx.onpointerleave = () => set(n - 1); } }
       REG[0] = { c: { na: 1 }, s: {}, L: null, t0, key: 0, lg: [], items: [] };

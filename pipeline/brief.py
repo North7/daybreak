@@ -49,4 +49,8 @@ try:
     out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒（短線）', pages=_lv)
 except Exception as _e:
     out['leans'] = dict(error=repr(_e))
+# 2026-12-02 日報三層：X 日報的「位置」兩行（市場階段＋往下一階段的進度、ETF 7 個交易日）照這裡抄，和分享圖同一份（pipeline/post_facts.py）
+try:
+    import post_facts as _pf; out['post_facts'] = dict(zh=_pf.facts(d, 'zh'), progress={k: (str(v) if k == 'eta' else v) for k, v in (_pf.stage_progress(d) or {}).items()})
+except Exception as e: out['post_facts'] = dict(error=str(e))
 print(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

@@ -10,6 +10,8 @@ import json, os, re, sys, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CJK = re.compile(r'[一-鿿]')
 HEAD_ZH, HEAD_EN, SUM_ZH, SUM_EN = 60, 150, 180, 480   # 頭條與摘要的字數上限（字元）
+SUM_LAB_ZH = ((r'短線[^：，。、]{1,8}：', '短線偏X：'), (r'長線[^：，。、]{1,8}：', '長線偏X：'), (r'轉折點：', '轉折點：'))   # 2026-12-02 日報三層
+SUM_LAB_EN = (r'^\s*Short[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Long[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Turning point:')
 BOILER = ('只作讀值', '不改變', '不是框架條件', '不碰')   # 制式提醒句；news[].read 本來就要寫影不影響週期，不算在內
 BOILER_MAX = 4
 F_KEYS = ('id', 'title', 'module', 'signals', 'confidence', 'lean', 'lean_why', 'what', 'why', 'alt', 'history', 'so', 'next', 'check')   # 2026-10-23 發現與追蹤
@@ -196,6 +198,9 @@ def lint(n, en, bar_date):
     sents = [x for x in re.split(r'[。！？]', s) if x.strip()]
     if len(sents) > 3: bad.append(f'摘要 {len(sents)} 句，上限 3 句')
     if len(s) > SUM_ZH: bad.append(f'摘要 {len(s)} 字，上限 {SUM_ZH}')
+    # 2026-12-02 日報三層（使用者：「主次不明，文章結構不清楚」）：摘要三句是第二層「主要理由」，各帶固定標籤，網站和 X 日報都一句一行、標籤加粗
+    for i, (rx, want) in enumerate(SUM_LAB_ZH):
+        if len(sents) <= i or not re.match(rx, sents[i].strip()): bad.append(f'摘要第 {i + 1} 句要用「{want}」開頭（日報三層，見 CLAUDE_DAILY.md「日報三層」）')
     for k, lo, hi in (('watch', 3, 3), ('actions', 4, 6), ('changes', 3, 5), ('news', 6, 10)):
         c = len(n.get(k) or [])
         if not lo <= c <= hi: bad.append(f'{k} {c} 項，應為 {lo}–{hi}')
@@ -238,6 +243,7 @@ def lint(n, en, bar_date):
     if not VIEW_EN.search(en.get('headline', '') + ' ' + en.get('summary', '')): bad.append('英文頭條和摘要沒有表態（bullish／bearish／neutral／cheap……）')
     if len(en.get('headline', '')) > HEAD_EN: bad.append(f"英文頭條 {len(en.get('headline', ''))} 字元，上限 {HEAD_EN}")
     if len(en.get('summary', '')) > SUM_EN: bad.append(f"英文摘要 {len(en.get('summary', ''))} 字元，上限 {SUM_EN}")
+    if not all(re.search(rx, en.get('summary', '')) for rx in SUM_LAB_EN): bad.append('英文摘要三句要用「Short-term …:」「Long-term …:」「Turning point:」開頭（日報三層）')
     cjk = sorted({p for p, t in texts(en) if CJK.search(t) and not p.endswith('news.cat')})
     if cjk: bad.append(f'英文版有中文字：{cjk[:5]}')
     if [x.get('url') for x in en.get('news') or []] != [x.get('url') for x in n.get('news') or []]: bad.append('英文版 news 和中文版不一致')
@@ -277,17 +283,28 @@ if __name__ == '__main__':
         if doc is None: continue
         b, w = lint_voice(doc, zh, pv); bad += b; warn += w
     bad += lint_head(n, en, prev, json.load(open(pen)) if pen and os.path.exists(pen) else None)
-    try:   # 2026-11-18 使用者：原本的日報格式照舊（開頭兩句、市場階段、ETF 兩行），下面再接當期 summary 全文（「基本的日報格式還是要有，我只是說加入下面那段更詳細的分析說明」）
+    try:   # 2026-12-02 日報三層（使用者：「現在每天日報的文字內容，感覺主次不明，文章結構不清楚」）：
+        #   ① 頭條一行（＝分享圖大字）② 摘要三句（短線／長線／轉折點，一句一行）③「今天的變化：」一段 ＋ 位置兩行（post_facts.py 產生）④ 連結與 hashtag
         xp = json.load(open(D('x_post.json'))); sq = lambda t: re.sub(r'\s+', '', t or '')
-        for k, doc in (('zh', n),):   # 2026-11-20 英文日報貼文不再發（英文只做大帳號引用），只查中文
-            if doc and xp.get('date') == n.get('date') and sq(doc.get('summary')) not in sq(xp.get(k)): bad.append(f'x_post.json 的 {k} 要接上當期 summary 全文（只在句號後換行），見 CLAUDE_DAILY.md 第 9 步')
-        for k, mk in (('zh', ('・市場階段', '・ETF')),):
-            if xp.get('date') == n.get('date') and xp.get(k) and not all(m in xp[k] for m in mk): bad.append(f'x_post.json 的 {k} 少了原本日報格式的「{mk[0]}」「{mk[1]}」兩行，見 CLAUDE_DAILY.md 第 9 步')
-        if xp.get('date') == n.get('date') and xp.get('zh'):   # 2026-11-20 開頭兩句的句型（運營去 AI 味第五輪）：擋問句秒答、「不是 A，是 B」、直譯腔、讀者心聲鋪墊
-            hd = '\n'.join(xp['zh'].strip().split('\n')[:2])
-            for why, rx in (('開頭用了「問句？＋秒答」', r'？'), ('開頭用了「不是 A，是 B」', r'不是[^，。\n]{1,24}[，,]\s?(而)?是'),
-                            ('開頭有直譯腔', r'比較高|比較低|讀不出|以上是讀數'), ('開頭寫了讀者心聲鋪墊', r'最想知道|最關心的是|你可能(會)?(想|問)')):
-                if re.search(rx, hd): bad.append(f'x_post.json 的 zh {why}，見 CLAUDE_DAILY.md 第 9 步「開頭兩句怎麼寫」')
+        z = xp.get('zh') or ''
+        if xp.get('date') == n.get('date') and z:
+            ls = [x.strip() for x in z.strip().split('\n')]
+            if sq(ls[0]) != sq(n.get('headline')): bad.append('x_post.json 第一行要是當期 headline（結論，和分享圖大字同一句），見 CLAUDE_DAILY.md「日報三層」')
+            pos = lambda t: sq(z).find(sq(t)) if t else -1
+            iS, iC, iF = pos(n.get('summary')), pos('今天的變化：'), pos('・市場階段')
+            if iS < 0: bad.append('x_post.json 要接上當期 summary 全文（一字不改，只在句號後換行），見 CLAUDE_DAILY.md「日報三層」')
+            if iC < 0: bad.append('x_post.json 少了「今天的變化：」那一段（第三層細節），見 CLAUDE_DAILY.md「日報三層」')
+            if iF < 0 or '・ETF' not in z: bad.append('x_post.json 少了「・市場階段」「・ETF」兩行（照抄 brief 的 post_facts.zh），見 CLAUDE_DAILY.md「日報三層」')
+            if min(iS, iC, iF) >= 0 and not iS < iC < iF: bad.append('x_post.json 的順序要是：頭條 → 摘要三句 → 今天的變化 → 市場階段、ETF 兩行 → 連結')
+            try:
+                import post_facts as _pf
+                for want in _pf.facts(L, 'zh')[:1]:
+                    if want not in z: bad.append(f'x_post.json 的市場階段那行要照抄 brief 的 post_facts：「{want}」')
+            except Exception: pass
+            hd = z[z.find('今天的變化：'):].split('\n\n')[0] if iC >= 0 else ''   # 2026-11-20 句型規則（運營去 AI 味第五輪）改套在「今天的變化」那段
+            for why, rx in (('用了「問句？＋秒答」', r'？'), ('用了「不是 A，是 B」', r'不是[^，。\n]{1,24}[，,]\s?(而)?是'),
+                            ('有直譯腔', r'比較高|比較低|讀不出|以上是讀數'), ('寫了讀者心聲鋪墊', r'最想知道|最關心的是|你可能(會)?(想|問)')):
+                if re.search(rx, hd): bad.append(f'x_post.json「今天的變化」那段{why}，見 CLAUDE_DAILY.md 第 9 步')
     except Exception as e: bad.append(f'x_post.json 讀不到：{e}')
     for f, keys in (('x_post.json', ('zh',)), ('picks.json', None)):   # 2026-11-17 早報貼文、推薦圖文也是對外的
         try: d = json.load(open(D(f)))

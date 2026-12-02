@@ -4,9 +4,13 @@
 頭條取自當期日報；標題裡的數字標號外紅（規則與網站相同）；底部三格固定為市場階段、ETF 7 個完整交易日（標明截至哪天）、短期持有者成本（STH 已實現價格）與收盤在它上方或下方多少。
 2026-11-08：第三格原為「離出場第一階」，X 貼文只放資訊、不放出場框架，改成短期持有者成本；網站本身的出場框架不變。
 字型與網站相同（Noto Sans TC 900、Archivo 窄體、JetBrains Mono），由 --fonts 指定的資料夾讀取。
+2026-12-02 改成三層（使用者：「主次不明…現在牛市，但是正在走退回熊市的進度，這個要在圖片體現出來」）：頭條大字（結論）→ 市場階段進度條（往下一個階段走了幾天，
+  數字來自 post_facts.py，和網站階段卡同一套規則）→ 底部一列 ETF 7 個交易日、短期持有者成本。畫完順便用同一份數字覆寫 x_post.json 的「位置」兩行。
 用法（在倉庫根目錄）：python3 pipeline/share_card.py --fonts <字型資料夾>"""
 import json, os, re, sys, argparse, datetime as dt
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from post_facts import stage_progress, etf7, facts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -15,6 +19,7 @@ W, H, M = 1200, 675, 64
 # 底紋同網站的網點。PAPER 是漸層上端，PAPER_BOTTOM 是下端
 PAPER, PAPER_BOTTOM, INK, INK3, RED, LINE = '#15171F', '#2B1F22', '#ECE8E0', '#8E8C92', '#FF6A45', '#33343E'
 DOT, DOT_STEP = '#22242D', 22
+UP, EMPTY = '#C6FF3D', '#3A3B47'   # 2026-12-02 進度條：往牛的方向色（綠）、還沒走的格子
 NUM = re.compile(r'(\d{1,2}/\d{1,2}(?!\d)|[+\-−$]?\d[\d,.]*(?:\s?(?:%|億|萬|千|兆|倍|個基點|基點|bp|K|M|B)(?![A-Za-z]))?)')
 TXT = {
     'zh': dict(tag='號外', stage='市場階段', etf='ETF 7 個交易日（至 {}）', sth='短期持有者成本', above='收盤在上方', below='收盤在下方', day='第 {} 天',
@@ -62,43 +67,62 @@ def card(lang, latest, notes, F, out):
     meta = f"DAYBREAK No.{notes.get('edition', 0):03d}   {bd:%Y.%m.%d}（{T['wd'][bd.weekday()]}）{T['close']}" if lang == 'zh' else \
            f"DAYBREAK No.{notes.get('edition', 0):03d}   {T['wd'][bd.weekday()]} {bd:%b %d, %Y} {T['close']}"
     d.text((M + tw + 52, 96), meta, font=F['mono'](20) if lang == 'en' else F['cjk'](20, 500), fill=INK3, anchor='lm')
-    # 頭條：自動縮字，最多 4 行
-    for size in range(74, 36, -2):   # 頭條區高 300px（150 到 450），放得下才停
+    # 2026-12-02 使用者：「主次不明…現在牛市，但是正在走退回熊市的進度，這個要在圖片體現出來」。版面分三層（規則見 docs/CLAUDE_DAILY.md「日報三層」）：
+    #   ① 頭條大字＝結論（主角）② 市場階段進度條＝第二主角：起點到終點 N 格，已走的格子用方向色，大數字 n/N，下面一行灰字講規則和最快哪天
+    #   ③ 底部兩格小數字（ETF、短期持有者成本）＝細節。進度數字來自 post_facts.stage_progress（和網站階段卡第一列同一套規則）
+    for size in range(72, 36, -2):   # 頭條區 136 到 362（226px），放得下才停
         hf = F['head'](size); lines = wrap(notes['headline'], hf, W - 2 * M)
-        if len(lines) <= 4 and len(lines) * int(size * 1.28) <= 300: break
-    y, lh = 150, int(size * 1.28)
+        if len(lines) <= 4 and len(lines) * int(size * 1.26) <= 226: break
+    y, lh = 136, int(size * 1.26)
     for ln in lines[:4]:
         x = M
         for a, red in ln:
             d.text((x, y), a, font=hf, fill=RED if red else INK); x += hf.getlength(a)
         y += lh
-    # 底部三格
-    st = (latest.get('cycle') or {}).get('stage') or {}
-    days = (bd - dt.date.fromisoformat(st['since'])).days + 1 if st.get('since') else None
-    stage = T['names'].get(st.get('stage'), '—') + (('・' if lang == 'zh' else ' · ') + T['day'].format(days) if days and st.get('stage') == '牛市' else '')
-    rows = [r for r in (latest.get('flows') or {}).get('etf', []) if not r.get('partial')][-7:]
-    s7 = sum(r['musd'] for r in rows) if rows else None
-    etf = '—' if s7 is None else (f"{'+' if s7 >= 0 else '−'}{abs(s7) / 100:.2f} 億" if lang == 'zh' else f"{'+' if s7 >= 0 else '−'}${abs(s7):,.0f}M")
-    # 短期持有者成本：數字放大，旁邊小字兩行寫收盤在它上方或下方多少（只是位置，不帶操作結論）
+    # ② 市場階段進度
+    zh = lang == 'zh'; pg = stage_progress(latest); top = 386
+    d.rectangle([M, top, W - M, top + 2], fill=INK)
+    if pg:
+        col = RED if pg['dir'] == 'bear' else UP
+        cap = F['cjk'](18, 500) if zh else F['mono'](16)
+        k = ('市場階段　' + pg['name'][0] + (f"・第 {pg['day']} 天" if pg['stage'] == '牛市' and pg['day'] else '') + '　→　' + pg['lz']) if zh else \
+            ('MARKET STAGE  ' + pg['name'][1].upper() + (f" · DAY {pg['day']}" if pg['stage'] == '牛市' and pg['day'] else '') + '  →  ' + pg['le'].upper())
+        d.text((M, top + 20), k, font=cap, fill=INK3)
+        bn = F['num'](104); nb = str(pg['n']); d.text((M - 4, top + 46), nb, font=bn, fill=col if pg['n'] else INK)
+        nx = M - 4 + d.textlength(nb, font=bn) + 8; sf = F['num'](40)
+        d.text((nx, top + 98), f"/{pg['N']}", font=sf, fill=INK3)
+        if zh and pg['N'] > 2: d.text((nx + d.textlength(f"/{pg['N']}", font=sf) + 6, top + 106), '天', font=F['cjk'](26, 700), fill=INK3)
+        bx0, bx1, by0, by1 = M + 300, W - M, top + 76, top + 112; gap = 5 if pg['N'] > 10 else 10
+        sw = (bx1 - bx0 - gap * (pg['N'] - 1)) / pg['N']
+        for i in range(pg['N']):
+            x0 = bx0 + i * (sw + gap); d.rectangle([round(x0), by0, round(x0 + sw), by1], fill=col if i < pg['n'] else EMPTY)
+        ef = F['cjk'](20, 900) if zh else F['mono'](17, 800)
+        d.text((bx0, by0 - 12), pg['frm'][0 if zh else 1], font=ef, fill=INK, anchor='ls')
+        d.text((bx1, by0 - 12), pg['to'][0 if zh else 1], font=ef, fill=col, anchor='rs')
+        d.text((bx0, by1 + 12), pg['cz'] if zh else pg['ce'], font=F['cjk'](17, 500) if zh else F['mono'](15), fill=INK3)
+    # ③ 細節：ETF、短期持有者成本（一列兩格）
+    s7, d7 = etf7(latest)
+    etf = '—' if s7 is None else (f"{'+' if s7 >= 0 else '−'}{abs(s7) / 100:.2f} 億" if zh else f"{'+' if s7 >= 0 else '−'}${abs(s7):,.0f}M")
     sth = (((latest.get('onchain') or {}).get('metrics') or {}).get('sth-realized-price') or {}).get('value')
     close = ((latest.get('price') or {}).get('bar') or {}).get('c')
     sth_v = '—' if not sth else f"{sth:,.0f}"
-    sth_side = None if not (sth and close) else (T['above'] if close >= sth else T['below'], f"{abs(close / sth - 1) * 100:.1f}%")
-    top = 470; d.rectangle([M, top, W - M, top + 2], fill=INK); cw = (W - 2 * M) / 3
+    sth_side = None if not (sth and close) else f"{T['above'] if close >= sth else T['below']} {abs(close / sth - 1) * 100:.1f}%"
     # 2026-10-21：標上最後一個完整交易日。The Block 通常晚一到兩個交易日，頭條若寫更新的暫定值，「近 7 日」看起來會和頭條矛盾
-    etf_k = T['etf'].format((f"{dt.date.fromisoformat(rows[-1]['d']):%-m/%-d}" if lang == 'zh' else f"{dt.date.fromisoformat(rows[-1]['d']):%b %-d}".upper()) if rows else '—')
-    for i, (k, v) in enumerate(((T['stage'], stage), (etf_k, etf), (T['sth'], sth_v))):
-        x = M + i * cw + (0 if i == 0 else 24)
-        if i: d.line([M + i * cw, top + 22, M + i * cw, top + 118], fill=LINE, width=1)
-        d.text((x, top + 30), k, font=F['mono'](17) if lang == 'en' else F['cjk'](18, 500), fill=INK3)
-        vf = F['cjk'](42, 900) if re.search(r'[一-鿿]', v) else F['num'](58)
-        d.text((x, top + 62), v, font=vf, fill=RED if v.startswith('−') and i == 1 else INK)
-        if i == 2 and sth_side:
-            sx = x + d.textlength(v, font=vf) + 16; sf = F['mono'](16) if lang == 'en' else F['cjk'](18, 500)
-            d.text((sx, top + 70), sth_side[0], font=sf, fill=INK3)
-            d.text((sx, top + 93), sth_side[1], font=F['num'](30), fill=INK)
+    etf_k = T['etf'].format((f"{d7.month}/{d7.day}" if zh else f"{d7:%b} {d7.day}".upper()) if d7 else '—')
+    by = 574; d.line([M, by - 20, W - M, by - 20], fill=LINE, width=1); half = (W - 2 * M) / 2
+    for i, (k, v, side) in enumerate(((etf_k, etf, None), (T['sth'], sth_v, sth_side))):
+        x = M + i * half + (0 if i == 0 else 24)
+        if i: d.line([M + half, by - 2, M + half, by + 32], fill=LINE, width=1)
+        kf = F['mono'](15) if not zh else F['cjk'](17, 500); d.text((x, by + 15), k, font=kf, fill=INK3, anchor='lm')
+        vx = x + d.textlength(k, font=kf) + 18; vf = F['num'](40) if not re.search(r'[一-鿿]', v) else F['cjk'](32, 900)
+        if zh and v.endswith(' 億'):
+            d.text((vx, by + 15), v[:-2], font=F['num'](40), fill=RED if v.startswith('−') else INK, anchor='lm')
+            d.text((vx + d.textlength(v[:-2], font=F['num'](40)) + 6, by + 17), '億', font=F['cjk'](24, 900), fill=RED if v.startswith('−') else INK, anchor='lm')
+        else:
+            d.text((vx, by + 15), v, font=vf, fill=RED if v.startswith('−') else INK, anchor='lm')
+        if side: d.text((vx + d.textlength(v, font=vf) + 14, by + 17), side, font=kf, fill=INK3, anchor='lm')
     # 頁尾：日出 logo、網址、X 帳號
-    fy = H - 44; d.line([M, fy - 22, W - M, fy - 22], fill=LINE, width=1)
+    fy = H - 34; d.line([M, fy - 20, W - M, fy - 20], fill=LINE, width=1)
     d.arc([M, fy - 14, M + 28, fy + 14], 180, 360, fill=RED, width=4); d.line([M - 4, fy, M + 32, fy], fill=INK, width=4)
     d.text((M + 44, fy), 'DAYBREAK', font=F['cjk'](20, 900) if lang == 'zh' else F['mono'](20, 800), fill=INK, anchor='lm')
     d.text((W - M, fy), 'X @songpu717', font=F['mono'](19), fill=INK3, anchor='rm')
@@ -113,3 +137,12 @@ if __name__ == '__main__':
         except FileNotFoundError: print('skip', nf); continue
         if notes.get('date') != latest['meta']['bar_date']: print('skip', nf, '日期與資料不同', notes.get('date')); continue
         card(lang, latest, notes, F, P('data', out))
+    # 2026-12-02：X 日報的「位置」兩行（市場階段＋進度、ETF 7 個交易日）用畫圖這一刻的資料覆寫，貼文和圖上的數字一定一致
+    #   （之前日報任務先寫貼文、ETF 晚到一天，圖寫「至 12/1 −25.16 億」、貼文寫「至 11/30 −28.28 億」）
+    try:
+        xf = P('data', 'x_post.json'); xp = json.load(open(xf))
+        if xp.get('date') == latest['meta']['bar_date'] and xp.get('zh'):
+            a, b = facts(latest, 'zh')
+            z = '\n'.join(a if ln.startswith('・市場階段') else b if ln.startswith('・ETF') else ln for ln in xp['zh'].split('\n'))
+            if z != xp['zh']: xp['zh'] = z; json.dump(xp, open(xf, 'w'), ensure_ascii=False, indent=1); print('x_post.json 位置兩行已更新')
+    except (FileNotFoundError, ValueError) as e: print('x_post.json 略過：', e)
