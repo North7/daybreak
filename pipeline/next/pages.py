@@ -351,6 +351,15 @@ def hans_page(fn, *a):
     finally: _H = False
 
 
+SUM_LAB = {False: re.compile(r'^(短線[^：，。、]{1,8}|長線[^：，。、]{1,8}|轉折點)：'), True: re.compile(r'^((?:Short|Long)[- ]term [^:.]{1,30}|Turning point):\s*')}
+def sum_lines(t, en):
+    """日報三層（2026-12-02）：摘要三句有固定標籤時一句一行、標籤加粗；舊摘要沒有標籤就照原本一段。"""
+    ps = [q.strip() for q in (re.split(r'(?<=[.!?])\s+(?=(?:Long[- ]term|Turning point)\b)', t) if en else re.split(r'(?<=。)', t)) if q.strip()]
+    lab = SUM_LAB[en]
+    if len(ps) < 2 or not lab.match(ps[0]): return '<p class="read">%s</p>' % esc(t)
+    one = lambda q: (lambda m: '<b>%s%s</b>%s%s' % (esc(m.group(1)), ':' if en else '：', ' ' if en else '', esc(q[m.end():])) if m else esc(q))(lab.match(q))
+    return '<p class="read">%s</p>' % '<br>'.join(one(q) for q in ps)
+
 def brief_page(d, A, ds, en):
     z, e = A[d]; a = e if en else z; i = ds.index(d)
     pz, pe = 'brief/%s/' % d, ('en/brief/%s/' % d if e else None)
@@ -363,7 +372,7 @@ def brief_page(d, A, ds, en):
     st = (a.get('stance') or {}).get('label')
     tone = {'cold': 'dn', 'warm': 'up'}.get((a.get('stance') or {}).get('tone'), 'nu')
     if st: b.append('<div class="lean"><span class="pill %s">%s</span></div>' % (tone, esc(st)))
-    if a.get('summary'): b.append('<p class="read">%s</p>' % esc(a['summary']))
+    if a.get('summary'): b.append(sum_lines(a['summary'], en))   # 2026-12-02 日報三層：摘要三句一句一行、標籤加粗（同首頁 ㊷）
     if d == DATE: b.append('<a class="cta" href="%sapp/?lang=%s">%s →</a>' % (up, 'en' if en else 'zh', 'Open today’s Daybreak' if en else '打開今天的 Daybreak'))
     w = a.get('watch') or []
     if w:
