@@ -752,6 +752,9 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
 .sg-c { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--ac); }
 .sg-c i { width: 7px; height: 7px; border-radius: 50%; background: var(--ac); animation: lvbeat 1.6s ease-in-out infinite; }
 .sg-n, .sg-f { color: var(--k2); font-variant-numeric: tabular-nums; }
+/* 2026-12-02 持續中的異動：灰點、不跳，標「持續中」；第幾天用小字 */
+.ol-sig.on .sg-c { color: var(--k2); } .ol-sig.on .sg-c i { background: var(--k2); animation: none; }
+.sg-d { font: 500 10.5px/1.4 var(--f-mono); color: var(--k2); letter-spacing: .02em; }
 .sg-i { padding: 9px 0 0 13px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: var(--t-note); line-height: 1.55; }
 .sg-i b { font-weight: 600; color: var(--ink); }
 .sg-i p { flex-basis: 100%; margin: 3px 0 0; color: var(--soft); }
@@ -1404,6 +1407,7 @@ html.share .fl-was { display: none !important; }
 .sgp-r:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); } .sgp-r:active { transform: scale(.97); transition-duration: .1s; }
 .sgp-t { display: grid; gap: 3px; min-width: 0; } .sgp-t b { font: 600 13px/1.3 "Inter Tight", "Noto Sans TC", sans-serif; } .sgp-t span { font: 400 12px/1.35 "Inter Tight", "Noto Sans TC", sans-serif; color: var(--k2); }
 .sgp-r .ic { color: var(--k2); }
+.sgp-r.on .ag-sig { background: var(--k2); } .sgp-r.on .ag-sig i, .sgp-r.on .ag-sig::after { animation: none; opacity: 0; } .sgp-r.on .sgp-t b { font-weight: 500; color: var(--soft); }
 .ag-dock.x-open { opacity: 0 !important; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { .sgp.on .sgp-r, .sgp.on .sgp-g { animation: m-rise-s .45s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(140ms + var(--j, 0) * 40ms); } }
 @media (prefers-reduced-motion: reduce) { .sgp { transition: none; } }
@@ -2587,7 +2591,10 @@ function initOC() {
     const b = (lb, v) => `<span>${esc(lb)}<b style="color:${CV(v >= 0 ? 'up' : 'dn')}">${sgn(v, 1)}%</b></span>`;
     return `<p class="ol-pair"><em>${T('近 30 天', '30 days')}</em>${b(T(q.zh, q.en) || T(c.zh, c.en), ci)}${b(T('價格', 'Price'), cp)}${dv ? `<i>${T('背離', 'Diverging')}</i>` : ''}</p>`;
   }
-  const sigHtml = c => { const g2 = c.sig || []; if (!g2.length) return ''; const one = q => `<div class="sg-i"><b>${esc(L2(q.tz, q.te))}</b><span class="sg-f">${esc(L2(q.fz, q.fe))}</span>${q.mz ? `<p>${esc(L2(q.mz, q.me))}</p>` : ''}${q.rz ? `<p class="sg-r">${T('怎麼判定：', 'How it is flagged: ')}${esc(L2(q.rz, q.re))}</p>` : ''}</div>`; return `<details class="ol-sig"><summary><span class="sg-c"><i></i>${T('異動', 'Signal')}</span><b>${esc(L2(g2[0].tz, g2[0].te))}</b>${g2.length > 1 ? `<span class="sg-n">${T('另有 ' + (g2.length - 1) + ' 則', '+' + (g2.length - 1) + ' more')}</span>` : ''}</summary>${g2.map(one).join('')}</details>`; };
+  /* 2026-12-02 新與持續中：連續超過 7 天、也沒有更極端的異動標 on＝持續中，卡上照樣看得到（灰點、不跳），但不算進右下角的提示和清單的數字 */
+  const sgOn = c => (c && c.sig || []).filter(q => !q.on).length;
+  const sgDay = q => q.d > 1 ? `<span class="sg-d">${q.on ? T('持續第 ' + q.d + ' 天', 'day ' + q.d + ', ongoing') : q.new ? T('第 ' + q.d + ' 天，又更極端', 'day ' + q.d + ', more extreme') : T('第 ' + q.d + ' 天', 'day ' + q.d)}</span>` : '';
+  const sigHtml = c => { const g2 = c.sig || []; if (!g2.length) return ''; const quiet = !sgOn(c); const one = q => `<div class="sg-i"><b>${esc(L2(q.tz, q.te))}</b>${sgDay(q)}<span class="sg-f">${esc(L2(q.fz, q.fe))}</span>${q.mz ? `<p>${esc(L2(q.mz, q.me))}</p>` : ''}${q.rz ? `<p class="sg-r">${T('怎麼判定：', 'How it is flagged: ')}${esc(L2(q.rz, q.re))}</p>` : ''}</div>`; return `<details class="ol-sig${quiet ? ' on' : ''}"><summary><span class="sg-c"><i></i>${quiet ? T('持續中', 'Ongoing') : T('異動', 'Signal')}</span><b>${esc(L2(g2[0].tz, g2[0].te))}</b>${g2.length > 1 ? `<span class="sg-n">${T('另有 ' + (g2.length - 1) + ' 則', '+' + (g2.length - 1) + ' more')}</span>` : ''}</summary>${g2.map(one).join('')}</details>`; };
   /* ㊵ 今天頁的六張概覽卡：大數字、那一頁的偏向膠囊加 lead 一句、下面一行偏向統計。points 不上來，說明（i）也不要（dz 就是 lead，放了會重複） */
   const qaHtml = c => { const q = c.qa || {}, n = q.n || {}, t2 = TN[q.tone] || TN.neu, tot = Object.keys(n).reduce((a, k) => a + n[k], 0), tl = ['down', 'up', 'warn', 'neu'].filter(k => n[k]).map(k => T(TN[k][0], TN[k][1]) + ' ' + n[k]).join(' · '), ld = T(c.dz, c.de);
     return `<div class="ol-say v2 qa" style="--sc:var(--${t2[2]})"><p class="sy-v">${q.tone ? `<span class="sy-tag">${T(t2[0], t2[1])}</span>` : ''}${esc(ld)}</p><p class="qa-n">${tot ? esc(T('這一頁 ' + tot + ' 張圖：', 'This page, ' + tot + ' charts: ') + tl) : esc(T(q.nz || '', q.ne || q.nz || ''))}</p></div>`; };
@@ -2676,7 +2683,7 @@ function initOC() {
   function renderRows(k) {
     const g = G[k - 1], box = $('#oc-g' + k), t0 = tE - 365;
     box.innerHTML = `<article class="fc ph${g.charts[0].wide ? ' w' : ''}" data-k="${esc(g.charts[0].k)}" style="--i:0"><div class="ol" id="oc-ol${k}_0"></div></article><div class="frl" data-k="_rows${k}" style="--i:1">` +
-      g.charts.slice(1).map((c, j) => { const i = j + 1, sg = c.sig && c.sig.length; return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span></b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; }).join('') + '</div>';
+      g.charts.slice(1).map((c, j) => { const i = j + 1, sg = sgOn(c); return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span></b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; }).join('') + '</div>';
     if (IO) box.querySelectorAll('.fc, .frl').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
     const R = fill($('#oc-ol' + k + '_0'), g.charts[0], k + '_0', true); cur1(R, null); pcur1(R, null); SEC[k] = [R];
     g.charts.slice(1).forEach((c, j) => { try { mkItem(c, $('#oc-v' + k + '-r' + (j + 1)), $('#oc-s' + k + '-r' + (j + 1)), t0); } catch (e) {} });
@@ -2777,7 +2784,7 @@ function initOC() {
   /* ⑲ 8：系統開了「減少動態」時，繪製效果整段不跑，但有訊號的頁還是要有提示（2026-11-15）：同一顆膠囊的樣子，不彈、不跳、沒有擴散環；點了到下一張訊號卡 */
   if (reduce && !SHARE) (function () {
     const secs = $('#oc-secs'), dock = document.createElement('button'); dock.type = 'button'; dock.className = 'ag-dock has'; dock.style.display = 'none'; let k = -1, sig = '', tm = 0, q = 0;
-    const list = () => $$('.fc, .fr.sg', secs).filter(t => { if (t.classList.contains('fr')) return true; const o = t.querySelector('.ol'), c = o && o.id ? keyC(o.id.slice(5)) : null; return !!(c && c.sig && c.sig.length); });
+    const list = () => $$('.fc, .fr.sg', secs).filter(t => { if (t.classList.contains('fr')) return true; const o = t.querySelector('.ol'), c = o && o.id ? keyC(o.id.slice(5)) : null; return !!sgOn(c); });
     const draw = () => { const cs = list(), n = cs.length, s2 = n + '|' + lang + '|' + ci; if (s2 === sig) return; sig = s2; k = -1; dock.style.display = n ? '' : 'none'; if (!n) return;
       dock.setAttribute('aria-label', T('這一頁今天 ' + n + ' 張有訊號，點一下到下一張', n + ' signal' + (n > 1 ? 's' : '') + ' on this page — go to the next one'));
       dock.innerHTML = '<span class="ag-sig" aria-hidden="true"></span><u aria-hidden="true">' + n + '</u><b aria-hidden="true">' + esc(T('張圖今天有訊號', n > 1 ? 'signals today' : 'signal today')) + '</b><svg class="ag-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
@@ -2843,7 +2850,7 @@ function initOC() {
       setTimeout(() => { if (box._agk === tk) box.classList.remove('agx'); L.remove(); }, 2900); };
     const CHK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>', cOf = t => { const o = t.querySelector('.ol'); return o && o.id ? keyC(o.id.slice(5)) : null; };
     /* 3 訊號卡：今天有訊號的圖，邊緣有一道光繞 */
-    function agMark(t) { const c = cOf(t); if (c && c.sig && c.sig.length && !t.classList.contains('sg')) { t.classList.add('sg'); t.insertAdjacentHTML('beforeend', '<i class="ag-sgl" aria-hidden="true"></i>'); } }
+    function agMark(t) { const c = cOf(t); if (sgOn(c) && !t.classList.contains('sg')) { t.classList.add('sg'); t.insertAdjacentHTML('beforeend', '<i class="ag-sgl" aria-hidden="true"></i>'); } }
     /* 1 留言圖釘：點開是這張圖今天的結論 */
     function agPin(t, dly) { const c = cOf(t), say = c && c.say ? T(c.say.sz, c.say.se) : '', sg = c && c.sig && c.sig[0] ? T(c.sig[0].tz, c.sig[0].te) : ''; if ((!say && !sg) || t.querySelector('.ag-pin')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'ag-pin'; b.style.setProperty('--dly', Math.round(dly) + 'ms'); b.innerHTML = CHK; const tt = T('校對 AI 的留言：這張圖今天的結論', "Review AI's note: today's read on this chart"); b.setAttribute('aria-label', tt); b.dataset.tip = tt; b.setAttribute('aria-expanded', 'false'); t.appendChild(b); }
     el.addEventListener('click', e => { const b = e.target.closest ? e.target.closest('.ag-pin') : null, open = el.querySelector('.ag-note'); if (open && (!b || open.previousElementSibling !== b)) { const ob = open.previousElementSibling; if (ob && ob.classList.contains('ag-pin')) ob.setAttribute('aria-expanded', 'false'); open.remove(); } if (!b) return; e.stopPropagation(); if (open && open.previousElementSibling === b) { b.setAttribute('aria-expanded', 'false'); open.remove(); return; }
@@ -3356,14 +3363,15 @@ function initOC() {
   let sgp = null, sgDock = null;
   function sgClose() { if (!sgp || !sgp.classList.contains('on')) return; sgp.classList.remove('on'); if (sgDock) { sgDock.classList.remove('x-open'); sgDock.setAttribute('aria-expanded', 'false'); } setTimeout(() => { if (sgp && !sgp.classList.contains('on')) sgp.hidden = true; }, reduce ? 0 : 480); }
   function sgOpen(dock) {
-    const ix = id => CH.findIndex(c => c.id === id), all = (D.sigs || []).filter(q => ix(q.p) >= 0); if (!all.length) return false; sgDock = dock;
+    const ix = id => CH.findIndex(c => c.id === id), all = (D.sigs || []).filter(q => ix(q.p) >= 0 && !q.on), old = (D.sigs || []).filter(q => ix(q.p) >= 0 && q.on); if (!all.length) return false; sgDock = dock;
     if (!sgp) { sgp = document.createElement('div'); sgp.className = 'sgp'; sgp.hidden = true; sgp.setAttribute('role', 'dialog'); el.appendChild(sgp);
       sgp.addEventListener('click', e => { const b = e.target.closest('[data-sgk]'); if (b) { sgGo(b.dataset.sgp, b.dataset.sgk); return; } if (e.target.closest('.sgp-x')) sgClose(); });
       document.addEventListener('pointerdown', e => { if (sgp.classList.contains('on') && !sgp.contains(e.target) && !(sgDock && sgDock.contains(e.target))) sgClose(); }, true);
       document.addEventListener('keydown', e => { if (e.key === 'Escape') sgClose(); }); }
     if (sgp.classList.contains('on')) { sgClose(); return true; }
     const eh = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), cur = O.id, L = all.slice().sort((a, b) => (b.p === cur) - (a.p === cur) || ix(a.p) - ix(b.p)); let last = null;
-    const rows = L.map((q, j) => (q.p !== last ? (last = q.p, `<p class="sgp-g" style="--j:${j}">${esc(q.p === cur ? T('這一頁', 'This page') : T(CH[ix(q.p)].zh, CH[ix(q.p)].en))}</p>`) : '') + `<button type="button" class="sgp-r" data-sgp="${esc(q.p)}" data-sgk="${esc(q.k)}" style="--j:${j}"><span class="ag-sig" aria-hidden="true"><i></i></span><span class="sgp-t"><b>${eh(T(q.zh, q.en))}</b><span>${eh(T(q.tz, q.te))}</span></span>${IC('go')}</button>`).join('');
+    const rows = L.map((q, j) => (q.p !== last ? (last = q.p, `<p class="sgp-g" style="--j:${j}">${esc(q.p === cur ? T('這一頁', 'This page') : T(CH[ix(q.p)].zh, CH[ix(q.p)].en))}</p>`) : '') + `<button type="button" class="sgp-r" data-sgp="${esc(q.p)}" data-sgk="${esc(q.k)}" style="--j:${j}"><span class="ag-sig" aria-hidden="true"><i></i></span><span class="sgp-t"><b>${eh(T(q.zh, q.en))}</b><span>${eh(T(q.tz, q.te))}</span></span>${IC('go')}</button>`).join('')
+      + (old.length ? `<p class="sgp-g sgp-old" style="--j:${L.length}">${T('持續中（連續超過 7 天）', 'Ongoing (more than 7 days)')}</p>` + old.map((q, j) => `<button type="button" class="sgp-r on" data-sgp="${esc(q.p)}" data-sgk="${esc(q.k)}" style="--j:${L.length + j + 1}"><span class="ag-sig" aria-hidden="true"><i></i></span><span class="sgp-t"><b>${eh(T(q.zh, q.en))}</b><span>${eh(T(q.tz, q.te))}${q.d > 1 ? eh(T('・第 ' + q.d + ' 天', ' · day ' + q.d)) : ''}</span></span>${IC('go')}</button>`).join('') : '');
     sgp.innerHTML = `<div class="sgp-h"><b>${T('今天的訊號', 'Today’s signals')}<u>${L.length}</u></b><button type="button" class="sgp-x" aria-label="${T('收起', 'Close')}">×</button></div><div class="sgp-l">${rows}</div>`; sgp.setAttribute('aria-label', T('今天的訊號', 'Today’s signals'));
     sgp.classList.remove('on'); sgp.style.transition = 'none'; sgp.hidden = false; const db = dock.getBoundingClientRect(), pb = sgp.getBoundingClientRect();
     [['--ct', db.top - pb.top], ['--cl', db.left - pb.left], ['--cr', pb.right - db.right], ['--cb', pb.bottom - db.bottom]].forEach(q => sgp.style.setProperty(q[0], F1(Math.max(0, q[1])) + 'px'));

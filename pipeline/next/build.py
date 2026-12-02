@@ -93,7 +93,7 @@ SITE = site_data.build(L, N, E_, dn)
 import say_data, reads
 _NE = E_
 print('reads', reads.apply(SITE['chapters'], L, N, _NE))   # 2026-11-17 新版自己產生的讀數（reads.py），做好的頁不再用舊版的
-print('say', say_data.attach(SITE['chapters'], L))
+print('say', say_data.attach(SITE['chapters'], L, held=bool(HELD)))
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}
@@ -138,7 +138,7 @@ def _sigs():
     for ch in SITE['chapters']:
         for g in ch.get('groups') or []:
             for c in g.get('charts') or []:
-                for q in c.get('sig') or []: out.append(dict(p=ch['id'], k=c['k'], zh=c.get('zh'), en=c.get('en'), tz=q['tz'], te=q['te'], new=q.get('new', 0)))
+                for q in c.get('sig') or []: out.append(dict(p=ch['id'], k=c['k'], zh=c.get('zh'), en=c.get('en'), tz=q['tz'], te=q['te'], new=q.get('new', 0), on=q.get('on', 0), d=q.get('d', 1)))
     return out
 SIGS = _sigs(); print('sigs', len(SIGS))
 # 2026-11-16 舊版（classic.html）對外下線：舊網址 #頁/代號 的「代號」是舊版的面板（pn-…）或圖（c-…），對到新版的圖代號，頁面讀到就轉過去（page.html ㉝）
