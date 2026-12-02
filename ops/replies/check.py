@@ -401,9 +401,9 @@ def tone_notes(items):
     if len(c) > max(1, n // 10): out.append(f'對比句（不是 X 是 Y／X 和 Y 是兩回事／not X）{len(c)} 則：{c}，一批裡偶爾一兩次，其他改直述（2026-11-20）')
     # 2026-11-20 使用者（11/19 角度分析）：長度要亂，不少回覆只要一句、20 字上下；角度別都寫成「同意＋補」；方向題別都縮回「不替人答」
     one = [it for it in R if len([x for x in it['reply'].strip().split('\n') if x.strip()]) == 1 and (len(re.sub(r'\s', '', it['reply'])) <= 25 if it.get('lang') != 'en' else len(it['reply']) <= 90)]
-    # 回覆規則總表 RULES.md 4-1（2026-11-30 定案，12/02 拿掉「兩到三行、條件收尾」）：45 字只用在回大帳號；接話和新帳號長短跟著對方
-    short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and (it.get('followers') or 0) >= 30000 and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 45]
-    if short45: out.append(f'回大帳號的本文不到 45 字 {short45[:15]}：大帳號至少 45 字、一到四行（RULES.md 4-1）')
+    # 回覆規則總表 RULES.md 4-1（2026-11-30 定案，12/02 拿掉「兩到三行、條件收尾」，12/02 晚放寬：一句打中的可以低於 45 字，提醒門檻改 25 字）：接話和新帳號長短跟著對方
+    short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and (it.get('followers') or 0) >= 30000 and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 25]
+    if short45: out.append(f'回大帳號的本文不到 25 字 {short45[:15]}：看一下有沒有講到東西；一句就打中的短句可以低於 45 字，不完整才補，不為了湊字數拉長（RULES.md 4-1，12/02 放寬）')
     ang = [it['n'] for it in R if it.get('kind') != 'followup' and re.search(r'同意|補|順著', it.get('angle') or '')]
     if len(ang) > max(3, n * 3 // 10): out.append(f'角度寫成「同意／補／順著」{len(ang)} 則：{ang[:15]}…，角度寫態度（吐槽、心涼、好笑、哪點講對、想知道他什麼），不要每則都補一層數據')
     dodge = [it['n'] for it in R if re.search(r'不替人答|不猜|不答|兩種讀法都', it['reply'])]
