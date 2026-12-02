@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""偏向的強度（2026-12-02 使用者：「偏多和偏空可以給出相對等級的標示方式嗎？我需要知道每個指標多空的程度，是一點點，還是極度」）。
+
+一把尺量全部的卡：找出決定這張卡偏向的那個讀數，看它現在落在自己近 4 年（不足 4 年就用全部）的哪個百分位，
+離中間越遠越強：
+- 3 強烈：落在最極端的 5%（第 5 百分位以下或第 95 百分位以上）
+- 2 明顯：落在最極端的 15%
+- 1 略偏：其他（剛過門檻、或只是看正負號的規則讀數其實不大）
+只有偏多、偏空才分級；中性不分。強度說的是讀數多極端，不是之後漲跌的把握（把握看卡上的回測）。
+沒有夠長歷史的卡（只有一張快照、或資料不到 90 個點、不到 11 個月）不分級，頁面上照舊只寫偏多／偏空。
+
+SP 每張卡的設定：(模式, 讀數, 轉換)
+- 模式：None＝卡片本身的 rows；數字＝c['modes'][i]['rows']
+- 讀數：數字＝欄位；函式＝拿一列算出讀數（例：價格 ÷ 成本線 − 1）
+- 轉換：'lvl' 讀數本身；('chg', 天) 幾天變化；('pchg', 天) 幾天變化百分比；('sum', 點) 最近幾個點加總
+另外：{'up': …, 'down': …} 依偏向用不同讀數；('ref', 別張卡) 借另一張卡的結果；('pct', 函式(卡, L)) 已經是百分位（直接用）；模式 'L' 的函式拿 (L, 全部的卡)。"""
+import bisect
+
+WIN, MINPT, MINSPAN = 1461, 90, 330   # 至少 90 個點、跨 11 個月以上（只有幾個月的資料，排名說不了「極端」）
+CUT3, CUT2 = 90, 70          # 離中間的距離（0–100）：≥90＝最極端 5%，≥70＝最極端 15%
+
+
+def _r(a, b): return lambda r: (r[a] / r[b] - 1) * 100 if r[a] and r[b] else None   # 價格離某條線幾 %
+
+
+SP = {
+    # ── 買盤 ──
+    'etf': ('L', lambda L, X: [(_dn(e['d']), e['musd']) for e in L['flows']['etf'] if not e.get('partial')], ('sum', 5)),
+    'etf20': (None, 1, 'lvl'),
+    'cot': (None, 3, ('chg', 28)),
+    'pr-us': (1, 3, 'lvl'), 'pr-neg': ('ref', 'pr-us'),
+    'pr-perp': (None, 1, 'lvl'),
+    'kp': (None, 3, 'lvl'),
+    'exflow': (None, 3, 'lvl'),
+    'ad': (None, lambda r: r[5] if len(r) > 5 and r[5] is not None else r[1], 'lvl'),
+    'dmd': (None, 2, 'lvl'),
+    'capflow': {'up': (None, 3, ('chg', 30)), 'down': (None, 2, 'lvl')},
+    'grad': (None, 3, 'lvl'),
+    'rcliq': (None, 1, 'lvl'),
+    'rlc': (None, 1, 'lvl'),
+    'stab': (0, 1, 'lvl'),
+    'whale': (None, lambda r: r[1] + r[2] if r[1] is not None and r[2] is not None else None, 'lvl'), 'whalet': ('ref', 'whale'),
+    'lthnet': (None, 2, 'lvl'),
+    'lsrchg': (None, 2, 'lvl'),
+    'sthd': (None, 2, 'lvl'),
+    'dorm': (None, 3, 'lvl'),
+    'svd': (0, 2, ('sum', 7)),
+    'tk': (None, 2, 'lvl'),
+    'stk': (1, 1, 'lvl'),
+    'usdt-usd': (0, 3, 'lvl'),
+    'supliq': (0, 1, ('pchg', 30)),
+    'cvdsz': (2, 4, ('sum', 30)),
+    'fedmkt': {'down': (None, 1, 'lvl'), 'up': (None, 3, 'lvl')},
+    'etfcost': (None, _r(1, 2), 'lvl'),
+    # ── 週期 ──
+    'dawn': (None, 1, 'lvl'),
+    'regime': (None, 1, 'lvl'),
+    'hnupl': (None, 2, 'lvl'),
+    'rup': (None, 2, 'lvl'),
+    'aviv': (None, 2, 'lvl'),
+    'rrisk': (None, 2, 'lvl'),
+    'pl': (0, 2, 'lvl'),
+    'p6': ('pct', lambda c, L: max(r['v'] for r in c['list']['rows'] if isinstance(r.get('v'), (int, float)))),   # 卡上就是三個指標各自在近 4 年的排名，取最高的
+    'p20': (None, 1, 'lvl'),
+    'radar': ('pct', lambda c, L: max(x['pct_since_2022_11'] for x in L['onchain']['top_radar'].values())),   # 三項各自在 2022 年 11 月以來的排名，取最高的
+    'pi': ('L', lambda L, X: _pi(X), 'lvl'),
+    'tmh': {'up': (1, 5, 'lvl'), 'down': (0, 2, 'lvl')}, 'tm': ('ref', 'tmh'),
+    'lthloss': (None, 1, 'lvl'),
+    'npl365': (None, 2, 'lvl'),
+    'agecost': (1, _r(1, 4), 'lvl'),
+    'dd': (0, 1, 'lvl'),
+    'avgd': (None, 1, 'lvl'), 'avgdc': ('ref', 'avgd'),
+    # ── 賣壓 ──
+    'sx': (None, 2, 'lvl'),
+    'profit': (None, 1, 'lvl'),
+    'sopr': (None, 1, 'lvl'), 'soprf': (2, 1, 'lvl'),
+    'pnlr': (None, lambda r: r[1] / r[2] if r[1] is not None and r[2] else None, 'lvl'),
+    'sthsig': {'down': (None, 3, 'lvl'), 'up': (None, 2, 'lvl')},
+    'conf': (None, 4, 'lvl'),
+    'npl': (1, 2, 'lvl'),
+    'rpl': (None, 1, 'lvl'),
+    'rloss': (2, 2, 'lvl'),
+    'ssr': (None, 2, 'lvl'),
+    'sec': (None, 1, 'lvl'),
+    'mom': (None, 2, 'lvl'),
+    'lthrl': (None, 1, 'lvl'),
+    'psx': (0, 2, 'lvl'),
+    'cvdd': (1, 5, 'lvl'),
+    'vddm': (None, 1, 'lvl'),
+    'oldc': (0, 3, 'lvl'),
+    # ── 價位 ──
+    'levels': (None, _r(1, 6), 'lvl'),
+    'sthgap': (1, 1, 'lvl'),
+    'quant': (None, _r(1, 2), 'lvl'),
+    'pcost': (None, _r(1, 2), 'lvl'),
+    'floors': (None, _r(1, 2), 'lvl'),
+    'tiercost': (None, _r(1, 3), 'lvl'),
+    'pnlb': (0, 2, 'lvl'),
+    # ── 槓桿 ──
+    'fh': (None, 2, 'lvl'),
+    'oih': (None, 2, ('pchg', 30)),
+    'lsa': (None, 2, 'lvl'),
+    'lqv': (None, 4, 'lvl'),
+    'prem': (None, 3, 'lvl'),
+    'fng': (None, 2, 'lvl'),
+}
+
+
+def _dn(s):
+    import datetime as dt
+    return (dt.date.fromisoformat(s) - dt.date(1970, 1, 1)).days
+
+
+def _pi(X):
+    """Pi Cycle 比值（111 日均線 ÷ 350 日均線 × 2）的歷史，用「價格長期走勢」那張卡的每日收盤算"""
+    px = sorted((r[0], float(r[1])) for r in (X.get('long') or {}).get('rows') or [] if isinstance(r, list) and len(r) > 1 and _num(r[1]))
+    out, v = [], [q for _, q in px]
+    for i in range(349, len(px)):
+        if px[i][0] - px[i - 349][0] > 360: continue   # 中間缺資料就跳過
+        out.append((px[i][0], (sum(v[i - 110:i + 1]) / 111) / (2 * sum(v[i - 349:i + 1]) / 350)))
+    return out
+
+
+def _num(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _pts(c, mode, get, L, X):
+    if mode == 'L': return sorted((x, float(v)) for x, v in get(L, X or {}) if _num(v))
+    src = c if mode is None else ((c.get('modes') or [])[mode] if mode < len(c.get('modes') or []) else {})
+    out = []
+    for r in src.get('rows') or []:
+        if not isinstance(r, list) or not r or not _num(r[0]): continue
+        try: v = r[get] if isinstance(get, int) else get(r)
+        except (IndexError, TypeError, ZeroDivisionError): v = None
+        if _num(v): out.append((r[0], float(v)))
+    out.sort(); return out
+
+
+def _tf(pts, tf):
+    if tf == 'lvl': return pts
+    kind, n = tf
+    if kind == 'sum': return [(pts[i][0], sum(v for _, v in pts[i - n + 1:i + 1])) for i in range(n - 1, len(pts))]
+    xs = [x for x, _ in pts]; out = []
+    for x, v in pts:
+        j = bisect.bisect_right(xs, x - n) - 1
+        if j < 0 or x - n - xs[j] > max(3, n // 7): continue
+        b = pts[j][1]
+        if kind == 'chg': out.append((x, v - b))
+        elif b: out.append((x, (v / b - 1) * 100))
+    return out
+
+
+def _lvl(p):
+    e = abs(p - 50) * 2
+    return 3 if e >= CUT3 else 2 if e >= CUT2 else 1
+
+
+def measure(c, tone, L, X=None):
+    """回傳 dict(lv＝1–3, lp＝百分位, ly＝用了幾年的歷史)；量不到回傳 None"""
+    sp = SP.get(c.get('k'))
+    if isinstance(sp, dict): sp = sp.get(tone)
+    if not sp: return None
+    if sp[0] == 'ref':
+        o = (X or {}).get(sp[1]); return measure(o, tone, L, X) if o else None
+    if sp[0] == 'pct':
+        p = float(sp[1](c, L)); return dict(lv=_lvl(p), lp=round(p), ly=4)
+    mode, get, tf = sp
+    pts = _tf(_pts(c, mode, get, L, X), tf)
+    if len(pts) < MINPT: return None
+    x, v = pts[-1]
+    win = [(xx, vv) for xx, vv in pts if xx > x - WIN]; w = [vv for _, vv in win]
+    if len(w) < MINPT or x - win[0][0] < MINSPAN or len(set(round(q, 9) for q in w)) < 10: return None
+    lo = sum(1 for q in w if q < v); eq = sum(1 for q in w if q == v)
+    p = 100.0 * (lo + eq / 2.0) / len(w)
+    return dict(lv=_lvl(p), lp=round(p), ly=round((x - win[0][0]) / 365.25, 1))
+
+
+def apply(chapters, L):
+    X = {}
+    for ch in chapters:
+        for g in ch.get('groups') or []:
+            for c in g.get('charts') or []: X.setdefault(c['k'], c)
+    n, miss = 0, []
+    for k, c in X.items():
+        y = c.get('say') or {}
+        if y.get('copy'): continue
+        v = next((q for q in y.get('items') or [] if q.get('view')), None)
+        if not v or v.get('tone') not in ('up', 'down'): continue
+        try: m = measure(c, v['tone'], L, X)
+        except Exception as e: m = None; miss.append('%s!%s' % (k, e)); continue
+        if m: v.update(m); n += 1
+        else: miss.append(k)
+    return dict(graded=n, ungraded=sorted(miss))

@@ -94,6 +94,8 @@ import say_data, reads
 _NE = E_
 print('reads', reads.apply(SITE['chapters'], L, N, _NE))   # 2026-11-17 新版自己產生的讀數（reads.py），做好的頁不再用舊版的
 print('say', say_data.attach(SITE['chapters'], L, held=bool(HELD)))
+import lean_str   # 2026-12-02 偏向的強度（略偏／明顯／強烈）：要在 AI 判讀蓋過偏向之後算
+print('lean strength', lean_str.apply(SITE['chapters'], L))
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}
