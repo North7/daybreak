@@ -401,9 +401,9 @@ def tone_notes(items):
     if len(c) > max(1, n // 10): out.append(f'對比句（不是 X 是 Y／X 和 Y 是兩回事／not X）{len(c)} 則：{c}，一批裡偶爾一兩次，其他改直述（2026-11-20）')
     # 2026-11-20 使用者（11/19 角度分析）：長度要亂，不少回覆只要一句、20 字上下；角度別都寫成「同意＋補」；方向題別都縮回「不替人答」
     one = [it for it in R if len([x for x in it['reply'].strip().split('\n') if x.strip()]) == 1 and (len(re.sub(r'\s', '', it['reply'])) <= 25 if it.get('lang') != 'en' else len(it['reply']) <= 90)]
-    # 回覆規則總表 RULES.md 4-1（2026-11-30 定案）：45 字、兩到三行只用在回大帳號；接話和新帳號長短跟著對方
+    # 回覆規則總表 RULES.md 4-1（2026-11-30 定案，12/02 拿掉「兩到三行、條件收尾」）：45 字只用在回大帳號；接話和新帳號長短跟著對方
     short45 = [it['n'] for it in R if it.get('kind') != 'followup' and it.get('lang') == 'zh' and (it.get('followers') or 0) >= 30000 and len(re.sub(r'\s|https?://\S+|@\w+', '', it['reply'])) < 45]
-    if short45: out.append(f'回大帳號的本文不到 45 字 {short45[:15]}：大帳號至少 45 字、兩到三行（RULES.md 4-1）')
+    if short45: out.append(f'回大帳號的本文不到 45 字 {short45[:15]}：大帳號至少 45 字、一到四行（RULES.md 4-1）')
     ang = [it['n'] for it in R if it.get('kind') != 'followup' and re.search(r'同意|補|順著', it.get('angle') or '')]
     if len(ang) > max(3, n * 3 // 10): out.append(f'角度寫成「同意／補／順著」{len(ang)} 則：{ang[:15]}…，角度寫態度（吐槽、心涼、好笑、哪點講對、想知道他什麼），不要每則都補一層數據')
     dodge = [it['n'] for it in R if re.search(r'不替人答|不猜|不答|兩種讀法都', it['reply'])]
@@ -437,9 +437,19 @@ def tone_notes(items):
     CONCEDE = re.compile(r'是真的|確實|^(對|是)[，,]|沒錯|說得對|說得通|對得上|這點你|這點同意|同意這點|is real|isn\'t the only|isn\'t wrong|fair,? but|^(True|Fair)\b|\bthough$', re.I)
     cc = [it['n'] for it in R if CONCEDE.search(it['reply'].strip().split('\n')[0])]
     if len(cc) > 3: out.append(f'第一行讓步開頭（是真的，但／沒錯／說得對／isn\'t the only／though）{len(cc)} 則：{cc}，一天兩三則就好，直接講不同意的點或新東西')
+    # 2026-12-02 使用者轉來的整天審稿（RULES.md 3-3、4-2、4-7、4-8）：在抓別人的錯、引原話點評、口頭禪、大帳號長成同一個三行
+    judge = [it['n'] for it in R if re.search(r'對不上帳|對不太上|接不上|不一定好套|沒什麼關係', it['reply'])]
+    if judge: out.append(f'替對方判對錯的字（對不上帳／接不上／不一定好套／沒什麼關係）{judge}：把另一邊的帳擺出來讓對方自己對，說法看情況換，不套固定句子（RULES.md 3-3）')
+    qo = [it['n'] for it in R if re.search(r'^[^\n]{0,6}(跟|對)?「[^」\n]{1,20}」(這|那)?(半句|幾個字|這點|那段|那句)?', it['reply'].strip())]
+    if len(qo) > 3: out.append(f'引對方原話再點評的開頭 {len(qo)} 則：{qo}，一批 3 則以內，直接講自己看到的事實（RULES.md 4-2）')
+    dui = [it['n'] for it in R if re.search(r'對(得|不|不太)上', it['reply'])]
+    if len(dui) > 3: out.append(f'「對得上／對不上」{len(dui)} 則：{dui}，一批 3 次以內（RULES.md 4-7）')
+    B3 = [it for it in R if it.get('kind') != 'followup' and (it.get('followers') or 0) >= 30000 and it.get('lang') == 'zh']
+    shape = [it['n'] for it in B3 if len([x for x in it['reply'].strip().split('\n') if x.strip()]) == 3 and re.search(r'(要等|哪天|之前).{0,40}才|^以前|前三輪', it['reply'].strip().split('\n')[-1])]
+    if len(B3) >= 4 and len(shape) > len(B3) // 2: out.append(f'回大帳號 {len(shape)}/{len(B3)} 則都是「接話＋數據＋要等…才算／以前…」三行：要有長有短，有的講完事實就停（RULES.md 4-1、4-7）')
     so = [it['n'] for it in R if re.search(r'(^|\n)(所以|So\b)', it['reply'])]
     if len(so) > max(3, n // 5): out.append(f'有一行用「所以／So」開頭 {len(so)} 則：{so}，結論已經在第一行，最後一行放細節或留白')
-    PET = {'比較像': 2, '真的': 3, '其實': 3, '我覺得': 3, 'to me': 2, 'though': 2, "I don't think": 2}
+    PET = {'比較像': 3, '真的': 3, '其實': 3, '我覺得': 3, 'to me': 2, 'though': 2, "I don't think": 2}
     pets = []
     for w, m in PET.items():
         k = sum(1 for it in R if re.search((r'\b' if w[0].isascii() else '') + re.escape(w) + (r'\b' if w[-1].isascii() else ''), it['reply']))
