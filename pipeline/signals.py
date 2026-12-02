@@ -21,6 +21,7 @@ EXT, JMP, CMB = 98, 98, 95          # 極端值、7 日變化、組合規則的�
 NEAR, NEAR_EXIT = 3.0, 5.0          # 靠近關鍵價位、出場線的距離（%）
 MIN_N, WIN = 120, 365               # 排名至少要有的點數、排名視窗（天）
 TOP = 10                            # 網站與 brief 只列分數最高的幾個
+ONGOING = 7                         # 連續超過幾天算持續中（2026-12-02；網站上不算進右下角的提示）
 THEME = {'price': ('價格', 'Price'), 'vol': ('波動與衍生品', 'Volatility & derivatives'), 'holders': ('持有者行為', 'Holder behavior'),
          'flows': ('資金', 'Flows'), 'cycle': ('週期', 'Cycle')}
 
@@ -506,6 +507,14 @@ def snapshot(L):
     return out
 
 
+def _peak_val(s):
+    """判斷「又更極端」用的值：極端值看數值、7 日變化看變化量、連續看天數；其他（翻轉、價位、組合）沒有，不會重新算新"""
+    k = s.get('kind')
+    if k == 'extreme': return s.get('value')
+    if k == 'jump': return s.get('chg')
+    return None
+
+
 def build(L, prev=None, notes=None):
     bar = dn(g(L, 'meta.bar_date')); px = _px_map(L)
     sig = []
@@ -519,16 +528,22 @@ def build(L, prev=None, notes=None):
         import sys, signal_means; signal_means.annotate(sig, L, px, sys.modules[__name__])
     except Exception as e: sig.append(dict(id='error:means', kind='error', title=T(f'異動說明失敗：{e}', f'signal notes failed: {e}'), score=0))
     act0 = g(prev or {}, 'signals.active') or {}; act = {}
+    pk0 = g(prev or {}, 'signals.peak') or {}; pk = {}
     for s in sig:
         if s.get('kind') == 'error': continue
         first = act0.get(s['id'], g(L, 'meta.bar_date')); act[s['id']] = first
         s['first_seen'] = first; s['days'] = bar - dn(first) + 1; s['new'] = s['days'] == 1
-        s['score'] = round(s['score'] * (1.5 if s['new'] else max(0.35, 0.75 ** (s['days'] - 1))), 2)
+        # 2026-12-02 使用者「異動提醒一直是那幾張卡」：連續超過 ONGOING 天、也沒有更極端的，標成持續中（on），網站上不算進提示
+        m = _peak_val(s); p0 = pk0.get(s['id']) if s['id'] in act0 else None
+        s['renew'] = m is not None and p0 is not None and not s['new'] and ((m > p0) if s.get('dir') != 'down' else (m < p0))
+        if m is not None: pk[s['id']] = m if p0 is None else (max(p0, m) if s.get('dir') != 'down' else min(p0, m))
+        s['on'] = s['days'] > ONGOING and not s['renew']
+        s['score'] = round(s['score'] * (1.5 if s['new'] or s['renew'] else max(0.35, 0.75 ** (s['days'] - 1))), 2)
         s.setdefault('date', g(L, 'meta.bar_date'))
     sig.sort(key=lambda s: -s['score'])
     ck = []
     try: ck = checks(L, notes or {})
     except Exception as e: ck = [dict(id='error', title=f'追蹤條件檢查失敗：{e}')]
     return dict(base=prev, date=g(L, 'meta.bar_date'), n=len([s for s in sig if s.get('kind') != 'error']), n_series=len(SERIES), items=sig[:TOP], more=[s['id'] for s in sig[TOP:]],
-                errors=[s['title']['zh'] for s in sig if s.get('kind') == 'error'], active=act, checks=ck, states=states(L),
+                errors=[s['title']['zh'] for s in sig if s.get('kind') == 'error'], active=act, peak=pk, checks=ck, states=states(L),
                 note='規則寫死（pipeline/signals.py）：一年 2% 極端值、7 日變化 2% 極端值、狀態翻轉、關鍵價位 ±3%、連續、跨指標組合；rule／means 見 signal_means.py；hist 是過去同樣情況與之後 30 天價格。只作讀值')

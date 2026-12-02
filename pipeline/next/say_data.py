@@ -3,7 +3,12 @@
 2026-11-17 舊版網站刪除：讀數全部由 reads.py 和各頁 *_data.py 產生；原本從舊版面板抽的讀值、資料來源、訊號對照都已凍結或改寫（sigmap.json、src.json）。"""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIG = {'oc-puell-multiple': 'p6v', 'cost': 'levels', 'ov-px': 'levels', 'stab': 'stab', 'cohort': 'cohort'}
+SIG = {'oc-puell-multiple': 'p6v', 'cost': 'levels', 'ov-px': 'levels', 'stab': 'stab', 'cohort': 'cohort',
+       # 2026-12-02 使用者「異動提醒一直是那幾張卡」：11/17 換新版時這幾個舊圖 id 沒對到新卡，異動直接被丟掉
+       'oc-mvrv-zscore': 'p6v', 'oc-nupl': 'p6v', 'oc-lth-mvrv-zscore': 'radarv', 'oc-supply-in-profit-pct': 'radarv', 'oc-lth-net-position-change-30d-btc': 'lthnet',
+       'oc-illiquid-supply': 'supliq', 'oc-highly-liquid-supply': 'supliq', 'oc-asopr': 'soprf', 'oc-lth-sopr': 'soprf', 'sthsig': 'sthsig'}
+# 沒有圖 id（chart=None）的狀態翻轉，用 key 對卡
+SIGKEY = {'tm_top': 'tmh', 'tm_bottom': 'tmh', 'top_zone': 'p6', 'hash_cap': 'hashr', 'funding_pos': 'fh', 'rr_pos': 'pcr', 'fg_zone': 'fng', 'stage': 'stage'}
 # ── 卡片上的結論標題（2026-11-11）：不要「標籤：數字」把大數字重講一遍，挑讀值說明裡第一句白話 ──
 NUM = re.compile(r'[−+\-]?\$?\d[\d,.:/]*\s?(?:%|‰|×|倍|萬顆|萬|顆|天|個|[KMB]\b)?')
 def _nums(t): return len(NUM.findall(t))
@@ -66,7 +71,7 @@ def own(items, sz='', se=''):
 SIGK = json.load(open(os.path.join(HERE, 'sigmap.json'), encoding='utf-8'))   # 訊號的舊版圖 id → 新版圖代號（2026-11-17 從舊版凍結；signals.py 的 chart 欄位沿用舊版的 id）
 
 
-def attach(chapters, L):
+def attach(chapters, L, held=False):
     import src_lab
     X = {}
     for ch in chapters:
@@ -75,11 +80,20 @@ def attach(chapters, L):
     nsrc = src_lab.apply(X, L)
     n = 0
     for s_ in (L.get('signals') or {}).get('items') or []:
-        k = SIG.get(s_.get('chart')) or SIGK.get(s_.get('chart'))
+        k = SIG.get(s_.get('chart')) or SIGK.get(s_.get('chart')) or SIGKEY.get(s_.get('key'))
         c = X.get(k) if k else None
         if c is None: continue
         g = lambda f: ((s_.get(f) or {}).get('zh') or '', (s_.get(f) or {}).get('en') or '')
-        c.setdefault('sig', []).append(dict(tz=g('title')[0], te=g('title')[1], fz=g('fig')[0], fe=g('fig')[1], mz=g('means')[0], me=g('means')[1], rz=g('rule')[0], re=g('rule')[1], new=1 if s_.get('new') else 0)); n += 1
+        c.setdefault('sig', []).append(dict(tz=g('title')[0], te=g('title')[1], fz=g('fig')[0], fe=g('fig')[1], mz=g('means')[0], me=g('means')[1], rz=g('rule')[0], re=g('rule')[1],
+                                            new=1 if s_.get('new') or s_.get('renew') else 0, d=s_.get('days') or 1, on=1 if s_.get('on') else 0)); n += 1
+    for c in X.values():   # 新的排前面，持續中的排後面
+        if c.get('sig'): c['sig'].sort(key=lambda q: q.get('on', 0))
+    # 2026-12-02 每張卡都套的極端值／急變偵測（sig_cards.py）；已經有上面異動的卡不重複
+    import sig_cards
+    bd = (L.get('meta') or {}).get('bar_date')
+    try: auto = sig_cards.apply(chapters, (__import__('datetime').date.fromisoformat(bd) - __import__('datetime').date(1970, 1, 1)).days, bd,
+                                os.path.join(HERE, '..', '..', 'data', 'sigcards.json'), held=held)
+    except Exception as e: auto = dict(error=str(e))
     # 組成／走勢這類附屬的圖沒有自己的讀數，沿用主圖的結論和資料來源
     for k_, src_ in (('regc', 'regime'), ('dawnc', 'dawn'), ('p6v', 'p6'), ('radarv', 'radar'), ('tm', 'tmh'), ('soprf', 'sopr')):
         a_, b_ = X.get(k_), X.get(src_)
@@ -89,4 +103,4 @@ def attach(chapters, L):
     have = [c for c in X.values() if c.get('say') and (c['say']['items'] or c['say']['sz'])]
     for c in X.values():
         if c.get('say') and not (c['say']['items'] or c['say']['sz'] or c['say']['hz']): del c['say']
-    return dict(charts=len(have), items=sum(len(c['say']['items']) for c in have), sig=n, src=nsrc, total=len(X), none=sorted(k for k, c in X.items() if not c.get('say') and not c.get('na')))
+    return dict(charts=len(have), items=sum(len(c['say']['items']) for c in have), sig=n, auto=auto, src=nsrc, total=len(X), none=sorted(k for k, c in X.items() if not c.get('say') and not c.get('na')))
