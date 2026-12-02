@@ -644,7 +644,7 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
         ⑪ 段落標題下面那一行是答案，不是問題：綜合這一段每張圖的結論，可以展開看每張圖各自說了什麼
         ⑫ 圖的顏色要鮮豔（會被截去當配圖）：色票用高飽和度，線不透明、夠粗，柱子不透明，色帶夠深；要壓暗的只有「重點上色」規則裡的其餘部分
         ⑬ 頭部的代表數字和今天頁的大標題用展示字（Archivo 壓窄 900／思源黑體 900），卡片裡的數字維持 Inter Tight
-        ⑩ 找圖地圖（頂部九宮格鍵或按 /）：每張圖一格縮小版，可搜尋，點了就定位到那張圖（手機收成清單列的就定位到那一列；放在導覽列和底部分頁列之間的正中間，停穩才亮強調色外框，其他圖淡下去，見 seek()）
+        ⑩ 找圖地圖（頂部九宮格鍵或按 /）：每張圖一格縮小版，可搜尋，可以依我們的看法篩選（全部／偏多／偏空／中性，2026-12-02），每格標偏向，點了就定位到那張圖（手機收成清單列的就定位到那一列；放在導覽列和底部分頁列之間的正中間，停穩才亮強調色外框，其他圖淡下去，見 seek()）
    ════════════════════════════════════════════════════════════════════ */
 .oc { --t-sec: clamp(32px, 4.4vw, 66px); --t-hero: clamp(52px, 5cqw, 78px); --t-num: clamp(32px, 7cqw, 44px); --t-head: 17px; --t-body: 14px; --t-note: 12px;
   --rule: color-mix(in srgb, var(--ink) 11%, transparent); --soft: color-mix(in srgb, var(--ink) 78%, var(--sheet));
@@ -1217,6 +1217,13 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
 .mp-q input::placeholder { color: var(--k2); }
 .mp-q input::-webkit-search-cancel-button { display: none; }
 .mp-n { font: 500 var(--t-note) var(--f-mono); color: var(--k2); white-space: nowrap; }
+/* 找圖的偏向篩選（2026-12-02）：和卡片上的分段切換同一套（.md、滑動底塊 ㉟ 2）；偏多偏空用方向色的小點，選中的底塊照全站中性色；小圖上的偏向字和手機清單列同一種（.fr-l） */
+.oc .mp-f { flex: none; flex-wrap: nowrap; }
+.oc .mp-f button { min-height: 32px; padding: 0 12px; gap: 6px; font-size: 13px; }
+.mp-f button i { width: 7px; height: 7px; border-radius: 50%; background: var(--lc); flex: none; }
+.mp-f button u { text-decoration: none; font: 500 11px var(--f-mono); color: var(--k2); margin-left: 1px; }
+.mp-f button[aria-pressed="true"] u { color: var(--ink); }
+.mp-l { font: 600 10.5px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--lc); margin-right: 6px; }
 .oc-map .fx-x { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; background: none; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); color: var(--ink); cursor: pointer; }
 .oc-map .fx-x:hover { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
 .mp-sec { margin-top: 22px; }
@@ -1324,7 +1331,7 @@ svg.lq { position: absolute; left: 0; display: block; overflow: visible; pointer
   .oc-hd .os:not(.front) { pointer-events: none; cursor: default; }
   .oc-secs { gap: 56px; }
   .ib { width: 32px; height: 32px; }
-  .mp-h { flex-wrap: wrap; gap: 10px 12px; padding-top: 12px; } .mp-h h3 { order: 1; } .oc-map .fx-x { order: 2; } .mp-q { order: 3; flex-basis: 100%; max-width: none; } .mp-n { order: 4; }
+  .mp-h { flex-wrap: wrap; gap: 10px 12px; padding-top: 12px; } .mp-h h3 { order: 1; } .oc-map .fx-x { order: 2; } .mp-q { order: 3; flex-basis: 100%; max-width: none; } .oc .mp-f { order: 4; flex: 1 1 100%; flex-wrap: wrap; } .mp-n { order: 5; } .oc .mp-f button { padding: 0 9px; font-size: 12.5px; }
   .mp-g { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .mp-s { height: 44px; } .mp-nm { font-size: 12px; }
   .fs-h h3 { font-size: 30px; }
   .fg { gap: 12px; }
@@ -1650,7 +1657,7 @@ html, body { margin: 0; } body { background: #060607; } [hidden] { display: none
     <div class="oc-secs" id="oc-secs"></div>
     <div class="oc-ft"><span id="oc-ft1"></span><span id="oc-ft2"></span></div>
     <div class="oc-srcs" id="oc-srcs"></div>
-    <div class="oc-map" id="oc-map" hidden><div class="mp-in"><div class="mp-h"><h3 id="oc-mapt"></h3><label class="mp-q"><span id="oc-mapi"></span><input id="oc-mapq" type="search" autocomplete="off" spellcheck="false"></label><span class="mp-n" id="oc-mapn"></span><button type="button" class="fx-x" id="oc-mapx" data-mapx="1"></button></div><div class="mp-b" id="oc-mapg"></div></div></div>
+    <div class="oc-map" id="oc-map" hidden><div class="mp-in"><div class="mp-h"><h3 id="oc-mapt"></h3><label class="mp-q"><span id="oc-mapi"></span><input id="oc-mapq" type="search" autocomplete="off" spellcheck="false"></label><div class="md mp-f" id="oc-mapf" role="group"></div><span class="mp-n" id="oc-mapn"></span><button type="button" class="fx-x" id="oc-mapx" data-mapx="1"></button></div><div class="mp-b" id="oc-mapg"></div></div></div>
     <nav class="oc-tab" id="oc-tab" aria-label="今天和六個問題"></nav>
     <nav class="oc-side" id="oc-side" aria-label="這一頁的小問題"></nav>
     <div class="oc-fx" id="oc-fx" hidden><article class="os front"><div class="os-in"><div class="os-h"><span class="k" id="oc-fxk"></span><h3 id="oc-fxt"></h3><span class="sub" id="oc-fxq"></span><span class="rg" id="oc-fxc" role="group"></span><button type="button" class="fx-x" id="oc-fxl" data-fxl="1"></button><button type="button" class="fx-x" id="oc-fxd" data-fxd="1"></button><button type="button" class="fx-x" id="oc-fxm" data-fxm="1"></button><button type="button" class="fx-x" id="oc-fxx" data-x="1"></button></div><div class="os-b"><div class="og"><div class="ol" id="oc-olF"></div><div class="or" id="oc-orF"></div></div></div></div></article></div>
@@ -3180,18 +3187,22 @@ function initOC() {
   const reOne = key => { if (key === 'F') { if (!fx) return; renderLead('F'); key = fx.k + '_' + fx.i; } const pp = String(key).split('_'), ol = $('#oc-ol' + key), c = keyC(key); if (!ol || !c || !SEC[+pp[0]]) return; { const f0 = ol.closest('.fc'); if (f0) f0.classList.add('m-re'); } const ob0 = $('#oc-b' + key), ot0 = ob0 ? ob0.textContent : ''; keep(() => { const R1 = fill(ol, c, key, true); SEC[+pp[0]][+pp[1]] = R1; cur1(R1, null); pcur1(R1, null); const ph0 = ol.closest('.fc.ph'); if (ph0) { ph0.classList.remove('lg-all'); phLg(ph0); } }); if (agReHook) agReHook(ol, key, ot0); };
   const goSec = k => { const t = k ? $('#oc-s' + k) : hd; if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
   /* ── 找圖地圖 ── */
-  let MAP = [];
+  let MAP = [], MLN = '';   /* MLN＝找圖的偏向篩選（2026-12-02 使用者：「我需要知道今天什麼指標偏多，或者偏空」）；同一次瀏覽內記住 */
+  const mapLn = c => { const v = ((c.say || {}).items || []).find(q => q.view); return v ? (TN[v.tone] ? v.tone : 'neu') : ''; };
   const mapVal = c => { try { if (isT(c)) { const s0 = SP(c), q0 = hero(s0); return fm(q0.f || s0.f, atv(s0.rows, q0.c, null)[q0.c]); } return c.hs ? sval(c) : ''; } catch (e0) { return ''; } };
   function mapDraw() { const list = MAP.filter(it => it.el && !it.el.hidden && !it.ok); let i = 0; const step = () => { if ($('#oc-map').hidden) return; for (let n = 0; n < 7 && i < list.length; n++, i++) { const it = list[i], bx = it.el.querySelector('.mp-s'), c = it.c; if (it.ok || !document.contains(bx)) continue; try { if (isT(c)) mini(bx, c, 2.4); else if (c.dist) dspark(bx, c); else if (c.list) lspark(bx, c); else if (c.grid) gspark(bx, c); else if (c.xy) xspark(bx, c); else if (c.strip) sspark(bx, c); } catch (e0) {} it.ok = 1; } if (i < list.length) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  function mapFilter() { const q = ($('#oc-mapq').value || '').trim().toLowerCase(); let n = 0; MAP.forEach(it => { const hit = !q || it.key.indexOf(q) >= 0 || (hz && window.DaybreakHans && (it.hk || (it.hk = window.DaybreakHans.conv(it.key))).indexOf(q) >= 0); it.el.hidden = !hit; if (hit) n++; }); $$('.mp-sec', $('#oc-mapg')).forEach(sec => { sec.hidden = !sec.querySelector('.mp-t:not([hidden])'); }); $('#oc-mapn').textContent = q ? T(n + ' 張符合', n + ' match' + (n === 1 ? '' : 'es')) : T('共 ' + MAP.length + ' 張圖', MAP.length + ' charts'); const em = $('#oc-mape'); if (em) em.hidden = n > 0; mapDraw(); }
+  function mapFilter() { const q = ($('#oc-mapq').value || '').trim().toLowerCase(); let n = 0; MAP.forEach(it => { const hit = (!q || it.key.indexOf(q) >= 0 || (hz && window.DaybreakHans && (it.hk || (it.hk = window.DaybreakHans.conv(it.key))).indexOf(q) >= 0)) && (!MLN || it.ln === MLN); it.el.hidden = !hit; if (hit) n++; }); $$('.mp-sec', $('#oc-mapg')).forEach(sec => { sec.hidden = !sec.querySelector('.mp-t:not([hidden])'); }); $('#oc-mapn').textContent = q || MLN ? T(n + ' 張符合', n + ' match' + (n === 1 ? '' : 'es')) : T('共 ' + MAP.length + ' 張圖', MAP.length + ' charts'); const em = $('#oc-mape'); if (em) em.hidden = n > 0; mapDraw(); }
   function openMap() {
     const m = $('#oc-map'); if (!m.hidden) return; if (CH.some(c => c.lz)) { el.classList.add('lzw'); loadAll().then(() => { el.classList.remove('lzw'); openMap(); }, () => el.classList.remove('lzw')); return; } MAP = [];
     $('#oc-mapt').textContent = T('找圖', 'Find a chart'); $('#oc-mapi').innerHTML = IC('find'); const inp = $('#oc-mapq'); inp.value = ''; inp.placeholder = T('輸入圖名，例如「溢價」「SOPR」', 'Type a name, e.g. “premium”, “SOPR”'); inp.setAttribute('aria-label', T('搜尋圖名', 'Search chart names'));
     { const xb = $('#oc-mapx'), tc = T('關閉（Esc）', 'Close (Esc)'); xb.innerHTML = IC('close'); xb.dataset.tip = tc; xb.setAttribute('aria-label', tc); }
-    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length; MAP.push({ c, ci: c2, gi, i, key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '')).toLowerCase() }); tiles += `<button type="button" class="mp-t" data-mi="${idx}"><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span><span class="mp-v">${esc(mapVal(c))}</span></button>`; }));
+    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length, ln = mapLn(c); MAP.push({ c, ci: c2, gi, i, ln, key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '')).toLowerCase() }); tiles += `<button type="button" class="mp-t" data-mi="${idx}"><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span><span class="mp-v">${ln ? `<b class="mp-l" style="--lc:var(--${TN[ln][2]})">${T(TN[ln][0], TN[ln][1])}</b>` : ''}${esc(mapVal(c))}</span></button>`; }));
       if (tiles) html += `<section class="mp-sec"><h4><span>${p2(c2)}</span>${CHI(ch.id) ? ICS(ch.id, 'ch') : ''}${esc(T(ch.zh, ch.en))}<small>${esc(T(ch.qz, ch.qe))}</small></h4><div class="mp-g">${tiles}</div></section>`; });
     $('#oc-mapg').innerHTML = html + `<p class="mp-e" id="oc-mape" hidden>${T('沒有符合的圖。試試別的字，或清空搜尋。', 'No chart matches. Try another word or clear the search.')}</p>`;
     $$('.mp-t', $('#oc-mapg')).forEach(b2 => { MAP[+b2.dataset.mi].el = b2; });
+    { const f = $('#oc-mapf'), cnt = k => MAP.filter(it => it.ln === k).length, ks = ['up', 'down', 'neu', 'warn'].filter(k => cnt(k)); if (MLN && !cnt(MLN)) MLN = '';   /* 偏向篩選：全部／偏多／偏空／中性（有「留意」才出現），數字是全部的張數，不跟著搜尋變 */
+      f.setAttribute('aria-label', T('依我們的看法篩選', 'Filter by our view')); f._sp = null; f.className = 'md mp-f';
+      f.innerHTML = `<button type="button" data-ln="" aria-pressed="${!MLN}">${T('全部', 'All')}<u>${MAP.length}</u></button>` + ks.map(k => `<button type="button" data-ln="${k}" aria-pressed="${MLN === k}" style="--lc:var(--${TN[k][2]})"><i aria-hidden="true"></i>${T(TN[k][0], TN[k][1])}<u>${cnt(k)}</u></button>`).join(''); }
     m.hidden = false; m.scrollTop = 0; void m.offsetWidth; m.classList.add('on'); mapFilter(); if (window.innerWidth >= 701) setTimeout(() => inp.focus(), 60);
   }
   function closeMap() { const m = $('#oc-map'); if (m.hidden) return; m.classList.remove('on'); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, reduce ? 0 : 220); }
@@ -3219,6 +3230,7 @@ function initOC() {
     if (m.hidden) { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) && !fx && el.getBoundingClientRect().bottom > 80 && el.getBoundingClientRect().top < window.innerHeight - 80) { e.preventDefault(); openMap(); } return; }
     if (e.key === 'Escape') { e.preventDefault(); closeMap(); } else if (e.key === 'Enter') { const f1 = MAP.find(it => it.el && !it.el.hidden); if (f1) mapGo(MAP.indexOf(f1)); } });
   $('#oc-mapq').addEventListener('input', mapFilter);
+  $('#oc-mapf').addEventListener('click', e => { const b = e.target.closest('button[data-ln]'); if (!b || b.getAttribute('aria-pressed') === 'true') return; const g = b.parentNode, from = g._sp && g._sp.r > g._sp.l ? { l: g._sp.l, r: g._sp.r } : null; MLN = b.dataset.ln; $$('button', g).forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (g._sp) segGo(g, from); mapFilter(); const m = $('#oc-map'); if (m.scrollTop > 0) m.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   (function () { let tip = null, tm = 0, cur = null; const hide = () => { clearTimeout(tm); cur = null; if (tip) tip.classList.remove('on'); };
     el.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const b = e.target.closest ? e.target.closest('[data-tip]') : null; if (b === cur) return; hide(); if (!b) return; cur = b;
       tm = setTimeout(() => { if (cur !== b || !document.contains(b)) return; if (!tip) { tip = document.createElement('div'); tip.className = 'oc-tip'; el.appendChild(tip); } tip.textContent = b.dataset.tip; tip.style.left = '0px'; tip.style.top = '0px'; const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let x = r.left + r.width / 2 - w / 2, y = r.top - h - 9; x = Math.max(8, Math.min(window.innerWidth - w - 8, x)); if (y < 8) y = r.bottom + 9; tip.style.left = F1(x) + 'px'; tip.style.top = F1(y) + 'px'; tip.classList.add('on'); }, 700); });
