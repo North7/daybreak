@@ -157,3 +157,24 @@ dialog ul { padding-left:18px; margin:4px 0; }
 @keyframes waitpop { from { transform:scale(.94); opacity:0; } to { transform:none; opacity:1; } }
 @keyframes waitring { 0% { opacity:.7; transform:scale(1); } 100% { opacity:0; transform:scale(1.04, 1.25); } }
 @media (prefers-reduced-motion: reduce) { .sunrise .sun { animation:none; transform:translateY(5px); } .wait-banner, .wait-banner::after { animation:none; } }
+
+/* ---- 看圖放大（2026-12-02）：點卡片裡的圖全螢幕看，點圖或右下角按鈕放大、拖著看 ---- */
+.imgs img { cursor:zoom-in; }
+html.zooming, html.zooming body { overflow:hidden; }
+.zoom { position:fixed; inset:0; z-index:100; background:#080808; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  opacity:0; visibility:hidden; transition:opacity .18s ease, visibility 0s .18s; }
+.zoom.on { opacity:1; visibility:visible; transition:opacity .18s ease; }
+.zoom-pad { min-width:100%; min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:56px 0 84px; box-sizing:border-box; width:max-content; }
+.zoom img { display:block; max-width:none; height:auto; cursor:zoom-in; transform:scale(.97); transition:transform .22s cubic-bezier(.3,1.4,.5,1); }
+.zoom.on img { transform:none; }
+.zoom.big img { cursor:zoom-out; }
+.zoom-btn { position:fixed; z-index:101; width:44px; height:44px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(28,27,25,.72);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 6px 18px rgba(0,0,0,.4); cursor:pointer; display:grid; place-items:center; padding:0;
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+.zoom-btn:active { transform:scale(.86); }
+.zoom-btn svg { width:22px; height:22px; fill:none; stroke:#EEECE6; stroke-width:2; stroke-linecap:round; }
+.zoom-x { top:calc(10px + env(safe-area-inset-top)); right:12px; }
+.zoom-t { bottom:calc(18px + env(safe-area-inset-bottom)); right:16px; width:52px; height:52px; background:rgba(255,59,31,.92); border-color:rgba(255,255,255,.25); }
+.zoom-t svg { width:24px; height:24px; stroke:#fff; }
+.zoom.big .zoom-t .plus { display:none; }
+@media (prefers-reduced-motion: reduce) { .zoom, .zoom img, .zoom-btn { transition:none; } }

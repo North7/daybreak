@@ -532,6 +532,52 @@
     });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && waiting() && Date.now() - WAIT.at > 15e3) recheck(); });   // 切回來馬上再看一次
+  // ---------- 看圖放大（2026-12-02 使用者：「小助手需要可以把圖放大看」）----------
+  // 點卡片裡的圖 → 全螢幕看圖：先照螢幕寬顯示，點圖或右下角按鈕切到放大（手機約 2.6 倍、電腦原圖大小），放大後拖著看；
+  // 點的那個位置會留在手指底下。右上角 ×、Esc、手機返回手勢都能關。雙指縮放照瀏覽器原生的。
+  var ZM = null;
+  function zoomSet(big, cx, cy) {   // cx／cy：點的位置（視窗座標），放大後讓它留在原地
+    var o = ZM.el, im = ZM.img, r = im.getBoundingClientRect();
+    var fx = cx == null ? .5 : (cx - r.left) / r.width, fy = cy == null ? .5 : (cy - r.top) / r.height;
+    var vw = o.clientWidth, fit = Math.min(vw, im.naturalWidth || vw);
+    var w = big ? Math.max(fit * 1.6, Math.min(im.naturalWidth * 1.25, vw * (MOBILE ? 2.6 : 1.8))) : fit;
+    im.style.width = Math.round(w) + 'px'; o.classList.toggle('big', big); ZM.big = big;
+    var nr = im.getBoundingClientRect();
+    o.scrollLeft += nr.left + fx * nr.width - (cx == null ? vw / 2 : cx);
+    o.scrollTop += nr.top + fy * nr.height - (cy == null ? o.clientHeight / 2 : cy);
+  }
+  function zoomOpen(src) {
+    if (!ZM) {
+      var el = document.createElement('div'); el.className = 'zoom'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '看圖');
+      el.innerHTML = '<div class="zoom-pad"><img alt=""></div>' +
+        '<button class="zoom-btn zoom-x" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '<button class="zoom-btn zoom-t" aria-label="放大／縮小"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button>';
+      document.body.appendChild(el);
+      ZM = { el: el, img: el.querySelector('img'), big: false, pushed: false };
+      ZM.img.addEventListener('click', function (e) { e.stopPropagation(); zoomSet(!ZM.big, e.clientX, e.clientY); });
+      el.querySelector('.zoom-t').addEventListener('click', function () { zoomSet(!ZM.big); });
+      el.querySelector('.zoom-x').addEventListener('click', function () { zoomClose(); });
+      el.addEventListener('click', function (e) { if (e.target === el || e.target.classList.contains('zoom-pad')) zoomClose(); });   // 點圖外面的黑底也能關
+    }
+    ZM.img.style.width = ''; ZM.el.classList.remove('big'); ZM.big = false;
+    ZM.img.onload = function () { zoomSet(false); ZM.el.scrollTop = 0; };
+    ZM.img.src = src;
+    ZM.el.classList.add('on'); document.documentElement.classList.add('zooming');
+    if (ZM.img.complete && ZM.img.naturalWidth) zoomSet(false);
+    ZM.el.scrollTop = 0; ZM.el.scrollLeft = 0;
+    try { history.pushState({ zoom: 1 }, ''); ZM.pushed = true; } catch (e) { ZM.pushed = false; }
+  }
+  function zoomClose(fromPop) {
+    if (!ZM || !ZM.el.classList.contains('on')) return;
+    ZM.el.classList.remove('on'); document.documentElement.classList.remove('zooming');
+    if (ZM.pushed && !fromPop) { ZM.pushed = false; history.back(); } else ZM.pushed = false;
+  }
+  window.addEventListener('popstate', function () { if (ZM && ZM.el.classList.contains('on')) zoomClose(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoomClose(); });
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest && e.target.closest('.imgs img'); if (!im || !im.src) return;
+    e.preventDefault(); e.stopPropagation(); zoomOpen(im.currentSrc || im.src);
+  }, true);
   var loadP = loadToday().then(function () { renderPosts(); openFirst('v-today'); });
   var loadR = getJSON('data/replies.json').then(function (j) { R = j; applyX(); renderReplies(); openFirst('v-replies'); })
     .catch(function () { document.getElementById('v-replies').innerHTML = '<p class="empty">讀取失敗：data/replies.json</p>'; });
