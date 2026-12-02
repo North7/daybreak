@@ -34,7 +34,7 @@ SP = {
     'exflow': (None, 3, 'lvl'),
     'ad': (None, lambda r: r[5] if len(r) > 5 and r[5] is not None else r[1], 'lvl'),
     'dmd': (None, 2, 'lvl'),
-    'capflow': {'up': (None, 3, ('chg', 30)), 'down': (None, 2, 'lvl')},
+    'capflow': {'up': (None, 4, ('chg', 30)), 'down': (None, 2, 'lvl')},   # 第 5 欄＝扣掉整批滿一年／滿兩年的階梯（2026-12-02）
     'grad': (None, 3, 'lvl'),
     'rcliq': (None, 1, 'lvl'),
     'rlc': (None, 1, 'lvl'),

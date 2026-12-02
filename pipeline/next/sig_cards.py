@@ -17,6 +17,7 @@ import json, os
 EXT, JMP = 98, 98            # 百分位門檻（同 signals.py）
 WIN, SPAN, MINPT = 365, 400, 40
 ONGOING = 7                  # 連續超過幾天算持續中
+STEPD = 30                   # 極端值離年齡階梯幾天內，算階梯造成的（2026-12-02）
 FRESH = 10                   # 最新一點離資料日幾天內才判斷
 SKIP_T = ('cat',)            # 分類色的數列（數值是價格）不判斷
 SKIP_NAME = ('價格', '收盤')
@@ -112,7 +113,11 @@ def detect(c, bar):
             sc = 1.5 + abs(rj - 50) / 25
             if best is None or sc > best['score']:
                 best = dict(kind='jump', dir='up' if rj >= JMP else 'down', x=x, v=v, val=c7, v0=ch[-1][2], pct=round(rj, 1), score=sc)
-    if best: best.update(name=s.get('zh') or '', name_en=s.get('en') or '')
+    if best:
+        best.update(name=s.get('zh') or '', name_en=s.get('en') or '')
+        # 2026-12-02：卡上帶 stp（年齡帶的單日階梯，目前只有循環資金流）而且最近一階方向相同，這則異動來自整批幣滿一年／滿兩年，不是新的變化
+        st = [t for t in c.get('stp') or [] if t[2] in ('age1', 'age2') and (t[1] > 0) == (best['dir'] == 'up') and 0 <= x - t[0] < (STEPD if best['kind'] == 'extreme' else 8)]
+        if st: best['step'] = st[-1]
     return best
 
 
@@ -139,6 +144,13 @@ def _texts(c, b, ep):
         fz = '%s → %s（%s%s，%s）；7 日變化在近一年第 %.1f 百分位' % (_fmt(b['v0']), _fmt(b['v']), sg, _fmt(abs(b['val'])), md, b['pct'])
         fe = '%s → %s (%s%s, %s); 7-day change at 1-year percentile %.1f' % (_fmt(b['v0']).replace('−', '-'), _fmt(b['v']).replace('−', '-'), '+' if b['val'] > 0 else '-', _fmt(abs(b['val'])), md, b['pct'])
         rz = '這張圖主數列的 7 天變化落在近一年最大或最小的 2%（每張圖都套的自動偵測）。'; re_ = 'The 7-day change of the chart\'s main series is in the top or bottom 2% of the past year (automatic check run on every chart).'
+    if b.get('step'):
+        t = b['step']; one = t[2] == 'age1'; _, smd = _md(t[0], ep)
+        tz = '%s：整批幣滿%s年' % (zc, '一' if one else '兩'); te = '%s: one batch turning %s' % (ec, 'one year old' if one else 'two')
+        fz += '；其中 %s 一天 %s%s 點，是一年前同一天移動的大批幣%s' % (smd, '+' if t[1] > 0 else '−', _fmt(abs(t[1])), '剛好滿一年' if one else '滿兩年離開')
+        fe += '; %s%s points of it came on %s, when a batch moved a year earlier %s' % ('+' if t[1] > 0 else '-', _fmt(abs(t[1])), _md(t[0], ep)[0], 'turned one year old' if one else 'turned two and left the band')
+        rz = '持有時間分段的線，遇到同一天移動的整批幣跨過年齡分界，會一天跳一階：這是時間到，不是新的買進或賣出，所以不算新的異動。'
+        re_ = 'Holding-age bands jump in a single day when a batch of coins moved on the same day crosses an age boundary: that is time passing, not new buying or selling, so it does not count as a new alert.'
     mz = '這是統計上的極端，本身不代表方向；方向看這張圖的說明和我們的看法。'
     me = 'A statistical extreme, not a direction on its own; see this chart\'s notes and our view for direction.'
     return dict(tz=tz, te=te, fz=fz, fe=fe, mz=mz, me=me, rz=rz, re=re_)
@@ -180,9 +192,13 @@ def apply(chapters, bar, bd, state_path, held=False):
                 npk = b['val'] if peak is None else (max(peak, b['val']) if b['dir'] == 'up' else min(peak, b['val']))
                 act[sid] = [first, round(npk, 6)]
                 days = ddays(first, bd) + 1
-                b.update(c=c, sid=sid, days=days, new=days == 1, renew=renew, on=days > ONGOING and not renew)
+                b.update(c=c, sid=sid, days=days, new=days == 1 and not b.get('step'), renew=renew and not b.get('step'), on=(days > ONGOING and not renew) or bool(b.get('step')))   # 年齡階梯造成的：卡上照樣寫，但算持續中、不亮提示
                 b['rank'] = b['score'] * (1.5 if b['new'] or renew else max(0.35, 0.75 ** (days - 1)))
-                hits.append(b); n_hit += 1
+                n_hit += 1
+                if b.get('step'):   # 年齡階梯造成的：不和同組比，自己的卡上寫明「整批滿一年」，算持續中
+                    t = _texts(c, b, ep); t.update(new=0, d=days, on=1, auto=1); c['sig'] = [t]; n_show += 1; n_on += 1
+                    continue
+                hits.append(b)
             if not hits: continue
             hits.sort(key=lambda q: (q['on'], -q['rank']))
             top = hits[0]; peers = [dict(zh=q['c'].get('zh') or '', en=q['c'].get('en') or '') for q in hits[1:] if not q['on']] if not top['on'] else []
