@@ -782,6 +782,35 @@ def _peaks(ser, D, sep=500, top=6, floor=0):
     return sorted(out)
 
 
+# 2026-12-02（運營長文 session 拆 Bitview 年齡帶時發現，使用者要求轉來）：1–2 年那條偶爾一天跳一階。
+#   2026-11-22 一天 +4.5 點：一年前（2025-11-22）一天移動的大批幣（一個月內那條同一天 +4.4 點）剛好滿一年，30 天升幅的大半是這一階。
+#   幣只能「滿一年」才進到 1–2 年這段，所以單日往上跳一定是整批幣滿一年（age1），是時間到，不等於新的長線買盤（那批幣當初也可能只是交易所或託管整理錢包）。
+#   往下跳：一年前同一天附近有一階往上（至少一半大小）＝同一批幣滿兩年離開（age2），也是時間到；其他往下跳＝整批移動（move），可能是賣出或整理錢包。
+#   看法和強度用「扣掉 age1／age2 階梯」的 30 天變化（rows 第 5 欄是扣掉之後的累計線，只看變化、不看高低）；整批移動不扣。
+CF_STEP, CF_TOL = 1.0, 3   # 一天變化至少 1 個百分點算一階（平常一天中位數 0.04 點）；滿兩年配對容許差幾天
+
+
+def _cf_steps(a, b):
+    """1–2 年那條的單日階梯：[(日期, 變化, 種類, 一年前同批的日期, 那天一個月內那條的單日變化)]"""
+    D = sorted(b); out = []
+    for k in range(1, len(D)):
+        d, v = D[k], b[D[k]] - b[D[k - 1]]
+        if D[k] < '2013-01-01' or abs(v) < CF_STEP or dn(d) - dn(D[k - 1]) > 2: continue   # 2013 起找（滿兩年要配到前一年的階梯），輸出只留 CF_FROM 起
+        if v > 0:
+            cand = [x for x in D if abs(dn(x) - dn(d) + 365) <= CF_TOL and x in a and _prev(a, x) is not None]
+            src = max(cand, key=lambda x: a[x] - _prev(a, x), default=None)
+            out.append((d, round(v, 2), 'age1', src, round(a[src] - _prev(a, src), 2) if src else None))
+        else:
+            up = [s for s in out if s[2] == 'age1' and abs(dn(s[0]) - dn(d) + 365) <= CF_TOL and s[1] >= -v / 2]
+            out.append((d, round(v, 2), 'age2' if up else 'move', up[0][0] if up else None, None))
+    return [x for x in out if x[0] >= CF_FROM]
+
+
+def _prev(ser, d):
+    ks = [x for x in ser if dn(d) - 2 <= dn(x) < dn(d)]
+    return ser[max(ks)] if ks else None
+
+
 def capflow_viz(bv, px, last, step=3):
     a, b = bv.get('cf1m') or {}, bv.get('cf12') or {}
     D = [d for d in sorted(set(a) & set(b)) if CF_FROM <= d <= last]
@@ -789,11 +818,17 @@ def capflow_viz(bv, px, last, step=3):
     P = lambda d: px.get(d, bv['px'].get(d))
     d1 = D[-1]; back = lambda k: max((d for d in D if dn(d) <= dn(d1) - k), default=None)
     d30, d365 = back(30), back(365)
-    rows = thin([[dn(d), round(P(d)) if P(d) else None, round(a[d], 1), round(b[d], 1)] for d in D], step)
+    st = [x for x in _cf_steps(a, {d: v for d, v in b.items() if d <= last}) if x[0] <= last]
+    cum, adj = 0.0, {}
+    sd = {x[0]: x[1] for x in st if x[2] in ('age1', 'age2')}
+    for d in D: cum += sd.get(d, 0.0); adj[d] = b[d] - cum
+    rows = thin([[dn(d), round(P(d)) if P(d) else None, round(a[d], 1), round(b[d], 1), round(adj[d], 2)] for d in D], step)
+    s30 = round(sum(v for d, v, k, *_ in st if k in ('age1', 'age2') and d30 and d30 < d <= d1), 2)
     return dict(date=d1, src='Bitview', price=round(P(d1)), m1=round(a[d1], 1), y12=round(b[d1], 1),
                 m1_30=round(a[d30], 1) if d30 else None, y12_30=round(b[d30], 1) if d30 else None, m1_1y=round(a[d365], 1) if d365 else None, y12_1y=round(b[d365], 1) if d365 else None,
+                steps=[list(x) for x in st], step30=s30, adj30=round(b[d1] - b[d30] - s30, 2) if d30 else None,
                 peaks_m1=[[d, round(a[d], 1)] for d in _peaks(a, D, floor=15)], peaks_y12=[[d, round(b[d], 1)] for d in _peaks(b, D, floor=25)],
-                rows=rows, note='Bitview：1 個月內＝<1h、1h–1d、1d–1w、1w–1m 四段已實現市值合計；1–2 年＝1y–18m、18m–2y；÷ 全體已實現市值；只作讀值')
+                rows=rows, note='Bitview：1 個月內＝<1h、1h–1d、1d–1w、1w–1m 四段已實現市值合計；1–2 年＝1y–18m、18m–2y；÷ 全體已實現市值；rows 第 5 欄＝1–2 年扣掉整批滿一年／滿兩年的階梯（只看變化）；steps＝[日期, 一天變化, age1 滿一年／age2 滿兩年離開／move 整批移動, 一年前同批的日期, 那天一個月內那條的單日變化]；只作讀值')
 
 
 # 2026-11-07 指標擴充（取代 2026-11-05 的四項短期持有者百分位版「短期壓力分數」）：本站自製的一對讀值，只用每日收盤。

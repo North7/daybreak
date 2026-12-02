@@ -387,13 +387,18 @@ def build(L, N, E, dn, X):
         if not has(x): return NA('capflow', '循環資金流：投機和長線', 'Cycle capital flows: speculation vs conviction', '各持有時間的已實現市值佔比（onchain.capflow）', 'realized cap by holding time (onchain.capflow)')
         pk = lambda p, col: dict(d=dn(p[0]), v=p[1], col=col, up=1, zh='%s %.0f%%' % (p[0][:4], p[1]), en='%s %.0f%%' % (p[0][:4], p[1]))
         band = lambda d, col: dict(a=dn(d) - 45, b=dn(d) + 45, col=col, op=.13, zh='頂' if col == 'c5' else '底', en='Top' if col == 'c5' else 'Low')
+        # 2026-12-02：1–2 年那條的單日階梯（stage_viz._cf_steps）。滿一年／滿兩年是時間到，標出來免得讀成買進或賣出；stp 給異動偵測（sig_cards）認
+        stp = [t for t in x.get('steps') or [] if t[2] in ('age1', 'age2')]
+        yv = lambda d: min(x['rows'], key=lambda r: abs(r[0] - dn(d)))[3]
+        sm = lambda t: dict(d=dn(t[0]), v=yv(t[0]), col='c3', up=1 if t[1] > 0 else 0, zh='%s 整批滿%s年 %s' % (t[0][:7].replace('-', '/'), '一' if t[2] == 'age1' else '兩', ('%+.1f' % t[1]).replace('-', '−')), en='%s batch turns %s %+.1f' % (t[0][:7].replace('-', '/'), 'one' if t[2] == 'age1' else 'two', t[1]))
         return dict(k='capflow', zh='循環資金流：投機和長線', en='Cycle capital flows: speculation vs conviction', hz='一到兩年沒動的幣，佔全體已實現市值', he='Coins unmoved for 1–2 years, share of realized cap', f='p1', rng=0, rows=thin(x['rows'], 2), p=1, dom=[0, 70],
           ser=[ser(3, zh='1–2 年沒動（長線）', en='Unmoved 1–2 years (conviction)', col='c3', fill=1, w=2), ser(2, zh='1 個月內換手（投機）', en='Moved within a month (speculation)', col='ac', fill=1, w=2)],
           spans=[band(t[0], 'c5') for t in cy.get('tops') or []] + [band(b[0], 'c4') for b in cy.get('bottoms') or []],
-          marks=[pk(p, 'ac') for p in x.get('peaks_m1') or [] if p[1] >= 30] + [pk(p, 'c3') for p in x.get('peaks_y12') or [] if p[0] != x.get('date') and p[1] >= 40],
+          marks=[pk(p, 'ac') for p in x.get('peaks_m1') or [] if p[1] >= 30] + [pk(p, 'c3') for p in x.get('peaks_y12') or [] if p[0] != x.get('date') and p[1] >= 40] + [sm(t) for t in stp if abs(t[1]) >= 2],
+          stp=[[dn(t[0]), t[1], t[2]] for t in stp],
           leg=[['c5', '週期頂部前後 45 天', '45 days either side of a cycle top', 'box'], ['c4', '熊市底部前後 45 天', '45 days either side of a bear-market bottom', 'box']],
-          dz='把每顆幣用買進成本計價，看各種持有時間佔多少。橘線是最近一個月換手的幣（投機、新錢），過去在週期頂部衝得很高；藍紫線是一到兩年沒動的幣（長線），在熊市底部附近最大。底色是歷次週期頂部和底部的前後 45 天。',
-          de='Each coin is valued at its purchase cost, then split by holding time. The orange line is coins that changed hands in the last month (speculation, new money), which spiked at past cycle tops; the violet line is coins unmoved for one to two years (conviction), which peaks near bear-market bottoms. Shading marks 45 days either side of past cycle tops and bottoms.')
+          dz='把每顆幣用買進成本計價，看各種持有時間佔多少。橘線是最近一個月換手的幣（投機、新錢），過去在週期頂部衝得很高；藍紫線是一到兩年沒動的幣（長線），在熊市底部附近最大。底色是歷次週期頂部和底部的前後 45 天。藍紫線偶爾一天跳一階：一年前同一天移動的大批幣剛好滿一年（往上），或滿兩年離開（往下），那是時間到，不是買進或賣出，圖上有標。',
+          de='Each coin is valued at its purchase cost, then split by holding time. The orange line is coins that changed hands in the last month (speculation, new money), which spiked at past cycle tops; the violet line is coins unmoved for one to two years (conviction), which peaks near bear-market bottoms. Shading marks 45 days either side of past cycle tops and bottoms. The violet line sometimes jumps in a single day: a large batch moved on the same day a year earlier turning one year old (up) or two (down). That is time passing, not buying or selling, and it is labelled.')
 
     def c_grad():   # 顏色：drawGr（30 日 s2→ac 細線、120 日 s4→c5 粗線；頂背離 warn→c5、底背離 s3→c4，虛線連兩個擺動點）；+1.5 的警示取自 grSay 的門檻
         x = o.get('grad')

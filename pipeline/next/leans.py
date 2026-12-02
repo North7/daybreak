@@ -75,10 +75,22 @@ def dmd(L):
     if not d['spot_pos'] and not d['perp_pos']: return V('down', '兩邊都沒有新買盤', 'No new buying on either side', '現貨和永續的需求都在減。', 'Spot and perpetual demand are both shrinking.', '現貨需求轉正', 'Spot demand turning positive')
     if d['spot_pos'] and d['perp_pos']: return V('up', '兩邊都在買', 'Both sides are buying', '現貨和永續的需求都在增。', 'Spot and perpetual demand are both growing.', '現貨需求轉負', 'Spot demand turning negative')
     return V('neu', '一邊買一邊賣', 'Split demand', '現貨和永續一增一減，看現貨那邊為主。', 'One side is buying and the other selling; spot matters more.')
+def _cfstep(c, days=30):   # 2026-12-02：最近一階「整批滿一年」（stage_viz._cf_steps）；30 天內才算
+    import datetime as dt
+    d1 = dt.date.fromisoformat(c['date'])
+    st = [x for x in c.get('steps') or [] if x[2] == 'age1' and 0 <= (d1 - dt.date.fromisoformat(x[0])).days < days]
+    return st[-1] if st else None
 def capflow(L):
-    c = O(L)['capflow']
+    c = O(L)['capflow']; a30 = c.get('adj30'); s30 = c.get('step30') or 0; st = _cfstep(c)
+    rise = a30 > 0 if a30 is not None else c['y12'] > c['y12_30']
     if c['m1'] >= 25: return V('down', '投機升溫', 'Speculation is heating up', '一個月內換手的比重偏高，週期頂部附近常見。', 'A high share turned over within a month, as near past tops.', '短期換手比重回落', 'The short-term share easing')
-    if c['y12'] > c['y12_30']: return V('up', '長線比重在升', 'The long-term share is rising', '沒有投機狂熱，放 1–2 年的幣在增加；有一部分只是時間到了一年。', 'No speculative frenzy and more coins sitting 1–2 years; partly just coins passing the one-year mark.', '短期換手比重衝高', 'A jump in short-term turnover')
+    if st and s30 >= 1:
+        dz, de = '%d/%d' % (int(st[0][5:7]), int(st[0][8:10])), '%s %d' % ('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(st[0][5:7]) - 1], int(st[0][8:10]))
+        if rise: return V('up', '長線比重在升', 'The long-term share is rising', '沒有投機狂熱，放 1–2 年的幣在增加；30 天升的 %.1f 點裡有 %.1f 點是 %s 一天整批幣滿一年，扣掉之後還升 %.1f 點。' % (c['y12'] - c['y12_30'], s30, dz, a30),
+                          'No speculative frenzy and more coins sitting 1–2 years; %.1f of the %.1f-point 30-day rise came from one batch passing the one-year mark on %s, leaving %.1f points.' % (s30, c['y12'] - c['y12_30'], de, a30), '短期換手比重衝高', 'A jump in short-term turnover')
+        return V('neu', '升幅來自整批滿一年', 'The rise is one batch aging', '1–2 年的比重 30 天升了 %.1f 點，但都來自 %s 一天整批幣滿一年（一年前同一天移動的幣），扣掉之後沒有增加，不等於新的長線買盤。' % (c['y12'] - c['y12_30'], dz),
+                 'The 1–2-year share rose %.1f points in 30 days, all from one batch passing the one-year mark on %s (coins moved on the same day a year earlier); without it there is no rise, so this is not new long-term buying.' % (c['y12'] - c['y12_30'], de), '扣掉階梯後 30 天轉為增加', 'A 30-day rise net of the step')
+    if rise: return V('up', '長線比重在升', 'The long-term share is rising', '沒有投機狂熱，放 1–2 年的幣在增加；有一部分只是時間到了一年。', 'No speculative frenzy and more coins sitting 1–2 years; partly just coins passing the one-year mark.', '短期換手比重衝高', 'A jump in short-term turnover')
     return V('neu', '結構穩定', 'A steady mix', '短期和長線的比重都沒有明顯變化。', 'Neither the short- nor long-term share is moving much.')
 def grad(L):
     g = O(L)['grad']; z = g['z120']; b = g['back120']

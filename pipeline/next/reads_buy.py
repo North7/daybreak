@@ -116,11 +116,31 @@ def dmd(L):
 
 def capflow(L):
     c = L['onchain']['capflow']; p1, py = c['peaks_m1'], c['peaks_y12']
-    return ('一個月內換手 %s、1–2 年沒動 %s：沒有投機狂熱，長線比重在升。' % (pu(c['m1']), pu(c['y12'])) if c['m1'] < 25 else '一個月內換手 %s，投機在升溫。' % pu(c['m1'])), \
-           ('Coins turned over within a month are %s and those unmoved for 1–2 years %s: no speculative frenzy, and the long-term share is rising.' % (pu(c['m1']), pu(c['y12'])) if c['m1'] < 25 else 'Coins turned over within a month are %s: speculation is heating up.' % pu(c['m1'])), [
+    a30, s30 = c.get('adj30'), c.get('step30') or 0
+    d1 = dt.date.fromisoformat(c['date'])
+    age = lambda x: (d1 - dt.date.fromisoformat(x[0])).days
+    st = next((x for x in reversed(c.get('steps') or []) if x[2] == 'age1' and age(x) < 365 and x[1] >= 2), None)   # 2026-12-02：一年內最近一階「整批滿一年」（2 點以上）
+    rise = a30 > 0 if a30 is not None else c['y12'] > c['y12_30']
+    if c['m1'] >= 25: sz, se = '一個月內換手 %s，投機在升溫。' % pu(c['m1']), 'Coins turned over within a month are %s: speculation is heating up.' % pu(c['m1'])
+    elif s30 >= 1 and st and age(st) < 30:
+        ch = c['y12'] - c['y12_30']
+        sz = '一個月內換手 %s、1–2 年沒動 %s。30 天升的 %.1f 點裡，%.1f 點是 %s 一天整批幣滿一年，不等於新的長線買盤；扣掉之後%s。' % (pu(c['m1']), pu(c['y12']), ch, s30, md(st[0]), '還升 %.1f 點' % a30 if rise else '沒有增加')
+        se = 'Coins turned over within a month are %s and those unmoved for 1–2 years %s. Of the %.1f-point 30-day rise, %.1f came from one batch passing the one-year mark on %s, not new long-term buying; %s.' % (pu(c['m1']), pu(c['y12']), ch, s30, mde(st[0]), 'net of it the share still rose %.1f points' % a30 if rise else 'net of it there is no rise')
+    else:
+        sz = '一個月內換手 %s、1–2 年沒動 %s：沒有投機狂熱，%s。' % (pu(c['m1']), pu(c['y12']), '長線比重在升' if rise else '長線比重沒有增加')
+        se = 'Coins turned over within a month are %s and those unmoved for 1–2 years %s: no speculative frenzy, and the long-term share is %s.' % (pu(c['m1']), pu(c['y12']), 'rising' if rise else 'not rising')
+    items = [
         it('1 個月內換手', 'Turned over in a month', pu(c['m1']), pu(c['m1']), 'neu', '一年前 %s；週期頂部會衝高（%s %s、%s %s）。' % (pu(c['m1_1y']), ym(p1[1][0]), pu(p1[1][1]), ym(p1[3][0]), pu(p1[3][1])), '%s a year ago; it spikes near cycle tops (%s at %s, %s at %s).' % (pu(c['m1_1y']), pu(p1[1][1]), yme(p1[1][0]), pu(p1[3][1]), yme(p1[3][0]))),
-        it('1–2 年沒動', 'Unmoved 1–2 years', pu(c['y12']), pu(c['y12']), 'up' if c['y12'] > c['y12_30'] else 'neu', '一年前 %s、30 天前 %s；熊底附近最大（%s %s），多半是放滿一年的幣。' % (pu(c['y12_1y']), pu(c['y12_30']), ym(py[-2][0]), pu(py[-2][1])),
+        it('1–2 年沒動', 'Unmoved 1–2 years', pu(c['y12']), pu(c['y12']), 'up' if rise else 'neu', '一年前 %s、30 天前 %s；熊底附近最大（%s %s），多半是放滿一年的幣。' % (pu(c['y12_1y']), pu(c['y12_30']), ym(py[-2][0]), pu(py[-2][1])),
            '%s a year ago and %s thirty days ago; it peaks near bear-market bottoms (%s at %s). Mostly coins passing the one-year mark, so partly just time.' % (pu(c['y12_1y']), pu(c['y12_30']), pu(py[-2][1]), yme(py[-2][0])))]
+    if st:
+        y2 = dt.date.fromisoformat(st[0]).replace(year=int(st[0][:4]) + 1).isoformat()[:7]
+        src = ('一年前 %s 一天移動的大批幣（一個月內那條當天 +%.1f 點）' % (ymd(st[3]), st[4])) if st[3] and st[4] else '一年前同一天移動的大批幣'
+        srce = ('a large batch moved on %s (the one-month line jumped %.1f points that day)' % (ymde(st[3]), st[4])) if st[3] and st[4] else 'a large batch moved on the same day a year earlier'
+        items.append(it('整批滿一年', 'One batch aging', '+%.1f 點' % st[1], '+%.1f pts' % st[1], 'neu',
+           '%s 一天：%s剛好滿一年。這是時間到，不是買進；那批幣當初也可能只是交易所或託管整理錢包。%s 這批滿兩年，線會掉一階，那是變老，不是賣出。' % (md(st[0]), src, y2.replace('-', '/')),
+           'On %s %s passed the one-year mark. That is time passing, not buying, and the original move may have been an exchange or custodian reshuffling wallets. When it turns two in %s the line will drop a step: aging, not selling.' % (mde(st[0]), srce, yme(y2 + '-01'))))
+    return sz, se, items
 
 def grad(L):
     g = L['onchain']['grad']; b = g['back120']; z1, z3 = g['z120'], g['z30']
