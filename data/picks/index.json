@@ -1,16 +1,16 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "captions": true,
  "picks": [
   {
-   "id": "cycle/tmh",
-   "chart": "data/picks/cycle-tmh.png",
-   "chart_en": "data/picks/cycle-tmh-en.png",
+   "id": "flows/stkrel",
+   "chart": "data/picks/flows-stkrel.png",
+   "chart_en": "data/picks/flows-stkrel-en.png",
    "name": {
-    "zh": "Tidemark 歷史：頂部與底部訊號",
-    "en": "Tidemark history: top and bottom signals"
+    "zh": "BTC 對美股",
+    "en": "BTC vs US stocks"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=tmh"
+   "link": "https://daybreak.aronlab.dev/app/?k=stk"
   }
  ]
 }
