@@ -10,6 +10,7 @@ import json, os, re, sys, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CJK = re.compile(r'[一-鿿]')
 HEAD_ZH, HEAD_EN, SUM_ZH, SUM_EN = 60, 150, 180, 480   # 頭條與摘要的字數上限（字元）
+DETAIL_MIN = 300   # 2026-12-02 X 日報詳細解讀最少字數（不含空白）
 SUM_LAB_ZH = ((r'短線[^：，。、]{1,8}：', '短線偏X：'), (r'長線[^：，。、]{1,8}：', '長線偏X：'), (r'轉折點：', '轉折點：'))   # 2026-12-02 日報三層
 SUM_LAB_EN = (r'^\s*Short[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Long[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Turning point:')
 BOILER = ('只作讀值', '不改變', '不是框架條件', '不碰')   # 制式提醒句；news[].read 本來就要寫影不影響週期，不算在內
@@ -293,7 +294,11 @@ if __name__ == '__main__':
             pos = lambda t: sq(z).find(sq(t)) if t else -1
             iS, iC, iF = pos(n.get('summary')), pos('今天的變化：'), pos('・市場階段')
             if iS < 0: bad.append('x_post.json 要接上當期 summary 全文（一字不改，只在句號後換行），見 CLAUDE_DAILY.md「日報三層」')
-            if iC < 0: bad.append('x_post.json 少了「今天的變化：」那一段（第三層細節），見 CLAUDE_DAILY.md「日報三層」')
+            if iC < 0: bad.append('x_post.json 少了「今天的變化：」開頭的詳細解讀（第三層），見 CLAUDE_DAILY.md「日報三層」')
+            det = z[z.find('今天的變化：'):z.find('・市場階段')] if iC >= 0 and iF > iC else ''
+            # 2026-12-02 使用者：「文章內需要儘量詳細一點，圖片和第一句話已經可以看到概括了，內容就要詳細一點」
+            if iC >= 0 and (len(sq(det)) < DETAIL_MIN or len([x for x in det.split('\n') if x.strip()]) < 3):
+                bad.append(f'x_post.json 的詳細解讀只有 {len(sq(det))} 字、{len([x for x in det.split(chr(10)) if x.strip()])} 段，要至少 3 段、{DETAIL_MIN} 字：把頭條那件事完整拆開，再寫 2–3 件 findings／changes，最後「對拿現貨的人來說」，見 CLAUDE_DAILY.md「詳細解讀怎麼寫」')
             if iF < 0 or '・ETF' not in z: bad.append('x_post.json 少了「・市場階段」「・ETF」兩行（照抄 brief 的 post_facts.zh），見 CLAUDE_DAILY.md「日報三層」')
             if min(iS, iC, iF) >= 0 and not iS < iC < iF: bad.append('x_post.json 的順序要是：頭條 → 摘要三句 → 今天的變化 → 市場階段、ETF 兩行 → 連結')
             try:
@@ -301,10 +306,10 @@ if __name__ == '__main__':
                 for want in _pf.facts(L, 'zh')[:1]:
                     if want not in z: bad.append(f'x_post.json 的市場階段那行要照抄 brief 的 post_facts：「{want}」')
             except Exception: pass
-            hd = z[z.find('今天的變化：'):].split('\n\n')[0] if iC >= 0 else ''   # 2026-11-20 句型規則（運營去 AI 味第五輪）改套在「今天的變化」那段
+            hd = det   # 2026-11-20 句型規則（運營去 AI 味第五輪）套在整段詳細解讀
             for why, rx in (('用了「問句？＋秒答」', r'？'), ('用了「不是 A，是 B」', r'不是[^，。\n]{1,24}[，,]\s?(而)?是'),
                             ('有直譯腔', r'比較高|比較低|讀不出|以上是讀數'), ('寫了讀者心聲鋪墊', r'最想知道|最關心的是|你可能(會)?(想|問)')):
-                if re.search(rx, hd): bad.append(f'x_post.json「今天的變化」那段{why}，見 CLAUDE_DAILY.md 第 9 步')
+                if re.search(rx, hd): bad.append(f'x_post.json 的詳細解讀{why}，見 CLAUDE_DAILY.md 第 9 步')
     except Exception as e: bad.append(f'x_post.json 讀不到：{e}')
     for f, keys in (('x_post.json', ('zh',)), ('picks.json', None)):   # 2026-11-17 早報貼文、推薦圖文也是對外的
         try: d = json.load(open(D(f)))
