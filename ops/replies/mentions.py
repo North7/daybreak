@@ -141,6 +141,13 @@ def main():
         done = {str(i.get('id')) for i in json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('items', [])}
     except Exception:
         done = set()
+    # 2026-12-03：過了午夜新一天開檔後，前一天按讚（status: skip）的感謝留言又被列回來；前一天的 id 也算處理過
+    try:
+        import subprocess
+        day0 = json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('date', '')
+        rev = subprocess.run(['git', '-C', ROOT, 'rev-list', '-1', f'--before={day0} 00:00', 'HEAD', '--', 'data/replies.json'], capture_output=True, text=True).stdout.strip()
+        if rev: done |= {str(i.get('id')) for i in json.loads(subprocess.run(['git', '-C', ROOT, 'show', f'{rev}:data/replies.json'], capture_output=True, text=True).stdout).get('items', [])}
+    except Exception as e: print('讀前一天的 replies.json 失敗', e, file=sys.stderr)
 
     out, gaps = [], []
     # 2026-11-29（Gemini 跑一輪 8 分鐘，大部分花在逐則打 conversation）：留言數是 0、發出超過 1 小時的貼文不打 conversation；
