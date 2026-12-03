@@ -28,6 +28,7 @@ SP = {
     'etf': ('L', lambda L, X: [(_dn(e['d']), e['musd']) for e in L['flows']['etf'] if not e.get('partial')], ('sum', 5)),
     'etf20': (None, 1, 'lvl'),
     'cot': (None, 3, ('chg', 28)),
+    'etfb': (0, 5, 'lvl'),   # 「每週」檢視第 5 欄＝扣掉基差後的 4 週合計（2026-12-03）
     'pr-us': (1, 3, 'lvl'), 'pr-neg': ('ref', 'pr-us'),
     'pr-perp': (None, 1, 'lvl'),
     'kp': (None, 3, 'lvl'),

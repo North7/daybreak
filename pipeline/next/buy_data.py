@@ -75,6 +75,62 @@ def build(L, N, E, dn, X):
           dz='CME 比特幣期貨每週的淨部位（多單減空單，換算成顆）。槓桿基金的空單多半是買現貨或 ETF、放空期貨的套利，淨空變大不等於看空；資產管理機構較少做套利，淨多比較接近真的看多。持倉是週二的、週五才公布。',
           de='Weekly net positions in CME bitcoin futures (longs minus shorts, in BTC). Much of the leveraged-fund short is arbitrage (long spot or ETFs, short futures), so a bigger net short is not a bearish bet; asset managers do less arbitrage, so their net long is closer to a real bullish position. Positions are as of Tuesday and published on Friday.')
 
+    def c_etfb():   # 2026-12-03 使用者：「產品能不能加一個排除基差交易平倉後的對價格有影響的賣壓圖」（etf_basis.py）。顏色：原始流量 k2 淡灰柱；扣掉後正綠負紅（照 c_etf）；累計：扣掉後 ac、原始 k2 細線
+        import etf_basis as EB
+        from say_data import own
+        W = EB.weeks(L)
+        if not W: return NA('etfb', 'ETF 流量扣掉基差交易', 'ETF flows net of the basis trade', 'ETF 每週流量或 CME 持倉（flows.etfcost.wk、flows.cot）', 'weekly ETF flows or CME positions (flows.etfcost.wk, flows.cot)')
+        S = EB.summary(W); Kw = [w for w in W if w['adj'] is not None]; a4 = {}
+        for i in range(3, len(Kw)): a4[Kw[i]['d']] = sum(Kw[j]['adj'] for j in range(i - 3, i + 1))
+        rows = []; cf = ca = 0
+        for w in W:
+            cf += w['fl']; ca = None if w['adj'] is None or ca is None else ca + w['adj']
+            rows.append([w['d'], w['fl'], w['adj'], w['bs'], EB.DIM if w['adj'] is not None else EB.DIMP, R(a4.get(w['d']), 0), cf, ca])
+        lw = S['last']; ld = day(lw['d']); lds = ld.isoformat(); wd0 = (ld - dt.timedelta(days=6)).isoformat()
+        wan_ = lambda v, s=True: (('+' if v > 0 else '−' if v < 0 else '') if s else '') + ((('%.1f' % (abs(v) / 1e4)).rstrip('0').rstrip('.') + ' 萬顆') if abs(v) >= 1e4 else format(int(round(abs(v))), ',') + ' 顆')
+        kb_ = lambda v, s=True: (('+' if v > 0 else '−' if v < 0 else '') if s else '') + ((('%.1f' % (abs(v) / 1e3)).rstrip('0').rstrip('.') + 'K BTC') if abs(v) >= 1e4 else format(int(round(abs(v))), ',') + ' BTC')
+        mde_ = lambda s: dt.date.fromisoformat(s).strftime('%b ') + str(int(s[8:10]))
+        pend = S['pend']; pz = pe = ''
+        if pend:
+            p0 = day(pend[0]['d'] - 6).isoformat(); p1 = day(pend[-1]['d']).isoformat(); fri = day(pend[0]['d'] + 3).isoformat()
+            pz = '%s–%s ETF 又%s %s，這週的 CME 持倉 %s 才公布，還沒扣。' % (md(p0), md(p1), '流出' if S['pend_fl'] < 0 else '流入', wan_(abs(S['pend_fl']), False), md(fri))
+            pe = 'ETFs saw a further %s of %s from %s to %s; that week\'s CME positions come out on %s, so it is not netted yet.' % ('outflow' if S['pend_fl'] < 0 else 'inflow', kb_(abs(S['pend_fl']), False), mde_(p0), mde_(p1), mde_(fri))
+        off4 = sum(w['bs'] for w in S['four'] if w['fl'] < 0); out4 = sum(w['fl'] for w in S['four'] if w['fl'] < 0)
+        shr = lambda a, b: round(100 * a / -b) if b else 0
+        rkz = ('2024 年上市以來最大的 4 週淨流出' if S['worst4'] else '2024 年以來 %d 個 4 週裡排第 %d 低' % (S['n4'], S['rk4'])) if S['cur4'] < 0 else '2024 年以來第 %d 百分位' % round(S['pct4'])
+        rke = ('the largest four-week net outflow since the 2024 launch' if S['worst4'] else 'the %s lowest of %d four-week spans since 2024' % (('%d' % S['rk4']) + ('st' if S['rk4'] % 10 == 1 and S['rk4'] != 11 else 'nd' if S['rk4'] % 10 == 2 and S['rk4'] != 12 else 'rd' if S['rk4'] % 10 == 3 and S['rk4'] != 13 else 'th'), S['n4'])) if S['cur4'] < 0 else 'the %d percentile since 2024' % round(S['pct4'])
+        tone = 'down' if S['cur4'] < 0 else 'up'
+        it1 = ('最近一週', 'Latest week', wan_(lw['adj']), kb_(lw['adj']), 'down' if lw['adj'] < 0 else 'up',
+               '%s–%s ETF %s，同週槓桿基金%s期貨 %s，扣掉後 %s。' % (md(wd0), md(lds), wan_(lw['fl']), '買回' if lw['lev'] > 0 else '加空', wan_(abs(lw['lev']), False), wan_(lw['adj'])),
+               'ETFs %s from %s to %s; leveraged funds %s %s of futures that week, leaving %s.' % (kb_(lw['fl']), mde_(wd0), mde_(lds), 'bought back' if lw['lev'] > 0 else 'added shorts on', kb_(abs(lw['lev']), False), kb_(lw['adj'])))
+        it2 = ('近 4 週合計', 'Last 4 weeks', wan_(S['cur4']), kb_(S['cur4']), tone,
+               '原始 %s，扣掉基差 %s；%s。' % (wan_(S['raw4']), wan_(S['cur4'] - S['raw4']), rkz) + (('流出裡約 %d%% 有同週的期貨回補。' % shr(off4, out4)) if out4 else ''),
+               'Raw %s, basis %s; %s.' % (kb_(S['raw4']), kb_(S['cur4'] - S['raw4']), rke) + ((' About %d%% of the outflow was matched by futures buybacks the same week.' % shr(off4, out4)) if out4 else ''))
+        it3 = ('待 COT', 'Awaiting COT', wan_(S['pend_fl']), kb_(S['pend_fl']), 'neu', pz, pe) if pend else \
+              ('2024 年以來', 'Since 2024', '%d%%' % shr(S['out'] - S['out_adj'], S['out']), '%d%%' % shr(S['out'] - S['out_adj'], S['out']), 'neu',
+               '流出週合計 %s，其中約這個比例有同週的期貨回補；扣掉後 %s。' % (wan_(S['out']), wan_(S['out_adj'])), 'Outflow weeks total %s, about this share matched by futures buybacks the same week; %s net of them.' % (kb_(S['out']), kb_(S['out_adj'])))
+        sz = '扣掉基差交易平倉後，近 4 週 ETF 還是%s %s，%s。' % ('淨賣' if S['cur4'] < 0 else '淨買', wan_(abs(S['cur4']), False), '同期期貨回補很少' if out4 and shr(off4, out4) < 30 else '有一部分是基差平倉') if S['cur4'] < 0 else '扣掉基差交易之後，近 4 週 ETF 淨買 %s。' % wan_(S['cur4'], False)
+        se = ('Net of basis-trade unwinds, ETFs still sold %s over four weeks, %s.' % (kb_(abs(S['cur4']), False), 'with few futures buybacks alongside' if out4 and shr(off4, out4) < 30 else 'part of it basis unwinds')) if S['cur4'] < 0 else 'Net of the basis trade, ETFs bought %s over four weeks.' % kb_(S['cur4'], False)
+        mk = [dict(d=lw['d'], v=lw['adj'], col='dn' if lw['adj'] < 0 else 'up', up=0 if lw['adj'] < 0 else 1, zh='扣掉基差 %s（原始 %s）' % (wan_(lw['adj']), wan_(lw['fl'])), en='Net of basis %s (raw %s)' % (kb_(lw['adj']), kb_(lw['fl'])))]
+        if pend: mk.append(dict(d=pend[-1]['d'], v=pend[-1]['fl'], col='k2', up=0 if pend[-1]['fl'] < 0 else 1, zh='待 COT（%s 公布）' % md(day(pend[0]['d'] + 3).isoformat()), en='Awaiting COT (%s)' % mde_(day(pend[0]['d'] + 3).isoformat())))
+        wkm = dict(mz='每週', me='Weekly', hz='扣掉基差後（%s 那週）' % md(lds), he='Net of basis (week to %s)' % mde_(lds), f='sbtc', rows=rows, hero=1, rng=365,
+          ser=[ser(1, zh='ETF 淨流量（原始）', en='ETF net flow (raw)', t='bar', col='k2', dim=4), ser(2, zh='扣掉基差交易後', en='Net of the basis trade', t='bar'), ser(3, hide=1, zh='扣掉的基差', en='Basis netted out', f='sbtc')],
+          refs=[dict(v=0, col='k2', solid=1)], marks=mk,
+          leg=[['k2', '淡灰：ETF 原始淨流量；深灰：還沒有 COT、還沒扣的週', 'Light grey: raw ETF net flow; darker grey: weeks without COT yet, not netted', 'box']])
+        cum = dict(mz='累計', me='Cumulative', hz='2024 年以來累計，扣掉基差後', he='Cumulative since 2024, net of basis', f='btc0', rows=rows, hero=0, rng=0,
+          ser=[ser(7, zh='扣掉基差交易後', en='Net of the basis trade', col='ac', w=2), ser(6, zh='ETF 原始淨流量', en='ETF net flow (raw)', col='k2', w=1.2)],
+          refs=[dict(v=0, col='k2', solid=1)])
+        return dict(k='etfb', zh='ETF 流量扣掉基差交易', en='ETF flows net of the basis trade', src='CoinMarketCap · CFTC · {d}', modes=[wkm, cum],
+          say=own([it1, it2, it3], sz, se),
+          dz=('這是什麼：很多 ETF 的買家是在做「基差交易」：買現貨 ETF，同時在 CME 放空一樣多的期貨，賺期貨比現貨貴的那段價差（年化幾個百分點），不賭漲跌。這種部位平倉時是賣 ETF、同時買回期貨，兩邊一起拆，對價格的影響小。'
+              '這張圖每週（週三到週二，對齊 CFTC 週二的持倉）拿 ETF 淨流量（含 GBTC，每天淨流量 ÷ 當天收盤換成顆數），扣掉同一週 CME 槓桿基金淨空單的減少（買回期貨），最多扣到流出量為止；剩下的才算真的壓價格的賣。流入週反過來，扣掉同週新加的空單。'
+              '怎麼看：彩色柱子是扣掉後的每週流量，淡灰是原始流量，兩者差距就是基差交易。2024 年以來兩者每週的相關是 %.2f（ETF 流入的週，槓桿基金多半加空），基差交易確實很大一塊。「累計」檢視看 2024 年以來扣掉前後各累積多少。'
+              '要保留的地方：槓桿基金的空單不全是基差，直接看空的人回補也會被當成基差扣掉，所以扣掉後的賣壓可能偏小；基差交易也可以用其他期貨或交易所做。COT 每週二的持倉、週五才公布，最新一週先畫原始流量（深灰）。ETF 流量和同期價格高度同步，對之後幾週的漲跌沒有明顯的預測力；只作讀值。') % S['corr'],
+          de=('What it is: many ETF buyers run a basis trade: long spot ETFs and short the same amount of CME futures, earning the futures premium (a few percent a year) without betting on direction. Unwinding it means selling the ETF and buying back the futures together, which moves price little. '
+              'Each week (Wednesday to Tuesday, matching CFTC Tuesday positions) this chart takes the ETF net flow (including GBTC; each day\'s flow divided by that day\'s close) and nets out the drop in CME leveraged funds\' net short that week (futures bought back), up to the size of the outflow; what is left is the selling that presses on price. Inflow weeks are netted the other way, against new shorts. '
+              'How to read it: coloured bars are the netted weekly flow, light grey the raw flow; the gap between them is the basis trade. Since 2024 the weekly correlation between the two is %.2f (leveraged funds tend to add shorts in ETF inflow weeks), so the basis trade is a big share. The Cumulative view shows how much has built up since 2024 with and without it. '
+              'Caveats: not every leveraged-fund short is a basis trade; short covering by outright bears is netted too, so the selling left over may be understated; basis trades can also run on other venues. COT positions are as of Tuesday and published Friday, so the latest week is shown raw (darker grey). ETF flows move with price in the same week and have shown little power to predict the next few weeks; a reading only.') % S['corr'])
+
     # ════ 2. 各地買盤 ════
     p3 = f.get('premium3') or {}
 
@@ -858,7 +914,7 @@ def build(L, N, E, dn, X):
         return dict(zh=zh, en=en, sz=sz, se=se, charts=charts)
 
     return [
-        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_cot()]),
+        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_cot(), c_etfb()]),
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
         grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',

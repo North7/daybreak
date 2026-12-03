@@ -28,6 +28,15 @@ def cot(L):
     if d <= -5000: return V('down', '機構在減多', 'Asset managers are cutting', '資產管理機構 4 週淨多減少：真正看多的那一方在退。槓桿基金的空單多半是基差交易，不算看空。', 'Asset managers cut net longs over four weeks: the directional buyers are retreating. Leveraged-fund shorts are mostly basis trades, not bets.', '資產管理機構重新加多', 'Asset managers adding again')
     if d >= 5000: return V('up', '機構在加多', 'Asset managers are adding', '資產管理機構 4 週淨多增加。槓桿基金的空單多半是基差交易，不算看空。', 'Asset managers added net longs over four weeks. Leveraged-fund shorts are mostly basis trades, not bets.', '資產管理機構轉為減多', 'Asset managers cutting')
     return V('neu', '部位沒有明顯變化', 'Positions are steady', '資產管理機構 4 週淨多變化不大；槓桿基金的空單多半是基差交易。', 'Asset managers\' net long barely moved over four weeks; leveraged-fund shorts are mostly basis trades.')
+def etfb(L):   # 2026-12-03 扣掉基差交易後的 4 週合計；和同期價格同步、預測力弱，只說現在誰在賣
+    import etf_basis as EB
+    W = EB.weeks(L)
+    if not W: return V('neu', '資料不足', 'Not enough data', 'ETF 每週流量或 CME 持倉沒有取得。', 'Weekly ETF flows or CME positions are missing.')
+    S = EB.summary(W); v = S['cur4']; k = lambda x: (('%.1f' % (abs(x) / 1e4)).rstrip('0').rstrip('.') + ' 萬顆') if abs(x) >= 1e4 else format(int(round(abs(x))), ',') + ' 顆'
+    ke = lambda x: (('%.1f' % (abs(x) / 1e3)).rstrip('0').rstrip('.') + 'K BTC') if abs(x) >= 1e4 else format(int(round(abs(x))), ',') + ' BTC'
+    if v < 0 and S['pct4'] <= 30: return V('down', '扣掉基差還在賣', 'Real selling after the basis trade', '近 4 週扣掉基差交易平倉後，ETF 還淨賣 %s，是真的壓在價格上的賣。' % k(v), 'Net of basis-trade unwinds, ETFs still sold %s over four weeks: selling that does press on price.' % ke(v), '扣掉後轉成淨買', 'A turn to net buying after netting')
+    if v > 0 and S['pct4'] >= 70: return V('up', '扣掉基差還在買', 'Real buying after the basis trade', '近 4 週扣掉新開的基差交易後，ETF 還淨買 %s。' % k(v), 'Net of new basis trades, ETFs still bought %s over four weeks.' % ke(v), '扣掉後轉成淨賣', 'A turn to net selling after netting')
+    return V('neu', '扣掉基差後不大', 'Small once netted', '近 4 週扣掉基差交易後只剩 %s%s，方向不明顯。' % ('−' if v < 0 else '+', k(v)), 'Only %s%s over four weeks once the basis trade is netted: no clear direction.' % ('−' if v < 0 else '+', ke(v)))
 def pr_us(L):
     p = F(L)['cb_premium']; lo, hi = p['band']
     if p['avg7'] < lo: return V('down', '美國買盤偏弱', 'US buying is weak', '扣掉 USDT 後，Coinbase 價格 7 日平均低於海外：美國現貨這一側在賣。', 'Net of USDT, Coinbase trades below offshore on a 7-day average: US spot is selling.', '價差回到正常帶以上', 'The gap back inside its normal band')
