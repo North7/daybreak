@@ -1,16 +1,16 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "captions": true,
  "picks": [
   {
-   "id": "flows/stkrel",
-   "chart": "data/picks/flows-stkrel.png",
-   "chart_en": "data/picks/flows-stkrel-en.png",
+   "id": "cycle/rup",
+   "chart": "data/picks/cycle-rup.png",
+   "chart_en": "data/picks/cycle-rup-en.png",
    "name": {
-    "zh": "BTC 對美股",
-    "en": "BTC vs US stocks"
+    "zh": "相對未實現獲利：地板",
+    "en": "Relative unrealized profit: the floor"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=stk"
+   "link": "https://daybreak.aronlab.dev/app/?k=rup"
   }
  ]
 }
