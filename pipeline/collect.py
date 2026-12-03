@@ -40,6 +40,12 @@ key = [x for x in k['result'] if x != 'last'][0]
 bars = [dict(d=ymd(int(r[0])), o=float(r[1]), h=float(r[2]), l=float(r[3]), c=float(r[4]), vw=float(r[5]), v=float(r[6]), n=int(r[7])) for r in k['result'][key]]
 bars = [b for b in bars if b['d'] <= LAST]
 assert bars[-1]['d'] == LAST, f'Kraken 最後一根是 {bars[-1]["d"]}，不是 {LAST}（剛收的日線未出，不可退回前一天）'
+# 2026-12-03 使用者「照建議改」：這一輪的低點＝最後一個頂部之後的最低收盤，收盤創新低就改寫 model.json（後面所有讀 model.json 的圖都用新的）
+try:
+    import cycle_low, os
+    _clc, _clw = cycle_low.refresh(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json'), [(b_['d'], b_['c']) for b_ in bars])
+    print('cycle_low', _clw)
+except Exception as e: errors.append(f'cycle_low: {e}')
 C = [b['c'] for b in bars]; H = [b['h'] for b in bars]; L = [b['l'] for b in bars]; n = len(C); c = C[-1]; p = bars[-2]
 sma = lambda w, e=n: sum(C[e - w:e]) / w
 def _dchg(ser, d_, k_, v_):   # 2026-10-07 a9：以日期回推 k 天；該日缺值回傳 None，不以列位置代替
@@ -1326,14 +1332,16 @@ try:
     _a, _b = _fit[-1]; _fair = lambda D: 10 ** (_a + _b * math.log10((D - _G).days))
     _idx = {d_: k_ for k_, (d_, _) in enumerate(_pl)}
     _tops = [(d_, round(_ratio[_idx[d_]], 2)) for d_ in ('2013-12-04', '2017-12-16', '2021-11-08', '2025-10-06') if d_ in _idx]
-    _bots = [(d_, round(_ratio[_idx[d_]], 2)) for d_ in ('2015-01-14', '2018-12-15', '2022-11-21', '2026-06-30') if d_ in _idx]
+    _mdl = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))   # 2026-12-03 底部改讀 model.json（這一輪的低點會跟著最低收盤移動）
+    _bots = [(d_, round(_ratio[_idx[d_]], 2)) for d_, *_ in _mdl['cycle_bottoms'] if d_ in _idx]
+    _bclosed = [z_ for z_ in _bots if z_[0] < _mdl['cycle_tops'][-1][0]] or _bots   # 「歷次底部的範圍」只算已經結束的週期，這一輪的最低不算進去
     _dec = [_tops[j_][1] / _tops[j_ + 1][1] for j_ in range(len(_tops) - 1)]          # 每輪頂部倍數縮小幾倍
     _nx = (round(_tops[-1][1] / max(_dec), 2), round(_tops[-1][1] / min(_dec), 2))     # 下一輪頂部倍數區間（依過去縮小倍數的最大與最小）
     _T = dt.date(2029, 10, 1); _f29 = _fair(_T)
     R['powerlaw'] = dict(date=_pl[-1][0], price=round(_pl[-1][1], 1), fair=round(_fair(dt.date.fromisoformat(_pl[-1][0]))), ratio=round(_ratio[-1], 3),
                          slope=round(_b, 3), intercept=round(_a, 3), tops=_tops, bottoms=_bots, top_decay=[round(z_, 2) for z_ in _dec],
                          next_top_ratio=_nx, fair_2029_10=round(_f29), next_top_price=[round(_f29 * _nx[0], -3), round(_f29 * _nx[1], -3)],
-                         bottom_band=[min(z_[1] for z_ in _bots), max(z_[1] for z_ in _bots)],
+                         bottom_band=[min(z_[1] for z_ in _bclosed), max(z_[1] for z_ in _bclosed)],
                          note='log10(價)＝a＋b·log10(距 2009-01-03 天數)，每天只用當天以前的 CoinMetrics 價格擬合（無前視）；頂部推估＝最近一次頂部倍數 ÷ 過去每輪縮小倍數（最大～最小），乘 2029-10-01 合理價；樣本只有 4 輪，僅作長期路徑交叉驗證，不連動倉位')
     if R.get('ex_viz') is not None:
         _ep8 = dt.date(1970, 1, 1)

@@ -27,6 +27,7 @@ def gsm(v, sg):   # 高斯平滑（照現有網站 dwGs）
 
 def build(L, N, E, dn, X):
     cy = L['cycle']; o = L['onchain']; p = L['price']; tE = dn(L['meta']['bar_date'])
+    clo = cy.get('low'); lopen = lambda d: bool(clo) and d > clo['top']   # 2026-12-03 這一輪的低點是開放的（跟著最低收盤移動），標成「目前最低」，不叫「底」
     ser = lambda c, **k: dict(c=c, **k)
     yr = lambda s: s[:4]
     row = lambda zh, en, v, **k: dict(zh=zh, en=en, v=v, **k)
@@ -282,7 +283,7 @@ def build(L, N, E, dn, X):
                   leg=[[SC[i_], PLN[i_][0] + ' %d–%d%%' % (PCUT[i_], PCUT[i_ + 1]), PLN[i_][1] + ' %d–%d%%' % (PCUT[i_], PCUT[i_ + 1]), 'box'] for i_ in range(5)]),
              dict(mz='是趨勢價的幾倍', me='Multiple of trend', hz='價格 ÷ 趨勢價', he='Price ÷ trend price', rows=plr, p=1, f='x2', log=1, ser=[ser(7, zh='價格 ÷ 趨勢價', en='Price ÷ trend price', col='ac', w=1.7)], refs=[dict(v=1, col='k2', zh='1 倍＝剛好在趨勢價', en='1× = exactly on trend')], top=[fairl],
                   zones=[dict(lo=bb[0], hi=bb[1], col='c3', zh='在歷次底部的範圍內', en='Inside the range of past bottoms', nz='歷次底部範圍', ne='the range of past bottoms')],
-                  marks=[dict(d=dn(t[0]), v=t[1], col='dn' if t[1] >= 1 else 'c3', up=1 if t[1] >= 1 else 0, zh='%s %.2f×' % (yr(t[0]), t[1]), en='%s %.2f×' % (yr(t[0]), t[1])) for t in pl['tops'] + pl['bottoms']],
+                  marks=[dict(d=dn(t[0]), v=t[1], col='dn' if t[1] >= 1 else 'c3', up=1 if t[1] >= 1 else 0, zh='%s%s %.2f×' % (yr(t[0]), ' 目前最低' if lopen(t[0]) else '', t[1]), en='%s%s %.2f×' % (yr(t[0]), ' low so far' if lopen(t[0]) else '', t[1])) for t in pl['tops'] + pl['bottoms']],
                   leg=[['c3', '歷次底部的範圍 %.2f–%.2f×' % (bb[0], bb[1]), 'Range of past bottoms %.2f–%.2f×' % (bb[0], bb[1]), 'box']])],
       dz='冪律是什麼：把比特幣 2010 年以來的價格畫在對數圖上，它一直沿著一條越來越平的曲線往上長，這條線就是冪律趨勢，可以想成「照過去的成長速度，今天大概值多少」，這裡叫趨勢價（每天只用當天以前的價格算，沒有偷看未來）。價格會繞著它上下擺：牛市頂部衝到它的好幾倍，熊市底部跌到它的 %.2f–%.2f 倍。''「在通道裡的高低」：把歷次熊底連成一條底線、歷次牛頂連成一條頂線，0%% 是貼著底線（跌破也顯示 0%%）、100%% 是碰到頂線，線從冷色到熱色分五段。「是趨勢價的幾倍」：價格直接除以趨勢價，1 倍就是剛好在趨勢上。''要保留的地方：底線和頂線是事後把過去的底和頂連起來的，只有四輪；比特幣越長越大，以後的擺幅可能更小，便宜也可能便宜很久。' % (bb[0], bb[1]), de='What a power law is: plot Bitcoin\'s price since 2010 on a log chart and it keeps climbing along a curve that flattens over time. That curve is the power-law trend: roughly what Bitcoin is worth today if it keeps growing at its past pace, called the trend price here (each day fitted only on prices up to that day, so no hindsight). Price swings around it: bull-market tops reach several times the trend, bear-market bottoms fall to %.2f–%.2f× of it. ''Place in the channel: past bear bottoms are joined into a bottom line and past bull tops into a top line; 0%% is on the bottom line (below it also shows 0%%) and 100%% is at the top line, coloured from cool to hot in five bands. Multiple of trend: price divided by the trend price; 1× is exactly on trend. ''Caveats: the bottom and top lines join past lows and highs after the fact, and there are only four cycles. As Bitcoin grows its swings may shrink, and cheap can stay cheap for a long time.' % (bb[0], bb[1]))
     # ── 頂部訊號 ──
@@ -573,7 +574,7 @@ def build(L, N, E, dn, X):
         dc, da = ddv['cyc'], ddv['ath']; ps = dc['past']; ymz = lambda s_: s_[:7].replace('-', '/'); sl = lambda s_: s_.replace('-', '/'); mn = lambda v: ('%.0f%%' % v).replace('-', '−'); mn1 = lambda v: ('%.1f%%' % v).replace('-', '−')
         DST = [['在高點', 'At the high'], ['在高點下方', 'Below the high']]
         dmk = [dict(d=dn(x['d']), v=x['v'], col='dn', up=0, zh='%s %s' % (ymz(x['d']), mn(x['v'])), en='%s %s' % (x['d'][:7], mn(x['v']))) for x in ps['deep']]
-        amk = [dict(d=dn(x['d']), v=x['v'], col='dn' if x['d'] == dc['bottom'] else 'c3', up=0, zh='%s 底 %s' % (yr(x['d']), mn(x['v'])), en='%s low %s' % (yr(x['d']), mn(x['v']))) for x in da['bottoms']]
+        amk = [dict(d=dn(x['d']), v=x['v'], col='dn' if x['d'] == dc['bottom'] else 'c3', up=0, zh='%s %s %s' % (yr(x['d']), '目前最低' if lopen(x['d']) else '底', mn(x['v'])), en='%s %s %s' % (yr(x['d']), 'low so far' if lopen(x['d']) else 'low', mn(x['v']))) for x in da['bottoms']]
         X['dd'] = dict(k='dd', zh='離高點的回撤', en='Drawdown from the high',
           modes=[dict(mz='從這輪低點起算', me="From this cycle's low", hz='比這輪的高點低多少', he="Below this cycle's high", f='pct1', rows=[[r[0], r[1], r[2]] for r in ddv['rows']], p=2, npc=1,
                       ser=[ser(1, zh='離這一輪高點', en="From the cycle's high", t='sign', base=0, st=DST, w=1.5)], refs=[dict(v=ps['med'], col='k2')],
@@ -581,16 +582,26 @@ def build(L, N, E, dn, X):
                  dict(mz='和歷史高點比', me='Against the all-time high', hz='比歷史高點低多少', he='Below the all-time high', f='pct1', rng=0, rows=[[r[0], r[3], r[2]] for r in ddv['rows']], p=2, npc=1,
                       ser=[ser(1, zh='離歷史高點', en='From the all-time high', t='split', base=0, st=DST, w=1.5)], refs=[dict(v=0, col='k2', solid=1)],
                       marks=amk, leg=[['c3', '週期底部', 'Cycle bottoms', 'ring'], ['dn', '這一輪目前的低點', "This cycle's low so far", 'ring']])],
-          dz='這是什麼：收盤比之前的最高收盤低多少，叫回撤。「從這輪低點起算」把這輪 %s 的低點當成起點，和之後的最高收盤比，用來看上升段裡的回檔有多深；「和歷史高點比」直接和歷史最高收盤比。'
+          dz='這是什麼：收盤比之前的最高收盤低多少，叫回撤。「從這輪低點起算」把這一輪到目前的最低收盤（%s）當成起點，和之後的最高收盤比，用來看上升段裡的回檔有多深；「和歷史高點比」直接和歷史最高收盤比。'
              '怎麼看這張圖：線越往下，離高點越遠，0%% 就是剛好在高點。「從這輪低點起算」只畫每一輪從底部漲到頂部的那一段，灰色虛線是前四輪上升段的中位數，紅圈是每一輪最深的一次回檔；「和歷史高點比」的圓圈是每一輪的底部，紅圈是這一輪目前的低點。'
-             '要保留的地方：第一個看法的前提是 %s 的低點就是這輪的底，跌破的話整段要重算；這張只說明跌得多深，不說接下來往哪走。' % (ymz(dc['bottom']), ymz(dc['bottom'])),
-          de='What it is: how far the close sits below the highest close before it, known as a drawdown. "From this cycle\'s low" starts at the %s low and measures against the highest close since, to show how deep pullbacks get within an upswing; "Against the all-time high" measures against the highest close on record. '
+             '要保留的地方：這一輪的最低收盤會跟著新低移動，下一輪頂部出現之前都不算確定的底，收出新低時第一個看法整段重算；這張只說明跌得多深，不說接下來往哪走。' % ymz(dc['bottom']),
+          de='What it is: how far the close sits below the highest close before it, known as a drawdown. "From this cycle\'s low" starts at this cycle\'s lowest close so far (%s) and measures against the highest close since, to show how deep pullbacks get within an upswing; "Against the all-time high" measures against the highest close on record. '
              'How to read it: the lower the line, the further below the high; 0%% means right at the high. "From this cycle\'s low" draws only each cycle\'s climb from bottom to top; the grey dashed line is the median of the past four upswings and red circles mark each cycle\'s deepest pullback. In "Against the all-time high", circles mark each cycle bottom and the red one is this cycle\'s low so far. '
-             'Caveats: the first view assumes the %s low is this cycle\'s bottom; if it breaks, the whole stretch is redrawn. The chart says how deep the fall is, not where price goes next.' % (dc['bottom'][:7], dc['bottom'][:7]))
+             'Caveats: this cycle\'s lowest close moves with every new low and is not a settled bottom until the next top; a new low redraws the first view. The chart says how deep the fall is, not where price goes next.' % dc['bottom'][:7])
         from say_data import own   # 2026-11-15 新版自己的圖，直接寫讀值；2026-11-25 改寫（WRITING.md）
         dpx = L['price']['bar']['c']; dgap = (dpx / dc['bottom_px'] - 1) * 100; dlo = [abs(x['v']) for x in ps['deep']]; dwr = all(x['v'] > dc['value'] for x in ps['deep']); dhv = dc['value'] <= ps['p25']
+        fr = bool(clo) and clo['fresh']   # 2026-12-03 剛創新低（30 天內）：新低之後還沒有上升段，不和前幾輪的上升段比
+        if fr:
+            bk = clo.get('broken'); fd = '最新收盤' if clo['days'] == 0 else '%d 天前' % clo['days']; fde = 'latest close' if clo['days'] == 0 else '%d days ago' % clo['days']
+            bz = ('，跌破了 %s 的 $%s' % (sl(bk[0]), format(bk[1], ',')) + ('（%s 第一次收盤跌破）' % sl(bk[2]) if bk[2] != clo['date'] else '')) if bk else ''
+            be = (', breaking the $%s low of %s' % (format(bk[1], ','), bk[0]) + (' (first close below on %s)' % bk[2] if bk[2] != clo['date'] else '')) if bk else ''
+            it1 = ('這一輪剛創新低', 'A fresh cycle low', fd, fde, 'warn',
+                   '這一輪到目前的最低收盤是 %s 的 $%s%s。新低之後還不到 30 天，沒有像樣的上升段，先不和前幾輪的上升段比；下一輪頂部出現之前，這個最低都不算確定的底。' % (sl(clo['date']), format(clo['price'], ','), bz),
+                   "This cycle's lowest close so far is $%s on %s%s. Less than 30 days have passed since, so there is no real upswing to compare with past ones yet; until the next top, this low is not a settled bottom." % (format(clo['price'], ','), clo['date'], be))
+            sz_ = '這一輪 %s 收出新低 $%s%s：回撤要從新的低點重算，還沒有反彈段可以比。' % (sl(clo['date']), format(clo['price'], ','), bz)
+            se_ = 'A new cycle-low close of $%s on %s%s: drawdowns restart from the new low, with no bounce to compare yet.' % (format(clo['price'], ','), clo['date'], be)
         X['dd']['say'] = own([
-            ('比這輪的高點低多少', "Below this cycle's high", mn1(dc['value']), mn1(dc['value']), 'warn' if dhv else 'neu',
+            it1 if fr else ('比這輪的高點低多少', "Below this cycle's high", mn1(dc['value']), mn1(dc['value']), 'warn' if dhv else 'neu',
              '這一輪從 %s 的低點起算，最高收盤是 %s 的 $%s。前四輪從底部漲到頂部的那幾年裡，只有 %d%% 的日子回檔比現在深。' % (sl(dc['bottom']), sl(dc['high']), format(dc['high_px'], ','), ps['deeper']),
              "Counting from this cycle's low on %s, the highest close was $%s on %s. In the climbs from bottom to top of the past four cycles, only %d%% of days saw a deeper pullback than now." % (dc['bottom'], format(dc['high_px'], ','), dc['high'], ps['deeper'])),
             ('上升段裡一般的回檔', 'A typical pullback in an upswing', mn1(ps['med']), mn1(ps['med']), 'neu',
@@ -599,18 +610,18 @@ def build(L, N, E, dn, X):
             ('離歷史高點', 'From the all-time high', mn1(da['value']), mn1(da['value']), 'neu',
              '收盤比 %s 的歷史最高收盤 $%s 低這麼多，已經 %d 天沒有回到那裡。' % (sl(da['high']), format(da['high_px'], ','), da['days']),
              'The close is this far below the record close of $%s on %s, and has not been back for %d days.' % (format(da['high_px'], ','), da['high'], da['days']))],
-          '比這輪的高點低 %s：放在前幾輪的上升段裡算%s的回檔%s' % (mn(abs(dc['value'])), '偏深' if dhv else '一般', '，而且只比 %s 的低點高 %.0f%%，跌破的話這段就不算上升段' % (ymz(dc['bottom']), dgap) if 0 < dgap < 10 else '') + '。',
-          "%s below this cycle's high: %s for an upswing in past cycles%s" % (mn(abs(dc['value'])), 'a fairly deep pullback' if dhv else 'an ordinary pullback', ', and only %.0f%% above the %s low; a break below it would mean this is no upswing at all' % (dgap, dc['bottom'][:7]) if 0 < dgap < 10 else '') + '.')
+          sz_ if fr else '比這輪的高點低 %s：放在前幾輪的上升段裡算%s的回檔%s' % (mn(abs(dc['value'])), '偏深' if dhv else '一般', '，而且只比 %s 的低點高 %.0f%%，跌破的話這段就不算上升段' % (ymz(dc['bottom']), dgap) if 0 < dgap < 10 else '') + '。',
+          se_ if fr else "%s below this cycle's high: %s for an upswing in past cycles%s" % (mn(abs(dc['value'])), 'a fairly deep pullback' if dhv else 'an ordinary pullback', ', and only %.0f%% above the %s low; a break below it would mean this is no upswing at all' % (dgap, dc['bottom'][:7]) if 0 < dgap < 10 else '') + '.')
     ce = o['capeff']; cema = max(math.log10(1 + max(0, c_['add_b'])) for c_ in ce['cycles'] + [ce['cur']]) or 1; cemm = max(math.log10(max(1, c_['mult'])) for c_ in ce['cycles'] + [ce['cur']]) or 1
-    X['capeff'] = dict(k='capeff', zh='每輪資金效率', en='Capital efficiency by cycle', hz='這一輪從底部漲了幾倍', he='This cycle\'s multiple from its bottom', hs=dict(v=ce['cur']['mult'], f='x2'),
-      list=dict(rows=[row('%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s → 現在' % yr(c['bottom']), '%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s → now' % yr(c['bottom']), ('%.0f×' % c['mult']) if c['mult'] >= 20 else ('%.1f×' % c['mult']) if c['mult'] >= 10 else ('%.2f×' % c['mult']),
+    X['capeff'] = dict(k='capeff', zh='每輪資金效率', en='Capital efficiency by cycle', hz='這一輪從目前最低漲了幾倍', he='This cycle\'s multiple from its lowest close so far', hs=dict(v=ce['cur']['mult'], f='x2'),
+      list=dict(rows=[row('%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s 目前最低 → 現在' % yr(c['bottom']), '%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s low so far → now' % yr(c['bottom']), ('%.0f×' % c['mult']) if c['mult'] >= 20 else ('%.1f×' % c['mult']) if c['mult'] >= 10 else ('%.2f×' % c['mult']),
                           col='c4' if now_ else None, bar=math.log10(1 + max(0, c['add_b'])) / cema * 100, bc='c4', bar2=math.log10(max(1, c['mult'])) / cemm * 100, bc2='c5',
-                          nz='流入 %s 億美元 · %d 天' % (format(int(round(c['add_b'] * 10)), ','), c.get('days') or 0), ne='$%sB in · %d days' % (format(c['add_b'], ',.1f'), c.get('days') or 0)) for c, now_ in [(c_, 0) for c_ in ce['cycles']] + [(ce['cur'], 1)]]),
+                          nz='剛創新低，還沒有反彈段' if now_ and clo and clo['fresh'] else '流入 %s 億美元 · %d 天' % (format(int(round(c['add_b'] * 10)), ','), c.get('days') or 0), ne='Fresh low, no bounce yet' if now_ and clo and clo['fresh'] else '$%sB in · %d days' % (format(c['add_b'], ',.1f'), c.get('days') or 0)) for c, now_ in [(c_, 0) for c_ in ce['cycles']] + [(ce['cur'], 1)]]),
       dz='這是什麼：每一輪從熊市底部到牛市頂部，流進來多少錢、價格漲了幾倍。流進來的錢用已實現市值的增加來算：已實現市值是每顆幣按它最後一次移動時的價格加總，可以當成市場真正投入的資金。'
-         '怎麼看這張圖：每一列是一輪，最後一列是這一輪到現在（大數字是這一輪從底部漲了幾倍）；青色橫條是流進來的錢，金色橫條是價格倍數，長度用對數刻度，才能把差上百倍的數字放在一起比。市場越大，同樣的錢推得越少，所以青色一輪比一輪長、金色一輪比一輪短。'
+         '怎麼看這張圖：每一列是一輪，最後一列是這一輪到現在（大數字是這一輪從到目前的最低收盤漲了幾倍，最低收盤會跟著新低移動）；青色橫條是流進來的錢，金色橫條是價格倍數，長度用對數刻度，才能把差上百倍的數字放在一起比。市場越大，同樣的錢推得越少，所以青色一輪比一輪長、金色一輪比一輪短。'
          '要保留的地方：只有四輪；底部和頂部的日期用本站的週期劃分；交易所整理錢包、遺失的幣都會影響已實現市值，只看數量級。',
       de='What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. '
-         'How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its bottom). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. '
+         'How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. '
          'Caveats: only four cycles; bottom and top dates follow this site\'s cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.')
     md = cy['model']; ym = lambda y, m: y + (m - 1) / 12.0; PN = {'直接修復': 'Direct recovery', '淺回檔': 'Shallow pullback', '基準雙底': 'Base case: double bottom', '延後新低': 'Delayed new low'}; PC = {'直接修復': 'c5', '淺回檔': 'c3', '基準雙底': 'ac', '延後新低': 'c4'}; nh = cy['next_halving_est']
     X['path'] = dict(k='path', zh='長期路徑：四種走法', en='Long-term paths: four scenarios', hz='頂部模型的中位數', he='Top-model median', hs=dict(v=md['top_model']['median'], f='usd0'),
@@ -624,7 +635,7 @@ def build(L, N, E, dn, X):
          'Caveats: this is an estimate, not a precise forecast, and the shapes of the four lines are drawn by hand; beyond 2028 read only the order of magnitude.' % (md['top_model']['timing_en'], md['next_review']))
     hv = [dn(h) for h in cy['halvings']]; px = [[r[0], r[1]] for r in L['chips']['stress']['rows']]
     X['long'] = dict(k='long', zh='價格長期走勢', en='Long-term price', hz='收盤', he='Close', one=1, f='usd0', rng=0, rows=px, ser=[ser(1, zh='BTC 價格', en='BTC price', col='ac', w=1.5)],
-      marks=[dict(d=dn(t[0]), v=t[1], on=0, col='dn', up=1, zh='%s 頂' % yr(t[0]), en='%s top' % yr(t[0])) for t in cy['tops']] + [dict(d=dn(t[0]), v=t[1], on=0, col='dn' if t[1] > 50000 else 'c3', up=0, zh='%s 底' % yr(t[0]), en='%s low' % yr(t[0])) for t in cy['bottoms']],
+      marks=[dict(d=dn(t[0]), v=t[1], on=0, col='dn', up=1, zh='%s 頂' % yr(t[0]), en='%s top' % yr(t[0])) for t in cy['tops']] + [dict(d=dn(t[0]), v=t[1], on=0, col='dn' if t[1] > 50000 else 'c3', up=0, zh='%s %s' % (yr(t[0]), '目前最低' if lopen(t[0]) else '底'), en='%s %s' % (yr(t[0]), 'low so far' if lopen(t[0]) else 'low')) for t in cy['bottoms']],
       vl=[dict(d=h, col='k2', dash='4 3') for h in hv], leg=[['dn', '週期頂部', 'Cycle tops', 'ring'], ['c3', '週期底部', 'Cycle bottoms', 'ring'], ['k2', '減半日', 'Halvings', 'dash']],
       dz='這是什麼：比特幣全部歷史的收盤，標出每一輪的頂部、底部和減半日。減半是大約每四年一次、礦工新挖出的比特幣減少一半；過去幾輪的頂部大約在減半後 12 到 18 個月，底部大約在頂部後一年，常聽到的「四年週期」就是這個節奏。'
          '怎麼看這張圖：縱軸是對數刻度，同樣的高度代表同樣的漲跌比例（從 1 萬漲到 2 萬，和從 5 萬漲到 10 萬一樣高）；圓圈標出每一輪的頂部和底部（顏色見圖例），灰色虛直線是減半日。'
