@@ -851,13 +851,13 @@
 "date": "2026-12-02",
 "close": 58865.8,
 "chg_pct": -1.29,
-"p20": 0.4062,
-"pl_ratio": 0.405,
+"p20": 0.4019,
+"pl_ratio": 0.4,
 "dvol": 51.17,
 "tm_top": 0.0,
-"tm_bottom": 54.4,
+"tm_bottom": 54.2,
 "conc5": 7.92,
 "conc5_urpd": "2026-12-02",
-"usdt_prem": -0.81
+"usdt_prem": 0.765
 }
 ]
