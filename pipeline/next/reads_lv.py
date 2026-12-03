@@ -41,11 +41,12 @@ def quant(L):
     q = L['onchain']['quant']; c = q['cur']; px = q['price']; ks = sorted(int(k) for k in c)
     lo = max((k for k in ks if c[str(k)] <= px), default=None); hi = min((k for k in ks if c[str(k)] > px), default=None)
     pos = ('%.2f–%.2f' % (lo / 100, hi / 100)) if lo and hi else ('%.2f 以下' % (hi / 100)) if hi else '%.2f 以上' % (lo / 100)
+    poe = ('%.2f–%.2f' % (lo / 100, hi / 100)) if lo and hi else ('below %.2f' % (hi / 100)) if hi else 'above %.2f' % (lo / 100)   # 2026-12-03 英文版原本夾著「以下」
     sz = '收盤在 %s 分位線之間；獲利供給 %.1f%%。' % (pos, q['psip']) if lo and hi else '收盤在 %s 分位；獲利供給 %.1f%%。' % (pos, q['psip'])
-    se = 'The close sits between the %s quantile lines; %.1f%% of supply is in profit (%.1f%% 30 days ago).' % (pos, q['psip'], q['psip30']) if lo and hi else 'The close is at the %s quantile; %.1f%% of supply is in profit.' % (pos, q['psip'])
+    se = 'The close sits between the %s quantile lines; %.1f%% of supply is in profit (%.1f%% 30 days ago).' % (pos, q['psip'], q['psip30']) if lo and hi else 'The close is %s the %s quantile; %.1f%% of supply is in profit.' % (poe.split(' ')[0], poe.split(' ')[1], q['psip'])
     up = [u for u in q['ups75'] if u['below_days'] >= 90][-1]
     return sz, se, [
-        it('位置', 'Position', pos, pos, 'neu', '%s%s；分位線會隨換手往現價靠。' % ('%.2f 分位 %s、' % (lo / 100, usd(c[str(lo)])) if lo else '', '%.2f 分位 %s' % (hi / 100, usd(c[str(hi)])) if hi else ''),
+        it('位置', 'Position', pos, poe, 'neu', '%s%s；分位線會隨換手往現價靠。' % ('%.2f 分位 %s、' % (lo / 100, usd(c[str(lo)])) if lo else '', '%.2f 分位 %s' % (hi / 100, usd(c[str(hi)])) if hi else ''),
            '%s%s; the lines drift toward price as coins change hands.' % ('the %.2f quantile at %s, ' % (lo / 100, usd(c[str(lo)])) if lo else '', 'the %.2f at %s' % (hi / 100, usd(c[str(hi)])) if hi else '')),
         it('回到 65% 獲利', 'Back to 65% in profit', usd(c['65']), usd(c['65']), 'neu', '60%% 約 %s；65%% 這條 30 天 %s。' % (usd(c['60']), pc(q['chg30']['65'])), '60%% at about %s; the 65%% line moved %s in 30 days.' % (usd(c['60']), pc(q['chg30']['65']))),
         it('0.75 分位（上方賣壓）', '0.75 quantile (overhead supply)', usd(c['75']), usd(c['75']), 'neu', '%s 之後連 %d 天在下方；上次壓了 90 天以上後站上是 %s。' % (md(q['last_above75']), q['below75_days'], ym(up['date'])),

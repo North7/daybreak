@@ -197,6 +197,18 @@ def build(L, N, E, dn, X):
              'This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.' % (
               mid['d'].replace('-', '/'), mid['dte'], kf(q(mid, 25)), kf(q(mid, 75)), far['d'].replace('-', '/'), kf(q(far, 50)),
               (', with a %.0f%% chance of settling below the realized price %s' % (p_rp, kf(rp))) if rp else '', (' and %.0f%% of settling above the STH cost %s' % (p_sth, kf(sth))) if sth else ''))
+        from say_data import own   # 2026-12-03 這張原本沒有讀數（全站唯一沒表態的卡）；看法在 leans.orng：選擇權定價，不指方向
+        fe = lambda s_: s_.replace('-', '/'); med = q(far, 50); mchg = (med / sp - 1) * 100
+        it = [('約 %d 天後' % mid['dte'], 'About %d days out' % mid['dte'], '%s–%s' % (kf(q(mid, 25)), kf(q(mid, 75))), '%s–%s' % (kf(q(mid, 25)), kf(q(mid, 75))), 'neu',
+               '%s 到期，一半的機率落在這個區間；15–85 百分位是 %s 到 %s。' % (md_(mid['d']), kf(q(mid, 15)), kf(q(mid, 85))), 'Half the odds for the %s expiry fall in this range; the 15th–85th percentile runs %s to %s.' % (fe(mid['d']), kf(q(mid, 15)), kf(q(mid, 85)))),
+              ('最遠到期的中位數', 'Median, furthest expiry', kf(med), kf(med), 'neu',
+               '%s 到期（約 %d 天後），比現在的 %s %s %.0f%%。選擇權價格含避險成本，中位數不是目標價。' % (md_(far['d']), far['dte'], kf(sp), '高' if mchg >= 0 else '低', abs(mchg)),
+               'At the %s expiry (about %d days out), %.0f%% %s than today\'s %s. Option prices include hedging costs, so the median is not a price target.' % (fe(far['d']), far['dte'], abs(mchg), 'higher' if mchg >= 0 else 'lower', kf(sp)))]
+        if rp: it.append(('跌破已實現價格的機率', 'Odds below the realized price', '%.0f%%' % p_rp, '%.0f%%' % p_rp, 'neu',
+               '%s 到期收在 %s 以下的機率%s。' % (md_(far['d']), kf(rp), ('；站回短期持有者成本 %s 以上 %.0f%%' % (kf(sth), p_sth)) if sth else ''),
+               'Chance of settling below %s at the %s expiry%s.' % (kf(rp), fe(far['d']), ('; %.0f%% of settling above the STH cost %s' % (p_sth, kf(sth))) if sth else '')))
+        X['orng']['say'] = own(it, '選擇權定價：%s 到期一半的機率落在 %s–%s%s。' % (md_(mid['d']), kf(q(mid, 25)), kf(q(mid, 75)), ('，跌破已實現價格的機率 %.0f%%' % p_rp) if rp else ''),
+                               'Options price half the odds for %s between %s and %s%s.' % (fe(mid['d']), kf(q(mid, 25)), kf(q(mid, 75)), (', with a %.0f%% chance of settling below the realized price' % p_rp) if rp else ''))
     op = vz.get('options') or {}; ex = op.get('expiries')
     if ex:
         tt = op.get('totals') or {}; ca = tt.get('call_btc') or sum(e[2] for e in ex); pa = tt.get('put_btc') or sum(e[3] for e in ex); al = (ca + pa) or 1; mx = max(e[2] + e[3] for e in ex) or 1

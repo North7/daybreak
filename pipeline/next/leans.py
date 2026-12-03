@@ -556,6 +556,7 @@ def lqv(L):
     if s >= h['th']: return V(better(h['st'], x['base']), '多單被大量清洗', 'Longs heavily flushed', '多單占比 %d%% 以上之後 90 天中位數 %s，任一天 %s；樣本少。' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), 'After long share above %d%%, the 90-day median was %s versus %s; few cases.' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), '多單占比回落到 60% 以下', 'A long share under 60%')
     return V('neu', '清算平常', 'Ordinary liquidations', '多空清算比例沒有一面倒。', 'Liquidations are not one-sided.')
 def vol(L): return V('neu', '波動不指方向', 'Volatility has no direction', '隱含波動說的是預期波動多大，不說往哪邊。', 'Implied volatility speaks to how big moves may be, not which way.')
+def orng(L): return V('neu', '選擇權定價，不指方向', 'Option pricing, no direction', '這是選擇權賣方開出的價格分布（含避險成本），說的是可能的範圍，不是預測會往哪走。', 'This is the price distribution option sellers charge for (including hedging costs): a range of outcomes, not a forecast of direction.')   # 2026-12-03 原本沒有表態
 def ivt(L):
     x = D(L)['ivterm']
     if x['slope'] > 0: return V('down', '近月貴：市場緊張', 'Front end dear: stress', '期限結構倒掛，常見於急跌或清算潮。', 'An inverted curve is common in sharp falls and liquidation waves.', '回到正常（近月比遠月便宜）', 'A normal curve again')

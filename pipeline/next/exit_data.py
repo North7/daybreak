@@ -23,7 +23,7 @@ def build(L, N, E, dn, X):
     hg = fw['hedge']
     X['x_other'] = dict(k='x_other', zh='其他規則', en='Other rules', nofx=1,
       list=dict(rows=[row('200 日避險', '200-day hedge', '減 %d%%' % hg['pct'], ve='Cut %d%%' % hg['pct'], col='c4', nz=hg['rule'], ne=hg['rule_en']), row('頂部三指標', 'Top three indicators', '只作讀值', ve='Reading only', nz=fw['top3'], ne=fw['top3_en']), row('時間停損', 'Time stop', '2029/10', ve='Oct 2029', nz=fw['time_stop'], ne=fw['time_stop_en'])]),
-      dz='價格階梯和鏈上觸發以外的三條。%s' % fw['name'], de='The three rules besides the price ladder and the on-chain triggers. %s' % fw['name'])
+      dz='價格階梯和鏈上觸發以外的三條。%s' % fw['name'], de='The three rules besides the price ladder and the on-chain triggers. %s' % fw['name'].replace('出場框架', 'Exit Framework'))   # 2026-12-03 英文版原本夾著中文框架名
     G = [dict(zh='現在的位置', en='Where things stand', sz='每條規則離觸發多遠，價格到哪裡會賣多少', se='How far each rule is from firing, and how much sells at what price', charts=[X['x_now'], X['x_sim']]),
          dict(zh='觸發條件', en='The rules', sz='鏈上的賣點、避險、時間停損', se='On-chain sells, the hedge and the time stop', charts=[X['x_oc'], X['x_other']])]
     runway = dict(close=round(close), sma200=round(st['sma200']), k075=st['k075_price'], k080=st['k080_price'], ladder=lad, per=per, dist=st['next_step_dist_pct'], hit=hit)

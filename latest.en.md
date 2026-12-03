@@ -14,7 +14,7 @@ Overall: Short-term bearish: small offshore spot orders are holding the low; lon
 
 BTC close $58,866 (-1.3%)
 
-141 charts. Today: 32 bullish, 47 bearish, 42 neutral, 20 reference charts without a lean.
+141 charts. Today: 32 bullish, 48 bearish, 43 neutral, 18 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -378,7 +378,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sthgap/
 
 ### Supply cost-basis quantiles
 
-Bullish: The close is at the 0.45 以下 quantile; 43.6% of supply is in profit.
+Bullish: The close is below the 0.45 quantile; 43.6% of supply is in profit.
 
 What it shows: Sort every coin by the price it last moved at; the q-th percentile is one line. With price on the q line, about q% of supply is in profit. Lines above price act as resistance, lines below as support. Colours run cold to hot: blue for low quantiles, orange for high. The 65% and 75% lines are heavier; the two tinted bands are 55–65% and 75–85%.
 
@@ -1072,7 +1072,11 @@ Page: https://daybreak.aronlab.dev/en/charts/stk/
 
 ### 2-year yield minus the Fed rate
 
+Bearish: The 2-year yield is 4.86% against a Fed target ceiling of 4.00%, 86 basis points above (through 12/2). The bond market is pricing further hikes. Versus 20 sessions ago: 27 basis points wider.
 
+What it shows: The 2-year Treasury yield reflects where the market expects the Fed's rate to average over the next two years. Here it is shown minus the current target ceiling: above 0 (red) means bonds price hikes, below 0 (green) means they price cuts. The top pane is the BTC price. Data: the Treasury's daily yield and the target range published by the New York Fed, from 2021-06. A background reading only.
+
+Source: US Treasury · New York Fed · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
@@ -1201,7 +1205,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 85 days out) the 25–75 range is $52K to $67.7K; at the 2027/09/24 expiry the median is $59.9K, with a 38% chance of settling below the realized price $52.8K and 30% of settling above the STH cost $71.3K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+Neutral: Options price half the odds for 2027/02/26 between $52K and $67.7K, with a 38% chance of settling below the realized price.
+
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 85 days out) the 25–75 range is $52K to $67.7K; at the 2027/09/24 expiry the median is $59.9K, with a 38% chance of settling below the realized price $52.8K and 30% of settling above the STH cost $71.3K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1280,7 +1286,7 @@ Page: https://daybreak.aronlab.dev/en/charts/x_oc/
 
 ### Other rules
 
-The three rules besides the price ladder and the on-chain triggers. Daybreak 出場框架 v3
+The three rules besides the price ladder and the on-chain triggers. Daybreak Exit Framework v3
 
 Page: https://daybreak.aronlab.dev/en/charts/x_other/
 
