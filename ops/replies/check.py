@@ -240,7 +240,8 @@ def check():
         if it.get('mode') == 'quote' and not q: err.append(f'{tag} mode 是 quote 但沒有 quote 文字')
         # 2026-11-20 使用者：英文「只引用」（Gemini 看歷史：英文回覆和英文自說自話的短文 31–115 瀏覽，只有回大帳號的引用有量）。
         # 英文只做引用：表二的大帳號（5 萬粉以上）、mode quote；別人回我們的英文接話（kind followup）照常回
-        if (R.get('date') or '') >= '2026-11-20' and it.get('lang') == 'en' and it.get('kind') != 'followup' and it.get('status') != 'skip':
+        # 2026-12-03 使用者：點名要回的英文帖可以用回覆（note 寫「使用者點名」）
+        if (R.get('date') or '') >= '2026-11-20' and it.get('lang') == 'en' and it.get('kind') != 'followup' and it.get('status') != 'skip' and not (it.get('mode') != 'quote' and '使用者點名' in (it.get('note') or '')):
             if it.get('mode') != 'quote' or not q: err.append(f'{tag} 英文只做引用（2026-11-20 使用者：「只引用」）：改成 mode "quote"，或不回')
             elif (it.get('followers') or 0) < 50000 and '使用者點名' not in (it.get('note') or ''): err.append(f'{tag} 英文引用只引大帳號（5 萬粉以上，跟表二同一條）：@{it.get("author")} {it.get("followers") or 0:,} 粉，不引')
         if it.get('image') and not os.path.exists(os.path.join(ROOT, 'data', 'replies', f'{it["n"]}.png')):
