@@ -83,7 +83,8 @@ out = {
             'p20': (td.get('ex_viz') or {}).get('p20'), 'p6': (td.get('ex_viz') or {}).get('p6'), 'p6_date': (td.get('ex_viz') or {}).get('p6_date'),
             'powerlaw': dict(td.get('powerlaw') or {}, rows=((td.get('ex_viz') or {}).get('powerlaw') or {}).get('rows')),
             'tidemark': td.get('tidemark'), 'stage': stage, 'regime': td.get('regime'), 'dawn': td.get('dawn'), 'levels': td.get('levels'), 'age_cost': td.get('age_cost'), 'cycle_cmp': td.get('cycle_cmp'), 'model': model['paths'], 'halvings': model['halvings'],
-            'next_halving_est': model['next_halving_est'], 'tops': model['cycle_tops'], 'bottoms': model['cycle_bottoms']},
+            'next_halving_est': model['next_halving_est'], 'tops': model['cycle_tops'], 'bottoms': model['cycle_bottoms'],
+            'low': __import__('cycle_low').info(model, td['bar_date'])},   # 2026-12-03 這一輪到目前的最低收盤（開放的低點，見 pipeline/cycle_low.py）
   'exit': {'framework': model['exit_framework'], 'status': {
             'close': c, 'sma200': ma.get('sma200'), 'below_sma200_run': (td.get('p19') or {}).get('below_sma200_run'),
             'next_step': nxt, 'next_step_dist_pct': round((nxt / c - 1) * 100, 1) if nxt else None, 'steps_hit': [x for x in ladder if x <= c],
