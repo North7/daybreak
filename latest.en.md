@@ -1,6 +1,6 @@
 # Daybreak · Dec 2, 2026 close edition, No.58
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 140 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 141 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-02
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: small offshore spot orders are holding the low; lon
 
 BTC close $58,866 (-1.3%)
 
-140 charts. Today: 32 bullish, 46 bearish, 42 neutral, 20 reference charts without a lean.
+141 charts. Today: 32 bullish, 47 bearish, 42 neutral, 20 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -779,6 +779,16 @@ What it shows: Weekly net positions in CME bitcoin futures (longs minus shorts, 
 Source: CFTC · weekly · positions as of 11/24
 
 Page: https://daybreak.aronlab.dev/en/charts/cot/
+
+### ETF flows net of the basis trade
+
+Bearish: Net of basis-trade unwinds, ETFs still sold 54.4K BTC over four weeks, with few futures buybacks alongside.
+
+What it shows: What it is: many ETF buyers run a basis trade: long spot ETFs and short the same amount of CME futures, earning the futures premium (a few percent a year) without betting on direction. Unwinding it means selling the ETF and buying back the futures together, which moves price little. Each week (Wednesday to Tuesday, matching CFTC Tuesday positions) this chart takes the ETF net flow (including GBTC; each day's flow divided by that day's close) and nets out the drop in CME leveraged funds' net short that week (futures bought back), up to the size of the outflow; what is left is the selling that presses on price. Inflow weeks are netted the other way, against new shorts. How to read it: coloured bars are the netted weekly flow, light grey the raw flow; the gap between them is the basis trade. Since 2024 the weekly correlation between the two is -0.52 (leveraged funds tend to add shorts in ETF inflow weeks), so the basis trade is a big share. The Cumulative view shows how much has built up since 2024 with and without it. Caveats: not every leveraged-fund short is a basis trade; short covering by outright bears is netted too, so the selling left over may be understated; basis trades can also run on other venues. COT positions are as of Tuesday and published Friday, so the latest week is shown raw (darker grey). ETF flows move with price in the same week and have shown little power to predict the next few weeks; a reading only.
+
+Source: CoinMarketCap · CFTC · 12/2
+
+Page: https://daybreak.aronlab.dev/en/charts/etfb/
 
 ### US spot: Coinbase premium
 

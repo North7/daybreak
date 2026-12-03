@@ -94,6 +94,18 @@ def demand_viz(ad, perp, px, last):
 # 2026-11-11 The Block 下架（410／404），逐檔流量改由 etf_src.py 從 CoinMarketCap 抓（和 etf.py 共用）
 
 
+def _etf_weeks(alltot, tot, P):
+    """每週 ETF 淨流量換成顆數（當天淨流量 ÷ 當天收盤），週三到週二一週，對齊 CFTC 週二的持倉日。
+    回傳 [[週二的日數, 含 GBTC 的顆數, 不含 GBTC 的顆數, 這週有幾個交易日], …]；最後一週可能還沒過完。"""
+    W = {}
+    for d in sorted(alltot):
+        p = P(d)
+        if not p: continue
+        x = dt.date.fromisoformat(d); t = x + dt.timedelta(days=(1 - x.weekday()) % 7)
+        w = W.setdefault(t, [0.0, 0.0, 0]); w[0] += alltot[d] / p; w[1] += tot.get(d, 0) / p; w[2] += 1
+    return [[dn(str(t)), round(a), round(b), n] for t, (a, b, n) in sorted(W.items())]
+
+
 def etf_cost_viz(px, last, step=1):
     import etf_src
     P = _pxf(px); F, S = etf_src.fetch(); tot, alltot = {}, {}
@@ -120,9 +132,10 @@ def etf_cost_viz(px, last, step=1):
     gp = {d: (P(d) / C[d][0] - 1) * 100 for d in D}; dmin = min(D, key=gp.get)
     s30 = lambda T: sum(v for d, v in T.items() if dn(d1) - 30 < dn(d) <= dn(d1)) / 1e6
     rows = thin([[dn(d), round(P(d)), round(C[d][0]), round(C[d][1] / 1e3, 1), round(gp[d], 1)] for d in D], step)
+    wk = _etf_weeks(alltot, tot, P)   # 2026-12-03「ETF 流量扣掉基差交易」卡用
     dl = max((d for d in px if d <= last), default=d1); pl = P(dl) or p1   # ETF 流量晚一天公布：成本用最後一天，價格用最新收盤
     return dict(date=d1, cost=round(c1), held=round(h1), price=round(p1), gap=round((p1 / c1 - 1) * 100, 1), px_date=dl, px_now=round(pl), gap_now=round((pl / c1 - 1) * 100, 1), below=pl < c1, run=below if p1 < c1 else 0,
-                last_cross=crosses[-1] if crosses else None, n_cross=len(crosses), days_below=sum(gp[d] < 0 for d in D), n_days=len(D), since=D[0], min_gap=round(gp[dmin], 1), min_date=dmin, flow30=round(s30(tot)), flow30_all=round(s30(alltot)), funds=len(S), rows=rows, src=etf_src.SOURCE,
+                last_cross=crosses[-1] if crosses else None, n_cross=len(crosses), days_below=sum(gp[d] < 0 for d in D), n_days=len(D), since=D[0], min_gap=round(gp[dmin], 1), min_date=dmin, flow30=round(s30(tot)), flow30_all=round(s30(alltot)), funds=len(S), rows=rows, wk=wk, src=etf_src.SOURCE,
                 note='不含 GBTC 的現貨 ETF：每天淨流量 ÷ 當天收盤＝買進（或賣出）的顆數，平均成本法；GBTC 轉換前就持有約 62 萬顆，成本不是流量買出來的，所以不算；推算、只作讀值')
 
 
