@@ -42,11 +42,12 @@ def build(L, N, E, dn, pm):
     c_evt = dict(k='t_evt', zh='接下來的日期', en='Coming dates', nofx=1, dz='接下來會影響行情的日子。', de='Dates ahead that could move the market.',
       list=dict(rows=[row(e.get('label') or '', (eve[i].get('label') if i < len(eve) else None) or e.get('label') or '', v=md(e.get('date')), ve=md(e.get('date'))) for i, e in enumerate(EV)]))
     # ── 消息 ──
+    CATE = {'宏觀': 'Macro', '產業': 'Industry', '資金': 'Flows', '機構': 'Institutions', '衍生品': 'Derivatives', '監管': 'Regulation', '地緣': 'Geopolitics', '鏈上': 'On-chain'}   # 2026-12-03 英文翻譯沒帶分類時，英文版原本直接顯示中文分類
     IM = dict(bull=('利多', 'Bullish', 'up', 'up'), bear=('利空', 'Bearish', 'dn', 'dn'), neutral=('中性', 'Neutral', 'k2', 'flat'))
     NW = sorted(N.get('news') or [], key=lambda x: -(x.get('weight') or 0)); NE = {x.get('url'): x for x in (E.get('news') or [])}
     def nrow(x):
         im = IM.get(x.get('impact'), IM['neutral']); xe = NE.get(x.get('url')) or {}
-        return row(x.get('title') or '', xe.get('title') or x.get('title') or '', v=im[0], ve=im[1], col=im[2], ic=im[3], u=x.get('url'), nz=(x.get('cat') or '') + ' · ' + (x.get('source') or '') + '｜' + (x.get('read') or ''), ne=(xe.get('cat') or x.get('cat') or '') + ' · ' + (xe.get('source') or x.get('source') or '') + ' | ' + (xe.get('read') or x.get('read') or ''))
+        return row(x.get('title') or '', xe.get('title') or x.get('title') or '', v=im[0], ve=im[1], col=im[2], ic=im[3], u=x.get('url'), nz=(x.get('cat') or '') + ' · ' + (x.get('source') or '') + '｜' + (x.get('read') or ''), ne=(CATE.get(xe.get('cat') or x.get('cat') or '', xe.get('cat') or x.get('cat') or '')) + ' · ' + (xe.get('source') or x.get('source') or '') + ' | ' + (xe.get('read') or x.get('read') or ''))
     c_news = dict(k='t_news', zh='今日要聞', en="Today's news", nofx=1, wide=1, dz='每則新聞下面是它對行情的意思。依重要性排。', de='Each story is followed by what it means for the market, ordered by weight.', list=dict(rows=[nrow(x) for x in NW]))
     R = N.get('research') or {}; RE = E.get('research') or {}; RI = R.get('items') or []; RIE = RE.get('items') or []
     c_res = dict(k='t_res', zh='權威研報怎麼看', en='What institutional research says', nofx=1, dz=R.get('summary') or '', de=RE.get('summary') or R.get('summary') or '',

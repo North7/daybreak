@@ -11,7 +11,7 @@ import bisect, csv, datetime as dt, io, json, os
 START = '2021-06-01'
 _EP = dt.date(1970, 1, 1)
 dn = lambda s: (dt.date.fromisoformat(s) - _EP).days
-TSY = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv'
+TSY = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-%d.csv'   # 2026-12-03 財政部改版，舊的 daily-treasury-rates.csv 網址 12/01 起 404
 EFFR = 'https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2021-01-01&endDate=%s'
 
 
@@ -42,7 +42,7 @@ def fetch(get, last):
     y2, ly, new = {}, int(last[:4]), False
     for y in range(2021, ly + 1):
         if str(y) in C and y < ly: y2.update(C[str(y)]); continue
-        d = parse_tsy(get(TSY % (y, y))); y2.update(d)
+        d = parse_tsy(get(TSY % y)); y2.update(d)
         if y < ly and len(d) > 200 and last >= '%d-01-10' % (y + 1): C[str(y)] = d; new = True
     if new:
         with open(CACHE, 'w', encoding='utf-8') as f: json.dump(C, f, separators=(',', ':'), sort_keys=True)

@@ -7,7 +7,8 @@
 - 2 明顯：落在最極端的 15%
 - 1 略偏：其他（剛過門檻、或只是看正負號的規則讀數其實不大）
 只有偏多、偏空才分級；中性不分。強度說的是讀數多極端，不是之後漲跌的把握（把握看卡上的回測）。
-沒有夠長歷史的卡（只有一張快照、或資料不到 90 個點、不到 11 個月）不分級，頁面上照舊只寫偏多／偏空。
+沒有夠長歷史的卡（只有一張快照、或資料不到 90 個點、不到 11 個月）不分級，頁面上照舊只寫偏多／偏空，滑過看法會說明為什麼不分級（2026-12-03）。
+快照或模型型、沒有歷史可排的：book、liq、oi、path、pullback、legs、miners、macro、treasury；還在累積的：pr-asia、pcr、ivt、fedmkt（滿 11 個月自動分級）。
 
 SP 每張卡的設定：(模式, 讀數, 轉換)
 - 模式：None＝卡片本身的 rows；數字＝c['modes'][i]['rows']
@@ -25,7 +26,11 @@ def _r(a, b): return lambda r: (r[a] / r[b] - 1) * 100 if r[a] and r[b] else Non
 
 SP = {
     # ── 買盤 ──
-    'etf': ('L', lambda L, X: [(_dn(e['d']), e['musd']) for e in L['flows']['etf'] if not e.get('partial')], ('sum', 5)),
+    'etf': ('L', lambda L, X: [(w[0], w[1]) for w in (L['flows'].get('etfcost') or {}).get('wk') or [] if w[3] >= 4], 'lvl'),   # 2026-12-03 每日流量只留 60 天、排不出來；改用 2024 起每週流量（顆，含 GBTC，交易日 4 天以上的週）
+    'exch': ('ref', 'exflow'),   # 交易所餘額 30 天變化＝淨流量 30 天合計（2026-11-29 起餘額本來就是流量推算）
+    'pr-asia': ('L', lambda L, X: [(r[0], r[1]) for r in (L['flows'].get('premium3') or {}).get('usdt_hist') or []], 'lvl'),   # 2026-11 起累積，滿 11 個月才分級
+    'pcr': ('L', lambda L, X: [(r[0], r[3]) for r in (L['deriv'].get('pcr') or {}).get('rows') or []], 'lvl'),   # 25 delta 風險逆轉，2026-11-08 起累積
+    'ivt': ('L', lambda L, X: [(r[0], r[2]) for r in (L['deriv'].get('ivterm') or {}).get('rows') or []], 'lvl'),   # 期限結構斜率，2026-11-07 起累積
     'etf20': (None, 1, 'lvl'),
     'cot': (None, 3, ('chg', 28)),
     'etfb': (0, 5, 'lvl'),   # 「每週」檢視第 5 欄＝扣掉基差後的 4 週合計（2026-12-03）
@@ -52,6 +57,7 @@ SP = {
     'supliq': (0, 1, ('pchg', 30)),
     'cvdsz': (2, 4, ('sum', 30)),
     'fedmkt': {'down': (None, 1, 'lvl'), 'up': (None, 3, 'lvl')},
+    'r2y': ('L', lambda L, X: [(r[0], r[3]) for r in (L['flows'].get('rates2y') or {}).get('rows') or []], 'lvl'),   # 2 年期殖利率減目標利率上限，2021 起
     'etfcost': (None, _r(1, 2), 'lvl'),
     # ── 週期 ──
     'dawn': (None, 1, 'lvl'),
@@ -69,6 +75,7 @@ SP = {
     'lthloss': (None, 1, 'lvl'),
     'npl365': (None, 2, 'lvl'),
     'agecost': (1, _r(1, 4), 'lvl'),
+    'cohort': ('ref', 'profit'),   # 短期持有者有多少在獲利（同一群人、同一個成本）
     'dd': (0, 1, 'lvl'),
     'avgd': (None, 1, 'lvl'), 'avgdc': ('ref', 'avgd'),
     # ── 賣壓 ──
