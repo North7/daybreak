@@ -1,6 +1,6 @@
 # Daybreak · Dec 1, 2026 close edition, No.57
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 140 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 139 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-01
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: the bounce was short covering; long-term in the bot
 
 BTC close $59,636 (+0.2%)
 
-140 charts. Today: 31 bullish, 48 bearish, 41 neutral, 20 reference charts without a lean.
+139 charts. Today: 32 bullish, 46 bearish, 42 neutral, 19 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -488,7 +488,7 @@ Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $55.9K–$57.8K (−4.7%) and above $61.5K–$63.5K (+4.7%).
+Neutral: The brightest band below is $55.9K–$57.8K (−4.7%) and above $61.5K–$63.5K (+4.7%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
@@ -808,7 +808,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bearish: The Asian OTC USDT premium is −0.68%, below the exchange rate: Asian holders are cashing out.
+Neutral: The Asian OTC USDT premium is −0.68%, below the exchange rate: Asian holders are cashing out.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (30 days so far).
 
@@ -926,7 +926,7 @@ Page: https://daybreak.aronlab.dev/en/charts/stab/
 
 ### Stablecoin Supply Ratio (SSR) Oscillator
 
-Neutral: The SSR Oscillator is −0.95, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
+The SSR Oscillator is −0.95, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
 
 What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 57% of the time, about the same as any day (58%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
 
@@ -1024,7 +1024,7 @@ Page: https://daybreak.aronlab.dev/en/charts/supliq/
 
 ### Spot taker buy − sell (OKX)
 
-Bearish: aggressive spot selling still outweighs buying, with sellers leading most days this week; by order size, large orders are selling and only mid-size orders are absorbing it.
+Bullish: Bearish: aggressive spot selling still outweighs buying, with sellers leading most days this week; by order size, large orders are selling and only mid-size orders are absorbing it.
 
 What it shows: Market buys minus market sells of spot BTC on OKX. During a drop, taker selling that fades and turns to net buying means fewer people are dumping and someone has started to buy actively. OKX only; daily bars use UTC+8 days, and the hourly view covers the last 7 days with each bar placed at the end of its hour.
 
@@ -1042,7 +1042,7 @@ Page: https://daybreak.aronlab.dev/en/charts/cvdsz/
 
 ### Spot vs perpetual taker flow
 
-Neutral: Over 30 days spot is buying more than normal and perps are selling more than normal; Coinbase spot is selling far more than usual.
+Bearish: Over 30 days spot is buying more than normal and perps are selling more than normal; Coinbase spot is selling far more than usual.
 
 What it shows: The 30-day sum of taker buys minus taker sells (BTC). Spot is Binance + Coinbase + Bybit combined; perpetuals are the USDT contracts on Binance, Bybit, OKX. Perpetual taker selling runs high over time, so compare each line with its dashed median rather than with zero; moves led by spot usually hold better than ones led by perpetuals.
 
@@ -1062,7 +1062,7 @@ Page: https://daybreak.aronlab.dev/en/charts/stk/
 
 ### 2-year yield minus the Fed rate
 
-
+Bearish: 
 
 Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
@@ -1093,7 +1093,7 @@ Today's first finding is on this page: protection was taken off and longs are pa
 
 ### Funding rate history
 
-Bearish: Leaning bearish: funding is modest, but open interest held up while price fell nearly 24% in a month and Binance accounts crowd the long side, leaving room for another long flush until funding flips.
+Neutral: Leaning bearish: funding is modest, but open interest held up while price fell nearly 24% in a month and Binance accounts crowd the long side, leaving room for another long flush until funding flips.
 
 What it shows: Funding on perpetuals across 4 venues, weighted by open interest, annualized and averaged over 7 days. Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on 40% of days since 2021/01; the dashed line is 30%, reached 8 times before, with price higher 90 days later in 4 of them.
 
