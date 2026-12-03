@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 2026-12-03 舊網址其他路徑的落點（GitHub 回 404 狀態碼，搜尋引擎本來就不收錄）：script 帶到新網址的同一個位置，0 秒跳轉 -->
 <title>Daybreak 搬家了 · Daybreak has moved</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://daybreak.aronlab.dev/">
@@ -10,7 +11,7 @@
 /* 舊網址 north7.github.io/daybreak/… → daybreak.aronlab.dev/…（路徑、查詢字串、# 都帶過去） */
 (function () { var p = location.pathname.replace(/^\/daybreak(?=\/|$)/, '') || '/'; location.replace('https://daybreak.aronlab.dev' + p + location.search + location.hash); })();
 </script>
-<meta http-equiv="refresh" content="2; url=https://daybreak.aronlab.dev/">
+<meta http-equiv="refresh" content="0; url=https://daybreak.aronlab.dev/">
 <style>
 :root { color-scheme: light dark; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.6 system-ui, "Noto Sans TC", sans-serif; background: #0C0C0D; color: #F2F0EA; text-align: center; padding: 0 16px; }
