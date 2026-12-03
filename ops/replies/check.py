@@ -427,7 +427,7 @@ def tone_notes(items):
             return bool(re.search(r'\d', t))
         bare = [it for it in zh if not has_num(it['reply'])]
         b = len(bare) / len(zh)
-        if b < 0.2: out.append(f'中文回覆只有 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，目標三成左右：聊天、心情、同意時一句話接就好，不硬塞讀數（RULES.md 3-4，取代 11/20 的 10%）')
+        if b < 0.25: out.append(f'中文回覆只有 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，目標三成左右：聊天、心情、同意時一句話接就好，不硬塞讀數（RULES.md 3-4，取代 11/20 的 10%）')
     # 2026-11-26 使用者轉 Gemini 評語（#81 AiCoinzh）：「你看 A，還是看 B？」二選一反問收尾是硬塞互動
     ab = [it['n'] for it in R if re.search(r'還是[^\n？?]{1,30}[？?]\s*$|\bor\b[^\n?]{1,40}\?\s*$', it['reply'])]
     if ab: out.append(f'二選一反問收尾（是 A 還是 B？）{len(ab)} 則：{ab}，想知道就直接問一件事，不想知道就停在上一句（voice.md 2026-11-26）')
@@ -456,6 +456,21 @@ def tone_notes(items):
         k = sum(1 for it in R if re.search((r'\b' if w[0].isascii() else '') + re.escape(w) + (r'\b' if w[-1].isascii() else ''), it['reply']))
         if k > m: pets.append(f'{w} {k} 則')
     if pets: out.append('口頭禪：' + '、'.join(pets) + '，換著講（就是／八成／應該是／看起來像／my guess is／probably）')
+    # 2026-12-03 使用者轉來的整天審稿（RULES.md 3-5、4-3、4-7）：冒號先下標籤、名詞＋括號科普、免責尾巴、點題金句收尾、帳／約數口頭禪
+    zh_r = [it for it in R if it.get('lang') == 'zh']
+    col = [it['n'] for it in zh_r if re.search(r'^[^：\n]{4,}：', re.sub(r'https?://\S+', '', it['reply']).strip())]
+    if len(col) > max(3, len(zh_r) // 12): out.append(f'第一行用全形冒號先下標籤再解釋（「A 很 X，B 很 Y：…」）{len(col)} 則：{col}，一批一成以內，改用逗號順著講，或刪掉前面的鋪陳直接進重點（RULES.md 4-7）')
+    gloss = [it['n'] for it in zh_r if re.search(r'（[^）\n]{2,30}(的那種|那種)）|，就是[^，\n]{1,12}的(保單|那種|那批)|這個(指數|指標|數)(講|說|量)的是|，算的是', it['reply'])]
+    if len(gloss) > 2: out.append(f'名詞後面補括號或半句定義 {gloss}：對方不熟的詞直接換成白話、不提名詞；對方自己在用的詞直接用、不解釋（RULES.md 3-5）')
+    disc = [it['n'] for it in zh_r if re.search(r'(^|\n)[^\n]{0,16}(只當讀值|只當參考|僅供參考|當參考就好)\s*$', it['reply'])]
+    if disc: out.append(f'免責尾巴 {disc}：「只當讀值」這種單獨一行拿掉；口徑真的要講，併進數字那句（「推算約…」）（RULES.md 4-3）')
+    multi = [it for it in zh_r if len([x for x in it['reply'].split('\n') if x.strip() and not x.startswith('http')]) >= 2]
+    punch = [it['n'] for it in multi if (lambda L: len(L) <= 18 and not re.search(r'\d', L) and not L.endswith(('？', '?')))([x for x in it['reply'].split('\n') if x.strip() and not x.startswith('http')][-1].strip())]
+    if len(multi) >= 8 and len(punch) > len(multi) // 6: out.append(f'最後一行是不帶數字的短句 {len(punch)}/{len(multi)} 則：{punch}，裡面是比喻或點題總結的（「柴早就堆好了」「兩邊總有一邊要先讓步」）一天留兩三則，其他事實講完就停；補一句事實或口徑的（「這還是今天這一插之前的數字」）不用改（RULES.md 4-3）')
+    acc = [it['n'] for it in zh_r if re.search(r'帳(上|本|面)|的帳|帳很', it['reply'])]
+    if len(acc) > 5: out.append(f'「帳／帳上／帳本」{len(acc)} 則：{acc}，「另一邊的帳」是方向不是用詞，一批 5 則以內（RULES.md 4-7）')
+    approx = [it['n'] for it in zh_r if re.search(r'多半|左右|上下', it['reply'])]
+    if len(approx) > max(5, len(zh_r) // 8): out.append(f'「多半／左右／上下」{len(approx)} 則：約數換著寫（快、約、不到、出頭、將近、一半、三分之一），或乾脆不寫數字（RULES.md 3-4、4-7）')
     Z = [len(re.sub(r'\s', '', it['reply'])) for it in R if it.get('lang') == 'zh']
     if len(Z) >= 8 and pstdev(Z) / mean(Z) < 0.35: out.append(f'中文回覆長度太整齊（{min(Z)}–{max(Z)} 字，CV {pstdev(Z) / mean(Z):.2f}）：要有一行的、也有五行的')
     la = Counter(len([x for x in it['reply'].strip().split('\n') if x.strip()]) for it in R)   # 11/30 Gemini：34 則全是 2 行，接話也算進來
