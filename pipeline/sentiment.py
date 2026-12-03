@@ -111,7 +111,7 @@ def wiki_viz(px, last, step=2):
 
 
 # ---------- CME 機構持倉（CFTC） ----------
-COT_CODE, COT_BTC = '133741', 5
+COT_CODE, COT_BTC = '133741', 5   # 輸出全部已經乘過，是顆數；用 flows.cot 的人不要再乘 5（運營 11/28、12/03 兩次重複乘，基差被放大 5 倍）
 
 
 def cot_viz(px, last):
@@ -135,7 +135,7 @@ def cot_viz(px, last):
                 lev4=(lev1 - w4[2]) * COT_BTC if w4 else None, am4=(am1 - w4[3]) * COT_BTC if w4 else None, oi52=round((oi1 / w52[1] - 1) * 100, 1) if w52 else None,
                 lev_pct=pct(L, lev1), am_pct=pct(A, am1), lev_min=dict(date=W[L.index(min(L))][0], v=min(L) * COT_BTC), am_max=dict(date=W[A.index(max(A))][0], v=max(A) * COT_BTC),
                 since=W[0][0], weeks=len(W), rows=rows, src='CFTC', code=COT_CODE,
-                note='CFTC 金融期貨交易者持倉（Traders in Financial Futures，期貨部分），CME 比特幣期貨 133741，每口 5 顆；淨部位＝多單 − 空單；'
+                note='CFTC 金融期貨交易者持倉（Traders in Financial Futures，期貨部分），CME 比特幣期貨 133741；rows、lev、am、oi、lev4、am4 都已經換算成顆（每口 5 顆已經乘過），不要再乘 5；淨部位＝多單 − 空單；'
                      '槓桿基金的空單多半是基差交易（買現貨或 ETF、放空期貨），不等於看空；週二持倉、週五公布；只作讀值')
 
 
