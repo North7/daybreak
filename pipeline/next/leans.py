@@ -302,6 +302,19 @@ def cyccmp(L):   # 2026-11-25 改寫（WRITING.md）：背景圖，講這輪和�
         return V('neu', '這輪跌得淺，舊時間表套不上', 'A shallow fall; the old timetable doesn\'t fit', '前幾輪頂部後都跌掉四分之三以上、大約一年後見底；這輪跌得淺得多。跌得淺可能代表這輪的底比較高，也可能還沒跌完，這張圖分不出來，只當背景。',
                  'Past cycles lost three quarters or more after the top and bottomed about a year later; this one has fallen far less. That could mean a higher bottom this time, or that the fall is not over. This chart cannot tell which, so treat it as context.')
     return V('neu', '只是背景，不指方向', 'Context only', '這輪頂部後的跌幅和前幾輪同一時間差不多或更深；但只有三輪可以比，時間表只當參考。', 'This cycle\'s fall since the top is about as deep as past cycles by the same day, or deeper; with only three to compare, the timetable is a guide at most.')
+def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只有三輪、時間表套不上就不指方向
+    m = C(L).get('mvrv_halv')
+    if not m: return None
+    pv = [c for c in m['cycles'] if not c['now']]; ld = [c['low']['day'] for c in pv]; lv = [c['low']['v'] for c in pv]; f2 = lambda v: '%.2f' % v
+    cz, ce = 'MVRV 跌到 %s 以下（前幾輪底部最高的那一輪）' % f2(max(lv)), 'MVRV below %s (the highest of the past bottoms)' % f2(max(lv))
+    if m['mvrv'] <= max(lv):
+        return V('neu', '估值到了前幾輪底部的水準', 'Valuation is at past-bottom levels', 'MVRV %s，已經在前幾輪底部的 %s–%s 之間；但只有三輪可以比，前幾輪見底後也還有在 1 以下待好幾個月的，不指方向。' % (f2(m['mvrv']), f2(min(lv)), f2(max(lv))),
+                 'MVRV is %s, within the %s–%s of past bottoms; but there are only three cycles to compare, and past cycles still spent months below 1, so no direction.' % (f2(m['mvrv']), f2(min(lv)), f2(max(lv))), 'MVRV 回到 1 以上', 'MVRV back above 1')
+    if m['day_now'] > max(ld):
+        return V('neu', '時間到了，估值還沒到', 'The calendar says yes; valuation says not yet', '前三輪的底都在減半後第 %d–%d 天，現在第 %d 天；但 MVRV %s，還沒跌到前幾輪底部的 %s–%s。只有三輪可以比，時間表不能直接套，不指方向。' % (min(ld), max(ld), m['day_now'], f2(m['mvrv']), f2(min(lv)), f2(max(lv))),
+                 'The past three bottoms came on days %d–%d after the halving and today is day %d; but MVRV is %s, still above the %s–%s of past bottoms. With only three cycles, the timetable does not simply carry over, so no direction.' % (min(ld), max(ld), m['day_now'], f2(m['mvrv']), f2(min(lv)), f2(max(lv))), cz, ce)
+    return V('neu', '只是背景，不指方向', 'Context only', '前幾輪的底在減半後第 %d–%d 天、MVRV %s–%s；只有三輪可以比，時間表只當參考。' % (min(ld), max(ld), f2(min(lv)), f2(max(lv))),
+             'Past bottoms came on days %d–%d after the halving at MVRV %s–%s; with only three cycles, the timetable is a guide at most.' % (min(ld), max(ld), f2(min(lv)), f2(max(lv))), cz, ce)
 def dd(L):   # 2026-11-25 改寫：前提是這輪的低點守住，跌破就要重算
     x = O(L)['dd']['cyc']; bp = x['bottom_px']; more = sum(1 for d in x['past']['deep'] if d['v'] < x['value'])
     bz = x['bottom'][:7].replace('-', '/'); be = x['bottom'][:7]

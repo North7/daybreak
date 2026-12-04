@@ -1038,6 +1038,11 @@ try:
     _tops = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_tops']
     R['cycle_cmp'] = stage_viz.cycle_cmp_viz(globals().get('PXC') or {}, _tops, LAST)
 except Exception as e: errors.append(f'cycle_cmp {e}')
+# 2026-12-04 使用者看了 Murphy 的「減半後 MVRV 重疊曲線」後說「做，加成新卡」：減半後的 MVRV 四輪對齊（mvrv_halv.py）
+try:
+    import mvrv_halv
+    if globals().get('cm'): R['mvrv_halv'] = mvrv_halv.build(cm, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['halvings'], LAST)
+except Exception as e: errors.append(f'mvrv_halv {e}')
 # G4e. 2026-10-27 使用者要求：長期／短期持有者籌碼（LTH／STH URPD）。bitcoin-data 的 URPD 不分持有時間，
 #   用 G4 的 URPD × 前一晚 A 組快取的幣齡分布（hodl-waves-supply）× 每日價格區間（Kraken 日線、更早用 CoinMetrics）推算，見 cohort_urpd.py。
 #   推算、不是實體調整，只作讀值；每天的 URPD 與幣齡分布存進 cohort_cache/（bitcoin-data 免費層的 URPD 歷史只到約 2026-08-10）
