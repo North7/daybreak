@@ -1098,6 +1098,18 @@ Source: FRED · Kraken · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/stk/
 
+### US dollar net liquidity
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/netliq/
+
+### Business cycle (PMI) vs BTC
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/pmi/
+
 ### 2-year yield minus the Fed rate
 
 Bearish: The 2-year yield is 4.86% against a Fed target ceiling of 4.00%, 86 basis points above (through 12/3). The bond market is pricing further hikes. Versus 20 sessions ago: 25 basis points wider.

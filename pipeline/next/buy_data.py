@@ -881,6 +881,125 @@ def build(L, N, E, dn, X):
           dz='2 年期美債殖利率反映市場認為未來兩年聯準會的利率平均會在哪裡。它減掉現在的目標利率上限：高於 0（紅）代表債市在押加息，低於 0（綠）代表在押降息。上格是 BTC 價格。資料是美國財政部每日公布的殖利率和紐約聯準銀行公布的目標區間，%s 起。只作背景讀值。' % ymd(x['since'])[:7],
           de='The 2-year Treasury yield reflects where the market expects the Fed\'s rate to average over the next two years. Here it is shown minus the current target ceiling: above 0 (red) means bonds price hikes, below 0 (green) means they price cuts. The top pane is the BTC price. Data: the Treasury\'s daily yield and the target range published by the New York Fed, from %s. A background reading only.' % x['since'][:7])
 
+    def c_pmi():   # 2026-12-04 使用者「加入」（X 上有人說四年週期是和 PMI 共振）：OECD 美國企業信心（ISM 的免費替代）和 BTC 週期轉折、分段相關（pipeline/macro_cycle.py）
+        from say_data import own
+        x = (f.get('macro_cycle') or {}).get('pmi')
+        if not has(x, 'rows', 60): return NA('pmi', '景氣循環（PMI）與 BTC', 'Business cycle (PMI) vs BTC', '美國企業信心（flows.macro_cycle）', 'US business confidence (flows.macro_cycle)')
+        ymm = lambda m: m[:7].replace('-', '/')
+        rows = [[dn(r[0]), r[1], r[2], r[3]] for r in x['rows']]
+        D = {r[0][:7]: r[1] for r in x['rows']}
+        T = x['turns']; done = [t for t in T if not t['pending']]; pend = [t for t in T if t['pending']]
+        lagz = lambda t: 'BTC 早 %d 個月' % t['lag'] if t['lag'] > 0 else 'BTC 晚 %d 個月' % -t['lag'] if t['lag'] < 0 else '同一個月'
+        lage = lambda t: 'BTC %d months earlier' % t['lag'] if t['lag'] > 0 else 'BTC %d months later' % -t['lag'] if t['lag'] < 0 else 'same month'
+        marks, spans = [], []
+        for t in T:
+            top = t['kind'] == 'top'; col = 'dn' if top else 'up'; d_ = dn(t['pmi'] + '-15'); v_ = D.get(t['pmi'])
+            if t['pending']:
+                marks.append(dict(d=d_, v=v_, col=col, up=1, zh='還在升 · BTC %s 已見頂' % ymm(t['btc']), en='Still rising · BTC topped %s' % t['btc'][:7]))
+            else:
+                marks.append(dict(d=d_, v=v_, col=col, up=1 if top else 0, zh='%s%s · %s' % (ymm(t['pmi']), '頂' if top else '底', lagz(t)), en='%s %s · %s' % (t['pmi'], 'peak' if top else 'trough', lage(t))))
+            a_, b_ = sorted((dn(t['btc']), d_)); spans.append(dict(a=a_, b=b_, col=col, op=.14))
+        lead = {l['k']: l['r'] for l in x['lead']}
+        sg = lambda r: mi('%+.2f' % r)
+        f0 = next(r[0] for r in x['rows'] if r[2] is not None)   # 第一段從 BTC 有一年漲跌的那個月起
+        def segl(s):
+            return '%s–%s' % (ymm(s['a'] or f0), '現在' if s['now'] else ymm(s['b'])), '%s–%s' % ((s['a'] or f0)[:7], 'now' if s['now'] else s['b'][:7])
+        lrows = []
+        for s in x['seg']:
+            if s['r'] is None: continue
+            z, e = segl(s); r = s['r']
+            lrows.append(row(z, e, sg(r), ve=sg(r), col='up' if r >= .3 else 'dn' if r <= -.3 else 'k2', bar=(r + 1) * 50, mk=50,
+              nz='同向：企業信心高的時候 BTC 一年漲得多' if r >= .3 else '反向：企業信心低的時候 BTC 反而漲' if r <= -.3 else '幾乎無關',
+              ne='Same direction: BTC gained more over a year when confidence was high' if r >= .3 else 'Opposite: BTC rose while confidence was low' if r <= -.3 else 'Almost unrelated'))
+        nf, nd_ = sum(1 for t in done if t['lag'] > 0), len(done)
+        rng_ = [t['lag'] for t in done if t['lag'] > 0]
+        pz = '這一輪 BTC %s 見頂，企業信心到 %s 還在升（%s 個月了）。' % (ymm(pend[0]['btc']), ymm(x['date']), pend[0]['lag']) if pend else ''
+        pe = ' This cycle BTC topped in %s, and confidence was still rising in %s (%s months on).' % (pend[0]['btc'][:7], x['date'], pend[0]['lag']) if pend else ''
+        items = [('現在', 'Now', '%.2f' % x['v'], '%.2f' % x['v'], 'neu',
+                  '%s 美國企業信心 %.2f（100＝長期平均），6 個月%s，是近兩年最高。' % (ymm(x['date']), x['v'], '多了 %.2f' % x['chg6'] if x['chg6'] > 0 else '少了 %.2f' % -x['chg6']) if x['peak'] == x['date'] else
+                  '%s 美國企業信心 %.2f（100＝長期平均），6 個月%s。' % (ymm(x['date']), x['v'], '多了 %.2f' % x['chg6'] if x['chg6'] > 0 else '少了 %.2f' % -x['chg6']),
+                  'US business confidence was %.2f in %s (100 = long-run average), %+.2f over 6 months.' % (x['v'], x['date'], x['chg6'])),
+                 ('誰先轉', 'Who turns first', '%d／%d' % (nf, nd_), '%d of %d' % (nf, nd_), 'neu',
+                  '已確認的 %d 次週期頂和底，%d 次是 BTC 先轉，早 %d–%d 個月；只有 2021 年的頂是企業信心先轉。%s' % (nd_, nf, min(rng_), max(rng_), pz),
+                  'Of %d confirmed cycle tops and bottoms, BTC turned first %d times, %d–%d months earlier; only the 2021 top saw confidence turn first.%s' % (nd_, nf, min(rng_), max(rng_), pe))]
+        m0 = dict(mz='轉折對照', me='Turning points', hz='美國企業信心減 100（0＝長期平均）', he='US business confidence minus 100 (0 = long-run average)', f='s2', rows=rows, p=3, hero=0, rng=0,
+          ser=[ser(1, zh='企業信心減 100', en='Confidence minus 100', col='c3', w=1.6), ser(2, hide=1, zh='BTC 一年漲跌', en='BTC 1-year change', f='pct1')],
+          refs=[dict(v=0, col='k2', solid=1)], marks=marks, spans=spans,
+          leg=[['dn', '塗色：BTC 見頂到企業信心見頂', 'Shaded: BTC top to confidence peak', 'box'], ['up', '塗色：BTC 見底到企業信心見底', 'Shaded: BTC bottom to confidence trough', 'box']],
+          src='OECD · ' + ymm(x['date']), srce='OECD · ' + x['date'], say=own(items,
+            '企業信心沒有走在 BTC 前面：%d 次轉折有 %d 次是 BTC 先轉，這一輪更是 BTC 跌、企業信心升。' % (nd_, nf),
+            'Business confidence does not lead BTC: BTC turned first in %d of %d turns, and this cycle BTC fell while confidence rose.' % (nf, nd_)),
+          dz='這是什麼：OECD 編的美國企業信心指數，來自製造業採購經理調查，走勢和常說的 ISM 製造業 PMI 幾乎一樣（ISM 官方歷史資料要付費）。100 是長期平均，圖上減掉 100，高於 0 代表景氣比平常好。上格是 BTC 價格。'
+             '怎麼看：標記是每次 BTC 週期頂和底前後 12 個月內，企業信心的最高點和最低點；塗色是兩邊轉折之間的那段時間，寫著誰先轉、差幾個月。'
+             '要保留的地方：只有 %d 次可以比；這個指數大約晚一個月公布，最新一個月之後還會修正。' % nd_,
+          de='What it is: the OECD\'s US business confidence index, built from manufacturing purchasing-manager surveys; it tracks the widely quoted ISM manufacturing PMI closely (ISM\'s own history is paid). 100 is the long-run average; the chart subtracts 100, so above 0 means business is better than usual. The top pane is the BTC price. '
+             'How to read it: marks are confidence\'s high and low within 12 months of each BTC cycle top and bottom; the shading spans the gap between the two turns and says who turned first and by how many months. '
+             'Caveats: only %d turns to compare; the index is published about a month late and the latest month gets revised.' % nd_)
+        m1 = dict(mz='每一輪同不同步', me='In step each cycle?', hz='BTC 一年漲跌和企業信心的相關係數', he='Correlation of BTC\'s 1-year change with confidence',
+          hs=dict(v=x['seg'][-1]['r'], f='s2'), notag=1, list=dict(rows=lrows), src='OECD · CoinMetrics · ' + ymm(x['date']), srce='OECD · CoinMetrics · ' + x['date'],
+          dz='這是什麼：把每一輪（相鄰兩個 BTC 週期底之間，最後一段到現在）分開，算每個月 BTC 一年漲跌和企業信心高低的相關係數。+1 是完全同向、−1 是完全反向、0 是無關。'
+             '怎麼看：長條中間的細線是 0。只有中間兩輪是同向，這一輪變成反向；全期合起來 %s，企業信心往前挪 3 個月變 %s、6 個月變 %s，越往前越弱，所以它不是領先指標。'
+             '要保留的地方：一年漲跌是每個月重疊算的，相關係數會被高估；每一輪只有四年左右。' % (sg(lead[0]), sg(lead[3]), sg(lead[6])),
+          de='What it is: each cycle (between two BTC cycle bottoms, the last one running to now) is taken on its own, correlating BTC\'s 1-year change each month with the level of business confidence. +1 means fully in step, −1 fully opposite, 0 unrelated. '
+             'How to read it: the thin line on each bar marks 0. Only the middle two cycles moved together; this cycle runs opposite. Across all years the figure is %s; shifting confidence 3 months earlier gives %s and 6 months %s, weaker the further ahead, so it is not a leading indicator. '
+             'Caveats: 1-year changes overlap month to month, which inflates correlations; each cycle is only about four years.' % (sg(lead[0]), sg(lead[3]), sg(lead[6])))
+        say_ = m0.pop('say')
+        return dict(k='pmi', say=say_, zh='景氣循環（PMI）與 BTC', en='Business cycle (PMI) vs BTC', modes=[m0, m1],
+          dz='「四年週期是和 PMI 的景氣循環一起走」是常見的說法。第一頁把美國企業信心（和 ISM 製造業 PMI 同步）的轉折和 BTC 週期頂底對照，第二頁看每一輪兩邊同不同步。',
+          de='A common claim is that the four-year cycle rides the PMI business cycle. The first view lines up turns in US business confidence (in step with the ISM manufacturing PMI) against BTC cycle tops and bottoms; the second checks whether the two moved together in each cycle.')
+
+    def c_netliq():   # 2026-12-04 同上：美元淨流動性＝聯準會資產負債表 − 財政部帳戶 − 逆回購（pipeline/macro_cycle.py）。一年變化為正用綠、負用紅
+        from say_data import own
+        x = (f.get('macro_cycle') or {}).get('nl')
+        if not has(x, 'rows', 200): return NA('netliq', '美元淨流動性', 'US dollar net liquidity', '聯準會資產負債表資料（flows.macro_cycle）', 'Fed balance-sheet data (flows.macro_cycle)')
+        ymm = lambda m: m[:7].replace('-', '/')
+        rows = thin([[dn(r[0]), r[1], r[2], r[3], r[4]] for r in x['rows']], 2, step=2)
+        lead = {l['k']: l['r'] for l in x['lead']}
+        sg = lambda r: mi('%+.2f' % r)
+        lrows = []
+        for s in x['seg']:
+            if s['r'] is None: continue
+            a = s['a'] or x['rows'][0][0]; z = '%s–%s' % (ymm(a), '現在' if s['now'] else ymm(s['b'])); e = '%s–%s' % (a[:7], 'now' if s['now'] else s['b'][:7]); r = s['r']
+            lrows.append(row(z, e, sg(r), ve=sg(r), col='up' if r >= .3 else 'dn' if r <= -.3 else 'k2', bar=(r + 1) * 50, mk=50,
+              nz='同向：淨流動性擴張的時候 BTC 一年漲得多' if r >= .3 else '反向' if r <= -.3 else '同向但很弱',
+              ne='Same direction: BTC gained more over a year while net liquidity grew' if r >= .3 else 'Opposite' if r <= -.3 else 'Same direction but weak'))
+        lrows.append(row('淨流動性往前挪 13 週', 'Net liquidity shifted 13 weeks earlier', sg(lead[13]), ve=sg(lead[13]), col='k2', bar=(lead[13] + 1) * 50, mk=50,
+          nz='全期同時比是 %s，往前挪就變弱，不是領先指標' % sg(lead[0]), ne='%s when lined up week for week; weaker when shifted ahead, so not a leading indicator' % sg(lead[0])))
+        lrows.append(row('淨流動性往前挪 26 週', 'Net liquidity shifted 26 weeks earlier', sg(lead[26]), ve=sg(lead[26]), col='k2', bar=(lead[26] + 1) * 50, mk=50, nz='挪越多越弱', ne='The further ahead, the weaker'))
+        y = x['yoy']; lo = x.get('low_yoy')
+        now_z = '%s 淨流動性 %s 億美元，一年%s %.1f%%，13 週%s %s 億美元。' % (md(x['date']), format(round(x['v'] * 10), ','), '多了' if y >= 0 else '少了', abs(y), '多了' if (x['chg13'] or 0) >= 0 else '少了', format(abs(round((x['chg13'] or 0) * 10)), ','))
+        now_e = 'Net liquidity was $%sB on %s, %+.1f%% over a year and %+.0fB over 13 weeks.' % (format(round(x['v']), ','), x['date'], y, x['chg13'] or 0)
+        if lo and lo['v'] < 0 and y > 0:
+            now_z += '今年 %s 一年變化最低到 %s，之後轉正：用這個口徑看，現在不是在收緊。' % (md(lo['d']), mi('%.1f%%' % lo['v'])); now_e += ' The yearly change bottomed at %.1f%% on %s and has since turned positive: by this measure liquidity is not tightening now.' % (lo['v'], lo['d'])
+        seg_r = [s['r'] for s in x['seg'] if s['r'] is not None]
+        items = [('現在', 'Now', mi('%+.1f%%' % y), mi('%+.1f%%' % y), 'neu', now_z, now_e),
+                 ('和 BTC 的關係', 'Link to BTC', '%s 到 %s' % (sg(min(seg_r)), sg(max(seg_r))), '%s to %s' % (sg(min(seg_r)), sg(max(seg_r))), 'neu',
+                  '每一輪的相關係數都是正的（%s 到 %s），但往前挪 13 週就從 %s 降到 %s：它和 BTC 同時動，不能拿來提前看。' % (sg(min(seg_r)), sg(max(seg_r)), sg(lead[0]), sg(lead[13])),
+                  'Every cycle shows a positive correlation (%s to %s), but shifting it 13 weeks ahead drops it from %s to %s: it moves with BTC, not ahead of it.' % (sg(min(seg_r)), sg(max(seg_r)), sg(lead[0]), sg(lead[13])))]
+        m0 = dict(mz='一年變化', me='1-year change', hz='淨流動性一年變化', he='Net liquidity, 1-year change', f='pct1', rows=rows, p=4, hero=0, rng=0,
+          ser=[ser(2, zh='淨流動性一年變化', en='Net liquidity, 1-year change', t='sign', base=0, hi='up', lo='dn', w=1.5), ser(1, hide=1, zh='淨流動性（十億美元）', en='Net liquidity ($B)', f='n0'), ser(3, hide=1, zh='BTC 一年漲跌', en='BTC 1-year change', f='pct1')],
+          refs=[dict(v=0, col='k2', solid=1)],
+          leg=[['up', '一年比一年多：在擴張', 'Higher than a year ago: expanding', 'box'], ['dn', '一年比一年少：在收縮', 'Lower than a year ago: shrinking', 'box']],
+          src='FRED · ' + md(x['date']), srce='FRED · ' + x['date'], say=own(items,
+            '美元淨流動性和 BTC 大致同方向，但不領先；現在一年多了 %.1f%%，不是收緊。' % y if y > 0 else '美元淨流動性和 BTC 大致同方向，但不領先；現在一年少了 %.1f%%。' % -y,
+            'US dollar net liquidity broadly moves with BTC but does not lead it; it is %+.1f%% over a year now.' % y),
+          dz='這是什麼：聯準會資產負債表的總資產，扣掉財政部放在聯準會的錢和隔夜逆回購，剩下的就是真的流到金融體系的美元，常被叫做「淨流動性」。這裡畫它和一年前比多了或少了幾 %%，綠色是擴張、紅色是收縮；上格是 BTC 價格。'
+             '怎麼看：綠色連成一片時通常 BTC 也在漲，紅色時多半在跌，但兩邊幾乎同時發生。'
+             '要保留的地方：這只算美國，沒算其他央行；每週三一筆，%s 起。' % ymm(x['rows'][0][0]),
+          de='What it is: the Fed\'s total assets minus the Treasury\'s cash at the Fed and overnight reverse repos, i.e. the dollars actually left in the financial system, often called "net liquidity". The chart shows its change from a year earlier: green is expanding, red is shrinking; the top pane is the BTC price. '
+             'How to read it: long green stretches usually come with BTC rising and red with BTC falling, but the two happen at about the same time. '
+             'Caveats: US only, no other central banks; one reading each Wednesday, from %s.' % x['rows'][0][0][:7])
+        m1 = dict(mz='每一輪同不同步', me='In step each cycle?', hz='BTC 一年漲跌和淨流動性一年變化的相關係數', he='Correlation of BTC\'s 1-year change with net liquidity\'s',
+          hs=dict(v=x['seg'][-1]['r'], f='s2'), notag=1, list=dict(rows=lrows), src='FRED · CoinMetrics · ' + md(x['date']), srce='FRED · CoinMetrics · ' + x['date'],
+          dz='這是什麼：把每一輪（相鄰兩個 BTC 週期底之間，最後一段到現在）分開，算每週 BTC 一年漲跌和淨流動性一年變化的相關係數；最後兩列把淨流動性往前挪，看它能不能提前反映。+1 是完全同向、0 是無關。'
+             '要保留的地方：一年變化每週重疊算，相關係數會被高估；同向不代表誰帶動誰。',
+          de='What it is: each cycle (between two BTC cycle bottoms, the last running to now) is taken on its own, correlating BTC\'s 1-year change each week with net liquidity\'s; the last two rows shift net liquidity earlier to see whether it leads. +1 means fully in step, 0 unrelated. '
+             'Caveats: 1-year changes overlap week to week, which inflates correlations; moving together does not say which drives which.')
+        say_ = m0.pop('say')
+        return dict(k='netliq', say=say_, zh='美元淨流動性', en='US dollar net liquidity', modes=[m0, m1],
+          dz='「流動性收緊，高貝塔資產就漲不起來」是常見的說法。第一頁是美元淨流動性（聯準會資產負債表扣掉財政部帳戶和逆回購）一年的變化，第二頁看每一輪它和 BTC 同不同步、有沒有領先。',
+          de='A common claim is that high-beta assets cannot rise while liquidity tightens. The first view is the 1-year change in US dollar net liquidity (the Fed balance sheet minus the Treasury account and reverse repos); the second checks whether it moved with BTC in each cycle and whether it leads.')
+
     def c_macro():   # 現有網站只有讀數（V.flows 的 kpi 和 flInterp），沒有走勢圖，所以是清單卡；語氣色照 flInterp：warn→c5、neg→dn、pos→up、其餘灰
         fr = f.get('fred') or {}; nq = fr.get('NASDAQCOM') or {}; dx = fr.get('DTWEXBGS') or {}; tn = fr.get('DGS10') or {}; rr = f.get('dfii10') or {}; rows = []
         if nq.get('corr30') is not None:
@@ -921,5 +1040,5 @@ def build(L, N, E, dn, X):
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
-        grp('大環境', 'Macro', '美股、黃金、利率和美元怎麼走', 'What stocks, gold, rates and the dollar are doing', [c_stk(), c_r2y(), c_fed(), c_macro()]),
+        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_macro()]),
     ]
