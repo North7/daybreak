@@ -1363,7 +1363,7 @@ svg.lq { position: absolute; left: 0; display: block; overflow: visible; pointer
   .oc-fx .or-s { height: 44px; }
   .oc-fx .or-v { font-size: 14px; }
 }
-/* ㊶ 畫面外的區塊（.pzd，由 PIO 標）：所有動畫暫停，省下捲動時的樣式重算和重畫 */
+/* ㊸ 畫面外的區塊（.pzd，由 PIO 標）：所有動畫暫停，省下捲動時的樣式重算和重畫 */
 .oc .pzd, .oc .pzd *, .oc .pzd::before, .oc .pzd::after, .oc .pzd *::before, .oc .pzd *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .oc.io .fc.in { animation: none !important; } .oc .ol-c::after { display: none !important; } .oc.io .fc:not(.in) { opacity: 1; } }
 /* ㉟ 介面細節六項（2026-11-18，使用者看了 uberdesigner 介面元件庫的筆記後選的：「先做三個小的」，再加三個）。只借動作，外觀照全站：不發光、不用漸層、用全站的彈簧。減少動態時都直接到結果。
@@ -2848,7 +2848,7 @@ function initOC() {
     el.classList.add('mo'); if (AGV) el.classList.add('agv'); const secs = $('#oc-secs'), bar = $('#oc-bar'), prog = $('#oc-prog'); let scanQ = 0;
     const MIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; MIO.unobserve(t); const run = () => { if (!t.isConnected) return; SEEN.add(seenK(t)); if (t.classList.contains('fs-h')) { t.classList.add('m-in'); agHead(t); } else if (t.classList.contains('frl')) { t.classList.add('in'); agRows(t); } else { agent(t); rollDigits(t.querySelector('.ol-big'), 1000 + (parseFloat(t.style.getPropertyValue('--i')) || 0) * 110); } }, wait = bootEnd - performance.now(); if (wait > 0) setTimeout(run, wait); else run(); }), { rootMargin: '0px 0px -6% 0px' });
     /* 2026-12-04 使用者：「整個網站感覺還是有點卡」。手機（CPU 降 4 倍）量到捲動時一半的主執行緒時間花在無限循環的裝飾動畫
-       （圖上的光點掃描、脈衝圈、流動虛線、標題反光、訊號點），畫面外的也一直在跑。看不到的區塊加 .pzd，裡面所有動畫暫停，捲回來從原處接著動（㊶） */
+       （圖上的光點掃描、脈衝圈、流動虛線、標題反光、訊號點），畫面外的也一直在跑。看不到的區塊加 .pzd，裡面所有動畫暫停，捲回來從原處接著動（㊸） */
     const PIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pzd', !e.isIntersecting)), { rootMargin: '160px 0px' }) : null;
     if (PIO) PIO.observe(hd);
     /* 五個 AI，各有分工；顏色是幾乎同一個灰，只差一點色相（⑲ 1） */
@@ -3075,9 +3075,21 @@ function initOC() {
     LQ.sync(); $('#oc-ctl').innerHTML = ctl();
   }
   function headBody() { const f = stg.querySelector('.os[data-k="' + ci + '"] .os-in'); if (f) f.insertAdjacentHTML('beforeend', `<div class="os-b"><div class="${O.brief ? 'ov br' : O.map || O.dial || O.flow || O.crowd ? 'ov mp' : 'ov gn'}"><div class="ov-l" id="oc-ol0"></div><div class="ov-m" id="oc-or0"></div></div></div>`); }
-  function renderSecs() {
-    SEC = {}; $('#oc-secs').innerHTML = G.map((x, j) => `<section class="fs" id="oc-s${j + 1}"><div class="fs-h"><span class="k">${p2(j + 1)} / ${p2(G.length)}</span><h3>${esc(T(x.zh, x.en))}</h3><span class="n" role="img" aria-label="${x.charts.length} ${T('張圖', 'charts')}">${ICS('chart')}${x.charts.length}</span>${secHtml(x)}</div><div class="fg" id="oc-g${j + 1}"></div></section>`).join('');
-    G.forEach((x, i) => renderFlat(i + 1)); $('#oc-secs').dataset.ci = ci;   /* 找圖要等新的一頁畫好才找目標（舊頁的 id 一樣） */
+  /* ㊹ 2026-12-04 使用者選「處理切分頁停頓」：換頁時一次畫完整頁的圖，手機（CPU 降 4 倍）卡 150–290ms。換頁（prog）改成先畫到蓋過畫面的那幾段，
+     其餘一段一段在之後的工作裡補上，每段之間瀏覽器可以先畫一格、處理手指。整頁畫完才設 dataset.ci 和放上一頁／下一頁（找圖靠 dataset.ci 等新頁畫好）。
+     換語言、首次載入、分享模式照舊一次畫完（keep 要量整頁高度、分享截圖要一次到位）。又換頁或重畫時 secTk 變了，舊的補畫就停 */
+  let secTk = 0;
+  function renderSecs(prog) {
+    const tk = ++secTk, sc0 = $('#oc-secs');
+    SEC = {}; sc0.innerHTML = G.map((x, j) => `<section class="fs" id="oc-s${j + 1}"><div class="fs-h"><span class="k">${p2(j + 1)} / ${p2(G.length)}</span><h3>${esc(T(x.zh, x.en))}</h3><span class="n" role="img" aria-label="${x.charts.length} ${T('張圖', 'charts')}">${ICS('chart')}${x.charts.length}</span>${secHtml(x)}</div><div class="fg" id="oc-g${j + 1}"></div></section>`).join('');
+    if (!prog || SHARE) { G.forEach((x, i) => renderFlat(i + 1)); secsDone(); return; }
+    let j = 0; const lim = innerHeight * 1.15;
+    while (j < G.length && (j === 0 || $('#oc-s' + (j + 1)).getBoundingClientRect().top < lim)) renderFlat(++j);   /* 看得到的幾段先畫 */
+    spy(); const step = () => { if (tk !== secTk) return; if (j < G.length) { renderFlat(++j); setTimeout(step, 0); } else secsDone(); };
+    setTimeout(step, 0);
+  }
+  function secsDone() {
+    $('#oc-secs').dataset.ci = ci;   /* 找圖要等新的一頁畫好才找目標（舊頁的 id 一樣） */
     const av = CH.map((c, i) => i).filter(i => !CH[i].todo), at = av.indexOf(ci), pv = at > 0 ? av[at - 1] : null, nx = at < av.length - 1 ? av[at + 1] : null, pb = (i, cls, lab) => i == null ? '<span></span>' : `<button type="button" class="${cls}" data-ch="${i}"><small>${lab}</small><b>${esc(T(CH[i].zh, CH[i].en))}</b><span>${esc(T(CH[i].qz, CH[i].qe))}</span></button>`;
     $('#oc-secs').insertAdjacentHTML('beforeend', `<nav class="pn" aria-label="${T('上一頁和下一頁', 'Previous and next page')}">${pb(pv, 'pv', IC('back'))}${pb(nx, 'nx', IC('go'))}</nav>`); spy();
   }
@@ -3158,7 +3170,7 @@ function initOC() {
   function goCh(i) { if (i !== ci && LITE) setTimeout(() => nbr(i), 1500); if (i !== ci && CH[i] && !CH[i].todo && CH[i].lz) { lzWant = i; el.classList.add('lzw'); loadCh(i).then(() => { el.classList.remove('lzw'); if (lzWant === i) goCh(i); }, () => el.classList.remove('lzw')); return; } lzWant = i; SEEN.clear();
     if (i === ci || !CH[i] || CH[i].todo) return; const mf0 = agMorphHook ? agMorphHook(i) : null; const old = stg.querySelector('.os[data-k="' + ci + '"] .os-b'); if (old) old.remove(); closeFx();
     ci = i; O = CH[ci]; G = O.groups; REG = {}; ord = order(); place(); headBody(); renderBar(); renderOv(); poster(); hx(); place(); if (mf0) mf0(); if (HDA) hdaIn();
-    const sc = $('#oc-secs'); sc.classList.add('sw'); setTimeout(() => { renderSecs(); sc.classList.remove('sw'); }, reduce ? 0 : 170);
+    const sc = $('#oc-secs'); sc.classList.add('sw'); setTimeout(() => { renderSecs(1); sc.classList.remove('sw'); }, reduce ? 0 : 170);
   }
   function renderCmp() { const a = $('#oc-cmp1'), b = $('#oc-cmp2'), cy = [].concat.apply([], CH.map(x => [].concat.apply([], x.groups.map(q => q.charts)))).find(x => x.k === 'aviv' && !x.stub); if (!a || !b || !cy) return; const c = cy, keep = lay, t0 = T0(SP(c), c); lay = 'sp'; leadChart(a, c, 91, t0); lay = 'ov'; leadChart(b, c, 92, t0); lay = keep; $('#oc-cmpn').textContent = T(c.zh, c.en); }
   var tv = null;   /* 日夜鍵的位置：0＝深夜，1＝白天，中間是黃昏／清晨；null＝還沒拖過，照 th */
