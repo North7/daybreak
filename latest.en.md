@@ -201,21 +201,21 @@ Page: https://daybreak.aronlab.dev/en/charts/pi/
 
 ### Tidemark: an outside model's top and bottom scores
 
-Bullish: This outside model puts us in its bottom zone: a bottom score of 54, past the line at 50. That does not make this the exact low.
+Bullish: This outside model puts us in its bottom zone: a bottom score of 60, past the line at 50. That does not make this the exact low.
 
 What it shows: What it is: Tidemark is an outside composite model, not one of ours. It scores on-chain valuation, holder behaviour, flows, leverage and sentiment, adds how long it has been since the last top or bottom, and combines them into two 0–100 scores: the top score for how close a top is, the bottom score for how close a bottom is. Reading it: each row is one score, and the ticks on the bars are the lines: 50 opens the top window and 70 is high alert; 50 is the bottom zone and 70 a strong bottom. The rows below are its categories (higher is hotter); any without data today are marked. Caveats: Tidemark sets the rules and weights and may change them; we copy its daily scores and have not backtested them ourselves.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/2
+Source: third-party model · weekly since 2011, daily for the past year · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/tm/
 
 ### Tidemark scores over time
 
-Bullish: This outside model puts us in its bottom zone: a bottom score of 54, past the line at 50. That does not make this the exact low.
+Bullish: This outside model puts us in its bottom zone: a bottom score of 60, past the line at 50. That does not make this the exact low.
 
 What it shows: What it is: the history of the two scores from the outside model Tidemark (see the previous card), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. Reading it: in the top view the thick line is the top score, the other solid line is heat (how expensive) and the grey dashes are timing (how close to when past tops came); horizontal lines mark the 50 window and 70 alert, vertical dashes past tops. In the bottom view the thick green line is the bottom score and the blue line is cold (how cheap); the horizontal line is the 50 bottom zone, vertical dashes past bottoms, and the green dotted line this cycle's low so far. Caveats: the history is back-calculated under today's rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark's live reading for that day (the same figure as the previous card); the back-calculated history can differ by a few points on the same day.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/2
+Source: third-party model · weekly since 2011, daily for the past year · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/tmh/
 
@@ -486,31 +486,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$15M: −$0M above price and −$14M below.
+Neutral: Total gamma within 45 days is −$14M: −$0M above price and −$14M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-04 04:31 UTC
+Source: Deribit · 12-04 06:09 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $49.4K–$50.9K (−3.6%) and above $61.5K–$63.6K (+20.2%).
+Bearish: The brightest band below is $49.4K–$50.9K (−2.6%) and above $61.5K–$63.6K (+21.5%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/4 04:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/4 06:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $588M of bids and $413M of asks, a ratio of 1.43: thicker support below.
+Bullish: Within ±15%: $634M of bids and $409M of asks, a ratio of 1.55: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-04 04:32 UTC
+Source: 13 exchanges · ±15% · snapshot 12-04 06:10 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -595,7 +595,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sopr/
 
 ### Short-Term Holder Realized Profit and Loss
 
-Bearish: Short-term holders realized 0.13 times as much profit as loss (0.21 a week ago), mostly because loss-taking rose.
+Bearish: Short-term holders realized 0.11 times as much profit as loss (0.22 a week ago), mostly because loss-taking rose.
 
 What it shows: Profit and loss realized by short-term holders each day (BTC, log scale). Orange above green means more loss-taking.
 
@@ -727,7 +727,7 @@ Page: https://daybreak.aronlab.dev/en/charts/mom/
 
 Bullish: Long-term holders sold $5.8B at a loss over 7 days, 0.55% of market cap, the 96th percentile since 2015.
 
-What it shows: What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin's market cap; higher means even the most patient holders are selling at a loss. How to read it: price on top, the share below; "Daily USD" shows dollar amounts per day, comparable with Glassnode charts. For what followed past peaks, see "LTH Realized Loss Peaks"; for who sells at a loss first and more, see "STH vs LTH Realized Loss". Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view).
+What it shows: What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin's market cap; higher means even the most patient holders are selling at a loss. How to read it: price on top, the share below; "Daily USD" shows dollar amounts per day, comparable with Glassnode charts. For what followed past peaks, see "LTH Realized Loss Peaks"; for who sells at a loss first and more, see "STH vs LTH Realized Loss". History (since 2015): of 7 first entries into the top 5% with a full year after, 6 were higher a year later, but 3 first fell another 48%–51% within six months. Days between the 60th and 95th percentile were higher 90 days later 56% of the time, close to 60% for any day. Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view).
 
 Source: Bitview · 12/3
 
@@ -846,7 +846,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is +0.07%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is +0.06%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (32 days so far).
 
@@ -1110,7 +1110,7 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
-Bearish: The market prices a hike at 99%
+Bearish: The market prices a hike at 98%
 
 What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
@@ -1118,7 +1118,7 @@ Page: https://daybreak.aronlab.dev/en/charts/fedmkt/
 
 ### Rates, the dollar and correlations
 
-Bearish: BTC moves closely with the Nasdaq (30-day correlation 0.75); the dollar is not the main driver now.
+Bearish: BTC moves closely with the Nasdaq (30-day correlation 0.57); the dollar is not the main driver now.
 
 What it shows: The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.
 
@@ -1145,9 +1145,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Neutral: Annualized basis runs -1.0–4.5% across expiries, higher further out; the level is neutral.
+Neutral: Annualized basis runs -0.7–4.5% across expiries, higher further out; the level is neutral.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -1.0–4.5%, which is very low: little demand to be long; perpetual funding is −8.8% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -0.7–4.5%, which is very low: little demand to be long; perpetual funding is −11.1% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1233,9 +1233,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $43.7K and $62.4K, with a 50% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $43.2K and $62.2K, with a 51% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $43.7K to $62.4K; at the 2027/09/24 expiry the median is $52.2K, with a 50% chance of settling below the realized price $52.5K and 24% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $43.2K to $62.2K; at the 2027/09/24 expiry the median is $52K, with a 51% chance of settling below the realized price $52.5K and 23% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
