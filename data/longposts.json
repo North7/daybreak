@@ -939,7 +939,8 @@
    "charts": [],
    "note": "補充篇（主長文是 etfb），取代撤掉的 Plan C。使用者 12/5 清晨看到 Shkreli P=BQP 傳言要深挖寫一篇。重點：傳言一層比一層大、證據一層比一層少；P2PK 老幣 12/4 一天搬 5,050 顆（2014 以來最多），但 6,400 顆裡 5,700 顆在 Shkreli 發文前就搬了，每次 50 顆的倍數；紐約無主地址官司也是搬家理由。已過 Claude 反方審稿（時間對不上、NSA P-384 推論、強平猜測都已改）。發前：重抓 Bitview（5,050 會變）、看 12/4 那批有沒有人公布去向、OpenAI 有沒有正式回應。研究在私人 ops/research/2026-12-05-pbqp/。",
    "posted": null,
-   "writer": "claude"
+   "writer": "claude",
+   "max_len": 1060
   }
  ],
  "used": [
