@@ -217,10 +217,29 @@ def _w2(m):   # 2026-11-28 第二個低谷（oc_extra._w2）：現在走到哪�
                       'Times higher 90 days later; median %s, against %d%% higher and a median of %s for any day. Not a bottom signal.' % (pc(r['med'], 0), b['up'], pc(b['med'], 0))))
     return out
 
-def lthrl(L):   # 2026-11-26 改寫（WRITING.md）：長文 session 轉告的需求，讀數講「這一波退了沒、像哪一次」（bv_more 第 11 段）
-    x = L['onchain']['lthrl']; w = (L['onchain'].get('bvx') or {}).get('lthw')
-    if not w or not w.get('eps'):
-        return '長期持有者 7 天認賠 %s，佔市值 %.2f%%。' % (yi(x['usd7_m'], False), x['rel']), 'Long-term holders realized %s of losses over 7 days, %.2f%% of market cap.' % (bn(x['usd7_m'], False), x['rel']), []
+def lthrl(L):   # 2026-12-04 拆卡：這張只講「賠錢賣得多兇」（佔市值、單日金額）；退潮 → lthpk，長短期 → lthvs
+    x = L['onchain']['lthrl']; dl = x.get('daily') or {}; bt = x.get('bt') or {}
+    yz = lambda m: ('%.0f 億美元' if m >= 1000 else '%.1f 億美元') % (m / 100); ye = lambda m: '$%.1fB' % (m / 1000) if m >= 1000 else '$%.0fM' % m
+    sz = '長期持有者 7 天賠錢賣出 %s，佔市值 %.2f%%，在 2015 年以來第 %.0f 百分位。' % (yz(x['usd7_m']), x['rel'], x['pct'])
+    se = 'Long-term holders sold %s at a loss over 7 days, %.2f%% of market cap, the %s percentile since 2015.' % (ye(x['usd7_m']), x['rel'], ord_en(x['pct']))
+    out = [it('7 天合計 ÷ 市值', '7-day sum ÷ market cap', '%.2f%%' % x['rel'], '%.2f%%' % x['rel'], 'neu',
+              '2015 年以來第 %.1f 百分位；美元金額會跟著市值變大，跨年份比大小看這個比例。' % x['pct'], 'The %s percentile since 2015; dollar amounts grow with market cap, so compare across years with this ratio.' % ord_en(x['pct']))]
+    T5 = [e for e in bt.get('top5') or [] if e['full']]
+    if T5:
+        up = [e for e in T5 if e['r365'] > 0]; dd = [e for e in T5 if e['dd180'] <= -30]
+        out.append(it('進入最高 5% 之後', 'After entering the top 5%', '%d / %d 一年後較高' % (len(up), len(T5)), '%d / %d higher a year on' % (len(up), len(T5)), 'neu',
+                      '2015 年起第一次進入最高 5%% 的 %d 次：一年後 %d 次比當時高%s。' % (len(T5), len(up), '，但 %s 這 %d 次半年內先再跌 %d%%–%d%%' % ('、'.join(ym(e['date']) for e in dd), len(dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else ''),
+                      'Of %d first entries into the top 5%% since 2015, %d were higher a year later%s.' % (len(T5), len(up), '; %s first fell another %d%%–%d%% within six months' % (', '.join(yme(e['date']) for e in dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else '')))
+    if dl.get('usd_m') is not None:
+        rk = dl['rank']; y0 = dl['from_'][:4]
+        out.append(it('最近一天', 'Latest day', yz(dl['usd_m']), ye(dl['usd_m']), 'neu',
+                      '%s 年以來 %s 天裡%s（排除疑似搬錢包的尖峰之後）。' % (y0, format(dl['n'], ','), '最大的一天' if rk == 1 else '第 %d 大' % rk),
+                      '%s of %s days since %s (after excluding likely wallet moves).' % ('The largest' if rk == 1 else 'Number %d' % rk, format(dl['n'], ','), y0)))
+    return sz, se, out
+
+def lthpk(L):   # 2026-11-26 改寫（WRITING.md）：長文 session 轉告的需求，讀數講「這一波退了沒、像哪一次」（bv_more 第 11 段）；2026-12-04 從 lthrl 拆出來
+    w = (L['onchain'].get('bvx') or {}).get('lthw')
+    if not w or not w.get('eps'): return None
     n = w['now']; E = w['eps']; yz = lambda m: '%.0f 億美元' % (m / 100); ye = lambda m: '$%.1fB' % (m / 1000)
     ymz = lambda d: '%s/%d' % (d[:4], int(d[5:7])); yme_ = lambda d: '%s %s' % (MONS[int(d[5:7]) - 1], d[:4])
     hi = [e for e in E if e['hi'] and e['full']]; hok = [e for e in hi if e['low180'] >= -10]; hbad = [e for e in hi if e['low180'] < -10]; hopen = [e for e in E if e['hi'] and not e['full']]
@@ -253,6 +272,12 @@ def lthrl(L):   # 2026-11-26 改寫（WRITING.md）：長文 session 轉告的�
         le = '%sunder 40%%: %s fell another %s' % ('; ' if hi else '', ', '.join(yme_(e['d']) for e in lo), rng(lo)) if lo else ''
         out.append(it('退潮後半年', 'Six months after the retreat', '%d 次' % len(E), '%d cases' % len(E), 'neu',
                       tz + bz + oz + lz + '。看的是之後價格怎麼走，不是預測。', te + be + oe + le + '. This is what price did afterwards, not a forecast.'))
+    return sz, se, out
+
+def lthvs(L):   # 2026-12-04 從 lthrl 拆出來：長短期誰先賠、誰賠得多（bv_more 第 12、13 段）
+    w = (L['onchain'].get('bvx') or {}).get('lthw') or {}; sh = w.get('shr') or {}
+    ymz = lambda d: '%s/%d' % (d[:4], int(d[5:7])); yme_ = lambda d: '%s %s' % (MONS[int(d[5:7]) - 1], d[:4])
+    out = []
     pr = w.get('pair')   # 2026-11-27 長短期並排（bv_more 第 13 段）：先後和相對大小
     cu = next((c for c in pr['cyc'] if c['open']), None) if pr else None; dn = [c for c in pr['cyc'] if not c['open']] if pr else []
     if cu and dn:
@@ -262,6 +287,17 @@ def lthrl(L):   # 2026-11-26 改寫（WRITING.md）：長文 session 轉告的�
                       % (ymz(cu['sd']), pf(cu['sv']), ymz(cu['ld']), pf(cu['lv']), '、'.join('%s %s' % (c['ld'][:4], '同一天' if mo(c['lag']) == 0 else '晚 %d 個月' % mo(c['lag'])) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '／'.join('%d%%' % c['ratio'] for c in dn)),
                       'Short-term losses peaked at %s in %s; the long-term high so far is %s in %s. In the past three cycles the long-term high never came before the short-term one (%s), %d–%d days before the low, at %s of it; a long-term high is only confirmed in hindsight.'
                       % (pf(cu['sv']), yme_(cu['sd']), pf(cu['lv']), yme_(cu['ld']), ', '.join('%s %s' % (c['ld'][:4], 'same day' if mo(c['lag']) == 0 else '%d months later' % mo(c['lag'])) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '/'.join('%d%%' % c['ratio'] for c in dn))))
+    if not out and sh.get('v') is None: return None
+    if sh.get('v') is not None:
+        th = sh.get('th', 50)
+        out.append(it('長期佔全部已實現虧損', 'LTH share of realized loss', '%.0f%%' % sh['v'], '%.0f%%' % sh['v'], 'neu',
+                      '14 天合計；30 天前 %.0f%%。超過 %d%% 代表認賠的主力換成老手，過去多半在熊市後段。' % (sh['v30'], th) if sh.get('v30') is not None else '14 天合計。超過 %d%% 代表認賠的主力換成老手，過去多半在熊市後段。' % th,
+                      '14-day sum; %.0f%% thirty days ago. Above %d%% means seasoned holders lead the loss-selling, mostly late in bear markets.' % (sh['v30'], th) if sh.get('v30') is not None else '14-day sum. Above %d%% means seasoned holders lead the loss-selling, mostly late in bear markets.' % th))
+    if cu and dn:
+        sz = '這一輪長期持有者到目前最高的已實現虧損是短期的 %d%%；長期持有者佔全部已實現虧損 %.0f%%。' % (cu['ratio'], sh.get('v') or 0) if sh.get('v') is not None else '這一輪長期持有者到目前最高的已實現虧損是短期的 %d%%。' % cu['ratio']
+        se = 'This cycle the long-term holder loss high so far is %d%% of the short-term one; long-term holders make up %.0f%% of realized losses.' % (cu['ratio'], sh.get('v') or 0) if sh.get('v') is not None else 'This cycle the long-term holder loss high so far is %d%% of the short-term one.' % cu['ratio']
+    else:
+        sz = '長期持有者佔全部已實現虧損 %.0f%%（14 天合計）。' % sh['v']; se = 'Long-term holders make up %.0f%% of realized losses (14-day sum).' % sh['v']
     return sz, se, out
 
 MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -277,7 +313,7 @@ def miners(L):
            'For 20 J/TH rigs; %s.' % ('the close is under break-even for %s' % ', '.join(under) if under else 'the close is above break-even for all three rig types')),
         it('下次難度調整', 'Next difficulty adjustment', pc(m['diff_next_pct']), pc(m['diff_next_pct']), 'neu', '平均 %.1f 分鐘出一塊（目標 10），%s 預計。' % (mt, md(m['retarget'])), 'Blocks every %.1f minutes on average (target 10), due %s.' % (mt, mde(m['retarget'])))]
 
-CARDS = dict(pullback=pullback, sx=sx, profit=profit, sopr=sopr, pnlr=pnlr, sthsig=sthsig, conf=conf, npl=npl, agepl=agepl, rpl=rpl, rloss=rloss, ssr=ssr, sec=sec, mom=mom, lthrl=lthrl, miners=miners)
+CARDS = dict(pullback=pullback, sx=sx, profit=profit, sopr=sopr, pnlr=pnlr, sthsig=sthsig, conf=conf, npl=npl, agepl=agepl, rpl=rpl, rloss=rloss, ssr=ssr, sec=sec, mom=mom, lthrl=lthrl, lthpk=lthpk, lthvs=lthvs, miners=miners)
 HOWX = {
     'pcost': (['生產成本用挖礦難度估算礦工挖一顆幣花的錢：難度越高、每天發行越少，成本越高。', '價格跌到成本下面，礦工賣一顆就虧一顆，過去多半撐不久。', '減半那天發行量少一半，成本在之後 90 天內漲到約 2 倍，常讓價格「被動」落到成本下面。'],
               ['Production cost uses mining difficulty to estimate what it costs miners to produce one coin: higher difficulty or lower issuance means a higher cost.', 'Below cost, miners lose money on every coin they sell, which has rarely lasted.', 'A halving cuts issuance in half, so cost roughly doubles over the next 90 days and often leaves price below it without any sell-off.']),

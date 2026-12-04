@@ -556,8 +556,25 @@ def lthrl_viz(bv, px, last, bottoms, tops, step=3):
     for i in range(0, len(E), step):   # 每段取最大，尖峰不會被抽樣抽掉
         blk = E[i:i + step]; m = max(blk, key=rel.get); rows.append([dn(m), round(rel[m], 3), round(P(m))])
     if rows and rows[-1][0] != dn(d1): rows.append([dn(d1), round(rel[d1], 3), round(P(d1))])
+    # 2026-12-04 拆卡（使用者：「這麼多視角合併成一個判讀不確定合不合適」）：偏向照百分位，這裡補回測給偏向和說明引用
+    #   top5＝第一次進入 2015 年以來最高 5%（60 天內再進入算同一次）：一年後漲跌、180 天內最深再跌；band＝第 60–95 百分位的日子 90 天後，和任一天比
+    import bisect
+    Hs = sorted(H); pq = lambda v: bisect.bisect_left(Hs, v) / len(Hs) * 100; Ei = {d: i for i, d in enumerate(D)}
+    fw = lambda i, h: P(D[i + h]) / P(D[i]) - 1 if i + h < len(D) else None
+    ep, li = [], -999
+    for d in E[1:]:   # 第一天不算「進入」（2015-01-01 是起算日，前一年底本來就高）
+        i = Ei[d]
+        if pq(rel[d]) >= 95:
+            if i - li > 60 and pq(rel[D[i - 1]]) < 95: ep.append(i)
+            li = i
+    top5 = [dict(date=D[i], rel=round(rel[D[i]], 3), r365=round(fw(i, 365) * 100) if fw(i, 365) is not None else None,
+                 dd180=round((min(P(D[k]) for k in range(i, min(len(D), i + 181))) / P(D[i]) - 1) * 100), full=i + 365 < len(D)) for i in ep]
+    def bstat(a, b):
+        v = [fw(Ei[d], 90) for d in E if a <= pq(rel[d]) < b and fw(Ei[d], 90) is not None]
+        return dict(n=len(v), up=round(sum(x > 0 for x in v) / len(v) * 100), med=round(sorted(v)[len(v) // 2] * 100)) if v else None
+    bt = dict(top5=top5, band=bstat(60, 95), any=bstat(0, 101))
     return dict(date=d1, rel=round(rel[d1], 3), usd7_m=round(usd[d1] / 1e6), price=round(P(d1)), pct=round(sum(v < rel[d1] for v in H) / len(H) * 100, 1),
-                since=RL_FROM, lows_now=[x for x in lows if t_last and x['date'] > t_last], bears=bear, rows=rows, src='Bitview', daily=daily, shuf=shuf,
+                since=RL_FROM, lows_now=[x for x in lows if t_last and x['date'] > t_last], bears=bear, rows=rows, src='Bitview', daily=daily, shuf=shuf, bt=bt,
                 note='長期持有者已實現虧損（Bitview，美元，不是實體調整；疑似搬錢包的單日尖峰已排除，見 lth_shuffle.py）7 日合計 ÷ 市值；擺動低點＝前後 30 天最低且比之前 180 天最高跌 ≥ 20%；只作讀值')
 
 

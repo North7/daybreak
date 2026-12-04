@@ -44,7 +44,7 @@ HUBS = [
          iz='比特幣鏈上分析看的是比特幣在區塊鏈上的實際移動：每一枚幣上次換手的價格、誰拿著、拿了多久、賣出時是賺是賠。這一頁把 Daybreak 的鏈上圖分成四組：持有者成本與籌碼、獲利與虧損、持有者在做什麼、礦工。資料主要來自 Bitview、CheckOnChain 和 CoinMetrics，每張圖每天更新，都寫出表態和理由。',
          ie='On-chain data tracks how bitcoin actually moves on the blockchain: the price each coin last changed hands at, who holds it, for how long, and whether it was sold at a profit or a loss. This page groups the Daybreak on-chain charts into holder cost and supply, profit and loss, what holders are doing, and miners. Data comes mainly from Bitview, CheckOnChain and CoinMetrics; every chart updates daily and is marked bullish, bearish or neutral with a reason.',
          secs=[('持有者成本與籌碼', 'Holder cost and supply', ['levels', 'sthgap', 'quant', 'floors', 'tiercost', 'urpd', 'urpdchg', 'cohort', 'conc', 'pnlb']),
-               ('獲利與虧損：MVRV、SOPR、NUPL', 'Profit and loss: MVRV, SOPR, NUPL', ['hnupl', 'rup', 'p20', 'profit', 'psx', 'sopr', 'soprf', 'pnlr', 'npl', 'npl365', 'rpl', 'rloss', 'lthrl', 'agepl', 'sthsig']),
+               ('獲利與虧損：MVRV、SOPR、NUPL', 'Profit and loss: MVRV, SOPR, NUPL', ['hnupl', 'rup', 'p20', 'profit', 'psx', 'sopr', 'soprf', 'pnlr', 'npl', 'npl365', 'rpl', 'rloss', 'lthrl', 'lthpk', 'lthvs', 'agepl', 'sthsig']),
                ('持有者在做什麼：長短期、大戶、交易所', 'What holders are doing: long vs short term, whales, exchanges', ['lthnet', 'lsrchg', 'sthd', 'oldc', 'vddm', 'dorm', 'supliq', 'whale', 'whalet', 'whcorr', 'whstrip', 'exflow', 'exch', 'mom', 'conf', 'ssr', 'sec']),
                ('礦工', 'Miners', ['miners', 'pcost', 'hashr'])],
          faq=[('比特幣短期持有者的成本現在多少？價格在成本之上還是之下？', 'What is the Bitcoin short-term holder cost basis now, and is price above or below it?', ['sthgap', 'levels']),

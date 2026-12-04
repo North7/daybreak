@@ -325,14 +325,38 @@
 },
 "lthrl": {
 "hz": [
-"圖上：上格是 BTC 價格，下格是長期持有者（幣放了 155 天以上沒動的人）7 天賠錢賣出的金額，佔整個比特幣市值的比例。",
-"怎麼看：比例衝高＝連最能撐的人都在認賠。「歷次高峰」標出 2013 年以來每次大規模認賠，「退潮對齊」看這一波退得多快，「之後的價格」看歷次退潮後價格怎麼走。",
-"小心：2013 年以來只有 8 次；退潮的形狀每次都差不多，光看退了沒分不出之後會怎麼走。"
+"圖上：上格是 BTC 價格，下格是長期持有者（幣放了 155 天以上沒動的人）7 天賠錢賣出的金額，佔整個比特幣市值的比例；「單日金額」是每天的美元金額。",
+"怎麼看：比例衝高＝連最能撐的人都在認賠。跨年份比大小看比例，和 Glassnode 那類圖對照看單日金額。",
+"小心：Bitview 沒有把同一個人的錢包合併，看起來像搬錢包的單日尖峰已經排除，但規則是看形狀猜的；進入最高 5% 之後，一年後多半較高，半年內也常再跌一半。"
 ],
 "he": [
-"WhatTop: BTC price; bottom: what long-term holders (coins unmoved for 155+ days) sold at a loss over 7 days, as a share of bitcoin's market cap.",
-"ReadingA spike means even the most patient holders are selling at a loss. \"Past peaks\" marks every large loss peak since 2013, \"Retreats aligned\" shows how fast this wave is fading, and \"Price after the peak\" shows what price did after each one.",
-"CaveatOnly eight cases since 2013; the retreats look alike every time, so whether it retreated says little about what came next."
+"WhatTop: BTC price; bottom: what long-term holders (coins unmoved for 155+ days) sold at a loss over 7 days, as a share of bitcoin's market cap. \"Daily USD\" shows dollar amounts per day.",
+"ReadingA spike means even the most patient holders are selling at a loss. Compare across years with the ratio; compare with Glassnode-style charts with the daily amounts.",
+"CaveatBitview does not merge wallets of the same owner; single-day spikes that look like wallet moves are excluded, but the rule guesses from the shape. After entering the top 5%, price was mostly higher a year later, yet often fell by half again within six months."
+]
+},
+"lthpk": {
+"hz": [
+"圖上：2013 年以來長期持有者每一次大規模認賠的高峰，圓圈標出高峰那天他們有多少比例的幣套著；上格價格線上色的是退潮後 180 天。",
+"怎麼看：「退潮對齊」看這一波退得多快（掉到高峰的 1/3 以下算退潮），「之後的價格」看歷次退潮後價格怎麼走；高峰那天套著 40% 以上和不到 40% 的，之後走法不一樣。",
+"小心：只有八次，40% 這條線是看著這幾次分的；退潮的形狀每次都差不多，光看退了沒分不出之後會怎麼走。"
+],
+"he": [
+"WhatEvery large loss peak among long-term holders since 2013; circles show the share of their coins underwater that day, and the coloured price line marks the 180 days after each retreat.",
+"Reading\"Retreats aligned\" shows how fast this wave fades (below a third of the peak counts as a retreat); \"Price after the peak\" shows what price did after each. Cases with 40%+ underwater at the peak played out differently from those under 40%.",
+"CaveatOnly eight cases, and the 40% line was drawn by looking at them; retreats look alike every time, so whether it retreated says little on its own."
+]
+},
+"lthvs": {
+"hz": [
+"圖上：橘線是短期持有者（幣放不到 155 天）、藍紫線是長期持有者，兩條都是 7 天賠錢賣出的金額 ÷ 市值；灰底是每輪熊市。「長期佔比」是賠錢賣的人裡長期持有者佔多少。",
+"怎麼看：看誰先賠、誰賠得多：過去三輪長期的最高點都沒有早於短期。長期佔比超過一半，代表認賠的主力換成老手，多半在熊市後段。",
+"小心：只有三輪；長期的最高點要事後才知道。說的是熊市走到哪個階段，不指方向。"
+],
+"he": [
+"WhatOrange is short-term holders (coins held under 155 days), blue-violet long-term holders, both as 7-day realized loss ÷ market cap; grey marks each bear market. \"LTH share\" is the long-term holders' share of all realized losses.",
+"ReadingWho sells at a loss first, and who more: in the past three cycles the long-term high never came before the short-term one. A share above half means seasoned holders lead the loss-selling, mostly late in bear markets.",
+"CaveatOnly three cycles, and a long-term high is only known in hindsight. It describes the stage of a bear market, not direction."
 ]
 },
 "sthgap": {
