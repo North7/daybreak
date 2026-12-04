@@ -1,6 +1,6 @@
 # Daybreak · Dec 3, 2026 close edition, No.59
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 144 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 128 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-03
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage broke the low and has not cleared; long-te
 
 BTC close $52,761 (-10.4%)
 
-144 charts. Today: 33 bullish, 54 bearish, 38 neutral, 19 reference charts without a lean.
+128 charts. Today: 33 bullish, 54 bearish, 38 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
