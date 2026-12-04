@@ -67,7 +67,7 @@ if __name__ == '__main__':
     last_tb = max(tb)
     rows = {r['d']: r for r in etf['rows']}
     for d, v in tb.items(): rows[d] = {'d': d, 'musd': v, 'partial': False}
-    rows = [r for d, r in sorted(rows.items()) if r['d'] in tb or r['d'] > last_tb][-KEEP:]   # 來源已涵蓋的日子一律用它的數字
+    rows = [r for d, r in sorted(rows.items()) if r['d'] in tb or (r['d'] > last_tb and r.get('partial'))][-KEEP:]   # 來源已涵蓋的日子一律用它的數字；之後的日子只留每日任務寫的暫定值（2026-12-04：CoinMarketCap 只回報一部分的那天先拿掉，見 etf_src.fetch）
     try: r20 = roll20({d: v for d, v in tb.items() if d <= last_tb})
     except Exception as e: print('roll20 失敗：', e); r20 = etf.get('roll20')
     try: fv = fvr({d: v for d, v in tb.items() if d <= last_tb}, etf_src.fetch_vol(funds))

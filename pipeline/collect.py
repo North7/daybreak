@@ -389,7 +389,8 @@ except Exception as e: errors.append(f'lth_sth_cost_ratio {e}')
 # ---------- C. 挖礦 ----------
 try:
     hr = get('https://mempool.space/api/v1/mining/hashrate/1y')
-    hs = [(ymd(x['timestamp']), x['avgHashrate'] / 1e18) for x in hr['hashrates']]; hs = [x for x in hs if x[0] <= LAST]
+    # 2026-12-04：mempool 標在 D 的算力是用 D−1 那天的出塊算的（和 D−1 出塊數相關 0.92、和 D 只有 0.39），日期往前一天；00:05 時標今天的那筆已經有了
+    hs = [((dt.date.fromisoformat(ymd(x['timestamp'])) - dt.timedelta(days=1)).isoformat(), x['avgHashrate'] / 1e18) for x in hr['hashrates']]; hs = [x for x in hs if x[0] <= LAST]
     m7 = sum(v for _, v in hs[-7:]) / 7; p7 = sum(v for _, v in hs[-14:-7]) / 7
     rw = get('https://mempool.space/api/v1/mining/reward-stats/144'); btcd = int(rw['totalReward']) / 1e8
     hp = btcd * c / (m7 * 1000)
@@ -1289,7 +1290,7 @@ try:
 except Exception as e: errors.append(f'orderbook_viz {e}')
 try:   # 2026-12-01 使用者「可以加圖嗎」：掛單簿買賣比每天存一列（ob_hist.py），網站畫走勢
     if R.get('orderbook_viz'):
-        import ob_hist; R['orderbook_viz']['hist'] = ob_hist.update(R['orderbook_viz'])
+        import ob_hist; R['orderbook_viz']['hist'] = ob_hist.update(R['orderbook_viz'], LAST)
 except Exception as e: errors.append(f'ob_hist {e}')
 
 # ---------- G6. 2026-10-02 使用者要求：圖表化（圖表的可讀性比文字強）。不另打 API：沿用本檔已抓的資料，輸出 ex_viz 給頁面常駐圖表區 ----------
@@ -1444,7 +1445,8 @@ _ep9 = dt.date(1970, 1, 1); _dn9 = lambda s_: (dt.date.fromisoformat(s_) - _ep9)
 # G9a. 穩定幣總供給（DefiLlama，所有美元穩定幣流通量）：場外可進場的資金量
 try:
     sj = get('https://stablecoins.llama.fi/stablecoincharts/all')
-    sc = sorted((ymd(int(x['date'])), x['totalCirculatingUSD']['peggedUSD']) for x in sj if (x.get('totalCirculatingUSD') or {}).get('peggedUSD'))
+    # 2026-12-04：DefiLlama 標在 D 00:00 的是那個時刻的流通量（＝D−1 收盤），和 CoinMetrics 第 D−1 天的供給變化才對得上；日期往前一天
+    sc = sorted(((dt.date.fromisoformat(ymd(int(x['date']))) - dt.timedelta(days=1)).isoformat(), x['totalCirculatingUSD']['peggedUSD']) for x in sj if (x.get('totalCirculatingUSD') or {}).get('peggedUSD'))
     sc = [x for x in sc if x[0] <= LAST]; sd_ = dict(sc); dS = [x[0] for x in sc]; k9 = len(sc) - 1
     def _sb(j, days):
         t_ = (dt.date.fromisoformat(dS[j]) - dt.timedelta(days=days)).isoformat(); return sd_.get(t_)
