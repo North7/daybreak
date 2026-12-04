@@ -53,8 +53,9 @@ def charts(pid):
 
 
 ALL = [c for q in QS for c in charts(q['id'])]
-# 張數和表態統計和介紹頁（pipeline/intro/build.py）同一個算法：所有頁的圖都算，包括「今天」頁那六張問題卡，對外只有一個數字
-ANY = [c for p in PAGES for c in charts(p)]
+# 張數和表態統計和介紹頁（pipeline/intro/build.py）、網站「找圖」同一個標準，對外只有一個數字（2026-12-04 使用者：「統一成 128」）：
+# 「今天」頁的問題卡和文字卡、出場模擬器、跳頁卡、今天沒資料的不算
+ANY = [c for p in PAGES if p != 'today' for c in charts(p) if not (c.get('na') or c.get('sim') or c.get('go'))]
 NCH = len(ANY)
 TALLY = {k: sum(1 for c in ANY if LEANS.get(c['k']) == k) for k in ('up', 'down', 'neu')}
 DZH = '%d/%d/%d' % (int(DATE[:4]), int(DATE[5:7]), int(DATE[8:10]))

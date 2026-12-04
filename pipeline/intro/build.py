@@ -56,12 +56,15 @@ for pid in ORDER:
         for c in g['charts']:
             # 第 5 欄：「今天」頁的六個問題各自對應哪一頁（第 02 段讀完那一頁的圖就點亮它），其他圖是 -1
             go = ORDER.index(c['go']) if pid == 'today' and c.get('go') in ORDER else -1
-            CH.append([c['k'], LEANS.get(c['k'], ''), layer(pid, c), ORDER.index(pid), go])
+            # 第 6 欄：算不算「一張圖」：和網站「找圖」同一個標準（2026-12-04 使用者：「找圖的全部顯示只有128個圖，首頁介紹先說有144個圖」→「統一成 128」）：
+            # 「今天」頁的問題卡和文字卡、出場模擬器、跳頁卡、今天沒資料的不算；動畫照樣畫它們（綜合那一層），但張數和表態統計只算圖
+            real = int(pid != 'today' and not (c.get('na') or c.get('sim') or c.get('go')))
+            CH.append([c['k'], LEANS.get(c['k'], ''), layer(pid, c), ORDER.index(pid), go, real])
             NM.append([c.get('zh') or c['k'], c.get('en') or c.get('zh') or c['k']])
 
 st = NX.get('stance') or {}
 OUT = {
-    'date': NX['date'], 'issue': NX.get('issue'), 'close': NX.get('price'), 'n': len(CH),
+    'date': NX['date'], 'issue': NX.get('issue'), 'close': NX.get('price'), 'n': len(CH), 'nc': sum(c[5] for c in CH),
     'head': [NX.get('headline') or '', EN.get('headline') or ''],
     'stance': [st.get('short') or st.get('label') or '', (EN.get('stance') or {}).get('short') or (EN.get('stance') or {}).get('label') or ''],
     'lay': LAY, 'pg': ORDER, 'pgn': [PGN.get(p, [p, p]) for p in ORDER], 'ch': CH, 'nm': NM,
@@ -75,4 +78,4 @@ assert page.count('hans.js?v=__HV__') == 1   # 2026-11-25 簡體轉換器（asse
 try: hv = hashlib.sha1(open(os.path.join(REPO, 'assets', 'hans.js'), 'rb').read()).hexdigest()[:10]
 except Exception: hv = 'x'
 open(os.path.join(REPO, 'index.html'), 'w', encoding='utf-8').write(page.replace('data/intro.js?v=__V__', 'data/intro.js?v=' + ver).replace('hans.js?v=__HV__', 'hans.js?v=' + hv))
-print('wrote data/intro.js', len(js), 'bytes;', len(CH), 'charts; index.html v=' + ver)
+print('wrote data/intro.js', len(js), 'bytes;', len(CH), 'cards,', OUT['nc'], 'charts; index.html v=' + ver)

@@ -278,13 +278,13 @@ def chart_page(c, en):
 
 
 def charts_index(en):
-    p = 'en/charts/' if en else 'charts/'; n = sum(1 for _ in geo.ALL)
+    p = 'en/charts/' if en else 'charts/'; n = geo.NCH; IN = {c['k'] for c in geo.ANY}   # 2026-12-04 張數和清單用「找圖」同一個標準（geo.ANY）
     b = ['<p class="mono crumb">%s</p>' % (('%s close · %d charts' % (den(DATE), n)) if en else ('%s 收盤 · %d 張圖' % (dzh(DATE), n))),
          '<h1>%s</h1>' % ('Bitcoin data and indicators: every Daybreak chart and where it leans today' if en else '比特幣數據與指標：Daybreak 每一張圖和它今天的表態'),   # 2026-11-25 標題帶搜尋詞（比特幣指標數據）
          '<p class="dim">%s</p>' % esc(geo.INTRO_EN if en else geo.INTRO_ZH)]
     for q in QS:
         lead = q.get('lead_en' if en else 'lead_zh') or ''
-        li = ''.join('<li>%s<a class="t" href="%s/">%s</a><p>%s</p></li>' % (pill(LEANS.get(c['k']), en), c['k'], esc(geo.name(c, en)), esc(geo.read(c, en))) for c in geo.charts(q['id']))
+        li = ''.join('<li>%s<a class="t" href="%s/">%s</a><p>%s</p></li>' % (pill(LEANS.get(c['k']), en), c['k'], esc(geo.name(c, en)), esc(geo.read(c, en))) for c in geo.charts(q['id']) if c['k'] in IN)
         b.append('<section id="%s"><p class="mono">%s</p><h2>%s</h2>%s<ul class="list">%s</ul></section>' % (q['id'], esc(q['en'] if en else q['zh']), esc(q['qe'] if en else q['qz']), ('<p class="dim">%s</p>' % esc(lead)) if lead else '', li))
     t = 'Bitcoin data and indicators: every chart · Daybreak' if en else '比特幣數據與指標：所有指標圖今天的表態 · Daybreak'   # 2026-11-27 改成「比特幣數據」打頭（使用者給的關鍵字）；「比特幣指標數據」留在說明
     graph = [WEBSITE, PERSON, {'@type': 'CollectionPage', '@id': SITE + p + '#page', 'url': SITE + p, 'name': t, 'inLanguage': 'en' if en else 'zh-Hant', 'dateModified': DATE, 'isPartOf': {'@id': WEBSITE['@id']},
