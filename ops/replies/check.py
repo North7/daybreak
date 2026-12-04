@@ -427,7 +427,10 @@ def tone_notes(items):
             return bool(re.search(r'\d', t))
         bare = [it for it in zh if not has_num(it['reply'])]
         b = len(bare) / len(zh)
-        if b < 0.25: out.append(f'中文回覆只有 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，目標三成左右：聊天、心情、同意時一句話接就好，不硬塞讀數（RULES.md 3-4，取代 11/20 的 10%）')
+        if b < 0.25: out.append(f'中文回覆只有 {len(bare)}/{len(zh)} 則（{b:.0%}）沒有數字，三成是下限：吐槽、宣洩、聊天、講觀點的大多不放，先讀懂對方在表達什麼，不硬塞讀數（RULES.md 3-4，取代 11/20 的 10%）')
+        # 2026-12-04 使用者：「很多時候對方只是吐槽、宣洩，或者表達和數據沒太多關係……而不是一直貼數據出去」。summary 第一句寫對方在表達什麼（RULES.md 3-1）
+        vent = [it['n'] for it in zh if re.match(r'\s*(?:在我們[^：]{0,30}底下[：:]\s*)?(?:吐槽|宣洩|自嘲|玩笑|開玩笑|感慨|抱怨|閒聊)', it.get('summary') or '') and has_num(it['reply'])]
+        if vent: out.append(f'對方在吐槽／宣洩／開玩笑，回覆卻帶數字：{vent}，接他的情緒和梗、像朋友回一句人話，不貼數據、不糾正他隨口講的數字（RULES.md 3-1，12/04）')
     # 2026-11-26 使用者轉 Gemini 評語（#81 AiCoinzh）：「你看 A，還是看 B？」二選一反問收尾是硬塞互動
     ab = [it['n'] for it in R if re.search(r'還是[^\n？?]{1,30}[？?]\s*$|\bor\b[^\n?]{1,40}\?\s*$', it['reply'])]
     if ab: out.append(f'二選一反問收尾（是 A 還是 B？）{len(ab)} 則：{ab}，想知道就直接問一件事，不想知道就停在上一句（voice.md 2026-11-26）')
