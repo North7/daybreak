@@ -258,10 +258,10 @@ def lthrl(L):   # 2026-11-26 改寫（WRITING.md）：長文 session 轉告的�
     if cu and dn:
         pf = lambda v: ('%.1f%%' if v >= 1 else '%.2f%%') % v; mo = lambda n: round(n / 30.4)
         out.append(it('這一輪長期最高點是短期的', 'This cycle: LTH high vs STH high', '%d%%' % cu['ratio'], '%d%%' % cu['ratio'], 'neu',
-                      '短期 %s 最高 %s，長期到目前最高是 %s 的 %s。前三輪長期的最高點都晚短期 %d–%d 個月、在底部前 %d–%d 天，是短期的 %s；長期的最高點要事後才確定。'
-                      % (ymz(cu['sd']), pf(cu['sv']), ymz(cu['ld']), pf(cu['lv']), min(mo(c['lag']) for c in dn), max(mo(c['lag']) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '／'.join('%d%%' % c['ratio'] for c in dn)),
-                      'Short-term losses peaked at %s in %s; the long-term high so far is %s in %s. In the past three cycles the long-term high came %d–%d months after the short-term one, %d–%d days before the low, at %s of it; a long-term high is only confirmed in hindsight.'
-                      % (pf(cu['sv']), yme_(cu['sd']), pf(cu['lv']), yme_(cu['ld']), min(mo(c['lag']) for c in dn), max(mo(c['lag']) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '/'.join('%d%%' % c['ratio'] for c in dn))))
+                      '短期 %s 最高 %s，長期到目前最高是 %s 的 %s。前三輪長期的最高點都沒有早於短期（%s）、在底部前 %d–%d 天，是短期的 %s；長期的最高點要事後才確定。'
+                      % (ymz(cu['sd']), pf(cu['sv']), ymz(cu['ld']), pf(cu['lv']), '、'.join('%s %s' % (c['ld'][:4], '同一天' if mo(c['lag']) == 0 else '晚 %d 個月' % mo(c['lag'])) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '／'.join('%d%%' % c['ratio'] for c in dn)),
+                      'Short-term losses peaked at %s in %s; the long-term high so far is %s in %s. In the past three cycles the long-term high never came before the short-term one (%s), %d–%d days before the low, at %s of it; a long-term high is only confirmed in hindsight.'
+                      % (pf(cu['sv']), yme_(cu['sd']), pf(cu['lv']), yme_(cu['ld']), ', '.join('%s %s' % (c['ld'][:4], 'same day' if mo(c['lag']) == 0 else '%d months later' % mo(c['lag'])) for c in dn), min(c['pre'] for c in dn), max(c['pre'] for c in dn), '/'.join('%d%%' % c['ratio'] for c in dn))))
     return sz, se, out
 
 MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

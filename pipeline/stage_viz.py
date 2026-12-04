@@ -514,6 +514,7 @@ def sthd_viz(bv, px, last, tops=(), step=3):
 #   2011 起驗證：「低點一次比一次低、虧損一次比一次小＝賣壓衰竭」不成立。2015、2018、2022 三次熊市（前一個頂部到底部後 45 天）都是底部那次低點虧損最大
 #   （2015-01 0.86%、2018-12 2.86%、2022-11 1.30%；本輪 2026-06 0.29%）；2018 年 6→8→10 月虧損縮小（0.84 → 0.29 → 0.48）之後還有一次最大的投降。只作讀值
 RL_FROM, RL_WIN = '2015-01-01', 30
+DL_FROM = '2017-01-01'   # 2026-12-04 單日金額檢視從 2017 起（和 Glassnode 那類圖對照）
 
 
 def lthrl_viz(bv, px, last, bottoms, tops, step=3):
@@ -521,9 +522,19 @@ def lthrl_viz(bv, px, last, bottoms, tops, step=3):
     P = lambda d: px.get(d, bv['px'].get(d))
     D = [d for d in sorted(L) if d <= last and P(d) and ls.get(d) and ss.get(d)]
     if len(D) < 1500: return None
+    import lth_shuffle   # 2026-12-04 排除疑似搬錢包的單日尖峰（Bitview 沒有實體調整，見 lth_shuffle.py）
+    TL = bv.get('rloss') or {}; raw = [L[d] for d in D]; cl, _, SH = lth_shuffle.clean(raw, [TL.get(d) for d in D]); L = dict(zip(D, cl))
     usd, rel = {}, {}
     for j, d in enumerate(D):
         u = sum(L[D[i]] for i in range(max(0, j - 6), j + 1)); usd[d] = u; rel[d] = u / (P(d) * (ls[d] + ss[d])) * 100
+    shuf = [dict(date=D[i], raw_m=round(raw[i] / 1e6), keep_m=round(m / 1e6), share=round(raw[i] / TL[D[i]] * 100) if TL.get(D[i]) else None) for i, m in sorted(SH.items()) if raw[i] >= 1e8]
+    E1 = [d for d in D if d >= DL_FROM]; drow = []
+    for i in range(0, len(E1), 2):   # 單日金額（百萬美元，排除後），每 2 天取大的那天
+        blk = E1[i:i + 2]; m = max(blk, key=L.get); drow.append([dn(m), round(L[m] / 1e6, 1), round(P(m))])
+    if drow and drow[-1][0] != dn(D[-1]): drow.append([dn(D[-1]), round(L[D[-1]] / 1e6, 1), round(P(D[-1]))])
+    dv = [L[d] for d in E1]; d1v = L[D[-1]]
+    daily = dict(rows=drow, from_=DL_FROM, usd_m=round(d1v / 1e6), raw_m=round(raw[-1] / 1e6), rank=1 + sum(1 for v in dv if v > d1v), n=len(dv),
+                 top=[dict(date=d, usd_m=round(L[d] / 1e6), price=round(P(d))) for d in sorted(E1, key=lambda d: -L[d])[:5]])
     lows = []
     for j in range(RL_WIN, len(D) - RL_WIN):
         p = P(D[j])
@@ -546,8 +557,8 @@ def lthrl_viz(bv, px, last, bottoms, tops, step=3):
         blk = E[i:i + step]; m = max(blk, key=rel.get); rows.append([dn(m), round(rel[m], 3), round(P(m))])
     if rows and rows[-1][0] != dn(d1): rows.append([dn(d1), round(rel[d1], 3), round(P(d1))])
     return dict(date=d1, rel=round(rel[d1], 3), usd7_m=round(usd[d1] / 1e6), price=round(P(d1)), pct=round(sum(v < rel[d1] for v in H) / len(H) * 100, 1),
-                since=RL_FROM, lows_now=[x for x in lows if t_last and x['date'] > t_last], bears=bear, rows=rows, src='Bitview',
-                note='長期持有者已實現虧損（Bitview，美元，不是實體調整）7 日合計 ÷ 市值；擺動低點＝前後 30 天最低且比之前 180 天最高跌 ≥ 20%；只作讀值')
+                since=RL_FROM, lows_now=[x for x in lows if t_last and x['date'] > t_last], bears=bear, rows=rows, src='Bitview', daily=daily, shuf=shuf,
+                note='長期持有者已實現虧損（Bitview，美元，不是實體調整；疑似搬錢包的單日尖峰已排除，見 lth_shuffle.py）7 日合計 ÷ 市值；擺動低點＝前後 30 天最低且比之前 180 天最高跌 ≥ 20%；只作讀值')
 
 
 # 2026-11-04 使用者要求（ForeDex／加密貝兒的 Supply In Loss % - LTH）：長期持有者虧損比例（CheckOnChain，coc.get_lthloss）。只作讀值。

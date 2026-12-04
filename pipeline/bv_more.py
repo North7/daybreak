@@ -42,6 +42,8 @@
   短期＝全體已實現虧損 − 長期（Bitview 的 sth 序列和這個相減完全一樣，不必多抓），兩條都是 7 日合計 ÷ 市值。
   每輪熊市（model.json 週期頂部到底部後 30 天）各取兩條的最高點：前三輪都是短期先到頂（2013-12、2018-02、2022-06），
   長期的最高點晚 5–11 個月、在底部前 3–41 天，大小是短期最高點的 38%／78%／65%。只有三輪，長期的最高點也要事後才知道是不是最高；只作讀值。
+  2026-12-04 第 11–13 段改用排除疑似搬錢包尖峰後的數字（lth_shuffle.py）：2022-11-18 那筆 42 億不算之後，2022 年長期的最高點變成 2022-06-18（和短期同一天，35%），
+  2018 年變成 2018-12-11（78%）；8 次認賠高峰剩 7 次（2022-11 那次沒了）。
 14 長期持有者 NUPL：扣掉老幣，兩種扣法並列（2026-11-29 使用者問長期持有者的圖要不要扣 OG 老幣，比較兩種扣法之後說「兩種都同時要」）：
   不扣＝Bitview lth_nupl。NUPL＝1 − 成本 ÷ 價格，所以扣掉一批幣之後＝1 −（1 − 不扣）×（扣掉之後的成本 ÷ 不扣的成本），成本＝已實現市值 ÷ 顆數。
   固定扣＝每天都扣 2009–2012 年最後一次移動、到那天還沒動的幣（vintage_2009..2012），和長文用的一樣，跨輪比較用這條；
@@ -306,6 +308,8 @@ def build(last, S=None, pxc=None):
                 rows=[[dnum(i), round(vm[i], 3), R0(px[i])] for i in samp(a12, set(range(N - 1100, N)) | {ix(e['d']) for e in vl + vs}) if vm[i] is not None and px[i]])
     # ── 11 長期持有者認賠退潮 ──
     lrl, cir = S['lth_realized_loss_sum_24h'], S['circulating_supply']; rl = [None] * N
+    import lth_shuffle   # 2026-12-04 排除疑似搬錢包的單日尖峰（見 lth_shuffle.py）；第 11–13 段都用排除後的數字，短期持有者的部分不變
+    lrl, trl, _shf = lth_shuffle.clean(lrl, S['realized_loss_sum_24h'])
     for i in range(6, N):
         if px[i] and cir[i]: rl[i] = sum((lrl[k] or 0) for k in range(i - 6, i + 1)) / (px[i] * cir[i]) * 100
     u7m = lambda i: R0(sum((lrl[k] or 0) for k in range(i - 6, i + 1)) / 1e6)
@@ -350,7 +354,7 @@ def build(last, S=None, pxc=None):
         if not blk: continue
         for k in sorted(set([max(blk, key=lambda q: rl[q])]) | {k for k in blk if k in keep}): rows11.append([dnum(k), round(rl[k], 3), R0(px[k])])
     # ── 12 長期持有者佔全部認賠的比例 ──
-    trl = S['realized_loss_sum_24h']; W12 = 14; sh12 = [None] * N
+    W12 = 14; sh12 = [None] * N   # trl 是第 11 段排除搬錢包後的全市場已實現虧損
     for i in range(W12 - 1, N):
         a_ = sum((lrl[k] or 0) for k in range(i - W12 + 1, i + 1)); b_ = sum((trl[k] or 0) for k in range(i - W12 + 1, i + 1))
         if b_ > 0: sh12[i] = min(100, a_ / b_ * 100)
