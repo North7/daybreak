@@ -55,7 +55,8 @@ FG_LO, FG_HI = 20, 80
 
 def fng_viz(px, last, step=2):
     j = _get('https://api.alternative.me/fng/?limit=0&format=json')
-    fg = sorted((dt.datetime.fromtimestamp(int(x['timestamp']), dt.timezone.utc).date().isoformat(), int(x['value']), x['value_classification']) for x in j['data'])
+    # 2026-12-04：alternative.me 標的是發布日（00:00 UTC），反映前一天的市場，日期往前一天對齊日線（見 collect.py G9e）
+    fg = sorted(((dt.datetime.fromtimestamp(int(x['timestamp']), dt.timezone.utc).date() - dt.timedelta(days=1)).isoformat(), int(x['value']), x['value_classification']) for x in j['data'])
     fg = [x for x in fg if x[0] <= last]
     if len(fg) < 1000: raise RuntimeError(f'恐懼貪婪只有 {len(fg)} 天')
     D, ix, P = _prices(px, last); V = {d: v for d, v, _ in fg}; days = [d for d, _, _ in fg if d in ix]

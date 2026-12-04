@@ -1572,7 +1572,9 @@ except Exception as e: errors.append(f'funding_multi {e}')
 # G9e. 恐懼貪婪指數（alternative.me）
 try:
     fg = get('https://api.alternative.me/fng/?limit=400')['data']
-    fg = sorted((ymd(int(x['timestamp'])), int(x['value']), x['value_classification']) for x in fg); fg = [x for x in fg if x[0] <= LAST]
+    # 2026-12-04 使用者（「恐懼貪婪指數怎麼可能還是 13，外面都到 6、7 了」）：alternative.me 每天 00:00 UTC 發布，標的是發布那天，反映的是前一天的市場
+    #   （2022 起：標在 D+1 的值的變化和 D 日漲跌相關 0.62，標在 D 日的只有 0.01）。所以日期一律往前一天，對齊那天的日線；00:05 跑的時候今天 00:00 那一筆已經有了
+    fg = sorted(((dt.date.fromisoformat(ymd(int(x['timestamp']))) - dt.timedelta(days=1)).isoformat(), int(x['value']), x['value_classification']) for x in fg); fg = [x for x in fg if x[0] <= LAST]
     fvv = [x[1] for x in fg]
     R['fear_greed'] = dict(date=fg[-1][0], value=fvv[-1], label=fg[-1][2], d7=fvv[-8] if len(fvv) > 7 else None, avg30=round(sum(fvv[-30:]) / 30, 1),
                            pct_1y=_pctl(fvv[-365:], fvv[-1]), note='alternative.me；0 極度恐懼、100 極度貪婪；只作讀值')
