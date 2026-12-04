@@ -1,6 +1,6 @@
 # Daybreak · Dec 3, 2026 close edition, No.59
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 128 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 130 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-03
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage broke the low and has not cleared; long-te
 
 BTC close $52,761 (-10.4%)
 
-128 charts. Today: 33 bullish, 54 bearish, 38 neutral, 3 reference charts without a lean.
+130 charts. Today: 33 bullish, 54 bearish, 40 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -490,7 +490,7 @@ Neutral: Total gamma within 45 days is −$16M: −$2M above price and −$14M b
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-04 09:47 UTC
+Source: Deribit · 12-04 09:56 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -506,11 +506,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $625M of bids and $419M of asks, a ratio of 1.49: thicker support below.
+Bullish: Within ±15%: $650M of bids and $394M of asks, a ratio of 1.65: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-04 09:49 UTC
+Source: 13 exchanges · ±15% · snapshot 12-04 09:58 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -1100,13 +1100,17 @@ Page: https://daybreak.aronlab.dev/en/charts/stk/
 
 ### US dollar net liquidity
 
+Neutral: US dollar net liquidity broadly moves with BTC but does not lead it; it is +3.2% over a year now.
 
+What it shows: A common claim is that high-beta assets cannot rise while liquidity tightens. The first view is the 1-year change in US dollar net liquidity (the Fed balance sheet minus the Treasury account and reverse repos); the second checks whether it moved with BTC in each cycle and whether it leads.
 
 Page: https://daybreak.aronlab.dev/en/charts/netliq/
 
 ### Business cycle (PMI) vs BTC
 
+Neutral: Business confidence does not lead BTC: BTC turned first in 5 of 6 turns, and this cycle BTC fell while confidence rose.
 
+What it shows: A common claim is that the four-year cycle rides the PMI business cycle. The first view lines up turns in US business confidence (in step with the ISM manufacturing PMI) against BTC cycle tops and bottoms; the second checks whether the two moved together in each cycle.
 
 Page: https://daybreak.aronlab.dev/en/charts/pmi/
 
@@ -1122,7 +1126,7 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
-Bearish: The market prices a hike at 98%
+Bearish: The market prices a hike at 99%
 
 What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
@@ -1157,9 +1161,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Neutral: Annualized basis runs -1.6–4.3% across expiries, higher further out; the level is neutral.
+Neutral: Annualized basis runs -0.5–4.4% across expiries, higher further out; the level is neutral.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -1.6–4.3%, which is very low: little demand to be long; perpetual funding is −38.3% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -0.5–4.4%, which is very low: little demand to be long; perpetual funding is −40.0% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1245,9 +1249,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $41.9K and $61.3K, with a 52% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $41.8K and $61.3K, with a 52% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $41.9K to $61.3K; at the 2027/09/24 expiry the median is $51.6K, with a 52% chance of settling below the realized price $52.5K and 22% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $41.8K to $61.3K; at the 2027/09/24 expiry the median is $51.6K, with a 52% chance of settling below the realized price $52.5K and 22% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
