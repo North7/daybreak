@@ -663,5 +663,12 @@ def fedmkt(L):
     if f['lead'] == 'down': return V('up', '市場押降息', 'Markets bet on a cut', '下次決議降息機率 %.0f%%。' % f['lead_p'], 'A %.0f%% chance of a cut at the next decision.' % f['lead_p'], '降息機率掉到一半以下', 'Cut odds below half')
     return V('neu', '市場押不變', 'Markets expect a hold', '下次決議最可能不變。', 'A hold is most likely at the next decision.')
 
+def pmi(L):   # 2026-12-04 景氣循環（OECD 美國企業信心）：回測顯示不領先 BTC，一律中性，理由寫轉折誰先
+    x = F(L)['macro_cycle']['pmi']; d = [t for t in x['turns'] if not t['pending']]; n1 = sum(1 for t in d if t['lag'] > 0)
+    return V('neu', '景氣不領先 BTC', 'The business cycle does not lead BTC', '過去 %d 次週期轉折有 %d 次是 BTC 先轉，企業信心高低不能拿來提前看 BTC。' % (len(d), n1), 'BTC turned first in %d of %d past cycle turns; business confidence does not tell BTC\'s direction ahead of time.' % (n1, len(d)))
+def netliq(L):   # 2026-12-04 美元淨流動性：和 BTC 同時動、不領先，一律中性
+    x = F(L)['macro_cycle']['nl']
+    return V('neu', '流動性和 BTC 同步、不領先', 'Liquidity moves with BTC, not ahead', '淨流動性一年 %s，和 BTC 同方向但同時發生，不能提前看。' % pc(x['yoy'], 1), 'Net liquidity is %s over a year; it moves with BTC at the same time, so it cannot be read ahead.' % pc(x['yoy'], 1))
+
 FN = {k: v for k, v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('V', 'pc', 'usd', 'better', 'O', 'F', 'D', 'C')}
 FN.update({'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'pr-neg': pr_neg, 'usdt-usd': usdt_usd})

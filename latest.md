@@ -1098,6 +1098,18 @@ BTC 收盤 $52,761 (-10.4%)
 
 單頁：https://daybreak.aronlab.dev/charts/stk/
 
+### 美元淨流動性（US dollar net liquidity）
+
+
+
+單頁：https://daybreak.aronlab.dev/charts/netliq/
+
+### 景氣循環（PMI）與 BTC（Business cycle (PMI) vs BTC）
+
+
+
+單頁：https://daybreak.aronlab.dev/charts/pmi/
+
 ### 2 年期殖利率減聯準會利率（2-year yield minus the Fed rate）
 
 偏空：2 年期殖利率 4.86%，聯準會目標利率上限 4.00%，高出 86 個基點（到 12/3）。債市在押接下來會再加息。和 20 個交易日前比多了 25 個基點。

@@ -1658,6 +1658,13 @@ except Exception as e:
     errors.append(f'hl_whales {e}')
     try: R['hl_whales'] = dict(hist=hl_whales.hist_load(), stale=True)   # 今天沒掃成：圖照舊畫到上一筆，不當成今天的讀數
     except Exception: pass
+# G9g-2. 2026-12-04 使用者「加入」（X 上有人說四年週期是和 PMI 共振、流動性在收緊）：景氣循環（OECD 美國企業信心，ISM 的免費替代）和美元淨流動性
+#   （聯準會資產負債表 − 財政部帳戶 − 逆回購）對 BTC 週期的轉折和分段相關（macro_cycle.py）。失敗只是沒有這兩張卡
+try:
+    import macro_cycle as _mc
+    _mm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
+    R['macro_cycle'] = _mc.build(*_mc.fetch(get), globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, _mm['cycle_tops'], _mm['cycle_bottoms'], LAST)
+except Exception as e: errors.append(f'macro_cycle {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:
