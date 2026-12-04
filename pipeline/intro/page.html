@@ -203,8 +203,8 @@ const setD = () => { D = { ...D0, lay: D0.lay.map(l => l[LG]), head: D0.head[LG]
 const $ = s => document.querySelector(s), fmt = n => Math.round(n).toLocaleString('en-US');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const LEAN = D.ch.reduce((a, c) => (c[1] && a[c[1]]++, a), { up: 0, down: 0, neu: 0 });
-const layN = () => D.lay.map((n, i) => [n, D.ch.filter(c => c[2] === i).length]); let LAYN = layN(), LMAX = Math.max(1, ...LAYN.map(l => l[1]));
+const NCH = D.nc || D.n, LEAN = D.ch.reduce((a, c) => (c[1] && c[5] !== 0 && a[c[1]]++, a), { up: 0, down: 0, neu: 0 });   /* 2026-12-04 張數和表態只算真正的圖（c[5]，和網站「找圖」同一個標準）；D.n 是動畫的卡片數 */
+const LCNT = c => c[5] !== 0 || c[3] === D.pg.indexOf('today'), layN = () => D.lay.map((n, i) => [n, D.ch.filter(c => c[2] === i && LCNT(c)).length]);   /* 2026-12-04 資料層只數真正的圖（加起來＝${NCH}），綜合層數今天頁的判讀卡 */ let LAYN = layN(), LMAX = Math.max(1, ...LAYN.map(l => l[1]));
 const LAYCOL = ['#7C8BFF', '#FFC43D', '#FF4F1F', '#C6FF3D', '#2FE0F0', '#EDEDE8'];
 const ARR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 let HOME, GO, dShow, LOG, PCS, pcs = [];
@@ -217,7 +217,7 @@ HOME = 'app/' + (LG ? '?lang=en' : HZ ? '?lang=hans' : ''); GO = T('打開今天
 dShow = LG ? new Date(D.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : D.date;
 document.title = T('Daybreak · 比特幣多維判讀', 'Daybreak · Bitcoin, read across every dimension');
 $('#t-tag').textContent = T(`第 ${D.issue} 期 · 比特幣多維判讀`, `Issue ${D.issue} · Bitcoin, read across every dimension`);
-$('#t-h1').innerHTML = T(`一個讀完 ${D.n} 張圖的 AI，<span>拆開比特幣的每一個維度。</span>`, `An AI that reads ${D.n} charts, <span>taking Bitcoin apart dimension by dimension.</span>`);
+$('#t-h1').innerHTML = T(`一個讀完 ${NCH} 張圖的 AI，<span>拆開比特幣的每一個維度。</span>`, `An AI that reads ${NCH} charts, <span>taking Bitcoin apart dimension by dimension.</span>`);
 $('#cls').textContent = fmt(D.close); $('#t-close').textContent = T(`BTC 收盤 · ${dShow}`, `BTC close · ${dShow}`);
 $('#t-upd').textContent = T('今天已更新', 'Updated today'); $('#go').textContent = GO; $('#go').href = HOME; document.querySelector('.pill .lg').href = HOME;
 $('#cue').setAttribute('aria-label', T('下一段', 'Next section'));
@@ -227,12 +227,12 @@ $('#t-f2').textContent = T('資料來源：Bitview、CoinMetrics、Deribit、Coi
 
 /* ── 右側面板 ── */
 LOG = LG
-  ? [['00:05', `fetch data from <b>17 sources</b>`, '✓'], ['00:25', `recompute <b>${D.n} charts</b>`, '✓'], ['00:28', `compare with readings since <b>2013</b>`, '✓'], ['00:31', `take a side <span class="ok">bullish ${LEAN.up}</span> · <span class="w">bearish ${LEAN.down}</span> · neutral ${LEAN.neu}`, ''], ['00:33', `write issue <b>${D.issue}</b>`, '✓']]
-  : [['00:05', `抓資料 <b>17 個來源</b>`, '✓'], ['00:25', `重算 <b>${D.n} 張圖</b>`, '✓'], ['00:28', `比對 <b>2013 年以來</b>的同類讀數`, '✓'], ['00:31', `表態 <span class="ok">偏多 ${LEAN.up}</span> · <span class="w">偏空 ${LEAN.down}</span> · 中性 ${LEAN.neu}`, ''], ['00:33', `寫好第 <b>${D.issue}</b> 期判讀`, '✓']];
+  ? [['00:05', `fetch data from <b>17 sources</b>`, '✓'], ['00:25', `recompute <b>${NCH} charts</b>`, '✓'], ['00:28', `compare with readings since <b>2013</b>`, '✓'], ['00:31', `take a side <span class="ok">bullish ${LEAN.up}</span> · <span class="w">bearish ${LEAN.down}</span> · neutral ${LEAN.neu}`, ''], ['00:33', `write issue <b>${D.issue}</b>`, '✓']]
+  : [['00:05', `抓資料 <b>17 個來源</b>`, '✓'], ['00:25', `重算 <b>${NCH} 張圖</b>`, '✓'], ['00:28', `比對 <b>2013 年以來</b>的同類讀數`, '✓'], ['00:31', `表態 <span class="ok">偏多 ${LEAN.up}</span> · <span class="w">偏空 ${LEAN.down}</span> · 中性 ${LEAN.neu}`, ''], ['00:33', `寫好第 <b>${D.issue}</b> 期判讀`, '✓']];
 PCS = [
-  { s: 1, h: `<div class="tg"><b>02</b> · THE READER</div><h2>${T(`每天，它把<br>${D.n} 張圖讀一遍。`, `Every day it reads<br>all ${D.n} charts.`)}</h2><p>${T('鏈上籌碼、持有成本、衍生品槓桿、ETF 與穩定幣資金、宏觀利率。自建指標加上公開資料，全部重算、比對歷史，再寫成一句白話。', 'On-chain supply, holder cost, derivatives leverage, ETF and stablecoin flows, macro rates. Original indicators and public data, all recomputed and checked against history, then written up in plain words.')}</p><div class="gc"><div class="k"><span id="rd-k"></span><span><b id="rd-n">0</b> / ${D.n}</span></div><div class="rdr" style="--lw:${LG ? 62 : 34}px">${RROWS.map(r => `<div class="rr" data-r="${r}"><span>${D0.pgn[r][LG]}</span><div class="sg">${D.ch.map((c, j) => c[3] === r ? `<i data-j="${j}"></i>` : '').join('')}</div><em>${D.ch.filter(c => c[3] === r).length}</em></div>`).join('')}</div><div class="rdlog"><div id="rd-log"></div></div></div>` },
-  { s: 2, h: `<div class="tg"><b>03</b> · SIX LAYERS</div><h2>${T('六種資料，<br>一層一層剖開。', 'Six kinds of data,<br>peeled layer by layer.')}</h2><p>${T('鏈上、價格結構、衍生品、資金流、宏觀情緒，加上綜合判讀。每一層各自轉動。', 'On-chain, price structure, derivatives, flows, macro and sentiment, plus the composite read. Each layer turns on its own.')}</p><div class="gc"><div class="k">${T('每層有幾張圖', 'Charts per layer')}</div>${LAYN.map(([n, c], i) => `<div class="rowl" data-l="${i}">${n}<i style="width:${c / LMAX * 100}%;background:${LAYCOL[i]}"></i><span>${c}</span></div>`).join('')}</div>` },
-  { s: 3, lf: 1, h: `<div class="tg"><b>04</b> · ${D.n} SERIES</div><h2>${T(`${D.n} 張圖，<br>各走各的軌跡。`, `${D.n} charts,<br>each on its own path.`)}</h2><p>${T('每一道軌跡是一張圖，顏色是它今天的表態。不只擺數字，每張都寫明偏多、偏空還是中性。', "Each path is one chart, coloured by today's lean. Not just numbers: every chart says bullish, bearish or neutral.")}</p><div class="gc"><div class="k">${T('今天', 'Today')}</div><div class="big3"><div><b data-v="up" style="color:var(--up)">${LEAN.up}</b><span>${T('偏多', 'BULLISH')}</span></div><div><b data-v="down" style="color:var(--ac)">${LEAN.down}</b><span>${T('偏空', 'BEARISH')}</span></div><div><b data-v="neu" style="color:var(--k2)">${LEAN.neu}</b><span>${T('中性', 'NEUTRAL')}</span></div><div><b data-v="">${D.n - LEAN.up - LEAN.down - LEAN.neu}</b><span>${T('只作讀值', 'READING ONLY')}</span></div></div></div>` },
+  { s: 1, h: `<div class="tg"><b>02</b> · THE READER</div><h2>${T(`每天，它把<br>${NCH} 張圖讀一遍。`, `Every day it reads<br>all ${NCH} charts.`)}</h2><p>${T('鏈上籌碼、持有成本、衍生品槓桿、ETF 與穩定幣資金、宏觀利率。自建指標加上公開資料，全部重算、比對歷史，再寫成一句白話。', 'On-chain supply, holder cost, derivatives leverage, ETF and stablecoin flows, macro rates. Original indicators and public data, all recomputed and checked against history, then written up in plain words.')}</p><div class="gc"><div class="k"><span id="rd-k"></span><span><b id="rd-n">0</b> / ${NCH}</span></div><div class="rdr" style="--lw:${LG ? 62 : 34}px">${RROWS.map(r => `<div class="rr" data-r="${r}"><span>${D0.pgn[r][LG]}</span><div class="sg">${D.ch.map((c, j) => c[3] === r ? `<i data-j="${j}"></i>` : '').join('')}</div><em>${D.ch.filter(c => c[3] === r).length}</em></div>`).join('')}</div><div class="rdlog"><div id="rd-log"></div></div></div>` },
+  { s: 2, h: `<div class="tg"><b>03</b> · SIX LAYERS</div><h2>${T('六種資料，<br>一層一層剖開。', 'Six kinds of data,<br>peeled layer by layer.')}</h2><p>${T('鏈上、價格結構、衍生品、資金流、宏觀情緒，加上綜合判讀。每一層各自轉動。', 'On-chain, price structure, derivatives, flows, macro and sentiment, plus the composite read. Each layer turns on its own.')}</p><div class="gc"><div class="k">${T('每層有幾張', 'Cards per layer')}</div>${LAYN.map(([n, c], i) => `<div class="rowl" data-l="${i}">${n}<i style="width:${c / LMAX * 100}%;background:${LAYCOL[i]}"></i><span>${c}</span></div>`).join('')}</div>` },
+  { s: 3, lf: 1, h: `<div class="tg"><b>04</b> · ${NCH} SERIES</div><h2>${T(`${NCH} 張圖，<br>各走各的軌跡。`, `${NCH} charts,<br>each on its own path.`)}</h2><p>${T('每一道軌跡是一張圖，顏色是它今天的表態。不只擺數字，每張都寫明偏多、偏空還是中性。', "Each path is one chart, coloured by today's lean. Not just numbers: every chart says bullish, bearish or neutral.")}</p><div class="gc"><div class="k">${T('今天', 'Today')}</div><div class="big3"><div><b data-v="up" style="color:var(--up)">${LEAN.up}</b><span>${T('偏多', 'BULLISH')}</span></div><div><b data-v="down" style="color:var(--ac)">${LEAN.down}</b><span>${T('偏空', 'BEARISH')}</span></div><div><b data-v="neu" style="color:var(--k2)">${LEAN.neu}</b><span>${T('中性', 'NEUTRAL')}</span></div><div><b data-v="">${D.n - LEAN.up - LEAN.down - LEAN.neu}</b><span>${T('只作讀值', 'READING ONLY')}</span></div></div></div>` },
   { s: 4, h: `<div class="tg"><b>05</b> · ONE VERDICT</div><h2>${T('最後，收斂成<br>一個判讀。', 'Finally, it all<br>comes down to one read.')}</h2><div class="gc"><div class="k">${T(`第 ${D.issue} 期 · ${dShow} · ${D.stance}`, `Issue ${D.issue} · ${dShow} · ${D.stance}`)}</div><p class="vd" id="vd">${D.head}</p></div><a class="cta" href="${HOME}">${GO} ${ARR}</a>` }
 ];
 const on = pcs.map(p => p.classList.contains('on'));
@@ -671,6 +671,7 @@ function frame(now) {
    讀完寫「第 N 期判讀」，停幾秒再從頭讀。減少動態時直接顯示讀完的樣子。 */
 const SEQ = []; RROWS.forEach(r => { if (r === TDY) return; D.ch.forEach((c, j) => { if (c[3] === r) SEQ.push([j, 0]); }); const q = D.ch.findIndex(c => c[4] === r); if (q >= 0) SEQ.push([q, r]); });
 D.ch.forEach((c, j) => { if (c[3] === TDY && !(c[4] >= 0)) SEQ.push([j, 0]); });
+const rdN = () => { let n = 0; for (let x = 0; x < RX.i; x++) if (D.ch[SEQ[x][0]][5] !== 0) n++; return n; };   /* 2026-12-04 讀到第幾張只數真正的圖（今天頁的卡照樣讀，但不算張數），最後停在 ${NCH} */
 const LKEY = { up: 'up', down: 'down', neu: 'neu', '': 'ro' }, LHEX = { up: '#C6FF3D', down: '#FF4F1F', neu: '#9A9A96', '': '#EDEDE8' };
 const lword = l => ({ up: T('偏多', 'BULLISH'), down: T('偏空', 'BEARISH'), neu: T('中性', 'NEUTRAL'), '': T('讀值', 'READING') })[l || ''];
 const qname = j => D0.nm[j][LG].split(/[：:]/)[0];
@@ -697,7 +698,7 @@ function logLine(it) { const c = D.ch[it.j];
   return `<div><i>${String(it.no).padStart(3, '0')}</i><span>${D0.nm[it.j][LG]}</span><b class="${{ up: 'up2', down: 'dn2', neu: 'nu2' }[c[1]] || ''}" style="font-weight:500">${lword(c[1])}</b></div>`; }
 function rdPaint() { // 面板整個重畫（換語言、從頭讀的時候）
   const k = $('#rd-k'); if (!k) return; k.textContent = RX.done ? T(`讀完 · 第 ${D.issue} 期`, `Done · issue ${D.issue}`) : T(`正在讀 · 第 ${D.issue} 期`, `Reading · issue ${D.issue}`);
-  $('#rd-n').textContent = RX.i; RX.cells = []; document.querySelectorAll('.sg i').forEach(e => { RX.cells[+e.dataset.j] = e; });
+  $('#rd-n').textContent = rdN(); RX.cells = []; document.querySelectorAll('.sg i').forEach(e => { RX.cells[+e.dataset.j] = e; });
   RX.dots.forEach(it => { const e = RX.cells[it.j]; if (e) e.className = LKEY[D.ch[it.j][1] || '']; });
   RROWS.forEach(r => { const e = document.querySelector(`.rr[data-r="${r}"]`); if (e) e.classList.toggle('ok', RX.picks.some(p => p.r === r) || (r === TDY && RX.done)); });
   $('#rd-log').innerHTML = RX.log.map(logLine).join('') + (RX.done ? `<div class="end"><i>✓</i><span>${T(`寫好第 ${D.issue} 期判讀`, `Issue ${D.issue} written`)}</span><b></b></div>` : '');
@@ -714,7 +715,7 @@ function rdStep(t) {
   const prev = RX.cells && RX.cells.find(e => e && e.classList.contains('cur')); if (prev) prev.classList.remove('cur');
   const e = RX.cells && RX.cells[j]; if (e) e.className = LKEY[D.ch[j][1] || ''];
   if (r) { const row = document.querySelector(`.rr[data-r="${r}"]`); if (row) row.classList.add('ok'); }
-  $('#rd-n').textContent = RX.i; $('#rd-log').innerHTML = RX.log.map(logLine).join('');
+  $('#rd-n').textContent = rdN(); $('#rd-log').innerHTML = RX.log.map(logLine).join('');
   RX.wait = r ? .62 : (ph ? .13 : .105);
 }
 function rdReset() { RX.i = 0; RX.done = 0; RX.hist = []; RX.picks = []; RX.dots = []; RX.log = []; RX.head = null; RX.wait = .35; rdPaint(); }
@@ -774,16 +775,16 @@ const STG = [2, 3, 4].map(k => { const el = document.createElement('div'); el.cl
 const [S3, S4, S5] = STG, DUR3 = .8, STP3 = ph ? .085 : .07, STP5 = ph ? .1 : .085;
 const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function stReset(S) { S.u = 0; S.i = 0; S.done = 0; S.cnt = {}; S.fl = []; S.tDone = 0; if (S === S3) U.uLy.value = LAYN.map(() => 0); if (S === S4) U.uRv.value = -99; if (S === S5) U.uCv.value = 0; prPaint(S); }
-function stFinish(S) { S.u = 1e4; S.i = NC; S.done = 1; S.fl = []; S.cnt = {}; D.ch.forEach(c => { const key = S === S3 ? c[2] : (c[1] || ''); S.cnt[key] = (S.cnt[key] || 0) + 1; });
+function stFinish(S) { S.u = 1e4; S.i = NC; S.done = 1; S.fl = []; S.cnt = {}; D.ch.forEach(c => { if (S !== S3 ? c[5] === 0 : !LCNT(c)) return; const key = S === S3 ? c[2] : (c[1] || ''); S.cnt[key] = (S.cnt[key] || 0) + 1; });
   if (S === S3) U.uLy.value = LAYN.map(() => 1); if (S === S4) U.uRv.value = 1e4; if (S === S5) U.uCv.value = 1; prPaint(S); }
 // 03 分類：每張圖一顆光點，從最外圈往內落到它那一層；落地才算數（那層亮一點、面板長一格）。落地不畫擴散圈（使用者不要）
 // 04 表態：每條軌跡輪到時，表態色從一端描到另一端（著色器做），數字跟著數
 // 05 收斂：弧從兩端往頂點亮，頭條的字跟著一個個亮起來；到頂點留一個判讀標籤
 function stRun(S, t, dt) {
   if (S === S3) { S.u += dt / STP3; while (S.i < Math.min(NC, Math.floor(S.u))) { const j = S.i++; S.fl.push({ j, L: D.ch[j][2], t0: t, landed: 0 }); }
-    S.fl.forEach(f => { if (!f.landed && t - f.t0 >= DUR3) { f.landed = t; S.cnt[f.L] = (S.cnt[f.L] || 0) + 1; U.uLy.value[f.L] = S.cnt[f.L] / Math.max(1, LAYN[f.L][1]); prPaint(S3); } });
+    S.fl.forEach(f => { if (!f.landed && t - f.t0 >= DUR3) { f.landed = t; if (LCNT(D.ch[f.j])) S.cnt[f.L] = (S.cnt[f.L] || 0) + 1; U.uLy.value[f.L] = Math.min(1, (S.cnt[f.L] || 0) / Math.max(1, LAYN[f.L][1])); prPaint(S3); } });
     S.fl = S.fl.filter(f => !f.landed); if (S.i >= NC && !S.fl.some(f => !f.landed)) { S.done = 1; } }
-  if (S === S4) { S.u += dt / STP4; U.uRv.value = S.u; let ch = 0; while (S.i < Math.min(NC, Math.floor(S.u))) { const l = D.ch[ROWSEQ[S.i++]][1] || ''; S.cnt[l] = (S.cnt[l] || 0) + 1; ch = 1; } if (ch) prPaint(S4); if (S.u > NC + .6 / STP4 + 1) S.done = 1; }
+  if (S === S4) { S.u += dt / STP4; U.uRv.value = S.u; let ch = 0; while (S.i < Math.min(NC, Math.floor(S.u))) { const c4 = D.ch[ROWSEQ[S.i++]], l = c4[1] || ''; if (c4[5] !== 0) S.cnt[l] = (S.cnt[l] || 0) + 1; ch = 1; } if (ch) prPaint(S4); if (S.u > NC + .6 / STP4 + 1) S.done = 1; }
   if (S === S5) { S.u += dt / STP5; U.uCv.value = Math.min(1, 2 * S.u / NC); prPaint(S5); if (U.uCv.value >= 1) { S.done = 1; S.tDone = t; } }
 }
 function prPaint(only) { // 面板跟著進度（換語言重畫時三段都補回來）
