@@ -1,16 +1,16 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "captions": true,
  "picks": [
   {
-   "id": "cycle/rup",
-   "chart": "data/picks/cycle-rup.png",
-   "chart_en": "data/picks/cycle-rup-en.png",
+   "id": "market/levels",
+   "chart": "data/picks/market-levels.png",
+   "chart_en": "data/picks/market-levels-en.png",
    "name": {
-    "zh": "相對未實現獲利：地板",
-    "en": "Relative unrealized profit: the floor"
+    "zh": "成本線與均線",
+    "en": "Cost lines and moving averages"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=rup"
+   "link": "https://daybreak.aronlab.dev/app/?k=levels"
   }
  ]
 }
