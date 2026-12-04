@@ -569,6 +569,47 @@ def build(L, N, E, dn, X):
       de='What it is: every bull-market top is lined up on the same day (day 0), showing how far each later close sat below that top, so this cycle can be compared with past ones at the same point in time. Past cycles lost three quarters or more after the top, bottomed about a year later and took another two or three years to get back; that is where the familiar "four-year cycle timetable" comes from. '
          'How to read it: each line is one cycle; the thick orange line is this one, now %d days past its top (the "Today" line). The x-axis is days since the top, the y-axis how far below the top (−50%% means half gone), and the "Top close" line is the top price itself. '
          'Caveats: there are only three cycles to compare%s, so their timetable does not simply carry over.' % (cc['day_now'], ', and this one has fallen much less and looks different' if ccsh else ''))
+    mh = cy.get('mvrv_halv')   # 2026-12-04 使用者看了 Murphy 的「減半後 MVRV 重疊曲線（三線合一）」後說「做，加成新卡」（pipeline/mvrv_halv.py）
+    if mh:
+        from say_data import own
+        HCOL = ['k2', 'c3', 'c4']; pv = [c_ for c_ in mh['cycles'] if not c_['now']][-3:]; cu = next(c_ for c_ in mh['cycles'] if c_['now']); dN = mh['day_now']; rp = mh['rp']
+        n2 = lambda v: '%.2f' % v; kU = lambda v: '$%.1fK' % (v * rp / 1000); ymz = lambda s_: s_[:7].replace('-', '/'); p0 = lambda v: ('%+.0f%%' % v).replace('-', '−')
+        lows = [c_['low'] for c_ in pv]; ldays = [l_['day'] for l_ in lows]; lv = [l_['v'] for l_ in lows]; ats = [c_['at'] for c_ in pv if c_['at'] is not None]; aft = [c_['after'] for c_ in pv if c_['after']]
+        late = dN > max(ldays); deep = mh['mvrv'] <= max(lv); bl = [c_['below'] for c_ in pv]; nup = sum(1 for a_ in aft if a_['r365'] > 0)
+        X['mvrvh'] = dict(k='mvrvh', zh='減半後的 MVRV：四輪對齊', en='MVRV Since Each Halving', hz='這一輪減半後第 %d 天的 MVRV' % dN, he='This cycle\'s MVRV on day %d after the halving' % dN, hs=dict(v=mh['mvrv'], f='n2'), src='CoinMetrics · {d}',
+          xy=dict(xk='days', log=1, f='n2', z0=['減半', 'Halving', 'halving'],
+                  series=[dict(zh='%s 減半' % yr(c_['halving']), en='%s halving' % yr(c_['halving']), col=HCOL[i_], w=1.4, op=.8, rows=c_['rows']) for i_, c_ in enumerate(pv)] +
+                         [dict(zh='%s 減半 這一輪' % yr(cu['halving']), en='%s halving (now)' % yr(cu['halving']), col='ac', w=2.4, op=1, rows=cu['rows'])],
+                  ref=dict(v=1, col='k2', zh='MVRV 1（平均成本）', en='MVRV 1 (average cost)'),
+                  vl=[dict(x=dN, col='k2', zh='今天 第 %d 天' % dN, en='Today, day %d' % dN)],
+                  marks=[dict(x=c_['low']['day'], y=c_['low']['v'], col=HCOL[i_]) for i_, c_ in enumerate(pv)],
+                  leg=[[HCOL[i_], '%s 減半那一輪・最低 %s' % (yr(c_['halving']), n2(c_['low']['v'])), 'The %s halving cycle, low %s' % (yr(c_['halving']), n2(c_['low']['v'])), 'line'] for i_, c_ in enumerate(pv)] + [['ac', '這一輪（%s 減半）' % yr(cu['halving']), 'This cycle (%s halving)' % yr(cu['halving']), 'line'], ['k2', '圓圈：那一輪 MVRV 最低的一天', 'Circles: each cycle\'s lowest MVRV', 'ring']]),
+          dz='這是什麼：MVRV＝市值 ÷ 已實現市值，也就是價格是全體持有者平均成本的幾倍；1 代表價格剛好等於平均成本，低於 1 代表平均來說大家都在賠。這張把每一輪的減半日對齊在同一天（第 0 天），看減半後每天的 MVRV，就能拿這一輪和前幾輪「減半後同一天」比。'
+             '怎麼看這張圖：每條線是一輪，粗的橘線是這一輪，現在是減半後第 %d 天（「今天」那條直線）；縱軸是 MVRV（對數刻度），虛線是 1；圓圈是前幾輪 MVRV 最低的那一天，最低值寫在圖例裡。'
+             '要保留的地方：只有三輪可以比，每一輪的節奏不一樣，時間表不能直接套；把 MVRV 換算成價格時用的是今天的已實現價格（$%s），價格跌的時候已實現價格也會慢慢往下，換算只是量級。只作讀值。' % (dN, format(rp, ',')),
+          de='What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder\'s cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. '
+             'How to read it: each line is one cycle; the thick orange line is this one, now on day %d after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. '
+             'Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today\'s realized price ($%s); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.' % (dN, format(rp, ',')))
+        if late and not deep:
+            mz = '減半後第 %d 天：前三輪到這一天都已經見底（MVRV 最低在第 %d–%d 天），這一輪的 MVRV 才剛跌到 %s，還沒跌到前幾輪底部的 %s–%s。按時間算這輪晚了，按估值還沒到前幾輪的底。' % (dN, min(ldays), max(ldays), n2(mh['mvrv']), n2(min(lv)), n2(max(lv)))
+            me = 'Day %d after the halving: all three past cycles had bottomed by now (lowest MVRV on days %d–%d), while this cycle has only just fallen to %s, above the %s–%s of past bottoms. By the calendar it is late; by valuation it has not reached past bottoms.' % (dN, min(ldays), max(ldays), n2(mh['mvrv']), n2(min(lv)), n2(max(lv)))
+        elif deep:
+            mz = '減半後第 %d 天，MVRV %s，已經跌進前幾輪底部的水準（%s–%s）；前幾輪的底在第 %d–%d 天。' % (dN, n2(mh['mvrv']), n2(min(lv)), n2(max(lv)), min(ldays), max(ldays))
+            me = 'Day %d after the halving, MVRV %s: down in the range of past bottoms (%s–%s), which came on days %d–%d.' % (dN, n2(mh['mvrv']), n2(min(lv)), n2(max(lv)), min(ldays), max(ldays))
+        else:
+            mz = '減半後第 %d 天，MVRV %s；前幾輪的底在第 %d–%d 天、MVRV %s–%s，這一輪還沒走到那個時間點。' % (dN, n2(mh['mvrv']), min(ldays), max(ldays), n2(min(lv)), n2(max(lv)))
+            me = 'Day %d after the halving, MVRV %s; past bottoms came on days %d–%d at MVRV %s–%s, and this cycle has not reached that point yet.' % (dN, n2(mh['mvrv']), min(ldays), max(ldays), n2(min(lv)), n2(max(lv)))
+        X['mvrvh']['say'] = own([
+            ('這一輪', 'This cycle', n2(mh['mvrv']), n2(mh['mvrv']), 'neu',
+             '減半後第 %d 天（第 %.0f 個月），價格是全體平均成本的 %s 倍；%s。' % (dN, mh['month_now'], n2(mh['mvrv']), '在 1 以下已經 %d 天' % cu['below'] if cu['below'] else '還沒在 1 以下待過'),
+             'Day %d after the halving (month %.0f); price is %s× the average cost; %s.' % (dN, mh['month_now'], n2(mh['mvrv']), '%d days below 1 so far' % cu['below'] if cu['below'] else 'it has not spent a day below 1 yet')),
+            ('前幾輪的最低', 'Past cycle lows', '%s–%s' % (n2(min(lv)), n2(max(lv))), '%s–%s' % (n2(min(lv)), n2(max(lv))), 'warn' if not deep else 'neu',
+             '%s。前幾輪在 1 以下待了 %d–%d 天。用今天的已實現價格換算是 %s–%s。' % ('、'.join('%s 在第 %d 天 %s' % (ymz(l_['date']), l_['day'], n2(l_['v'])) for l_ in lows), min(bl), max(bl), kU(min(lv)), kU(max(lv))),
+             '%s. Past cycles spent %d–%d days below 1. At today\'s realized price that is %s–%s.' % ('; '.join('%s on day %d at %s' % (l_['date'][:7], l_['day'], n2(l_['v'])) for l_ in lows), min(bl), max(bl), kU(min(lv)), kU(max(lv)))),
+            ('前幾輪同一天', 'Past cycles on this day', '%s–%s' % (n2(min(ats)), n2(max(ats))), '%s–%s' % (n2(min(ats)), n2(max(ats))), 'neu',
+             '換算是 %s–%s%s。從這一天起一年後 %d 輪裡 %d 輪較高（%s 到 %s），之間最深再跌 %s（%s）%s' % (kU(min(ats)), kU(max(ats)), '，但這是前幾輪見底之後、已經在回升時的值，不是它們的底' if late else '', len(aft), nup, p0(min(a_['r365'] for a_ in aft)), p0(max(a_['r365'] for a_ in aft)), p0(min(a_['worst'] for a_ in aft)), ymz(min(aft, key=lambda a_: a_['worst'])['worst_date']), '；那時它們都已經見底，這一輪還沒有，不能直接套。' if late else '。'),
+             'That converts to %s–%s%s. A year on, %d of %d were higher (%s to %s), with the deepest further fall %s (%s)%s' % (kU(min(ats)), kU(max(ats)), ', but these are values from after past bottoms, already on the way back up, not the bottoms themselves' if late else '', nup, len(aft), p0(min(a_['r365'] for a_ in aft)), p0(max(a_['r365'] for a_ in aft)), p0(min(a_['worst'] for a_ in aft)), min(aft, key=lambda a_: a_['worst'])['worst_date'][:7], '; those cycles had already bottomed and this one has not, so it does not carry over.' if late else '.'))],
+            mz, me)
     ddv = o.get('dd')   # 2026-11-13 離高點的回撤（oc_extra.dd_viz）：兩個視角，週期的頂底沿用全站同一套
     if ddv:
         dc, da = ddv['cyc'], ddv['ath']; ps = dc['past']; ymz = lambda s_: s_[:7].replace('-', '/'); sl = lambda s_: s_.replace('-', '/'); mn = lambda v: ('%.0f%%' % v).replace('-', '−'); mn1 = lambda v: ('%.1f%%' % v).replace('-', '−')
@@ -656,7 +697,7 @@ def build(L, N, E, dn, X):
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'aviv', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
-         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'dd', 'capeff', 'path', 'long', 'mon'])]
+         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'dd', 'capeff', 'path', 'long', 'mon'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
     hvs = [dn(h) for h in cy['halvings']] + [dn(cy['next_halving_est'])]
     dial = dict(stage=k, heat=dw['heat'], weeks=dw['stage_weeks'], stages=[[s[0], s[1], s[2], s[3], s[4]] for s in SG], comp=comp, y1=(s1.get('y1') or {}), nweeks=s1.get('weeks'), th=th, hv=hvs,
