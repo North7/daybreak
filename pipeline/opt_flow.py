@@ -145,21 +145,26 @@ def okx_update(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     c = _load(OK_CACHE, {'days': {}, 'hours': []})
     d = _get('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy=BTC&instType=SPOT&period=1D')['data']
+    # 2026-12-04：rubik 1D 的時間戳是 UTC+8 那天的「結束」時間（和 OKX UTC+8 日線的量對照，標成開始時間的話對不上），所以減 1 秒再換日期；
+    #   舊快取的日期整批晚了一天，第一次跑時往前挪一天（day_end 旗標）
+    if not c.get('day_end'):
+        sh = lambda D: {(dt.date.fromisoformat(k) - dt.timedelta(days=1)).isoformat(): v for k, v in (D or {}).items()}
+        c['days'] = sh(c.get('days')); c['perp'] = sh(c.get('perp')); c['day_end'] = 1
+    _d8 = lambda ts: (dt.datetime.fromtimestamp(int(ts) / 1000 - 1, dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()
     for ts, sell, buy in d:
-        day = (dt.datetime.fromtimestamp(int(ts) / 1000, dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()
-        c['days'][day] = [round(float(buy), 1), round(float(sell), 1)]
+        c['days'][_d8(ts)] = [round(float(buy), 1), round(float(sell), 1)]
     h = _get('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy=BTC&instType=SPOT&period=1H')['data']
     k = _get('https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&limit=100')['data'] + \
         _get('https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&limit=100&after=' + str(int(now.timestamp() * 1000) - 100 * 3600 * 1000))['data']
     kc = {int(x[0]): float(x[4]) for x in k}
-    c['hours'] = sorted([[int(ts) // 3600000, round(float(buy) - float(sell), 1), kc.get(int(ts) + 3600000) or kc.get(int(ts))] for ts, sell, buy in h])
+    c['hours'] = sorted([[int(ts) // 3600000 - 1, round(float(buy) - float(sell), 1), kc.get(int(ts) - 3600000)] for ts, sell, buy in h])   # 2026-12-04：小時線的時間戳也是結束時間：記在開始那一小時、配那根 K 線的收盤
     try:   # 2026-11-06 指標擴充：OKX 合約主動買／賣量（美元，每頁 72 天、API 最多回 180 天；快取逐日累積，第一次補 3 頁）
         pp, end = c.setdefault('perp', {}), None; c.pop('perp_err', None)
         for _ in range(1 if len(pp) > 60 else 3):
             p = _get('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy=BTC&instType=CONTRACTS&period=1D' + (f'&end={end}' if end else ''))['data']
             if not p or (end and int(p[-1][0]) >= end): break
             for ts, sell, buy in p:
-                pp[(dt.datetime.fromtimestamp(int(ts) / 1000, dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()] = [round(float(buy)), round(float(sell))]
+                pp[_d8(ts)] = [round(float(buy)), round(float(sell))]
             end = int(p[-1][0])
         c['perp'] = dict(sorted(pp.items())[-1500:])
     except Exception as e: c['perp_err'] = str(e)[:200]
@@ -172,7 +177,7 @@ def okx_update(now=None):
 def svd_viz(cache, px, last, days=365, hours=168):
     dd = cache.get('days') or {}
     today8 = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()
-    D = [d for d in sorted(dd) if d < today8][-days:]
+    D = [d for d in sorted(dd) if d < today8 and d <= last][-days:]
     if len(D) < 20: return None
     delta = {d: dd[d][0] - dd[d][1] for d in D}
     rows = [[dn(d), round(px[d]) if px.get(d) else None, round(delta[d], 1), dd[d][0], dd[d][1]] for d in D]
@@ -232,7 +237,8 @@ def term_viz(opt_result, now, last, px=None):
     cv = term_curve(opt_result, now)
     if len(cv) < 4: raise ValueError(f'到期日太少（{len(cv)}）')
     c = _load(IVT_CACHE, {}); days = c.get('days') or {}
-    days[last] = dict(ts=now.strftime('%Y-%m-%d %H:%M'), c=cv)
+    import snapday   # 2026-12-04：收盤後 3 小時以後的重跑不覆寫收盤日那條曲線（見 snapday.py）
+    if not snapday.keep(last in days, last, now): days[last] = dict(ts=now.strftime('%Y-%m-%d %H:%M'), c=cv)
     days = {d: days[d] for d in sorted(days)[-500:]}
     with open(IVT_CACHE, 'w') as f:
         f.write('{"fetched_utc": "%s", "source": "Deribit get_book_summary_by_currency（mark_iv）", "cols": "到期天數, ATM IV %%", "days": {\n' % now.isoformat(timespec='seconds'))

@@ -26,7 +26,7 @@ def fed(get, last):
         opts.append(dict(label=t, kind=kind(t), p=round(p * 100, 1)))
         h = get(f'https://clob.polymarket.com/prices-history?market={tok}&interval=max&fidelity=1440')
         day = {}
-        for q in (h or {}).get('history') or [] if isinstance(h, dict) else []: day[q['t'] // 86400] = q['p'] * 100   # 每天留最後一筆
+        for q in (h or {}).get('history') or [] if isinstance(h, dict) else []: day[(q['t'] - 7200) // 86400] = q['p'] * 100   # 每天留最後一筆（2026-12-04：fidelity=1440 的點落在每天 00:00 過幾秒，是前一天收盤的價格，往前歸一天）
         T.append((kind(t), day))
     if not opts: return None
     days = sorted(set(k for _, d_ in T for k in d_)); days = [k for k in days if k <= (dt.date.fromisoformat(last) - _EP).days]

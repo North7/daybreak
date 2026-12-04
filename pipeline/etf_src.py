@@ -48,6 +48,11 @@ def fetch():
         if not any(f.values()): continue
         out[day] = f; funds |= set(f)
     if len(out) < 300: raise RuntimeError(f'CoinMarketCap 只回 {len(out)} 天')
+    # 2026-12-04：CoinMarketCap 最新一天常常只回報一部分（12/03 只有 GBTC、BTC、ARKB 三檔，合計 −75M，IBIT 還沒有），被當成完整的一天算進 20 日合計。
+    #   完整的日子每一檔都有欄位（沒流量也是 0），所以最後幾天只要 IBIT 沒有欄位就先不收，等它補齊
+    for d in sorted(out, reverse=True):
+        if 'IBIT' in out[d]: break
+        del out[d]
     _MEMO.append((out, sorted(funds)))
     return out, sorted(funds)
 

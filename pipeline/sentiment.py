@@ -149,7 +149,8 @@ def pcr_update(opt_result, last, rr25=None):
     if not oi_c or not vo_c: raise RuntimeError('Deribit 選擇權未平倉或成交是 0')
     try: c = json.load(open(OPT_DAILY))
     except Exception: c = {'_about': 'Deribit BTC 選擇權每日快照（資料管線 00:06 UTC 左右取得，記在前一個收盤日）：看跌／看漲比（未平倉、24 小時成交，單位 BTC）與 30 天 25Δ 風險逆轉；2026-11-09 開始累積', 'days': {}}
-    c['days'][last] = dict(oi_pcr=round(oi_p / oi_c, 3), vol_pcr=round(vo_p / vo_c, 3), oi_put=round(oi_p), oi_call=round(oi_c),
+    import snapday   # 2026-12-04：收盤後 3 小時以後的重跑不覆寫收盤日那筆（見 snapday.py）
+    if not snapday.keep(last in c['days'], last): c['days'][last] = dict(oi_pcr=round(oi_p / oi_c, 3), vol_pcr=round(vo_p / vo_c, 3), oi_put=round(oi_p), oi_call=round(oi_c),
                            rr25=(rr25 or {}).get('rr'))
     os.makedirs(os.path.dirname(OPT_DAILY), exist_ok=True)
     json.dump(c, open(OPT_DAILY, 'w'), ensure_ascii=False, indent=0, sort_keys=True)

@@ -31,11 +31,19 @@ def load():
     except Exception: return dict(rows=[])
 
 
-def update(ob):
-    """把今天的快照寫進快取（同一天就覆蓋），回傳全部列"""
-    r = row(ob); H = load()
+def update(ob, last=None):
+    """把今天的快照寫進快取，回傳全部列。
+    2026-12-04：日期改記收盤日 last（原本記快照當天＝收盤日隔天，整張圖比價格和其他圖晚一天；舊列第一次跑時整批往前挪一天，見 day_end 旗標）；
+    收盤後 3 小時以後的重跑不覆寫已有的那筆（見 snapday.py）"""
+    import snapday, datetime as dt
+    r = row(ob); H = load(); dirty = False
+    if not H.get('day_end'):
+        H['rows'] = [[(dt.date.fromisoformat(x[0]) - dt.timedelta(days=1)).isoformat()] + x[1:] for x in H.get('rows') or []]; H['day_end'] = 1; dirty = True
+    if r and last: r[0] = last
+    if r and snapday.keep(any(x[0] == r[0] for x in H['rows']), r[0]): r = None
     if r:
-        H['rows'] = [x for x in H['rows'] if x[0] != r[0]] + [r]; H['rows'].sort(key=lambda x: x[0])
+        H['rows'] = [x for x in H['rows'] if x[0] != r[0]] + [r]; H['rows'].sort(key=lambda x: x[0]); dirty = True
+    if dirty:
         H['cols'] = ['date', 'mid', 'spot15', 'all15', 'all5', 'bid15', 'ask15', 'spot_bid15', 'spot_ask15']
         json.dump(H, open(PATH, 'w'), separators=(',', ':'))
     return H['rows']

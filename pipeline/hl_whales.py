@@ -112,7 +112,8 @@ def hist_update(snap, bar_date, close):
     Hyperliquid 查不到帳戶過去的部位，歷史只能每天存一筆；2026-11-04～13 這十筆是從每天提交的 data/latest.json 還原的。
     只收掃滿 TOP 名、多空都有顆數的快照（掃的名數不同，數字不能比）；同一個收盤日重跑就覆寫。只有合計，沒有個別帳戶。"""
     rows = hist_load(); L, S = snap.get('long') or {}, snap.get('short') or {}
-    if snap.get('scanned', 0) >= TOP * 0.8 and L.get('btc') is not None and S.get('btc') is not None:
+    import snapday   # 2026-12-04：收盤後 3 小時以後的重跑不覆寫收盤日那筆（見 snapday.py）
+    if snap.get('scanned', 0) >= TOP * 0.8 and L.get('btc') is not None and S.get('btc') is not None and not snapday.keep(any(r[0] == bar_date for r in rows), bar_date):
         P = snap.get('prof') or {}; PL, PS = P.get('long') or {}, P.get('short') or {}
         rows = [r for r in rows if r[0] != bar_date] + [[bar_date, round(close), L['btc'], S['btc'], L['n'], S['n'], PL.get('btc'), PS.get('btc'), PL.get('n'), PS.get('n')]]
         rows.sort(key=lambda r: r[0])

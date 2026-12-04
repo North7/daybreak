@@ -169,8 +169,18 @@ LS_FROM = '2021-01-01'
 def ls_acct(last, to=None):
     """持多單的帳戶占比（%，帳戶數，不是部位大小）：Binance、Bybit 的 BTCUSDT 永續（OKX 在 Coinalyze 沒有）。
     統計：Binance 升到 2021 年起的前 10%、降到後 10% 之後 90 天"""
-    L = cz.daily('long-short-ratio-history', tuple(LS.values()), to); px = _px(to)
-    v = {k: {ymd(t): r['l'] for t, r in (L.get(s) or {}).items()} for k, s in LS.items()}
+    # 2026-12-04：多空帳戶比是快照，標在 D 的那根等於 D 當天 00:00 的值（＝D−1 收盤；Binance 1d 標 12/03 的 76.51% 和 1h 標 12/03 00:00 的值相同，
+    #   12/03 23:00 是 80.88%、12/04 00:00 是 80.80%）。日期往前一天，並收今天這根（00:05 跑時它就是昨天收盤的值）
+    #   今天這根還沒收完，cz.daily 不收，另外要一次（失敗就少最新一天，日期照樣是對的）
+    import time
+    L = {s: dict(h) for s, h in cz.daily('long-short-ratio-history', tuple(LS.values()), to).items()}; px = _px(to)
+    try:
+        now = int(to or time.time()); t0 = now // 86400 * 86400
+        for x in cz.get('long-short-ratio-history', n=len(LS), symbols=','.join(LS.values()), interval='daily', **{'from': t0, 'to': now}) or []:
+            for r in x.get('history') or []:
+                if r['t'] == t0: L.setdefault(x['symbol'], {})[t0] = r
+    except Exception: pass
+    v = {k: {ymd(t - 86400): r['l'] for t, r in (L.get(s) or {}).items()} for k, s in LS.items()}
     B = v['Binance']; D = [d for d in sorted(B) if d in px and d <= last]; d1 = D[-1]
     K = [d for d in D if d >= LS_FROM]; sv = sorted(B[d] for d in K)
     p90, p10 = sv[int(len(sv) * 0.9)], sv[int(len(sv) * 0.1)]
