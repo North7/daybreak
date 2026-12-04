@@ -31,7 +31,7 @@ Bullish: Leaning bullish: valuation fell from mid-range into the cheapest stretc
 
 What it shows: What it is: the Dawn–Dusk Index treats a cycle as one day, from deep night (cheapest) to dusk (overheated). It looks at two things. Heat: five valuation measures (such as how much paper profit holders have, or how far price is from its long-run trend), each ranked against the last four years and averaged into 0–100, where 0 is the cheapest of those years. Direction: whether four trend measures, taken together, point up or down. Together they give five stages: heat at 10 or below is deep night (bottom zone), 80 or above is dusk (overheated); in between, a downward direction is nightfall (falling), an upward one with heat under 50 is daybreak (early rise), and 50 or more is daylight (rising). How to read it: the lower panel is weekly heat and the upper one price, both coloured by the stage at the time; circles mark past cycle tops and bottoms, with the heat then. Caveats: heat is only ranked against four years, so every cycle has a "cheapest" stretch that is not cheap in absolute terms; in the last two cycles valuations peaked before price, so dusk tends to come early; there are only about three cycles since 2013, so the statistics describe history.
 
-Source: Cycle heat 0–100 · five valuation + four trend inputs · since 2013 · weekly · 12/3
+Source: Cycle heat 0–100 · five valuation + four trend inputs · since 2013 · weekly · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/dawn/
 
@@ -41,7 +41,7 @@ Bullish: Leaning bullish: valuation fell from mid-range into the cheapest stretc
 
 What it shows: What it is: the Dawn–Dusk Index taken apart. The first five rows feed the heat, the last four the direction. How to read it: each valuation row is ranked against the last four years (0 = the cheapest of those years, 100 = the richest); their average is the heat, and the tick on the bar marks the dusk line at 80. In the four trend rows, right (green) is up and left (red) is down, the tick is 0, and together they set the direction. Caveats: these are only the parts; the position call is on the Dawn–Dusk card, and the ranks only cover four years.
 
-Source: Cycle heat 0–100 · five valuation + four trend inputs · since 2013 · weekly · 12/3
+Source: Cycle heat 0–100 · five valuation + four trend inputs · since 2013 · weekly · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/dawnc/
 
@@ -61,7 +61,7 @@ Bearish: The weekly score has been negative for 3 weeks; 1 more and it officiall
 
 What it shows: What it is: our own medium-term score. Six inputs (price against the 200-day MA, the one-year change, market value against holders' cost, money flowing in, coins on exchanges, and whether sellers are taking profits or losses) are each compared with their own history and combined into a score from −6 to +6: positive means the medium-term trend is up, negative down; it takes four weeks on the other side to flip. How to read it: each bar is a week, coloured by that week's stage: negative is bear; the first 26 positive weeks after a bear run of 26 weeks or more are early bull, then bull; +4 and above is overheated, −4 and below extreme bear. Caveats: the four-week rule makes turns show up late; near 0 (−1 to +1) the score flips easily, and some past long flips were followed by lower prices a year on.
 
-Source: Six inputs · since 2013 · weekly · 12/3
+Source: Six inputs · since 2013 · weekly · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/regime/
 
@@ -71,7 +71,7 @@ Bearish: The weekly score has been negative for 3 weeks; 1 more and it officiall
 
 What it shows: What it is: the weekly regime score split into its six inputs, each compared with its own history and scaled from −1 to +1. How to read it: right leans long, left leans short, the tick is 0; +0.15 or more counts as long (green), −0.15 or less as short (red), in between flat (grey). The six add up to the score. Caveats: single inputs swing back and forth; it matters when several point the same way.
 
-Source: Six inputs · since 2013 · weekly · 12/3
+Source: Six inputs · since 2013 · weekly · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/regc/
 
@@ -157,7 +157,7 @@ Bullish: All three top indicators are cold, far from the top zone. This card onl
 
 What it shows: What it is: the raw values of the three top indicators over the past year, one at a time: MVRV Z (how far value sits above average cost), NUPL (all holders' paper profit as a share of value) and the Puell multiple (miner income against its one-year average). How to read it: the red dashed line is each one's hot line for the last four years (only 20% of days were higher); when the line touches it, that indicator counts as hot. Caveats: the hot line moves with the four-year window; it is not a fixed number.
 
-Source: 12/3 · 4-yr percentile
+Source: 12/2 · 4-yr percentile
 
 Page: https://daybreak.aronlab.dev/en/charts/p6v/
 
@@ -205,7 +205,7 @@ Bullish: This outside model puts us in its bottom zone: a bottom score of 54, pa
 
 What it shows: What it is: Tidemark is an outside composite model, not one of ours. It scores on-chain valuation, holder behaviour, flows, leverage and sentiment, adds how long it has been since the last top or bottom, and combines them into two 0–100 scores: the top score for how close a top is, the bottom score for how close a bottom is. Reading it: each row is one score, and the ticks on the bars are the lines: 50 opens the top window and 70 is high alert; 50 is the bottom zone and 70 a strong bottom. The rows below are its categories (higher is hotter); any without data today are marked. Caveats: Tidemark sets the rules and weights and may change them; we copy its daily scores and have not backtested them ourselves.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/3
+Source: third-party model · weekly since 2011, daily for the past year · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/tm/
 
@@ -215,7 +215,7 @@ Bullish: This outside model puts us in its bottom zone: a bottom score of 54, pa
 
 What it shows: What it is: the history of the two scores from the outside model Tidemark (see the previous card), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. Reading it: in the top view the thick line is the top score, the other solid line is heat (how expensive) and the grey dashes are timing (how close to when past tops came); horizontal lines mark the 50 window and 70 alert, vertical dashes past tops. In the bottom view the thick green line is the bottom score and the blue line is cold (how cheap); the horizontal line is the 50 bottom zone, vertical dashes past bottoms, and the green dotted line this cycle's low so far. Caveats: the history is back-calculated under today's rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark's live reading for that day (the same figure as the previous card); the back-calculated history can differ by a few points on the same day.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/3
+Source: third-party model · weekly since 2011, daily for the past year · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/tmh/
 
@@ -235,7 +235,7 @@ Bearish: Over the past year the market has sold at a loss on balance, and it is 
 
 What it shows: What it is: every day some coins are sold or moved; above the price paid counts as profit (realized profit), below as a loss. Netting each day's profit against loss, converting to coins and summing a whole year shows whether the market has been selling at a profit or at a loss on balance. Around bear-market bottoms, typically a year of heavy loss-selling moves a lot of coins to new buyers. Reading it: green means the one-year total is net profit-taking, red net loss-taking; markers show the highs around past tops and the lows around bear bottoms. It sums a whole year, so its deepest point usually comes a few months after price bottoms. Caveats: exchange wallet reshuffles count too; this cycle's negative reading is far shallower than past ones, either because the holder base has changed or because it is not finished.
 
-Source: CoinMetrics · 12/3
+Source: CoinMetrics · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/npl365/
 
@@ -850,7 +850,7 @@ Neutral: Coins are leaving exchanges: −10.1K BTC over 30 days, net outflows fo
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years.
 
-Source: CoinMetrics · 12/3
+Source: CoinMetrics · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
@@ -908,7 +908,7 @@ Bearish: Realized cap is −2.17% over 30 days: new money stopped coming in 20 d
 
 What it shows: Realized cap values every coin at the price it last moved at, so it is roughly the total cost of all holders. A 30-day change above 0 means new money is paying higher prices; at or below 0 (orange-red shading) means inflows have stalled. Background only, not a trading signal.
 
-Source: CoinMetrics · 12/3 · since 2019 · red shading = ≤0
+Source: CoinMetrics · 12/2 · since 2019 · red shading = ≤0
 
 Page: https://daybreak.aronlab.dev/en/charts/rcliq/
 
@@ -938,7 +938,7 @@ Neutral: The SSR Oscillator is −1.03, in the blue zone (cheaper than the past 
 
 What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 57% of the time, about the same as any day (58%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
 
-Source: CoinMetrics · DefiLlama · 12/3
+Source: CoinMetrics · DefiLlama · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
@@ -968,7 +968,7 @@ Neutral: 52-week correlation: 100–1K BTC +0.31, 10K+ −0.32, under 100 BTC �
 
 What it shows: What it is: each address tier's weekly change in holdings (tiers by how many coins a wallet holds), correlated with the same week's price change. Positive means the tier adds in up weeks and trims in down weeks, buying strength; negative means it adds in down weeks, buying dips. How to read it: the main chart is the rolling 52-week correlation for three groups: under 100 BTC combined (thin), 100–1K BTC (orange) and 10K+ BTC (dashed), with 0 as the line across. Two more views: "By year" gives every tier's correlation each year, and "Up vs down weeks" shows how much each tier added or trimmed, with ETFs in the last row. Caveats: these are same-week correlations, not forecasts; there is no backtest of what price does after a sign flip, and a correlation around 0.3 over 52 weeks explains only a little. Addresses are not people: the 10K+ tier is mostly exchanges and custodians, and wallet reshuffles move coins between tiers. A reading only.
 
-Source: Bitview · 12/3
+Source: Bitview · 11/29
 
 Page: https://daybreak.aronlab.dev/en/charts/whcorr/
 
@@ -988,7 +988,7 @@ Bearish: Long-term holders have been net sellers for 121 days since Aug 4, with 
 
 What it shows: The price line is coloured by how many BTC long-term holders added or shed over 30 days: orange for cutting, grey for flat, green for adding.
 
-Source: bitcoin-data · LTH 30-day net position · 12/3
+Source: bitcoin-data · LTH 30-day net position · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/lthnet/
 
@@ -1253,7 +1253,7 @@ Neutral: Wikipedia views are 0.84 times the one-year median (about 2,852 a day).
 
 What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
 
-Source: Wikimedia · English · 12/3
+Source: Wikimedia · English · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
