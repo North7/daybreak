@@ -17,7 +17,8 @@ RL_KIND = dict(div=('背離', 'divergence'), cap=('投降', 'capitulation'), fla
 # 沿用的十一張圖，萬一 X 裡沒有，用這裡的名字出一張「沒有資料」
 REUSE = dict(profit=('短期持有者獲利供給佔比', 'Short-Term Holder Supply in Profit (%)'), sopr=('短期持有者 SOPR（已花費產出利潤率）', 'Short-Term Holder SOPR'), pnlr=('短期持有者已實現獲利與已實現虧損', 'Short-Term Holder Realized Profit and Loss'), conf=('對趨勢的信心', 'Confidence in the trend'),
              npl=('淨已實現損益', 'Net Realized Profit/Loss'), rpl=('已實現損益比（獲利 ÷ 虧損）', 'Realized Profit/Loss Ratio'), rloss=('已實現虧損（每日）', 'Realized Loss (daily)'), ssr=('賣方風險比', 'Sell-Side Risk Ratio'),
-             sec=('賣方衰竭常數', 'Seller Exhaustion Constant'), mom=('鏈上勢能', 'On-chain momentum'), lthrl=('長期持有者已實現虧損', 'Long-Term Holder Realized Loss'))
+             sec=('賣方衰竭常數', 'Seller Exhaustion Constant'), mom=('鏈上勢能', 'On-chain momentum'), lthrl=('長期持有者已實現虧損', 'Long-Term Holder Realized Loss'),
+             lthpk=('長期持有者已實現虧損高峰', 'LTH Realized Loss Peaks'), lthvs=('長短期持有者已實現虧損對比', 'STH vs LTH Realized Loss'))   # 2026-12-04 lthrl 拆成三張
 
 def build(L, N, E, dn, X):
     o = L.get('onchain') or {}; ch = L.get('chips') or {}
@@ -275,7 +276,7 @@ def build(L, N, E, dn, X):
     return [
         grp('sum', '總表', 'Summary', '五盞燈亮了幾盞，弱勢拖了多久', 'How many of the five lights are lit, and how long weakness has dragged on', ['pullback', 'sx']),
         grp('who', '誰套牢', 'Who is underwater', '最近買進的人有多少還在賺', 'How many recent buyers are still in profit', ['profit']),
-        grp('pnl', '賣的人賺還是賠', 'Are sellers in profit or at a loss', '賣出的人是獲利了結還是認賠，是哪一群人在賣', 'Whether sellers are taking profit or cutting losses, and which holders are selling', [k_ for k_ in ['sopr', 'pnlr', 'sthsig', 'conf', 'npl', 'agepl', 'oldc', 'soprf'] if k_ != 'oldc' or 'oldc' in X]),
-        grp('exh', '衰竭', 'Exhaustion', '賣壓在加大還是快耗盡', 'Is selling building up or running dry', ['rpl', 'rloss', 'ssr', 'sec', 'mom', 'lthrl']),
+        grp('pnl', '賣的人賺還是賠', 'Are sellers in profit or at a loss', '賣出的人是獲利了結還是認賠，是哪一群人在賣', 'Whether sellers are taking profit or cutting losses, and which holders are selling', [k_ for k_ in ['sopr', 'pnlr', 'sthsig', 'conf', 'npl', 'agepl', 'lthvs', 'oldc', 'soprf'] if k_ != 'oldc' or 'oldc' in X]),
+        grp('exh', '衰竭', 'Exhaustion', '賣壓在加大還是快耗盡', 'Is selling building up or running dry', ['rpl', 'rloss', 'ssr', 'sec', 'mom', 'lthrl', 'lthpk']),
         grp('miners', '礦工', 'Miners', '礦工有沒有被迫關機、賣幣', 'Are miners being forced to switch off and sell', [k_ for k_ in ['miners', 'pcost'] if k_ in X]),
     ]

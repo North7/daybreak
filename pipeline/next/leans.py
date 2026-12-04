@@ -429,11 +429,42 @@ def sec(L):
 def mom(L):
     v = O(L)['mom']['value']
     return V('down', '沒有獲利推力', 'No profit-taking push', '賣出的幣整體在認賠，上漲少了獲利盤的推力。', 'Coins sold are at a loss overall: rallies lack a profit-taking tailwind.', '轉為正值', 'A positive reading') if v < 0 else V('up', '有獲利推力', 'Profit-taking push', '賣出的幣整體有獲利，勢能在多方。', 'Coins sold are in profit overall: momentum is up.', '轉為負值或出現頂背離', 'A negative reading or a top divergence')
-def lthrl(L):
-    x = O(L)['lthrl']
-    if x['pct'] >= 95: return V('up', '長期持有者投降', 'Long-term holders capitulating', '認賠規模在 2015 年以來最高 5%，常是賣壓的尾段。', 'Losses in the top 5% since 2015, often the tail of selling.', '認賠快速消退', 'Losses fading fast')
-    if x['pct'] >= 60: return V('down', '賣壓還沒清乾淨', 'Selling is not done', '長期持有者在現價附近仍有人認賠，但沒到投降的規模。', 'Some long-term holders still sell at a loss here, short of capitulation.', '升到投降規模或回落到平常', 'Capitulation scale, or a fade to normal')
-    return V('neu', '平常水準', 'Normal', '長期持有者的認賠不多。', 'Long-term holder losses are small.')
+def lthrl(L):   # 2026-12-04 拆卡後只看「賠錢賣得多兇」：最高 5% 偏多（一年尺度），其餘中性；60–95 百分位 90 天後和任一天差不多，原本的偏空撤掉
+    x = O(L)['lthrl']; bt = x.get('bt') or {}; T5 = [e for e in bt.get('top5') or [] if e['full']]; bd, an = bt.get('band'), bt.get('any')
+    if x['pct'] >= 95 and not T5: return V('up', '長期持有者投降', 'Long-term holders capitulating', '認賠規模在 2015 年以來最高 5%，過去多在賣壓的尾段；看的是一年，短線還可能再跌。', 'Losses in the top 5% since 2015, usually late in a sell-off; a one-year view, price can still fall first.', '回落到最高 5% 以外', 'A drop out of the top 5%')
+    if x['pct'] >= 95:
+        up = [e for e in T5 if e['r365'] > 0]; dd = [e for e in T5 if e['dd180'] <= -30]
+        wz = '，但 %d 次半年內先再跌 %d%%–%d%%' % (len(dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else ''
+        we = ', but %d first fell another %d%%–%d%% within six months' % (len(dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else ''
+        return V('up', '長期持有者投降', 'Long-term holders capitulating', '認賠規模在 2015 年以來最高 5%%：過去 %d 次第一次進入，%d 次一年後比當時高%s。看的是一年，短線還可能再跌。' % (len(T5), len(up), wz),
+                 'Losses in the top 5%% since 2015: of %d past first entries, %d were higher a year later%s. This is a one-year view; price can still fall first.' % (len(T5), len(up), we), '回落到最高 5% 以外', 'A drop out of the top 5%')
+    if x['pct'] >= 60:
+        bz = '；第 60–95 百分位的日子 90 天後上漲 %d%%，和任一天的 %d%% 差不多' % (bd['up'], an['up']) if bd and an else ''
+        be = '; days between the 60th and 95th percentile were higher 90 days later %d%% of the time, close to %d%% for any day' % (bd['up'], an['up']) if bd and an else ''
+        return V('neu', '有認賠，沒到投降規模', 'Losses, short of capitulation', '第 %.0f 百分位%s。' % (x['pct'], bz), 'The %dth percentile%s.' % (round(x['pct']), be), '升到最高 5%', 'A move into the top 5%')
+    return V('neu', '平常水準', 'Normal', '長期持有者的認賠不多。', 'Long-term holder losses are small.', '升到最高 5%', 'A move into the top 5%')
+def lthpk(L):   # 2026-12-04 從 lthrl 拆出來：看這一波退潮了沒；退潮後照高峰那天套著多少分兩組（樣本少，只到偏向、不分級）
+    w = O(L)['bvx']['lthw']; n = w['now']; E = w['eps']; ym_ = lambda d: '%s/%d' % (d[:4], int(d[5:7]))
+    hi = [e for e in E if e['hi'] and e['full']]; lo = [e for e in E if not e['hi'] and e['full']]
+    if not n['big']: return V('neu', '沒有認賠高峰', 'No loss peak', '長期持有者最近的認賠沒有到高峰的規模。', 'Recent long-term holder losses are not at peak scale.', '出現新的認賠高峰', 'A new loss peak')
+    if not n['ret']: return V('neu', '還沒退潮', 'Not retreated yet', '這一波還在高峰的 %d%%。退潮之前不判斷；過去退潮後怎麼走，要看高峰那天套著多少（這次 %.0f%%）。' % (n['frac'], n['ls_pk']),
+                              'This wave is still at %d%% of its peak. No call before the retreat; what followed past retreats depended on how much was underwater at the peak (%.0f%% this time).' % (n['frac'], n['ls_pk']), '退到高峰的 1/3 以下', 'A drop below a third of the peak')
+    if (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date.fromisoformat(n['ret'])).days > 180: return V('neu', '上一波已走完半年', 'Last wave is six months past', '最近一次退潮已經超過 180 天，這張的對照只看退潮後半年。', 'The last retreat was over 180 days ago; this chart only compares the six months after a retreat.', '出現新的認賠高峰', 'A new loss peak')
+    if n['ls_pk'] >= 40:
+        ok = [e for e in hi if e['low180'] >= -10]; bad = [e for e in hi if e['low180'] < -10]
+        return V('up' if len(ok) > len(bad) else 'neu', '套得深的一波退潮了', 'A deep-underwater wave has retreated',
+                 '高峰那天套著 %.0f%%；過去套著 40%% 以上、走完半年的 %d 次，%d 次半年內最深只再跌 %d%%%s（樣本少）。' % (n['ls_pk'], len(hi), len(ok), max(-e['low180'] for e in ok) if ok else 0, '，%s 又跌 %d%%' % ('、'.join(ym_(e['d']) for e in bad), max(-e['low180'] for e in bad)) if bad else ''),
+                 '%.0f%% was underwater at the peak; of %d completed cases at 40%%+, %d fell no more than %d%% within six months%s (few cases).' % (n['ls_pk'], len(hi), len(ok), max(-e['low180'] for e in ok) if ok else 0, '; %s fell %d%%' % (', '.join(ym_(e['d']) for e in bad), max(-e['low180'] for e in bad)) if bad else ''),
+                 '跌破高峰那天收盤 10% 以上', 'A fall of 10%+ below the peak-day close')
+    return V('down' if lo and all(e['low180'] < -10 for e in lo) else 'neu', '套得淺的一波退潮了', 'A shallow wave has retreated',
+             '高峰那天只套著 %.0f%%；過去不到 40%% 的 %d 次，半年內都又跌了 %d%%–%d%%（樣本少）。' % (n['ls_pk'], len(lo), min(-e['low180'] for e in lo), max(-e['low180'] for e in lo)) if lo else '高峰那天只套著 %.0f%%。' % n['ls_pk'],
+             'Only %.0f%% was underwater at the peak; the %d past cases under 40%% all fell another %d%%–%d%% within six months (few cases).' % (n['ls_pk'], len(lo), min(-e['low180'] for e in lo), max(-e['low180'] for e in lo)) if lo else 'Only %.0f%% was underwater at the peak.' % n['ls_pk'],
+             '出現套著 40% 以上的新高峰', 'A new peak with 40%+ underwater')
+def lthvs(L):   # 2026-12-04 從 lthrl 拆出來：說的是熊市走到哪個階段，不指方向
+    sh = O(L)['bvx']['lthw'].get('shr') or {}; v = sh.get('v')
+    return V('neu', '看階段，不指方向', 'Stage, not direction',
+             '長期持有者佔全部已實現虧損 %.0f%%。超過一半的時段涵蓋過 2015、2018、2022 年的熊市底部，但剛進入時 90 天後多半更低；長期的最高點也沒有早於短期。說的是熊市走到哪裡，不是往哪邊。' % v if v is not None else '說的是熊市走到哪裡，不是往哪邊。',
+             'Long-term holders make up %.0f%% of realized losses. Stretches above half have contained the 2015, 2018 and 2022 bear lows, yet price was mostly lower 90 days after entering one, and the long-term high never came before the short-term one. It tells how far a bear market has gone, not which way price goes.' % v if v is not None else 'It tells how far a bear market has gone, not which way price goes.')
 def miners(L):
     m = O(L)['mining']; px = L['price']['bar']['c']; be = m['breakeven']
     if px < be['20J@0.06']: return V('down', '礦工在虧電費', 'Miners are losing money', '收盤低於主流礦機的電費兩平價，礦工被迫賣幣的壓力大。', 'The close is below break-even for mainstream rigs: miners may be forced sellers.', '價格回到兩平價之上', 'Price back above break-even')

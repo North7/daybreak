@@ -413,11 +413,25 @@ def build(L, N, E, dn):
       marks=[dict(d=dn(t['date']), v=t['value'], on=1, col='c5', up=1, zh='頂 %s %.0f 天' % (yr(t['date']), t['value']), en='Top %s %.0fd' % (yr(t['date']), t['value'])) for t in do['tops']],
       dz='每顆被花掉的幣平均沉睡了幾天。高代表老幣在動。標記是歷次週期頂部的水位。', de='The average number of days each spent coin had been dormant. High means old coins are moving. Markers show the level at past cycle tops.')
     lr = o['lthrl']
-    c_lthrl = dict(k='lthrl', zh='長期持有者已實現虧損', en='Long-Term Holder Realized Loss', f='p3', rows=lr['rows'], p=2, ser=[ser(1, zh='已實現虧損 ÷ 市值', en='Realized loss ÷ market cap', col='c3', w=1.5)],
-      dz='這是什麼：長期持有者是幣放了 155 天以上沒動的人。這張是他們最近 7 天賠錢賣出的金額，佔整個比特幣市值的比例；比例越高，代表連最能撐的人都在認賠出場。'
-         '怎麼看：上格是 BTC 價格，下格是這個比例。另外三個檢視看歷次「認賠高峰」和之後怎麼走，再來看賠錢賣的人裡長期持有者佔多少，最後一個把短期和長期並排比先後和大小。',
-      de='What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin\'s market cap; higher means even the most patient holders are selling at a loss. '
-         'How to read it: price on top, the share below. The next three views show each past loss peak and what followed, then how much of all loss-selling comes from long-term holders; the last puts short- and long-term holders side by side to compare timing and size.')
+    c_lthrl = dict(k='lthrl', zh='長期持有者已實現虧損', en='Long-Term Holder Realized Loss', f='p3', rows=lr['rows'], p=2, ser=[ser(1, zh='已實現虧損 ÷ 市值', en='Realized loss ÷ market cap', col='c3', w=1.5)])
+    # 2026-12-04 拆卡（使用者：「這個卡片現在合併了很多視角，而且感覺有點混亂……這麼多視角合併成一個判讀不確定合不合適」→「照方案做」）：
+    #   這張只回答「長期持有者賠錢賣得多兇」（佔市值、單日金額）；歷次高峰／退潮／之後的價格 → c_lthpk；長短期並排／長期佔比 → c_lthvs。每張一個判讀
+    bt_ = lr.get('bt') or {}; T5 = [e for e in bt_.get('top5') or [] if e['full']]; BD_, AN_ = bt_.get('band'), bt_.get('any')
+    t5up = [e for e in T5 if e['r365'] > 0]; t5dd = [e for e in T5 if e['dd180'] <= -30]
+    if T5:
+        hz5 = '歷史上（2015 年起）：第一次進入最高 5%% 有 %d 次（走完一年的），%d 次一年後比當時高，但 %d 次在半年內先再跌 %d%%–%d%%。' % (len(T5), len(t5up), len(t5dd), min(-e['dd180'] for e in t5dd), max(-e['dd180'] for e in t5dd)) if t5dd else \
+              '歷史上（2015 年起）：第一次進入最高 5%% 有 %d 次（走完一年的），%d 次一年後比當時高。' % (len(T5), len(t5up))
+        he5 = 'History (since 2015): of %d first entries into the top 5%% with a full year after, %d were higher a year later, but %d first fell another %d%%–%d%% within six months. ' % (len(T5), len(t5up), len(t5dd), min(-e['dd180'] for e in t5dd), max(-e['dd180'] for e in t5dd)) if t5dd else \
+              'History (since 2015): of %d first entries into the top 5%% with a full year after, %d were higher a year later. ' % (len(T5), len(t5up))
+    else: hz5 = he5 = ''
+    if BD_ and AN_: hz5 += '落在第 60–95 百分位的日子，90 天後上漲的比例 %d%%，和任一天的 %d%% 差不多。' % (BD_['up'], AN_['up']); he5 += 'Days between the 60th and 95th percentile were higher 90 days later %d%% of the time, close to %d%% for any day. ' % (BD_['up'], AN_['up'])
+    c_lthrl['dz'] = ('這是什麼：長期持有者是幣放了 155 天以上沒動的人。這張是他們最近 7 天賠錢賣出的金額，佔整個比特幣市值的比例；比例越高，代表連最能撐的人都在認賠出場。'
+         '怎麼看：上格是 BTC 價格，下格是這個比例；「單日金額」是每天的美元金額，可以和 Glassnode 的圖對照。歷次高峰之後怎麼走，看「長期持有者已實現虧損高峰」；長期和短期誰先賠、誰賠得多，看「長短期持有者已實現虧損對比」。' + hz5 +
+         '要保留的地方：Bitview 沒有把同一個人的錢包合併，交易所搬老幣也會被算成認賠；看起來像搬錢包的單日尖峰已經排除（規則在「單日金額」檢視）。')
+    c_lthrl['de'] = ('What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin\'s market cap; higher means even the most patient holders are selling at a loss. '
+         'How to read it: price on top, the share below; "Daily USD" shows dollar amounts per day, comparable with Glassnode charts. For what followed past peaks, see "LTH Realized Loss Peaks"; for who sells at a loss first and more, see "STH vs LTH Realized Loss". ' + he5 +
+         'Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view).')
+    c_lthpk = c_lthvs = None; PKV, VSV = [], []
     lw_ = (o.get('bvx') or {}).get('lthw')
     if lw_ and lw_.get('eps'):   # 2026-11-26 長文 session 轉告使用者「整理成需求，給產品」：歷次認賠退潮對照，讀者自己追「退了沒、像哪一次」（bv_more 第 11 段）
         EP_, NW_ = lw_['eps'], lw_['now']; GC = lambda e: 'c3' if e['hi'] else 'c4'; ym_ = lambda d: '%s/%d' % (d[:4], int(d[5:7]))
@@ -449,9 +463,8 @@ def build(L, N, E, dn):
                ['ac', '現在這一波', 'This wave', 'line'], ['k2', '淡線：每一次', 'Faint lines: each case', 'line']]
         DEF = '認賠高峰的定義：7 天認賠 ÷ 市值到 0.15% 以上、而且是一年來最高，就算一次；前後 90 天內的併成同一次，取最高那天。退潮＝之後第一次掉到高峰的 1/3 以下。'
         DEFE = 'Loss peak: the 7-day loss ÷ market cap reaches 0.15% or more and is a one-year high; any within 90 days of each other count as one, using the highest day. Retreat: the first day afterwards below one third of that peak. '
-        c_lthrl['modes'] = [dict(mz='已實現虧損走勢', me='Recent'),
-          dict(mz='歷次高峰', me='Past peaks', hz='長期持有者 7 天已實現虧損 ÷ 市值（2013 年起）', he='Long-term holder 7-day losses ÷ market cap (since 2013)', src='Bitview · {d}',
-               f='p3', rng=0, p=2, hero=0, tf='sqrt', rows=lrows, ser=[ser(1, zh='7 天已實現虧損 ÷ 市值', en='7-day loss ÷ market cap', col='ink', w=1.1, op=.7, cc=3, cols=[None, 'c3', 'c4'])], marks=emk,
+        PKV = [dict(mz='歷次高峰', me='Past peaks', hz='長期持有者 7 天已實現虧損 ÷ 市值（2013 年起）', he='Long-term holder 7-day losses ÷ market cap (since 2013)', src='Bitview · {d}',
+               f='p3', rng=0, p=2, hero=0, tf='sqrt', rows=lrows, ser=[ser(1, zh='7 天已實現虧損 ÷ 市值', en='7-day loss ÷ market cap', col='ink', w=1.1, op=.7, cc=3, cols=[None, 'c3', 'c4'], noext=1)], marks=emk,
                leg=GLEG + [['c3', '價格上色：退潮後 180 天', 'Coloured price: 180 days after the retreat', 'line']],
                dz='這是什麼：2013 年以來，長期持有者每一次大規模認賠的高峰（%d 次）。' % len(EP_) + DEF +
                   '怎麼看：圓圈是高峰，標的是高峰那天長期持有者有多少比例的幣套著（不扣老幣）；上格價格線上色的那段是退潮之後的 180 天，看價格在那段怎麼走。藍紫色是套著 40%% 以上，藍綠色是不到 40%%，橘色是現在這一波。'
@@ -482,7 +495,7 @@ def build(L, N, E, dn):
             bw = [e for e in dn2 if e['b365'] is not None]; L_ = E2[-1]
             if L_['open']: nzw = '這一輪 %s 進入，現在還在 50%% 以上。' % dz2(L_['a']); nwe = 'This cycle entered on %s and is still above 50%%. ' % de2(L_['a'])
             else: nzw = '最近一段是 %s 到 %s，之後掉回 50%% 以下%s。' % (dz2(L_['a']), dz2(L_['b']), '，60 天內回到 50% 以上的話會併回同一段' if L_['fresh'] else ''); nwe = 'The latest stretch ran from %s to %s%s. ' % (de2(L_['a']), de2(L_['b']), '; a return above 50% within 60 days would join it back into the same stretch' if L_['fresh'] else '')
-            c_lthrl['modes'].append(dict(mz='佔全部已實現虧損', me='Share of all losses', hz='賠錢賣的人裡，長期持有者佔多少（14 天合計）', he="Long-term holders' share of all realized losses (14-day sum)", src='Bitview · {d}',
+            VSV.append(dict(mz='長期佔比', me='LTH share', hz='賠錢賣的人裡，長期持有者佔多少（14 天合計）', he="Long-term holders' share of all realized losses (14-day sum)", src='Bitview · {d}',
               f='p0', rng=0, p=2, hero=0, rows=sh_['rows'], ser=[ser(1, zh='長期持有者佔全部已實現虧損', en='LTH share of realized loss', col='c3', w=1.3, fill=1)],
               refs=[dict(v=50, col='k2', zh='一半', en='Half')], spans=[dict(a=e['adn'], b=e['bdn'], col='c3', op=.14) for e in E2],
               leg=[['c3', '50% 以上的時段', 'Stretches above 50%', 'box']],
@@ -506,9 +519,9 @@ def build(L, N, E, dn):
             yrs = '、'.join(c['sd'][:4] if c['sd'][:4] == c['ld'][:4] else '%s–%s' % (c['sd'][:4], c['ld'][2:4]) for c in dn3)
             cz = ('這一輪（%s 頂部之後）：短期最高是 %s 的 %s，長期到目前最高是 %s 的 %s，是短期的 %d%%。' % (cu3['top'][:7].replace('-', '/'), cu3['sd'][:7].replace('-', '/'), pf(cu3['sv']), cu3['ld'][:7].replace('-', '/'), pf(cu3['lv']), cu3['ratio'])) if cu3 else ''
             ce = ('This cycle (since the %s top): the short-term high is %s in %s; the long-term high so far is %s in %s, %d%% of the short-term one. ' % (cu3['top'][:7], pf(cu3['sv']), cu3['sd'][:7], pf(cu3['lv']), cu3['ld'][:7], cu3['ratio'])) if cu3 else ''
-            c_lthrl['modes'].append(dict(mz='長短期並排', me='STH vs LTH', hz='長期持有者 7 天已實現虧損 ÷ 市值（橘線是短期）', he='Long-term holder 7-day realized loss ÷ market cap (orange: short-term)', src='Bitview · {d}',
+            VSV.insert(0, dict(mz='長短期並排', me='STH vs LTH', hz='長期持有者 7 天已實現虧損 ÷ 市值（橘線是短期）', he='Long-term holder 7-day realized loss ÷ market cap (orange: short-term)', src='Bitview · {d}',
               f='p2', rng=0, p=3, hero=1, rows=pr_['rows'], marks=mk3,
-              ser=[ser(1, zh='短期持有者', en='Short-term holders', col='ac', w=1.2, op=.85), ser(2, zh='長期持有者', en='Long-term holders', col='c3', w=1.6)],
+              ser=[ser(1, zh='短期持有者', en='Short-term holders', col='ac', w=1.2, op=.85), ser(2, zh='長期持有者', en='Long-term holders', col='c3', w=1.6, noext=1)],
               spans=[dict(a=c['adn'], b=c['bdn'], col='k2', op=.1) for c in CY],
               leg=[['k2', '灰底：每輪熊市（頂部到底部後 30 天）', 'Grey: each bear market (top to 30 days after the low)', 'box']],
               dz='這是什麼：把短期持有者（幣放不到 155 天）和長期持有者的已實現虧損放在一起，兩條都是 7 天賠錢賣出的金額 ÷ 比特幣市值，可以直接比誰先、誰大。'
@@ -555,16 +568,19 @@ def build(L, N, E, dn):
              '%s 年起長期持有者佔當天 90%% 以上、又是前後一週 5 倍以上的尖峰（1 億美元以上的）有 %d 天，最大是 %s 的 %s；換成前後一週的中位數。' % (y0, len(SF), dz_(sfm['date']), yz_(sfm['raw_m'])) if sfm else '沒有排除的日子。',
              '%d spikes of $100M+ since %s where long-term holders were 90%%+ of the day and 5x+ the surrounding week; the largest was %s on %s. Each is replaced by the week\'s median.' % (len(SF), y0, ye_(sfm['raw_m']), de_(sfm['date'])) if sfm else 'No excluded days.')],
           '單日 %s，%s 年起%s' % (yz_(dl_['usd_m']), y0, '最大' if rk == 1 else '第 %d 大' % rk), 'Daily %s, %s since %s' % (ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, y0))
-        c_lthrl.setdefault('modes', [dict(mz='已實現虧損走勢', me='Recent')]).append(m6)
-        c_lthrl['dz'] = c_lthrl['dz'].replace('最後一個把短期和長期並排比先後和大小。', '再一個把短期和長期並排比先後和大小，最後一個是單日美元金額，可以和 Glassnode 的圖對照。') + \
-            '要保留的地方：Bitview 沒有把同一個人的錢包合併，交易所搬老幣也會被算成認賠；看起來像搬錢包的單日尖峰已經排除（規則在「單日金額」檢視）。'
-        c_lthrl['de'] = c_lthrl['de'].replace("the last puts short- and long-term holders side by side to compare timing and size.", "then short- and long-term holders side by side to compare timing and size; the last shows daily dollar amounts, comparable with Glassnode charts. ") + \
-            "Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view)."
+        c_lthrl['modes'] = [dict(mz='佔市值', me='Share of market cap'), m6]
+    def card_(k, zh, en, V_):   # 第一個檢視當卡片本身，其餘是檢視
+        if not V_: return None
+        c = dict(k=k, zh=zh, en=en, **{q: v for q, v in V_[0].items() if q not in ('mz', 'me')})
+        if len(V_) > 1: c['modes'] = [dict(mz=V_[0]['mz'], me=V_[0]['me'])] + V_[1:]
+        return c
+    c_lthpk = card_('lthpk', '長期持有者已實現虧損高峰', 'LTH Realized Loss Peaks', PKV)
+    c_lthvs = card_('lthvs', '長短期持有者已實現虧損對比', 'STH vs LTH Realized Loss', VSV)
     G = [
       dict(id='cost', zh='成本與位置', en='Cost and position', sz='價格相對各群人的成本在哪裡', se="Where price sits against each group's cost", charts=[c_sth, c_profit, c_aviv, c_rup, c_conc, c_lthloss]),
       dict(id='pnl', zh='賣出的人賺還是賠', en='Are sellers in profit or at a loss', sz='短期持有者和全市場賣出時是獲利還是認賠', se='Whether short-term holders, and the market as a whole, sell at a profit or a loss', charts=[c_sopr, c_pnl, c_conf, c_npl, c_n365]),
       dict(id='sell', zh='賣壓強弱與衰竭', en='Selling pressure and exhaustion', sz='賣壓在加大還是快耗盡', se='Is selling building up or running dry', charts=[c_rpl, c_rloss, c_ssr, c_sec, c_mom]),
-      dict(id='lth', zh='長期持有者與大戶', en='Long-term holders and whales', sz='長期持有者和大戶在加碼、出貨還是認賠', se='Are long-term holders and whales adding, distributing or selling at a loss', charts=[c_lth, c_lsr, c_sthd, c_dorm, c_lthrl]),
+      dict(id='lth', zh='長期持有者與大戶', en='Long-term holders and whales', sz='長期持有者和大戶在加碼、出貨還是認賠', se='Are long-term holders and whales adding, distributing or selling at a loss', charts=[c_lth, c_lsr, c_sthd, c_dorm, c_lthrl] + [c for c in (c_lthpk, c_lthvs) if c]),
     ]
     px = [[r[0], r[1]] for r in ch['stress']['rows']]
     mo, me = N['modules']['onchain'], (E or {}).get('modules', {}).get('onchain') or {}

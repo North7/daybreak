@@ -32,7 +32,7 @@ def _series(c):
     S = c.get('ser') or []; h = c.get('hero') or 0
     order = ([S[h]] if 0 <= h < len(S) else []) + S
     for s in order:
-        if not isinstance(s, dict) or s.get('hide') or s.get('t') in SKIP_T: continue
+        if not isinstance(s, dict) or s.get('hide') or s.get('noext') or s.get('t') in SKIP_T: continue   # noext：和另一張卡同一條數列（2026-12-04 lthpk 歷次高峰＝lthrl），只在那張判斷
         if any(w in (s.get('zh') or '') for w in SKIP_NAME): continue
         col = s.get('c')
         if not isinstance(col, int): continue
