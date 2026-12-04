@@ -315,6 +315,9 @@ def regime_viz(cm, rpl, last, step=7, px=None):
     D = [x[0] for x in rows]; P = [x[1] for x in rows]; MV = [x[2] for x in rows]; RC = [x[3] / x[2] for x in rows]; EX = [x[5] for x in rows]
     n = len(D)
     if n < 800: return None
+    # 2026-12-04：最新一天的鏈上數字改用 Bitview 接上（collect.py G1），Bitview 沒有交易所餘額：最後幾天缺值時沿用最後一個已知餘額（只補尾端，中間缺值照舊）
+    k_ = max((i for i in range(n) if EX[i]), default=None)
+    if k_ is not None and n - 1 - k_ <= 3: EX[k_ + 1:] = [EX[k_]] * (n - 1 - k_)
     cp, cm_ = [0.0], [0.0]
     for i in range(n): cp.append(cp[-1] + P[i]); cm_.append(cm_[-1] + MV[i])
     rr = {d: (v[0] if isinstance(v, (list, tuple)) else v) for d, v in (rpl or {}).items()}

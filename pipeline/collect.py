@@ -464,6 +464,32 @@ except Exception as e: errors.append(f'bitstamp {e}')
 # G1. CoinMetrics community（免金鑰、自 2010 年、每日）：MVRV 比值、實現價、週期衰減校正、價格新高 vs MVRV 背離、交易所供給
 try:
     cmj = get('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD,CapMVRVCur,CapMrktCurUSD,SplyCur,SplyExNtv,IssTotUSD,FlowInExNtv,FlowOutExNtv&frequency=1d&start_time=2010-07-18&page_size=10000')['data']
+    # 2026-12-04 使用者要求（「連鏈上換 Bitview」）：CoinMetrics 的已實現市值晚一天（00:05 跑的時候最新一天只有價格），鏈上十幾張卡停在前一天。
+    #   還沒出的日子用 Bitview 接上：已實現市值＝前一天 CoinMetrics 值 + Bitview 當天淨已實現損益（各年齡帶獲利 − 虧損）+ 當天新發行（Bitview 供給變化 × 價格）；
+    #   供給＝前一天 CoinMetrics 供給 + Bitview 供給變化；價格用 Kraken 收盤（網站的收盤）。歷史照用 CoinMetrics（門檻、回測都是用它定的）。
+    #   2013 年起兩家每日淨已實現損益相關 0.97、總和差 0.5%；2026 年已實現市值差中位數 0.04%、供給差 0.001%。
+    #   隔天 CoinMetrics 補上後整段重抓，接上的那天自動換回 CoinMetrics。交易所流量 Bitview 沒有，照舊晚一天。
+    CM_FILL = []
+    try:
+        if BV:
+            _byd = {x['time'][:10]: x for x in cmj}
+            _okd = sorted(d_ for d_, x in _byd.items() if x.get('CapMVRVCur') and x.get('CapMrktCurUSD') and x.get('SplyCur'))
+            _x0 = _byd[_okd[-1]]; _rc = float(_x0['CapMrktCurUSD']) / float(_x0['CapMVRVCur']); _sp = float(_x0['SplyCur'])
+            _bsup = lambda d_: BV['sths'][d_] + BV['lths'][d_] if d_ in BV['sths'] and d_ in BV['lths'] else None
+            _kc = {b_['d']: b_['c'] for b_ in bars}; d_ = _okd[-1]
+            while True:
+                n_ = (dt.date.fromisoformat(d_) + dt.timedelta(days=1)).isoformat()
+                if n_ > LAST: break
+                s1_, s0_ = _bsup(n_), _bsup(d_)
+                ap_ = [BV.get('ap%d' % j_, {}).get(n_) for j_ in range(1, 7)]; al_ = [BV.get('al%d' % j_, {}).get(n_) for j_ in range(1, 7)]
+                pr_ = _kc.get(n_) or (float(_byd[n_]['PriceUSD']) if (_byd.get(n_) or {}).get('PriceUSD') else None)
+                if None in (s1_, s0_, pr_) or None in ap_ or None in al_: break
+                iss_ = (s1_ - s0_) * pr_; _rc += sum(ap_) - sum(al_) + iss_; _sp += s1_ - s0_
+                x_ = _byd.get(n_)
+                if not x_: x_ = _byd[n_] = {'asset': 'btc', 'time': n_ + 'T00:00:00.000000000Z'}; cmj.append(x_)
+                x_.update(PriceUSD=str(pr_), CapMrktCurUSD=str(pr_ * _sp), CapMVRVCur=str(pr_ * _sp / _rc), SplyCur=str(_sp), IssTotUSD=str(iss_))
+                CM_FILL.append(n_); d_ = n_
+    except Exception as e: errors.append(f'coinmetrics 用 Bitview 接最新一天: {e}')
     cm = [(x['time'][:10], float(x['PriceUSD']), float(x['CapMVRVCur']) if x.get('CapMVRVCur') else None, float(x['CapMrktCurUSD']), float(x['SplyCur']),
            float(x['SplyExNtv']) if x.get('SplyExNtv') else None) for x in cmj if x.get('PriceUSD') and x.get('CapMrktCurUSD') and x.get('SplyCur') and x['time'][:10] <= LAST]   # 2026-09-26 修正：CoinMetrics 最新一天常只有 PriceUSD、其餘 null，須一併排除
     # 2026-11-29 交易所餘額改用「流量推算」：2013–2025 CoinMetrics 的 SplyExNtv 每天都等於前一天 + 淨流入（誤差 < 1 顆），
@@ -508,7 +534,8 @@ try:
                          exchange_supply_btc=round(ex[-1][1]), exchange_supply_date=ex[-1][0], exchange_supply_share_pct=round(ex[-1][1] / cm[-1][4] * 100, 3),
                          exchange_supply_chg30_pct=round((ex[-1][1] / ex[-31][1] - 1) * 100, 2), exchange_supply_chg7_pct=round((ex[-1][1] / ex[-8][1] - 1) * 100, 2), exchange_supply_chg7_1y_pctile=round(sum((ex[j][1] / ex[j - 7][1] - 1) < (ex[-1][1] / ex[-8][1] - 1) for j in range(len(ex) - 365, len(ex))) / 365 * 100, 1), exchange_supply_chg90_pct=round((ex[-1][1] / ex[-91][1] - 1) * 100, 2),
                          exchange_supply_reported_btc=round(_exr[ex[-1][0]]) if ex[-1][0] in _exr else None, exchange_supply_flow_from=EX_ANC if _e0 else None,
-                         note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬；' + EX_ANC + ' 起用淨流量推算（CoinMetrics 餘額自 2026-02 起和它自己的流量對不起來）')
+                         note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬；' + EX_ANC + ' 起用淨流量推算（CoinMetrics 餘額自 2026-02 起和它自己的流量對不起來）',
+                         bitview_fill=CM_FILL)
 except Exception as e: errors.append(f'coinmetrics {e}')
 # G1a. 2026-10-12：頂部三指標（出場框架 P6）改用 CoinMetrics 自算，只晚 1 天（bitcoin-data 版晚約 6 天）。
 #   MVRV Z＝(市值−已實現市值)÷市值的全歷史標準差（到當日為止）；NUPL＝(市值−已實現市值)÷市值；Puell＝當日發行美元÷近 365 日平均。
@@ -547,7 +574,7 @@ try:
     rows_ = [[_dn0(d_), round(p_), round(v_ / 1e6, 1), _rank(j)] for j, (d_, p_, v_, _) in enumerate(_nd) if j >= len(_nd) - 365]
     last_ = _nd[-1]
     R['npl'] = dict(date=last_[0], usd_m=round(last_[2] / 1e6, 1), rank_1y=rows_[-1][3], sum7_usd_m=round(sum(x[2] for x in _nd[-7:]) / 1e6), sum7_prev_usd_m=round(sum(x[2] for x in _nd[-14:-7]) / 1e6),
-                    loss_spike_last=next((dict(date=_nd[j][0], usd_m=round(_nd[j][2] / 1e6), rank=_rank(j)) for j in range(len(_nd) - 1, len(_nd) - 366, -1) if (_rank(j) or 100) <= 2), None),
+                    loss_spike_last=next((dict(date=_nd[j][0], usd_m=round(_nd[j][2] / 1e6), rank=_rank(j)) for j in range(len(_nd) - 1, len(_nd) - 366, -1) if (100 if _rank(j) is None else _rank(j)) <= 2), None),
                     profit_spike_last=next((dict(date=_nd[j][0], usd_m=round(_nd[j][2] / 1e6), rank=_rank(j)) for j in range(len(_nd) - 1, len(_nd) - 366, -1) if (_rank(j) or 0) >= 98), None),
                     rows=rows_, note='CoinMetrics 已實現市值日變化 − 新發行；只有淨值；rank＝之前 365 天百分位（÷ 市值）；只作讀值')
     # 2026-10-18 使用者要求：30 日累計版（週期級別的認賠）。ratio＝30 日累計 ÷ 當日市值；trig＝ratio ≤ thr 的第一天（相隔 90 天以上才算新的一次）。
@@ -759,14 +786,35 @@ if WHALES:
 RAD = {'lth-mvrv-zscore': 'lthMvrvZscore', 'supply-in-profit-pct': 'supplyInProfitPct',
        'lth-net-position-change-30d-btc': 'lthNetPositionChange30dBtc'}
 R['top_radar'] = {}
+# 2026-12-04 使用者要求（「連鏈上換 Bitview」）：bitcoin-data 這三項晚 1–7 天（長期持有者 MVRV Z 晚約 7 天）。缺的最新幾天用 Bitview 的同義序列接上：
+#   值＝bitcoin-data 最後一天 + Bitview 從那天起的變化（不換整段歷史，門檻照舊）。對照（2023 起）：獲利供給 % 相關 0.999；長期持有者 30 日淨部位 0.954；
+#   長期持有者 MVRV Z＝(長期持有者市值 − 長期持有者已實現市值) ÷ 長期持有者市值到當天的標準差，7 日變化相關 0.95、誤差中位數 0.03。接上的日子記在 bitview_fill
+def _bv_rad():
+    if not BV: return {}
+    out = {'supply-in-profit-pct': dict(BV.get('psip') or {})}
+    L_ = BV.get('lths') or {}
+    out['lth-net-position-change-30d-btc'] = {d_: L_[d_] - L_[p_] for d_ in L_ for p_ in [(dt.date.fromisoformat(d_) - dt.timedelta(days=30)).isoformat()] if p_ in L_}
+    z_, s1_, s2_ = {}, 0.0, 0.0
+    for n_, d_ in enumerate((d_ for d_ in sorted(BV.get('px') or {}) if d_ in (BV.get('lth') or {}) and d_ in L_), 1):
+        mc_ = BV['px'][d_] * L_[d_]; s1_ += mc_; s2_ += mc_ * mc_; sd_ = math.sqrt(max(s2_ / n_ - (s1_ / n_) ** 2, 0))
+        if sd_: z_[d_] = (mc_ - BV['lth'][d_] * L_[d_]) / sd_
+    out['lth-mvrv-zscore'] = z_
+    return out
+try: _BVR = _bv_rad()
+except Exception as e: _BVR = {}; errors.append(f'top_radar bitview: {e}')
 for m, fld in RAD.items():
     try:
-        js = bd(m); ser = sorted((r['d'], float(r[fld])) for r in js if r.get(fld) not in (None, '')); SER[m] = dict(ser)   # 2026-10-14：完整序列給鏈上走勢圖
+        js = bd(m); ser = sorted((r['d'], float(r[fld])) for r in js if r.get(fld) not in (None, ''))
+        _bf, _bs = [], _BVR.get(m) or {}
+        if ser and ser[-1][0] in _bs:
+            _d0, _v0 = ser[-1]
+            for d_ in sorted(x_ for x_ in _bs if _d0 < x_ <= LAST): ser.append((d_, _v0 + _bs[d_] - _bs[_d0])); _bf.append(d_)
+        SER[m] = dict(ser)   # 2026-10-14：完整序列給鏈上走勢圖
         cy = [v for d_, v in ser if d_ >= '2022-11-21']; v = ser[-1][1]
         at_top = [v_ for d_, v_ in ser if '2025-09-22' <= d_ <= '2025-10-20']
         R['top_radar'][m] = dict(date=ser[-1][0], value=round(v, 4), pct_since_2022_11=round(sum(x < v for x in cy) / len(cy) * 100, 1),
                                  p90_since_2022_11=round(sorted(cy)[int(len(cy) * 0.9)], 4), p10_since_2022_11=round(sorted(cy)[int(len(cy) * 0.1)], 4),
-                                 extreme_near_2025_top=round((min if 'net-position' in m else max)(at_top), 4) if at_top else None)
+                                 extreme_near_2025_top=round((min if 'net-position' in m else max)(at_top), 4) if at_top else None, bitview_fill=_bf)
     except Exception as e: errors.append(f'top_radar {m}: {e}')
 # G4. 2026-09-29 使用者要求：籌碼流向（只作讀值、不連動 P19／P20）。bitcoin-data 每日 +4 次；失敗記 null、不推估
 R['murphy_flow'] = {}; MFS = {}   # MFS：G4 抓到的完整序列，給 G4b 畫圖用（2026-10-02）
