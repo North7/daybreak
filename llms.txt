@@ -8,7 +8,7 @@ Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Tradi
 
 ## Latest reading
 
-Record loss-taking on the break, yet leverage survived: open interest rose after $932M of long liquidations; longs above $50K face a retest. — Short-term bearish: perp takers net sold 69K BTC in a day, yet 76.5% of Binance accounts are still long, so leverage is getting more crowded as price falls. Long-term bullish: long-term holders have started selling at a loss and 48.1% of their coins are underwater, above the peaks of the last two bear lows, a reading seen only in bottom zones. Turning point: if the close loses realized price at $52,462, the next cost line is the long-term holder cost at $47,926.
+Record loss-taking on the break, yet leverage survived: open interest rose after $932M of long liquidations; longs above $50K face a retest. — Short-term bearish: perp takers net sold 69K BTC in a day, yet 80.8% of Binance accounts are still long, so leverage is getting more crowded as price falls. Long-term bullish: long-term holders have started selling at a loss and 48.1% of their coins are underwater, above the peaks of the last two bear lows, a reading seen only in bottom zones. Turning point: if the close loses realized price at $52,462, the next cost line is the long-term holder cost at $47,926.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)

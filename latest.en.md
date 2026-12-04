@@ -8,7 +8,7 @@ Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-
 
 **Record loss-taking on the break, yet leverage survived: open interest rose after $932M of long liquidations; longs above $50K face a retest.**
 
-Short-term bearish: perp takers net sold 69K BTC in a day, yet 76.5% of Binance accounts are still long, so leverage is getting more crowded as price falls. Long-term bullish: long-term holders have started selling at a loss and 48.1% of their coins are underwater, above the peaks of the last two bear lows, a reading seen only in bottom zones. Turning point: if the close loses realized price at $52,462, the next cost line is the long-term holder cost at $47,926.
+Short-term bearish: perp takers net sold 69K BTC in a day, yet 80.8% of Binance accounts are still long, so leverage is getting more crowded as price falls. Long-term bullish: long-term holders have started selling at a loss and 48.1% of their coins are underwater, above the peaks of the last two bear lows, a reading seen only in bottom zones. Turning point: if the close loses realized price at $52,462, the next cost line is the long-term holder cost at $47,926.
 
 Overall: Short-term bearish: leverage broke the low and has not cleared; long-term deeper in the bottom zone
 
@@ -738,7 +738,7 @@ ETFs had just ended a 10-session outflow run the day before the break, and Thurs
 - ETFs took in $190.2M on Dec 2: IBIT alone +$221.5M, the rest slightly negative combined (CoinMarketCap; fund split from SoSoValue).
 - The close sits 33.1% under the estimated average cost of ETF holders, past the -26.4% of Jun 30 and the deepest since the data starts in January 2024 (estimated, excludes GBTC).
 - Coinbase net sold 3,021 BTC over 7 days, up from 1,692 yesterday; the USDT-adjusted premium averages -0.010% over 7 days and USDT trades at a 0.118% 7-day discount, so someone is turning stablecoins back into dollars.
-- Stablecoins total $280.3B, down $13.1B in 30 days (DefiLlama). The 2-year Treasury yield is 0.86 points above the Fed's upper bound, and Polymarket has a December hike at 99.0%.
+- Stablecoins total $279.5B, down $13.1B in 30 days (DefiLlama). The 2-year Treasury yield is 0.86 points above the Fed's upper bound, and Polymarket has a December hike at 99.0%.
 
 ### Spot ETF daily net flow
 
@@ -1032,7 +1032,7 @@ Page: https://daybreak.aronlab.dev/en/charts/supliq/
 
 ### Spot taker buy − sell (OKX)
 
-Neutral: OKX taker buys edged out sells over the week, but thinly, the latest day flipped to sellers, and large orders sold over 30 days; one exchange can't carry a buyer-led reading, so it's roughly balanced.
+Neutral: OKX taker sells edged out buys over the week, but thinly; the last two days were seller-led and large orders sold over 30 days. One exchange can't carry a seller-led reading, so it's roughly balanced.
 
 What it shows: Market buys minus market sells of spot BTC on OKX. During a drop, taker selling that fades and turns to net buying means fewer people are dumping and someone has started to buy actively. OKX only; daily bars use UTC+8 days, and the hourly view covers the last 7 days with each bar placed at the end of its hour.
 
