@@ -501,6 +501,8 @@ def build(L, N, E, dn):
             mk3 = [dict(d=c['sdn'], v=c['sv'], col='ac', up=1, zh='短 ' + pf(c['sv']), en='STH ' + pf(c['sv'])) for c in CY] + \
                   [dict(d=c['ldn'], v=c['lv'], col='c3', up=0, zh='長 ' + pf(c['lv']), en='LTH ' + pf(c['lv'])) for c in CY]
             lg3, pre3, rt3 = [mo(c['lag']) for c in dn3], [c['pre'] for c in dn3], [c['ratio'] for c in dn3]
+            lgz = '、'.join('%s %s' % (c['ld'][:4], '同一天' if mo(c['lag']) == 0 else '晚 %d 個月' % mo(c['lag'])) for c in dn3)   # 2026-12-04 排除搬錢包之後 2022 年長短期最高點是同一天
+            lge = ', '.join('%s %s' % (c['ld'][:4], 'same day' if mo(c['lag']) == 0 else '%d months later' % mo(c['lag'])) for c in dn3)
             yrs = '、'.join(c['sd'][:4] if c['sd'][:4] == c['ld'][:4] else '%s–%s' % (c['sd'][:4], c['ld'][2:4]) for c in dn3)
             cz = ('這一輪（%s 頂部之後）：短期最高是 %s 的 %s，長期到目前最高是 %s 的 %s，是短期的 %d%%。' % (cu3['top'][:7].replace('-', '/'), cu3['sd'][:7].replace('-', '/'), pf(cu3['sv']), cu3['ld'][:7].replace('-', '/'), pf(cu3['lv']), cu3['ratio'])) if cu3 else ''
             ce = ('This cycle (since the %s top): the short-term high is %s in %s; the long-term high so far is %s in %s, %d%% of the short-term one. ' % (cu3['top'][:7], pf(cu3['sv']), cu3['sd'][:7], pf(cu3['lv']), cu3['ld'][:7], cu3['ratio'])) if cu3 else ''
@@ -511,12 +513,53 @@ def build(L, N, E, dn):
               leg=[['k2', '灰底：每輪熊市（頂部到底部後 30 天）', 'Grey: each bear market (top to 30 days after the low)', 'box']],
               dz='這是什麼：把短期持有者（幣放不到 155 天）和長期持有者的已實現虧損放在一起，兩條都是 7 天賠錢賣出的金額 ÷ 比特幣市值，可以直接比誰先、誰大。'
                  '怎麼看：橘線是短期，藍紫線是長期；灰底是每輪熊市，標記是每輪兩條各自的最高點。上格是 BTC 價格。'
-                 '歷史上（%s 三輪熊市）：都是短期先到最高，長期的最高點晚 %d–%d 個月，落在週期底部前 %d–%d 天，大小是短期最高點的 %s%%。也就是新進場的人先認賠，最後才輪到老手。%s'
-                 '要保留的地方：只有三輪；長期的最高點要事後才知道是不是最高，這一輪的數字隨時會被新高取代。' % (yrs, min(lg3), max(lg3), min(pre3), max(pre3), '／'.join(str(r) for r in rt3), cz),
+                 '歷史上（%s 三輪熊市）：長期的最高點都沒有早於短期（%s），落在週期底部前 %d–%d 天，大小是短期最高點的 %s%%。也就是新進場的人先認賠，老手不會更早。%s'
+                 '要保留的地方：只有三輪；長期的最高點要事後才知道是不是最高，這一輪的數字隨時會被新高取代。' % (yrs, lgz, min(pre3), max(pre3), '／'.join(str(r) for r in rt3), cz),
               de='What it is: short-term holders (coins held under 155 days) and long-term holders side by side, both as 7-day realized loss ÷ bitcoin market cap, so you can compare who comes first and who is larger. '
                  'How to read it: orange is short-term, blue-violet long-term; grey shading marks each bear market, and markers show each line\'s high in each one. Price is on top. '
-                 'History (%s, three bear markets): short-term losses peaked first every time; the long-term high came %d–%d months later, %d–%d days before the cycle low, at %s%% of the short-term high. Newer buyers sell at a loss first; seasoned holders come last. %s'
-                 'Caveats: only three cycles, and a long-term high is only known in hindsight; this cycle\'s figures can be replaced by a new high at any time.' % (yrs, min(lg3), max(lg3), min(pre3), max(pre3), '/'.join(str(r) for r in rt3), ce)))
+                 'History (%s, three bear markets): the long-term high never came before the short-term one (%s), %d–%d days before the cycle low, at %s%% of the short-term high. Newer buyers sell at a loss first; seasoned holders never lead. %s'
+                 'Caveats: only three cycles, and a long-term high is only known in hindsight; this cycle\'s figures can be replaced by a new high at any time.' % (yrs, lge, min(pre3), max(pre3), '/'.join(str(r) for r in rt3), ce)))
+    dl_ = lr.get('daily')
+    if dl_ and dl_.get('rows'):   # 2026-12-04 使用者比對 Murphy 的 Glassnode 圖後說「好，改卡片」：單日美元金額，可以直接和那類圖對照；疑似搬錢包的尖峰已排除（lth_shuffle.py）
+        from say_data import own
+        SF = [s for s in lr.get('shuf') or [] if s['date'] >= dl_['from_']]; SFB = [s for s in SF if s['raw_m'] >= 1000]; sfm = max(SF, key=lambda s: s['raw_m']) if SF else None
+        yz_ = lambda m: ('%.0f 億美元' if m >= 1000 else '%.1f 億美元') % (m / 100); ye_ = lambda m: '$%.1fB' % (m / 1000) if m >= 1000 else '$%.0fM' % m
+        dz_ = lambda d: '%s/%d/%d' % (d[:4], int(d[5:7]), int(d[8:10])); MON_ = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; de_ = lambda d: '%s %d, %s' % (MON_[int(d[5:7]) - 1], int(d[8:10]), d[:4])
+        y0 = dl_['from_'][:4]; rk, nn = dl_['rank'], dl_['n']; d1_ = lr['date']
+        mk6 = [dict(d=dn(s['date']), v=s['keep_m'], col='c5', up=1) for s in SFB]   # 排除掉的日子畫在換上去的值（原本的值會把縱軸撐大一倍）
+        exz = '（%s 年起 1 億美元以上的有 %d 天，最大的是 %s，原本 %s）' % (y0, len(SF), dz_(sfm['date']), yz_(sfm['raw_m'])) if sfm else ''
+        exe = ' (%d days of $100M or more since %s; the largest was %s, originally %s)' % (len(SF), y0, de_(sfm['date']), ye_(sfm['raw_m'])) if sfm else ''
+        RULE = '我們把「長期持有者佔當天全部已實現虧損 90% 以上、而且是前後一週中位數 5 倍以上」的單日尖峰，換成前後一週的中位數' + exz + '。'
+        RULEE = 'We replace single-day spikes where long-term holders made up 90%+ of that day\'s realized loss and the amount was 5x+ the median of the surrounding week with that median' + exe + '. '
+        nowz = '%s 這一天 %s，是 %s 年以來 %s 天裡%s。' % (dz_(d1_), yz_(dl_['usd_m']), y0, format(nn, ','), '最大的一天' if rk == 1 else '第 %d 大' % rk)
+        nowe = '%s came to %s, %s of %s days since %s. ' % (de_(d1_), ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, format(nn, ','), y0)
+        if dl_['raw_m'] > dl_['usd_m'] + 1: nowz = nowz[:-1] + '（原本 %s，被當成搬錢包排除）。' % yz_(dl_['raw_m']); nowe = nowe[:-2] + ' (originally %s, excluded as a likely wallet move). ' % ye_(dl_['raw_m'])
+        m6 = dict(mz='單日金額', me='Daily USD', hz='長期持有者單日已實現虧損（美元）', he='Long-term holder realized loss per day (USD)', hs=dict(v=dl_['usd_m'], f='usdM'), src='Bitview · {d}',
+          f='usdM', p=2, hero=0, tf='sqrt', rows=dl_['rows'], marks=mk6, ser=[ser(1, zh='單日已實現虧損', en='Daily realized loss', col='c3', w=1.1)],
+          leg=[['c5', '圓圈：排除掉的日子（原本 10 億美元以上）', 'Circles: excluded days (originally $1B+)', 'ring']],
+          dz='這是什麼：長期持有者（幣放了 155 天以上沒動）每一天賠錢賣出的金額，直接用美元、不除以市值，可以和 Glassnode 那類「長期持有者已實現虧損」的圖對照。%s 年起。' % y0 +
+             '怎麼看：下格是單日金額（縱軸開根號，小的日子也看得到），上格是 BTC 價格。' + nowz +
+             '為什麼和 Glassnode 不一樣：Bitview 一個一個錢包算，交易所或託管機構把老幣搬到自己另一個錢包，也會被算成長期持有者賠錢賣；Glassnode 會把同一個人的地址合併，這種搬家不算。' + RULE +
+             '要保留的地方：這是看形狀猜的，抓不到全部，也可能錯排真的拋售；長短期一起賠的日子不會被排除，所以我們的數字通常還是比 Glassnode 高。美元金額會跟著市值變大，跨年份比大小要看第一個檢視（÷ 市值）。',
+          de='What it is: what long-term holders (coins unmoved for 155+ days) sold at a loss each day, in dollars rather than as a share of market cap, so it can be compared with Glassnode-style "LTH realized loss" charts. Since %s. ' % y0 +
+             'How to read it: the daily amount is below (square-root axis so small days stay visible), BTC price on top. ' + nowe +
+             'Why it differs from Glassnode: Bitview counts wallet by wallet, so an exchange or custodian moving old coins to another wallet of its own also shows up as long-term holders selling at a loss; Glassnode merges addresses that belong to the same owner, so such moves drop out. ' + RULEE +
+             'Caveats: the rule guesses from the shape, misses some moves and may drop a real sell-off; days when short- and long-term holders both sell at a loss stay in, so our figures usually still run above Glassnode\'s. Dollar amounts grow with market cap; to compare across years use the first view (÷ market cap).')
+        rel_pct = lr.get('pct')
+        m6['say'] = own([
+            ('最近一天', 'Latest day', yz_(dl_['usd_m']), ye_(dl_['usd_m']), 'neu', nowz, nowe.strip()),
+            ('換成市值比例', 'As a share of market cap', '第 %.0f 百分位' % rel_pct if rel_pct is not None else '—', 'p%.0f' % rel_pct if rel_pct is not None else '—', 'neu',
+             '用美元看，越近的年份市值越大、金額自然越大；7 天合計除以市值之後，現在在 2015 年以來第 %.0f 百分位（第一個檢視）。' % rel_pct if rel_pct is not None else '',
+             'In dollars, recent years look bigger simply because the market is bigger; the 7-day sum divided by market cap is at the %.0fth percentile since 2015 (first view).' % rel_pct if rel_pct is not None else ''),
+            ('排除的日子', 'Excluded days', '%d 天' % len(SF), '%d days' % len(SF), 'neu',
+             '%s 年起長期持有者佔當天 90%% 以上、又是前後一週 5 倍以上的尖峰（1 億美元以上的）有 %d 天，最大是 %s 的 %s；換成前後一週的中位數。' % (y0, len(SF), dz_(sfm['date']), yz_(sfm['raw_m'])) if sfm else '沒有排除的日子。',
+             '%d spikes of $100M+ since %s where long-term holders were 90%%+ of the day and 5x+ the surrounding week; the largest was %s on %s. Each is replaced by the week\'s median.' % (len(SF), y0, ye_(sfm['raw_m']), de_(sfm['date'])) if sfm else 'No excluded days.')],
+          '單日 %s，%s 年起%s' % (yz_(dl_['usd_m']), y0, '最大' if rk == 1 else '第 %d 大' % rk), 'Daily %s, %s since %s' % (ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, y0))
+        c_lthrl.setdefault('modes', [dict(mz='已實現虧損走勢', me='Recent')]).append(m6)
+        c_lthrl['dz'] = c_lthrl['dz'].replace('最後一個把短期和長期並排比先後和大小。', '再一個把短期和長期並排比先後和大小，最後一個是單日美元金額，可以和 Glassnode 的圖對照。') + \
+            '要保留的地方：Bitview 沒有把同一個人的錢包合併，交易所搬老幣也會被算成認賠；看起來像搬錢包的單日尖峰已經排除（規則在「單日金額」檢視）。'
+        c_lthrl['de'] = c_lthrl['de'].replace("the last puts short- and long-term holders side by side to compare timing and size.", "then short- and long-term holders side by side to compare timing and size; the last shows daily dollar amounts, comparable with Glassnode charts. ") + \
+            "Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view)."
     G = [
       dict(id='cost', zh='成本與位置', en='Cost and position', sz='價格相對各群人的成本在哪裡', se="Where price sits against each group's cost", charts=[c_sth, c_profit, c_aviv, c_rup, c_conc, c_lthloss]),
       dict(id='pnl', zh='賣出的人賺還是賠', en='Are sellers in profit or at a loss', sz='短期持有者和全市場賣出時是獲利還是認賠', se='Whether short-term holders, and the market as a whole, sell at a profit or a loss', charts=[c_sopr, c_pnl, c_conf, c_npl, c_n365]),
