@@ -17,8 +17,8 @@
   },
   {
    "label": "MVRV 0.75 line",
-   "value": 109930,
-   "note": "107.0% away"
+   "value": 109153,
+   "note": "106.9% away"
   },
   {
    "label": "$125,000 level",
@@ -84,7 +84,7 @@
    "lead": "No condition is close, and this drop pushed every line further away.",
    "points": [
     "22 straight closes under the 200-day MA at 71,184, 25.9% below it.",
-    "MVRV over the prior-cycle peak is 0.362 and the 0.75 line sits at 109,205; the three top indicators read 2.9 / 2.8 / 7.7, all low (CoinMetrics, latest day filled from Bitview)."
+    "MVRV over the prior-cycle peak is 0.364 and the 0.75 line sits at 109,153; the three top indicators read 2.9 / 2.8 / 7.7, all low (CoinMetrics)."
    ]
   }
  },
@@ -275,8 +275,8 @@
   },
   {
    "kind": "flip",
-   "head": "The next lines that would make the framework act are the MVRV 0.75 line at 109,205 and the $125,000 level.",
-   "text": "They are 107.0% and 136.9% away, both far; the close is 25.9% under the 200-day MA at 71,184."
+   "head": "The next lines that would make the framework act are the MVRV 0.75 line at 109,153 and the $125,000 level.",
+   "text": "They are 106.9% and 136.9% away, both far; the close is 25.9% under the 200-day MA at 71,184."
   }
  ],
  "changes": [
@@ -482,7 +482,7 @@
    "title": "One more bottom signal lit up, though it usually lights before the decline ends",
    "since": "2026-11-30",
    "status": "confirmed",
-   "say": "Confirmation met: MVRV fell to 1.006 (close 52,761 against realized price 52,451), below 1.10; the refutation is not met, as Tidemark's bottom signal still stops at 54.2 from Dec 2. The second half of the title also played out, with the close down another 10.4% after the light came on.",
+   "say": "Confirmation met: MVRV fell to 1.011 (close 52,761 against realized price 52,426), below 1.10; the refutation is not met, as Tidemark's bottom signal still stops at 54.2 from Dec 2. The second half of the title also played out, with the close down another 10.4% after the light came on.",
    "check": [
     {
      "path": "cycle.tidemark.bottom.signal",
@@ -570,7 +570,7 @@
     "url": "https://research.glassnode.com/the-week-onchain-week-48-2026/",
     "access": "full",
     "points": "No new issue, cited earlier: 54K-59K is the support band that held on every decline since February 2024, and a weekly close below 54K points to realized price near 53K; four of nine cycle-bottom signals lit up in November, with MVRV and the Puell Multiple not there yet.",
-    "meaning": "The band was lost on a daily close on Thursday, and 52,761 stopped right at the next stop it named: we have realized price at 52,451 (CoinMetrics, latest day filled from Bitview), and Bitview's own figure is 52,462. Its condition is weekly, so Sunday's close is what counts. This is still the latest on the research list."
+    "meaning": "The band was lost on a daily close on Thursday, and 52,761 stopped right at the next stop it named: we have realized price at 52,426 (CoinMetrics), and Bitview's own figure is 52,462. Its condition is weekly, so Sunday's close is what counts. This is still the latest on the research list."
    },
    {
     "source": "CoinShares",
@@ -604,7 +604,7 @@
   "cards": {
     "dawn": "Leaning bullish: valuation fell from mid-range into the cheapest stretch of the cycle within four weeks; but the weekly trend score is a week from turning bearish, so this bottom zone can last months.",
     "avgd": "Leaning bullish: price sits far below nine cost lines and moving averages, a historically cheap zone; but past bear lows ran colder, and after the 2014 entry price still fell 46.6% within a year.",
-    "p20": "Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,205; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.",
+    "p20": "Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,153; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.",
     "lthloss": "Leaning bullish: the share of long-term holders underwater is in the range of past bear lows, but still making cycle highs; with price hugging the ~$53,000 line, the bottom is still being ground out.",
     "cyccmp": "Neutral: this cycle is down less than 60% from its top, while past cycles were 75–82% lower at the same point. A shallow drop may mean a higher floor or an unfinished decline; the old timetable doesn't fit.",
     "levels": "Bearish: price is below most cost lines and far under the True Market Mean of $74,974, a bear-market position. Only the realized price and the long-term holder cost at $47.9K remain below.",

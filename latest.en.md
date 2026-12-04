@@ -1,6 +1,6 @@
 # Daybreak · Dec 3, 2026 close edition, No.59
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 141 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 142 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-03
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage broke the low and has not cleared; long-te
 
 BTC close $52,761 (-10.4%)
 
-141 charts. Today: 33 bullish, 54 bearish, 35 neutral, 19 reference charts without a lean.
+142 charts. Today: 33 bullish, 54 bearish, 36 neutral, 19 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -163,7 +163,7 @@ Page: https://daybreak.aronlab.dev/en/charts/p6v/
 
 ### MVRV ÷ prior-cycle peak
 
-Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,205; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.
+Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,153; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.
 
 What it shows: What it is: MVRV is price divided by the average cost of all coins (the price when each coin last moved). 1× means holders are break-even on average; the higher it is, the more they are up and the hotter the market. Each cycle's top comes at a lower MVRV, so this chart compares today's MVRV with the last top's peak; a ratio of 1 would be as hot as then. Reading it: the line is that ratio; the red lines at 0.75 and 0.80 are warning lines, shaded above 0.75, and they count only after five straight days above. The red dot is the ratio at the 2025 top. Caveats: the chart starts in 2021 and has seen only two tops, 2021 and 2025; the warning lines were set by looking at them.
 
@@ -298,6 +298,16 @@ What it shows: What it is: every bull-market top is lined up on the same day (da
 Source: standard close · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/cyccmp/
+
+### MVRV Since Each Halving
+
+Neutral: Day 957 after the halving: all three past cycles had bottomed by now (lowest MVRV on days 777–912), while this cycle has only just fallen to 1.01, above the 0.56–0.75 of past bottoms. By the calendar it is late; by valuation it has not reached past bottoms.
+
+What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder's cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. How to read it: each line is one cycle; the thick orange line is this one, now on day 957 after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today's realized price ($52,426); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.
+
+Source: CoinMetrics · 12/3
+
+Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
 
 ### Drawdown from the high
 
@@ -476,11 +486,11 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$14M: −$0M above price and −$14M below.
+Neutral: Total gamma within 45 days is −$13M: +$1M above price and −$14M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-04 03:02 UTC
+Source: Deribit · 12-04 03:52 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -496,11 +506,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $622M of bids and $433M of asks, a ratio of 1.43: thicker support below.
+Bullish: Within ±15%: $598M of bids and $410M of asks, a ratio of 1.46: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-04 03:04 UTC
+Source: 13 exchanges · ±15% · snapshot 12-04 03:53 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -1115,9 +1125,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Neutral: Annualized basis runs -4.6–4.5% across expiries, higher further out; the level is neutral.
+Neutral: Annualized basis runs -1.4–4.5% across expiries, higher further out; the level is neutral.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -4.6–4.5%, which is very low: little demand to be long; perpetual funding is −9.9% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -1.4–4.5%, which is very low: little demand to be long; perpetual funding is −6.5% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1203,9 +1213,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $43.6K and $62.2K, with a 50% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $43.9K and $62.2K, with a 50% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $43.6K to $62.2K; at the 2027/09/24 expiry the median is $52.2K, with a 50% chance of settling below the realized price $52.5K and 24% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $43.9K to $62.2K; at the 2027/09/24 expiry the median is $52.6K, with a 50% chance of settling below the realized price $52.5K and 24% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1262,7 +1272,7 @@ Page: https://daybreak.aronlab.dev/en/charts/wiki/
 No condition is close, and this drop pushed every line further away.
 
 - 22 straight closes under the 200-day MA at 71,184, 25.9% below it.
-- MVRV over the prior-cycle peak is 0.362 and the 0.75 line sits at 109,205; the three top indicators read 2.9 / 2.8 / 7.7, all low (CoinMetrics, latest day filled from Bitview).
+- MVRV over the prior-cycle peak is 0.364 and the 0.75 line sits at 109,153; the three top indicators read 2.9 / 2.8 / 7.7, all low (CoinMetrics).
 
 ### Distance to each rule right now
 

@@ -521,6 +521,7 @@ RECENT_DAYS = 7
 PANELS = {
     'cycle/rup':      dict(zh='相對未實現獲利：地板', en='Relative unrealized profit: the floor', sel='#c-rup', data=['onchain.rup']),
     'cycle/cyccmp':   dict(zh='和前幾輪比：頂部之後', en='Versus past cycles: after the top', sel='#c-cyccmp', data=['cycle.cycle_cmp']),
+    'cycle/mvrvh':    dict(zh='減半後的 MVRV：四輪對齊', en='MVRV Since Each Halving', sel='#c-mvrvh', data=['cycle.mvrv_halv']),
     'cycle/pl':       dict(zh='冪律：價格 ÷ 合理價', en='Power law: price ÷ fair value', sel='#c-pl', data=['cycle.powerlaw']),
     # 2026-11-06 PR #56 新增的 Bitview 六項（都沒有出場框架線；高檔區／低檔區是歷史百分位，NUPL 的分區是情緒階段，只是讀值）
     'cycle/hnupl':    dict(zh='長短期持有者 NUPL', en='STH and LTH NUPL', sel='#c-hnupl', data=['onchain.hnupl']),
