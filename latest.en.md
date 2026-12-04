@@ -1,6 +1,6 @@
 # Daybreak · Dec 3, 2026 close edition, No.59
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 142 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 144 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-03
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage broke the low and has not cleared; long-te
 
 BTC close $52,761 (-10.4%)
 
-142 charts. Today: 33 bullish, 54 bearish, 36 neutral, 19 reference charts without a lean.
+144 charts. Today: 33 bullish, 54 bearish, 38 neutral, 19 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -643,6 +643,16 @@ Source: Bitview · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/agepl/
 
+### STH vs LTH Realized Loss
+
+Neutral: This cycle the long-term holder loss high so far is 51% of the short-term one; long-term holders make up 42% of realized losses.
+
+What it shows: What it is: short-term holders (coins held under 155 days) and long-term holders side by side, both as 7-day realized loss ÷ bitcoin market cap, so you can compare who comes first and who is larger. How to read it: orange is short-term, blue-violet long-term; grey shading marks each bear market, and markers show each line's high in each one. Price is on top. History (2013–14、2018、2022, three bear markets): the long-term high never came before the short-term one (2014 11 months later, 2018 10 months later, 2022 same day), 9–156 days before the cycle low, at 38/79/35% of the short-term high. Newer buyers sell at a loss first; seasoned holders never lead. This cycle (since the 2025-10 top): the short-term high is 1.1% in 2026-02; the long-term high so far is 0.55% in 2026-12, 51% of the short-term one. Caveats: only three cycles, and a long-term high is only known in hindsight; this cycle's figures can be replaced by a new high at any time.
+
+Source: Bitview · 12/3
+
+Page: https://daybreak.aronlab.dev/en/charts/lthvs/
+
 ### Old coins on the move
 
 Bearish: Coins over 1 year old are moving at 12,712 BTC a day (87th percentile), coins over 5 years at 2,080 (90th percentile).
@@ -715,13 +725,23 @@ Page: https://daybreak.aronlab.dev/en/charts/mom/
 
 ### Long-Term Holder Realized Loss
 
-Bullish: This wave of long-term holder losses has not retreated: still 100% of the Dec 3 peak; 48% of their coins were underwater that day, above 40%.
+Bullish: Long-term holders sold $5.8B at a loss over 7 days, 0.55% of market cap, the 96th percentile since 2015.
 
-What it shows: What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin's market cap; higher means even the most patient holders are selling at a loss. How to read it: price on top, the share below. The next three views show each past loss peak and what followed, then how much of all loss-selling comes from long-term holders; then short- and long-term holders side by side to compare timing and size; the last shows daily dollar amounts, comparable with Glassnode charts. Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view).
+What it shows: What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin's market cap; higher means even the most patient holders are selling at a loss. How to read it: price on top, the share below; "Daily USD" shows dollar amounts per day, comparable with Glassnode charts. For what followed past peaks, see "LTH Realized Loss Peaks"; for who sells at a loss first and more, see "STH vs LTH Realized Loss". Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view).
 
-Source: CheckOnChain · 12/3
+Source: Bitview · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/lthrl/
+
+### LTH Realized Loss Peaks
+
+Neutral: This wave of long-term holder losses has not retreated: still 100% of the Dec 3 peak; 48% of their coins were underwater that day, above 40%.
+
+What it shows: What it is: every large loss peak among long-term holders since 2013 (7 of them). Loss peak: the 7-day loss ÷ market cap reaches 0.15% or more and is a one-year high; any within 90 days of each other count as one, using the highest day. Retreat: the first day afterwards below one third of that peak. How to read it: circles are the peaks, labelled with the share of long-term holder coins underwater that day (old coins included); the coloured stretches of the price line are the 180 days after each retreat. Blue-violet is 40% or more underwater, teal under 40%, orange this wave. Caveats: only 7 cases, and the 40% line was drawn by looking at them; the late-2014 case (40.1%) rests on one large single-day loss.
+
+Source: Bitview · 12/3
+
+Page: https://daybreak.aronlab.dev/en/charts/lthpk/
 
 ### Miners: hashrate, revenue and difficulty
 
