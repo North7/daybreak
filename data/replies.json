@@ -2757,6 +2757,35 @@
    "angle": "同向補拆解：P2PK 只佔一部分，其他的量子理由解釋不了，問他那批有沒有進交易所",
    "n": 90,
    "order": 112
+  },
+  {
+   "image": {
+    "site": {
+     "k": "mvrvh"
+    },
+    "title": "MVRV 跌破 1 之後，前三輪待了多久"
+   },
+   "lang": "zh",
+   "style": "口語版",
+   "tone": null,
+   "kind": "followup",
+   "status": "send",
+   "quote_own": null,
+   "thread": "ours",
+   "take": "Binance 12/04 UTC 07:19 現價 51,252、盤中低 51,011；Bitview 已實現價格 12/04 即時 52,418、MVRV 即時 0.991；12/03 收盤 MVRV 1.019（Bitview）／1.006（CoinMetrics）",
+   "sources": "Binance BTCUSDT 1d K、Bitview realized_price／mvrv day1",
+   "note": "使用者點名附圖。他在我們 12/04 長文（四年週期失靈、跌到成本線）底下問 MVRV 破 1 沒。長文寫 1.01 是 12/03 收盤；現在盤中已破、收盤還沒，第一句直接答。前三輪在 1 以下四個多月到十個月（mvrvh）；配圖用 mvrvh（#69 引用 TXMC 也用這張，同圖一天一次 11/27 起只提醒；avgd 是九線綜合排名、對不上 MVRV，換掉）",
+   "reply": "盤中已經破了，價格現在壓在 5.24 萬的全市場平均成本下面，MVRV 掉到 1 以下\n不過收盤還沒破過，昨天還收在線上；今天這根要是收在下面，就是這輪第一次，前三輪第一次收破之後，都在下面待了四個多月以上",
+   "author": "serlo123",
+   "name": "serlo123",
+   "followers": 10118,
+   "id": "2128744618657489151",
+   "url": "https://x.com/serlo123/status/2128744618657489151",
+   "posted": "Fri Dec 04 06:54:01 +0000 2026",
+   "summary": "在我們長文底下問：MVRV 現在還沒破 1 嗎？",
+   "angle": "直接答：盤中破、收盤沒破；收破的話是這輪第一次，前三輪收破後待很久",
+   "n": 113,
+   "order": 113
   }
  ]
 }
