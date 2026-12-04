@@ -476,11 +476,11 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$13M: −$1M above price and −$12M below.
+Neutral: Total gamma within 45 days is −$13M: −$0M above price and −$13M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-04 01:30 UTC
+Source: Deribit · 12-04 01:44 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -496,11 +496,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $581M of bids and $380M of asks, a ratio of 1.53: thicker support below.
+Bullish: Within ±15%: $578M of bids and $405M of asks, a ratio of 1.43: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-04 01:32 UTC
+Source: 13 exchanges · ±15% · snapshot 12-04 01:46 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -1115,9 +1115,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Neutral: Annualized basis runs 1.2–4.5% across expiries, higher further out; the level is neutral.
+Neutral: Annualized basis runs 0.4–4.5% across expiries, higher further out; the level is neutral.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 1.2–4.5%, which is very low: little demand to be long; perpetual funding is −8.2% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 0.4–4.5%, which is very low: little demand to be long; perpetual funding is −8.2% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1163,9 +1163,9 @@ Page: https://daybreak.aronlab.dev/en/charts/bfx/
 
 ### Hyperliquid big accounts
 
-Neutral: Net short 2,689 BTC, down 1,055 BTC from the day before
+Neutral: Net short 3,312 BTC, down 1,678 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-03: longs 10,866 BTC (136 accounts), shorts 13,555 BTC (133 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 30 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-03: longs 9,929 BTC (137 accounts), shorts 13,241 BTC (130 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 30 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/03
 
@@ -1193,19 +1193,19 @@ Page: https://daybreak.aronlab.dev/en/charts/vol/
 
 ### Implied volatility term structure
 
-Bearish: 7-day 85.5%, 90-day 58.2%: a +27.2-point gap (inverted: the front is dearer).
+Bearish: 7-day 86.8%, 90-day 58.5%: a +28.2-point gap (inverted: the front is dearer).
 
-What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 85.5% and 90 days 58.2%, near-dated is pricier: inverted.
+What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 86.8% and 90 days 58.5%, near-dated is pricier: inverted.
 
-Source: Deribit mark IV · at the money · snapshot 2026-12-04 01:30 UTC
+Source: Deribit mark IV · at the money · snapshot 2026-12-04 01:44 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $44.7K and $63.3K, with a 48% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $44.7K and $63.1K, with a 48% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $44.7K to $63.3K; at the 2027/09/24 expiry the median is $53.7K, with a 48% chance of settling below the realized price $52.5K and 25% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 84 days out) the 25–75 range is $44.7K to $63.1K; at the 2027/09/24 expiry the median is $53.4K, with a 48% chance of settling below the realized price $52.5K and 25% of settling above the STH cost $69.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1241,7 +1241,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pcr/
 
 Bearish: sentiment sits in extreme fear and worsened over the month; a first drop into extreme fear is rarely the low, with a −6.1% median 30 days later, and it takes a move back above 25 to leave panic.
 
-What it shows: A sentiment score built from volatility, volume, social activity and search trends: 0 is extreme fear, 100 extreme greed. Sentiment is a contrarian reference, not a trading signal: of the 16 past drops to 20 or below, price was higher 30 days later only 4 times, so the first dip into fear is not necessarily the low.
+What it shows: A sentiment score built from volatility, volume, social activity and search trends: 0 is extreme fear, 100 extreme greed. Sentiment is a contrarian reference, not a trading signal: of the 16 past drops to 20 or below, price was higher 30 days later only 7 times, so the first dip into fear is not necessarily the low.
 
 Source: alternative.me · since 2018 · 12/3
 
@@ -1249,11 +1249,11 @@ Page: https://daybreak.aronlab.dev/en/charts/fng/
 
 ### Retail attention: Wikipedia page views
 
-Neutral: Wikipedia views are 0.82 times the one-year median (about 2,790 a day).
+Neutral: Wikipedia views are 0.84 times the one-year median (about 2,852 a day).
 
-What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-06.
+What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
 
-Source: Wikimedia · English · 12/1
+Source: Wikimedia · English · 12/2
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
