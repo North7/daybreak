@@ -23,7 +23,7 @@ The idea that the June low was this cycle's bottom was overturned by price today
 - Tidemark's cycle-low test needed 58,525 to hold through Dec 19, and the close is already below it; its data still stops at Dec 2, with the bottom signal at 54.2.
 - Relative unrealized profit is 32.0%, day 20 under the 35% floor and level with the 30-32% lows of 2015, 2019 and March 2020 (Bitview).
 - The close is 12.4% under Bitview's production-cost estimate; price has dropped below production cost 14 times since 2012 and stood higher 90 days later each time, though the worst case, November 2018, fell another 16% first.
-- The market stage is still bull: 15 straight closes under a falling 200-day MA, the rule needs 30 to exit, Dec 18 at the earliest; one of six evidence lights is on (exchange balances). The weekly bull-bear score is -1.04 (Dec 2), its third week on the bear side, and it takes four to flip.
+- The market stage is still bull: 15 straight closes under a falling 200-day MA, the rule needs 30 to exit, Dec 18 at the earliest; one of six evidence lights is on (exchange balances). The weekly bull-bear score is -1.60, its third week on the bear side, and it takes four to flip.
 
 ### Dawn–Dusk Index
 
@@ -163,7 +163,7 @@ Page: https://daybreak.aronlab.dev/en/charts/p6v/
 
 ### MVRV ÷ prior-cycle peak
 
-Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,930; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.
+Bullish on distance from the top: market heat is under half of last cycle's peak, with the warning line near $109,205; the top radar and Pi Cycle are cold, and Tidemark scores a bottom zone.
 
 What it shows: What it is: MVRV is price divided by the average cost of all coins (the price when each coin last moved). 1× means holders are break-even on average; the higher it is, the more they are up and the hotter the market. Each cycle's top comes at a lower MVRV, so this chart compares today's MVRV with the last top's peak; a ratio of 1 would be as hot as then. Reading it: the line is that ratio; the red lines at 0.75 and 0.80 are warning lines, shaded above 0.75, and they count only after five straight days above. The red dot is the ratio at the 2025 top. Caveats: the chart starts in 2021 and has seen only two tops, 2021 and 2025; the warning lines were set by looking at them.
 
@@ -1239,7 +1239,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pcr/
 
 ### Fear & Greed Index
 
-Bearish: sentiment sits in extreme fear and worsened over the month; a first drop into extreme fear is rarely the low, with a −6.1% median 30 days later, and it takes a move back above 25 to leave panic.
+Bearish: sentiment sits in extreme fear and worsened over the month; a first drop into extreme fear is rarely the low, with a −4.2% median 30 days later, and it takes a move back above 25 to leave panic.
 
 What it shows: A sentiment score built from volatility, volume, social activity and search trends: 0 is extreme fear, 100 extreme greed. Sentiment is a contrarian reference, not a trading signal: of the 16 past drops to 20 or below, price was higher 30 days later only 7 times, so the first dip into fear is not necessarily the low.
 
@@ -1262,7 +1262,7 @@ Page: https://daybreak.aronlab.dev/en/charts/wiki/
 No condition is close, and this drop pushed every line further away.
 
 - 22 straight closes under the 200-day MA at 71,184, 25.9% below it.
-- MVRV over the prior-cycle peak is 0.402 and the 0.75 line sits at 109,930; the three top indicators read 4.6 / 4.1 / 25.3, all low (CoinMetrics, Dec 2).
+- MVRV over the prior-cycle peak is 0.362 and the 0.75 line sits at 109,205; the three top indicators read 2.9 / 2.8 / 7.7, all low (CoinMetrics, latest day filled from Bitview).
 
 ### Distance to each rule right now
 
