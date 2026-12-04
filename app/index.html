@@ -1363,6 +1363,8 @@ svg.lq { position: absolute; left: 0; display: block; overflow: visible; pointer
   .oc-fx .or-s { height: 44px; }
   .oc-fx .or-v { font-size: 14px; }
 }
+/* ㊶ 畫面外的區塊（.pzd，由 PIO 標）：所有動畫暫停，省下捲動時的樣式重算和重畫 */
+.oc .pzd, .oc .pzd *, .oc .pzd::before, .oc .pzd::after, .oc .pzd *::before, .oc .pzd *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .oc.io .fc.in { animation: none !important; } .oc .ol-c::after { display: none !important; } .oc.io .fc:not(.in) { opacity: 1; } }
 /* ㉟ 介面細節六項（2026-11-18，使用者看了 uberdesigner 介面元件庫的筆記後選的：「先做三個小的」，再加三個）。只借動作，外觀照全站：不發光、不用漸層、用全站的彈簧。減少動態時都直接到結果。
      1 偏向翻牌：卡片的偏向膠囊和前一個資料日不一樣時（build.py 寫進 data/leans.json），卡片進到畫面後膠囊像翻牌一樣從昨天的翻到今天的，
@@ -2845,6 +2847,10 @@ function initOC() {
     new MutationObserver(() => { if (!agQ) agQ = requestAnimationFrame(agSpeed); }).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     el.classList.add('mo'); if (AGV) el.classList.add('agv'); const secs = $('#oc-secs'), bar = $('#oc-bar'), prog = $('#oc-prog'); let scanQ = 0;
     const MIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; MIO.unobserve(t); const run = () => { if (!t.isConnected) return; SEEN.add(seenK(t)); if (t.classList.contains('fs-h')) { t.classList.add('m-in'); agHead(t); } else if (t.classList.contains('frl')) { t.classList.add('in'); agRows(t); } else { agent(t); rollDigits(t.querySelector('.ol-big'), 1000 + (parseFloat(t.style.getPropertyValue('--i')) || 0) * 110); } }, wait = bootEnd - performance.now(); if (wait > 0) setTimeout(run, wait); else run(); }), { rootMargin: '0px 0px -6% 0px' });
+    /* 2026-12-04 使用者：「整個網站感覺還是有點卡」。手機（CPU 降 4 倍）量到捲動時一半的主執行緒時間花在無限循環的裝飾動畫
+       （圖上的光點掃描、脈衝圈、流動虛線、標題反光、訊號點），畫面外的也一直在跑。看不到的區塊加 .pzd，裡面所有動畫暫停，捲回來從原處接著動（㊶） */
+    const PIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pzd', !e.isIntersecting)), { rootMargin: '160px 0px' }) : null;
+    if (PIO) PIO.observe(hd);
     /* 五個 AI，各有分工；顏色是幾乎同一個灰，只差一點色相（⑲ 1） */
     const AG = { lay: ['排版 AI', 'Layout AI', 'var(--ag-lay)', 'var(--agp-lay)'], txt: ['文案 AI', 'Copy AI', 'var(--ag-txt)', 'var(--agp-txt)'], num: ['數據 AI', 'Data AI', 'var(--ag-num)', 'var(--agp-num)'], cht: ['圖表 AI', 'Chart AI', 'var(--ag-cht)', 'var(--agp-cht)'], chk: ['校對 AI', 'Review AI', 'var(--ag-chk)'] };
     const slim = () => innerWidth <= 700;   /* 手機：每張卡只留一個游標（⑲ 4） */
@@ -2925,7 +2931,7 @@ function initOC() {
         setTimeout(() => { if (mpk === tk) { mp.classList.remove('agm'); ts.forEach(x => x.style.removeProperty('--md')); } L.remove(); }, 2900); };
       new MutationObserver(() => { if (!mp.hidden) agMap(); else mpk++; }).observe(mp, { attributes: true, attributeFilter: ['hidden'] }); }
     if ('IntersectionObserver' in window) { const BIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { BIO.disconnect(); boot(); } }, { rootMargin: '0px 0px -30% 0px' }); BIO.observe(hd); }
-    const scan = () => { scanQ = 0; $$('.fs-h:not([data-mo]), .fc:not([data-mo]), .frl:not([data-mo])', secs).forEach(x => { x.dataset.mo = '1'; if (x.classList.contains('fc')) agMark(x); if (SEEN.has(seenK(x))) { x.classList.add(x.classList.contains('fs-h') ? 'm-in' : 'in'); return; } MIO.observe(x); }); agDock(); };   /* 畫過的不再畫（⑱） */
+    const scan = () => { scanQ = 0; $$('.fs-h:not([data-mo]), .fc:not([data-mo]), .frl:not([data-mo])', secs).forEach(x => { x.dataset.mo = '1'; if (PIO) PIO.observe(x); if (x.classList.contains('fc')) agMark(x); if (SEEN.has(seenK(x))) { x.classList.add(x.classList.contains('fs-h') ? 'm-in' : 'in'); return; } MIO.observe(x); }); agDock(); };   /* 畫過的不再畫（⑱） */
     new MutationObserver(() => { if (!scanQ) scanQ = requestAnimationFrame(scan); }).observe(secs, { childList: true, subtree: true }); scan();
     let pq = 0; const progF = () => { pq = 0; const r = el.getBoundingClientRect(); if (prog) prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))).toFixed(4) + ')'; };
     window.addEventListener('scroll', () => { if (!pq) pq = requestAnimationFrame(progF); }, { passive: true }); progF();
