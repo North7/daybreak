@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage still in. Long-term: valuations at bear-bo
 
 BTC close $45,433 (-13.9%)
 
-130 charts. Today: 36 bullish, 54 bearish, 37 neutral, 3 reference charts without a lean.
+130 charts. Today: 35 bullish, 54 bearish, 38 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -251,7 +251,7 @@ Page: https://daybreak.aronlab.dev/en/charts/psx/
 
 ### CVDD: the long-run floor under past bear lows
 
-Bullish: Price is only -8.2% above CVDD, the long-run floor: on this chart that is where past bear bottoms were, though most of the past 4 came closer to the floor.
+Neutral: Price has closed below CVDD, the long-run floor, by 8.2%: in 4 bear lows since 2014 no close went below it, so this is the first time and the chart has no precedent.
 
 What it shows: What it is: CVDD (cumulative value-days destroyed) takes each day's coins moved, times how long they sat, times that day's price, sums it from 2009, then divides by Bitcoin's age in days and a constant of 6 million. The result is a line that almost only rises (+12% over the past year); in the four bear lows since 2014 the closest close was still 4.1%–20.2% above it and it has never closed below, which is why it is used as a long-run floor under bear bottoms. Reading it: the first view shows price (log scale) and CVDD, with a dashed line 25% above it and circles marking the closest day in each past bear and in this cycle, with how far above it was. The second view is price divided by CVDD: 1× is touching the floor. Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only.
 
