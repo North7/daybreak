@@ -57,13 +57,14 @@ def build(L, N, E, dn):
                  + ('Bitview ranked 346 price lines on the 2018, 2022 and 2026 bottoms (27 Nov): the third floor (worst 1%%) came 2nd, with price falling at most 10%% further after touching it. Under the same rules, at the January 2015 bottom price touched it at %s in %s and then fell another %d%%. ' % (usd(t15['v']), t15['d'][:7], t15['miss']) if t15 else '')
                  + 'Few cycles; the floors mark a zone of pain, not a guaranteed bottom. A reading only.')]
         else: aw = None
+        # 2026-12-05 五層全破時「最深一層比收盤低」原本寫成「低 -1.8%」，改成「五層全在收盤上方」
         X['floors']['say'] = _own([
             ('第一層地板', 'First floor', usd(fc[0]), usd(fc[0]), 'warn' if bv_nb or gap < 5 else 'neu',
              ('收盤 %s 已經在第一層下面 %s，連續 %d 天。' % (usd(fpx), _p1(-gap), fl['below_days']) if bv_nb else '收盤 %s，在第一層上方 %s。' % (usd(fpx), _p1(gap))) + '跌到第一層，虧損的幣會佔供給的 %s，是歷史最糟 5%% 的水準；現在是 %s。' % (_p1(fl['thr'][0]), _p1(fl['loss'])),
              ('The close of %s is already %s below the first floor, for %d days running. ' % (usd(fpx), _p1(-gap), fl['below_days']) if bv_nb else 'The close of %s sits %s above the first floor. ' % (usd(fpx), _p1(gap))) + 'At the first floor, %s of supply would be held at a loss, a level seen in only the worst 5%% of history; it is %s now.' % (_p1(fl['thr'][0]), _p1(fl['loss']))),
             ('現在破了幾層', 'Floors broken now', '%d 層' % bv_nb, '%d of 5' % bv_nb, 'warn' if bv_nb >= 2 else 'neu',
-             '五層依序是 %s。' % '、'.join(usd(v) for v in fc) + '最深一層比收盤低 %s，到那裡虧損的幣佔 %s。' % (_p1(-deep), _p1(fl['thr'][4])) + ('常動的幣加重的版本破 %d 層，這群幣 %s 在虧。' % (aw_nb, _p1(aw['loss'])) if aw else ''),
-             'The five floors are %s. ' % ', '.join(usd(v) for v in fc) + 'The deepest sits %s below the close, where %s of supply would be at a loss.' % (_p1(-deep), _p1(fl['thr'][4])) + (' The awake-weighted version has %d broken, with %s of that supply at a loss.' % (aw_nb, _p1(aw['loss'])) if aw else '')),
+             '五層依序是 %s。' % '、'.join(usd(v) for v in fc) + ('最深一層比收盤低 %s，到那裡虧損的幣佔 %s。' % (_p1(-deep), _p1(fl['thr'][4])) if deep < 0 else '五層全在收盤上方，最深一層也比收盤高 %s；它對應的虧損比例是 %s，現在已經超過。' % (_p1(deep), _p1(fl['thr'][4]))) + ('常動的幣加重的版本破 %d 層，這群幣 %s 在虧。' % (aw_nb, _p1(aw['loss'])) if aw else ''),
+             'The five floors are %s. ' % ', '.join(usd(v) for v in fc) + ('The deepest sits %s below the close, where %s of supply would be at a loss.' % (_p1(-deep), _p1(fl['thr'][4])) if deep < 0 else 'All five are above the close; even the deepest sits %s above it, and its loss share of %s has already been passed.' % (_p1(deep), _p1(fl['thr'][4]))) + (' The awake-weighted version has %d broken, with %s of that supply at a loss.' % (aw_nb, _p1(aw['loss'])) if aw else '')),
             ('歷次低點', 'Past lows', '破 %d–%d 層' % (min(q['broke'] for q in fl['lows']), max(q['broke'] for q in fl['lows'])), '%d–%d broken' % (min(q['broke'] for q in fl['lows']), max(q['broke'] for q in fl['lows'])), 'neu',
              '；'.join('%s 的低點 %s，%s' % (_ym(q['d']), usd(q['px']), lowz(q).split(' ', 1)[1]) for q in fl['lows']) + '。',
              '; '.join('the %s low of %s, %s' % (q['d'][:7], usd(q['px']), lowe(q).split(': ', 1)[1]) for q in fl['lows']) + '.')],

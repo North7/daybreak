@@ -115,8 +115,8 @@ def hnupl(L):
     se = 'Long-term holders\' paper profit is %s (NUPL %.2f), %s; %s.' % ('thin' if thin else 'fat' if fat else 'moderate', h['lth'], pe,
          ('but this cycle\'s bottom sat higher than earlier ones, so it need not turn into a loss' if bt['value'] > max(x['value'] for x in pre) else 'short-term holders are ' + ('underwater' if h['sth'] < 0 else 'in profit')) if thin else ('short-term holders are underwater' if h['sth'] < 0 else 'short-term holders are in profit too'))
     return sz, se, [
-        it('老手的帳面獲利', 'Long-term holders', '%.2f' % h['lth'], '%.2f' % h['lth'], 'neu', '幣放超過 150 天沒動的人，落在「%s」區；30 天前還有 %.2f。過去三輪熊底都跌到 −0.3 以下（整體虧損），這一輪最低只到 %s。' % (s[0], h['lth30'], sg(bt['value'], 2)),
-           'Holders whose coins have not moved for 150+ days, now in the %s zone; %.2f thirty days ago. The past three bear bottoms all fell below −0.3 (a loss overall); this cycle\'s low was only %s.' % (s[1].lower(), h['lth30'], sg(bt['value'], 2))),
+        it('老手的帳面獲利', 'Long-term holders', sg(h['lth'], 2), sg(h['lth'], 2), 'neu', '幣放超過 150 天沒動的人，落在「%s」區；30 天前還有 %s。過去三輪熊底都跌到 −0.3 以下（整體虧損），這一輪最低只到 %s。' % (s[0], sg(h['lth30'], 2), sg(bt['value'], 2)),
+           'Holders whose coins have not moved for 150+ days, now in the %s zone; %s thirty days ago. The past three bear bottoms all fell below −0.3 (a loss overall); this cycle\'s low was only %s.' % (s[1].lower(), sg(h['lth30'], 2), sg(bt['value'], 2))),
         it('最近買的人', 'Recent buyers', sg(h['sth'], 2), sg(h['sth'], 2), 'down' if h['sth'] < 0 else 'up', '幣放不到 150 天的人，%s %s 0：%s。30 天前是 %s。' % (md(h['cross']['date']), '升上' if h['cross']['up'] else '跌破', '最近買的人平均買貴了，整體在賠' if h['sth'] < 0 else '最近買的人整體有賺', sg(h['sth30'], 2)),
            'Holders of under 150 days %s 0 on %s: %s. It was %s thirty days ago.' % ('rose above' if h['cross']['up'] else 'fell below', mde(h['cross']['date']), 'recent buyers paid too much on average and are underwater' if h['sth'] < 0 else 'recent buyers are in profit as a group', sg(h['sth30'], 2))),
         it('最近買的人轉賺之後', 'After recent buyers turn profitable', '%d 次裡 %d 次漲' % (r['n'], r['up']), 'Up %d of %d' % (r['up'], r['n']), 'neu',

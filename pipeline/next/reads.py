@@ -12,7 +12,7 @@ HOWX = {}   # 各頁模組補的「怎麼讀」（舊版沒有的卡片）
 def sg(v, d=1):
     s = ('%.' + str(d) + 'f') % abs(v); return ('+' if v > 0 and float(s) else M if v < 0 and float(s) else '') + s
 def pc(v, d=1): return sg(v, d) + '%'
-def pu(v, d=1): return ('%.' + str(d) + 'f%%') % v
+def pu(v, d=1): return (('%.' + str(d) + 'f%%') % v).replace('-', M)   # 2026-12-05 負值原本印成 -11.4%
 def n0(v): return format(int(round(v)), ',')
 def sn0(v): return ('+' if v > 0 else M if v < 0 else '') + n0(abs(v))
 def wan(v, sign=True):

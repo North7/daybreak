@@ -299,7 +299,7 @@ def build(L, N, E, dn, X):
          'Reading it: the line is that ratio; the red lines at 0.75 and 0.80 are warning lines, shaded above 0.75, and they count only after five straight days above. The red dot is the ratio at the 2025 top. '
          'Caveats: the chart starts in 2021 and has seen only two tops, 2021 and 2025; the warning lines were set by looking at them.')
     tr = o['top_radar']; RN = {'lth-mvrv-zscore': ('長期持有者的獲利熱度（MVRV Z）', 'Long-term holder profit heat (MVRV Z)', 'n3'), 'supply-in-profit-pct': ('在賺錢的幣佔比', 'Share of coins in profit', 'p1'), 'lth-net-position-change-30d-btc': ('長期持有者 30 天淨增減', 'Long-term holders\' 30-day net change', 'btc')}
-    fx = lambda f, v: ('%.2f' % v) if f == 'n3' else ('%.1f%%' % v) if f == 'p1' else (('%+.1f 萬顆' % (v / 1e4)).replace('-', '−'))
+    fx = lambda f, v: ('%.2f' % v).replace('-', '−') if f == 'n3' else ('%.1f%%' % v) if f == 'p1' else (('%+.1f 萬顆' % (v / 1e4)).replace('-', '−'))
     fxe = lambda f, v: fx(f, v) if f != 'btc' else '%s%sK BTC' % ('+' if v > 0 else '−' if v < 0 else '', format(int(round(abs(v) / 1e3)), ','))   # 英文的顆數（舊版把「15.2 萬顆」換成「15.20K」是錯的，應該是 152K）
     def rtone(k2, x):
         v = x['value']
@@ -328,7 +328,9 @@ def build(L, N, E, dn, X):
         return ('2022 年 11 月以來有 %d%% 的日子比現在高' % round(100 - q), 'higher on %d%% of days since November 2022' % round(100 - q))
     def rdz(k2, x):
         v, ex = x['value'], x['extreme_near_2025_top']; pz, pe = rpc(x)
-        if k2 == 'lth-mvrv-zscore': return ('長期持有者現在的帳面獲利，和歷史平常比只高出 %.2f 個標準差，%s；2025 年頂部附近是 %.2f。' % (v, pz, ex), 'Long-term holders\' paper profit is only %.2f standard deviations above normal, %s; near the 2025 top it was %.2f.' % (v, pe, ex))
+        if k2 == 'lth-mvrv-zscore':   # 2026-12-05 負值原本寫成「只高出 -0.08 個標準差」
+            if v < 0: return ('長期持有者現在的帳面獲利，比歷史平常還低 %.2f 個標準差，%s；2025 年頂部附近是 %.2f。' % (-v, pz, ex), 'Long-term holders\' paper profit is %.2f standard deviations below normal, %s; near the 2025 top it was %.2f.' % (-v, pe, ex))
+            return ('長期持有者現在的帳面獲利，和歷史平常比只高出 %.2f 個標準差，%s；2025 年頂部附近是 %.2f。' % (v, pz, ex), 'Long-term holders\' paper profit is only %.2f standard deviations above normal, %s; near the 2025 top it was %.2f.' % (v, pe, ex))
         if k2 == 'supply-in-profit-pct': return ('現在 %s 的幣價格高於它最後一次移動時的價格，%s；2025 年頂部附近是 %s，幾乎全部在賺錢。' % (fx('p1', v), pz, fx('p1', ex)), '%s of coins are worth more than when they last moved, %s; near the 2025 top it was %s, nearly all of them.' % (fx('p1', v), pe, fx('p1', ex)))
         r = round(v / ex * 100) if ex else 0
         if v < 0: return ('長期持有者 30 天內淨減少 %s（賣出或轉手），約是 2025 年頂部附近那次（%s）的 %d%%。' % (fx('btc', -v).lstrip('+'), fx('btc', -ex).lstrip('+'), r), 'Long-term holders shed a net %s in 30 days (sold or moved), about %d%% of the %s near the 2025 top.' % (fxe('btc', -v).lstrip('+'), r, fxe('btc', -ex).lstrip('+')))
