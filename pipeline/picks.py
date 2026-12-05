@@ -472,7 +472,7 @@ def card(L, notes, sp, title, lang, Fn, out, tag=None):
     fy = H - 88; d.line([M, fy - 44, W - M, fy - 44], fill=LINE, width=2)
     d.arc([M, fy - 28, M + 56, fy + 28], 180, 360, fill=RED, width=8); d.line([M - 8, fy, M + 64, fy], fill=INK, width=8)
     d.text((M + 88, fy), 'DAYBREAK', font=Fn['cjk'](40, 900) if lang == 'zh' else Fn['mono'](40, 800), fill=INK, anchor='lm')
-    d.text((W - M, fy), 'X @songpu717', font=Fn['mono'](38), fill=INK3, anchor='rm')
+    d.text((W - M, fy), 'X @aronlabX', font=Fn['mono'](38), fill=INK3, anchor='rm')
     img.resize((W // K, H // K), Image.LANCZOS).save(out, optimize=True)
     print('wrote', os.path.relpath(out, ROOT), 'title lines', len(lines), 'size', size)
 

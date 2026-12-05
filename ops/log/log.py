@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'ops'))
 import opsprivate   # noqa: E402
 DIR = opsprivate.path('log')   # 2026-11-08 起紀錄檔在私人倉庫 daybreak-ops-private/ops/log/（README 也在那裡）
-HANDLE = 'songpu717'
+HANDLE = 'aronlabX'
 GOAL = 500                                   # 原創內容獎勵（2026-09-07 起取代創作者分潤）要的藍勾追蹤數
 GOAL_IMP = 500_000                           # 原創內容獎勵要的近 90 天藍勾首頁曝光（回覆不算）
 TPE = timezone(timedelta(hours=8))

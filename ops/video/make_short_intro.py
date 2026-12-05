@@ -119,7 +119,7 @@ def s_outro(img, d, t):
     a = ph(t, 0.8)
     d.rounded_rectangle([M + 70, 1120, W - M - 70, 1224], 20, fill=mix(RED, a))
     text(d, (cx, 1190), 'daybreak.aronlab.dev', mono(48, 700), '#FFFFFF', a, anchor='ms', bg=RED)
-    text(d, (cx, 1300), 'X @songpu717', mono(38, 600), INK2, ph(t, 1.0), anchor='ms')
+    text(d, (cx, 1300), 'X @aronlabX', mono(38, 600), INK2, ph(t, 1.0), anchor='ms')
     text(d, (cx, 1380), '資料整理，非投資建議', cjk(30, 500), INK3, ph(t, 1.2), anchor='ms')
 
 SCENES = [(s_hook, 6), (s_pages, 12), (s_charts, 20), (s_facts, 7), (s_outro, 9)]   # 拍數

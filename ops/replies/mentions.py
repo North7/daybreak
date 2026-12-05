@@ -2,7 +2,7 @@
 """找出別人回我們、我們還沒接的留言（2026-11-08 建立，給排程任務自動接話用）。
 
 做法（都讀 api.fxtwitter.com，不需登入）：
-1. /2/profile/songpu717/statuses?with_replies=true：我們最近的原創和回覆（翻頁到 --since-hours 之前）。
+1. /2/profile/aronlabX/statuses?with_replies=true：我們最近的原創和回覆（翻頁到 --since-hours 之前）。
 2. 每一則 /2/conversation/<id>：底下別人的直接回覆。
 3. 已經接過的不列：我們有一則回覆的對象就是那則留言、或 data/replies.json 裡已經有那則留言的 id。
 4. 算「第幾輪」：從我們那則往上追，同一串裡我們已經回過幾次（同串最多兩輪，見 README「X 演算法的限制」）。
@@ -17,7 +17,7 @@
 只讀不寫；寫回覆照 README「接續對話」。"""
 import argparse, json, os, sys, time, urllib.parse, urllib.request
 
-HANDLE = 'songpu717'
+HANDLE = 'aronlabX'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UA = {'User-Agent': 'daybreak-ops/1.0'}
 _cache = {}
