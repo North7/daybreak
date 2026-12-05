@@ -8,7 +8,7 @@ Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Tradi
 
 ## Latest reading
 
-The average holder is underwater, yet leverage is still full: open interest held after $1.39B of long liquidations. This flush is not done. — Short-term bearish: selling spread from perps to spot, with spot takers net selling 6,181 BTC in a day and ETFs losing $720M on Thursday. Long-term bullish: the close is 12.9% below realized price, a valuation the last three cycles reached only in the final leg of a bear market. Turning point: a close back above the long-term holder cost at $47,822 would mark a halt; below, the thickest supply sits at $38,000-40,000.
+Cheap, but not flushed: after $1.39B of long liquidations, open interest is down only about 2%, and sellers are not spent. — Short-term bearish: selling has spread from perps to spot, with spot takers net selling 6,181 BTC in a day and the ETFs losing $720M on Thursday. Long-term bullish: MVRV is down to 0.87, a valuation the last three cycles reached only in the final stretch of a bear market. Turning point: a close back above the realized price at $52,180 would make this a leverage-driven wick; below, the thickest supply sits at $38,000–40,000.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)

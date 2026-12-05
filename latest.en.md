@@ -6,11 +6,11 @@ Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-
 
 ## Headline
 
-**The average holder is underwater, yet leverage is still full: open interest held after $1.39B of long liquidations. This flush is not done.**
+**Cheap, but not flushed: after $1.39B of long liquidations, open interest is down only about 2%, and sellers are not spent.**
 
-Short-term bearish: selling spread from perps to spot, with spot takers net selling 6,181 BTC in a day and ETFs losing $720M on Thursday. Long-term bullish: the close is 12.9% below realized price, a valuation the last three cycles reached only in the final leg of a bear market. Turning point: a close back above the long-term holder cost at $47,822 would mark a halt; below, the thickest supply sits at $38,000-40,000.
+Short-term bearish: selling has spread from perps to spot, with spot takers net selling 6,181 BTC in a day and the ETFs losing $720M on Thursday. Long-term bullish: MVRV is down to 0.87, a valuation the last three cycles reached only in the final stretch of a bear market. Turning point: a close back above the realized price at $52,180 would make this a leverage-driven wick; below, the thickest supply sits at $38,000–40,000.
 
-Overall: Short-term bearish: selling has spread to spot; long-term now in the underwater zone seen only near bear lows
+Overall: Short-term bearish: leverage still in. Long-term: valuations at bear-bottom levels
 
 BTC close $45,433 (-13.9%)
 
@@ -18,12 +18,12 @@ BTC close $45,433 (-13.9%)
 
 ## Cycle: Where we are in the cycle
 
-Every valuation input has dropped into the lowest slice of the past four years, readings seen only around past bear lows; on the trend side, the weekly bull-bear score flips bearish with one more week.
+Valuation has reached the level of past bear bottoms while trend is still rolling over; in past cycles the two took months to line up.
 
-- How this ties to the first finding: MVRV is 0.871, the first day below 1 this cycle; the last three cycles spent 140-304 days below 1 and bottomed at 0.56-0.75 (CoinMetrics, three cycles only).
-- Day 424 after the top, 63.6% off the high; the last three cycles were down 75% to 82% on the same day, so this one has fallen less yet reached the same valuation tier.
-- The close is 24.7% below Bitview's estimated production cost, past the -23.6% of late 2018 and the deepest since 2012; the Puell Multiple is 0.55, a 180-day low.
-- The market stage is still Bull, with 16 straight closes under a falling 200-day MA and Dec 18 the earliest exit; only one of six supporting lights is on (exchange balances). The weekly bull-bear score is -2.02, its third week on the bear side.
+- Link to the first finding: MVRV at 0.871, below 1 for the first time this cycle; the last three cycles stayed below 1 for another 140–304 days (CoinMetrics).
+- The close is 24.7% below Bitview's production cost estimate, deeper than the −23.6% of late 2018; the Puell Multiple at 0.55 is a six-month low.
+- Price is −63.6% from the top, while the last three cycles were below −75% on the same day after their tops; a shallower fall with the same valuation means heavy trading near the highs lifted the network's cost basis.
+- The market stage still reads bull: day 16 of closes under a falling 200-day MA, bear on Dec 18 at the earliest; the weekly regime score is bearish for a third week and only the exchange-balance light is on.
 
 ### Dawn–Dusk Index
 
@@ -357,12 +357,12 @@ Page: https://daybreak.aronlab.dev/en/charts/mon/
 
 ## Levels: Which cost bases and levels price is standing on
 
-There is almost no supply within 5% of the close, the emptiest zone since 2018; price moves fast through a zone like this, in either direction.
+Price has dropped into a range almost nobody bought in: the supply within 5% of price is the thinnest since 2018, so where it stops depends on layers further away.
 
-- Coins last moved within 5% of spot are just 1.26% of supply, the 0.2nd percentile since 2018; the thickest bucket below is 38,000-40,000 with 305K BTC (Bitview).
-- 785K BTC changed price level in 7 days and 589K of them moved at a loss; 48,000 and 51,000-52,000 each took in over 100K BTC, all now underwater (an on-chain move is not always a trade).
-- Resting orders are tight: $162M of asks at 45,000 and $103M of bids at 44,000, both on Hyperliquid perps; spot books show $110M of bids against $40M of asks.
-- The Sell Pressure Index has been maxed for 25 days; this bottom setup is down 38.4% since Nov 10, and only two of 20 prior cases (Aug 2014, May 2022) drew down further along the way.
+- Coins last moved within ±5% of the close are only 1.26% of supply, the 0.2nd percentile since 2018; the thickest layer below is $38,000–40,000, about 305k BTC (Bitview).
+- 785k BTC changed price level this week and 589k of them moved at a loss; the 100k-plus that just landed at $48,000 and $51,000–52,000 are all underwater now (a move is not always a trade).
+- The Sell Pressure Index has been maxed out for 25 days; price is down another 38.4% since the bottom combination formed on Nov 10, and only 2 of 20 precedents (Aug 2014, May 2022) fell further along the way.
+- Orders sit close: $162M of asks at $45,000 above and $103M of bids at $44,000 below, both on Hyperliquid perps.
 
 ### Cost bases and moving averages
 
@@ -546,12 +546,12 @@ Page: https://daybreak.aronlab.dev/en/charts/k20/
 
 ## Selling: Has the selling been worked through
 
-Loss-taking ran into a second day, and this time long-term holders as a group are underwater too; part of the old-coin movement is owners shifting to new addresses for safety, which inflates the figures.
+Selling at a loss is still getting heavier, but the dollar loss was smaller than the day before, the first sign the selling is wearing out; old wallets moving to new addresses inflate the old-coin numbers.
 
-- Short-term holders realized 31.9K BTC of losses in a day, another 1-year high, with STH-SOPR at 0.9435 (CheckOnChain); network-wide realized loss was $5.66B, less than Thursday's $7.96B (Bitview).
-- Long-term holder NUPL is -0.052, negative for the first day; their 7-day realized loss is $7.55B, or 0.825% of market cap, close to the 0.863% at the 2015 bear low (Bitview).
-- Coins older than 5 years realized $471M of profit on the day against a 1-year median of $43.4M (Bitview); media reports say 58 addresses from 2009 moved at least 2,900 BTC to new-format addresses in just over a day, and that part is relocation.
-- Hashrate fell 5.4% in 7 days and the next difficulty change is estimated at -6.59% (Dec 12); breakeven for a 17 J/TH rig at $0.05 power is 43,188, a level the intraday low already touched (mempool.space).
+- Short-term holders realized a loss of 31.9k BTC in a day, a one-year high, with STH-SOPR at 0.9435 (CheckOnChain); the network-wide realized loss was $5.66B, against $7.96B on Thursday (Bitview).
+- Long-term holder NUPL turned negative for the first time (−0.052); their 7-day realized loss is 0.825% of market cap, close to the 0.863% of the 2015 bear bottom (Bitview).
+- Coins older than 5 years realized $471M of profit in a day, over ten times the one-year median; media reports say 2009-era addresses moved at least 2,900 BTC to new-format addresses in a day, and that part is relocation (Bitview).
+- Miners are getting squeezed: hashrate −5.4% in 7 days, the Dec 12 difficulty change estimated at −6.59%; breakeven for a 17 J/TH machine at $0.05 power is $43,188, and the intraday low touched it (mempool.space).
 
 ### Pullback pressure checklist
 
@@ -763,12 +763,12 @@ Page: https://daybreak.aronlab.dev/en/charts/pcost/
 
 ## Demand: Who is buying and where the money comes from
 
-The institutional side answered last night: ETFs saw heavy redemptions on the day of the break, and this outflow stretch is now the deepest since launch. Asian retail is chasing instead, with the Korea premium at its high for the year.
+US money is leaving and Asian retail is chasing; the leaving side is far larger.
 
-- ETFs lost a net $720.1M on Dec 3 (CoinMarketCap; Farside has $715.6M); the 20-trading-day total is -$5.94B, past the -$5.64B trough of the June stretch.
-- The close is 42.4% below the estimated average cost of ETF holders, underwater for 20 straight days through Dec 3 (an estimate, excludes GBTC).
-- Exchange balances rose 1.83% in 7 days, with a net 20.3K BTC flowing in on Dec 3 alone (CoinMetrics, Dec 3): coins are heading to exchanges.
-- Stablecoins total $279.5B, down $13.1B in 30 days (DefiLlama, Dec 3); USDT's 7-day average discount is 0.121%. Polymarket has a December hike at 98.1%, unmoved by the surprise drop in payrolls.
+- The ETFs saw $720.1M of net outflows on Dec 3 (CoinMarketCap); the 20-trading-day total of −$5.94B is deeper than June's −$5.64B, the deepest since launch.
+- The close is 42.4% below the estimated ETF holder cost, underwater for 20 days (estimate, excludes GBTC).
+- The Korea premium hit 4.87%, the year's high, and the Asian OTC USDT premium is 1.58%: the only visible buying comes from Asian retail.
+- Dollars on the sidelines are shrinking: stablecoins at $279.5B, down $13.1B in 30 days (DefiLlama, Dec 3); exchange balances up 1.83% in 7 days (CoinMetrics, Dec 3).
 
 ### Spot ETF daily net flow
 
@@ -1142,12 +1142,12 @@ Page: https://daybreak.aronlab.dev/en/charts/macro/
 
 ## Leverage: How crowded leverage and sentiment are
 
-Option insurance nearly doubled again in a day, costing more than in the week FTX collapsed; near-dated futures trade below spot, a spread you only get when hedgers rush to short.
+Almost every long that was flushed has been replaced; on the other side hedgers are scrambling for protection, with option premiums at a record and front-month futures below spot.
 
-- How this ties to the second finding: estimated long liquidation bands within 5% below the close hold only 520 BTC, so the old longs are gone; open interest is still 375K BTC, refilled by new positions (Coinalyze; bands are estimates).
-- DVOL went from 74.1 to 132.2 with an intraday 139.3, above the 122.0 of the FTX episode in Nov 2022; 7-day implied vol is 141.9% against 94.7% at 90 days (Deribit).
-- The median annualized futures basis is 0.09% and the Dec 18 contract sits at -11.4%; Deribit's perp funding is -42.95%, while the five-venue weighted rate is still +3.61% because Binance and Bybit remain positive.
-- The 25-delta risk reversal is -27.96; the largest Dec 25 puts are 8,240 BTC at 50,000 and 7,564 BTC at 45,000, where dealer negative gamma also sits, with positive gamma only at 40,000 (Deribit; gamma is an estimate).
+- Link to the second finding: open interest is flat on paper at 375k BTC, but 16.9% of it is coin-margined and converts to more coins as price falls; without that effect it is down about 2% (Coinalyze; the adjustment is our estimate).
+- DVOL jumped from 74.1 to 132.2 in a day, 139.3 intraday, above the 122.0 of the FTX collapse in Nov 2022, with an IV Rank of 100 (Deribit).
+- Front-month futures are cheap: the Dec 18 contract has an annualized basis of −11.4% and Deribit perp funding is −42.95%, yet Binance and Bybit are still at +7.6%, so the retail side has not left.
+- The largest Dec 25 puts are at $50,000 (8,240 BTC) and $45,000 (7,564 BTC); estimated dealer positive gamma only appears at $40,000 (Deribit; gamma is estimated).
 
 ### Funding rate history
 
@@ -1305,10 +1305,10 @@ Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
 ## Exit: So what do I do
 
-Every line moved further away and no condition is close.
+All three framework lines moved further away; no condition is close today.
 
-- 23 straight closes under the 200-day MA at 71,026, 36.0% below it.
-- MVRV over the prior-cycle peak is 0.314 and the 0.75 line sits at 108,641; the three top indicators read 1.0 / 2.3 / 1.0, all in the lowest slice (CoinMetrics).
+- 200-day MA at $71,026; the close is 36.0% below, 23 days in a row.
+- MVRV ÷ prior-cycle peak at 0.314, with the 0.75 line at $108,641; the top-three indicators read 1.0 / 2.3 / 1.0, all in the lowest band (CoinMetrics).
 
 ### Distance to each rule right now
 
