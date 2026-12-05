@@ -179,9 +179,9 @@ def check_longposts():
                 n = len(full)
                 lim = it.get('max_len') or 1000   # 2026-11-27 使用者：上下篇「字數可以放寬」；只在使用者點頭的那篇加 max_len
                 if n > lim: err.append(f'{tag} 全文 {n} 字（含標題、空白、hashtag，和小幫手顯示的一樣），超過 {lim} 字。先刪重複的數字、講第二遍的話和圖上看得到的細節')
-                # 2026-12-05 使用者：「長文裡提到之前自己寫的內容，最好都附帶引用link」→ 在「純看數據，不是買賣建議。」和 hashtag 之間加「日期＋哪篇：https://x.com/songpu717/status/…」，max_len 放寬到含連結的長度（正文本身還是 1000 內）
+                # 2026-12-05 使用者：「長文裡提到之前自己寫的內容，最好都附帶引用link」→ 在「純看數據，不是買賣建議。」和 hashtag 之間加「日期＋哪篇：https://x.com/aronlabX/status/…」，max_len 放寬到含連結的長度（正文本身還是 1000 內）
                 SELF = re.search(r'\d{1,2}/\d{1,2}\s*(?:我(?:也)?寫|我列|那篇)|我(?:之前|上次|前幾天|昨天|今早)?寫過|那天我列|今早那篇|上一篇', t)
-                if SELF and 'x.com/songpu717/status/' not in t: notes.append(f'{tag} 提到之前自己寫的（「{SELF.group(0)}」）卻沒附連結：在「不是買賣建議」和 hashtag 之間加一行「日期＋哪篇：https://x.com/songpu717/status/…」（2026-12-05 使用者）')
+                if SELF and not re.search(r'x\.com/(?:aronlabX|songpu717)/status/', t, re.I): notes.append(f'{tag} 提到之前自己寫的（「{SELF.group(0)}」）卻沒附連結：在「不是買賣建議」和 hashtag 之間加一行「日期＋哪篇：https://x.com/aronlabX/status/…」（2026-12-05 使用者）')
                 for w in STOCK.findall(tt + '\n' + t): err.append(f'{tag} 套話「{w}」：最近每篇都出現，使用者 2026-11-18：「每篇文章都一個結構。太假了」。整句拿掉或換成這篇才有的說法，不要換一個同義的套話')
             if lang == 'zh' and set(t) & SIMP: err.append(f'{tag} 有簡體字：{"".join(sorted(set(t) & SIMP))}')
             if lang == 'zh' and not it.get('posted') and EN_NAME.search(t): err.append(f'{tag} 有英文常用名的詞要用英文：' + '、'.join(sorted(set(EN_NAME.findall(t)))) + '（voice.md 用詞，2026-11-09）')

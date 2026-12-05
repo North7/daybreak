@@ -3,7 +3,7 @@
    回覆：data/replies.json；原文點開時才即時讀 api.fxtwitter.com。
    卡片：標頭（時間／類型／標題／狀態）→ 點開：說明 → 中文／English 或 回覆／引用 切換 → 文字＋字數 → 配圖 → 動作（主要「發到 X」，其次複製文字、存圖）→ 標記已發。
    已發／已回：手動標記記在這台裝置（localStorage daybreak.done.v2：{鍵: 台北日期}；讀得到舊的 daybreak.longdone、daybreak-replied-<日期>）；
-   2026-11-09 起另外直接讀 X 上 @songpu717 最近 36 小時的貼文（fxtwitter），對得上的卡片自動算已發／已回，電腦和手機都一樣、不用重標；
+   2026-11-09 起另外直接讀 X 上 @aronlabX（2026-12-05 前是 @songpu717）最近 36 小時的貼文（fxtwitter），對得上的卡片自動算已發／已回，電腦和手機都一樣、不用重標；
    讀到的存在這台裝置（daybreak.onx.v1），打開先用存的，背景只補讀上次之後的。
    標記完成後自動收起、打開下一則。資料格式沒變，排程任務不用改。 */
 (function () {
@@ -419,7 +419,7 @@
   function nudge(card) { var d = card && card.querySelector('.done-btn'); if (d && !d.classList.contains('on')) { d.classList.remove('nudge'); void d.offsetWidth; d.classList.add('nudge'); } }
 
   // ---------- X 上已發（每台裝置都一樣） ----------
-  // 讀 @songpu717 最近 36 小時的貼文和回覆：回覆對「回的是哪一則」（引用對「引用了哪一則」），發文對開頭 30 字。
+  // 讀 @aronlabX 最近 36 小時的貼文和回覆：回覆對「回的是哪一則」（引用對「引用了哪一則」），發文對開頭 30 字。
   // fxtwitter 每頁不照時間排（見 ops/replies/mentions.py），連續兩頁都比 36 小時舊才停，最多 10 頁。
   // 2026-11-09 使用者：每次打開都要等它讀完才收起已發的。讀到的結果存在這台裝置（daybreak.onx.v1：{at, rep, quo, txt}，48 小時內的），
   // 打開頁面先用存的對一次、馬上收起來；背景只往回讀到上次同步前 2 小時，有新的再併進去、重畫。
@@ -454,12 +454,12 @@
     var now = Date.now(), t0 = now - 36 * 3600e3, tStop = XC.at ? Math.max(t0, XC.at - 2 * 3600e3) : t0;
     var rep = {}, quo = {}, txt = [], seen = {}, old = 0, n = 0;
     function page(cur) {
-      var u = 'https://api.fxtwitter.com/2/profile/songpu717/statuses?with_replies=true' + (cur ? '&cursor=' + encodeURIComponent(cur) : '');
+      var u = 'https://api.fxtwitter.com/2/profile/aronlabX/statuses?with_replies=true' + (cur ? '&cursor=' + encodeURIComponent(cur) : '');
       function get(tries) {   // fxtwitter 偶爾回 404，隔一下再試，最多 3 次
         return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).catch(function (e) { if (tries <= 1) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return get(tries - 1); }); });
       }
       return get(3).then(function (d) {
-        var res = (d.results || []).filter(function (t) { return t.author && String(t.author.screen_name).toLowerCase() === 'songpu717'; }), newest = 0;
+        var res = (d.results || []).filter(function (t) { return t.author && String(t.author.screen_name).toLowerCase() === 'aronlabx'; }), newest = 0;
         res.forEach(function (t) {
           var ts = (t.created_timestamp || 0) * 1000; newest = Math.max(newest, ts);
           if (ts < t0 || seen[t.id]) return; seen[t.id] = 1;

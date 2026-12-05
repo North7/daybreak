@@ -381,7 +381,7 @@ def s_outro(d, t, img):
     a = ph(t, 0.9)
     d.rounded_rectangle([M + 80, 1064, W - M - 80, 1164], 18, fill=mix(RED, a))
     runs(d, W / 2, 1130, [('daybreak.aronlab.dev', mono(46, 700), '#FFFFFF')], a, bg=RED, anchor='ms')
-    runs(d, W / 2, 1230, [('X @songpu717', mono(38, 600), INK2)], ph(t, 1.1), anchor='ms')
+    runs(d, W / 2, 1230, [('X @aronlabX', mono(38, 600), INK2)], ph(t, 1.1), anchor='ms')
     runs(d, W / 2, 1300, [(f'Bitview、alternative.me 每日資料，到 {V["last"][5:7].lstrip("0")}/{V["last"][8:]}', cjk(26, 500), INK3)], ph(t, 1.3), anchor='ms')
 
 

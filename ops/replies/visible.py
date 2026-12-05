@@ -6,7 +6,7 @@
 接話不會被查（對方 @ 了我們，或對方是在回我們），主動回大帳號、Grok 名單、固定名單的才會。
 
 做法：fxtwitter 用沒登入的訪客身分讀，看到的就是非粉絲看到的。
-1. /2/profile/songpu717/statuses?with_replies=true：我們最近的回覆（fxtwitter 只回最新約 20 則，所以每輪自動任務都跑）。
+1. /2/profile/aronlabX/statuses?with_replies=true：我們最近的回覆（fxtwitter 只回最新約 20 則，所以每輪自動任務都跑）。
 2. 每一則打開上一層那串 /2/conversation/<上一則>，翻幾頁，找我們那則在不在。
 3. 不在的列出來。主動回覆（不是接話）不在，最可能是被標了。
 
@@ -22,7 +22,7 @@
 import argparse, json, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-HANDLE = 'songpu717'
+HANDLE = 'aronlabX'   # 2026-12-05 使用者把帳號從 @songpu717 改成 @aronlabX（舊網址 x.com/songpu717/status/… 靠 ID 照樣打得開）
 UA = {'User-Agent': 'daybreak-ops/1.0'}
 
 
@@ -67,7 +67,7 @@ def check(me, pages):
 def invited(me, parent):
     """接話：上一則 @ 了我們，或上一則是在回我們。X 的 spam 標籤會跳過這種。"""
     if not parent: return False
-    if re.search(rf'@{HANDLE}\b', parent.get('text') or '', re.I): return True
+    if re.search(rf'@(?:{HANDLE}|songpu717)\b', parent.get('text') or '', re.I): return True   # 改名前的留言還寫著舊帳號
     return parent_author(parent).lower() == HANDLE.lower()
 
 
