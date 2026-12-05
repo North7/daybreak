@@ -1471,10 +1471,10 @@ except Exception as e: errors.append(f'ssr_osc {e}')
 #   2026-11-12 起扣掉 USDT 對美元的折溢價（cb_premium.py）：USDT-USD 也從 Coinbase 抓，取不到就退回沒扣的算法
 try:
     # 2026-11-05 使用者說「沒說服力」：歷史由 300 天延長到約 4 年（Coinbase 每次最多 300 根，分 5 次；Binance 每次 1,000 根，分 2 次），列裡多帶 Coinbase 收盤給價格上格
-    _e9 = dt.datetime.combine(dt.date.fromisoformat(LAST) + dt.timedelta(days=1), dt.time(), dt.timezone.utc); cb_, bn_, us_ = {}, {}, {}
+    _e9 = dt.datetime.combine(dt.date.fromisoformat(LAST) + dt.timedelta(days=1), dt.time(), dt.timezone.utc); cb_, bn_, us_, cbo_ = {}, {}, {}, {}
     for k_ in range(5):
         e_ = _e9 - dt.timedelta(days=300 * k_); s_ = e_ - dt.timedelta(days=300)
-        for x in get(f'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start={s_.isoformat()}&end={e_.isoformat()}'): cb_[ymd(int(x[0]))] = float(x[4])
+        for x in get(f'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start={s_.isoformat()}&end={e_.isoformat()}'): cb_[ymd(int(x[0]))] = float(x[4]); cbo_[ymd(int(x[0]))] = float(x[3])
         __import__("time").sleep(0.3)
     et_ = int(_e9.timestamp() * 1000)
     for k_ in range(2):
@@ -1488,7 +1488,7 @@ try:
             __import__("time").sleep(0.3)
     except Exception as e: errors.append(f'cb_premium usdt-usd {e}'); us_ = {}
     import cb_premium as _cbp
-    R['cb_premium'] = _cbp.build(cb_, bn_, us_, LAST)
+    R['cb_premium'] = _cbp.build(cb_, bn_, us_, LAST, cbo_)   # cbo_＝Coinbase 開盤，用來修壞掉的收盤（2026-12-05，見 cb_premium.fix_close）
 except Exception as e: errors.append(f'cb_premium {e}')
 # G9c. 2026-11-03 使用者要求（CryptoPainter 的「期現差價加權 USDT 溢價率」，權重不公開，改做三地分開看）：三地溢價的另外兩條（美國＝上面的 Coinbase 溢價）。
 #   亞洲：OKX 場外 USDT/CNY 報價，買賣兩邊各取最前面 5 筆平均、取中間 ÷ OKX 的美元兌人民幣匯率 − 1。只有當下快照，歷史由 build.py 寫進 data/history/index.json 每日累積。

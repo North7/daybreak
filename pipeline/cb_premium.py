@@ -87,9 +87,30 @@ def usdt_stats(rows):
                 mon=dict(ym=cur, avg=round(sum(mon[cur]) / len(mon[cur]), 5), n=len(mon[cur]), rank=rank, months=len(avg), low=dict(ym=oth[0][1], avg=round(oth[0][0], 5)) if oth else None))
 
 
-def build(cb, bn, usdt, last):
-    """cb／bn／usdt＝{日期: 收盤}（Coinbase BTC-USD、Binance BTC-USDT、Coinbase USDT-USD）；last＝資料日。回傳 flows.cb_premium。"""
+GAP, CAP = 0.05, 1.0
+
+
+def fix_close(cb, cbo):
+    """Coinbase 日 K 偶爾收盤是壞的（2026-12-05 長文 session 轉告：11/13 那根收盤 64,113＝當天最低，隔天開盤卻是 68,237，
+    溢價算成 −6.05%，把 30 日平均拉到 2022 年以來最低；8/07、9/02 也差 0.14%、0.24%）。
+    同一個交易所，D 日收盤應該等於 D+1 開盤；差超過 GAP% 的，收盤改用隔天開盤。回傳（修好的收盤, 改過的日期清單）。"""
+    if not cbo: return cb, []
+    D = sorted(cb); out = dict(cb); fixed = []
+    for a, b in zip(D, D[1:]):
+        o = cbo.get(b)
+        if o and cb[a] and abs(o / cb[a] - 1) * 100 > GAP: out[a] = o; fixed.append(dict(d=a, was=round(cb[a], 2), now=round(o, 2)))
+    return out, fixed
+
+
+def build(cb, bn, usdt, last, cbo=None):
+    """cb／bn／usdt＝{日期: 收盤}（Coinbase BTC-USD、Binance BTC-USDT、Coinbase USDT-USD）；last＝資料日；cbo＝Coinbase 開盤（修壞掉的收盤用）。回傳 flows.cb_premium。
+    扣掉後單日 |溢價| 超過 CAP% 的當成壞資料丟掉（修完收盤之後的保險；近四年真的最大是 2023-03 的 0.23%），記在 drop。"""
+    cb, fixed = fix_close(cb, cbo)
     days = sorted(d for d in set(cb) & set(bn) if d <= last)
+    drop = []
+    for d in list(days):
+        u = usdt.get(d) or 1
+        if abs((cb[d] / (bn[d] * u) - 1) * 100) > CAP: drop.append(dict(d=d, v=round((cb[d] / (bn[d] * u) - 1) * 100, 3))); days.remove(d)
     adj = len([d for d in days if usdt.get(d)]) >= len(days) * 0.9 and bool(days) and bool(usdt.get(days[-1]))
     if adj: days = [d for d in days if usdt.get(d)]
     raw = [(cb[d] / bn[d] - 1) * 100 for d in days]
@@ -98,7 +119,7 @@ def build(cb, bn, usdt, last):
     out = dict(date=days[-1], pct=round(val[-1], 4), avg7=round(a7[-1], 4), avg30=round(a30[-1], 4),
                pct_own=_pctl(val, val[-1]), avg7_pct_own=_pctl(a7, a7[-1]), avg30_pct_own=_pctl(a30, a30[-1]), n=len(val), since=days[0], adj=adj,
                rows=[[dn(d), round(val[i], 4), round(cb[d]), round(raw[i], 3), round(usdt[d], 5) if adj else None] for i, d in enumerate(days)],
-               raw=dict(pct=round(raw[-1], 3), avg7=round(r7[-1], 3), avg30=round(r30[-1], 3)))
+               raw=dict(pct=round(raw[-1], 3), avg7=round(r7[-1], 3), avg30=round(r30[-1], 3)), fixed=fixed, drop=drop)
     if adj:
         ud = [(usdt[d] - 1) * 100 for d in days]; u7, u30 = _ma(ud, 7), _ma(ud, 30)
         out.update(deep=round(_q(a7, .05), 4), rearm=0.0, band=[round(_q(a7, .10), 4), round(_q(a7, .90), 4)],
