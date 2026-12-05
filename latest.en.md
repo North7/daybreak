@@ -14,7 +14,7 @@ Overall: Short-term bearish: leverage still in. Long-term: valuations at bear-bo
 
 BTC close $45,433 (-13.9%)
 
-130 charts. Today: 35 bullish, 54 bearish, 38 neutral, 3 reference charts without a lean.
+130 charts. Today: 35 bullish, 55 bearish, 37 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -486,31 +486,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$9M: −$14M above price and +$5M below.
+Neutral: Total gamma within 45 days is −$10M: −$15M above price and +$5M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-05 03:06 UTC
+Source: Deribit · 12-05 04:06 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Neutral: The brightest band below is $41.3K–$41.4K (−6.0%) and above $61.5K–$63.6K (+42.2%).
+Neutral: The brightest band below is $41.3K–$41.4K (−6.2%) and above $61.5K–$63.6K (+41.8%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/5 03:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/5 04:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $571M of bids and $293M of asks, a ratio of 1.95: thicker support below.
+Bullish: Within ±15%: $590M of bids and $279M of asks, a ratio of 2.11: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-05 03:07 UTC
+Source: 13 exchanges · ±15% · snapshot 12-05 04:08 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -822,7 +822,7 @@ Page: https://daybreak.aronlab.dev/en/charts/etfb/
 
 Neutral: net of USDT's own discount, US demand matches offshore; most of the visible negative premium is the stablecoin trading below $1. Asia's OTC premium is firm, but coins are flowing onto exchanges.
 
-What it shows: How much more Coinbase's USD price costs than Binance's USDT price; above 0 means US buyers are keener than offshore. Most charts divide one price by the other, which assumes 1 USDT is worth $1; when USDT trades below $1 that number turns negative for a reason that has nothing to do with US demand. The Breakdown view splits it in two: the blue-violet area is how far USDT sits above or below $1 on Coinbase, the cyan line is the spread that is left once that is netted out, and the sand line is the premium as usually shown; all three are 7-day averages. Grey bands mark periods when the unadjusted daily premium stayed negative for 19 days or more. A USDT discount means holders are swapping stablecoins back into dollars; the line that is left is the part that compares US buyers with offshore. The Net only view zooms in on that line: bars are daily values, and a 7-day average below −0.013% (its lowest 5% in four years) counts as a deep discount; circles mark each break, labelled with the price change 30 days later. The cases are few and the results mixed; a reading only.
+What it shows: How much more Coinbase's USD price costs than Binance's USDT price; above 0 means US buyers are keener than offshore. Most charts divide one price by the other, which assumes 1 USDT is worth $1; when USDT trades below $1 that number turns negative for a reason that has nothing to do with US demand. The Breakdown view splits it in two: the blue-violet area is how far USDT sits above or below $1 on Coinbase, the cyan line is the spread that is left once that is netted out, and the sand line is the premium as usually shown; all three are 7-day averages. Grey bands mark periods when the unadjusted daily premium stayed negative for 19 days or more. A USDT discount means holders are swapping stablecoins back into dollars; the line that is left is the part that compares US buyers with offshore. The Net only view zooms in on that line: bars are daily values, and a 7-day average below −0.012% (its lowest 5% in four years) counts as a deep discount; circles mark each break, labelled with the price change 30 days later. The cases are few and the results mixed; a reading only.
 
 Source: Coinbase · OKX OTC · OKX perps
 
@@ -830,7 +830,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pr-us/
 
 ### Coinbase premium negative runs: what is left net of USDT
 
-Neutral: Negative for 90 days; of the −0.166% average, −0.092% is USDT trading below $1
+Bearish: Negative for 90 days; of the −0.099% average, −0.092% is USDT trading below $1
 
 What it shows: Each row is a period when the unadjusted daily premium stayed below 0 for 19 days or more, newest first. Bar length is the average unadjusted premium over the period (longer = more negative): the blue-violet part is what USDT trading below $1 accounts for, the red part is the negative that remains after netting it out, and no red means the remainder was zero or positive. The number on the right is the average net of USDT, in red when below −0.01%. The line underneath gives the unadjusted average, the USDT part, and where price started and ended. Data starts in 2022-10. Few cases; a reading only.
 
@@ -846,7 +846,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bullish: The Asian OTC USDT premium is +0.75%, above the exchange rate: Asian buyers are keen.
+Bullish: The Asian OTC USDT premium is +0.51%, above the exchange rate: Asian buyers are keen.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (33 days so far).
 
@@ -954,7 +954,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $278.9B, down $13.2B (−4.51%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $278.9B, down $13.2B (−4.53%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1161,9 +1161,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −8.1% to 3.4% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −7.2% to 3.5% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -8.1–3.4%, which is very low: little demand to be long; perpetual funding is −92.3% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -7.2–3.5%, which is very low: little demand to be long; perpetual funding is −101.2% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1249,9 +1249,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $32.3K and $54.9K, with a 65% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $32.9K and $55.3K, with a 65% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 83 days out) the 25–75 range is $32.3K to $54.9K; at the 2027/09/24 expiry the median is $42K, with a 65% chance of settling below the realized price $52.2K and 17% of settling above the STH cost $68.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 83 days out) the 25–75 range is $32.9K to $55.3K; at the 2027/09/24 expiry the median is $42.5K, with a 65% chance of settling below the realized price $52.2K and 17% of settling above the STH cost $68.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
