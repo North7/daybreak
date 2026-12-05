@@ -6,7 +6,7 @@ Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-
 
 ## Headline
 
-**Cheap, but not flushed: after $1.39B of long liquidations, open interest is down only about 2%, and sellers are not spent.**
+**Cheap, but leverage hasn't left: $1.39B of longs were liquidated, new positions replaced them that day, and a further drop forces more selling.**
 
 Short-term bearish: selling has spread from perps to spot, with spot takers net selling 6,181 BTC in a day and the ETFs losing $720M on Thursday. Long-term bullish: MVRV is down to 0.87, a valuation the last three cycles reached only in the final stretch of a bear market. Turning point: a close back above the realized price at $52,180 would make this a leverage-driven wick; below, the thickest supply sits at $38,000–40,000.
 
