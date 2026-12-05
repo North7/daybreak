@@ -125,7 +125,7 @@ def card(lang, latest, notes, F, out):
     fy = H - 34; d.line([M, fy - 20, W - M, fy - 20], fill=LINE, width=1)
     d.arc([M, fy - 14, M + 28, fy + 14], 180, 360, fill=RED, width=4); d.line([M - 4, fy, M + 32, fy], fill=INK, width=4)
     d.text((M + 44, fy), 'DAYBREAK', font=F['cjk'](20, 900) if lang == 'zh' else F['mono'](20, 800), fill=INK, anchor='lm')
-    d.text((W - M, fy), 'X @songpu717', font=F['mono'](19), fill=INK3, anchor='rm')
+    d.text((W - M, fy), 'X @aronlabX', font=F['mono'](19), fill=INK3, anchor='rm')
     img.save(out, optimize=True)
     print('wrote', out, 'headline lines', len(lines), 'size', size)
 
