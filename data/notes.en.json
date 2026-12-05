@@ -528,5 +528,31 @@
     "meaning": "It lists negative funding; our market-wide 7-day average is still +5.0%, with only Deribit and OKX negative. No newer issue on the public list."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "Leaning bullish on the long view: valuation sits in the cycle's coldest 'night' zone, a bottoming area. Trend signals all point down, though, and this zone can last months; it ends once heat climbs back above 10.",
+    "avgd": "Bullish on value: against nine cost and average lines, price is about as cheap as past bear-market lows. But after first entering this zone in 2014, BTC still fell another 46.6% within a year.",
+    "p20": "Bullish in that a top is far off: market heat is under half of the last cycle's peak, with the warning line near $108,641. This card ignores bottoms; Tidemark's bottom score has already crossed its threshold.",
+    "lthloss": "Bullish: the share of long-term holders underwater is in the range of past bear-market bottoms, but still pinned at this cycle's high. A close below about $47,500 would push it to a new high and break the pattern.",
+    "cyccmp": "Neutral: this cycle's drawdown is much shallower than past ones, so the old 'bottom a year after the top' timetable doesn't fit. Post-halving MVRV hasn't reached prior lows: a higher floor, or more to go.",
+    "levels": "Bearish: the close is below every cost line and moving average, so active investors are underwater as a group. The nearest hurdles above are the long-term holder cost at $47.8K and the realized price at $52.2K.",
+    "urpd": "Neutral: little supply is stacked below price; the thickest pile is at 38K–40K. Above, 58K–60K holds a big cluster that would be back at breakeven. Coins that moved this week mostly moved at a loss.",
+    "strike": "Neutral: for the 12/25 expiry, the big walls are $60,000 (most calls) and $50,000 (most puts). Max pain sits far above price, but evidence that expiry drags price toward it is thin. This maps levels, not direction.",
+    "legs": "Bearish: the down-leg is still running and is already deeper than 92% of the last 12 declines. It only ends on a close back at $52,248; recent candles still sit below the busiest-volume zone.",
+    "pullback": "Bearish: pressure is high. When these three conditions lined up before, the 90-day median was still −1.4%, and they often flash mid-bear. The sell-pressure gauge has hit its bottom setup, so this looks late-stage.",
+    "profit": "Bullish: nearly every recent buyer is underwater, a rare level of pain. After this loss share passed 60% before, the 30-day median return was +8.3%, though in bear markets the pain can linger for weeks.",
+    "sopr": "Bearish: short-term holders are still selling at a loss, deeper than the 10/30 dip, and realized losses are spiking for a second day. The flush ends when sellers get back to breakeven, with SOPR back at 1.",
+    "rpl": "Bearish near term inside a bottoming zone: over the last 7 days loss-taking ran 6x profit-taking, and the ratio hasn't turned up. A rebound to 0.69 has, in all four past cases, meant the price low was in.",
+    "miners": "Bearish: price is below the roughly $60,972 electricity breakeven for mainstream rigs and hashrate is falling, so miners are under pressure to sell. The 12/12 difficulty cut eases that only a little.",
+    "etf": "Bearish: institutional demand is retreating. ETFs saw $1.66B of net outflows over the last 5 trading days, and even after stripping out basis-trade unwinds they're still net sellers. A turn needs several days of inflows.",
+    "pr-us": "Neutral: net of USDT's own discount, US demand matches offshore; most of the visible negative premium is the stablecoin trading below $1. Asia's OTC premium is firm, but coins are flowing onto exchanges.",
+    "ad": "Bearish: new buying isn't absorbing old supply. Even after removing a year-old wallet-shuffle echo, 30-day and 1-year demand are both negative, and stablecoin supply shrank $13.1B in a month.",
+    "whale": "Bearish: whales cut holdings this month, led by the 100–1K BTC tier, and kept selling this week. Long-term holders have been net sellers since 8/4, with coins drifting into short-term hands.",
+    "svd": "Bearish: aggressive spot selling outweighs buying, with sellers in control 5 of the last 7 days. Large orders and Coinbase spot are selling harder than usual; the pressure has spread from perps to spot.",
+    "stk": "Bearish: over two months BTC has badly lagged stocks and gold, with the S&P 500 down just 4.7%. Bond and prediction markets are pricing a hike, and BTC is moving with the Nasdaq, leaving it no separate support.",
+    "fh": "Leaning bearish despite modest funding: open interest is up 13.6% in a month as price fell, and 76.9% of Binance accounts are long. Leveraged longs haven't been flushed out, so further drops can force more selling.",
+    "vol": "Neutral: options are pricing the year's highest volatility, with near-dated contracts richer than longer ones, a sign of stress. Size isn't direction: after 4 of the last 7 such spikes, price fell less than 5% more.",
+    "oi": "Leaning bearish: money is paying for downside. Puts cost more than calls, and premium flow has favored puts for 37 days. Nearly half of open interest sits in the 12/25 expiry; a pull toward max pain is weakly supported.",
+    "fng": "Bearish short-term: sentiment has dropped into extreme fear from neutral a month ago. First drops into this zone saw a −4.2% median 30 days later, so fear alone hasn't marked a bottom; the shift is a move back above 25."
+  }
 }
