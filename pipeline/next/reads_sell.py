@@ -208,7 +208,7 @@ def _w2(m):   # 2026-11-28 第二個低谷（oc_extra._w2）：現在走到哪�
     elif c:
         out.append(it('第二個低谷', 'Second trough', '還在第一個深谷' if not c['risen'] else '等第二個低谷', 'Still at the first trough' if not c['risen'] else 'Waiting for a second low', 'neu',
                       ('%s 的深谷 %s，到現在最高只回到 %s，要先回到 %s 以上，之後再出現比較淺的低谷才算。' % (md(c['t1']), sg(c['v1'], 0), sg(c['hi'], 0), sg(c['need'], 0))) if not c['risen'] else
-                      ('%s 的深谷 %s 已經回升三成以上，接下來 %d 天內再出現比較淺的低谷就成立。' % (md(c['t1']), sg(c['v1'], 0), c['days_left'])),
+                      ('%s 的深谷 %s 已經回升 30%% 以上，接下來 %d 天內再出現比較淺的低谷就成立。' % (md(c['t1']), sg(c['v1'], 0), c['days_left'])),
                       ('The %s trough was %s; the best since is %s. It must first get back above %s, then make a shallower low.' % (mde(c['t1']), sg(c['v1'], 0), sg(c['hi'], 0), sg(c['need'], 0))) if not c['risen'] else
                       ('The %s trough at %s has recovered over 30%%; a shallower low within %d days would confirm it.' % (mde(c['t1']), sg(c['v1'], 0), c['days_left']))))
     if r['n']:

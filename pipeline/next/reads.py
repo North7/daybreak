@@ -75,7 +75,15 @@ def apply(chapters, L, N=None, E=None):
             c['say']['sz'] = z; c['say']['se'] = ce.get(k) or c['say'].get('se') or z; c['say']['ai'] = 1; nc += 1
             if ln in ('up', 'down', 'neu'):   # 判讀句自己的方向：卡片上的偏向膠囊和每段答案的統計都用它，不和句子打架（2026-11-17）
                 for q in c['say'].get('items') or []:
-                    if q.get('view'): q['tone'] = ln
+                    if not q.get('view'): continue
+                    if q.get('tone') != ln:   # 2026-12-05 全站查錯：AI 改了方向，標籤和理由還是規則的（fh「槓桿不擁擠」配偏空、pr-us「美國買盤偏弱」配中性）。
+                        #   標籤換成方向本身，理由寫「單看這張是什麼、綜合判成什麼」，翻面條件是規則那個方向的，拿掉
+                        lz, le = {'up': ('偏多', 'Bullish'), 'down': ('偏空', 'Bearish'), 'neu': ('中性', 'Neutral')}[ln]
+                        q['dz'] = '單看這張：%s（%s）。綜合其他資料判為%s，理由見上方結論。' % (q['vz'], q.get('dz', '').rstrip('。'), lz)
+                        d_ = q.get('de', '').rstrip('.'); d_ = d_[:1].lower() + d_[1:] if d_[1:2].islower() else d_
+                        q['de'] = 'This chart alone: %s (%s). Weighed with the rest it reads %s; see the summary above.' % (q['ve'][:1].lower() + q['ve'][1:] if q['ve'][1:2].islower() else q['ve'], d_, le.lower())
+                        q['vz'], q['ve'], q['cz'], q['ce'] = lz, le, '', ''
+                    q['tone'] = ln
     return dict(done=len(done), bad=bad, lean=nl, cards=nc)
 
 def lean(X, L):
