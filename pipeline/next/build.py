@@ -168,6 +168,17 @@ D = dict(
 )
 print('urpd thick', thick, 'thin', thin, '| w50', {k: v for k, v in D['_w50'].items() if k != 'live'}, D['_w50']['live']); D.pop('_w50')   # 2026-11-16 頁面不再讀 wk、lv、stab、etf、urpd、d30、w50、marks、th（只有設計提案的程式在讀，已刪）；日誌照舊印
 print('stage', D['stage'], '| stab', D['stabNow'], '| etf5', D['etf5'], '| now', D['now'], '| dawn', D['dawn'])
+# 2026-12-05 全站查錯：負值在各處文字裡常印成半形 -（NUPL -0.05、相關 -0.51、異動句 -4,340…），寫出前統一換成正式減號 −。
+#   只換「開頭、空白或標點後面緊接數字」的 -，日期（2014-04）、代號（BTC-USD）、網址不動
+_NEG = _re.compile(r'(^|[\s（(：:，,；;=~≈「『\[/])-(?=\d)')
+def _minus(o):
+    if isinstance(o, dict): return {k: (v if k in ('k', 'id', 'url', 'href', 'd', 'date') else _minus(v)) for k, v in o.items()}
+    if isinstance(o, list): return [_minus(v) for v in o]
+    if isinstance(o, str):   # 同一輪：「第 0／100 百分位」讀起來像出錯，改成最低／最高
+        if '百分位' in o or 'percentile' in o: o = o.replace('第 0 百分位', '最低').replace('第 100 百分位', '最高').replace('the 0th percentile', 'the lowest').replace('the 100th percentile', 'the highest')
+        if '-' in o and '://' not in o: o = _NEG.sub(lambda m: m.group(1) + '−', o)
+    return o
+D = _minus(D)
 LZ_MIN = 20000   # 卡片資料超過這個大小（位元組）的頁才拆出去
 STUB = ('k', 'zh', 'en', 'nofx', 'na', 'go', 'sim', 'wide')   # 留在 next.js 的欄位：next_shot 的目錄、頁面切換前用不到其他欄位
 keep = set()

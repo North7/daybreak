@@ -382,7 +382,7 @@ def build(L, N, E, dn):
       leg=[['up', '獲利了結（正）', 'Profit-taking (positive)', 'box'], ['dn', '已實現虧損（負）', 'Loss-taking (negative)', 'box'], ['c5', '頂背離', 'Bearish divergence', 'dash'],
            ['c3', '第二個低谷成立，旁邊是之後 90 天的漲跌', 'Second trough confirmed, with the 90-day change after', 'ring']],
       dz='（全網 SOPR − 1）乘上每日銷毀的幣天數，取 14 日平均。虛線是頂背離：價格創新高，勢能的高點卻比較低。'
-         '圓圈是「第二個低谷」：勢能先跌到自己過去一年最低 5%% 以內的深谷，回升至少三成後，75 天內再出現一個比較淺的低谷，7 天後還在回升就算成立。'
+         '圓圈是「第二個低谷」：勢能先跌到自己過去一年最低 5%% 以內的深谷，回升至少 30%% 後，75 天內再出現一個比較淺的低谷，7 天後還在回升就算成立。'
          '有人把它當成值得注意的位置。2015 年起 %d 次，90 天後較高 %d 次，中位數 %s；任一天是 %d%% 較高、中位數 %s。'
          '其中深谷特別深的 %d 次（低於自己一年波動的一倍），%d 次 90 天後較高，但這種深谷多半本身就在週期底部，這一輪還沒出現過。門檻是看過歷史才定的，只作讀值。'
          % (w2['r90']['n'], w2['r90']['up'], pz(w2['r90']['med']), w2['base90']['up'], pz(w2['base90']['med']), w2['x90']['n'], w2['x90']['up']),
@@ -501,7 +501,7 @@ def build(L, N, E, dn):
               leg=[['c3', '50% 以上的時段', 'Stretches above 50%', 'box']],
               dz='這是什麼：每天賠錢賣出的人裡，長期持有者（幣放了 155 天以上沒動）佔多少。算法是他們 14 天的已實現虧損，除以全市場 14 天的已實現虧損。超過一半，代表認賠的主力從新進場的人換成了老手，過去多半出現在熊市後段。'
                  '怎麼看：下格是這個比例，虛線是 50%%；淡紫色是 50%% 以上的時段（掉回去不到 60 天又回來的算同一段）。上格是 BTC 價格。%s'
-                 '歷史上（2013 年起 %d 段）：剛進入這個時段時，%d 次裡 %d 次 90 天後價格更低（跌 %d%%–%d%%），2015、2018、2022 年的熊市底部都在段裡面；掉回 50%% 以下之後一年，有大漲的，也有先再跌四成以上的。所以它說的是熊市走到哪個階段，不指方向。'
+                 '歷史上（2013 年起 %d 段）：剛進入這個時段時，%d 次裡 %d 次 90 天後價格更低（跌 %d%%–%d%%），2015、2018、2022 年的熊市底部都在段裡面；掉回 50%% 以下之後一年，有大漲的，也有先再跌 40%% 以上的。所以它說的是熊市走到哪個階段，不指方向。'
                  '要保留的地方：只有 %d 段；Glassnode 會把同一個人的多個地址合併計算，Bitview 沒有，最近幾週我們的讀數比他低。' % (nzw, len(E2), len(a9), nd9, min(a9), max(a9), len(E2)),
               de="What it is: among everyone selling at a loss, how much comes from long-term holders (coins unmoved for 155+ days): their 14-day realized loss divided by the whole market's. Above half means the bulk of loss-selling has shifted from newer buyers to seasoned holders, which has mostly happened late in bear markets. "
                  'How to read it: the share is below, with a dashed 50%% line; shaded stretches are where it sat above 50%% (a return within 60 days counts as the same stretch). Price is on top. %s'

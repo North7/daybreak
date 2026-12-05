@@ -72,8 +72,9 @@ def build(L, N, E, dn, pm):
             return ('持平', 'Flat') if not x['ch'] else (MI('%+d' % x['ch']), MI('%+d' % x['ch']))
         LV = [('變化平常', 'An ordinary move'), ('變化偏大', 'A larger move than usual'), ('變化很大', 'A big move')]
         def dz(x):
-            q = '' if x['p'] is None else ('（過去一年只有 %d%% 的日子動得比這多）' % (100 - x['p']) if x['lvl'] else '')
-            qe = '' if x['p'] is None else (' (only %d%% of days in the past year moved more)' % (100 - x['p']) if x['lvl'] else '')
+            r_ = None if x['p'] is None else round(100 - x['p'])   # 2026-12-05 全站查錯：原本會印成「只有 0% 的日子動得比這多」
+            q = '' if r_ is None or not x['lvl'] else '（過去一年沒有一天動得比這多）' if x['p'] >= 100 else '（過去一年不到 1% 的日子動得比這多）' if r_ < 1 else '（過去一年只有 %d%% 的日子動得比這多）' % r_
+            qe = '' if r_ is None or not x['lvl'] else ' (the biggest move of the past year)' if x['p'] >= 100 else ' (under 1% of days in the past year moved more)' if r_ < 1 else ' (only %d%% of days in the past year moved more)' % r_
             if x.get('flow'):
                 yz = ('淨流入' if x['y'] > 0 else '淨流出') + ' %.1f 億美元' % (abs(x['y']) / 100); tz = ('淨流入' if x['t'] > 0 else '淨流出') + ' %.1f 億美元' % (abs(x['t']) / 100)
                 tr = ('流出變少' if abs(x['t']) < abs(x['y']) else '流出變多') if x['t'] < 0 and x['y'] < 0 else ('流入變多' if x['t'] > x['y'] else '流入變少') if x['t'] > 0 and x['y'] > 0 else ('從流出轉成流入' if x['t'] > 0 else '從流入轉成流出')
