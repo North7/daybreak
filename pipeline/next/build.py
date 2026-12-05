@@ -64,7 +64,7 @@ wk = dict(t0=days[0], n=len(days), heat=[r[1] for r in R], px=px, stg=[r[3] for 
 assert all(days[i + 1] - days[i] == 7 for i in range(len(days) - 1)), 'weekly step'
 
 u = L['chips']['viz']['urpd']; W = u.get('width', 2000); c = L['price']['bar']['c']
-band = sorted([b for b in u['band'] if 50000 <= b[0] < 126000])
+band = sorted([b for b in u['band'] if min(50000, c * 0.6) <= b[0] < 126000])   # 2026-12-05 收盤 45K 時固定 50K 下限讓 thick 找不到、整個建置失敗（網站停在前一天），下限改跟著價格
 def win(lo, hi, k, more):
     best = None
     for i in range(len(band) - k + 1):
@@ -75,7 +75,7 @@ def win(lo, hi, k, more):
     return best
 cur = int(c // W) * W
 thick = win(c * 0.8, c * 1.25, 5, True)
-thin = win(c * 0.8, min(cur, 10**9), 4, False) if thick[0] > c else win(max(thick[1], cur + W), c * 1.2, 4, False)
+thin = None if not thick else win(c * 0.8, min(cur, 10**9), 4, False) if thick[0] > c else win(max(thick[1], cur + W), c * 1.2, 4, False)   # 只印在日誌，找不到不能擋建置
 
 sr = [[r[0], r[1]] for r in L['chips']['stress']['rows'][-30:]]
 if sr[-1][0] == dn(L['meta']['bar_date']): sr[-1][1] = round(c)
