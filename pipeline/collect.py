@@ -1665,6 +1665,12 @@ try:
     _mm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
     R['macro_cycle'] = _mc.build(*_mc.fetch(get), globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, _mm['cycle_tops'], _mm['cycle_bottoms'], LAST)
 except Exception as e: errors.append(f'macro_cycle {e}')
+# G9g-3. 2026-12-05 使用者傳 Deribit DVOL 截圖（12/04 衝到 139）後說「加進網站」：DVOL 全歷史日線、IV Rank 和歷次「跌出來的波動暴衝」之後 90 天（dvol_spk.py）。
+#   放在 deriv.dvol_spk，給「隱含波動 vs 實際波動」卡的第三個檢視。失敗只是沒有這個檢視
+try:
+    import dvol_spk as _ds
+    R['dvol_spk'] = _ds.build(_ds.fetch(get, int(now.timestamp() * 1000)), globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST)
+except Exception as e: errors.append(f'dvol_spk {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:
