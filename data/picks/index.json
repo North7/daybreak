@@ -1,16 +1,16 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "captions": true,
  "picks": [
   {
-   "id": "market/levels",
-   "chart": "data/picks/market-levels.png",
-   "chart_en": "data/picks/market-levels-en.png",
+   "id": "deriv/vol",
+   "chart": "data/picks/deriv-vol.png",
+   "chart_en": "data/picks/deriv-vol-en.png",
    "name": {
-    "zh": "成本線與均線",
-    "en": "Cost lines and moving averages"
+    "zh": "隱含波動 vs 實際波動",
+    "en": "Implied vs realized volatility"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=levels"
+   "link": "https://daybreak.aronlab.dev/app/?k=vol"
   }
  ]
 }

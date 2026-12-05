@@ -168,6 +168,10 @@
   {
    "date": "2026-12-03",
    "id": "market/levels"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "deriv/vol"
   }
  ]
 }
