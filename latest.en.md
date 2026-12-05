@@ -93,7 +93,7 @@ Page: https://daybreak.aronlab.dev/en/charts/avgdc/
 
 ### LTH and STH Net Unrealized Profit/Loss (NUPL)
 
-Bullish: Long-term holders' paper profit is thin (NUPL -0.05), in the range seen from late bear markets into bottoms; but this cycle's bottom sat higher than earlier ones, so it need not turn into a loss.
+Bullish: Long-term holders' paper profit is thin (NUPL −0.05), in the range seen from late bear markets into bottoms; but this cycle's bottom sat higher than earlier ones, so it need not turn into a loss.
 
 What it shows: What it is: NUPL is paper profit or loss as a share of market cap: for every unsold coin, gains minus losses at today's price, divided by market cap. It is split into long-term holders (coins unmoved for 150+ days) and short-term holders (under 150 days, mostly recent buyers). The fatter long-term holders' paper profit, the nearer a top; the thinner, the nearer a bottom. How to read it: the thick line is long-term holders and the thin orange line short-term holders; orange above 0 means recent buyers are in profit as a group, below 0 at a loss. The shading marks five long-term holder bands, cold to hot: below 0 capitulation, 0–0.25 hope, 0.25–0.5 optimism, 0.5–0.75 belief, above 0.75 overheated; circles mark readings at past tops and bottoms. Caveats: top readings fall every cycle, and this cycle's long-term holders never went underwater at the bottom; the bands are a common convention, not a law.
 
@@ -398,7 +398,7 @@ Page: https://daybreak.aronlab.dev/en/charts/quant/
 
 Bullish: The close is below 5 of the five floors.
 
-What it shows: The price at which the share of supply held at a loss would reach the worst levels in its own history. Five lines from shallow to deep: the worst 5%, 2%, 1%, 0.5% and 0.1%. Each threshold uses only the history up to that day, so it accumulates and is not fitted in hindsight. Circles mark past lows, labelled with how many floors that day broke. The floors mark a zone of historic pain, not a guaranteed bottom: since 2012, 7.0% of days closed below the first floor; after each first break of it, price went on to fall another 0%–52% within a year, and after the 2014-04 break it was still -36% a year later. Every coin counts once, per UTXO, with lost coins and exchange-internal transfers not excluded. A reading only.
+What it shows: The price at which the share of supply held at a loss would reach the worst levels in its own history. Five lines from shallow to deep: the worst 5%, 2%, 1%, 0.5% and 0.1%. Each threshold uses only the history up to that day, so it accumulates and is not fitted in hindsight. Circles mark past lows, labelled with how many floors that day broke. The floors mark a zone of historic pain, not a guaranteed bottom: since 2012, 7.0% of days closed below the first floor; after each first break of it, price went on to fall another 0%–52% within a year, and after the 2014-04 break it was still −36% a year later. Every coin counts once, per UTXO, with lost coins and exchange-internal transfers not excluded. A reading only.
 
 Source: Bitview · 12/4
 
@@ -625,7 +625,7 @@ Page: https://daybreak.aronlab.dev/en/charts/conf/
 
 ### Net Realized Profit/Loss
 
-Bearish: Net realized P&L on the latest day was −$7.39B, the 0th percentile of the year.
+Bearish: Net realized P&L on the latest day was −$7.39B, the lowest of the year.
 
 What it shows: Network-wide profit realized each day minus losses. Bubbles on the price line are sized by that day's amount. Switch to the 30-day total for the longer view.
 
@@ -812,7 +812,7 @@ Page: https://daybreak.aronlab.dev/en/charts/cot/
 
 Bearish: Net of basis-trade unwinds, ETFs still sold 74.2K BTC over four weeks, with few futures buybacks alongside.
 
-What it shows: What it is: many ETF buyers run a basis trade: long spot ETFs and short the same amount of CME futures, earning the futures premium (a few percent a year) without betting on direction. Unwinding it means selling the ETF and buying back the futures together, which moves price little. Each week (Wednesday to Tuesday, matching CFTC Tuesday positions) this chart takes the ETF net flow (including GBTC; each day's flow divided by that day's close) and nets out the drop in CME leveraged funds' net short that week (futures bought back), up to the size of the outflow; what is left is the selling that presses on price. Inflow weeks are netted the other way, against new shorts. How to read it: coloured bars are the netted weekly flow, light grey the raw flow; the gap between them is the basis trade. Since 2024 the weekly correlation between the two is -0.51 (leveraged funds tend to add shorts in ETF inflow weeks), so the basis trade is a big share. The Cumulative view shows how much has built up since 2024 with and without it. Caveats: not every leveraged-fund short is a basis trade; short covering by outright bears is netted too, so the selling left over may be understated; basis trades can also run on other venues. COT positions are as of Tuesday and published Friday, so the latest week is shown raw (darker grey). ETF flows move with price in the same week and have shown little power to predict the next few weeks; a reading only.
+What it shows: What it is: many ETF buyers run a basis trade: long spot ETFs and short the same amount of CME futures, earning the futures premium (a few percent a year) without betting on direction. Unwinding it means selling the ETF and buying back the futures together, which moves price little. Each week (Wednesday to Tuesday, matching CFTC Tuesday positions) this chart takes the ETF net flow (including GBTC; each day's flow divided by that day's close) and nets out the drop in CME leveraged funds' net short that week (futures bought back), up to the size of the outflow; what is left is the selling that presses on price. Inflow weeks are netted the other way, against new shorts. How to read it: coloured bars are the netted weekly flow, light grey the raw flow; the gap between them is the basis trade. Since 2024 the weekly correlation between the two is −0.51 (leveraged funds tend to add shorts in ETF inflow weeks), so the basis trade is a big share. The Cumulative view shows how much has built up since 2024 with and without it. Caveats: not every leveraged-fund short is a basis trade; short covering by outright bears is netted too, so the selling left over may be understated; basis trades can also run on other venues. COT positions are as of Tuesday and published Friday, so the latest week is shown raw (darker grey). ETF flows move with price in the same week and have shown little power to predict the next few weeks; a reading only.
 
 Source: CoinMarketCap · CFTC · 12/4
 
@@ -1163,7 +1163,7 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 Bullish: Annualized basis runs from −7.2% to 3.5% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -7.2–3.5%, which is very low: little demand to be long; perpetual funding is −101.2% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −7.2–3.5%, which is very low: little demand to be long; perpetual funding is −101.2% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1231,7 +1231,7 @@ Page: https://daybreak.aronlab.dev/en/charts/lqv/
 
 Neutral: options are pricing the year's highest volatility, with near-dated contracts richer than longer ones, a sign of stress. Size isn't direction: after 4 of the last 7 such spikes, price fell less than 5% more.
 
-What it shows: Implied volatility (DVOL) is the 30-day move the options market is pricing; realized volatility (RV30) is how much price actually moved over the last 30 days. Both are annualized. Implied above realized means the market is paying up for future movement; realized above implied means options underpriced it. DVOL is now 132.2%, at the 100th percentile of the past year, with an IV Rank of 100 (where it sits between the year's low and high, 0 = low, 100 = high).
+What it shows: Implied volatility (DVOL) is the 30-day move the options market is pricing; realized volatility (RV30) is how much price actually moved over the last 30 days. Both are annualized. Implied above realized means the market is paying up for future movement; realized above implied means options underpriced it. DVOL is now 132.2%, at the highest of the past year, with an IV Rank of 100 (where it sits between the year's low and high, 0 = low, 100 = high).
 
 Source: Deribit DVOL · Kraken RV30 · last 12 months
 
