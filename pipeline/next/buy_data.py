@@ -970,7 +970,7 @@ def build(L, N, E, dn, X):
         now_z = '%s 淨流動性 %s 億美元，一年%s %.1f%%，13 週%s %s 億美元。' % (md(x['date']), format(round(x['v'] * 10), ','), '多了' if y >= 0 else '少了', abs(y), '多了' if (x['chg13'] or 0) >= 0 else '少了', format(abs(round((x['chg13'] or 0) * 10)), ','))
         now_e = 'Net liquidity was $%sB on %s, %+.1f%% over a year and %+.0fB over 13 weeks.' % (format(round(x['v']), ','), x['date'], y, x['chg13'] or 0)
         if lo and lo['v'] < 0 and y > 0:
-            now_z += '今年 %s 一年變化最低到 %s，之後轉正：用這個口徑看，現在不是在收緊。' % (md(lo['d']), mi('%.1f%%' % lo['v'])); now_e += ' The yearly change bottomed at %.1f%% on %s and has since turned positive: by this measure liquidity is not tightening now.' % (lo['v'], lo['d'])
+            now_z += '今年 %s 一年變化最低到 %s，之後轉正：用這個口徑看，現在不是在收緊。' % (md(lo['d']), mi('%.1f%%' % lo['v'])); now_e += ' The yearly change bottomed at %s on %s and has since turned positive: by this measure liquidity is not tightening now.' % (mi('%.1f%%' % lo['v']), lo['d'])
         seg_r = [s['r'] for s in x['seg'] if s['r'] is not None]
         items = [('現在', 'Now', mi('%+.1f%%' % y), mi('%+.1f%%' % y), 'neu', now_z, now_e),
                  ('和 BTC 的關係', 'Link to BTC', '%s 到 %s' % (sg(min(seg_r)), sg(max(seg_r))), '%s to %s' % (sg(min(seg_r)), sg(max(seg_r))), 'neu',

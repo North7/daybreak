@@ -20,7 +20,7 @@ def fh(L):
 def basis(L):
     d = L['deriv']['deriv']; c = d['basis_curve']; lo = min(r[1] for r in c); hi = max(r[1] for r in c); near = c[0][1] >= c[-1][1]
     lv = '偏高' if d['basis_median'] > 15 else '偏低' if d['basis_median'] < 3 else '中性'; le = 'high' if d['basis_median'] > 15 else 'low' if d['basis_median'] < 3 else 'neutral'
-    return '各期限年化基差 %.1f–%.1f%%，%s；水準%s。' % (lo, hi, '近月較高' if near else '遠月較高', lv), 'Annualized basis runs %.1f–%.1f%% across expiries, %s; the level is %s.' % (lo, hi, 'higher up front' if near else 'higher further out', le), [
+    return '各期限年化基差 %s 到 %s，%s；水準%s。' % (pu(lo), pu(hi), '近月較高' if near else '遠月較高', lv + ('，近月是逆價差' if c[0][1] < 0 else '')), 'Annualized basis runs from %s to %s across expiries, %s; the level is %s.' % (pu(lo), pu(hi), 'higher up front' if near else 'higher further out', le + (', with the front month at a discount' if c[0][1] < 0 else '')), [   # 2026-12-05 原本 -11.4–3.4%
         it('中位數', 'Median', pu(d['basis_median']), pu(d['basis_median']), 'neu', '3–15% 屬常態；太高代表槓桿多頭擁擠，負值代表恐慌。', '3–15% is normal; too high means crowded leveraged longs, negative means panic.'),
         it('最近的到期', 'Nearest expiry', pu(c[0][1]), pu(c[0][1]), 'neu', '%.0f 天後到期；最遠 %.0f 天 %s。' % (c[0][0], c[-1][0], pu(c[-1][1])), '%.0f days out; the furthest, %.0f days, is %s.' % (c[0][0], c[-1][0], pu(c[-1][1]))),
         it('永續資金費率', 'Perp funding', pu(d['funding_ann']), pu(d['funding_ann']), 'neu', '年化；比基差中位數%s %.2f 個百分點。' % ('低' if d['perp_minus_basis_pp'] < 0 else '高', abs(d['perp_minus_basis_pp'])),
