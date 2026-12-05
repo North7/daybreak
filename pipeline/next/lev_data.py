@@ -307,13 +307,18 @@ def build(L, N, E, dn, X):
         lo, hi = x.get('lo', 20), x.get('hi', 80); f30 = x.get('f30') or {}
         zs = near([dict(lo=None, hi=lo, col='dn', zh='極度恐懼（≤ %d）' % lo, en='Extreme fear (≤ %d)' % lo, nz='極度恐懼的門檻', ne='the extreme-fear line'),
                    dict(lo=hi, hi=None, col='up', zh='極度貪婪（≥ %d）' % hi, en='Extreme greed (≥ %d)' % hi, nz='極度貪婪的門檻', ne='the extreme-greed line')], x.get('value'))
+        # 2026-12-05 使用者看到外面「恐慌到 2」（CoinMarketCap），網站是 alternative.me 的 9，要求「加第二條線」：兩家算法不同，回測只用有 2018 年起歷史的 alternative.me
+        cm_ = x.get('cmc') or {}
+        cmz = ('第二條線是 CoinMarketCap 自己算的版本（看前幾大幣、一天內會更新，2023 年 6 月才有），常比 alternative.me 低；兩條都標在收盤那天，下面的回測只用 alternative.me。' if cm_ else '')
+        cme = (' The second line is CoinMarketCap\'s own version (built from the top coins, updated during the day, available since June 2023) and often runs lower than alternative.me; both are dated to the close, and the backtests below use alternative.me only.' if cm_ else '')
         X['fng'] = dict(k='fng', zh='恐懼貪婪指數', en='Fear & Greed Index', hz='0 極度恐懼，100 極度貪婪', he='0 = extreme fear, 100 = extreme greed', f='n0', rows=x['rows'], p=1, dom=[0, 100],
-          ser=[ser(2, zh='恐懼貪婪指數', en='Fear & Greed', col='c5', w=1.3)], zones=zs,
+          **(dict(src='alternative.me · 2018 起 · CoinMarketCap · {d}', srce='alternative.me · since 2018 · CoinMarketCap · {d}') if cm_ else {}),
+          ser=[ser(2, zh='alternative.me（2018 起）', en='alternative.me (since 2018)', col='c5', w=1.3)] + ([ser(3, zh='CoinMarketCap（2023 起）', en='CoinMarketCap (since 2023)', col='c3', w=1.1)] if x.get('cmc') else []), zones=zs,
           refs=[dict(v=50, col='k2'), dict(v=lo, col='dn', zh='極度恐懼 ≤ %d' % lo, en='Extreme fear ≤ %d' % lo), dict(v=hi, col='up', zh='極度貪婪 ≥ %d' % hi, en='Extreme greed ≥ %d' % hi)],
-          dz='由波動、成交量、社群熱度、搜尋熱度等合成的情緒分數，0 是極度恐懼、100 是極度貪婪。情緒是反向參考，但不是買賣訊號%s。' % (
-              ('：過去 %d 次跌到 %d 以下之後的 30 天，只有 %d 次上漲，第一次掉進去不一定是底' % (f30['n'], lo, f30['up'])) if f30.get('n') else ''),
-          de='A sentiment score built from volatility, volume, social activity and search trends: 0 is extreme fear, 100 extreme greed. Sentiment is a contrarian reference, not a trading signal%s.' % (
-              (': of the %d past drops to %d or below, price was higher 30 days later only %d times, so the first dip into fear is not necessarily the low' % (f30['n'], lo, f30['up'])) if f30.get('n') else ''))
+          dz='由波動、成交量、社群熱度、搜尋熱度等合成的情緒分數，0 是極度恐懼、100 是極度貪婪。情緒是反向參考，但不是買賣訊號%s。%s' % (
+              ('：過去 %d 次跌到 %d 以下之後的 30 天，只有 %d 次上漲，第一次掉進去不一定是底' % (f30['n'], lo, f30['up'])) if f30.get('n') else '', cmz),
+          de='A sentiment score built from volatility, volume, social activity and search trends: 0 is extreme fear, 100 extreme greed. Sentiment is a contrarian reference, not a trading signal%s.%s' % (
+              (': of the %d past drops to %d or below, price was higher 30 days later only %d times, so the first dip into fear is not necessarily the low' % (f30['n'], lo, f30['up'])) if f30.get('n') else '', cme))
     else:
         na('fng', '恐懼貪婪指數', 'Fear & Greed Index', 'flows.fng_hist', 'alternative.me', '這張圖畫恐懼貪婪指數的歷史，以及 20 以下、80 以上兩個極端區。', 'This chart shows the history of the Fear & Greed Index with its extreme zones at 20 and 80.')
 

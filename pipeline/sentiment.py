@@ -68,16 +68,40 @@ def fng_viz(px, last, step=2):
         since = d
     fear = _eps(D, ix, P, days, lambda d: V[d] <= FG_LO); greed = _eps(D, ix, P, days, lambda d: V[d] >= FG_HI)
     H = [v for _, v, _ in fg]; back = lambda n: V.get((dt.date.fromisoformat(d1) - dt.timedelta(days=n)).isoformat())
-    rows = thin([[dn(d), round(P(d)), V[d]] for d in days], step)
-    if rows[-1][0] != dn(d1) and d1 in ix: rows.append([dn(d1), round(P(d1)), v1])
+    cm = cmc_fng(last)   # 2026-12-05 第二條線：CoinMarketCap 自己的恐懼貪婪指數（2023-06 起）；失敗就只畫 alternative.me
+    C = cm.pop('_v') if cm else {}
+    rows = thin([[dn(d), round(P(d)), V[d], C.get(d)] for d in days], step)
+    if rows[-1][0] != dn(d1) and d1 in ix: rows.append([dn(d1), round(P(d1)), v1, C.get(d1)])
     lo = min(fg, key=lambda x: x[1]); hi = max(fg, key=lambda x: x[1])
     return dict(date=d1, value=v1, label=lab, d7=back(7), d30=back(30), avg30=round(st.mean(H[-30:]), 1), pct=round(sum(h < v1 for h in H) / len(H) * 100, 1),
                 zone=z1, since=since, lo=FG_LO, hi=FG_HI, low=dict(date=lo[0], value=lo[1]), high=dict(date=hi[0], value=hi[1]),
                 share_xf=round(sum(h <= FG_LO for h in H) / len(H) * 100, 1), share_xg=round(sum(h >= FG_HI for h in H) / len(H) * 100, 1),
                 fear=fear, greed=greed, f30=_stat([e['r30'] for e in fear]), f90=_stat([e['r90'] for e in fear]), g30=_stat([e['r30'] for e in greed]), g90=_stat([e['r90'] for e in greed]),
-                base30=_base(D, ix, P, 30, fg[0][0]), base90=_base(D, ix, P, 90, fg[0][0]), since_first=fg[0][0], rows=rows, src='alternative.me',
-                note='alternative.me 恐懼貪婪指數（0 極度恐懼、100 極度貪婪）；極度恐懼 ≤ 20、極度貪婪 ≥ 80（隔 30 天以上算新的一段）；情緒是反向參考，只作讀值')
+                base30=_base(D, ix, P, 30, fg[0][0]), base90=_base(D, ix, P, 90, fg[0][0]), since_first=fg[0][0], rows=rows, src='alternative.me', cmc=cm,
+                note='alternative.me 恐懼貪婪指數（0 極度恐懼、100 極度貪婪）；rows 第 4 欄是 CoinMarketCap 版本（2023-06 起，沒有就是 null）；極度恐懼 ≤ 20、極度貪婪 ≥ 80（隔 30 天以上算新的一段）；情緒是反向參考，只作讀值')
 
+
+
+def cmc_fng(last):
+    """CoinMarketCap 恐懼貪婪指數（2026-12-05 使用者看到外面「恐慌到 2」，網站是 alternative.me 的 9，要求「加第二條線」）。
+    兩家算法不同：CMC 看前幾大幣、一天內一直更新，2023-06-29 才開始有。
+    日期：timestamp 是 D 日 00:00 UTC 的點，裡面的 btcPrice 等於 D−1 的收盤，所以和 alternative.me 一樣往前一天；
+    最後一筆是即時值（例如 01:53），用「時間減 12 小時」取日期，00:05 跑時也算前一天收盤，白天的半天值超過 last 會被濾掉。
+    公開但非正式的 data-api，失敗回 None。"""
+    try:
+        now = int(dt.datetime.now(dt.timezone.utc).timestamp())
+        L = _get('https://api.coinmarketcap.com/data-api/v3/fear-greed/chart?start=1687996800&end=%d' % now)['data']['dataList']
+        C = {}
+        for x in L:
+            d = (dt.datetime.fromtimestamp(int(x['timestamp']), dt.timezone.utc) - dt.timedelta(hours=12)).date().isoformat()
+            if d <= last: C[d] = int(x['score'])
+        if len(C) < 700: raise RuntimeError('CMC 恐懼貪婪只有 %d 天' % len(C))
+        K = sorted(C); H = [C[d] for d in K]; d1 = K[-1]; v1 = C[d1]; lo = min(K, key=lambda d: (C[d], d))
+        back = lambda n: C.get((dt.date.fromisoformat(d1) - dt.timedelta(days=n)).isoformat())
+        return dict(_v=C, date=d1, value=v1, d7=back(7), d30=back(30), first=K[0], pct=round(sum(h < v1 for h in H) / len(H) * 100, 1),
+                    low=dict(date=lo, value=C[lo]), n_le=sum(h <= v1 for h in H), src='CoinMarketCap')
+    except Exception as e:
+        print('cmc_fng', e); return None
 
 # ---------- 散戶關注度（維基百科瀏覽量） ----------
 WK_SPIKE = 2.5

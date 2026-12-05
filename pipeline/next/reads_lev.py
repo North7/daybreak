@@ -112,6 +112,12 @@ def fng(L):
     lz = '極度恐懼' if v <= f['lo'] else '恐懼' if v < 45 else '極度貪婪' if v >= f['hi'] else '貪婪' if v > 55 else '中性'; le = 'extreme fear' if v <= f['lo'] else 'fear' if v < 45 else 'extreme greed' if v >= f['hi'] else 'greed' if v > 55 else 'neutral'
     s30 = f['f30'] if v <= f['lo'] else f['g30'] if v >= f['hi'] else None
     out = [it('恐懼貪婪指數', 'Fear & Greed', '%d · %s' % (v, lz), '%d · %s' % (v, le), 'neu', '一個月前 %d；2018 年以來第 %d 百分位。' % (f['d30'], round(f['pct'])), '%d a month ago; the %s percentile since 2018.' % (f['d30'], ord_en(f['pct'])))]
+    c = f.get('cmc') or {}
+    if c.get('date') == f['date']:   # 2026-12-05 第二條線：CoinMarketCap 版本（2023-06 起）
+        lo = c['low']['value'] == c['value']
+        out.append(it('CoinMarketCap 版', 'CoinMarketCap version', '%d' % c['value'], '%d' % c['value'], 'neu',
+                      '同一天 CoinMarketCap 自己算的是 %d（一週前 %s）%s；兩家算法不同，數字不能互相換算。' % (c['value'], c['d7'] if c.get('d7') is not None else '—', '，是它 2023 年有資料以來最低' if lo else '，2023 年以來第 %d 百分位' % round(c['pct'])),
+                      'CoinMarketCap\'s own index read %d the same day (%s a week ago)%s. The two are built differently, so the numbers do not convert.' % (c['value'], c['d7'] if c.get('d7') is not None else '—', ', its lowest since data began in 2023' if lo else ', the %s percentile since 2023' % ord_en(c['pct']))))
     out.append(it('極度恐懼之後', 'After extreme fear', '%d / %d' % (f['f30']['up'], f['f30']['n']), '%d / %d' % (f['f30']['up'], f['f30']['n']), 'neu', '30 天後 %s（任一天 %d%%）；第一次掉進去常不是底。' % (st(f['f30']), f['base30']['up']),
                   '30 days on: %s (any day: %d%%). The first drop into it is often not the bottom.' % (st(f['f30'], False), f['base30']['up'])))
     out.append(it('極度貪婪之後', 'After extreme greed', '%d / %d' % (f['g30']['up'], f['g30']['n']), '%d / %d' % (f['g30']['up'], f['g30']['n']), 'neu', '30 天後 %s；樣本很少。' % st(f['g30']), '30 days on: %s. Very few cases.' % st(f['g30'], False)))
