@@ -1161,7 +1161,7 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs -11.4–3.4% across expiries, higher further out; the level is low.
+Bullish: Annualized basis runs from −11.4% to 3.4% across expiries, higher further out; the level is low, with the front month at a discount.
 
 What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at -11.4–3.4%, which is very low: little demand to be long; perpetual funding is −43.0% annualized.
 
