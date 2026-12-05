@@ -123,13 +123,44 @@ def build(L, N, E, dn, X):
         pc = dv.get('pct_1y', v.get('dvol_pct_1y'))
         X['vol'] = dict(k='vol', zh='隱含波動 vs 實際波動', en='Implied vs realized volatility', hz='隱含 − 實際（點）', he='Implied − realized (points)', f='p1', rows=rows,
           dz='隱含波動（DVOL）是選擇權價格反推出來、市場預期未來 30 天會動多大；實際波動（RV30）是過去 30 天真的動了多大，兩個都是年化。隱含比實際高，代表市場在為之後的波動多付錢；實際比隱含高，代表選擇權低估了波動。%s' % (
-              ('DVOL 現在 %.1f%%，在近一年第 %d 百分位。' % (dv['value'], round(pc))) if dv.get('value') is not None and pc is not None else ''),
+              ('DVOL 現在 %.1f%%，在近一年第 %d 百分位%s。' % (dv['value'], round(pc), ('，IV Rank %d（一年最低到最高之間的位置，0＝最低、100＝最高）' % round((d.get('dvol_spk') or {})['rank'])) if (d.get('dvol_spk') or {}).get('rank') is not None and (d.get('dvol_spk') or {}).get('date') == dv.get('date') else '')) if dv.get('value') is not None and pc is not None else ''),
           de='Implied volatility (DVOL) is the 30-day move the options market is pricing; realized volatility (RV30) is how much price actually moved over the last 30 days. Both are annualized. Implied above realized means the market is paying up for future movement; realized above implied means options underpriced it. %s' % (
-              ('DVOL is now %.1f%%, at the %s percentile of the past year.' % (dv['value'], ordinal(round(pc)))) if dv.get('value') is not None and pc is not None else ''),
+              ('DVOL is now %.1f%%, at the %s percentile of the past year%s.' % (dv['value'], ordinal(round(pc)), (', with an IV Rank of %d (where it sits between the year\'s low and high, 0 = low, 100 = high)' % round((d.get('dvol_spk') or {})['rank'])) if (d.get('dvol_spk') or {}).get('rank') is not None and (d.get('dvol_spk') or {}).get('date') == dv.get('date') else '')) if dv.get('value') is not None and pc is not None else ''),
           modes=[dict(mz='兩條線', me='Both lines', hero=2, ser=[ser(1, zh='隱含波動 DVOL', en='Implied (DVOL)', col='c5', w=1.7), ser(2, zh='實際波動 RV30', en='Realized (RV30)', col='c3', w=1.7), ser(3, hide=1, t='sign', base=0, f='s1')], bands=[dict(a=1, b=2, col='up', col2='dn', op=.2)],
                       leg=[['up', '隱含比實際高', 'Implied above realized', 'box'], ['dn', '實際比隱含高', 'Realized above implied', 'box']]),
                  dict(mz='差距', me='Gap', hero=0, f='s1', ser=[ser(3, zh='隱含 − 實際', en='Implied − realized', t='sign', base=0, w=1.5)],
                       leg=[['up', '隱含比實際高', 'Implied above realized', 'box'], ['dn', '實際比隱含高', 'Realized above implied', 'box']])])
+        # 2026-12-05 使用者傳 Deribit DVOL 截圖（12/04 衝到 139）後說「加進網站」：第三個檢視「暴衝之後」，DVOL 全歷史＋價格，
+        # 標出每次跌出來的波動暴衝（pipeline/dvol_spk.py：當天最高 ≥ 90 且 BTC 比 30 天最高收盤低 20% 以上），寫之後 90 天再跌多少
+        k_ = d.get('dvol_spk')
+        if has(k_) and k_.get('ev'):
+            ru = k_['rule']; mk = []
+            for e in k_['ev']:
+                dz_ = ymd(e['d'])[2:]
+                if e['pending']:
+                    zh_ = '%s 最高 %.0f · 結果還沒出來' % (dz_, e['hi']); en_ = '%s high %.0f · outcome pending' % (dz_, e['hi']); col = 'c5'
+                else:
+                    bot = e['low'] >= -5
+                    zh_ = '%s · %s' % (dz_, '%d 天後見低' % e['low_n'] if bot else '之後再跌 %d%%' % round(-e['low']))
+                    en_ = '%s · %s' % (dz_, 'low %d days on' % e['low_n'] if bot else 'fell %d%% more' % round(-e['low']))
+                    col = 'up' if bot else 'dn'
+                mk.append(dict(d=dn(e['d']), v=e['cl'], col=col, up=1, zh=zh_, en=en_))
+            done = [e for e in k_['ev'] if not e['pending']]; nb = k_['bottom']; worse = [e for e in done if e['low'] < -5]
+            X['vol']['modes'].append(dict(mz='暴衝之後', me='After spikes', hz='DVOL 日收盤（全歷史）', he='DVOL daily close (full history)', f='p1', rows=[[dn(r[0]), r[1], r[2], r[3]] for r in k_['rows']], p=3, hero=0, rng=0, noext=1,
+              ser=[ser(1, zh='DVOL 日收盤', en='DVOL daily close', col='c5', w=1.4), ser(2, hide=1, zh='DVOL 當天最高', en='DVOL intraday high')],
+              refs=[dict(v=ru['hi'], col='k2', zh='暴衝門檻 %d' % ru['hi'], en='Spike line %d' % ru['hi'])], marks=mk,
+              leg=[['up', '之後 %d 天內再跌不到 5%%' % ru['fwd'], 'Fell less than 5%% more within %d days' % ru['fwd'], 'ring'], ['dn', '之後又跌超過 5%', 'Fell more than 5% afterwards', 'ring']],
+              src='Deribit DVOL · ' + ymd(k_['date']), srce='Deribit DVOL · ' + k_['date'],
+              dz='這是什麼：DVOL 從 2021 年 3 月有資料以來的每日收盤，上格是 BTC 價格。暴衝的定義是那一天 DVOL 最高到 %d 以上、而且 BTC 比近 30 天最高的收盤低 %d%% 以上，也就是跌出來的恐慌；%d 天內又碰到算同一次。'
+                 '怎麼看：圈是每次暴衝的第一天，綠圈是之後 %d 天內再跌不到 5%%（%d 次，見低在 %d–%d 天後），紅圈是之後又跌了 %s（%d 次）。'
+                 '要保留的地方：只有 %d 次，一半一半，不能拿來說這次是底；DVOL 量的是預期波動多大，不是方向。' % (
+                     ru['hi'], ru['dd'], ru['gap'], ru['fwd'], nb, min(e['low_n'] for e in done if e['low'] >= -5), max(e['low_n'] for e in done if e['low'] >= -5),
+                     '%d%%–%d%%' % (round(-max(e['low'] for e in worse)), round(-min(e['low'] for e in worse))) if worse else '', len(worse), len(done)),
+              de='What it is: every daily DVOL close since data began in March 2021, with BTC price on top. A spike means DVOL hit %d or more intraday while BTC sat %d%% or more below its highest close of the past 30 days: fear from a fall. Hits within %d days count as one. '
+                 'How to read it: circles mark the first day of each spike; green means BTC fell less than 5%% further within %d days (%d times, the low %d–%d days later), red means it fell %s further (%d times). '
+                 'Caveats: only %d cases, split about evenly, so this does not call a bottom; DVOL measures how big moves may be, not their direction.' % (
+                     ru['hi'], ru['dd'], ru['gap'], ru['fwd'], nb, min(e['low_n'] for e in done if e['low'] >= -5), max(e['low_n'] for e in done if e['low'] >= -5),
+                     '%d%%–%d%%' % (round(-max(e['low'] for e in worse)), round(-min(e['low'] for e in worse))) if worse else '', len(worse), len(done))))
     else:
         na('vol', '隱含波動 vs 實際波動', 'Implied vs realized volatility', 'deriv.viz.vol', 'Deribit DVOL、Kraken RV30', '這張圖比較選擇權預期的波動和過去 30 天實際的波動。', 'This chart compares the volatility options are pricing with what was realized over the last 30 days.')
 

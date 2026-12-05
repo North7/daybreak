@@ -59,6 +59,21 @@ def vol(L):
     sz = 'DVOL %.1f（一年第 %d 百分位）%s。' % (d['value'], round(d['pct_1y']), '，和實際波動 %.1f 差不多' % r30 if sp is not None and abs(sp) < 3 else '，比實際波動%s %.1f 點' % ('高' if sp > 0 else '低', abs(sp)) if sp is not None else '')
     se = 'DVOL is %.1f (the %s percentile of the year)%s.' % (d['value'], ord_en(d['pct_1y']), ', about level with realized volatility of %.1f' % r30 if sp is not None and abs(sp) < 3 else ', %.1f points %s realized' % (abs(sp), 'above' if sp > 0 else 'below') if sp is not None else '')
     out = [it('DVOL', 'DVOL', '%.1f' % d['value'], '%.1f' % d['value'], 'neu', '前一天 %.1f；一年第 %d 百分位。' % (d['prev'], round(d['pct_1y'])), '%.1f the day before; the %s percentile of the year.' % (d['prev'], ord_en(d['pct_1y'])))]
+    k = L['deriv'].get('dvol_spk') or {}
+    if k.get('rank') is not None and k.get('date') == d.get('date'):   # 2026-12-05 IV Rank 和暴衝之後（pipeline/dvol_spk.py）
+        out.append(it('IV Rank', 'IV Rank', '%d' % round(k['rank']), '%d' % round(k['rank']), 'neu',
+                      '一年裡 DVOL 收盤最低 %.1f、最高 %.1f，現在在中間的 %d%% 位置。' % (k['y_lo'], k['y_hi'], round(k['rank'])),
+                      'Over the past year DVOL closed between %.1f and %.1f; it now sits %d%% of the way up.' % (k['y_lo'], k['y_hi'], round(k['rank']))))
+    done = [e for e in k.get('ev') or [] if not e['pending']]; pend = [e for e in k.get('ev') or [] if e['pending']]
+    if done:
+        b = k['bottom']; w = [e for e in done if e['low'] < -5]
+        out.append(it('暴衝之後', 'After spikes', '%d／%d' % (b, len(done)), '%d of %d' % (b, len(done)), 'neu',
+                      '%s過去 %d 次跌出來的波動暴衝（當天最高 ≥ %d），%d 次之後 %d 天內再跌不到 5%%%s；樣本少，不指方向。' % (
+                          '%s 又一次（最高 %.0f），結果還沒出來。' % (pend[-1]['d'][5:].replace('-', '/'), pend[-1]['hi']) if pend else '', len(done), k['rule']['hi'], b, k['rule']['fwd'],
+                          '，%d 次又跌了 %d%%–%d%%' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else ''),
+                      '%sOf %d past fall-driven volatility spikes (intraday high ≥ %d), BTC fell less than 5%% further within %d days %d times%s. Few cases; no direction.' % (
+                          'Another one on %s (high %.0f), outcome pending. ' % (pend[-1]['d'], pend[-1]['hi']) if pend else '', len(done), k['rule']['hi'], k['rule']['fwd'], b,
+                          ', and fell %d%%–%d%% more %d times' % (round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w)), len(w)) if w else '')))
     if sp is not None:
         out.append(it('IV − RV30', 'IV − RV30', sg(sp, 1), sg(sp, 1), 'neu', '相差不到 3 點：選擇權定價大致公允。' if abs(sp) < 3 else '隱含比實際高：有恐慌溢價。' if sp > 0 else '隱含比實際低：選擇權便宜。',
                       'Within 3 points: options are fairly priced.' if abs(sp) < 3 else 'Implied above realized: a fear premium.' if sp > 0 else 'Implied below realized: options are cheap.'))
