@@ -470,18 +470,20 @@ def build(L, N, E, dn, X):
     if cq and len(cq.get('rows') or []) > 300:
         from say_data import own
         Uc = lambda v: '$' + format(int(round(v)), ','); P1 = lambda v: '%.1f%%' % v; SGc = lambda v: ('+%d%%' % v) if v >= 0 else ('−%d%%' % -v); YM = lambda d_: d_[:7].replace('-', '/'); MDc = lambda d_: '%d/%d' % (int(d_[5:7]), int(d_[8:10]))
+        # 2026-12-05 運營回報：12/04 收盤 45,433 第一次跌破 CVDD（2014 年以來唯一一天），卡上寫成「高出 -8.2%」、偏多。負值改寫「低了」，標記帶正負號
+        S1 = lambda v: ('+%.1f%%' % v) if v >= 0 else ('−%.1f%%' % -v); GZ = lambda v: ('高出 %.1f%%' % v) if v >= 0 else ('低了 %.1f%%' % -v); GE = lambda v: ('%.1f%% above' % v) if v >= 0 else ('%.1f%% below' % -v)
         cl, cn = cq['lows'], cq['now']; done = [e for e in cq['eps'] if e['y1'] is not None]; nup = sum(1 for e in done if e['y1'] > 0); wst = abs(min(e['worst'] for e in done)) if done else 0
         z, an = cq['z25'], cq['any180']; bd = (int(cq['date'][5:7]), int(cq['date'][8:10])) if cq.get('date') else None
         bvd = o['bvx']['date']; rg = '%s–%s' % (P1(min(w['prem'] for w in cl)), P1(max(w['prem'] for w in cl)))
         X['cvdd'] = dict(k='cvdd', zh='CVDD：歷次熊底的長期地板', en='CVDD: the long-run floor under past bear lows',
           modes=[dict(mz='價格與 CVDD', me='Price and CVDD', hz='CVDD（累計價值幣天銷毀）', he='CVDD (cumulative value-days destroyed)', one=1, f='usd0', log=1, rng=0, hero=2, rows=cq['rows'],
                       ser=[ser(3, zh='BTC 價格', en='BTC price', col='ink', w=1.3, op=.7), ser(2, zh='CVDD 高出 25%', en='CVDD +25%', col='c4', dash='4 3', w=1), ser(1, zh='CVDD', en='CVDD', col='c5', w=2)],
-                      marks=[dict(d=w['dn'], v=w['px'], on=0, col='c5', up=0, zh='+' + P1(w['prem']), en='+' + P1(w['prem'])) for w in cl] + [dict(d=cn['dn'], v=cn['px'], on=0, col='ac', up=0, zh='+' + P1(cn['prem']), en='+' + P1(cn['prem']))],
+                      marks=[dict(d=w['dn'], v=w['px'], on=0, col='c5', up=0, zh='+' + P1(w['prem']), en='+' + P1(w['prem'])) for w in cl] + [dict(d=cn['dn'], v=cn['px'], on=0, col='ac', up=0, zh=S1(cn['prem']), en=S1(cn['prem']))],
                       leg=[['c5', '歷次熊底離 CVDD 最近的一天（收盤高出多少）', 'Closest close to CVDD in each past bear (premium)', 'ring'], ['ac', '這一輪到目前最近的一天', 'This cycle\'s closest so far', 'ring']]),
                  dict(mz='價格是它的幾倍', me='Price ÷ CVDD', hz='價格 ÷ CVDD', he='Price ÷ CVDD', f='x2', log=1, rng=0, p=3, npc=1, hero=0, rows=cq['rows'],   # 用倍數配對數座標：2013、2017 年的高峰（上千 %）和靠近地板的 1.0x 倍都看得清楚
                       ser=[ser(5, zh='價格 ÷ CVDD', en='Price ÷ CVDD', col='c5', w=1.8)],
                       refs=[dict(v=1.25, col='c4', zh='高出 25%', en='25% above'), dict(v=1, col='dn', zh='CVDD', en='CVDD')],
-                      marks=[dict(d=w['dn'], v=round(1 + w['prem'] / 100, 3), col='c5', up=0, zh=P1(w['prem']), en=P1(w['prem'])) for w in cl] + [dict(d=cn['dn'], v=round(1 + cn['prem'] / 100, 3), col='ac', up=0, zh=P1(cn['prem']), en=P1(cn['prem']))])],
+                      marks=[dict(d=w['dn'], v=round(1 + w['prem'] / 100, 3), col='c5', up=0, zh=P1(w['prem']), en=P1(w['prem'])) for w in cl] + [dict(d=cn['dn'], v=round(1 + cn['prem'] / 100, 3), col='ac', up=0, zh=S1(cn['prem']), en=S1(cn['prem']))])],
           src='Bitview · %d/%d' % (int(bvd[5:7]), int(bvd[8:10])), srce='Bitview · ' + bvd[5:].replace('-', '/'),
           dz='這是什麼：CVDD（累計價值幣天銷毀）把每天被移動的幣，乘上「放了幾天」和當天價格，從 2009 年累加起來，再除以比特幣存在的天數和一個常數（600 萬）。算出來是一條幾乎只往上走的線（過去一年 %s），2014 年以來四次熊底，收盤最接近時都還高出它 %s，沒有跌破過，所以被當成熊底的長期地板。'
              '怎麼看：第一個檢視是價格（對數刻度）和 CVDD，虛線是高出 25%% 的位置，圓圈標出歷次熊底和這一輪離它最近的一天、高出多少。第二個檢視是價格除以 CVDD，1 倍就是碰到地板。'
@@ -490,7 +492,10 @@ def build(L, N, E, dn, X):
              'Reading it: the first view shows price (log scale) and CVDD, with a dashed line 25%% above it and circles marking the closest day in each past bear and in this cycle, with how far above it was. The second view is price divided by CVDD: 1× is touching the floor. '
              'Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only.' % (SGc(cq['grow']), rg))
         cfew = sum(1 for w in cl if w['prem'] < cq['prem']); pend = [e['d'] for e in cq['eps'] if e['y1'] is None]; all_ = nup == len(done)
-        if cq['prem'] < 25:
+        if cq['prem'] < 0:
+            csz = '價格跌破 CVDD 這條長期地板，收盤低了 %s：2014 年以來 %d 次熊底收盤都沒跌破過，這是第一次，圖上沒有前例可以對照。' % (P1(-cq['prem']), len(cl))
+            cse = 'Price has closed below CVDD, the long-run floor, by %s: in %d bear lows since 2014 no close went below it, so this is the first time and the chart has no precedent.' % (P1(-cq['prem']), len(cl))
+        elif cq['prem'] < 25:
             csz = '價格只比 CVDD 這條長期地板高 %s：照這張圖，這是歷次熊底的位置，但過去 %d 次熊底%s更貼近地板。' % (P1(cq['prem']), len(cl), '最近時都' if cfew == len(cl) else '多半')
             cse = 'Price is only %s above CVDD, the long-run floor: on this chart that is where past bear bottoms were, though %s of the past %d came closer to the floor.' % (P1(cq['prem']), 'all' if cfew == len(cl) else 'most', len(cl))
         elif cq['prem'] < 60:
@@ -498,9 +503,9 @@ def build(L, N, E, dn, X):
         else:
             csz, cse = '價格比 CVDD 這條長期地板高 %s，離地板還遠：這張圖現在不指方向。' % P1(cq['prem']), 'Price is %s above CVDD, the long-run floor, and far from it: the chart gives no direction now.' % P1(cq['prem'])
         X['cvdd']['say'] = own([
-            ('離地板多遠', 'Distance to the floor', P1(cq['prem']), P1(cq['prem']), 'up' if cq['prem'] < 25 else 'neu',
-             '收盤 %s、CVDD %s；30 天前還高出 %s%s。這一輪到目前最近的一天是 %s，高出 %s。' % (Uc(cq['px']), Uc(cq['v']), P1(cq['prem30']), '，一個月裡快速靠近' if cq['prem30'] - cq['prem'] >= 15 else '', MDc(cn['d']), P1(cn['prem'])),
-             'Close %s, CVDD %s; 30 days ago the gap was %s%s. This cycle\'s closest day so far was %s, at %s.' % (Uc(cq['px']), Uc(cq['v']), P1(cq['prem30']), ', so it closed in fast this month' if cq['prem30'] - cq['prem'] >= 15 else '', cn['d'][5:].replace('-', '/'), P1(cn['prem']))),
+            ('離地板多遠', 'Distance to the floor', S1(cq['prem']), S1(cq['prem']), 'neu' if cq['prem'] < 0 else 'up' if cq['prem'] < 25 else 'neu',
+             '收盤 %s、CVDD %s，%s；30 天前還%s%s。這一輪到目前最近的一天是 %s，%s。' % (Uc(cq['px']), Uc(cq['v']), '跌到線下' if cq['prem'] < 0 else '還在線上', GZ(cq['prem30']), ('，一個月裡快速' + ('跌穿' if cq['prem'] < 0 else '靠近')) if cq['prem30'] - cq['prem'] >= 15 else '', MDc(cn['d']), GZ(cn['prem'])),
+             'Close %s, CVDD %s, %s; 30 days ago price was %s%s. This cycle\'s closest day so far was %s, %s.' % (Uc(cq['px']), Uc(cq['v']), 'now below the line' if cq['prem'] < 0 else 'still above it', GE(cq['prem30']), (', so it ' + ('broke through' if cq['prem'] < 0 else 'closed in') + ' fast this month') if cq['prem30'] - cq['prem'] >= 15 else '', cn['d'][5:].replace('-', '/'), GE(cn['prem']))),
             ('歷次熊底', 'Past bear lows', '中位數 ' + P1(cq['low_med']), 'Median ' + P1(cq['low_med']), 'neu',
              '%d 次熊底，收盤最接近 CVDD 時高出 %s，中位數換算今天約 %s。CVDD 一年 %s，橫盤越久地板越高，底部不一定要跌到今天算出來的價位。' % (len(cl), rg, Uc(cq['at_med']), SGc(cq['grow'])),
              'In %d bear lows the closest close was %s above CVDD; the median on today\'s CVDD is about %s. CVDD rose %s in a year, so the longer price moves sideways the higher the floor: a bottom need not reach today\'s numbers.' % (len(cl), rg, Uc(cq['at_med']), SGc(cq['grow']))),
