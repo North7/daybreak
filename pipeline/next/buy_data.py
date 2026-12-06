@@ -995,7 +995,20 @@ def build(L, N, E, dn, X):
         if lo and lo['v'] < 0 and y > 0:
             now_z += '今年 %s 一年變化最低到 %s，之後轉正：用這個口徑看，現在不是在收緊。' % (md(lo['d']), mi('%.1f%%' % lo['v'])); now_e += ' The yearly change bottomed at %s on %s and has since turned positive: by this measure liquidity is not tightening now.' % (mi('%.1f%%' % lo['v']), lo['d'])
         seg_r = [s['r'] for s in x['seg'] if s['r'] is not None]
-        items = [('現在', 'Now', mi('%+.1f%%' % y), mi('%+.1f%%' % y), 'neu', now_z, now_e),
+        pt = x.get('parts'); it_pt = []   # 2026-12-06 使用者問「不是升息、流動性收緊了嗎」：三個組成一年各增減多少
+        if pt:
+            yi = lambda b: (('%.2f 兆' % (b / 1000)) if abs(b) >= 1000 else ('%s 億' % format(round(b * 10), ',')))
+            dy = lambda b: ('+' if b > 0 else '−' if b < 0 else '') + format(abs(round(b * 10)), ',') + ' 億'
+            be = lambda b: ('$%.2fT' % (b / 1000)) if abs(b) >= 1000 else ('$%sB' % format(round(b), ','))
+            de_ = lambda b: ('+' if b > 0 else '−' if b < 0 else '') + '$%sB' % format(abs(round(b)), ',')
+            cf = pt['fed'][1] - pt['fed'][0]; ct = -(pt['tga'][1] - pt['tga'][0]); cr = -(pt['rrp'][1] - pt['rrp'][0])   # 對淨流動性的影響：財政部帳戶和逆回購是減項，增加就是扣掉
+            big = max([('聯準會', 'Fed', cf), ('財政部帳戶', 'Treasury account', ct), ('逆回購', 'Reverse repo', cr)], key=lambda q: abs(q[2]))
+            it_pt = [('一年的增減從哪裡來', 'Where the change came from', '%s %s' % (big[0], dy(big[2])), '%s %s' % (big[1], de_(big[2])), 'neu',
+                      '和一年前（%s）比：聯準會資產負債表 %s → %s，淨流動性 %s；財政部帳戶 %s → %s，淨流動性 %s；逆回購 %s → %s，淨流動性 %s（後兩項是減項，增加就扣掉）。這是錢的數量，不是利率：升息時它也可能增加，例如聯準會停止縮表、開始買短期國庫券，反過來也一樣。' % (
+                        md(pt['d0']), yi(pt['fed'][0]), yi(pt['fed'][1]), dy(cf), yi(pt['tga'][0]), yi(pt['tga'][1]), dy(ct), yi(pt['rrp'][0]), yi(pt['rrp'][1]), dy(cr)),
+                      'Against a year earlier (%s): Fed balance sheet %s → %s, %s to net liquidity; Treasury account %s → %s, %s; reverse repo %s → %s, %s (the last two are subtracted, so a rise counts against). This is a quantity of money, not an interest rate: it can grow while rates rise, for example when the Fed stops shrinking its balance sheet and starts buying bills, and the reverse.' % (
+                        pt['d0'], be(pt['fed'][0]), be(pt['fed'][1]), de_(cf), be(pt['tga'][0]), be(pt['tga'][1]), de_(ct), be(pt['rrp'][0]), be(pt['rrp'][1]), de_(cr)))]
+        items = [('現在', 'Now', mi('%+.1f%%' % y), mi('%+.1f%%' % y), 'neu', now_z, now_e)] + it_pt + [
                  ('和 BTC 的關係', 'Link to BTC', '%s 到 %s' % (sg(min(seg_r)), sg(max(seg_r))), '%s to %s' % (sg(min(seg_r)), sg(max(seg_r))), 'neu',
                   '每一輪的相關係數都是正的（%s 到 %s），但往前挪 13 週就從 %s 降到 %s：它和 BTC 同時動，不能拿來提前看。' % (sg(min(seg_r)), sg(max(seg_r)), sg(lead[0]), sg(lead[13])),
                   'Every cycle shows a positive correlation (%s to %s), but shifting it 13 weeks ahead drops it from %s to %s: it moves with BTC, not ahead of it.' % (sg(min(seg_r)), sg(max(seg_r)), sg(lead[0]), sg(lead[13])))]

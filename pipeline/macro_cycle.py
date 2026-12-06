@@ -145,9 +145,13 @@ def build(bci, walcl, tga, rrp, px, tops, bottoms, last):
     lv = nrows[-1]; d13 = (dt.date.fromisoformat(lv[0]) - dt.timedelta(days=91)).isoformat()
     v13 = max((r for r in nrows if r[0] <= d13), key=lambda r: r[0], default=None)
     lo = min((r for r in nrows if r[0] >= '2026-01-01'), key=lambda r: r[2], default=None)
-    netliq = dict(date=lv[0], v=lv[1], yoy=lv[2], chg13=round(lv[1] - v13[1], 1) if v13 else None, low_yoy=dict(d=lo[0], v=lo[2]) if lo else None,
+    # 2026-12-06 使用者問「不是升息、流動性收緊了嗎，為什麼是增加」：三個組成各自一年的增減（十億美元），和 yoy 用同一個一年前的週三
+    p0 = (dt.date.fromisoformat(lv[0]) - dt.timedelta(days=364)).isoformat()
+    parts = dict(d0=p0, fed=[round(walcl[p0] / 1000, 1), round(walcl[lv[0]] / 1000, 1)], tga=[round(tga[p0] / 1000, 1), round(tga[lv[0]] / 1000, 1)],
+                 rrp=[round(rrp_on(p0), 1), round(rrp_on(lv[0]), 1)]) if p0 in walcl and p0 in tga and lv[0] in walcl and lv[0] in tga else None
+    netliq = dict(date=lv[0], v=lv[1], yoy=lv[2], chg13=round(lv[1] - v13[1], 1) if v13 else None, low_yoy=dict(d=lo[0], v=lo[2]) if lo else None, parts=parts,
                   rows=nrows, seg=nseg, lead=nlead, src='FRED WALCL · WTREGEN · RRPONTSYD',
-                  note='聯準會資產負債表 − 財政部帳戶 − 隔夜逆回購（十億美元，每週三）；rows＝[日期, 淨流動性, 一年變化 %, BTC 一年漲跌 %, BTC 收盤]；seg、lead 同 pmi；只作讀值')
+                  note='聯準會資產負債表 − 財政部帳戶 − 隔夜逆回購（十億美元，每週三）；rows＝[日期, 淨流動性, 一年變化 %, BTC 一年漲跌 %, BTC 收盤]；parts＝三個組成 [一年前, 現在]；seg、lead 同 pmi；只作讀值')
     return dict(pmi=pmi, nl=netliq, segs=seg_lab)
 
 
