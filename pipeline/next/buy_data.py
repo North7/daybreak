@@ -539,6 +539,25 @@ def build(L, N, E, dn, X):
         umk = runmarks(rows, 2, 60, 5, lambda r: '')   # 金額視角的圓圈：同樣是每一段連續增加或減少的最大值，至少 50 億美元才標
         for q in umk: q['zh'] = ym(q['d']) + ' ' + mi('%+.0f' % (q['v'] * 10)) + ' 億'; q['en'] = ym(q['d']) + ' ' + mi('%+.1f' % q['v']).replace('+', '+$').replace('−', '−$') + 'B'
         LG = [['up', '增加：場外美元變多', 'Rising: more dollars on the sidelines', 'box'], ['dn', '減少：場外美元萎縮', 'Falling: sidelined dollars shrinking', 'box']]
+        def dl_mode():   # 2026-12-06 使用者看 30 天線往上轉，問「是資金回流，還是只是走得少了」、「有每天的值可以看嗎」：每天增減的柱子（增加綠、減少紅）加 7 日平均線
+            dd_ = (x or {}).get('daily') or {}; dr = dd_.get('rows') or []
+            if len(dr) < 60: return []
+            z = dr[-1]; d7 = dd_.get('d7'); up, n14 = dd_.get('up14'), dd_.get('n14')
+            b1 = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + '%.1f 億' % abs(v * 10); b1e = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + '$%.2fB' % abs(v)
+            a30 = [r[1] for r in dr if r[0] > z[0] - 30]; a7 = [r[1] for r in dr if r[0] > z[0] - 7]; avg = lambda a: sum(a) / len(a) if a else 0
+            return [dict(mz='每天', me='Daily', hz='當天增減', he='Daily change', f='usdB1', rng=365, rows=dr, hero=0,
+                         ser=[ser(1, zh='當天增減', en='Daily change', t='bar'), ser(2, zh='7 日平均', en='7-day average', col='ink', w=1.6)],
+                         leg=LG + [['ink', '7 日平均', '7-day average', 'line']],
+                         dz=('這是什麼：每天的穩定幣流通量減前一天，柱子綠色是當天增加、紅色是減少；那條線是 7 日平均。日期是收盤日（DefiLlama 標在 00:00 的值算前一天）。'
+                             '怎麼看：30 天增減往上轉，可能是錢真的回來，也可能只是流出變慢，或 30 天前流出最多的那幾天剛好移出計算範圍；看這裡的柱子就分得出來。柱子連續轉綠、7 日平均站上 0，才算回流。'
+                             '現在：%s 當天 %s；近 7 天合計 %s（平均每天 %s），近 30 天平均每天 %s；近 %d 天裡 %d 天增加。'
+                             '要保留的地方：單日數字會受發行商一次性的鑄造或銷毀影響，常常隔天又反過來，看 7 日平均比較穩。') % (
+                               md(day(z[0]).isoformat()), b1(z[1]), b1(d7 if d7 is not None else sum(a7)), b1(avg(a7)), b1(avg(a30)), n14 or 0, up or 0),
+                         de=('What it is: each day\'s stablecoin supply minus the day before; green bars are increases, red decreases; the line is the 7-day average. Dates are close days (DefiLlama\'s 00:00 value counts for the day before). '
+                             'How to read it: when the 30-day change turns up, the money may really be coming back, or outflows may just have slowed, or the heaviest outflow days of 30 days ago may simply have dropped out of the window; these bars tell them apart. It counts as money returning only when the bars stay green and the 7-day average is above 0. '
+                             'Now: %s on %s; %s over the last 7 days (%s a day), %s a day over 30 days; %d of the last %d days were up. '
+                             'Caveats: single days swing with one-off mints or burns by issuers, often reversed the next day, so the 7-day average is steadier.') % (
+                               b1e(z[1]), day(z[0]).strftime('%b ') + str(day(z[0]).day), b1e(d7 if d7 is not None else sum(a7)), b1e(avg(a7)), b1e(avg(a30)), up or 0, n14 or 0))]
         def tb_mode():   # 2026-11-18 使用者要求（Glassnode 週報：穩定幣在美債殖利率上升時縮減；規則見 page.html ㊲ 第二個縱軸）：穩定幣 90 天增減 vs 3 個月美債殖利率 90 天變化（倒過來畫）
             import bisect, math
             tb = (f.get('tbill') or {}).get('rows') or []
@@ -569,7 +588,7 @@ def build(L, N, E, dn, X):
                               ag, cr, ('%+.1f%%' % z[1]).replace('-', '−'), ('%+d' % z[2]).replace('-', '−')))]
         return dict(k='stab', zh='穩定幣總供給', en='Total stablecoin supply',
           modes=[dict(mz='百分比', me='Percent', hz=hz_, he=he_, f='ps2', rows=thin([r[:2] for r in rows], 1), ser=[ser(1, zh='30 天增減', en='30-day change', t='sign', base=0, w=1.5)], marks=runmarks(rows, 1, 60, 2, lambda r: ym(r[0]) + ' ' + pc(r[1], 1)), leg=LG),
-                 dict(mz='金額', me='Dollars', hz=hz_, he=he_, f='usdB', rows=thin([[r[0], r[2]] for r in rows], 1), ser=[ser(1, zh='30 天增減', en='30-day change', t='sign', base=0, w=1.5)], marks=umk, leg=LG)] + tb_mode(),
+                 dict(mz='金額', me='Dollars', hz=hz_, he=he_, f='usdB', rows=thin([[r[0], r[2]] for r in rows], 1), ser=[ser(1, zh='30 天增減', en='30-day change', t='sign', base=0, w=1.5)], marks=umk, leg=LG)] + dl_mode() + tb_mode(),
           dz='全部美元穩定幣流通量的 30 天增減，可以切換看百分比或金額。穩定幣是加密市場裡等著進場的美元：增加代表場外的錢變多，減少代表在萎縮。圓圈是每一段連續增加或減少期間的最大值。總量一直在變大，同樣的金額在幾年前佔的比例高得多，所以跨年比較看百分比，講當下少了多少錢看金額。',
           de='The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.')
 
