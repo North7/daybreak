@@ -180,10 +180,19 @@ def build(L, N, E, dn):
        dz='全網每天實現的獲利減掉虧損。上格價格線上的圓圈大小是當天的金額。可以切換成 30 日累計。', de='Network-wide profit realized each day minus losses. Bubbles on the price line are sized by that day\'s amount. Switch to the 30-day total for the longer view.',
       modes=[dict(mz='每日', me='Daily', rng=180, rows=npl['rows'], p=1, sym=1, bub=dict(c=2, rank=3), ser=[ser(2, zh='每日淨已實現損益', en='Daily net realized P&L', t='bar')],
                   leg=[['up', '淨獲利', 'Net profit', 'box'], ['dn', '淨已實現虧損', 'Net loss', 'box']]),
-             dict(mz='30 日累計', me='30-day total', rng=1460, rows=[list(r_) + [None if r_[3] is None else round(-4 * r_[3], 3)] for r_ in c30['rows']], p=1, hero=0, f='ps2',
-                  ser=[ser(2, zh='30 日累計 ÷ 市值', en='30-day total ÷ market cap', t='bar'), ser(3, zh='已實現虧損分界線：之前 4 年最大 30 日淨獲利 × −1/4', en='Loss line: −¼ × prior 4-year max 30-day net profit', col='dn', w=1.2), ser(6, zh='獲利分界線：之前 4 年最大 30 日淨獲利', en='Profit line: prior 4-year max 30-day net profit', col='up', w=1.2), ser(4, hide=1, f='usdM')],
+             # 2026-12-06 使用者：「改回百分位線」。主線＝之前 4 年第 3 百分位（collect.py G1e）；−1/4 線降為灰色虛線「開始認賠」，這一輪碰到它之後還各再跌 28%–39%
+             dict(mz='30 日累計', me='30-day total', rng=1460, rows=[r_ if len(r_) >= 8 else r_[:3] + [None] + r_[4:6] + [r_[3], None if r_[3] is None else round(-4 * r_[3], 3)] for r_ in c30['rows']], p=1, hero=0, f='ps2',   # rows 舊格式（12/06 之前的 latest.json，只有 −1/4 線）也轉得過來
+                  ser=[ser(2, zh='30 日累計 ÷ 市值', en='30-day total ÷ market cap', t='bar'), ser(3, zh='投降線：之前 4 年第 3 百分位', en='Capitulation line: 3rd percentile of the prior 4 years', col='dn', w=1.2),
+                       ser(6, zh='開始認賠：之前 4 年最大 30 日淨獲利 × −1/4', en='Loss-taking begins: −¼ × prior 4-year max 30-day net profit', col='k2', w=1, dash='4 3'),
+                       ser(7, zh='獲利分界線：之前 4 年最大 30 日淨獲利', en='Profit line: prior 4-year max 30-day net profit', col='up', w=1.2), ser(4, hide=1, f='usdM')],
                   marks=[dict(d=t['x'], v=t['price'], on='p', col='ac', up=1, zh=t['date'][:7], en=t['date'][:7]) for t in c30['trig']],
-                  leg=[['up', '30 日累計淨獲利', '30-day net profit', 'box'], ['dn', '30 日累計淨已實現虧損', '30-day net loss', 'box'], ['ac', '首次觸發', 'First trigger', 'ring']])])
+                  leg=[['up', '30 日累計淨獲利', '30-day net profit', 'box'], ['dn', '30 日累計淨已實現虧損', '30-day net loss', 'box'], ['ac', '首次跌破投降線', 'First break of the capitulation line', 'ring']],
+                  dz='這是什麼：全網 30 天累計的淨已實現損益，除以當天市值。橘線是投降線：之前 4 年裡最低的 3%%；灰色虛線是之前 4 年最大 30 日淨獲利的 −1/4，碰到只代表開始認賠。'
+                     '怎麼看：圓圈是每次第一天跌破橘線（相隔 90 天以上才算新的一次）。2015 年以來跌破 %d 次，都在熊市大認賠，牛市回落沒碰過；2018-11、2020-03、2022-12 之後 180 天大漲，2022-06 之後又跌了 21%%。'
+                     '要保留的地方：樣本只有幾次；灰線這一輪碰了三次，之後各再跌 28%%–39%%，所以不拿它當訊號。' % len(c30['trig']),
+                  de='What it is: network net realized P&L summed over 30 days, divided by market cap. The orange line is the capitulation line: the lowest 3%% of the prior four years. The grey dashed line is −¼ of the largest 30-day net profit in the prior four years; touching it only means loss-taking has begun. '
+                     'How to read it: circles mark the first day of each break below the orange line (a new one only after 90 days). It has broken %d times since 2015, all in bear-market capitulations and never in a bull pullback; 180 days after 2018-11, 2020-03 and 2022-12 price was far higher, while after 2022-06 it fell another 21%%. '
+                     'Caveats: only a handful of cases; the grey line was touched three times this cycle and each time price fell another 28%%–39%%, so it is not used as a signal.' % len(c30['trig']))])
     n3 = o['npl365']; wan = lambda v: ('+' if v > 0 else '−') + ('%.0f' % abs(v / 10))
     c_n365 = dict(k='npl365', zh='淨已實現損益（一年累計）', en='Net Realized Profit/Loss (1-year sum)', f='kbtc', rows=n3['rows'], p=1,
       ser=[ser(2, zh='一年累計', en='One-year sum', t='sign', base=0)], leg=[['up', '賺錢賣出比較多', 'More sold at a profit', 'box'], ['dn', '賠錢賣出比較多', 'More sold at a loss', 'box']],

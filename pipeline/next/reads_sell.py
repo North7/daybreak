@@ -110,8 +110,8 @@ def npl(L):
     return sz, se, [
         it('近 7 天', 'Last 7 days', yi(n['sum7_usd_m']), bn(n['sum7_usd_m']), 'down' if n['sum7_usd_m'] < 0 else 'up', '前 7 天 %s：%s。' % (yi(n['sum7_prev_usd_m']), '認賠變多' if w and n['sum7_usd_m'] < 0 else '比前一週好'),
            'The week before: %s; %s.' % (bn(n['sum7_prev_usd_m']), 'more loss-taking' if w and n['sum7_usd_m'] < 0 else 'better than the week before')),
-        it('30 天累計', '30-day total', pc(c['pct_mcap'], 2), pc(c['pct_mcap'], 2), 'neu', '%s，佔市值 %s；過去投降約在 %s。' % (yi(c['usd_m']), pc(c['pct_mcap'], 2), pc(c['thr_pct_mcap'], 1)),
-           '%s, %s of market cap; past capitulations ran to about %s.' % (bn(c['usd_m']), pc(c['pct_mcap'], 2), pc(c['thr_pct_mcap'], 1))),
+        it('30 天累計', '30-day total', pc(c['pct_mcap'], 2), pc(c['pct_mcap'], 2), 'neu', '%s，佔市值 %s；投降線（之前 4 年最低 3%%）在 %s%s。' % (yi(c['usd_m']), pc(c['pct_mcap'], 2), pc(c['thr_pct_mcap'], 1), '，%s 起跌破' % md(c['trig'][-1]['date']) if c['pct_mcap'] <= c['thr_pct_mcap'] and c.get('trig') else ''),
+           '%s, %s of market cap; the capitulation line (lowest 3%% of the prior four years) is at %s%s.' % (bn(c['usd_m']), pc(c['pct_mcap'], 2), pc(c['thr_pct_mcap'], 1), ', broken since %s' % mde(c['trig'][-1]['date']) if c['pct_mcap'] <= c['thr_pct_mcap'] and c.get('trig') else '')),
         it('上次大額已實現虧損', 'Last big loss day', md(ls['date']), mde(ls['date']), 'neu', '%s %s，近一年最極端的 %d%%。' % (ymd(ls['date']), yi(ls['usd_m']), max(1, round(ls['rank'] + .5))), '%s on %s, in the most extreme %d%% of the year.' % (bn(ls['usd_m']), ymde(ls['date']), max(1, round(ls['rank'] + .5))))]
 
 def agepl(L):
