@@ -490,7 +490,7 @@ Neutral: Total gamma within 45 days is −$11M: −$9M above price and −$2M be
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-06 14:23 UTC
+Source: Deribit · 12-06 14:45 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -506,11 +506,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $453M of bids and $324M of asks, a ratio of 1.40: thicker support below.
+Bullish: Within ±15%: $446M of bids and $325M of asks, a ratio of 1.37: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-06 14:25 UTC
+Source: 13 exchanges · ±15% · snapshot 12-06 14:46 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -846,7 +846,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bullish: The Asian OTC USDT premium is +0.56%, above the exchange rate: Asian buyers are keen.
+Bullish: The Asian OTC USDT premium is +0.53%, above the exchange rate: Asian buyers are keen.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (34 days so far).
 
@@ -1161,9 +1161,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −3.2% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −3.9% to 2.9% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.2–3.1%, which is very low: little demand to be long; perpetual funding is −17.0% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.9–2.9%, which is very low: little demand to be long; perpetual funding is −17.6% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1249,9 +1249,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $35K and $56.8K, with a 59% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $35.2K and $57.1K, with a 59% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 82 days out) the 25–75 range is $35K to $56.8K; at the 2027/09/24 expiry the median is $43.1K, with a 59% chance of settling below the realized price $51.9K and 22% of settling above the STH cost $66.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 82 days out) the 25–75 range is $35.2K to $57.1K; at the 2027/09/24 expiry the median is $43.7K, with a 59% chance of settling below the realized price $51.9K and 23% of settling above the STH cost $66.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
