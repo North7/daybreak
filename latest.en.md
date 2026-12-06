@@ -1,6 +1,6 @@
 # Daybreak · Dec 5, 2026 close edition, No.61
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 130 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 137 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-05
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: loss-taking takes over from liquidations. Long-term
 
 BTC close $43,028 (-5.3%)
 
-130 charts. Today: 35 bullish, 52 bearish, 40 neutral, 3 reference charts without a lean.
+137 charts. Today: 35 bullish, 53 bearish, 46 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -141,6 +141,16 @@ Source: Fitted daily using only data up to that day
 
 Page: https://daybreak.aronlab.dev/en/charts/pl/
 
+### MVRV ÷ prior-cycle peak
+
+Bullish: Leaning up: the top is far off. Price would need about $107,701 to hit the warning line, and the top radar and Pi Cycle are both cold; this chart measures distance to a top, not where the bottom is.
+
+What it shows: What it is: MVRV is price divided by the average cost of all coins (the price when each coin last moved). 1× means holders are break-even on average; the higher it is, the more they are up and the hotter the market. Each cycle's top comes at a lower MVRV, so this chart compares today's MVRV with the last top's peak; a ratio of 1 would be as hot as then. Reading it: the line is that ratio; the red lines at 0.75 and 0.80 are warning lines, shaded above 0.75, and they count only after five straight days above. The red dot is the ratio at the 2025 top. Caveats: the chart starts in 2021 and has seen only two tops, 2021 and 2025; the warning lines were set by looking at them.
+
+Source: CoinMetrics · since 2021
+
+Page: https://daybreak.aronlab.dev/en/charts/p20/
+
 ### Top three indicators
 
 Bullish: All three top indicators are cold, far from the top zone. This card only measures distance from a top, not where the bottom is.
@@ -160,16 +170,6 @@ What it shows: What it is: the raw values of the three top indicators over the p
 Source: 12/5 · 4-yr percentile
 
 Page: https://daybreak.aronlab.dev/en/charts/p6v/
-
-### MVRV ÷ prior-cycle peak
-
-Bullish: Leaning up: the top is far off. Price would need about $107,701 to hit the warning line, and the top radar and Pi Cycle are both cold; this chart measures distance to a top, not where the bottom is.
-
-What it shows: What it is: MVRV is price divided by the average cost of all coins (the price when each coin last moved). 1× means holders are break-even on average; the higher it is, the more they are up and the hotter the market. Each cycle's top comes at a lower MVRV, so this chart compares today's MVRV with the last top's peak; a ratio of 1 would be as hot as then. Reading it: the line is that ratio; the red lines at 0.75 and 0.80 are warning lines, shaded above 0.75, and they count only after five straight days above. The red dot is the ratio at the 2025 top. Caveats: the chart starts in 2021 and has seen only two tops, 2021 and 2025; the warning lines were set by looking at them.
-
-Source: CoinMetrics · since 2021
-
-Page: https://daybreak.aronlab.dev/en/charts/p20/
 
 ### Top radar: three gauges that lit up at the 2025 top
 
@@ -269,25 +269,15 @@ Source: Bitview · 12/05
 
 Page: https://daybreak.aronlab.dev/en/charts/vddm/
 
-### Realized Price by Coin Age
+### Realized Price by Coin Age: the Cross
 
-Bearish: Price is 36.4% below what buyers of the last 3–6 months paid, and the two earlier groups are underwater too: on this chart it still looks like a bear market, and a rally back to their cost is likely to meet break-even selling.
+Neutral: Coins bought 6–12 months ago cost $79.4K, 22.4% below those bought 12–18 months ago ($102.3K); the lines crossed down in Jul 2026, and price is −34% since.
 
-What it shows: What it is: coins grouped by when they were bought (last moved), with each group's average cost. Price below a group's cost means that group is underwater, and rallies back to their cost tend to meet people selling to break even. Reading it: the first view shows the cost of coins bought 6–12 months ago and 12–18 months ago; the newer group falling below the older one (red dots) means new buyers paid less, which has come near bear-market bottoms, and crossing back above (green dots) has roughly marked the start of the main bull leg. The second view sets the 3–6 month buyers' cost against price: green rings are the first reclaim after a bear market, grey rings other reclaims. The third view is coins bought one week to one month ago. Caveats: these lines are what people paid months ago, so they lag price a long way and price has usually moved by the time they cross; only 3–4 cycles, plus a brief post-pandemic cross in 2020.
+What it shows: What it is: the average cost of coins bought (last moved) 6–12 months ago and 12–18 months ago. Reading it: the newer group's cost falling below the older group's (red dots, a cross down) means new buyers paid less, which has come near past bear-market bottoms; crossing back above (green dots, a cross up) has roughly marked the start of the main bull leg. Caveats: both lines are what people paid six to eighteen months ago, so they lag price a long way and price has usually moved by the time they cross; only 4 cycles, plus a brief post-pandemic cross in 2020.
 
 Source: Bitview · 12/5
 
-Page: https://daybreak.aronlab.dev/en/charts/agecost/
-
-### Hash Ribbons: are miners capitulating
-
-Neutral: Miners are switching off (capitulation): that used to come near bottoms, but in recent years what followed was about the same as any day, so it is background only.
-
-What it shows: What it is: hashrate is the total computing power of all mining rigs. When its 30-day average drops below the 60-day, miners are switching off, usually because mining no longer pays and they are forced to sell (miner capitulation, red shade). Capriole's original version (from the author of Hash Ribbons) takes as its signal the first day after capitulation ends that the 10-day price average crosses above the 20-day; circles mark it on price. Reading it: the lower pane shows the two hashrate averages, green between them while the 30-day is on top and red while it is below. Circles are coloured by whether price was higher (green) or lower (red) a year later; those under a year old get another colour. Only capitulations of 14 days or more count here. Caveats: before 2021 there were 9 signals and price was higher a year later 9 times; since 2021 only 3 of the 5 with a full year were higher, median +25%, about the same as any day in that span (52% higher, median +13%). Rig efficiency, hosting and hashrate rental have changed why miners switch off, so the link to price is weaker than it was. A reading only.
-
-Source: Bitview · 12/05
-
-Page: https://daybreak.aronlab.dev/en/charts/hashr/
+Page: https://daybreak.aronlab.dev/en/charts/agex/
 
 ### Versus past cycles: after the top
 
@@ -383,6 +373,16 @@ What it shows: Short-term holders are coins held under 155 days. The orange line
 Source: Bitview · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/sthgap/
+
+### Realized Price by Coin Age
+
+Bearish: Price is 36.4% below what buyers of the last 3–6 months paid, and below the cost of buyers from one week to one month ago ($65,085): on this chart recent buyers are underwater, and a rally back to their cost is likely to meet break-even selling.
+
+What it shows: What it is: coins grouped by when they were bought (last moved), with each group's average cost. Price below a group's cost means that group is underwater, and rallies back to their cost tend to meet people selling to break even. Reading it: the first view sets the 3–6 month buyers' cost against price: green rings are the first reclaim after a bear market, grey rings other reclaims. The second view is coins bought one week to one month ago. The cross between the 6–12 and 12–18 month groups is on its own chart, "Realized Price by Coin Age: the 6–12 vs 12–18 month cross". Caveats: these lines are what people paid weeks to months ago, so they lag price, and price has usually moved by the time it crosses them.
+
+Source: Bitview · 12/5
+
+Page: https://daybreak.aronlab.dev/en/charts/agecost/
 
 ### Supply cost-basis quantiles
 
@@ -637,11 +637,21 @@ Page: https://daybreak.aronlab.dev/en/charts/npl/
 
 Bearish: Holders of 6+ months account for 63% of realized profit and 35% of realized loss; most loss-taking is by recent buyers.
 
-What it shows: Coins sold each day are grouped by holding time; each layer is that group's share of the 30-day total, stacked to 100% with the oldest at the bottom. Switch between realized profit and realized loss. The headline figure is the four groups held 6+ months combined: when it rises in realized loss, holders of more than half a year are selling at a loss too. The data is per transaction output, so an exchange moving coins internally counts as a sale. "Old coins, daily" is a different cut: no 30-day sum, just how much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only.
+What it shows: Coins sold each day are grouped by holding time; each layer is that group's share of the 30-day total, stacked to 100% with the oldest at the bottom. Switch between realized profit and realized loss. The headline figure is the four groups held 6+ months combined: when it rises in realized loss, holders of more than half a year are selling at a loss too. The data is per transaction output, so an exchange moving coins internally counts as a sale. Daily dollar amounts are on the separate "Old-coin realized profit, daily" chart. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only.
 
 Source: Bitview · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/agepl/
+
+### Old-coin realized profit, daily
+
+Neutral: On Dec 5 coins held 2+ years realized $964M of profit, $801M of it from 5+ years, the largest day of the past year.
+
+What it shows: How much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. No 30-day sum and no shares: just the dollar amount old coins sold (or moved) that day. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only.
+
+Source: Bitview · 12/5
+
+Page: https://daybreak.aronlab.dev/en/charts/oldpl/
 
 ### STH vs LTH Realized Loss
 
@@ -692,6 +702,16 @@ What it shows: The dollar amount sold at a loss each day. Lines link price lows 
 Source: Bitview · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/rloss/
+
+### Realized Loss ÷ 1-Year Realized Profit
+
+Neutral: Daily realized loss (7-day average) is 251.2 bp of the past year's realized profit, above the 47.9 line, the highest on record.
+
+What it shows: The 7-day average of daily realized loss divided by realized profit over the past year, in basis points per day. Using a year of profit as the base puts different eras on one scale: above the dashed line (the 95th percentile of history up to that day) the losses are as large as only past lows have seen; those days are the red dots on the price above, bigger the further above the line. Now 251.2, above the 47.9 line, the highest on record. It crossed 24 times since 2014: higher 60 days later 13 times, median +6%; higher 180 days later 16 times, median +27%, though the median drawdown along the way was −14%, and in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18% to 39% afterwards. Bitview data, not entity-adjusted. A reading, not a signal.
+
+Source: Bitview · 12/5
+
+Page: https://daybreak.aronlab.dev/en/charts/rlossr/
 
 ### Sell-Side Risk Ratio
 
@@ -760,6 +780,16 @@ What it shows: The estimated cost of mining one bitcoin from difficulty and dail
 Source: Bitview · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/pcost/
+
+### Hash Ribbons: are miners capitulating
+
+Neutral: Miners are switching off (capitulation): that used to come near bottoms, but in recent years what followed was about the same as any day, so it is background only.
+
+What it shows: What it is: hashrate is the total computing power of all mining rigs. When its 30-day average drops below the 60-day, miners are switching off, usually because mining no longer pays and they are forced to sell (miner capitulation, red shade). Capriole's original version (from the author of Hash Ribbons) takes as its signal the first day after capitulation ends that the 10-day price average crosses above the 20-day; circles mark it on price. Reading it: the lower pane shows the two hashrate averages, green between them while the 30-day is on top and red while it is below. Circles are coloured by whether price was higher (green) or lower (red) a year later; those under a year old get another colour. Only capitulations of 14 days or more count here. Caveats: before 2021 there were 9 signals and price was higher a year later 9 times; since 2021 only 3 of the 5 with a full year were higher, median +25%, about the same as any day in that span (52% higher, median +13%). Rig efficiency, hosting and hashrate rental have changed why miners switch off, so the link to price is weaker than it was. A reading only.
+
+Source: Bitview · 12/05
+
+Page: https://daybreak.aronlab.dev/en/charts/hashr/
 
 ## Demand: Who is buying and where the money comes from
 
@@ -962,6 +992,16 @@ Source: DefiLlama · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/stab/
 
+### Stablecoin supply vs the T-bill yield
+
+Neutral: Stablecoins are −7.2% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 78% of days.
+
+What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −7.2% over 90 days and the yield is +45 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
+
+Source: DefiLlama · FRED DTB3 · 12/5
+
+Page: https://daybreak.aronlab.dev/en/charts/staby/
+
 ### Stablecoin Supply Ratio (SSR) Oscillator
 
 Neutral: The SSR Oscillator is −2.89, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
@@ -1092,11 +1132,31 @@ Page: https://daybreak.aronlab.dev/en/charts/tk/
 
 Bearish: BTC has badly lagged stocks and gold for two months, falling far more than the Nasdaq; bond markets price a hike and BTC moves with the Nasdaq, so the backdrop offers no help.
 
-What it shows: The first view shows how BTC, the S&P 500, the Nasdaq and gold have each moved over the last two months. The second is the share of the last 90 US sessions in which BTC rose more than the S&P 500; above 50% means BTC won on more days. The third, "rises less, falls more", measures how much of the Nasdaq 100's moves BTC follows, with what happened over the 60 days after each past episode. Gold is proxied by a token backed by one ounce of gold.
+What it shows: The first view shows how BTC, the S&P 500, the Nasdaq and gold have each moved over the last two months. The second is the share of the last 90 US sessions in which BTC rose more than the S&P 500; above 50% means BTC won on more days. Gold is proxied by a token backed by one ounce of gold.
 
 Source: FRED · Kraken · 12/3
 
 Page: https://daybreak.aronlab.dev/en/charts/stk/
+
+### Nasdaq drawdowns and how far BTC follows
+
+Neutral: The Nasdaq's deepest fall this year is 18.1%, deeper than the 54-year median (14.9%); a 10% drop for BTC within four months is common anyway (60% from any day), rising to 86% when the Nasdaq fell 10% or more over the same stretch.
+
+What it shows: Two views: how far the Nasdaq fell from each year's high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.
+
+Source: FRED NASDAQCOM · Kraken · 12/5
+
+Page: https://daybreak.aronlab.dev/en/charts/ndd/
+
+### BTC vs the Nasdaq 100: rising less, falling more
+
+Bearish: Over the last 60 US sessions BTC kept 35% of the Nasdaq 100's up days and took 137% of its down days: rising less and falling more, since Nov 18.
+
+What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 34.8% on up days, 137.4% on down days (stock data to 2026-12-04). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 43% ended lower 60 days later, median +6.2%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
+
+Source: FRED NASDAQ100 · Kraken · 12/4
+
+Page: https://daybreak.aronlab.dev/en/charts/stkc/
 
 ### US dollar net liquidity
 
@@ -1236,6 +1296,16 @@ What it shows: Implied volatility (DVOL) is the 30-day move the options market i
 Source: Deribit DVOL · Kraken RV30 · last 12 months
 
 Page: https://daybreak.aronlab.dev/en/charts/vol/
+
+### After DVOL spikes
+
+Neutral: DVOL is 102.4, with another spike on Dec 4 (high 139), outcome pending; of 7 past fall-driven volatility spikes, 4 bottomed within 90 days and 3 fell 29%–41% further.
+
+What it shows: What it is: every daily DVOL close since data began in March 2021, with BTC price on top. A spike means DVOL hit 90 or more intraday while BTC sat 20% or more below its highest close of the past 30 days: fear from a fall. Hits within 30 days count as one. How to read it: circles mark the first day of each spike; green means BTC fell less than 5% further within 90 days (4 times, the low 7–32 days later), red means it fell 29%–41% further (3 times). Caveats: only 7 cases, split about evenly, so this does not call a bottom; DVOL measures how big moves may be, not their direction.
+
+Source: Deribit DVOL · 2026-12-05
+
+Page: https://daybreak.aronlab.dev/en/charts/volspk/
 
 ### Implied volatility term structure
 
