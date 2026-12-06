@@ -583,29 +583,32 @@ try:
     #   舊規則拿上一輪熊市的大認賠當標準，本輪最深 −2.28% 只到第 7 百分位、沒有觸發。新規則即時可行回測（2015 起）：2015-01、2018-11、2020-03、2022-05、
     #   2022-11、2026-02、2026-06 七次，牛市回落最多只走到線的 46%；係數 0.24–0.27 結果相同。代價：2022 年那次由 6/16 提早到 5/20，之後再跌約 40%。
     #   看過 2026 結果才定的；2028-03 以後 2024-03 的獲利高點移出視窗，線會變淺。舊規則的觸發另存 trig_old 供對照
+    # 2026-12-06 使用者看完回測說「改回百分位線」：−1/4 線假設認賠會跟著獲利一輪比一輪小，這一輪不成立（12/05 到 −5.24%，和 2022 年 −6～−7% 差不多、是線的 3.6 倍）；
+    #   −1/4 線這一輪觸發 2026-02、06、11 三次，之後各再跌 39%、28%、30%。主線（thr、trig）改回 4 年第 3 百分位：2015 起只在 2018-11、2020-03、2022-06、2022-12、2026-12-03 觸發，
+    #   牛市回落沒碰過，而且這一輪的深認賠進到視窗後線會自己變深。−1/4 線降為淡色參考「開始認賠」（q_pct_mcap、trig_q）。這也是看過結果才改的，只有 4、5 次樣本
     _c30 = []
     for j in range(29, len(_nd)):
         if (dt.date.fromisoformat(_nd[j][0]) - dt.date.fromisoformat(_nd[j - 29][0])).days == 29:
             cs_ = sum(x[2] for x in _nd[j - 29:j + 1]); _c30.append((_nd[j][0], _nd[j][1], cs_, cs_ / _nd[j][3]))
-    _cr = [x[3] for x in _c30]; c_rows, trig, last_t, trig_old, last_o, gmax = [], [], None, [], None, None
+    _cr = [x[3] for x in _c30]; c_rows, trig, last_t, trig_q, last_o, gmax = [], [], None, [], None, None
     _new = lambda d0_, lt_: lt_ is None or (dt.date.fromisoformat(d0_) - dt.date.fromisoformat(lt_)).days > 90
     for j, (d_, p_, cs_, r_) in enumerate(_c30):
         w_ = sorted(_cr[max(0, j - 1460):j])
         if d_ < '2015-01-01' or len(w_) < 700: continue
-        thr_ = -0.25 * w_[-1] if w_[-1] > 0 else w_[int(len(w_) * 0.03)]; pc_ = round(sum(v_ < r_ for v_ in w_) / len(w_) * 100, 1)
+        thr_ = w_[int(len(w_) * 0.03)]; q_ = -0.25 * w_[-1] if w_[-1] > 0 else None; pc_ = round(sum(v_ < r_ for v_ in w_) / len(w_) * 100, 1)
         if j == len(_c30) - 1: k_ = max(range(max(0, j - 1460), j), key=lambda q_: _cr[q_]); gmax = dict(date=_c30[k_][0], pct_mcap=round(_cr[k_] * 100, 2))
-        c_rows.append([_dn0(d_), round(p_), round(r_ * 100, 3), round(thr_ * 100, 3), round(cs_ / 1e6), pc_])
+        c_rows.append([_dn0(d_), round(p_), round(r_ * 100, 3), round(thr_ * 100, 3), round(cs_ / 1e6), pc_, None if q_ is None else round(q_ * 100, 3), round(max(w_[-1], 0) * 100, 3)])
         if r_ <= thr_:
             if _new(d_, last_t): trig.append(dict(date=d_, x=_dn0(d_), price=round(p_), usd_m=round(cs_ / 1e6)))
             last_t = d_
-        if r_ <= w_[int(len(w_) * 0.03)]:
-            if _new(d_, last_o): trig_old.append(d_)
+        if q_ is not None and r_ <= q_:
+            if _new(d_, last_o): trig_q.append(d_)
             last_o = d_
     _top = (MV.get('top2025') if 'MV' in globals() else None) or '2025-10-06'; _tx = _dn0(_top)   # 最近一次週期頂部之後最深的一點（看本輪有沒有觸發）
     _mn = min((r_ for r_ in c_rows if r_[0] >= _tx), key=lambda r_: r_[5], default=None)
-    R['npl']['cum30'] = dict(date=_c30[-1][0], usd_m=c_rows[-1][4], pct_mcap=c_rows[-1][2], pct_4y=c_rows[-1][5], thr_pct_mcap=c_rows[-1][3], trig=trig, trig_old=trig_old, green_max=gmax,
+    R['npl']['cum30'] = dict(date=_c30[-1][0], usd_m=c_rows[-1][4], pct_mcap=c_rows[-1][2], pct_4y=c_rows[-1][5], thr_pct_mcap=c_rows[-1][3], q_pct_mcap=c_rows[-1][6], trig=trig, trig_q=trig_q, green_max=gmax,
                              min_since_top=dict(top=_top, x=_mn[0], price=_mn[1], pct_4y=_mn[5], usd_m=_mn[4]) if _mn else None,
-                             rows=c_rows[::-1][::2][::-1], note='30 日累計 ÷ 市值；thr＝之前 4 年最大 30 日淨獲利 × −1/4（2026-11-04 起；trig_old 是舊規則 4 年第 3 百分位）；trig＝首次跌破（相隔 90 天）；2015 起每 2 天一點；只作讀值')
+                             rows=c_rows[::-1][::2][::-1], note='rows＝[日, 價格, 30 日累計 ÷ 市值 %, 主線＝之前 4 年第 3 百分位 %, 30 日累計百萬美元, 4 年百分位, 淡線＝之前 4 年最大 30 日淨獲利 × −1/4 %, 獲利線＝之前 4 年最大 30 日淨獲利 %]；trig＝首次跌破主線（相隔 90 天）；trig_q＝首次跌破 −1/4 淡線（2026-11-04～12-05 曾是主線）；2015 起每 2 天一點；只作讀值')
 except Exception as e: errors.append(f'npl {e}')
 # 2026-10-09 P23 修訂：市場階段的佐證燈號（只顯示、不作為門檻）。回測（2014 起、3–4 輪）沒有任何單一指標同時兼顧速度與少假訊號，
 # 交易所供給 90 日轉負換視窗長度就失效、且 2025 年 99% 的日子成立，所以從牛市必要條件降為佐證之一
