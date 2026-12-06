@@ -701,7 +701,11 @@ def build(L, N, E, dn, X):
 
     def c_supliq():   # 顏色：drawOc 的 ocCol（OC_KIND 裡 illiquid-supply、highly-liquid-supply 都是 s3→c4）
         vz = o.get('viz') or {}; MD = [('illiquid-supply', '非流動性供給', 'Illiquid supply'), ('highly-liquid-supply', '高流動性供給', 'Highly liquid supply')]
-        modes = [dict(mz=zh, me=en, rows=vz[k]['rows'], hz=zh + '（顆）', he=en + ' (BTC)', ser=[ser(1, zh=zh, en=en, col='c4', w=1.7)]) for k, zh, en in MD if has(vz.get(k))]
+        PR = {'illiquid-supply': dict(ud=['跌價中有人囤', 'Hoarding into the drop', '價格跌、很少動的錢包裡的幣反而增加：有人在低價收進來放著，浮動籌碼變少。分類是估算的，會事後修正。', 'Price fell while coins in rarely-spending wallets rose: someone is buying low and holding, so less float. The classification is an estimate and is revised later.'],
+                                      du=['漲時囤幣流出', 'Hoards released on the rise', '價格漲、非流動性供給反而減少：原本囤著的幣拿出來賣，或移到常交易的錢包。', 'Price rose while illiquid supply fell: hoarded coins are being sold or moved to wallets that trade often.']),
+              'highly-liquid-supply': dict(ud=['跌時流動籌碼變多', 'More float in the drop', '價格跌、常交易的錢包裡的幣反而增加：可交易、可能被賣出的籌碼變多。', 'Price fell while coins in frequently-trading wallets rose: more float that could be sold.'],
+                                           du=['漲時流動籌碼變少', 'Less float on the rise', '價格漲、常交易的錢包裡的幣反而減少：籌碼被收走，上方的賣壓比較輕。', 'Price rose while highly liquid supply fell: float is being absorbed, so less supply overhead.'])}   # ⑮ 5 數字並排：一升一降各代表什麼（2026-12-06）
+        modes = [dict(mz=zh, me=en, rows=vz[k]['rows'], hz=zh + '（顆）', he=en + ' (BTC)', pr=PR[k], ser=[ser(1, zh=zh, en=en, col='c4', w=1.7)]) for k, zh, en in MD if has(vz.get(k))]
         if not modes: return NA('supliq', '流動性供給', 'Supply by liquidity', '非流動性和高流動性供給（onchain.viz）', 'illiquid and highly liquid supply (onchain.viz)')
         from say_data import own   # 2026-11-15 舊版這兩張是單獨的面板，沒有接到讀值；直接寫 30 天變化
         def sl30(k, zh, en):

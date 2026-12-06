@@ -1564,7 +1564,7 @@ html.share .frl { display: none; }
    2. 資料來源：每張卡片標題右邊一行（照舊版面板右上），分享頁尾再寫一次加日期。
    3. 結論分兩塊：讀數（白話一句，不重講大數字）和我們的看法（立場、會改變看法）。立場只在網站上看，分享模式和運營截圖都藏。
    4. 數字：一萬顆以上寫「萬顆」（英文 K），同一張卡片所有地方同一個寫法；比頂部寫 ±%，不寫倍數。
-   5. 數量型指標和價格的 30 天漲跌並排，方向相反標「背離」。
+   5. 數量型指標和價格的 30 天漲跌並排，只放在卡片寫了 pr（一升一降各代表什麼）的圖；方向相反時標那張卡自己的白話標籤（不寫「背離」），點開寫怎麼算、代表什麼，圖上淡色標出比的那 30 天（2026-12-06 使用者：「背離」沒解釋、圖上沒標記；賣壓累積這種用價格算出來的指數本來就跟價格反向，不放）。
    6. 不帶方向的分段（籌碼厚、薄）不用綠和紅，用琥珀和青，並在圖上直接標價位和顆數。
    7. 分享模式（?share、?share=45，可加 &k=圖代號）：字級 ×1.3、藏按鈕和導覽、加頁尾、固定 16:9 或 4:5、動畫全關。 */
 .ol-src { margin-left: auto; min-width: 0; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .02em; color: var(--k2); }
@@ -1611,6 +1611,9 @@ html.share .ol-t.e2 > .ol-e { font-size: 15px; }
 .ol-pair em { font: 600 10.5px/1.5 var(--f-mono); font-style: normal; letter-spacing: .06em; }
 .ol-pair b { margin-left: 5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ol-pair i { font-style: normal; font: 600 10.5px/1.4 var(--f-mono); letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; color: var(--sheet); background: var(--c5); }
+details.ol-pair { display: block; } details.ol-pair > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; list-style: none; cursor: pointer; width: fit-content; } details.ol-pair > summary::-webkit-details-marker { display: none; }
+details.ol-pair > summary i { display: inline-flex; align-items: center; gap: 4px; } details.ol-pair > summary .ic { width: 10px; height: 10px; fill: currentColor; transition: transform .5s var(--spring); } details.ol-pair[open] > summary .ic { transform: rotate(180deg); } details.ol-pair > summary:hover i { filter: brightness(1.12); }
+details.ol-pair > p { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--c5) 55%, transparent); color: color-mix(in srgb, var(--ink) 78%, var(--sheet)); max-width: 62ch; } details.ol-pair > p b { margin: 0; color: var(--ink); font-weight: 600; }   /* 2026-12-06 點開的說明：怎麼算、代表什麼 */
 .sy-read, .sy-view { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sy-view { margin-top: 4px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
 .sy-view .sy-t { color: var(--vc, var(--k2)); }
@@ -1902,7 +1905,8 @@ function initOC() {
     const a = tf(lo), b = tf(hi), pad = s.dom ? 0 : ((b - a) * .07 || 1), Y = v => yb - 4 - (tf(v) - (a - pad)) / ((b - a + 2 * pad) || 1) * (yb - y1 - 8), cl = y => Math.max(y1, Math.min(yb, y)), af = s.f;
     /* 底色：期間、區帶 */
     const spl = [];   /* 段落的標籤：擠在一起時留比較長的那一段（㉕） */
-    (s.spans || []).forEach(q => { if (q.b < t0) return; const x0 = Math.max(0, X(q.a)), x1 = Math.min(pw, X(q.b)); if (x1 - x0 < .5) return; const ya = q.below != null ? cl(Y(q.below)) : 0; g += `<rect x="${F1(x0)}" y="${F1(ya)}" width="${F1(x1 - x0)}" height="${F1(yb - ya)}" fill="${CV(q.col)}" fill-opacity="${q.soft ? .09 : Math.max(.16, q.op || .18)}"/>`; const sl = T(q.zh, q.en); if (sl && pw >= 420) spl.push([x1 - x0, (x0 + x1) / 2, Math.max(ya, y1) + 14, sl, CV(q.col)]); });
+    const pv9 = MINI ? null : pairV(s, c), sps9 = pv9 && pv9.w ? (s.spans || []).concat([{ a: pv9.a[0], b: pv9.z[0], col: 'c5', soft: 1, zh: '近 30 天：' + pv9.w[0], en: 'Last 30 days: ' + pv9.w[1] }]) : s.spans;   /* ⑮ 5：數字並排標了的那 30 天 */
+    (sps9 || []).forEach(q => { if (q.b < t0) return; const x0 = Math.max(0, X(q.a)), x1 = Math.min(pw, X(q.b)); if (x1 - x0 < .5) return; const ya = q.below != null ? cl(Y(q.below)) : 0; g += `<rect x="${F1(x0)}" y="${F1(ya)}" width="${F1(x1 - x0)}" height="${F1(yb - ya)}" fill="${CV(q.col)}" fill-opacity="${q.soft ? .09 : Math.max(.16, q.op || .18)}"/>`; const sl = T(q.zh, q.en); if (sl && pw >= 420) spl.push([x1 - x0, (x0 + x1) / 2, Math.max(ya, y1) + 14, sl, CV(q.col)]); });
     { const put = []; spl.slice().sort((a, b) => b[0] - a[0]).forEach(q => { const hw = [...q[3]].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 12 : 7), 16) / 2, a = q[1] - hw - 3, b = q[1] + hw + 3; if (put.some(z => z[2] === q[2] && a < z[1] && b > z[0])) return; put.push([a, b, q[2]]); g += `${PL(q[1], q[2], q[3], q[4], 'middle', 1, [0, pw])}`; }); }
     (s.zones || []).forEach(q => { const ya = q.hi == null ? y1 : cl(Y(q.hi)), yz = q.lo == null ? yb : cl(Y(q.lo)); if (yz - ya < 1) return; g += `<rect x="0" y="${F1(ya)}" width="${pw}" height="${F1(yz - ya)}" fill="${CV(q.col)}" fill-opacity="${q.op || .19}"/>`; });
     (s.bands || []).forEach(q => { if (q.col2) { const P = {}; for (let j = 1; j < rows.length; j++) { const r0 = rows[j - 1], r1 = rows[j]; if ([r0[q.a], r0[q.b], r1[q.a], r1[q.b]].some(v => v == null)) continue; const key = r1[q.a] >= r1[q.b] ? q.col : q.col2, xa = F1(X(r0[0])), xb = F1(X(r1[0])); P[key] = (P[key] || '') + `M${xa},${F1(Y(r0[q.a]))}L${xb},${F1(Y(r1[q.a]))}L${xb},${F1(Y(r1[q.b]))}L${xa},${F1(Y(r0[q.b]))}Z`; } Object.keys(P).forEach(key => { g += `<path d="${P[key]}" fill="${CV(key)}" fill-opacity="${Math.max(.3, q.op || .32)}"/>`; }); return; }
@@ -2625,13 +2629,21 @@ function initOC() {
     if (!read && !view) return ''; const rest = its.filter(q => q !== vw && q !== rd), sc = (TN[(rd || vw || {}).tone] || TN.neu)[2];
     return `<div class="ol-say" style="--sc:var(--${sc})">${read}${view}${rest.length ? `<details class="sy-m"><summary${ib('全部讀值', 'All readings')}>${IC('chev')}<span>${rest.length}</span></summary>${rest.map(row).join('')}</details>` : ''}</div>`;
   }
-  /* 兩個數字並排（⑮）：數量型的指標（顆、美元）和價格各自 30 天的漲跌，方向相反而且都超過 1% 標「背離」 */
+  /* 兩個數字並排（⑮ 5）：數量型的指標（顆、美元）和價格各自 30 天的漲跌。2026-12-06 起只放在卡片寫了 pr 的圖：pr.ud＝指標漲、價格跌，pr.du＝指標跌、價格漲，各是 [標籤, 英文標籤, 代表什麼, 英文]。
+     方向相反而且兩邊都超過 1% 才標，標籤點開寫怎麼算、代表什麼；圖上用淡色標出比的那 30 天（pairV 給畫圖用） */
   const PAIRF = { btc0: 1, n0: 1, usd0: 1, usdM: 1 };
+  const pairV = (s, c) => {
+    if (!s.pr || !isT(c) || s.one) return null; const q = hero(s), f = q.f || s.f; if (!PAIRF[f] || q.t === 'bar') return null; const rows = s.rows, z = atv(rows, q.c, null); if (!z || !(z[q.c] > 0)) return null; const a = atv(rows, q.c, z[0] - 30); if (!a || a[0] > z[0] - 20 || !(a[q.c] > 0)) return null;
+    const pz = pxAt(s, z[0]), pa = pxAt(s, z[0] - 30); if (!(pa > 0) || !(pz > 0)) return null; const ci = (z[q.c] / a[q.c] - 1) * 100, cp = (pz / pa - 1) * 100, dv = Math.sign(ci) !== Math.sign(cp) && Math.abs(ci) > 1 && Math.abs(cp) > 1;
+    return { q, f, a, z, pa, pz, ci, cp, w: dv ? (ci > 0 ? s.pr.ud : s.pr.du) || null : null };
+  };
   function pairHtml(s, c) {
-    if (!isT(c) || s.one) return ''; const q = hero(s), f = q.f || s.f; if (!PAIRF[f] || q.t === 'bar') return ''; const rows = s.rows, z = atv(rows, q.c, null); if (!z || !(z[q.c] > 0)) return ''; const a = atv(rows, q.c, z[0] - 30); if (!a || a[0] > z[0] - 20 || !(a[q.c] > 0)) return '';
-    const pz = pxAt(s, z[0]), pa = pxAt(s, z[0] - 30); if (!(pa > 0) || !(pz > 0)) return ''; const ci = (z[q.c] / a[q.c] - 1) * 100, cp = (pz / pa - 1) * 100, dv = Math.sign(ci) !== Math.sign(cp) && Math.abs(ci) > 1 && Math.abs(cp) > 1;
-    const b = (lb, v) => `<span>${esc(lb)}<b style="color:${CV(v >= 0 ? 'up' : 'dn')}">${sgn(v, 1)}%</b></span>`;
-    return `<p class="ol-pair"><em>${T('近 30 天', '30 days')}</em>${b(T(q.zh, q.en) || T(c.zh, c.en), ci)}${b(T('價格', 'Price'), cp)}${dv ? `<i>${T('背離', 'Diverging')}</i>` : ''}</p>`;
+    const v = pairV(s, c); if (!v) return ''; const nm = T(v.q.zh, v.q.en) || T(c.zh, c.en), pf = 'usd0';
+    const b = (lb, x) => `<span>${esc(lb)}<b style="color:${CV(x >= 0 ? 'up' : 'dn')}">${sgn(x, 1)}%</b></span>`, row = `<em>${T('近 30 天', '30 days')}</em>${b(nm, v.ci)}${b(T('價格', 'Price'), v.cp)}`;
+    if (!v.w) return `<p class="ol-pair">${row}</p>`;
+    const how = T(`比較 ${ymd(v.a[0])} 和 ${ymd(v.z[0])}：${nm}從 ${fm(v.f, v.a[v.q.c])} 到 ${fm(v.f, v.z[v.q.c])}（${sgn(v.ci, 1)}%），價格從 ${fm(pf, v.pa)} 到 ${fm(pf, v.pz)}（${sgn(v.cp, 1)}%）。一個漲、一個跌，而且兩邊都動了 1% 以上才標；圖上淡色那段就是這 30 天。`,
+      `Comparing ${ymd(v.a[0])} with ${ymd(v.z[0])}: ${nm} went from ${fm(v.f, v.a[v.q.c])} to ${fm(v.f, v.z[v.q.c])} (${sgn(v.ci, 1)}%), price from ${fm(pf, v.pa)} to ${fm(pf, v.pz)} (${sgn(v.cp, 1)}%). It is flagged only when one rises and the other falls, each by more than 1%; the shaded stretch on the chart is those 30 days.`);
+    return `<details class="ol-pair"><summary${ib('這個標籤怎麼算、代表什麼', 'How this tag is worked out and what it means')}>${row}<i>${esc(T(v.w[0], v.w[1]))}${IC('chev')}</i></summary><p><b>${T('怎麼算', 'How')}</b>　${esc(how)}</p><p><b>${T('代表什麼', 'What it means')}</b>　${esc(T(v.w[2], v.w[3]))}</p></details>`;
   }
   /* 2026-12-02 新與持續中：連續超過 7 天、也沒有更極端的異動標 on＝持續中，卡上照樣看得到（灰點、不跳），但不算進右下角的提示和清單的數字 */
   const sgOn = c => (c && c.sig || []).filter(q => !q.on).length;
