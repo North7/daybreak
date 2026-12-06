@@ -1464,6 +1464,18 @@ try:
                         chg30_usd_b=round((sc[k9][1] - _sb(k9, 30)) / 1e9, 1) if _sb(k9, 30) else None, pct30=_pctl(h30, ch(30)), n30=len(h30),
                         rows=[[_dn9(d_), round(v_ / 1e9, 1)] for d_, v_ in sc if d_ >= '2020-01-01'][::-3][::-1],   # 2026-11-09 圖改成上格價格、下格 30 天增減：從近 2 年放寬到 2020 起（每 3 天一點）
                         note='DefiLlama 全部美元穩定幣流通量；只作讀值')
+    # 2026-12-06 使用者看 30 天線往上轉，問「是資金回流，還是只是走得少了」：每天增減＋7 日平均（十億美元），2023 起；前後差一天才算（缺日不算）
+    dl_ = []
+    for j in range(1, len(sc)):
+        if (dt.date.fromisoformat(dS[j]) - dt.date.fromisoformat(dS[j - 1])).days == 1 and dS[j] >= '2022-12-24': dl_.append([dS[j], (sc[j][1] - sc[j - 1][1]) / 1e9])
+    dr_ = []
+    for j, (d_, v_) in enumerate(dl_):
+        w_ = [x[1] for x in dl_[max(0, j - 6):j + 1] if (dt.date.fromisoformat(d_) - dt.date.fromisoformat(x[0])).days < 7]
+        if d_ >= '2023-01-01': dr_.append([_dn9(d_), round(v_, 3), round(sum(w_) / len(w_), 3) if len(w_) >= 5 else None])
+    if dr_:
+        l14 = dr_[-14:]
+        R['stables']['daily'] = dict(rows=dr_, d7=round(sum(r[1] for r in dr_[-7:]), 2), up14=sum(1 for r in l14 if r[1] > 0), n14=len(l14),
+                                     note='rows＝[日期, 當天增減, 7 日平均]，十億美元；日期是收盤日（DefiLlama 00:00 的值算前一天）')
 except Exception as e: errors.append(f'stables {e}')
 # G9a2. 2026-12-01 使用者看了貝格先生的「SSR Oscillator」後說「加這個指標」：穩定幣供應比率（SSR）震盪指標（ssr_osc.py）
 try:
