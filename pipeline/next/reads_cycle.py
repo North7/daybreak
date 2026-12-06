@@ -361,32 +361,51 @@ def npl365(L):
                   'Around tops, the one-year total of profit-taking peaked at %s in %s; last cycle it reached only %s.' % (kb(tp[i]), ty[i], kb(tp[-1]))))
     return sz, se, out
 
+def agex_bt(a):
+    """各幣齡已實現價格交叉的回測（2026-12-07）：每次交叉之後到下一次交叉（或今天）價格最多再跌多少、一年後漲跌。leans.agex 也用"""
+    d0 = dt.date(1970, 1, 1); dn = lambda s_: (dt.date.fromisoformat(s_) - d0).days
+    P = {r[0]: r[1] for r in a['rows'] if r[1]}; ks = sorted(P); cr = a['crosses']; out = []
+    for i, x in enumerate(cr):
+        t = dn(x['date']); e = dn(cr[i + 1]['date']) if i + 1 < len(cr) else ks[-1]
+        seg = [P[d] for d in ks if t <= d <= e]; y = next((P[d] for d in range(t + 365, t + 372) if d in P), None)
+        out.append(dict(date=x['date'], kind=x['kind'], price=x['price'], low=min(0, round((min(seg) / x['price'] - 1) * 100)) if seg else None, y1=round((y / x['price'] - 1) * 100) if y else None))
+    return out
+
 def agecost(L):
-    # 2026-11-25 改寫（WRITING.md）：補上標題（舊版 c36['since'] 是 None 時整張卡沒有讀數）；先講近期買家賺還是賠，再講兩條長線的交叉
-    a = L['cycle']['age_cost']; c = a['c36']; lc = a['last_cross']; px = a['price']; dth = lc['kind'] == 'death'
-    dc = [x['days_to_next'] for x in a['crosses'] if x['kind'] == lc['kind'] and x.get('days_to_next')]
-    both = '更早買的兩批也都在虧損' if px < min(a['c612'], a['c1218']) else '更早買的兩批都有賺錢' if px > max(a['c612'], a['c1218']) else '更早買的兩批一賺一賠'
-    bothe = 'and the two earlier groups are underwater too' if px < min(a['c612'], a['c1218']) else 'while the two earlier groups are in profit' if px > max(a['c612'], a['c1218']) else 'and of the two earlier groups one is up, one down'
+    # 2026-11-25 改寫（WRITING.md）；2026-12-07 6–12 對 12–18 個月的交叉拆成 agex（layout.py），這張只講近期買家的成本
+    a = L['cycle']['age_cost']; c = a['c36']; w = a.get('c1m') or {}; px = a['price']
+    wz = ('，也%s 1 週到 1 個月前買的人的成本（%s）' % ('高於' if w['above'] else '低於', usd(w['cost']))) if w else ''; we = (', and %s the cost of buyers from one week to one month ago (%s)' % ('above' if w['above'] else 'below', usd(w['cost']))) if w else ''
     if c['above']:
-        sz = '價格比近 3–6 個月買幣的人的成本高 %.1f%%，這批人有賺錢，%s：照這張圖，近期買家撐得住，反彈比較不會遇到解套賣壓。' % (c['gap_pct'], both)
-        se = 'Price is %.1f%% above what buyers of the last 3–6 months paid, so they are in profit, %s: on this chart recent buyers are holding up, and rallies meet less break-even selling.' % (c['gap_pct'], bothe)
+        sz = '價格比近 3–6 個月買幣的人的成本高 %.1f%%%s：照這張圖，近期買家有賺錢，反彈比較不會遇到解套賣壓。' % (c['gap_pct'], wz)
+        se = 'Price is %.1f%% above what buyers of the last 3–6 months paid%s: on this chart recent buyers are in profit, and rallies meet less break-even selling.' % (c['gap_pct'], we)
     else:
-        sz = '價格比近 3–6 個月買幣的人的成本低 %.1f%%，%s：照這張圖，還是熊市裡的樣子，反彈到他們的成本附近容易遇到想解套的賣壓。' % (abs(c['gap_pct']), both)
-        se = 'Price is %.1f%% below what buyers of the last 3–6 months paid, %s: on this chart it still looks like a bear market, and a rally back to their cost is likely to meet break-even selling.' % (abs(c['gap_pct']), bothe)
+        sz = '價格比近 3–6 個月買幣的人的成本低 %.1f%%%s：照這張圖，近期買家在虧損，反彈到他們的成本附近容易遇到想解套的賣壓。' % (abs(c['gap_pct']), wz)
+        se = 'Price is %.1f%% below what buyers of the last 3–6 months paid%s: on this chart recent buyers are underwater, and a rally back to their cost is likely to meet break-even selling.' % (abs(c['gap_pct']), we)
     s_ = c.get('since'); sd, sn = (s_['date'], s_['days']) if isinstance(s_, dict) else (s_, c.get('days')) if s_ else (None, None)
-    up_ = [u for u in c.get('ups') or [] if u['date'] <= a['date']]; lu = up_[-1] if up_ else None
     tail = ('，%s 起 %d 天' % (ymd(sd), sn)) if sd and sn else ''; taile = (', since %s, %d days' % (ymde(sd), sn)) if sd and sn else ''
     out = [it('近 3–6 個月的買家', 'Buyers of the last 3–6 months', usd(c['cost']), usd(c['cost']), 'up' if c['above'] else 'down',
               '這是他們的平均成本，收盤在它%s%s。這條線 30 天%s了 %s。' % ('上面' if c['above'] else '下面', tail, '下降' if c['chg30'] < 0 else '上升', usd(abs(c['chg30']))),
               'This is their average cost; the close is %s it%s. The line %s %s in 30 days.' % ('above' if c['above'] else 'below', taile, 'fell' if c['chg30'] < 0 else 'rose', usd(abs(c['chg30']))))]
-    out.append(it('半年到一年半前的買家', 'Buyers 6–18 months ago', '%s / %s' % (kusd(a['c612']), kusd(a['c1218'])), '%s / %s' % (kusd(a['c612']), kusd(a['c1218'])), 'neu',
-                  '6–12 個月前買的平均成本，比 12–18 個月前買的%s %.1f%%，%s 交叉%s。%s' % ('低' if a['gap_pct'] < 0 else '高', abs(a['gap_pct']), ym(lc['date']), '往下' if dth else '往上',
-                      '較新的一批買得比較便宜，過去出現在熊市底部附近。' if dth else '較新的一批買得比較貴，過去大約是主升段開始的時候。'),
-                  'Coins bought 6–12 months ago cost %.1f%% %s those bought 12–18 months ago; the lines crossed %s in %s. %s' % (abs(a['gap_pct']), 'less than' if a['gap_pct'] < 0 else 'more than', 'down' if dth else 'up', yme(lc['date']),
-                      'The newer group bought cheaper, which has come near past bear-market bottoms.' if dth else 'The newer group paid more, which has roughly marked the start of the main bull leg.')))
+    if w:
+        wt = ('，%s 起 %d 天' % (ymd(w['since']), w['days'])) if w.get('since') and w.get('days') else ''; wte = (', since %s, %d days' % (ymde(w['since']), w['days'])) if w.get('since') and w.get('days') else ''
+        out.append(it('1 週到 1 個月前的買家', 'Buyers of 1 week to 1 month ago', usd(w['cost']), usd(w['cost']), 'up' if w['above'] else 'down',
+                      '收盤在它%s%s；這條線 30 天%s了 %s。' % ('上面' if w['above'] else '下面', wt, '下降' if w['chg30'] < 0 else '上升', usd(abs(w['chg30']))),
+                      'The close is %s it%s; the line %s %s in 30 days.' % ('above' if w['above'] else 'below', wte, 'fell' if w['chg30'] < 0 else 'rose', usd(abs(w['chg30'])))))
+    return sz, se, out
+
+def agex(L):   # 2026-12-07 從 agecost 拆出來（layout.py）：6–12 對 12–18 個月的已實現價格交叉
+    a = L['cycle']['age_cost']; lc = a['last_cross']; dth = lc['kind'] == 'death'; B = agex_bt(a)
+    pa = [b for b in B if b['kind'] == lc['kind'] and b['date'] != lc['date']]; gone = (a['price'] / lc['price'] - 1) * 100
+    dc = [x['days_to_next'] for x in a['crosses'] if x['kind'] == lc['kind'] and x.get('days_to_next')]
+    sz = '6–12 個月前買的成本 %s，比 12–18 個月前買的（%s）%s %.1f%%；%s %s交叉，之後價格 %s。' % (kusd(a['c612']), kusd(a['c1218']), '低' if a['gap_pct'] < 0 else '高', abs(a['gap_pct']), ym(lc['date']), '往下' if dth else '往上', pc(gone, 0))
+    se = 'Coins bought 6–12 months ago cost %s, %.1f%% %s those bought 12–18 months ago (%s); the lines crossed %s in %s, and price is %s since.' % (kusd(a['c612']), abs(a['gap_pct']), 'below' if a['gap_pct'] < 0 else 'above', kusd(a['c1218']), 'down' if dth else 'up', yme(lc['date']), pc(gone, 0))
+    y1 = [b['y1'] for b in pa if b['y1'] is not None]; lo = [b['low'] for b in pa if b['low'] is not None]
+    out = [it('過去 %d 次%s交叉之後' % (len(pa), '往下' if dth else '往上'), 'After %d past crosses %s' % (len(pa), 'down' if dth else 'up'), '一年後 %d／%d 較高' % (sum(v > 0 for v in y1), len(y1)), '%d of %d higher a year on' % (sum(v > 0 for v in y1), len(y1)), 'neu',
+              '一年後 %s 到 %s；交叉之後價格最多再跌 %d%%（這一輪已跌 %d%%）。' % (pc(min(y1), 0), pc(max(y1), 0), -min(lo), round(-min(0, gone))) if y1 and lo else '',
+              'A year later %s to %s; after the cross price fell at most %d%% further (this cycle: %d%% so far).' % (pc(min(y1), 0), pc(max(y1), 0), -min(lo), round(-min(0, gone))) if y1 and lo else '')]
     if dc: out.append(it('過去要多久翻回來' if dth else '過去要多久翻下去', 'How long it took to flip back', '%d–%d 天' % (min(dc), max(dc)), '%d–%d days' % (min(dc), max(dc)), 'neu',
-                         '過去 %d 次從交叉%s到重新%s花的時間；這一輪才過了 %d 天。兩條線是半年到一年半前的買價，比價格落後很多，交叉時價格往往已經走了一段。' % (len(dc), '往下' if dth else '往上', '翻上去' if dth else '翻下去', a['days_since']),
-                         'The time it took in %d past cases to go from this cross back the other way; this cycle is %d days in. Both lines are what people paid six to eighteen months ago, so they lag price a long way, and price has usually moved by the time they cross.' % (len(dc), a['days_since'])))
+                         '過去 %d 次從交叉%s到重新%s花的時間；這一輪才過了 %d 天。' % (len(dc), '往下' if dth else '往上', '翻上去' if dth else '翻下去', a['days_since']),
+                         'The time it took in %d past cases to go from this cross back the other way; this cycle is %d days in.' % (len(dc), a['days_since'])))
     return sz, se, out
 
 def hashr_bv(L, hb):   # 2026-11-19 Hash Ribbons 改成圖（bv_more.py 第 7 項）：讀值照回測，用 Bitview 的算力，和圖同一份
@@ -527,7 +546,7 @@ def mon(L):   # 2026-11-25 改寫：只有十幾個樣本，季節性不能當�
            '中位數 %s（一半的年份比它好、一半比它差）；好壞差很多，最好的 %d 年 %s、最差的 %d 年 %s。' % (pc(c['med']), c['best_y'], pc(c['best'], 0), c['worst_y'], pc(c['worst'], 0)),
            'Median %s (half the years did better, half worse). The spread is wide, from %s in %d to %s in %d.' % (pc(c['med']), pc(c['best'], 0), c['best_y'], pc(c['worst'], 0), c['worst_y']))]
 
-CARDS = dict(dawn=dawn, stage=stage, regime=regime, hnupl=hnupl, rup=rup, aviv=aviv, rrisk=rrisk, pl=pl, p6=p6, p20=p20, pi=pi, tmh=tmh, lthloss=lthloss, npl365=npl365, agecost=agecost, hashr=hashr, cyccmp=cyccmp, capeff=capeff, path=path, long=long, mon=mon)
+CARDS = dict(dawn=dawn, stage=stage, regime=regime, hnupl=hnupl, rup=rup, aviv=aviv, rrisk=rrisk, pl=pl, p6=p6, p20=p20, pi=pi, tmh=tmh, lthloss=lthloss, npl365=npl365, agecost=agecost, agex=agex, hashr=hashr, cyccmp=cyccmp, capeff=capeff, path=path, long=long, mon=mon)
 # 舊版沒有「怎麼讀」的卡片，這裡補上（中、英各三行內）
 HOWX = {
     'stage': (['只看兩件事：價格和 200 日均線（過去 200 天收盤的平均），加上「投降」有沒有出現過。', '熊市 → 過渡 → 牛市；牛市成立後鎖定，要在往下走的均線下連 30 天才退回熊市，所以標籤反應慢。', '其他佐證只顯示、不參與判定；這是背景標籤，不指短線方向。'],

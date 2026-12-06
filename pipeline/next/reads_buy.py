@@ -197,6 +197,15 @@ def stab(L):
         it('30 天', '30 days', '%s 億美元' % sn0(s['chg30_usd_b'] * 10), sg(s['chg30_usd_b']) + 'B', 'down' if dn else 'up', '%s，2021 年以來第 %d 百分位。' % (pc(s['chg30_pct'], 2), round(s['pct30'])), '%s, the %s percentile since 2021.' % (pc(s['chg30_pct'], 2), ord_en(s['pct30']))),
         it('7 天', '7 days', pc(s['chg7_pct'], 2), pc(s['chg7_pct'], 2), 'neu', '90 天 %s。' % pc(s['chg90_pct'], 2), '%s over 90 days.' % pc(s['chg90_pct'], 2))]
 
+def staby(L):   # 2026-12-07 從 stab 拆出來（layout.py）；數字在 buy_data.c_stab 的 tb_mode 算好放在 flows._staby
+    t = L['flows'].get('_staby')
+    if not t: return None
+    sz = '穩定幣 90 天 %s，3 個月美債殖利率 90 天 %s 個基點；2022 年起兩條同方向的日子約 %d%%。' % (pc(t['s90']), sg(t['y90'], 0), t['ag'])
+    se = 'Stablecoins are %s over 90 days and the 3-month T-bill yield is %s bp; since 2022 the two have moved the same way on about %d%% of days.' % (pc(t['s90']), sg(t['y90'], 0), t['ag'])
+    return sz, se, [
+        it('殖利率 90 天', 'Yield, 90 days', '%s 個基點' % sg(t['y90'], 0), '%s bp' % sg(t['y90'], 0), 'neu', '3 個月美債殖利率（FRED DTB3）的 90 天變化；圖上倒過來畫。', 'The 90-day change in the 3-month T-bill yield (FRED DTB3); drawn inverted.'),
+        it('關係多強', 'How strong the link is', '%.2f' % t['cr'], '%.2f' % t['cr'], 'neu', '每 90 天取一點（%d 點）的相關係數：殖利率是原因之一，加密市場自己的需求也在推。' % t['n'], 'Correlation on %d non-overlapping 90-day points: yields are one driver, crypto demand is another.' % t['n'])]
+
 def _coh(L): return {c['key']: c for c in L['onchain']['whales']['cohorts']}
 def whale(L):
     C = _coh(L); a, b, c = C['100_1k'], C['1k_10k'], C['ge10k']; d30 = a['chg30'] + b['chg30']; d7 = a['chg7'] + b['chg7']
@@ -277,6 +286,35 @@ def stk(L):
         it('近兩個月', 'Two months', pc(r[1]), pc(r[1]), 'neu', '自 %s：S&P 500 %s、那斯達克 %s、黃金 %s。' % (ymd(b['rel']['start']), pc(r[2]), pc(r[3]), pc(r[4])), 'Since %s: S&P 500 %s, Nasdaq %s, gold %s.' % (ymde(b['rel']['start']), pc(r[2]), pc(r[3]), pc(r[4]))),
         it('90 日勝率', '90-day win rate', '%.0f%%' % b['win90'], '%.0f%%' % b['win90'], 'neu', '近 90 個美股交易日 BTC 漲幅大於 S&P 500 的比例；上次高於 50%% 是 %s。' % md(b['last_above50']), 'Share of the last 90 US sessions where BTC beat the S&P 500; last above 50%% on %s.' % mde(b['last_above50']))]
 
+def stkc(L):   # 2026-12-07 從 stk 拆出來（layout.py）：跟漲少、跟跌多
+    n = L['flows'].get('ndx_cap')
+    if not n: return None
+    bk, bs = n['back'], n['base']; sn = ('，%s 起' % md(n['since'])) if n['on'] and n.get('since') else ''; sne = (', since %s' % mde(n['since'])) if n['on'] and n.get('since') else ''
+    sz = '近 60 個美股交易日，那斯達克 100 漲的日子 BTC 跟到 %.0f%%、跌的日子跌了它的 %.0f%%：%s。' % (n['uc'], n['dc'], ('跟漲少、跟跌多' + sn) if n['on'] else '不是跟漲少、跟跌多')
+    se = 'Over the last 60 US sessions BTC kept %.0f%% of the Nasdaq 100\'s up days and took %.0f%% of its down days: %s.' % (n['uc'], n['dc'], ('rising less and falling more' + sne) if n['on'] else 'not rising less and falling more')
+    return sz, se, [
+        it('跟漲／跟跌', 'Up / down capture', '%.0f%% / %.0f%%' % (n['uc'], n['dc']), '%.0f%% / %.0f%%' % (n['uc'], n['dc']), 'down' if n['on'] else 'neu',
+           '漲的日子 BTC 平均漲了那斯達克的 %.1f%%，跌的日子跌了它的 %.1f%%；美股資料到 %s。' % (n['uc'], n['dc'], md(n['date'])),
+           'On up days BTC rose %.1f%% as much as the Nasdaq, on down days it fell %.1f%% as much; stock data to %s.' % (n['uc'], n['dc'], mde(n['date']))),
+        it('過去進入之後 60 天', 'After past entries', '%d／%d 較低' % (bk['lower'], bk['n']), '%d of %d lower' % (bk['lower'], bk['n']), 'neu',
+           '中位數 %s；隨便一天之後 60 天較低的是 %d%%，中位數 %s。相鄰的幾次樣本重疊，只能說多半偏弱。' % (pc(bk['med']), bs['lower'], pc(bs['med'])),
+           'Median %s; from any day, %d%% were lower 60 days later, median %s. Neighbouring cases overlap, so it only says weaker more often than not.' % (pc(bk['med']), bs['lower'], pc(bs['med'])))]
+
+def ndd(L):   # 2026-12-07 從 stk 拆出來（layout.py）：那斯達克歷年回撤、BTC 跟著跌多少（兩個檢視一份讀數）
+    nd = L['flows'].get('ndx_dd')
+    if not nd or not nd.get('cur'): return None
+    cu, sc = nd['cur'], nd['sc']; a = sc['any']; G = {g['id']: g for g in sc['groups']}; b = G['big']; dp = cu['dd'] < nd['med']
+    p0 = lambda v: ('%d%%' % v).replace('-', M)
+    sz = '那斯達克今年最深跌了 %.1f%%，比過去 %d 年的中位數（%.1f%%）%s；BTC 四個月內跌過 10%% 本來就常見（任何一天起算 %d%%），那斯達克同期再跌 10%% 以上時升到 %d%%。' % (abs(cu['dd']), nd['n'], abs(nd['med']), '深' if dp else '淺', a['p10'], b['p10'])
+    se = 'The Nasdaq\'s deepest fall this year is %.1f%%, %s than the %d-year median (%.1f%%); a 10%% drop for BTC within four months is common anyway (%d%% from any day), rising to %d%% when the Nasdaq fell 10%% or more over the same stretch.' % (abs(cu['dd']), 'deeper' if dp else 'shallower', nd['n'], abs(nd['med']), a['p10'], b['p10'])
+    return sz, se, [
+        it('那斯達克今年', 'Nasdaq this year', pc(cu['dd']), pc(cu['dd']), 'neu',
+           '%s 高點 %s 點，%s 收盤最低；現在離高點 %s。過去 %d 年有 %d 年跌得更深。' % (md(cu['pk']), format(cu['ypv'], ','), md(cu['lo']), pc(cu['now']), nd['n'], nd['deeper']),
+           'From the %s high of %s to the %s low; now %s from the high. %d of the past %d years fell further.' % (mde(cu['pk']), format(cu['ypv'], ','), mde(cu['lo']), pc(cu['now']), nd['deeper'], nd['n'])),
+        it(b['zh'], b['en'], '%d%%' % b['p10'], '%d%%' % b['p10'], 'neu',
+           'BTC 跌過 10%% 的比例；最深跌幅中位數 %s，跌 20%% 以上的 %d%%（任何一天 %d%%）。' % (p0(b['med']), b['p20'], a['p20']),
+           'Share of cases where BTC fell 10%%+; median deepest fall %s, 20%%+ falls in %d%% (any day %d%%).' % (p0(b['med']), b['p20'], a['p20']))]
+
 def macro(L):
     f = L['flows']['fred']; nq, dx = f['NASDAQCOM']['corr30'], f['DTWEXBGS']['corr30']; ri = L['flows']['dfii10']
     hi = nq >= .5
@@ -286,5 +324,5 @@ def macro(L):
         it('BTC–美元', 'BTC–dollar', sg(dx, 2), sg(dx, 2), 'neu', '關係不明顯。' if abs(dx) < .3 else ('美元走強時 BTC 偏弱。' if dx < 0 else '和美元同向。'), 'No clear link.' if abs(dx) < .3 else ('BTC tends to weaken as the dollar strengthens.' if dx < 0 else 'Moves with the dollar.')),
         it('10 年期實質利率', '10-year real yield', '%.2f%%' % ri['value'], '%.2f%%' % ri['value'], 'neu', ('2%% 以上偏緊，持有不生息資產的機會成本高；近 20 天 %s 個基點。' if ri['value'] >= 2 else '近 20 天 %s 個基點。') % sg(ri['chg_20obs_bp'], 0), ('Above 2%% is tight: holding a non-yielding asset costs more; %s bp over 20 days.' if ri['value'] >= 2 else '%s bp over 20 days.') % sg(ri['chg_20obs_bp'], 0))]
 
-CARDS = {'etf': etf, 'cot': cot, 'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'kp': kp, 'exflow': exflow, 'exch': exch, 'ad': ad, 'dmd': dmd, 'capflow': capflow, 'grad': grad, 'rcliq': rcliq, 'rlc': rlc, 'stab': stab,
+CARDS = {'etf': etf, 'cot': cot, 'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'kp': kp, 'exflow': exflow, 'exch': exch, 'ad': ad, 'dmd': dmd, 'capflow': capflow, 'grad': grad, 'rcliq': rcliq, 'rlc': rlc, 'stab': stab, 'staby': staby, 'stkc': stkc, 'ndd': ndd,
          'whale': whale, 'whalet': whalet, 'lthnet': lthnet, 'lsrchg': lsrchg, 'sthd': sthd, 'dorm': dorm, 'svd': svd, 'tk': tk, 'stk': stk, 'macro': macro}

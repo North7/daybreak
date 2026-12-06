@@ -14,9 +14,10 @@ for _h, _ks in (
           'sthgap liq book bookimb gex strike k20 legs urpdchg sthsig pnlr conf fedmkt'),
     ('m', 'etf20 etfb cot stab ssro ad dmd rcliq whale whalet whstrip whcorr lthnet lsrchg sthd exch capflow grad supliq dorm '
           'sopr soprf rpl rloss npl lthrl lthpk lthvs agepl ssr sec mom oldc pullback sx profit '
-          'regime regc stage r2y macro stk netliq miners hashr agecost cohort levels urpd conc tiercost etfcost dd'),
+          'regime regc stage r2y macro stk netliq miners hashr agecost cohort levels urpd conc tiercost etfcost dd '
+          'stkc ndd staby rlossr volspk oldpl'),   # 2026-12-07 拆出來的卡（layout.py）
     ('l', 'dawn dawnc avgd avgdc hnupl rup aviv rrisk pl p6 p6v p20 radar radarv pi tm tmh lthloss npl365 psx cvdd vddm mvrvh '
-          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury'),
+          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex'),
 ):
     for _k in _ks.split(): HR[_k] = _h
 

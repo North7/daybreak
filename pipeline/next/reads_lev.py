@@ -64,19 +64,29 @@ def vol(L):
         out.append(it('IV Rank', 'IV Rank', '%d' % round(k['rank']), '%d' % round(k['rank']), 'neu',
                       '一年裡 DVOL 收盤最低 %.1f、最高 %.1f，現在在中間的 %d%% 位置。' % (k['y_lo'], k['y_hi'], round(k['rank'])),
                       'Over the past year DVOL closed between %.1f and %.1f; it now sits %d%% of the way up.' % (k['y_lo'], k['y_hi'], round(k['rank']))))
+    if sp is not None:
+        out.append(it('IV − RV30', 'IV − RV30', sg(sp, 1), sg(sp, 1), 'neu', '相差不到 3 點：選擇權定價大致公允。' if abs(sp) < 3 else '隱含比實際高：有恐慌溢價。' if sp > 0 else '隱含比實際低：選擇權便宜。',
+                      'Within 3 points: options are fairly priced.' if abs(sp) < 3 else 'Implied above realized: a fear premium.' if sp > 0 else 'Implied below realized: options are cheap.'))
+    return sz, se, out
+
+def volspk(L):   # 2026-12-07 從 vol 拆出來（layout.py）：DVOL 暴衝之後（pipeline/dvol_spk.py）
+    k = L['deriv'].get('dvol_spk') or {}; out = []
     done = [e for e in k.get('ev') or [] if not e['pending']]; pend = [e for e in k.get('ev') or [] if e['pending']]
     if done:
         b = k['bottom']; w = [e for e in done if e['low'] < -5]
-        out.append(it('暴衝之後', 'After spikes', '%d／%d' % (b, len(done)), '%d of %d' % (b, len(done)), 'neu',
+        out.append(it('過去 %d 次' % len(done), 'The past %d' % len(done), '%d 次見低' % b, '%d bottomed' % b, 'neu',
                       '%s過去 %d 次跌出來的波動暴衝（當天最高 ≥ %d），%d 次之後 %d 天內再跌不到 5%%%s；樣本少，不指方向。' % (
                           '%s 又一次（最高 %.0f），結果還沒出來。' % (pend[-1]['d'][5:].replace('-', '/'), pend[-1]['hi']) if pend else '', len(done), k['rule']['hi'], b, k['rule']['fwd'],
                           '，%d 次又跌了 %d%%–%d%%' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else ''),
                       '%sOf %d past fall-driven volatility spikes (intraday high ≥ %d), BTC fell less than 5%% further within %d days %d times%s. Few cases; no direction.' % (
                           'Another one on %s (high %.0f), outcome pending. ' % (pend[-1]['d'], pend[-1]['hi']) if pend else '', len(done), k['rule']['hi'], k['rule']['fwd'], b,
                           ', and fell %d%%–%d%% more %d times' % (round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w)), len(w)) if w else '')))
-    if sp is not None:
-        out.append(it('IV − RV30', 'IV − RV30', sg(sp, 1), sg(sp, 1), 'neu', '相差不到 3 點：選擇權定價大致公允。' if abs(sp) < 3 else '隱含比實際高：有恐慌溢價。' if sp > 0 else '隱含比實際低：選擇權便宜。',
-                      'Within 3 points: options are fairly priced.' if abs(sp) < 3 else 'Implied above realized: a fear premium.' if sp > 0 else 'Implied below realized: options are cheap.'))
+    if not out: return None
+    w = [e for e in done if e['low'] < -5]
+    sz = 'DVOL 現在 %.1f%s；過去 %d 次跌出來的波動暴衝，%d 次之後 %d 天內見低%s。' % (k['v'], '，%s 又一次（最高 %.0f），結果還沒出來' % (md(pend[-1]['d']), pend[-1]['hi']) if pend else '', len(done), k['bottom'], k['rule']['fwd'], '、%d 次又跌了 %d%%–%d%%' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else '')
+    se = 'DVOL is %.1f%s; of %d past fall-driven volatility spikes, %d bottomed within %d days%s.' % (k['v'], ', with another spike on %s (high %.0f), outcome pending' % (mde(pend[-1]['d']), pend[-1]['hi']) if pend else '', len(done), k['bottom'], k['rule']['fwd'], ' and %d fell %d%%–%d%% further' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else '')
+    b = k.get('base') or {}
+    if b.get('n'): out.append(it('隨便一天', 'Any day', '%d%% 較高' % b['up'], '%d%% higher' % b['up'], 'neu', '同期隨便一天之後 %d 天，%d%% 比較高、中位數 %s。' % (k['rule']['fwd'], b['up'], pc(b['med'])), 'From any day in the same years, %d%% were higher %d days later, median %s.' % (b['up'], k['rule']['fwd'], pc(b['med']))))
     return sz, se, out
 
 def ivt(L):
@@ -130,7 +140,7 @@ def wiki(L):
         it('暴增之後', 'After spikes', '%d / %d' % (s['up'], s['n']), '%d / %d' % (s['up'], s['n']), 'neu', '到中位數 %.1f 倍以上共 %d 次，30 天後 %s；頂部和急跌都會暴增。' % (w['spike'], len(w['spikes']), st(s)),
            '%d times at %.1f× the median or more; 30 days on: %s. Both tops and crashes cause spikes.' % (len(w['spikes']), w['spike'], st(s, False)))]
 
-CARDS = dict(fh=fh, basis=basis, oih=oih, lsa=lsa, lqv=lqv, vol=vol, ivt=ivt, oi=oi, prem=prem, pcr=pcr, fng=fng, wiki=wiki)
+CARDS = dict(volspk=volspk, fh=fh, basis=basis, oih=oih, lsa=lsa, lqv=lqv, vol=vol, ivt=ivt, oi=oi, prem=prem, pcr=pcr, fng=fng, wiki=wiki)
 HOWX = {
     'pcr': (['25Δ 風險逆轉：同樣價外程度的買權減賣權的隱含波動率；負值代表賣權較貴，市場在買下跌保護。', '看跌／看漲比：Deribit 全部到期的賣權未平倉 ÷ 買權未平倉；大於 1 代表看跌部位較多。', '兩者都是情緒的溫度計，不是方向訊號。'],
             ['25-delta risk reversal: call minus put implied volatility at the same distance out of the money; negative means puts are dearer and the market is buying protection.', 'Put/call ratio: Deribit put open interest ÷ call open interest across all expiries; above 1 means more puts.', 'Both are sentiment gauges, not direction signals.']),
