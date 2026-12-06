@@ -577,14 +577,14 @@
 },
 "agecost": {
 "hz": [
-"圖上：三種看法（對數刻度）：6–12 個月（橘）與 12–18 個月（紫）前買的人的平均成本，紅點是較新的一批跌到下面、綠點是翻回上面；近 3–6 個月買家的成本（橘）配價格，綠圈是熊市後第一次站回、灰圈是其他站回；1 週到 1 個月前買的人的成本。",
-"怎麼看：6–12 個月線跌破 12–18 個月線＝近一年買的人比更早一批便宜，過去大致在熊底附近；重新升過＝新買家的成本拉高，過去在主升段前後。價格在近 3–6 個月買家的成本下面時，反彈到那裡容易遇到想解套的賣壓。",
-"小心：這些線比價格落後幾個月以上，交叉時價格往往已經走了一段；樣本只有 3–4 輪，2020 年有一次疫情後的短暫交叉。"
+"圖上：兩種看法（對數刻度）：近 3–6 個月買家的成本（橘）配價格，綠圈是熊市後第一次站回、灰圈是其他站回；1 週到 1 個月前買的人的成本。",
+"怎麼看：價格在近期買家的成本下面時，這批人在虧損，反彈到那裡容易遇到想解套的賣壓；站回上面，反彈比較不會遇到這種賣壓。",
+"小心：這些線是幾週到幾個月前的買價，比價格落後；6–12 對 12–18 個月的交叉在另一張「各幣齡已實現價格交叉」。"
 ],
 "he": [
-"WhatThree views (log scale): the average cost of coins bought 6–12 months ago (orange) and 12–18 months ago (purple), red dots where the newer group drops below, green dots where it crosses back above; the 3–6 month buyers' cost (orange) with price, green rings marking the first reclaim after a bear market and grey rings other reclaims; and the cost of coins bought one week to one month ago.",
-"ReadingThe 6–12 month line dropping below the 12–18 month line means last year's buyers paid less than the earlier group, historically near bear-market bottoms; crossing back above means new buyers are paying up, historically around the main bull leg. With price below the 3–6 month buyers' cost, rallies back to it tend to meet break-even selling.",
-"CaveatThese lines lag price by months, so price has usually moved a lot by the cross; only 3–4 cycles, plus a brief post-pandemic cross in 2020."
+"WhatTwo views (log scale): the 3–6 month buyers' cost (orange) with price, green rings marking the first reclaim after a bear market and grey rings other reclaims; and the cost of coins bought one week to one month ago.",
+"ReadingWith price below recent buyers' cost they are underwater, so rallies back to it tend to meet break-even selling; back above it, rallies meet less of that.",
+"CaveatThese lines are what people paid weeks to months ago, so they lag price; the 6–12 vs 12–18 month cross is on its own chart."
 ]
 },
 "capeff": {
@@ -893,6 +893,18 @@
 "WhatShare of the last 90 US sessions in which BTC rose more than the S&P 500 (grey line: 50%).",
 "ReadingHolding above 50% means BTC is gaining strength against stocks; staying below means it keeps lagging.",
 "CaveatIt counts wins, not their size (see the average daily excess); BTC and US closes are about 3 hours apart."
+]
+},
+"agex": {
+"hz": [
+"圖上：6–12 個月（橘）與 12–18 個月（紫）前買的人的平均成本，配價格（對數刻度）；紅點是較新的一批跌到下面、綠點是翻回上面。",
+"怎麼看：6–12 個月線跌破 12–18 個月線＝近一年買的人比更早一批便宜，過去大致在熊底附近；重新升過＝新買家的成本拉高，過去在主升段前後。",
+"小心：這些線比價格落後幾個月以上，交叉時價格往往已經走了一段；樣本只有 4 輪，2020 年有一次疫情後的短暫交叉；這一輪交叉之後價格跌得比過去深。"
+],
+"he": [
+"WhatThe average cost of coins bought 6–12 months ago (orange) and 12–18 months ago (purple), with price (log scale); red dots where the newer group drops below, green dots where it crosses back above.",
+"ReadingThe 6–12 month line dropping below the 12–18 month line means last year's buyers paid less than the earlier group, historically near bear-market bottoms; crossing back above means new buyers are paying up, historically around the main bull leg.",
+"CaveatThese lines lag price by months, so price has usually moved a lot by the cross; only 4 cycles, plus a brief post-pandemic cross in 2020; this cycle price fell further after the cross than before."
 ]
 }
 }

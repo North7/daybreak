@@ -577,14 +577,15 @@ def build(L, N, E, dn, X):
                 ma, mb = sum(a_) / len(a_), sum(b_) / len(b_); c_ = sum((x - ma) * (y - mb) for x, y in zip(a_, b_))
                 return c_ / math.sqrt(sum((x - ma) ** 2 for x in a_) * sum((y - mb) ** 2 for y in b_))
             cr = corr([r_[1] for r_ in nx], [-r_[2] for r_ in nx]); ag = sum((r_[1] < 0) == (r_[2] > 0) for r_ in r3) * 100 / len(r3); z = r3[-1]
+            f['_staby'] = dict(ag=round(ag), cr=round(cr, 2), s90=z[1], y90=z[2], n=len(nx))   # 2026-12-07 拆成自己的卡（layout.py）：讀數和看法用
             return [dict(mz='對美債殖利率', me='vs T-bill yield', hz='90 天增減', he='90-day change', f='ps2', rng=0, rows=r3,
                          ser=[ser(1, zh='穩定幣 90 天增減', en='Stablecoins, 90-day change', t='sign', base=0, w=1.5), ser(2, y2=1, inv=1, f='sbp', zh='3 個月美債殖利率 90 天變化（倒過來）', en='3-month T-bill yield, 90-day change (inverted)', col='ink', w=1.4)],
                          leg=LG[:1] + LG[1:] + [['ink', '3 個月美債殖利率的 90 天變化，倒過來畫（往下＝殖利率上升），刻度在左邊', '3-month T-bill yield, 90-day change, inverted (down = yields rising), scale on the left', 'line']],
-                         dz='穩定幣不付利息，發行商拿著背後的美債賺殖利率；殖利率往上走時，有人會把穩定幣換成美債或貨幣基金。這個檢視把穩定幣的 90 天增減，和 3 個月美債殖利率的 90 天變化（倒過來畫、刻度在左邊）放在一起。'
-                            '2022 年起兩條同方向的日子約 %.0f%%，每 90 天取一點的相關係數 %.2f：殖利率是其中一個原因，但加密市場自己的需求也在推。現在穩定幣 90 天 %s，殖利率 90 天 %s 個基點。資料：穩定幣同上，殖利率是 FRED（DTB3）。' % (
+                         dz='穩定幣不付利息，發行商拿著背後的美債賺殖利率；殖利率往上走時，有人會把穩定幣換成美債或貨幣基金。這張圖把穩定幣的 90 天增減，和 3 個月美債殖利率的 90 天變化（倒過來畫、刻度在左邊）放在一起。'
+                            '2022 年起兩條同方向的日子約 %.0f%%，每 90 天取一點的相關係數 %.2f：殖利率是其中一個原因，但加密市場自己的需求也在推。現在穩定幣 90 天 %s，殖利率 90 天 %s 個基點。資料：穩定幣是 DefiLlama，殖利率是 FRED（DTB3）。只作讀值。' % (
                               ag, cr, ('%+.1f%%' % z[1]).replace('-', '−'), ('%+d' % z[2]).replace('-', '−')),
-                         de='Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This view sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). '
-                            'Since 2022 the two have moved the same way on about %.0f%% of days, with a correlation of %.2f on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are %s over 90 days and the yield is %s basis points. Data: stablecoins as above, yields from FRED (DTB3).' % (
+                         de='Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). '
+                            'Since 2022 the two have moved the same way on about %.0f%% of days, with a correlation of %.2f on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are %s over 90 days and the yield is %s basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.' % (
                               ag, cr, ('%+.1f%%' % z[1]).replace('-', '−'), ('%+d' % z[2]).replace('-', '−')))]
         return dict(k='stab', zh='穩定幣總供給', en='Total stablecoin supply',
           modes=[dict(mz='百分比', me='Percent', hz=hz_, he=he_, f='ps2', rows=thin([r[:2] for r in rows], 1), ser=[ser(1, zh='30 天增減', en='30-day change', t='sign', base=0, w=1.5)], marks=runmarks(rows, 1, 60, 2, lambda r: ym(r[0]) + ' ' + pc(r[1], 1)), leg=LG),
@@ -865,8 +866,8 @@ def build(L, N, E, dn, X):
             modes.append(mb)
         if not modes: return NA('stk', 'BTC 對美股和黃金', 'BTC vs stocks and gold', 'BTC 和美股、黃金的比較（flows.btc_vs_stocks）', 'the BTC vs stocks and gold comparison (flows.btc_vs_stocks)')
         return dict(k='stk', zh='BTC 對美股和黃金', en='BTC vs stocks and gold', modes=modes,
-          dz='第一頁是近兩個月 BTC、S&P 500、那斯達克和黃金各自的漲跌。第二頁是近 90 個美股交易日裡，BTC 當天漲幅大於 S&P 500 的比例，高於 50% 代表 BTC 贏的天數比較多。第三頁「跟漲少、跟跌多」看 BTC 跟那斯達克 100 漲跌的力道，附過去每次之後 60 天的漲跌。黃金用一枚代表一盎司黃金的代幣代替。',
-          de='The first view shows how BTC, the S&P 500, the Nasdaq and gold have each moved over the last two months. The second is the share of the last 90 US sessions in which BTC rose more than the S&P 500; above 50% means BTC won on more days. The third, "rises less, falls more", measures how much of the Nasdaq 100\'s moves BTC follows, with what happened over the 60 days after each past episode. Gold is proxied by a token backed by one ounce of gold.')
+          dz='第一頁是近兩個月 BTC、S&P 500、那斯達克和黃金各自的漲跌。第二頁是近 90 個美股交易日裡，BTC 當天漲幅大於 S&P 500 的比例，高於 50% 代表 BTC 贏的天數比較多。黃金用一枚代表一盎司黃金的代幣代替。',
+          de='The first view shows how BTC, the S&P 500, the Nasdaq and gold have each moved over the last two months. The second is the share of the last 90 US sessions in which BTC rose more than the S&P 500; above 50% means BTC won on more days. Gold is proxied by a token backed by one ounce of gold.')
 
     def c_r2y():   # 2026-11-12 新圖（舊版沒有）：2 年期殖利率減聯準會目標利率。差距為正＝債市押加息（對風險資產是逆風）用紅，為負＝押降息用綠
         from say_data import own

@@ -381,18 +381,18 @@ def build(L, N, E, dn, X):
     ac = cy['age_cost']; cr = ac['crosses']
     apx = ser(1, zh='BTC 價格', en='BTC price', col='ink', w=1.3, op=.7); c36 = ac.get('c36') or {}
     X['agecost'] = dict(k='agecost', zh='各幣齡已實現價格', en='Realized Price by Coin Age',
-      modes=[dict(mz='6–12 與 12–18 個月', me='6–12 vs 12–18 months', hz='收盤', he='Close', one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(3, zh='持有 12–18 個月的成本', en='Cost of coins held 12–18 months', col='c3', w=2), ser(2, zh='持有 6–12 個月的成本', en='Cost of coins held 6–12 months', col='ac', w=2)],
+      modes=[dict(mz='6–12 與 12–18 個月', me='6–12 vs 12–18 months', hz='6–12 個月前買的成本', he='Cost of coins bought 6–12 months ago', hero=2, one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(3, zh='持有 12–18 個月的成本', en='Cost of coins held 12–18 months', col='c3', w=2), ser(2, zh='持有 6–12 個月的成本', en='Cost of coins held 6–12 months', col='ac', w=2)],
                   marks=[dict(d=dn(x['date']), v=x['cost'], on=0, col='up' if x['kind'] == 'golden' else 'dn', up=1 if x['kind'] == 'golden' else 0, zh=x['date'][:7].replace('-', '/') + (' 上穿' if x['kind'] == 'golden' else ' 下穿'), en=x['date'][:7] + (' cross up' if x['kind'] == 'golden' else ' cross down')) for x in cr]),
-             dict(mz='3–6 個月', me='3–6 months', hz='收盤', he='Close', one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(4, zh='持有 3–6 個月的成本', en='Cost of coins held 3–6 months', col='ac', w=2)],
+             dict(mz='3–6 個月', me='3–6 months', hz='近 3–6 個月買家的成本', he='Cost of buyers from the last 3–6 months', hero=1, one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(4, zh='持有 3–6 個月的成本', en='Cost of coins held 3–6 months', col='ac', w=2)],
                   marks=[dict(d=dn(u_['date']), v=u_['cost'], on=0, col='up' if u_.get('bear') else 'k2', up=0, zh=u_['date'][:7].replace('-', '/') + ' 站回', en=u_['date'][:7] + ' reclaimed') for u_ in c36.get('ups') or []],
                   leg=[['up', '熊市之後第一次站回', 'First reclaim after a bear market', 'ring'], ['k2', '其他幾次站回', 'Other reclaims', 'ring']]),
-             dict(mz='1 週–1 個月', me='1 week–1 month', hz='收盤', he='Close', one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(5, zh='持有 1 週–1 個月的成本', en='Cost of coins held 1 week–1 month', col='ac', w=2)])],
+             dict(mz='1 週–1 個月', me='1 week–1 month', hz='1 週到 1 個月前買家的成本', he='Cost of buyers from 1 week to 1 month ago', hero=1, one=1, f='usd0', rows=ac['rows'], ser=[apx, ser(5, zh='持有 1 週–1 個月的成本', en='Cost of coins held 1 week–1 month', col='ac', w=2)])],
       dz='這是什麼：把幣依「多久前買的（最後一次移動）」分組，看每一組的平均成本。價格在某一組的成本下面，代表那一批人在虧損；反彈到他們的成本附近，常有人想解套賣出。'
-         '怎麼看：第一個視角是 6–12 個月前和 12–18 個月前買的兩批人的成本，較新的一批跌到較早一批下面（紅點），代表新買家買得比較便宜，過去在熊市底部附近；重新翻上去（綠點），大約是主升段的開始。第二個視角是近 3–6 個月買家的成本和價格，綠圈是熊市後第一次站回、灰圈是其他幾次站回。第三個視角是 1 週到 1 個月前買的人。'
-         '要保留的地方：這些線是幾個月前的買價，比價格落後很多，交叉時價格往往已經走了一段；樣本只有 3–4 輪，2020 年疫情後還有一次短暫交叉。',
+         '怎麼看：第一個視角是近 3–6 個月買家的成本和價格，綠圈是熊市後第一次站回、灰圈是其他幾次站回。第二個視角是 1 週到 1 個月前買的人。6–12 個月和 12–18 個月兩批人成本的交叉在另一張「各幣齡已實現價格交叉」。'
+         '要保留的地方：這些線是幾週到幾個月前的買價，比價格落後，價格穿過時往往已經走了一段。',
       de='What it is: coins grouped by when they were bought (last moved), with each group\'s average cost. Price below a group\'s cost means that group is underwater, and rallies back to their cost tend to meet people selling to break even. '
-         'Reading it: the first view shows the cost of coins bought 6–12 months ago and 12–18 months ago; the newer group falling below the older one (red dots) means new buyers paid less, which has come near bear-market bottoms, and crossing back above (green dots) has roughly marked the start of the main bull leg. The second view sets the 3–6 month buyers\' cost against price: green rings are the first reclaim after a bear market, grey rings other reclaims. The third view is coins bought one week to one month ago. '
-         'Caveats: these lines are what people paid months ago, so they lag price a long way and price has usually moved by the time they cross; only 3–4 cycles, plus a brief post-pandemic cross in 2020.')
+         'Reading it: the first view sets the 3–6 month buyers\' cost against price: green rings are the first reclaim after a bear market, grey rings other reclaims. The second view is coins bought one week to one month ago. The cross between the 6–12 and 12–18 month groups is on its own chart, "Realized Price by Coin Age: the 6–12 vs 12–18 month cross". '
+         'Caveats: these lines are what people paid weeks to months ago, so they lag price, and price has usually moved by the time it crosses them.')
     hr = o['hash_ribbons']
     X['hashr'] = dict(k='hashr', zh='Hash Ribbons：礦工在投降嗎', en='Hash Ribbons: are miners capitulating', hz='算力 30 日均 ÷ 60 日均', he='Hashrate 30-day ÷ 60-day average', hs=dict(v=hr['ratio'], f='n3'),
       list=dict(rows=[row('現在的比值', 'Ratio now', hr['ratio'], f='n3', col='c5' if hr['capitulation'] else None, nz='低於 1 是礦工投降' if not hr['capitulation'] else '礦工投降中', ne='Below 1 means miner capitulation'),

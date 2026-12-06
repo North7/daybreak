@@ -708,6 +708,11 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
    3 異動＝強調色圓點＋字（持續中灰色）：找圖小卡放最上面一行右邊，不壓在小圖上；手機清單列的圓點照舊。
    4 數值＝等寬數字、次要色，放在讀數那一行最右邊。
    找圖的篩選：偏向一排、管多久一排（分段切換），異動是獨立開關，三個可以疊著用。 */
+/* ㊻ 一張卡一個問題（2026-12-07 使用者：「全部的視圖全部看一遍，有沒有可以拆開會更合適的，就拆開處理。包含視圖的歸類有沒有需要調整的」）。
+   1 一張卡只回答一個問題、只有一個看法（偏向）和一個管多久。卡裡的視圖只能是同一個讀數換個方式看：換時間範圍、換單位、換畫法、換族群、拆組成、或這個讀數需要的調整。
+   2 下面三種拆成自己的卡：換了讀數本身（分子分母或資料不同）；自己有一套門檻或回測、會得出不同看法；管的時間長度和卡片不同。
+   3 歸類：頁＝大問題，段＝小問題，卡放在它的看法真正回答的那一段（例：頂部三指標放頂部訊號、Hash Ribbons 放礦工、各幣齡成本放成本線）。
+   4 拆卡和換段寫在 layout.py（各頁建好之後、讀數之前），新卡的看法、讀數、強度、管多久照常各加一筆；舊的 k＋m 截圖網址在下面 MV 對到新卡。 */
 .hrc { display: inline-block; font: 600 9.5px/1.2 var(--f-mono); font-style: normal; letter-spacing: .08em; color: var(--k2); padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
 .sy-v > .hrc { margin-right: 6px; padding: 2px 6px; font-size: 10.5px; vertical-align: 3px; } .sy-t .hrc { margin-left: 8px; vertical-align: 1px; } .fr-t > .hrc { margin-right: 6px; }
 html.share .sy-v > .hrc { display: none !important; }
@@ -1805,7 +1810,9 @@ function initOC() {
   const nbr = i => { const cn = navigator.connection; if (SHARE || (cn && cn.saveData)) return; [i + 1, i - 1].forEach(j => { if (CH[j] && CH[j].lz) loadCh(j).catch(() => {}); }); };
   /* 分享模式（⑮）：?share＝16:9、?share=45＝4:5，&k=圖代號 直接打開那張圖。動畫全關、字放大 */
   const QS = new URLSearchParams(location.search);
-  { const MV = { lthrl: { 1: ['lthpk', 0], 2: ['lthpk', 1], 3: ['lthpk', 2], 4: ['lthvs', 1], 5: ['lthvs', 0], 6: ['lthrl', 1] } }, mv = (MV[QS.get('k')] || {})[QS.get('m')];   /* 2026-12-04 lthrl 拆成三張：舊的 k＋m 截圖網址照樣對到原本那個檢視 */
+  { const MV = { lthrl: { 1: ['lthpk', 0], 2: ['lthpk', 1], 3: ['lthpk', 2], 4: ['lthvs', 1], 5: ['lthvs', 0], 6: ['lthrl', 1] },
+      /* ㊻ 2026-12-07 拆卡（layout.py）：只對已經不存在的檢視編號；agecost 的 0、1 現在是新的檢視，不轉（舊的交叉檢視在 agex） */
+      stk: { 2: ['stkc', 0], 3: ['ndd', 0], 4: ['ndd', 1] }, stab: { 3: ['staby', 0] }, rloss: { 2: ['rlossr', 0] }, vol: { 2: ['volspk', 0] }, agepl: { 2: ['oldpl', 0] }, agecost: { 2: ['agecost', 1] } }, mv = (MV[QS.get('k')] || {})[QS.get('m')];   /* 2026-12-04 lthrl 拆成三張：舊的 k＋m 截圖網址照樣對到原本那個檢視 */
     if (mv) { QS.set('k', mv[0]); QS.set('m', String(mv[1])); } }
   const SHARE = QS.has('share') ? (QS.get('share') === '45' ? '45' : '169') : '', SHK = QS.get('k') || '', FSC = SHARE ? 1.3 : 1;
   if (SHARE) { document.documentElement.classList.add('share'); document.documentElement.dataset.ratio = SHARE; }

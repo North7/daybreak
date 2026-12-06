@@ -54,6 +54,7 @@ SP = {
     'svd': (0, 2, ('sum', 7)),
     'tk': (None, 2, 'lvl'),
     'stk': (1, 1, 'lvl'),
+    'stkc': (None, 3, 'lvl'),   # 2026-12-07 從 stk 拆出來：跌的日子跟到多少
     'usdt-usd': (0, 3, 'lvl'),
     'supliq': (0, 1, ('pchg', 30)),
     'cvdsz': (2, 4, ('sum', 30)),
@@ -75,7 +76,8 @@ SP = {
     'tmh': {'up': (1, 5, 'lvl'), 'down': (0, 2, 'lvl')}, 'tm': ('ref', 'tmh'),
     'lthloss': (None, 1, 'lvl'),
     'npl365': (None, 2, 'lvl'),
-    'agecost': (1, _r(1, 4), 'lvl'),
+    'agecost': (0, _r(1, 4), 'lvl'),   # 2026-12-07 交叉拆成 agex 之後，近 3–6 個月變成第一個檢視
+    'agex': (None, _r(2, 3), 'lvl'),   # 6–12 對 12–18 個月成本差多少
     'cohort': ('ref', 'profit'),   # 短期持有者有多少在獲利（同一群人、同一個成本）
     'dd': (0, 1, 'lvl'),
     'avgd': (None, 1, 'lvl'), 'avgdc': ('ref', 'avgd'),
@@ -88,7 +90,7 @@ SP = {
     'conf': (None, 4, 'lvl'),
     'npl': (1, 2, 'lvl'),
     'rpl': (None, 1, 'lvl'),
-    'rloss': (2, 2, 'lvl'),
+    'rloss': (1, 2, 'lvl'),   # 2026-12-07「÷ 一年獲利」拆成 rlossr（永遠中性），改用全部歷史的已實現虧損 ÷ 市值
     'ssr': (None, 2, 'lvl'),
     'sec': (None, 1, 'lvl'),
     'mom': (None, 2, 'lvl'),

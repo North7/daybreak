@@ -168,6 +168,31 @@ def rloss(L):
     out.append(it('投降之後', 'After capitulation', '%d / %d' % (cp['up'], cp['n']), '%d / %d' % (cp['up'], cp['n']), 'neu', '認賠比前一個峰值多 1 成以上，30 天後 %s。' % st(cp), 'Losses 10%%+ above the prior peak; 30 days on: %s.' % st(cp, False)))
     return sz, se, out
 
+def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：已實現虧損 ÷ 一年已實現獲利
+    c = L['onchain']['rloss'].get('cap')
+    if not c: return None
+    bk = c['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']
+    hz = ('，是 %s 以來最高' % ym(c['hi_since']) if c.get('hi_since') else '，是有資料以來最高') if c['above'] else ''; he = (', the highest since %s' % yme(c['hi_since']) if c.get('hi_since') else ', the highest on record') if c['above'] else ''
+    sz = '每日已實現虧損（7 日平均）是過去一年已實現獲利的萬分之 %.1f，%s門檻 %.1f%s。' % (c['v'], '超過' if c['above'] else '在', c['q'], hz if c['above'] else ' 以下')
+    se = 'Daily realized loss (7-day average) is %.1f bp of the past year\'s realized profit, %s the %.1f line%s.' % (c['v'], 'above' if c['above'] else 'below', c['q'], he)
+    return sz, se, [
+        it('超過門檻之後 60 天', '60 days after crossing', '%d／%d 較高' % (r6['up'], r6['n']), '%d of %d higher' % (r6['up'], r6['n']), 'neu', '2014 年起超過門檻 %d 次，60 天後中位數 %s。' % (c['n'], pc(r6['med'])), 'Crossed %d times since 2014; median %s 60 days later.' % (c['n'], pc(r6['med']))),
+        it('之後 180 天', '180 days after', '%d／%d 較高' % (r18['up'], r18['n']), '%d of %d higher' % (r18['up'], r18['n']), 'neu',
+           '中位數 %s，但這段中途最深的回落中位數 %s；熊市裡的幾次（2018/02、2019/09、2022/05、2022/06）之後還跌了 18%% 到 39%%。' % (pc(r18['med']), pc(d18['med'])),
+           'Median %s, though the median drawdown along the way was %s; in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18%% to 39%% afterwards.' % (pc(r18['med']), pc(d18['med'])))]
+
+def oldpl(L):   # 2026-12-07 從 agepl 拆出來（layout.py）：老幣每日已實現獲利
+    o = L['onchain']['agepl'].get('old')
+    if not o or not o.get('rows'): return None
+    di = lambda n: (dt.date(1970, 1, 1) + dt.timedelta(days=n)).isoformat(); t0 = (o.get('top5') or [None])[0]; d1 = di(o['rows'][-1][0])
+    top = t0 and t0[0] == o['rows'][-1][0]
+    sz = '%s 持有 2 年以上的幣實現獲利 %s，其中 5 年以上 %s%s。' % (md(d1), yi(o['y2'], False), yi(o['y5'], False), '，是近一年最大的一天' if top else '')
+    se = 'On %s coins held 2+ years realized %s of profit, %s of it from 5+ years%s.' % (mde(d1), bn(o['y2'], False), bn(o['y5'], False), ', the largest day of the past year' if top else '')
+    out = [it('近一年每天的中位數', 'Past-year daily median', yi(o['med2'], False), bn(o['med2'], False), 'neu', '2 年以上；5 年以上是 %s。最近一天是中位數的 %.0f 倍。' % (yi(o['med5'], False), o['y2'] / o['med2'] if o['med2'] else 0),
+              '2+ years; %s for 5+ years. The latest day was %.0f times the median.' % (bn(o['med5'], False), o['y2'] / o['med2'] if o['med2'] else 0))]
+    if t0 and not top: out.append(it('近一年最大的一天', 'Largest day of the past year', yi(t0[1], False), bn(t0[1], False), 'neu', '%s，5 年以上的部分。' % ymd(di(t0[0])), '%s, the 5+ year part.' % ymde(di(t0[0]))))
+    return sz, se, out
+
 def ssr(L):
     s = L['onchain']['ssr']; r = s['r365']; lv = '低檔區' if s['pct4'] <= 10 else '高檔' if s['pct4'] >= 90 else '平常水準'; le = 'the low zone' if s['pct4'] <= 10 else 'a high level' if s['pct4'] >= 90 else 'a normal level'
     return '賣方風險比 %.2f%%，近 4 年第 %d 百分位：%s。' % (s['all'] * 100, round(s['pct4']), lv), 'The sell-side risk ratio is %.2f%%, the %s percentile of four years: %s.' % (s['all'] * 100, ord_en(s['pct4']), le), [
@@ -313,7 +338,7 @@ def miners(L):
            'For 20 J/TH rigs; %s.' % ('the close is under break-even for %s' % ', '.join(under) if under else 'the close is above break-even for all three rig types')),
         it('下次難度調整', 'Next difficulty adjustment', pc(m['diff_next_pct']), pc(m['diff_next_pct']), 'neu', '平均 %.1f 分鐘出一塊（目標 10），%s 預計。' % (mt, md(m['retarget'])), 'Blocks every %.1f minutes on average (target 10), due %s.' % (mt, mde(m['retarget'])))]
 
-CARDS = dict(pullback=pullback, sx=sx, profit=profit, sopr=sopr, pnlr=pnlr, sthsig=sthsig, conf=conf, npl=npl, agepl=agepl, rpl=rpl, rloss=rloss, ssr=ssr, sec=sec, mom=mom, lthrl=lthrl, lthpk=lthpk, lthvs=lthvs, miners=miners)
+CARDS = dict(rlossr=rlossr, oldpl=oldpl, pullback=pullback, sx=sx, profit=profit, sopr=sopr, pnlr=pnlr, sthsig=sthsig, conf=conf, npl=npl, agepl=agepl, rpl=rpl, rloss=rloss, ssr=ssr, sec=sec, mom=mom, lthrl=lthrl, lthpk=lthpk, lthvs=lthvs, miners=miners)
 HOWX = {
     'pcost': (['生產成本用挖礦難度估算礦工挖一顆幣花的錢：難度越高、每天發行越少，成本越高。', '價格跌到成本下面，礦工賣一顆就虧一顆，過去多半撐不久。', '減半那天發行量少一半，成本在之後 90 天內漲到約 2 倍，常讓價格「被動」落到成本下面。'],
               ['Production cost uses mining difficulty to estimate what it costs miners to produce one coin: higher difficulty or lower issuance means a higher cost.', 'Below cost, miners lose money on every coin they sell, which has rarely lasted.', 'A halving cuts issuance in half, so cost roughly doubles over the next 90 days and often leaves price below it without any sell-off.']),

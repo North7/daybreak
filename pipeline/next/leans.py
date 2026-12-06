@@ -118,6 +118,11 @@ def rlc(L):   # 2026-11-22 流動性週期（Checkonchain Liquidity Index）。2
 def stab(L):
     s = F(L)['stables']
     return V('down', '場外美元在萎縮', 'Sideline dollars are shrinking', '穩定幣供給 30 天減少，能進場的錢變少。', 'Stablecoin supply shrank over 30 days: less dry powder.', '30 天轉為增加', 'A 30-day increase') if s['chg30_pct'] < 0 else V('up', '場外美元在增加', 'Sideline dollars are growing', '穩定幣供給 30 天增加，能進場的錢變多。', 'Stablecoin supply grew over 30 days: more dry powder.', '30 天轉為減少', 'A 30-day decrease')
+def staby(L):   # 2026-12-07 從 stab 拆出來（layout.py）
+    t = F(L).get('_staby')
+    if not t: return None
+    return V('neu', '殖利率只是原因之一', 'Yields are only one driver', '2022 年起穩定幣增減和殖利率變化同方向的日子約 %d%%，相關係數 %.2f：關係不強，加密市場自己的需求也在推，不拿來判方向。' % (t['ag'], t['cr']),
+             'Since 2022 stablecoin growth and yield changes moved the same way on about %d%% of days, correlation %.2f: a loose link, with crypto demand also at work, so no direction from it.' % (t['ag'], t['cr']))
 def _whale(L):
     C_ = {c['key']: c for c in O(L)['whales']['cohorts']}; d = C_['100_1k']['chg30'] + C_['1k_10k']['chg30']
     return V('down', '大戶在減持', 'Large holders are trimming', '100–10K 顆的地址 30 天合計在減少。', 'Addresses with 100–10K BTC cut holdings over 30 days.', '30 天轉為增加', 'A 30-day increase') if d < 0 else V('up', '大戶在加碼', 'Large holders are adding', '100–10K 顆的地址 30 天合計在增加。', 'Addresses with 100–10K BTC added over 30 days.', '30 天轉為減少', 'A 30-day decrease')
@@ -151,6 +156,20 @@ def stk(L):
     if lag == 3: return V('down', '相對偏弱', 'Relatively weak', '近兩個月 BTC 落後美股和黃金。', 'Over two months BTC trails stocks and gold.', '追上美股', 'Catching up with stocks')
     if lag == 0: return V('up', '相對偏強', 'Relatively strong', '近兩個月 BTC 贏過美股和黃金。', 'Over two months BTC beats stocks and gold.', '落後美股', 'Falling behind stocks')
     return V('neu', '互有勝負', 'Mixed', '近兩個月 BTC 贏過一部分、落後一部分。', 'Over two months BTC beats some and trails others.')
+def stkc(L):   # 2026-12-07 從 stk 拆出來（layout.py）：有自己的回測，和兩個月漲跌那張分開看
+    n = F(L).get('ndx_cap')
+    if not n: return None
+    bk, bs = n['back'], n['base']
+    if n['on']: return V('down', '跟漲少、跟跌多', 'Rising less, falling more',
+        '近 60 個美股交易日，那斯達克漲的日子 BTC 只跟到 %.0f%%、跌的日子跌了它的 %.0f%%。過去 %d 次進入之後 60 天，%d 次比進入時低、中位數 %s；隨便一天只有 %d%% 比較低、中位數 %s。樣本互相重疊，只能說多半偏弱。' % (n['uc'], n['dc'], bk['n'], bk['lower'], pc(bk['med']), bs['lower'], pc(bs['med'])),
+        'Over the last 60 US sessions BTC kept only %.0f%% of the Nasdaq\'s up days and took %.0f%% of its down days. Of %d past entries, %d were lower 60 days on, median %s; from any day only %d%% were lower, median %s. The cases overlap, so it only says weaker more often than not.' % (n['uc'], n['dc'], bk['n'], bk['lower'], pc(bk['med']), bs['lower'], pc(bs['med'])),
+        '跟漲回到 100% 以上，或跟跌回到 100% 以下', 'Up capture back above 100% or down capture back below 100%')
+    return V('neu', '沒有跟跌多', 'Not falling more', '近 60 個美股交易日 BTC 跟漲 %.0f%%、跟跌 %.0f%%，不是跟漲少、跟跌多；其他狀態回測不出方向。' % (n['uc'], n['dc']),
+        'Over the last 60 US sessions BTC kept %.0f%% of up days and took %.0f%% of down days: not the weak state; other states show no direction in the backtest.' % (n['uc'], n['dc']),
+        '跟漲低於 100% 而且跟跌高於 100%', 'Up capture under 100% and down capture over 100%')
+def ndd(L):   # 2026-12-07 從 stk 拆出來：背景圖
+    return V('neu', '只當背景', 'Background only', '這張講美股跌了多少、BTC 通常跟著跌多少；分組用的是那斯達克之後實際的跌幅，事前不會知道，所以不指方向。',
+             'This shows how far stocks fell and how far BTC usually follows; the groups use how far the Nasdaq actually fell afterwards, which nobody knows in advance, so it gives no direction.')
 def macro(L):
     ri = F(L)['dfii10']['value']
     if ri >= 2: return V('down', '利率偏緊', 'Rates are tight', '10 年期實質利率 2% 以上，持有不生息資產的機會成本高。', 'A 10-year real yield above 2% makes holding non-yielding assets costly.', '實質利率回到 1.5% 以下', 'A real yield back under 1.5%')
@@ -295,6 +314,25 @@ def agecost(L):   # 2026-11-25 改寫（WRITING.md）：位置寫「在近期買
     rz = ('上一次站回是 %s，沒有守住。' % lu['date'][:7].replace('-', '/')) if lu else ''
     re_ = (' The last reclaim, in %s, did not hold.' % lu['date'][:7]) if lu else ''
     return V('down', '在近幾個月買家的成本下面', 'Below recent buyers\' cost', '收盤在近 3–6 個月買家的成本下面，這批人在虧損，反彈到這附近容易遇到想解套的賣壓。%s' % rz, 'The close is below the cost of buyers from the last 3–6 months: they are underwater, so rallies toward it meet break-even selling.%s' % re_, '收盤站回 %s' % usd(c['cost']), 'A close above %s' % usd(c['cost']))
+def agex(L):   # 2026-12-07 從 agecost 拆出來（layout.py）：長線，過去往下交叉之後一年都較高、價格最多再跌 12%
+    from reads_cycle import agex_bt
+    a = C(L)['age_cost']; lc = a['last_cross']; dth = lc['kind'] == 'death'; B = agex_bt(a)
+    pa = [b for b in B if b['kind'] == lc['kind'] and b['date'] != lc['date']]; y1 = [b['y1'] for b in pa if b['y1'] is not None]; lo = [b['low'] for b in pa if b['low'] is not None]
+    if not y1 or not lo: return None
+    gone = (a['price'] / lc['price'] - 1) * 100; dz_ = lc['date'][:7].replace('-', '/'); ny = sum(v > 0 for v in y1); wl = -min(lo)
+    bt = '過去 %d 次之後一年 %d 次較高（%s 到 %s）' % (len(y1), ny, pc(min(y1), 0), pc(max(y1), 0)); bte = '%d of %d past cases were higher a year on (%s to %s)' % (ny, len(y1), pc(min(y1), 0), pc(max(y1), 0))
+    if dth and gone >= -(wl + 3):
+        return V('up', '新買家買得比較便宜', 'New buyers paid less', '6–12 個月前買的成本在 12–18 個月前買的下面（%s 往下交叉），過去都在熊市底部附近：交叉之後價格最多再跌 %d%%，%s。樣本只有 %d 次。' % (dz_, wl, bt, len(y1)),
+                 'Coins bought 6–12 months ago cost less than those bought 12–18 months ago (crossed down in %s), which has come near past bear-market bottoms: price fell at most %d%% further, and %s. Only %d cases.' % (lc['date'][:7], wl, bte, len(y1)),
+                 '價格比交叉那天（%s）再低 %d%% 以上' % (usd(lc['price']), wl + 3), 'Price more than %d%% below the cross-day price (%s)' % (wl + 3, usd(lc['price'])))
+    if dth:
+        return V('neu', '交叉之後跌得比過去深', 'Fell further than past crosses', '%s 往下交叉那天價格 %s，之後已跌 %d%%；過去 %d 次交叉之後最多只再跌 %d%%。這一輪的底比交叉來得晚，這張這次沒有接住。' % (dz_, usd(lc['price']), round(-gone), len(lo), wl),
+                 'On the %s cross down price was %s and it has fallen %d%% since; after the %d past crosses it fell at most %d%% further. This cycle\'s low came later than the cross, so the chart missed it this time.' % (lc['date'][:7], usd(lc['price']), round(-gone), len(lo), wl),
+                 '6–12 個月的成本翻回 12–18 個月上面（往上交叉）', 'The 6–12 month cost crossing back above the 12–18 month cost')
+    if a['days_since'] <= 365:
+        return V('up', '主升段的開始', 'Start of the main leg', '6–12 個月前買的成本在 %s 翻上 12–18 個月前買的，過去大約是主升段的開始；%s。' % (dz_, bt), 'The 6–12 month cost crossed above the 12–18 month cost in %s, which has roughly marked the start of the main leg; %s.' % (lc['date'][:7], bte),
+                 '交叉滿一年，或再往下交叉', 'A year passing, or a cross back down')
+    return V('neu', '往上交叉已超過一年', 'Crossed up over a year ago', '往上交叉是 %s，已超過一年；這張要等下一次往下交叉才有新的訊號。' % dz_, 'The cross up was in %s, over a year ago; the next signal is a cross down.' % lc['date'][:7], '往下交叉', 'A cross down')
 def hashr(L):   # 2026-11-25 改寫（WRITING.md）：Capriole 原作者的叫法卡上一律寫成「原版訊號」
     hb = (O(L).get('bvx') or {}).get('hrib')
     if hb:   # 2026-11-19 照回測：2021 年以後原版訊號和隨便一天差不多，不管在不在投降都標中性
@@ -428,6 +466,17 @@ def rloss(L):
     if k == 'div': return V('up', '認賠背離', 'Loss divergence', '價格更低、認賠卻更少：賣方在衰竭。', 'A lower price with smaller losses: sellers are tiring.', '背離被打破', 'The divergence breaking')
     if k == 'cap': return V(better(r['back']['cap']['r30'], r['base30']), '投降', 'Capitulation', '認賠比前一個峰值多 10%% 以上；過去投降之後 30 天中位數 %s。' % pc(r['back']['cap']['r30']['med']), 'Losses 10%%+ above the prior peak; past capitulations had a 30-day median of %s.' % pc(r['back']['cap']['r30']['med']))
     return V('neu', '峰值差不多', 'Similar peaks', '最近兩個認賠峰值差不多。', 'The last two loss peaks are similar.')
+def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：有自己的門檻和回測
+    c = O(L)['rloss'].get('cap')
+    if not c: return None
+    r18, d18 = c['back']['r180'], c['back']['dd180']
+    if c['above']: return V('neu', '認賠到了低點才見過的規模', 'Losses at a size only lows have seen',
+        '超過門檻之後 180 天 %d 次裡 %d 次較高、中位數 %s，但中途最深回落中位數 %s，熊市裡幾次之後還跌了 18%%–39%%：規模說明賣壓很重，不能拿來說這次就是底。' % (r18['n'], r18['up'], pc(r18['med'], 0), pc(d18['med'], 0)),
+        'After crossing the line price was higher 180 days on %d of %d times, median %s, but the median drawdown along the way was %s and in bear markets it still fell 18%%–39%%: heavy selling, not proof of a bottom.' % (r18['up'], r18['n'], pc(r18['med'], 0), pc(d18['med'], 0)))
+    return V('neu', '認賠沒有到極端', 'Losses not extreme', '在門檻（歷史第 95 百分位）以下，這張現在不提供方向。', 'Below the line (95th percentile to date): no direction from this chart now.', '超過門檻 %.1f' % c['q'], 'A move above %.1f' % c['q'])
+def oldpl(L):   # 2026-12-07 從 agepl 拆出來（layout.py）
+    return V('neu', '金額大不等於賣壓', 'Size is not direction', '老幣一天實現多少獲利常被一兩筆搬錢包撐大（2024/05/28 的 96 億是 Mt. Gox 搬幣），分不出賣出還是換地址；這張看規模，不指方向。',
+             'A day\'s old-coin profit is often inflated by one or two wallet moves (the $9.6B on 2024-05-28 was Mt. Gox), so sales and address changes look alike; this chart shows size, not direction.')
 def ssr(L):
     s = O(L)['ssr']
     if s['pct4'] <= 10: return V(better(s['r365'], s['base365']), '賣的人少', 'Few sellers', '低檔區之後一年中位數 %s，任一天 %s；常在盤整末端。' % (pc(s['r365']['med']), pc(s['base365']['med'])), 'After the low zone the one-year median was %s versus %s; often late in a range.' % (pc(s['r365']['med']), pc(s['base365']['med'])), '離開低檔區', 'Leaving the low zone')
@@ -612,6 +661,12 @@ def lqv(L):
     x = D(L)['liq_vol']; s = x['d30']['share']; h = x['hi_long']
     if s >= h['th']: return V(better(h['st'], x['base']), '多單被大量清洗', 'Longs heavily flushed', '多單占比 %d%% 以上之後 90 天中位數 %s，任一天 %s；樣本少。' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), 'After long share above %d%%, the 90-day median was %s versus %s; few cases.' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), '多單占比回落到 60% 以下', 'A long share under 60%')
     return V('neu', '清算平常', 'Ordinary liquidations', '多空清算比例沒有一面倒。', 'Liquidations are not one-sided.')
+def volspk(L):   # 2026-12-07 從 vol 拆出來（layout.py）：事件回測看之後 90 天，和看當下的隱含／實際波動分開
+    k = D(L).get('dvol_spk') or {}; done = [e for e in k.get('ev') or [] if not e['pending']]
+    if not done: return None
+    w = [e for e in done if e['low'] < -5]
+    return V('neu', '暴衝之後結果對半', 'Split outcomes after spikes', '過去 %d 次跌出來的波動暴衝，%d 次之後 %d 天內見低%s；樣本少、結果對半，不能拿來說這次是底。DVOL 量的是波動多大，不是方向。' % (len(done), k['bottom'], k['rule']['fwd'], '、%d 次又跌了 %d%%–%d%%' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else ''),
+             'Of %d past fall-driven volatility spikes, %d bottomed within %d days%s; few cases, split outcomes, so this does not call a bottom. DVOL measures how big moves may be, not their direction.' % (len(done), k['bottom'], k['rule']['fwd'], ' and %d fell %d%%–%d%% further' % (len(w), round(-max(e['low'] for e in w)), round(-min(e['low'] for e in w))) if w else ''))
 def vol(L): return V('neu', '波動不指方向', 'Volatility has no direction', '隱含波動說的是預期波動多大，不說往哪邊。', 'Implied volatility speaks to how big moves may be, not which way.')
 def orng(L): return V('neu', '選擇權定價，不指方向', 'Option pricing, no direction', '這是選擇權賣方開出的價格分布（含避險成本），說的是可能的範圍，不是預測會往哪走。', 'This is the price distribution option sellers charge for (including hedging costs): a range of outcomes, not a forecast of direction.')   # 2026-12-03 原本沒有表態
 def ivt(L):
