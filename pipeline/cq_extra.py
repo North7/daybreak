@@ -167,7 +167,18 @@ def npl365_viz(nd, last, bottoms=(), tops=(), step=4):
     for i in range(0, len(Y), step):   # 每段取最低（負的深度不會被抽樣抽掉）
         blk = Y[i:i + step]; m = min(blk, key=y.get); rows.append([dn(m), round(Px[m]), round(y[m] / 1e3, 1)])
     if rows[-1][0] != dn(d1): rows.append([dn(d1), round(Px[d1]), round(y[d1] / 1e3, 1)])
-    return dict(date=d1, value=round(y[d1] / 1e3), v30=round(y[d30] / 1e3) if d30 else None, neg_since=neg_since, bottoms=bt, tops=tp, rows=rows, src='CoinMetrics',
+    # 2026-12-07 使用者：「要達到什麼程度才偏多？」→ 改成具體數字，排除只靠基期回升。
+    #   一年合計 − 30 天前的一年合計 ＝ 最近 30 天淨額 − 一年前同一段 30 天淨額（那段被移出）。
+    #   轉偏多要兩個都過：最近 30 天贏過一年前那段（一年合計回升），而且賠得比過去一年平均每 30 天少（不是只因為一年前那段大賠被移出去）。
+    #   eta＝假設之後每天不賺不賠，最早哪一天兩個都過（往後找 180 天）。
+    o1 = dn(d1); bs = lambda a, b: sum(B.get(ds(o), 0) for o in range(a, b + 1))
+    s30 = bs(o1 - 29, o1); ya30 = bs(o1 - 394, o1 - 365); av30 = y[d1] * 30 / 365; eta = None
+    if y[d1] < 0 and not (s30 > ya30 and s30 > av30):
+        for k in range(1, 181):
+            yp = y[d1] - bs(o1 - 364, o1 + k - 365); sp = bs(o1 + k - 29, o1); yap = bs(o1 + k - 394, o1 + k - 365)
+            if yp >= 0 or (sp > yap and sp > yp * 30 / 365): eta = dict(date=ds(o1 + k), thr=round(max(yap, yp * 30 / 365) / 1e3, 1), s30=round(sp / 1e3, 1), ya=yap >= yp * 30 / 365); break
+    turn = dict(s30=round(s30 / 1e3, 1), ya30=round(ya30 / 1e3, 1), avg30=round(av30 / 1e3, 1), thr=round(max(ya30, av30) / 1e3, 1), eta=eta)
+    return dict(date=d1, value=round(y[d1] / 1e3), v30=round(y[d30] / 1e3) if d30 else None, neg_since=neg_since, bottoms=bt, tops=tp, rows=rows, src='CoinMetrics', turn=turn,
                 note='每天的淨已實現損益（已實現市值變化 − 新發行，美元）÷ 當天價格，365 天合計（千顆）；CoinMetrics；只作讀值')
 
 
