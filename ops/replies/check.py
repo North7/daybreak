@@ -117,12 +117,10 @@ def longpost_notes(tag, t, lang, posted=None):
         if len(ss) >= 3 and len(ss[-1]) <= (10 if lang == 'zh' else 30): short += 1
     if short > 2: out.append(f'{tag} {short} 段都用一句短的收尾：一篇一兩處就好，其他段用數字或細節收')
     head = ''.join(paras)[:280]
-    if head and not PERSON.search(head): out.append(f'{tag} 前 280 字裡沒有人（沒有「你／我」、沒有問句）：X 只露出這一段，第一句用鉤子開，對著讀者或用自己的反應講（voice.md 第三輪）')
+    # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「前 280 字裡沒有人」
     # 2026-11-18 拿掉「全篇沒有一處自己的反應」的提醒：它讓每篇都硬塞一句「老實說／我有點不舒服／差點寫成」，使用者說太假。有真的反應才寫，沒有就不寫
     if lang == 'zh' and not posted and re.search(r'老實(說|講)', body): out.append(f'{tag} 「老實說／老實講」：最近幾乎每篇都用，變成口頭禪了（2026-11-18 使用者：「不要總說：老實說」）。反應直接講事實，不用先宣告')
-    if lang == 'zh' and not posted and paras:   # 2026-11-18 深夜使用者：「第一句話，都還是列數據，講解數據。而不是解答大家心裡對交易的問題。大家需要的是對交易有價值的鉤子」
-        first = re.split(r'[。？！\n]', paras[0])[0]
-        if len(re.findall(r'\d[\d,.]*\s*(?:%|億|萬|美元|顆|倍|天|次|百分位)', first)) >= 2: out.append(f'{tag} 第一句在列數據（「{first[:24]}…」）：開頭先接交易的人心裡的問題（是不是底、支撐還算不算、該等什麼訊號、這個消息要不要當回事）並直接答，數字和指標解釋放後面')
+    # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「第一句在列數據」
     if lang == 'zh' and not posted:   # 2026-11-20 使用者：「長文不要再加系列名字了。比如翻舊帳這種，看起來太死板」
         sx = re.findall(r'(?:^|｜|#)(翻舊帳|對帳|本週帳本|拆指標)(?=｜|\s|$)', t.split('\n')[0] + '\n' + ' '.join(re.findall(r'#\S+', t)))
         if sx: out.append(f'{tag} 系列名「{"、".join(dict.fromkeys(sx))}」：標題和 hashtag 都不放系列名（2026-11-20 使用者：看起來太死板）')
@@ -152,7 +150,7 @@ def longpost_notes(tag, t, lang, posted=None):
         if hd: out.append(f'{tag} 緩衝詞「我個人覺得」{len(hd)} 處：刪掉，觀點直接講')
         fy = FANYI.findall(body)
         if fy: out.append(f'{tag} 直譯腔 {"、".join(dict.fromkeys(fy))}：換成講行情的人會說的（比較高→高過當時／漲回來；讀不出方向→看它猜不出；有一塊看得到→明牌的…擺著）')
-    if not TRADE.search(body): out.append(f'{tag} 沒看到「對交易來說這代表什麼」的句子：是不是訊號（跟隨便挑一天比，帶次數）、什麼價位／數字翻過去讀法就換、風險偏哪邊、哪種感覺是雜訊，挑一種寫（voice.md「要有交易上的意義」2026-11-09）')
+    # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「沒看到對交易來說這代表什麼」
     return out
 
 
@@ -169,9 +167,7 @@ def check_longposts():
             tag = f'長貼文 {it.get("id")} {lang}'
             if AI_WORDS.search(t): err.append(f'{tag} AI 腔（「{AI_WORDS.search(t).group(0)}」）')
             if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
-            if lang == 'zh' and not it.get('posted') and it.get('id', '') >= '2026-11-27' and not re.search(r'（[A-Za-z][^）]*）', t + (it.get('title') or '')): notes.append(f'{tag} 沒有括號英文：關鍵名詞（指標名、專有名詞）第一次出現加英文，例如「淨已實現損益（Net Realized Profit/Loss）」（2026-11-27 使用者：不同地區的中文翻譯不一樣）；2026-12-06 起放在第二段以後，標題和第一段不放')
-            # 2026-12-06 使用者同意：「顯示更多」之前（標題＋第一段）只留中文，英文括號移到第二段以後第一次出現的地方；只管 12/06 起寫的
-            if lang == 'zh' and not it.get('posted') and it.get('id', '') >= '2026-12-06' and re.search(r'（[A-Za-z][^）]*）', (it.get('title') or '') + '\n' + t.split('\n\n')[0]): notes.append(f'{tag} 標題或第一段有括號英文「' + re.search(r'（[A-Za-z][^）]*）', (it.get('title') or '') + '\n' + t.split('\n\n')[0]).group(0) + '」：「顯示更多」之前只留中文，英文移到第二段以後第一次出現的地方（2026-12-06）')
+            # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「沒有括號英文」「標題或第一段有括號英文」（英文放哪一段自己決定）
             if not it.get('posted') and FINDING_ID.search(t + (it.get('title') or '')): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t + (it.get("title") or "")).group(0)}」：改成「11/16 第一則發現」或直接寫結論（網站 #235，2026-11-19）')
             if not it.get('posted') and BRAND.search(t + (it.get('title') or '')): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
             if lang == 'zh' and not it.get('posted') and '網站' in t + (it.get('title') or ''): err.append(f'{tag} 「網站」改寫「Daybreak 上」（2026-11-15 使用者：文章裡的「網站裡」都改為「Daybreak 上」）')
@@ -192,7 +188,7 @@ def check_longposts():
             notes += longpost_notes(tag, tl, lang, it.get('posted'))
     zh5 = sorted([it for it in items if it.get('zh') and it.get('title') and it.get('lang', 'zh') == 'zh'], key=lambda it: it.get('time') or '')[-5:]
     qt = [it['id'] for it in zh5 if '？' in it['title'].split('｜')[0]]
-    if len({re.sub(r'（[上中下]）\s*$', '', it['title']) for it in zh5 if it['id'] in qt}) >= 2 and any(not it.get('posted') for it in zh5 if it['id'] in qt): notes.append(f'主頁最近 5 篇中文長文有 {len(qt)} 篇標題是問句：{qt}。連著看就是模板（2026-11-20 Gemini 看主頁），換成反直覺結論或第一人稱拆解')
+    # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「主頁最近 5 篇標題問句比例」
     # 2026-11-30 使用者：長文第一段要先給結論，但「也不要每個文章都用這個開頭」→ 最近 5 篇中文長文的正文開頭 5 個字一樣就提醒（不擋）
     def _open5(it):
         z = (it.get('zh') or '').strip(); tt = (it.get('title') or '').strip()
