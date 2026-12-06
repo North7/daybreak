@@ -169,7 +169,9 @@ def check_longposts():
             tag = f'長貼文 {it.get("id")} {lang}'
             if AI_WORDS.search(t): err.append(f'{tag} AI 腔（「{AI_WORDS.search(t).group(0)}」）')
             if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
-            if lang == 'zh' and not it.get('posted') and it.get('id', '') >= '2026-11-27' and not re.search(r'（[A-Za-z][^）]*）', t + (it.get('title') or '')): notes.append(f'{tag} 沒有括號英文：關鍵名詞（指標名、專有名詞）第一次出現加英文，例如「淨實現損益（Net Realized PnL）」，標題的也要加（2026-11-27 使用者：不同地區的中文翻譯不一樣）')
+            if lang == 'zh' and not it.get('posted') and it.get('id', '') >= '2026-11-27' and not re.search(r'（[A-Za-z][^）]*）', t + (it.get('title') or '')): notes.append(f'{tag} 沒有括號英文：關鍵名詞（指標名、專有名詞）第一次出現加英文，例如「淨已實現損益（Net Realized Profit/Loss）」（2026-11-27 使用者：不同地區的中文翻譯不一樣）；2026-12-06 起放在第二段以後，標題和第一段不放')
+            # 2026-12-06 使用者同意：「顯示更多」之前（標題＋第一段）只留中文，英文括號移到第二段以後第一次出現的地方；只管 12/06 起寫的
+            if lang == 'zh' and not it.get('posted') and it.get('id', '') >= '2026-12-06' and re.search(r'（[A-Za-z][^）]*）', (it.get('title') or '') + '\n' + t.split('\n\n')[0]): notes.append(f'{tag} 標題或第一段有括號英文「' + re.search(r'（[A-Za-z][^）]*）', (it.get('title') or '') + '\n' + t.split('\n\n')[0]).group(0) + '」：「顯示更多」之前只留中文，英文移到第二段以後第一次出現的地方（2026-12-06）')
             if not it.get('posted') and FINDING_ID.search(t + (it.get('title') or '')): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t + (it.get("title") or "")).group(0)}」：改成「11/16 第一則發現」或直接寫結論（網站 #235，2026-11-19）')
             if not it.get('posted') and BRAND.search(t + (it.get('title') or '')): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
             if lang == 'zh' and not it.get('posted') and '網站' in t + (it.get('title') or ''): err.append(f'{tag} 「網站」改寫「Daybreak 上」（2026-11-15 使用者：文章裡的「網站裡」都改為「Daybreak 上」）')
