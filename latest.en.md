@@ -201,21 +201,21 @@ Page: https://daybreak.aronlab.dev/en/charts/pi/
 
 ### Tidemark: an outside model's top and bottom scores
 
-Bullish: This outside model puts us in its bottom zone: a bottom score of 68, past the line at 50. That does not make this the exact low.
+Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 73, above 70.
 
 What it shows: What it is: Tidemark is an outside composite model, not one of ours. It scores on-chain valuation, holder behaviour, flows, leverage and sentiment, adds how long it has been since the last top or bottom, and combines them into two 0–100 scores: the top score for how close a top is, the bottom score for how close a bottom is. Reading it: each row is one score, and the ticks on the bars are the lines: 50 opens the top window and 70 is high alert; 50 is the bottom zone and 70 a strong bottom. The rows below are its categories (higher is hotter); any without data today are marked. Caveats: Tidemark sets the rules and weights and may change them; we copy its daily scores and have not backtested them ourselves.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/4
+Source: third-party model · weekly since 2011, daily for the past year · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/tm/
 
 ### Tidemark scores over time
 
-Bullish: This outside model puts us in its bottom zone: a bottom score of 68, past the line at 50. That does not make this the exact low.
+Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 73, above 70.
 
 What it shows: What it is: the history of the two scores from the outside model Tidemark (see the previous card), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. Reading it: in the top view the thick line is the top score, the other solid line is heat (how expensive) and the grey dashes are timing (how close to when past tops came); horizontal lines mark the 50 window and 70 alert, vertical dashes past tops. In the bottom view the thick green line is the bottom score and the blue line is cold (how cheap); the horizontal line is the 50 bottom zone, vertical dashes past bottoms, and the green dotted line this cycle's low so far. Caveats: the history is back-calculated under today's rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark's live reading for that day (the same figure as the previous card); the back-calculated history can differ by a few points on the same day.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/4
+Source: third-party model · weekly since 2011, daily for the past year · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/tmh/
 
@@ -398,7 +398,7 @@ Page: https://daybreak.aronlab.dev/en/charts/quant/
 
 Bullish: The close is below 5 of the five floors.
 
-What it shows: The price at which the share of supply held at a loss would reach the worst levels in its own history. Five lines from shallow to deep: the worst 5%, 2%, 1%, 0.5% and 0.1%. Each threshold uses only the history up to that day, so it accumulates and is not fitted in hindsight. Circles mark past lows, labelled with how many floors that day broke. The floors mark a zone of historic pain, not a guaranteed bottom: since 2012, 7.0% of days closed below the first floor; after each first break of it, price went on to fall another 0%–52% within a year, and after the 2014-04 break it was still −36% a year later. Every coin counts once, per UTXO, with lost coins and exchange-internal transfers not excluded. A reading only.
+What it shows: The price at which the share of supply held at a loss would reach the worst levels in its own history. Five lines from shallow to deep: the worst 5%, 2%, 1%, 0.5% and 0.1%. Each threshold uses only the history up to that day, so it accumulates and is not fitted in hindsight. Circles mark past lows, labelled with how many floors that day broke. The floors mark a zone of historic pain, not a guaranteed bottom: since 2012, 7.0% of days closed below the first floor; after each first break of it, price went on to fall another 0%–71% within a year, and after the 2014-02 break it was still −61% a year later. Every coin counts once, per UTXO, with lost coins and exchange-internal transfers not excluded. A reading only.
 
 Source: Bitview · 12/5
 
@@ -486,31 +486,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$8M: −$13M above price and +$5M below.
+Neutral: Total gamma within 45 days is −$11M: −$9M above price and −$2M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-06 03:02 UTC
+Source: Deribit · 12-06 14:23 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $40.0K–$40.7K (−7.7%) and above $61.5K–$63.6K (+43.1%).
+Bullish: The brightest band below is $40.0K–$40.7K (−12.4%) and above $61.5K–$63.6K (+35.9%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/6 03:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/6 14:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $541M of bids and $293M of asks, a ratio of 1.84: thicker support below.
+Bullish: Within ±15%: $453M of bids and $324M of asks, a ratio of 1.40: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-06 03:04 UTC
+Source: 13 exchanges · ±15% · snapshot 12-06 14:25 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -705,7 +705,7 @@ Page: https://daybreak.aronlab.dev/en/charts/ssr/
 
 ### Seller Exhaustion Constant
 
-Neutral: The seller exhaustion constant is 0.316 (the 30th percentile), not below 0.13.
+Neutral: The seller exhaustion constant is 0.314 (the 30th percentile), not below 0.13.
 
 What it shows: Supply in profit times 30-day volatility. When both are low, sellers are running out of force. Circles mark past lows inside the extreme zone.
 
@@ -846,7 +846,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bullish: The Asian OTC USDT premium is +0.81%, above the exchange rate: Asian buyers are keen.
+Bullish: The Asian OTC USDT premium is +0.56%, above the exchange rate: Asian buyers are keen.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (34 days so far).
 
@@ -954,7 +954,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $278.0B, down $13.0B (−4.48%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $278.1B, down $13.0B (−4.47%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1161,9 +1161,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −7.7% to 2.5% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −3.2% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −7.7–2.5%, which is very low: little demand to be long; perpetual funding is −45.9% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.2–3.1%, which is very low: little demand to be long; perpetual funding is −17.0% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1211,7 +1211,7 @@ Page: https://daybreak.aronlab.dev/en/charts/bfx/
 
 Neutral: Net short 749 BTC, up 893 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-05: longs 13,386 BTC (165 accounts), shorts 14,135 BTC (133 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 32 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-05: longs 13,386 BTC (165 accounts), shorts 14,135 BTC (133 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 32 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/05
 
@@ -1249,9 +1249,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $31.9K and $55.1K, with a 66% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $35K and $56.8K, with a 59% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 82 days out) the 25–75 range is $31.9K to $55.1K; at the 2027/09/24 expiry the median is $39.5K, with a 66% chance of settling below the realized price $51.9K and 20% of settling above the STH cost $66.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 82 days out) the 25–75 range is $35K to $56.8K; at the 2027/09/24 expiry the median is $43.1K, with a 59% chance of settling below the realized price $51.9K and 22% of settling above the STH cost $66.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1295,11 +1295,11 @@ Page: https://daybreak.aronlab.dev/en/charts/fng/
 
 ### Retail attention: Wikipedia page views
 
-Neutral: Wikipedia views are 1.13 times the one-year median (about 3,812 a day).
+Neutral: Wikipedia views are 1.34 times the one-year median (about 4,520 a day).
 
-What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
+What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-06.
 
-Source: Wikimedia · English · 12/4
+Source: Wikimedia · English · 12/5
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
