@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 130 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 4, 2026 close, No.60.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 5, 2026 close, No.61.
 
 ## Latest reading
 
-Cheap, but leverage hasn't left: $1.39B of longs were liquidated, new positions replaced them that day, and a further drop forces more selling. — Short-term bearish: selling has spread from perps to spot, with spot takers net selling 6,181 BTC in a day and the ETFs losing $720M on Thursday. Long-term bullish: MVRV is down to 0.87, a valuation the last three cycles reached only in the final stretch of a bear market. Turning point: a close back above the realized price at $52,180 would make this a leverage-driven wick; below, the thickest supply sits at $38,000–40,000.
+Liquidations faded but loss-taking just peaked: short-term holders realized losses on 47k BTC in a day; if buyers here fold, next supply is $40,000. — Short-term bearish: leverage didn't leave with the liquidations; open interest is still 374k BTC and funding has turned positive, so people are borrowing to go long again. Long-term bullish: only 38.8% of supply is in profit, lower than at the last two bear bottoms, so valuation is inside the range of past lows. Turning point: a close back above the long-term holder cost at $47,783 is the first hurdle; below $40,000, an estimated band of long liquidations gets hit first.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)
