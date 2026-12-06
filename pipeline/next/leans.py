@@ -274,8 +274,19 @@ def npl365(L):   # 2026-11-25 改寫（WRITING.md）：統一寫「賺錢賣出�
     n = O(L)['npl365']; lg = [((dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(b['bottom'])).days / 30.4) for b in n['bottoms'] if not b['now']]
     lag = ('過去 %d 輪，一年合計最深的時候都在價格見底之後 %d–%d 個月：這條線是一整年的加總，會落後價格。' % (len(lg), round(min(lg)), round(max(lg)))) if lg else ''
     lage = (' In the past %d cycles the one-year total bottomed %d–%d months after price did: it sums a whole year, so it lags price.' % (len(lg), round(min(lg)), round(max(lg)))) if lg else ''
-    if n['value'] < 0 and n['value'] < n['v30']: return V('down', '認賠還沒走完', 'Loss-taking is not done', '過去一年的賠錢賣出還在增加。' + lag + '還在加深代表認賠還在進行，不代表價格一定還要跌。', 'Selling at a loss over the past year is still growing.' + lage + ' Still deepening means loss-taking is ongoing, not that price must fall further.', '一年合計開始往回升（賠錢賣出變少）', 'The one-year total turning back up')
-    if n['value'] < 0: return V('up', '認賠在減少', 'Loss-taking is easing', '一年合計還是負的，但比 30 天前少：最重的認賠可能過了。' + lag, 'Still negative over a year but less than 30 days ago: the heaviest loss-taking may be past.' + lage, '一年合計再創這一輪新低', 'A new low for this cycle')
+    u = n.get('turn') or {}; q = lambda x: ('%.1f' % abs(x / 10)).rstrip('0').rstrip('.')   # 千顆 → 萬顆
+    if n['value'] < 0 and n['value'] < n['v30']:
+        if u:   # 2026-12-07 使用者：轉偏多的條件寫成數字（最近 30 天淨賠出要少於多少、最快哪天）
+            e = u.get('eta'); thr = e['thr'] if e else u['thr']; s30 = u['s30']; md = ('%d/%d' % (int(e['date'][5:7]), int(e['date'][8:10]))) if e else ''; wh = ('；之後每天不賺不賠的話，最快 %s' % md) if e else ''; whe = ('; %s at the earliest if every day from here nets to zero' % md) if e else ''
+            cz = ('最近 30 天淨賠出縮到 %s 萬顆以內（現在 %s 萬顆）' % (q(thr), q(s30)) if thr < 0 else '最近 30 天轉成淨賺進 %s 萬顆以上（現在淨賠出 %s 萬顆）' % (q(thr), q(s30))) + wh
+            ce = ('Net loss over the latest 30 days shrinking to under %.0fK BTC (now %.0fK)' % (-thr, -s30) if thr < 0 else 'A net gain of %.0fK BTC or more over the latest 30 days (now a %.0fK net loss)' % (thr, -s30)) + whe
+        else: cz, ce = '一年合計開始往回升（賠錢賣出變少）', 'The one-year total turning back up'
+        return V('down', '認賠還沒走完', 'Loss-taking is not done', '過去一年的賠錢賣出還在增加。' + lag + '還在加深代表認賠還在進行，不代表價格一定還要跌。', 'Selling at a loss over the past year is still growing.' + lage + ' Still deepening means loss-taking is ongoing, not that price must fall further.', cz, ce)
+    if n['value'] < 0 and u and u['s30'] <= u['avg30']:   # 回升只是因為一年前那段大賠被移出去：最近 30 天還賠得比一年平均多（2019/02 就是這樣，又深了一次）
+        return V('neu', '回升只是基期', 'Easing only on the base', '一年合計比 30 天前回升，是因為一年前那段大賠被移出去；最近 30 天淨賠出 %s 萬顆，還比過去一年平均每 30 天的 %s 萬顆多，認賠沒有變少。' % (q(u['s30']), q(u['avg30'])),
+                 'The one-year total is up from 30 days ago only because a heavy-loss stretch from a year ago dropped out; the latest 30 days still lost %sK BTC, more than the year\'s 30-day average of %sK.' % ('%.0f' % -u['s30'], '%.0f' % -u['avg30']),
+                 '最近 30 天淨賠出少於 %s 萬顆（過去一年平均）' % q(u['avg30']), 'Latest 30-day net loss under %sK BTC (the year\'s average)' % ('%.0f' % -u['avg30']))
+    if n['value'] < 0: return V('up', '認賠在減少', 'Loss-taking is easing', '一年合計還是負的，但比 30 天前少，最近 30 天也賠得比過去一年平均少：最重的認賠可能過了。' + lag, 'Still negative over a year but less than 30 days ago, and the latest 30 days lost less than the year\'s average: the heaviest loss-taking may be past.' + lage, '一年合計再創這一輪新低', 'A new low for this cycle')
     if n['value'] > n['tops'][-1]['value'] * .8: return V('down', '賺錢賣出接近上一輪頂部', 'Profit-taking near last top\'s level', '一年合計的賺錢賣出接近上一輪頂部時的水準：以前這種程度都出現在頂部前後。', 'The one-year total of profit-taking is near its level at the last top: that much has come around past tops.', '一年合計明顯回落', 'A clear easing')
     return V('neu', '賺錢賣出不多', 'Mild profit-taking', '一年合計為正、不極端：看不出頂部或底部。', 'Positive over a year, not extreme: no sign of a top or a bottom.', '接近上一輪頂部的水準', 'Nearing the last top\'s level')
 def agecost(L):   # 2026-11-25 改寫（WRITING.md）：位置寫「在近期買家成本上面／下面」，理由寫反彈遇到的解套賣壓和這一輪站回又跌破的事

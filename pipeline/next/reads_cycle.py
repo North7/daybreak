@@ -327,7 +327,11 @@ def npl365(L):
     n = L['onchain']['npl365']; v = n['value'] * 1000; v30 = n['v30'] * 1000; pb = [b['value'] * 1000 for b in n['bottoms'] if not b['now']]; tp = [t['value'] * 1000 for t in n['tops']]
     # 2026-11-25 改寫（WRITING.md）：先講這條線是一整年的賺錢賣出減賠錢賣出，再講和以前的熊底、頂部比；統一寫「賺錢賣出／賠錢賣出」
     deeper = v < v30; grow = (deeper and v < 0) or (not deeper and v > 0)
-    if v < 0:
+    u0 = n.get('turn') or {}
+    if v < 0 and not grow and u0 and u0['s30'] <= u0['avg30']:   # 2026-12-07 回升只靠基期
+        sz = '過去一年市場整體在賠錢賣出，比 30 天前少，但只是因為一年前那段大賠被移出去：最近 30 天還賠得比過去一年平均多，認賠沒有變少。'
+        se = 'Over the past year the market has sold at a loss on balance. It is less than 30 days ago only because a heavy-loss stretch from a year ago dropped out: the latest 30 days still lost more than the year\'s average, so loss-taking has not eased.'
+    elif v < 0:
         sz = '過去一年市場整體在賠錢賣出，%s' % ('而且還在加深：照這張圖，認賠還沒走完，但深度遠不如以前的熊底。' if grow else '但比 30 天前少：最重的認賠可能過了，深度也遠不如以前的熊底。')
         se = 'Over the past year the market has sold at a loss on balance, %s' % ('and it is still deepening: on this chart the loss-taking is not done, though it is far shallower than past bear bottoms.' if grow else 'but less than 30 days ago: the heaviest loss-taking may be past, and it is far shallower than past bear bottoms.')
     else:
@@ -338,6 +342,15 @@ def npl365(L):
     out = [it('過去一年合計', 'Past year in total', wan(v), kb(v), 'down' if v < 0 else 'up',
               '%s30 天前是 %s，一個月裡%s了 %s。' % ('%s 起轉成負的，賠錢賣出比賺錢賣出多；' % ymd(n['neg_since']) if n.get('neg_since') and v < 0 else '', wan(v30), '又多' if (dv < 0) == (v < 0) else '少', wan(abs(dv), False)),
               '%s%s thirty days ago, %s %s in a month.' % ('Negative since %s: more coins sold at a loss than at a profit; ' % ymde(n['neg_since']) if n.get('neg_since') and v < 0 else '', kb(v30), 'another' if (dv < 0) == (v < 0) else 'down by', kb(abs(dv), False)))]
+    u = n.get('turn')
+    if v < 0 and u:   # 2026-12-07 使用者：「要達到什麼程度才偏多？」→ 兩關都寫數字；第二關排除只靠基期的回升
+        s3, ya, av, e = u['s30'] * 1000, u['ya30'] * 1000, u['avg30'] * 1000, u.get('eta')
+        ok1, ok2 = s3 > ya, s3 > av
+        out.append(it('轉偏多要過兩關', 'Two tests to turn bullish', '兩關都過' if ok1 and ok2 else '過了一關' if ok1 or ok2 else '兩關都沒過', '%d of 2 passed' % (ok1 + ok2), 'up' if ok1 and ok2 else 'down',
+                      '一、一年合計要回升：最近 30 天的淨額要好過一年前同一段 30 天（%s），因為那一段會被移出一年合計。二、最近 30 天要賠得比過去一年平均每 30 天（%s）少，不然回升只是一年前那段大賠被移出去，認賠沒有變少；2019/02 就這樣回升過一次，一週後又再變深。最近 30 天%s。%s'
+                      % (wan(ya), wan(av, False), ('淨賠出 ' + wan(s3, False)) if s3 < 0 else ('淨賺進 ' + wan(s3, False)), ('之後每天不賺不賠的話，最快 %s 兩關都過，那時門檻是淨賠出 %s以內。' % (ymd(e['date']), wan(e['thr'] * 1000, False)) if e['thr'] < 0 else '之後每天不賺不賠的話，最快 %s 兩關都過。' % ymd(e['date'])) if e else ''),
+                      'One: the one-year total must turn up, so the latest 30 days must beat the same 30 days a year ago (%s), which drops out of the total. Two: the latest 30 days must lose less than the year\'s 30-day average (%s); otherwise the turn is only a heavy stretch from a year ago dropping out, not lighter loss-taking. That happened in 2019/02, and the total deepened again a week later. The latest 30 days: %s.%s'
+                      % (kb(ya), kb(av), kb(s3), (' If every day from here nets to zero, both pass on %s at the earliest, when the bar is %s.' % (ymde(e['date']), kb(e['thr'] * 1000))) if e else '')))
     if v < 0:
         out.append(it('和以前的熊底比', 'Against past bear bottoms', '上一輪的 %d%%' % round(v / pb[-1] * 100), '%d%% of the last' % round(v / pb[-1] * 100), 'neu',
                       '前 %d 輪熊底，一年合計最深在 %s到 %s之間，這一輪淺得多。' % (len(pb), W(max(pb)), W(min(pb))),
