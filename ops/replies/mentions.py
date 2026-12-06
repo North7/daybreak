@@ -74,7 +74,11 @@ def main():
     old_pages = 0
     for _ in range(12):   # 翻頁
         q = 'with_replies=true' + (f'&cursor={urllib.parse.quote(cur)}' if cur else '')
-        d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?{q}')
+        try:
+            d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?{q}')
+        except Exception as e:     # 2026-12-06：第 2 頁起 404 會讓整支掛掉；翻不下去就停，後面靠 replies.json 補
+            if not ours: raise
+            print(f'（翻頁停在第 {_ + 1} 頁：{e}）', file=sys.stderr); break
         res = [t for t in d.get('results') or [] if (t.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower()]
         ours += res
         for t in res: _cache[t['id']] = t
