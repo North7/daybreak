@@ -91,6 +91,7 @@ class Chart:
         self.g = ImageDraw.Draw(self.im, 'RGBA')
         self.boxes = []      # (x0, y0, x1, y1, 字) 自檢用
         self.lines = []      # line() 畫的折線，自檢「字壓在線上」用
+        self.bgtxt = set()   # label(bg=True) 墊了底的字，壓線沒關係
 
     # ---------- 字 ----------
     def T(self, xy, t, fo, c, a='la', check=True):
@@ -124,8 +125,13 @@ class Chart:
         w = self.T((x, y), num, nu(ns), c, 'ls')
         return x + w + 6 + self.T((x + w + 6, y), unit, cj(us, 800), c2 or c, 'ls')
 
-    def label(self, x, y, title, note=None, c=INK, a='la'):
-        """直接標在線旁邊的兩行字：粗的結論＋細的補充。"""
+    def label(self, x, y, title, note=None, c=INK, a='la', bg=False):
+        """直接標在線旁邊的兩行字：粗的結論＋細的補充。bg=True：底下墊一層半透明底色（字落在一束淡線上時用）。"""
+        if bg:
+            w = max(self.g.textlength(title, font=cj(16, 900)), self.g.textlength(note or '', font=cj(14))) / K
+            x0 = x - w if a.startswith('r') else (x - w / 2 if a.startswith('m') else x)
+            self.g.rounded_rectangle([(x0 - 8) * K, (y - 6) * K, (x0 + w + 8) * K, (y + (46 if note else 24)) * K], radius=6 * K, fill=rgba(BG, .82))
+            self.bgtxt.update([title, note or ''])
         self.T((x, y), title, cj(16, 900), c, a)
         if note:
             self.T((x, y + 24), note, cj(14), INK2, a)
@@ -186,6 +192,7 @@ class Chart:
             if first and not any(e.lower() in first[4].lower() for e in en):
                 bad.append('⚠ 指標名第一次出現沒有英文：「%s」→ 加（%s）' % (first[4], ' / '.join(en)))
         for a in self.boxes:
+            if a[4] in self.bgtxt: continue
             hit = False
             for pts in self.lines:
                 for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
