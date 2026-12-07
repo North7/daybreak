@@ -416,6 +416,7 @@ def card(L, notes, sp, title, lang, Fn, out, tag=None):
     from PIL import Image, ImageDraw
     import share_card as SC
     img = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(img)
+    from watermark import watermark, pnginfo; watermark(img, Fn['dir'], behind=True)   # 2026-12-07 淡水印墊在底下（規格見 watermark.py）
     d.rectangle([M, 104, W - M, 116], fill=INK)
     tag = (tag or {}).get(lang, '今日圖表' if lang == 'zh' else 'CHART OF THE DAY')   # 長文配圖可換標籤或給空字串不畫（ops/articles/charts.py）
     tf = Fn['cjk'](52, 900) if lang == 'zh' else Fn['mono'](44, 800)
@@ -473,7 +474,7 @@ def card(L, notes, sp, title, lang, Fn, out, tag=None):
     d.arc([M, fy - 28, M + 56, fy + 28], 180, 360, fill=RED, width=8); d.line([M - 8, fy, M + 64, fy], fill=INK, width=8)
     d.text((M + 88, fy), 'DAYBREAK', font=Fn['cjk'](40, 900) if lang == 'zh' else Fn['mono'](40, 800), fill=INK, anchor='lm')
     d.text((W - M, fy), 'X @aronlabX', font=Fn['mono'](38), fill=INK3, anchor='rm')
-    img.resize((W // K, H // K), Image.LANCZOS).save(out, optimize=True)
+    img.resize((W // K, H // K), Image.LANCZOS).save(out, optimize=True, pnginfo=pnginfo())
     print('wrote', os.path.relpath(out, ROOT), 'title lines', len(lines), 'size', size)
 
 
@@ -823,7 +824,8 @@ def card2(L, notes, shot, q, lang, Fn, out):
         y += lh
     y += 24; d.line([Pd, y, Wc - Pd, y], fill=LINE_, width=2); y += 16
     img.paste(im, (Pd, y))
-    img.resize((Wc // 2, H // 2), Image.LANCZOS).save(out, optimize=True)
+    from watermark import watermark, pnginfo; watermark(img, Fn['dir'], cy=(y + im.height * 0.55) / H)   # 2026-12-07 淡水印蓋在截圖上（截圖區的 55% 高度），規格見 watermark.py
+    img.resize((Wc // 2, H // 2), Image.LANCZOS).save(out, optimize=True, pnginfo=pnginfo())
     print('wrote', os.path.relpath(out, ROOT), (Wc // 2, H // 2))
 
 
