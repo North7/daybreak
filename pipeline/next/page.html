@@ -1240,6 +1240,15 @@ html.share .sy-v > .hrc { display: none !important; }
 /* ══ 找圖地圖：整個畫面的小圖牆 ══ */
 .ib { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: none; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); cursor: pointer; }
 .ib:hover, .ib:focus-visible { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+/* ㊽-3 找圖入口（2026-12-08 使用者：「找圖的入口設計得更明顯一點，因為現在很多圖被弱化，找圖變得更重要」）：從一顆空心圓圖示改成帶字的膠囊——放大鏡＋「找圖」＋快捷鍵 /，
+   強調色淡底＋強調色邊（要人去按的東西不用安靜樣式，見訊號鈕 #163）；滑過整顆填強調色。手機收掉快捷鍵，440px 以下只留放大鏡、整顆實心強調色。 */
+.ib.fd { width: auto; gap: 7px; padding: 0 9px 0 12px; border-radius: 99px; border-color: color-mix(in srgb, var(--ac) 62%, transparent); background: color-mix(in srgb, var(--ac) 15%, transparent); color: var(--ink); font: 600 13px/1 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .03em; transition: background-color .2s, color .2s, transform .45s var(--spring, ease); }
+.ib.fd .ic { width: 15px; height: 15px; color: var(--ac); transition: color .2s; }
+.ib.fd kbd { font: 500 10.5px/1 var(--f-mono); padding: 3px 6px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); color: var(--k2); }
+.ib.fd:hover, .ib.fd:focus-visible { background: var(--ac); border-color: var(--ac); color: var(--bg); } .ib.fd:hover .ic, .ib.fd:focus-visible .ic { color: var(--bg); } .ib.fd:hover kbd, .ib.fd:focus-visible kbd { color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.ib.fd:active { transform: scale(.94); }
+@media (max-width: 700px) { .ib.fd { padding: 0 11px 0 10px; gap: 5px; font-size: 12.5px; } .ib.fd kbd { display: none; } }
+@media (max-width: 440px) { .ib.fd { width: 32px; padding: 0; background: var(--ac); border-color: var(--ac); } .ib.fd span { display: none; } .ib.fd .ic { width: 16px; height: 16px; color: var(--bg); } }   /* 窄手機放不下字（報頭字會被切，#229）：改成實心強調色的圓鈕 */
 .oc-map { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, var(--bg) 95%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .2s; }
 .oc-map[hidden] { display: none; }
 .oc-map.on { opacity: 1; }
@@ -1608,6 +1617,29 @@ html .oc-srcs { padding-left: var(--gx); padding-right: var(--gx); }
 .fc.ph:not(.lg-all) .ol-lg > span:not(.h) { display: none; }
 .lg-x { border: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--k2); font: 500 11px/1 var(--f-mono, monospace); border-radius: 99px; padding: 4px 8px; cursor: pointer; transition: transform .45s var(--spring, ease); } .lg-x:active { transform: scale(.92); }
 html.share .frl { display: none; }
+/* ㊽ 卡片分層（2026-12-07）：電腦兩欄，代表卡在左、同一段其他圖收成清單在右；手機照舊上下排
+   ㊽-2（2026-12-08 使用者：「右側這裡基本每個區塊下面都有大面積空白，每行右側圖又太小」）：右欄的列平分主卡高度（repeat(--n, 1fr)），
+   每列左邊圖名、讀數（放大）、看法，右邊一張佔 46% 寬、跟列一樣高的小圖；超過 7 列的段落多出來的排在主卡下面兩欄（.frl2）。電腦上 2–3 張的段落不分層（renderFlat）。 */
+.frl2 { border-top: 0; margin-top: 0; }
+@media (max-width: 700px) { .fg > .frl2 { margin-top: -12px; } }   /* 手機：接在上一串清單後面，抵掉 .fg 的間距 */
+@media (min-width: 701px) {
+  .fg.rw { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 22px 28px; }
+  .fg.rw > .fc.ld { grid-column: 1; grid-row: 1; }
+  .fg.rw > .frl { grid-column: 2; grid-row: 1; align-self: stretch; margin-top: 0; border-top: 2px solid var(--ink); grid-template-rows: repeat(var(--n, 4), 1fr); }
+  .fg.rw > .frl2 { grid-column: 1 / -1; grid-row: 2; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(124px, auto); column-gap: 28px; border-top: 1px solid var(--rule); }
+  .fg.rw .fr { grid-template-columns: minmax(0, 1fr) minmax(0, 46%) 14px; grid-template-rows: auto auto 1fr; align-items: start; column-gap: 16px; row-gap: 4px; min-height: 100px; padding: 12px 6px 12px 10px; }
+  .fg.rw .fr-n { grid-column: 1; grid-row: 1; }
+  .fg.rw .fr-v { grid-column: 1; grid-row: 2; font-size: 20px; letter-spacing: -.01em; }
+  .fg.rw .fr-t { grid-column: 1; grid-row: 3; -webkit-line-clamp: 3; }
+  .fg.rw .fr-s { grid-column: 2; grid-row: 1 / 4; width: auto; height: auto; min-height: 68px; align-self: stretch; }
+  .fg.rw .fr > .fr-go { grid-column: 3; grid-row: 1 / 4; align-self: center; }
+  .fg.rw .fr:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+}
+.fc.ld { position: relative; }
+.ld-chg { position: absolute; z-index: 2; top: -10px; left: 18px; font: 600 11px/1 var(--f-mono); letter-spacing: .04em; padding: 5px 10px; border-radius: 99px; background: var(--ac); color: var(--bg); pointer-events: none; }
+.fs-bar { display: inline-flex; width: 96px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--ink) 14%, transparent); vertical-align: middle; margin: 0 8px 0 2px; }
+.fs-bar i { display: block; height: 100%; } .fs-bar .u { background: var(--up); } .fs-bar .d { background: var(--dn); }
+.fs-h .fs-chg { font: 600 11px var(--f-mono); letter-spacing: .04em; color: var(--ac); white-space: nowrap; }
 .oc.lzw #oc-secs, .oc.lzw .oc-hd { opacity: .55; transition: opacity .25s .15s; } .oc.lzw { cursor: progress; }   /* 2026-11-15：那一頁的卡片還在載 */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .oc-tab button.lq-tap::after { animation: none; } }
 /* ⑮ 分享（2026-11-11，運營拿新版卡片去發文後的回饋）。整頁規則：
@@ -2079,7 +2111,7 @@ function initOC() {
     box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`; return null;
   }
   const mini = (box, x, ms) => { if ((box.clientWidth || 0) < 12 || (box.clientHeight || 0) < 8) { box.innerHTML = ''; return null; } MINI = ms || 2.6; try { leadChart(box, x, 'm' + (++UID), T0(SP(x), x)); } catch (e0) { box.innerHTML = ''; } MINI = 0; return null; };
-  const mkItem = (x, val, box, t0) => ({ c: x, val, sp: isT(x) ? mini(box, x) : x.dist ? dspark(box, x) : x.list ? lspark(box, x) : x.grid ? gspark(box, x) : x.xy ? xspark(box, x) : x.strip ? sspark(box, x) : (box.innerHTML = '', null) });
+  const mkItem = (x, val, box, t0, ms) => ({ c: x, val, sp: isT(x) ? mini(box, x, ms) : x.dist ? dspark(box, x) : x.list ? lspark(box, x) : x.grid ? gspark(box, x) : x.xy ? xspark(box, x) : x.strip ? sspark(box, x) : (box.innerHTML = '', null) });
   /* 分布型：某一刻各個價位上有多少。橫條掛在直的價格軸上，游標是「價格」而不是「時間」 */
   const dMag = (d, r) => d.kind === 'stack' ? r[1] + r[2] : d.kind === 'split' ? Math.max(r[1], r[2]) : d.kind === 'side' ? r[2] : Math.abs(r[1]);
   const dU = { btc: v => T(n0(v / 1e4) + ' 萬顆', n0(v / 1e3) + 'K BTC'), btc1: v => n0(v) + T(' 顆', ' BTC'), n: v => n0(v), m: v => sgn(v, 1) + T(' 百萬美元／1%', ' $M per 1%'), usdm: v => '$' + n0(v) + 'M', rel: v => n0(v), dbtc: v => (v > 0 ? '+' : v < 0 ? '−' : '') + n0(Math.abs(v)) + T(' 顆', ' BTC') };   /* dbtc：增減。籌碼搬家（㉗，2026-11-12）：URPD 今天減 7 天前，沿用 kind='sign' 的左右橫條（變厚 up 往右、變薄 dn 往左，顏色是方向），灰底是這 7 天的價格範圍；游標讀值多帶「現在幾顆」（dist.now）。縮小版沿用 dspark */
@@ -2724,7 +2756,8 @@ function initOC() {
     const hk = x => x[0].hr || '', tg = a => ['up', 'down', 'warn', 'neu'].map(k => [k, a.filter(x => x[1].tone === k).length]).filter(q => q[1]).map(q => T(TN[q[0]][0], TN[q[0]][1]) + ' ' + q[1]).join(' · ');
     const tl = V.some(x => hk(x)) ? HRK.concat(['']).filter(h => V.some(x => hk(x) === h)).map(h => `<span class="fs-hr">${HRC(h)}${tg(V.filter(x => hk(x) === h))}</span>`).join('') : tg(V);   /* 2026-12-06 統計按短線／中線／長線分開 */
     const row = x => { const t2 = TN[x[1].tone] || TN.neu; return `<button type="button" class="fs-r" data-jump="${x[0].k}"><span class="sy-t" style="color:var(--${t2[2]})">${T(t2[0], t2[1])}${lvm(x[1])}</span><span class="fs-rb"><small>${esc(T(x[0].zh, x[0].en))}</small>${x[1].head ? `<b>${esc(x[1].head)}</b>` : ''}<span class="fs-rp">${esc(x[1].body)}</span></span></button>`; };
-    return `<div class="fs-a" style="--sc:var(--${tn[2]})"><span class="sy-t">${T('這一段的答案', 'Answer')} · ${T(tn[0], tn[1])}</span><b>${esc(txt)}</b></div><details class="fs-d"><summary${ib('每張圖的結論', 'What each chart says')}>${IC('chev')}<span class="fs-tl">${tl}</span></summary><p class="fs-q">${T('這一段要回答的問題：', 'The question here: ')}${esc(q0)}${T('　以下是每張圖各自的結論，點一列就跳到那張圖。', ' Below is what each chart says; select a row to jump to it.')}</p><div class="fs-l">${V.some(x => hk(x)) ? HRK.concat(['']).map(h => { const a = V.filter(x => hk(x) === h); return a.length ? `<p class="fs-g">${h ? HRC(h) + `<span>${T(HRN[h][3], HRN[h][4])}</span>` : `<span>${T('其他', 'Other')}</span>`}<u>${a.length}</u></p>` + a.map(row).join('') : ''; }).join('') : V.map(row).join('')}</div></details>`;
+    const nn = V.length, bar = `<span class="fs-bar" role="img" aria-label="${esc(tg(V))}"><i class="u" style="width:${(n.up / nn * 100).toFixed(1)}%"></i><i class="d" style="width:${(n.down / nn * 100).toFixed(1)}%"></i></span>`;   /* ㊽ 票數條：綠偏多、紅偏空、灰中性 */
+    return `<div class="fs-a" style="--sc:var(--${tn[2]})"><span class="sy-t">${T('這一段的答案', 'Answer')} · ${T(tn[0], tn[1])}${bar}</span><b>${esc(txt)}</b></div><details class="fs-d"><summary${ib('每張圖的結論', 'What each chart says')}>${IC('chev')}<span class="fs-tl">${tl}</span></summary><p class="fs-q">${T('這一段要回答的問題：', 'The question here: ')}${esc(q0)}${T('　以下是每張圖各自的結論，點一列就跳到那張圖。', ' Below is what each chart says; select a row to jump to it.')}</p><div class="fs-l">${V.some(x => hk(x)) ? HRK.concat(['']).map(h => { const a = V.filter(x => hk(x) === h); return a.length ? `<p class="fs-g">${h ? HRC(h) + `<span>${T(HRN[h][3], HRN[h][4])}</span>` : `<span>${T('其他', 'Other')}</span>`}<u>${a.length}</u></p>` + a.map(row).join('') : ''; }).join('') : V.map(row).join('')}</div></details>`;
   }
   function sxl(s, c) {
     if (!isT(c)) return ''; const q = hero(s), rows = s.rows, col = q.c, f = q.f || s.f, z = atv(rows, col, null), v = z[col]; if (typeof v !== 'number' || z[0] - rows[0][0] < 120) return '';
@@ -2791,23 +2824,34 @@ function initOC() {
   /* ㉞ 手機長頁：哪些頁收、清單列的內容 */
   const PHC = { cycle: 1, lv: 1, sell: 1, buy: 1, lev: 1 }, PHQ = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
   const phOn = () => !SHARE && !!(PHQ && PHQ.matches) && !!PHC[O.id];
+  /* ㊽ 卡片分層（2026-12-07，使用者看了改版提案「照建議開工」）：電腦也和手機一樣，每段一張代表卡＋其他收成列（電腦兩欄：代表卡在左、清單在右）。
+     代表卡＝這一段今天有變的那張（偏向翻轉，或有新異動）；都沒變就是固定的第一張。主卡瘦身（.ph）照舊只在手機 */
+  const rowsOn = () => !SHARE && !!PHC[O.id];
+  const chgOf = c => !!(c && (sgOn(c) || ((((c.say || {}).items || []).find(q => q.view) || {}).pt)));
+  const leadOf = g => { const i = g.charts.findIndex(c => !c.na && chgOf(c)); return i > 0 ? i : 0; };
   const rowVal = c => { if (c.na) return '—'; if (!isT(c)) return sval(c); const q = SP(c), hh = hero(q), r = atv(q.rows, hh.c, null); return fm(hh.f || q.f, r[hh.c]); };
   const rowLean = c => { const v = ((c.say || {}).items || []).find(q => q.view); if (!v) return ''; return HRC(v.hr) + flipTag(c, v, TN[v.tone] || TN.neu, 'fr-l', 1, lvm(v)); };   /* ㊺ 小地方：偏向字＋強度格，強度的字留給卡片自己 */
   const rowLine = c => { if (c.na) return T(c.na.zh, c.na.en).split(/[。.]/)[0]; const y = c.say, one = y ? L2(y.sz, y.se) : '', v = vOf(c), t = one || (v ? (v.head || v.body) : '') || T(c.dz, c.de) || ''; const m = /^(.*?[。！？；]|.*?[.!?;](\s|$))/.exec(t); return (m ? m[1] : t).replace(/[。；;]$/, ''); };
   function renderRows(k) {
-    const g = G[k - 1], box = $('#oc-g' + k), t0 = tE - 365;
-    box.innerHTML = `<article class="fc ph${g.charts[0].wide ? ' w' : ''}" data-k="${esc(g.charts[0].k)}" style="--i:0"><div class="ol" id="oc-ol${k}_0"></div></article><div class="frl" data-k="_rows${k}" style="--i:1">` +
-      g.charts.slice(1).map((c, j) => { const i = j + 1, sg = sgOn(c); return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span></b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; }).join('') + '</div>';
+    const g = G[k - 1], box = $('#oc-g' + k), t0 = tE - 365, li = leadOf(g), c0 = g.charts[li], ph = phOn(), rest = g.charts.map((c, i) => [c, i]).filter(x => x[1] !== li);
+    box.classList.add('rw');
+    /* ㊽-2（2026-12-08 使用者：「右側每個區塊下面都有大面積空白，每行右側圖又太小」）：電腦上清單列排在主卡右邊、平分主卡的高度，每列左邊文字、右邊一張放大的小圖；
+       超過 7 列時右邊放 6 列，其餘排在主卡下面兩欄（.frl2），右欄才不會比主卡長一大截。手機照舊一列一列（.frl2 接在後面看起來是同一串）。小圖跟著列的大小重畫（ResizeObserver）。 */
+    const KB = rest.length > 7 ? 6 : rest.length, rowH = ([c, i], j) => { const sg = sgOn(c); return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span></b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; };
+    box.innerHTML = `<article class="fc ld${ph ? ' ph' : ''}${c0.wide ? ' w' : ''}" data-k="${esc(c0.k)}" style="--i:0">${chgOf(c0) ? `<span class="ld-chg">${li ? T('今天有變，排到前面', 'Changed today, moved up') : T('今天有變', 'Changed today')}</span>` : ''}<div class="ol" id="oc-ol${k}_${li}"></div></article><div class="frl" data-k="_rows${k}" style="--i:1;--n:${KB}">` +
+      rest.slice(0, KB).map(rowH).join('') + '</div>' + (rest.length > KB ? `<div class="frl frl2" data-k="_rows${k}b" style="--i:2">${rest.slice(KB).map((x, j) => rowH(x, j)).join('')}</div>` : '');
     if (IO) box.querySelectorAll('.fc, .frl').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
-    const R = fill($('#oc-ol' + k + '_0'), g.charts[0], k + '_0', true); cur1(R, null); pcur1(R, null); SEC[k] = [R];
-    g.charts.slice(1).forEach((c, j) => { try { mkItem(c, $('#oc-v' + k + '-r' + (j + 1)), $('#oc-s' + k + '-r' + (j + 1)), t0); } catch (e) {} });
+    const R = fill($('#oc-ol' + k + '_' + li), c0, k + '_' + li, true); cur1(R, null); pcur1(R, null); SEC[k] = []; SEC[k][li] = R;
+    const big = b => !ph && b.clientHeight > 40 ? 1.7 : undefined, draw = (c, i) => { const b = $('#oc-s' + k + '-r' + i); if (!b) return; b._wh = [b.clientWidth, b.clientHeight]; try { mkItem(c, $('#oc-v' + k + '-r' + i), b, t0, big(b)); } catch (e) {} };
+    rest.forEach(([c, i]) => draw(c, i));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => { const b = e.target; if (!b.isConnected) { ro.disconnect(); return; } const o = b._wh || [0, 0]; if (Math.abs(o[0] - b.clientWidth) < 2 && Math.abs(o[1] - b.clientHeight) < 2) return; draw(b._it[0], b._it[1]); })); rest.forEach(([c, i]) => { const b = $('#oc-s' + k + '-r' + i); if (b) { b._it = [c, i]; ro.observe(b); } }); }
     phLg(box.querySelector('.fc.ph'));
   }
   const phLgRe = cd => { const x = cd.querySelector('.lg-x'); if (x) { x.remove(); phLg(cd); } };
   /* 主卡的圖例：只留主角那條，其他的收成「＋N」，點了展開 */
   function phLg(card) { if (!card) return; const lg = card.querySelector('.ol-lg'); if (!lg) return; const hid = lg.querySelectorAll(':scope > span:not(.h)').length; if (!lg.querySelector(':scope > span.h')) { card.classList.add('lg-all'); return; } if (hid) lg.insertAdjacentHTML('beforeend', `<button type="button" class="lg-x" aria-expanded="false">＋${hid}</button>`); }
   function renderFlat(k) {
-    if (phOn() && G[k - 1].charts.length > 1) return renderRows(k);
+    $('#oc-g' + k).classList.remove('rw'); if (rowsOn() && G[k - 1].charts.length > (phOn() ? 1 : 3)) return renderRows(k);   /* ㊽-2 電腦上 2–3 張的段落整張並排，不分層 */
     const g = G[k - 1]; $('#oc-g' + k).innerHTML = g.charts.map((c, i) => `<article class="fc${c.wide ? ' w' : ''}${c.go ? ' q' : ''}" data-k="${esc(c.k)}" style="--i:${i % 4}"><div class="ol" id="oc-ol${k}_${i}"></div></article>`).join(''); if (IO) $('#oc-g' + k).querySelectorAll('.fc').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
     SEC[k] = g.charts.map((c, i) => { const R = fill($('#oc-ol' + k + '_' + i), c, k + '_' + i, true); cur1(R, null); pcur1(R, null); return R; });
   }
@@ -3141,7 +3185,7 @@ function initOC() {
     return { svg, sync, state: NS, moving: () => !!raf };
   })();
   function renderBar() {
-    $('#oc-crumb').innerHTML = CH.map((c, i) => `<button type="button" data-ch="${i}" aria-current="${i === ci}"${c.todo ? ' disabled' : ''}><span>${esc(T(c.zh, c.en))}</span></button>`).join('') + LQ.svg('c'); const tb = $('#oc-tab'); tb.innerHTML = CH.map((c, i) => `<button type="button" data-ch="${i}" aria-current="${i === ci}"${c.todo ? ' disabled' : ''}>${CHI(c.id) ? IC(c.id) : ''}<span>${esc(T(c.zh, c.en))}</span></button>`).join('') + LQ.svg('t'); tb.classList.toggle('en', lang === 'en'); { const mb = $('#oc-mapb'), tt = T('找圖（也可以按 / ）', 'Find a chart (or press / )'); mb.innerHTML = IC('grid'); mb.dataset.tip = tt; mb.setAttribute('aria-label', tt); } { const av2 = CH.map((c, i) => i).filter(i => !CH[i].todo); tb.style.setProperty('--n', av2.length); LQ.sync(); }
+    $('#oc-crumb').innerHTML = CH.map((c, i) => `<button type="button" data-ch="${i}" aria-current="${i === ci}"${c.todo ? ' disabled' : ''}><span>${esc(T(c.zh, c.en))}</span></button>`).join('') + LQ.svg('c'); const tb = $('#oc-tab'); tb.innerHTML = CH.map((c, i) => `<button type="button" data-ch="${i}" aria-current="${i === ci}"${c.todo ? ' disabled' : ''}>${CHI(c.id) ? IC(c.id) : ''}<span>${esc(T(c.zh, c.en))}</span></button>`).join('') + LQ.svg('t'); tb.classList.toggle('en', lang === 'en'); { const mb = $('#oc-mapb'), tt = T('找圖（也可以按 / ）', 'Find a chart (or press / )'); mb.innerHTML = IC('find') + `<span>${T('找圖', 'Find')}</span><kbd>/</kbd>`; mb.classList.add('fd'); mb.dataset.tip = tt;   /* ㊽-3 找圖入口帶字（2026-12-08 使用者：「很多圖被弱化，找圖變得更重要」） */ mb.setAttribute('aria-label', tt); } { const av2 = CH.map((c, i) => i).filter(i => !CH[i].todo); tb.style.setProperty('--n', av2.length); LQ.sync(); }
     { const ring = '<svg class="rg" viewBox="0 0 28 28" aria-hidden="true"><circle class="tr" cx="14" cy="14" r="12"/><circle class="pg" cx="14" cy="14" r="12"/></svg>', sb = (j, nm, inner) => `<button type="button" data-go="${j}" aria-label="${esc(nm)}"><b>${ring}${inner}</b><i>${esc(nm)}</i></button>`;
       $('#oc-side').innerHTML = (SHARE ? '' : LQ.svg('v') + sb(0, T('回到這一頁的開頭', 'Back to the top of this page'), CHI(O.id) ? IC(O.id) : '·') + G.map((x, j) => sb(j + 1, T(x.zh, x.en), p2(j + 1))).join('')); }
     LQ.sync(); $('#oc-ctl').innerHTML = ctl();
@@ -3153,7 +3197,7 @@ function initOC() {
   let secTk = 0;
   function renderSecs(prog) {
     const tk = ++secTk, sc0 = $('#oc-secs');
-    SEC = {}; sc0.innerHTML = G.map((x, j) => `<section class="fs" id="oc-s${j + 1}"><div class="fs-h"><span class="k">${p2(j + 1)} / ${p2(G.length)}</span><h3>${esc(T(x.zh, x.en))}</h3><span class="n" role="img" aria-label="${x.charts.length} ${T('張圖', 'charts')}">${ICS('chart')}${x.charts.length}</span>${secHtml(x)}</div><div class="fg" id="oc-g${j + 1}"></div></section>`).join('');
+    SEC = {}; sc0.innerHTML = G.map((x, j) => `<section class="fs" id="oc-s${j + 1}"><div class="fs-h"><span class="k">${p2(j + 1)} / ${p2(G.length)}</span><h3>${esc(T(x.zh, x.en))}</h3>${(nc => nc ? `<span class="fs-chg">${T('今天變 ' + nc, nc + ' changed today')}</span>` : '')(x.charts.filter(chgOf).length)}<span class="n" role="img" aria-label="${x.charts.length} ${T('張圖', 'charts')}">${ICS('chart')}${x.charts.length}</span>${secHtml(x)}</div><div class="fg" id="oc-g${j + 1}"></div></section>`).join('');
     if (!prog || SHARE) { G.forEach((x, i) => renderFlat(i + 1)); secsDone(); return; }
     let j = 0; const lim = innerHeight * 1.15;
     while (j < G.length && (j === 0 || $('#oc-s' + (j + 1)).getBoundingClientRect().top < lim)) renderFlat(++j);   /* 看得到的幾段先畫 */
