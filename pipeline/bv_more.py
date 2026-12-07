@@ -275,12 +275,18 @@ def build(last, S=None, pxc=None):
                 z25=bstat(lambda v: v < 25, 180), any180=bstat(lambda v: True, 180), since='2014-01-01',
                 rows=[[dnum(i), R0(cv[i]), R0(cv[i] * 1.25), R0(px[i]), R2(pm[i]), round(px[i] / cv[i], 3)] for i in samp(a12, set(range(N - 1100, N)) | {w['dn'] - dnum(0) for w in clows + [cnow]} | {e['dn'] - dnum(0) for e in ep}) if cv[i] and pm[i] is not None])
     # ── 10 VDD 倍數 ──
-    vd = [(cdd[i] or 0) * (bpx[i] or 0) for i in range(N)]; cs = [0.0]
-    for v in vd: cs.append(cs[-1] + v)
-    vm = [None] * N
-    for i in range(364, N):
-        b = (cs[i + 1] - cs[i - 364]) / 365; vm[i] = (cs[i + 1] - cs[i - 29]) / 30 / b if b else None
+    import vdd_shuffle   # 2026-12-07 排除疑似搬錢包的單日幣天銷毀尖峰（見 vdd_shuffle.py）；倍數、背離、回測都用排除後的，另存沒排除的那條給圖上淡線對照
+    vcd, vfl = vdd_shuffle.clean(cdd, [S['age_%s_transfer_volume_sum_24h' % a][:N] for a in A1 + A5])
+    def vmul(c):
+        vd = [(c[i] or 0) * (bpx[i] or 0) for i in range(N)]; cs = [0.0]
+        for v in vd: cs.append(cs[-1] + v)
+        out = [None] * N
+        for i in range(364, N):
+            b = (cs[i + 1] - cs[i - 364]) / 365; out[i] = (cs[i + 1] - cs[i - 29]) / 30 / b if b else None
+        return out
+    vm, vmr = vmul(vcd), vmul(cdd)
     if vm[N - 1] is None: raise RuntimeError('VDD 倍數最新一天缺值')
+    vex = [dict(d=day(i), cdd=R0(cdd[i] / 1e6), x=round(cdd[i] / max(m, 1), 1)) for i, m in sorted(vfl.items()) if i >= a12]   # 排掉的日子（幣天以百萬計、是前後中位數的幾倍）
     def dv(i):   # 那一天的背離條件：收盤離 60 日低點不到 3%、比 60 天前跌 10% 以上；回傳倍數是 60 天前的幾倍（不成立回傳 None）
         if i < 424 or not px[i] or not px[i - 60] or vm[i] is None or not vm[i - 60]: return None
         w = [x for x in px[i - 59:i + 1] if x]
@@ -304,8 +310,8 @@ def build(last, S=None, pxc=None):
                 chg60=round((px[N - 1] / px[N - 61] - 1) * 100, 1), div=None if rn is None else round(rn, 2), strict=vs, loose=vl, bs=vbt(vs), bl=vbt(vl),
                 base=dict(n=len(va), up=round(sum(1 for x in va if x > 0) / len(va) * 100), med=round(va[len(va) // 2])), since='2012-01-01',
                 hot=round(sum(1 for v in zn if v > 2.9) / len(zn) * 100, 1), cold=round(sum(1 for v in zn if v < .75) / len(zn) * 100, 1),
-                pct=round(sum(1 for v in zn if v < vm[N - 1]) / len(zn) * 100, 1),
-                rows=[[dnum(i), round(vm[i], 3), R0(px[i])] for i in samp(a12, set(range(N - 1100, N)) | {ix(e['d']) for e in vl + vs}) if vm[i] is not None and px[i]])
+                pct=round(sum(1 for v in zn if v < vm[N - 1]) / len(zn) * 100, 1), raw=round(vmr[N - 1], 3), ex=vex,
+                rows=[[dnum(i), round(vm[i], 3), R0(px[i]), round(vmr[i], 3)] for i in samp(a12, set(range(N - 1100, N)) | {ix(e['d']) for e in vl + vs} | {ix(e['d']) + k for e in vex for k in (-1, 0, 1)}) if vm[i] is not None and px[i] and 0 <= i < N])
     # ── 11 長期持有者認賠退潮 ──
     lrl, cir = S['lth_realized_loss_sum_24h'], S['circulating_supply']; rl = [None] * N
     import lth_shuffle   # 2026-12-04 排除疑似搬錢包的單日尖峰（見 lth_shuffle.py）；第 11–13 段都用排除後的數字，短期持有者的部分不變

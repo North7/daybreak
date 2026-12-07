@@ -521,16 +521,17 @@ def build(L, N, E, dn, X):
     #   上格價格，下格倍數（對數），熱度分區照原圖；底背離放寬版標在價格上、照一年後的結果上色，嚴格版（倍數翻倍）圈在倍數上；照實寫放寬版和隨便一天差不多
     vq = (o.get('bvx') or {}).get('vddm')
     if vq and len(vq.get('rows') or []) > 300:
-        from say_data import own
-        N2 = lambda v: '%.2f' % v; SGv = lambda v: ('+%d%%' % v) if v >= 0 else ('−%d%%' % -v); YM = lambda d_: d_[:7].replace('-', '/')
+        from say_data import own; import datetime as dt
+        N2 = lambda v: '%.2f' % v; YMD = lambda d_: '%d/%d/%d' % (int(d_[:4]), int(d_[5:7]), int(d_[8:10])); SGv = lambda v: ('+%d%%' % v) if v >= 0 else ('−%d%%' % -v); YM = lambda d_: d_[:7].replace('-', '/')
         ZN = lambda v: ('冷', 'cold') if v < .75 else ('涼', 'cool') if v < 1.4 else ('溫', 'warm') if v < 2.9 else ('熱', 'hot')
         vs, vl, bs, bl, bb = vq['strict'], vq['loose'], vq['bs'], vq['bl'], vq['base']; bvd = o['bvx']['date']
         ecol = lambda e: 'c4' if e['r365'] is None else 'up' if e['r365'] > 0 else 'dn'
         fails = [e for e in vl if e['r365'] is not None and e['r365'] <= 0]; lf = fails[-1] if fails else None
+        rex = next((e for e in reversed(vq.get('ex') or []) if (dt.date.fromisoformat(bvd) - dt.date.fromisoformat(e['d'])).days < 30), None) if vq.get('raw') is not None else None   # 最近 30 天內扣過搬家才在讀值裡講
         dv = vq['div']; st = 2 if dv is not None and dv >= 2 else 1 if dv is not None and dv >= 1.5 else 0
         X['vddm'] = dict(k='vddm', zh='VDD 倍數：放久的幣動得多不多', en='VDD Multiple: are long-held coins moving',
           hz='VDD 倍數：最近 30 天 ÷ 過去一年（1＝平常）', he='VDD Multiple: last 30 days ÷ past year (1 = usual)', f='n2', log=1, p=2, npc=1, hero=0, rng=0, rows=vq['rows'],
-          ser=[ser(1, zh='VDD 倍數', en='VDD Multiple', col='c5', w=1.6)],
+          ser=[ser(1, zh='VDD 倍數', en='VDD Multiple', col='c5', w=1.6), ser(3, zh='沒扣搬錢包', en='Wallet moves left in', col='k2', w=1, op=.6, dash='4 3')],   # 主線放第一條：大數字、異動、一年區間都讀第一條
           zones=[dict(lo=None, hi=.75, col='c3', zh='冷：低於 0.75', en='Cold: below 0.75', nz='冷區 0.75', ne='the 0.75 cold line'), dict(lo=1.4, hi=2.9, col='c5', zh='溫：1.4–2.9', en='Warm: 1.4–2.9', nz='溫區 1.4', ne='the 1.4 warm line'), dict(lo=2.9, hi=None, col='ac', zh='熱：高於 2.9', en='Hot: above 2.9', nz='熱區 2.9', ne='the 2.9 hot line')],
           refs=[dict(v=1, col='k2', zh='一年平均', en='1-year average')],
           marks=[dict(d=e['dn'], v=e['px'], on='p', col=ecol(e), up=0, zh='' if e['r365'] is None else '一年 ' + SGv(e['r365']), en='' if e['r365'] is None else '1y ' + SGv(e['r365'])) for e in vl]
@@ -540,12 +541,14 @@ def build(L, N, E, dn, X):
           src='Bitview · %d/%d' % (int(bvd[5:7]), int(bvd[8:10])), srce='Bitview · ' + bvd[5:].replace('-', '/'),
           dz='這是什麼：VDD（價值幣天銷毀）是每天被移動的幣，乘上「放了幾天」和當天價格：放得越久、越值錢的幣一動，數字越大。倍數是最近 30 天平均 ÷ 過去一年平均，高於 1 代表放久的幣最近動得比平常多。熊底前後常見的一種樣子是「底背離」：價格還在跌，放久的幣卻大量移動（老手認賠、籌碼換手）。'
              '怎麼看：線是倍數（對數刻度），色帶照 Checkonchain 原圖分冷（0.75 以下）、溫（1.4–2.9）、熱（2.9 以上）。價格上的圓圈是放寬版的底背離（收盤在 60 日低點 3%% 以內、比 60 天前跌 10%% 以上，倍數卻升到 60 天前的 1.5 倍以上，前後 60 天只算一次），照一年後價格較高或較低上色；倍數上的圓圈是嚴格版（升到 2 倍以上）。'
-             '要保留的地方：%s 年以來嚴格版只有 %d 次，一年後 %d 次較高；放寬版滿一年的 %d 次有 %d 次較高、中位數 %s，和隨便一天（%d%% 較高、中位數 %s）差不多。倍數升高只代表老幣在動，可能是認賠投降，也可能是還在出貨，換錢包、交易所整理冷錢包也算。幣天數用 Bitview，和 Checkonchain 近年差 5%% 上下、早年差得多。只作讀值。'
-             % (vq['since'][:4], bs['n'], bs['up'], bl['n'], bl['up'], SGv(bl['med']), bb['up'], SGv(bb['med'])),
+             '要保留的地方：%s 年以來嚴格版只有 %d 次，一年後 %d 次較高；放寬版滿一年的 %d 次有 %d 次較高、中位數 %s，和隨便一天（%d%% 較高、中位數 %s）差不多。倍數升高只代表老幣在動，可能是認賠投降，也可能是還在出貨。'
+             '單日搬錢包已經扣掉：某一天的幣天銷毀是前後兩週中位數的 8 倍以上、而且放了 1 年以上的幣幾乎全從同一個年齡層動（85%% 以上），多半是交易所或託管機構換冷錢包，那天換成中位數；%s 年以來扣了 %d 天%s，虛線是沒扣的。這是照形狀猜的，抓不到每一次。幣天數用 Bitview，和 Checkonchain 近年差 5%% 上下、早年差得多，Checkonchain 沒有扣搬家。只作讀值。'
+             % (vq['since'][:4], bs['n'], bs['up'], bl['n'], bl['up'], SGv(bl['med']), bb['up'], SGv(bb['med']), vq['since'][:4], len(vq.get('ex') or []), ('，最近一次 %s' % YMD(vq['ex'][-1]['d'])) if vq.get('ex') else ''),
           de='What it is: VDD (value-days destroyed) is each day\'s coins moved, times how long they sat, times that day\'s price: the older and more valuable the coins that move, the bigger it gets. The multiple is its 30-day average ÷ its one-year average; above 1 means long-held coins moved more than usual lately. One common pattern around bear bottoms is a "bottom divergence": price still falling while old coins move heavily (veterans capitulating, coins changing hands). '
              'Reading it: the line is the multiple (log scale), with bands from the Checkonchain original: cold below 0.75, warm 1.4–2.9, hot above 2.9. Circles on price are the loose divergence (the close within 3%% of its 60-day low and down 10%% or more on 60 days earlier while the multiple reached 1.5× its level then; one count per 60 days), coloured by whether price was higher or lower a year later; circles on the multiple are the strict version (2× or more). '
-             'Caveats: since %s the strict version fired only %d times, %d higher a year later; the loose version %d times with a full year, %d higher, median %s, about the same as any day (%d%% higher, median %s). A rising multiple only means old coins are moving: capitulation or continued distribution, wallet reshuffles and exchange cold-storage moves included. Coin-days from Bitview, within about 5%% of Checkonchain in recent years and further apart early on. A reading only.'
-             % (vq['since'][:4], bs['n'], bs['up'], bl['n'], bl['up'], SGv(bl['med']), bb['up'], SGv(bb['med'])))
+             'Caveats: since %s the strict version fired only %d times, %d higher a year later; the loose version %d times with a full year, %d higher, median %s, about the same as any day (%d%% higher, median %s). A rising multiple only means old coins are moving: capitulation or continued distribution. '
+             'One-day wallet moves are taken out: a day whose coin-days destroyed is 8× or more the median of the two weeks around it, with 85%% or more of the 1-year-plus coins moved coming from a single age band, is most likely an exchange or custodian rotating cold storage, and is replaced by that median; %d days since %s%s. The dashed line leaves them in. This works from the shape alone and will not catch every case. Coin-days from Bitview, within about 5%% of Checkonchain in recent years and further apart early on; Checkonchain does not take out wallet moves. A reading only.'
+             % (vq['since'][:4], bs['n'], bs['up'], bl['n'], bl['up'], SGv(bl['med']), bb['up'], SGv(bb['med']), len(vq.get('ex') or []), vq['since'][:4], (', the latest on %s' % vq['ex'][-1]['d']) if vq.get('ex') else ''))
         dvg = vq['chg60'] < 0 and vq['x60'] > 1; vsw = [e for e in vs if e['r365'] is not None]; swst = abs(min(e['worst'] for e in vsw)) if vsw else 0; sall = bs['up'] == bs['n']
         hz_ = ('價格 60 天跌了 %d%%，VDD 倍數反而升到 60 天前的 %.2f 倍：%s。' % (abs(vq['chg60']), vq['x60'], '嚴格版（2 倍以上）成立' if st == 2 else '放寬版（1.5 倍以上）成立，嚴格版要 2 倍' if st == 1 else '還不到 1.5 倍，不算底背離')) if dvg else \
               ('價格 60 天 %s，VDD 倍數 60 天前是 %s：沒有「價格跌、老幣動」的反向。' % (SGv(vq['chg60']), N2(vq['v60'])))
@@ -559,8 +562,10 @@ def build(L, N, E, dn, X):
         X['vddm']['say'] = own([
             ('有沒有底背離', 'Bottom divergence', '嚴格版成立' if st == 2 else '放寬版成立' if st == 1 else '沒有', 'Strict, on' if st == 2 else 'Loose, on' if st == 1 else 'None', 'up' if st == 2 else 'neu', hz_, he_),
             ('放久的幣動得多不多', 'How much old coins are moving', N2(vq['v']), N2(vq['v']), 'neu',
-             '%s區：最近 30 天放久的幣動得%s；30 天前 %s、60 天前 %s。%s 年以來 %.0f%% 的日子比現在低。' % (ZN(vq['v'])[0], mv, N2(vq['v30']), N2(vq['v60']), vq['since'][:4], vq['pct']),
-             '%s: over the last 30 days old coins moved %s; %s 30 days ago and %s 60 days ago. Since %s, %.0f%% of days were lower.' % (ZN(vq['v'])[1].capitalize(), mve, N2(vq['v30']), N2(vq['v60']), vq['since'][:4], vq['pct'])),
+             '%s區：最近 30 天放久的幣動得%s；30 天前 %s、60 天前 %s。%s 年以來 %.0f%% 的日子比現在低。%s' % (ZN(vq['v'])[0], mv, N2(vq['v30']), N2(vq['v60']), vq['since'][:4], vq['pct'],
+                 ('已扣掉 %s 的單日搬錢包（%.1f 億幣天，前後中位數的 %.0f 倍），沒扣是 %s。' % (YMD(rex['d']), rex['cdd'] / 100, rex['x'], N2(vq['raw']))) if rex else ''),
+             '%s: over the last 30 days old coins moved %s; %s 30 days ago and %s 60 days ago. Since %s, %.0f%% of days were lower.%s' % (ZN(vq['v'])[1].capitalize(), mve, N2(vq['v30']), N2(vq['v60']), vq['since'][:4], vq['pct'],
+                 (' The one-day wallet move on %s (%sM coin-days, %.0f× the median around it) is taken out; left in, it reads %s.' % (rex['d'], format(rex['cdd'], ','), rex['x'], N2(vq['raw']))) if rex else '')),
             ('過去的底背離之後', 'After past divergences', ('嚴格版 %d 次都較高' % bs['n']) if sall else '嚴格版 %d 次裡 %d 次較高' % (bs['n'], bs['up']), 'Strict: %d of %d higher' % (bs['up'], bs['n']), 'neu',
              '嚴格版 %d 次都在熊底附近（%s），一年後價格%s，但之間最多再跌 %d%%。放寬版滿一年的 %d 次，%d 次較高，和隨便一天的 %d%% 差不多%s。' % (len(vs), '、'.join(YM(e['d']) for e in vs), '都比當時高' if sall else '%d 次比當時高' % bs['up'], swst, bl['n'], bl['up'], bb['up'], ('；最近一次落空是 %s，一年後 %s' % (YM(lf['d']), SGv(lf['r365']))) if lf else ''),
              'The strict version\'s %d cases were all near bear lows (%s); a year later price was %s, but it fell as much as another %d%% in between. The loose version: %d with a full year, %d higher, about the same as any day (%d%%)%s.' % (len(vs), ', '.join(e['d'][:7] for e in vs), 'higher every time' if sall else 'higher %d times' % bs['up'], swst, bl['n'], bl['up'], bb['up'], ('; the latest miss was %s, %s a year on' % (lf['d'][:7], SGv(lf['r365']))) if lf else ''))],
