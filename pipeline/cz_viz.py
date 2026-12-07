@@ -108,8 +108,8 @@ def taker(last, to=None):
     px = _px(to); bn = _bn_spot(to)
     sp = cz.daily('ohlcv-history', tuple(TK_SPOT.values()), to); pp = cz.daily('ohlcv-history', tuple(TK_PERP.values()), to)
     net = lambda r: 2 * (r.get('bv') or 0) - (r.get('v') or 0)
-    S, P, CB = {}, {}, {}
-    for d, (v, b) in bn.items(): S[d] = S.get(d, 0) + 2 * b - v
+    S, P, CB, BN = {}, {}, {}, {}
+    for d, (v, b) in bn.items(): S[d] = S.get(d, 0) + 2 * b - v; BN[d] = 2 * b - v   # 2026-12-07 分交易所（Coinbase vs Binance 視圖）
     for k, s in TK_SPOT.items():
         for t, r in (sp.get(s) or {}).items():
             d = ymd(t); S[d] = S.get(d, 0) + net(r)
@@ -120,13 +120,14 @@ def taker(last, to=None):
     if len(D) < 400: raise RuntimeError(f'主動買賣資料不足（{len(D)} 天）')
     sm = lambda X, n, i: sum(X.get(x, 0) for x in D[max(0, i - n + 1):i + 1])
     s30 = {D[i]: sm(S, 30, i) for i in range(29, len(D))}; p30 = {D[i]: sm(P, 30, i) for i in range(29, len(D))}
-    c30 = {D[i]: sm(CB, 30, i) for i in range(29, len(D))}
+    c30 = {D[i]: sm(CB, 30, i) for i in range(29, len(D))}; b30 = {D[i]: sm(BN, 30, i) for i in range(29, len(D))}
     K = [d for d in D if d >= TK_FROM and d in s30]; d1 = K[-1]; i1 = len(D) - 1
-    rows = [[dn(d), round(px[d]), round(s30[d] / 1e3, 1), round(p30[d] / 1e3, 1)] for d in K][::-1][::2][::-1]
+    rows = [[dn(d), round(px[d]), round(s30[d] / 1e3, 1), round(p30[d] / 1e3, 1), round(c30[d] / 1e3, 1), round(b30[d] / 1e3, 1)] for d in K][::-1][::2][::-1]
     md = lambda X: round(sorted(X[d] for d in K)[len(K) // 2])   # 中位數：永續的主動賣長期偏多（30 天加總常態是負的），要和自己的常態比，不能只看正負
     return dict(date=d1, spot=dict(d1=round(S[d1]), d7=round(sm(S, 7, i1)), d30=round(s30[d1]), pct=_pct([s30[d] for d in K], s30[d1]), med=md(s30)),
                 perp=dict(d1=round(P[d1]), d7=round(sm(P, 7, i1)), d30=round(p30[d1]), pct=_pct([p30[d] for d in K], p30[d1]), med=md(p30)),
                 cb=dict(d7=round(sm(CB, 7, i1)), d30=round(c30[d1]), pct=_pct([c30[d] for d in K], c30[d1]), med=md(c30)),
+                bn=dict(d7=round(sm(BN, 7, i1)), d30=round(b30[d1]), pct=_pct([b30[d] for d in K], b30[d1]), med=md(b30)),
                 spot_venues=['Binance'] + [k.replace(' 現貨', '') for k in TK_SPOT], perp_venues=list(TK_PERP),
                 rows=rows, from_=TK_FROM, src='Coinalyze＋Binance', link=cz.LINK,
                 note='顆；主動買 − 主動賣（吃單方向，不含掛單）；現貨 Binance BTCUSDT（Binance 公開資料）＋Coinbase＋Bybit，永續 Binance、Bybit、OKX 的 USDT 永續；畫 30 天加總；只作讀值')

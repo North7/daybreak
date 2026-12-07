@@ -956,6 +956,10 @@ except Exception as e: errors.append(f'bv_spent {e}')
 try:
     import basis3m; R['basis3m'] = basis3m.build(LAST, globals().get('PXC') or {})
 except Exception as e: errors.append(f'basis3m {e}')
+# 2026-12-07 同一份調查的「便宜的視圖」（使用者：「可以加到現有卡上的視圖 也一起做」）：Delta Price、1–3 個月成本、常動的幣虧損比例（bv_views.py，Bitview 3 次）
+try:
+    import bv_views; R['bvv'] = bv_views.build(LAST, pxc=globals().get('PXC'))
+except Exception as e: errors.append(f'bv_views {e}')
 try:
     import bitview as _bvm
     try: _cr, _c1 = _bvm.conc_rows(LAST)
