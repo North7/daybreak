@@ -3,7 +3,7 @@
 
 做法（都讀 api.fxtwitter.com，不需登入）：
 1. /2/profile/aronlabX/statuses?with_replies=true：我們最近的原創和回覆（翻頁到 --since-hours 之前）。
-2. 每一則 /2/conversation/<id>：底下別人的直接回覆。
+2. 每一則 /2/conversation/<id>：底下別人的直接回覆；原創那串另外列留言者彼此之間的回覆（2026-12-07，排在最後，可插話）。
 3. 已經接過的不列：我們有一則回覆的對象就是那則留言、或 data/replies.json 裡已經有那則留言的 id。
 4. 引用：7 天內原創和置頂文的引用數比上一輪多的，列出引用頁網址（2026-12-07，fxtwitter 列不出引用清單，只能列數字；上一輪的數字存在 ~/.cache/daybreak-quotes.json）。
 5. 算「第幾輪」：從我們那則往上追，同一串裡我們已經回過幾次（同串最多兩輪，見 README「X 演算法的限制」）。
@@ -176,10 +176,18 @@ def main():
                   and (r.get('author') or {}).get('screen_name', '').lower() != HANDLE.lower())
         if (p.get('replies') or 0) > got and (p.get('created_timestamp') or 0) >= r0 - 12 * 3600:
             gaps.append((p, f'顯示 {p.get("replies")} 則留言、讀到 {got} 則'))
+        byid = {x['id']: x for x in conv.get('replies') or []}
         for r in conv.get('replies') or []:
             au = r.get('author') or {}
             if au.get('screen_name', '').lower() == HANDLE.lower(): continue
-            if parent_of(r) and parent_of(r) != p['id']: continue          # 只要直接回我們這則的
+            side = None
+            if parent_of(r) and parent_of(r) != p['id']:
+                # 2026-12-07：X 12/05 起，我們自己開的串裡任何一層回覆都不會被標 spam（invited-core 的 root_author），
+                # 原創底下留言者彼此之間的對話也可以插話（RULES 第 2 節）。上一則是我們的不在這裡列（那則會當成我們的回覆另外掃）。
+                if parent_of(p): continue                                    # 只有原創（串是我們開的）才往下看
+                up = byid.get(parent_of(r)) or status(parent_of(r))
+                if not up or (up.get('author') or {}).get('screen_name', '').lower() in (HANDLE.lower(), 'songpu717'): continue   # 舊帳號名也算我們
+                side = (up.get('author') or {}).get('screen_name')
             if (r.get('created_timestamp') or 0) < p.get('_r0', r0): continue
             if r['id'] in answered or r['id'] in done: continue
             # 舊貼文的留言：我們可能是很早以前接的、不在翻到的那幾頁，再看一次這則留言底下有沒有我們
@@ -201,13 +209,15 @@ def main():
                 'our_id': p['id'], 'our_text': p.get('text'), 'our_rounds': rounds,
                 'above': {'author': (par.get('author') or {}).get('screen_name'), 'text': (par.get('text') or '')[:200]} if par else None,
                 'is_original': not parent_of(p),
+                'side': side,
             })
-    out.sort(key=lambda o: o.get('posted') or '')
+    out.sort(key=lambda o: (bool(o.get('side')), o.get('posted') or ''))
     if a.json:
         json.dump(out, open(a.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'我們最近 {a.since_hours:g} 小時的貼文（最近 {a.reply_hours:g} 小時的留言）＋{a.orig_days:g} 天內原創和置頂文（最近 {a.orig_reply_hours:g} 小時的留言），共 {len(ours)} 則貼文（有留言、要打開看的 {len(need)} 則），有 {len(out)} 則還沒接的留言\n')
     for i, o in enumerate(out, 1):
-        tag = '原創底下' if o['is_original'] else f'我們已回 {o["our_rounds"]} 輪'
+        tag = (f'原創串裡、在回 @{o["side"]}（插話，不急）' if o.get('side') else
+               '原創底下' if o['is_original'] else f'我們已回 {o["our_rounds"]} 輪')
         print(f'#{i} @{o["author"]}（{o["followers"] or 0:,} 粉{"，藍勾" if o["verified"] else ""}）{o["posted"]}  {tag}  {o["url"]}')
         print('   他：' + (o['text'] or '').replace('\n', ' ')[:200])
         print('   我們：' + (o['our_text'] or '').replace('\n', ' ')[:120])
