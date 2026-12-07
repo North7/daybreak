@@ -15,7 +15,7 @@
     c.foot('資料：Bitview；Daybreak 整理')
     c.save('out/1.png')        # 存檔＋自檢（字疊字、出界）＋輸出手機尺寸預覽 out/1.m.png
 
-自檢會印出「⚠ 字疊在一起」「⚠ 超出畫布」，有就改位置再出圖；預覽 .m.png 要打開看（X 手機上約 390px 寬）。
+自檢會印出「⚠ 字疊在一起」「⚠ 字壓在線上」「⚠ 超出畫布」「⚠ 指標名第一次出現沒有英文」（對照表 GLOSS），有就改位置再出圖；預覽 .m.png 要打開看（X 手機上約 390px 寬）。
 
     python3 ops/post/lpchart.py --demo /tmp/x.png   # 畫一張範例，確認字型和自檢正常
 """
@@ -34,6 +34,34 @@ PD = 64                 # 左右留白
 BG, INK, INK2, INK3, LINE = '#060607', '#F2F0EA', '#C9C5BC', '#8E897F', '#232220'
 # 強調色：主角用 CY（這次／現在），對照用 AM（過去那次）；RD／GR 只給有方向的東西（跌漲、流出流入）
 CY, AM, RD, GR, GRY = '#3FD8E0', '#FFB23D', '#FF5A4E', '#3FBF7F', '#5B5852'
+
+# 指標名 → 圖上第一次出現時要跟著的英文（任一個就算；2026-12-07 使用者：「鏈上籌碼分佈這種名詞都要加入英文名稱，或者英文縮寫，特別是圖上」）
+# 用 Glassnode／CryptoQuant／Coinalyze 的叫法，讓人對得上其他平台。新的指標上圖就加一行。
+GLOSS = {
+    r'籌碼分[布佈]': ('URPD',),
+    r'未平倉': ('Open Interest', 'OI'),
+    r'長期持有者': ('LTH', 'Long-Term Holder'),
+    r'短期持有者': ('STH', 'Short-Term Holder'),
+    r'強平|爆倉': ('Liquidation',),
+    r'資金費率': ('Funding',),
+    r'淨已實現損益': ('Net Realized',),
+    r'(?<!淨)已實現虧損': ('Realized Loss',),
+    r'(?<!淨)已實現獲利': ('Realized Profit',),
+    r'已實現價格|實現價格': ('Realized Price',),
+    r'未實現(獲利|損益|盈虧)': ('NUPL', 'Unrealized'),
+    r'花費產出利潤率': ('SOPR',),
+    r'主動(淨)?買|主動(淨)?賣|主動買賣': ('Taker', 'CVD'),
+    r'基差': ('Basis',),
+    r'溢價': ('Premium',),
+    r'冪律': ('Power Law',),
+    r'交易所(淨)?流[入出]|交易所淨流': ('Netflow', 'Inflow', 'Outflow'),
+    r'交易所餘額|交易所存量': ('Exchange Balance', 'Reserve'),
+    r'槓桿率': ('Leverage',),
+    r'多空比': ('Long/Short',),
+    r'恐懼貪婪': ('Fear', 'Greed'),
+    r'雜湊率': ('Hashrate',),
+    r'市值實現值比|MVRV': ('MVRV',),
+}
 
 _F = None
 
@@ -149,6 +177,11 @@ class Chart:
                 ox = min(a[2], b[2]) - max(a[0], b[0]); oy = min(a[3], b[3]) - max(a[1], b[1])
                 if ox > 2 and oy > 2:
                     bad.append('⚠ 字疊在一起：「%s」×「%s」' % (a[4], b[4]))
+        import re
+        for pat, en in GLOSS.items():
+            first = next((a for a in self.boxes if re.search(pat, a[4])), None)
+            if first and not any(e.lower() in first[4].lower() for e in en):
+                bad.append('⚠ 指標名第一次出現沒有英文：「%s」→ 加（%s）' % (first[4], ' / '.join(en)))
         for a in self.boxes:
             hit = False
             for pts in self.lines:
