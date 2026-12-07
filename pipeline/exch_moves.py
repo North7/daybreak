@@ -37,7 +37,7 @@ ERR = []                  # 這次沒抓到鏈上資料的組（collect.py 會�
 
 
 def _get(url):
-    out = subprocess.run(['curl', '-sS', '--max-time', '30', url], capture_output=True, text=True).stdout
+    out = subprocess.run(['curl', '-sS', '--max-time', '30', '-H', 'User-Agent: curl', url], capture_output=True, text=True).stdout
     return json.loads(out)
 
 
@@ -71,6 +71,20 @@ def _scan(s):
 def day_delta(s): return _scan(s)[0]
 
 
+def _px_at(ts):
+    """那一分鐘的美元價：Binance 1 分鐘線收盤（公開行情端點）→ Coinbase 1 分鐘線 → mempool.space 的小時價。
+    2026-12-08：一開始只用小時價，12/06 有 20 萬顆的搬移價其實在 45,9xx，被放進 46,000 那一格；籌碼分布每 2,000 美元一格，價格要準到分鐘"""
+    m = ts // 60 * 60; iso = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    for f in (lambda: float(_get('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=%d&limit=1' % (m * 1000))[0][4]),
+              lambda: float(_get('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60&start=%s&end=%s' % (iso(m), iso(m + 60)))[-1][4]),
+              lambda: float(_get('https://mempool.space/api/v1/historical-price?currency=USD&timestamp=%d' % ts)['prices'][0]['USD'])):
+        try:
+            v = f()
+            if v > 0: return v
+        except Exception: pass
+    return None
+
+
 def _lots(s, txs):
     """一天裡搬進來的每一批幣：[[原本那顆幣建立的日期, 顆數, 搬移當下的價格], …]（同日期同價格併在一起）。
     建立日期查每個輸入的上一筆交易（mempool.space /tx/<id>/status），價格查搬移那個小時的美元價（/v1/historical-price）；
@@ -78,8 +92,7 @@ def _lots(s, txs):
     A = set(s['addrs']); when, agg = {}, {}
     for t in txs:
         bt = t['status']['block_time']
-        try: px = float(_get('https://mempool.space/api/v1/historical-price?currency=USD&timestamp=%d' % bt)['prices'][0]['USD'])
-        except Exception: px = None
+        px = _px_at(bt)
         for i in t['vin']:
             if (i.get('prevout') or {}).get('scriptpubkey_address') in A: continue
             if i['txid'] not in when:
@@ -94,7 +107,7 @@ def _lots(s, txs):
     return [[c, round(v / 1e8, 4), px] for (c, px), v in sorted(agg.items(), key=lambda x: (x[0][0], x[0][1] or 0)) if v >= 1e4]
 
 
-_sig = lambda txs: '%d:%d' % (len(txs), sum(sum(i['prevout']['value'] for i in t['vin']) for t in txs))
+_sig = lambda txs: 'v2:%d:%d' % (len(txs), sum(sum(i['prevout']['value'] for i in t['vin']) for t in txs))   # v2＝搬移價改用分鐘價（舊快取會重查一次）
 
 
 def _load():
