@@ -636,6 +636,8 @@ def build(L, N, E, dn, X):
           de='What it is: how far the close sits below the highest close before it, known as a drawdown. "From this cycle\'s low" starts at this cycle\'s lowest close so far (%s) and measures against the highest close since, to show how deep pullbacks get within an upswing; "Against the all-time high" measures against the highest close on record. '
              'How to read it: the lower the line, the further below the high; 0%% means right at the high. "From this cycle\'s low" draws only each cycle\'s climb from bottom to top; the grey dashed line is the median of the past four upswings and red circles mark each cycle\'s deepest pullback. In "Against the all-time high", circles mark each cycle bottom and the red one is this cycle\'s low so far. '
              'Caveats: this cycle\'s lowest close moves with every new low and is not a settled bottom until the next top; a new low redraws the first view. The chart says how deep the fall is, not where price goes next.' % dc['bottom'][:7])
+        if clo and clo['fresh']:   # 2026-12-07 回覆 session 轉來：12/05 收出新低，「從這輪低點起算」變成 0.0%，大數字和分享圖會讓人以為沒跌；剛創新低時先看「和歷史高點比」
+            X['dd']['modes'].reverse()
         from say_data import own   # 2026-11-15 新版自己的圖，直接寫讀值；2026-11-25 改寫（WRITING.md）
         dpx = L['price']['bar']['c']; dgap = (dpx / dc['bottom_px'] - 1) * 100; dlo = [abs(x['v']) for x in ps['deep']]; dwr = all(x['v'] > dc['value'] for x in ps['deep']); dhv = dc['value'] <= ps['p25']
         fr = bool(clo) and clo['fresh']   # 2026-12-03 剛創新低（30 天內）：新低之後還沒有上升段，不和前幾輪的上升段比
@@ -646,22 +648,22 @@ def build(L, N, E, dn, X):
             it1 = ('這一輪剛創新低', 'A fresh cycle low', fd, fde, 'warn',
                    '這一輪到目前的最低收盤是 %s 的 $%s%s。新低之後還不到 30 天，沒有像樣的上升段，先不和前幾輪的上升段比；下一輪頂部出現之前，這個最低都不算確定的底。' % (sl(clo['date']), format(clo['price'], ','), bz),
                    "This cycle's lowest close so far is $%s on %s%s. Less than 30 days have passed since, so there is no real upswing to compare with past ones yet; until the next top, this low is not a settled bottom." % (format(clo['price'], ','), clo['date'], be))
-            sz_ = '這一輪 %s 收出新低 $%s%s：回撤要從新的低點重算，還沒有反彈段可以比。' % (sl(clo['date']), format(clo['price'], ','), bz)
-            se_ = 'A new cycle-low close of $%s on %s%s: drawdowns restart from the new low, with no bounce to compare yet.' % (format(clo['price'], ','), clo['date'], be)
-        X['dd']['say'] = own([
+            sz_ = '離歷史高點 %s：這一輪 %s 收出新低 $%s%s，從新低起算的回撤要重算，還沒有反彈段可以比。' % (mn1(da['value']), sl(clo['date']), format(clo['price'], ','), bz)
+            se_ = '%s below the all-time high: a new cycle-low close of $%s on %s%s, so drawdowns restart from the new low, with no bounce to compare yet.' % (mn1(abs(da['value'])), format(clo['price'], ','), clo['date'], be)
+        ita = ('離歷史高點', 'From the all-time high', mn1(da['value']), mn1(da['value']), 'neu',
+             '收盤比 %s 的歷史最高收盤 $%s 低這麼多，已經 %d 天沒有回到那裡。' % (sl(da['high']), format(da['high_px'], ','), da['days']),
+             'The close is this far below the record close of $%s on %s, and has not been back for %d days.' % (format(da['high_px'], ','), da['high'], da['days']))
+        X['dd']['say'] = own(([ita] if fr else []) + [
             it1 if fr else ('比這輪的高點低多少', "Below this cycle's high", mn1(dc['value']), mn1(dc['value']), 'warn' if dhv else 'neu',
              '這一輪從 %s 的低點起算，最高收盤是 %s 的 $%s。前四輪從底部漲到頂部的那幾年裡，只有 %d%% 的日子回檔比現在深。' % (sl(dc['bottom']), sl(dc['high']), format(dc['high_px'], ','), ps['deeper']),
              "Counting from this cycle's low on %s, the highest close was $%s on %s. In the climbs from bottom to top of the past four cycles, only %d%% of days saw a deeper pullback than now." % (dc['bottom'], format(dc['high_px'], ','), dc['high'], ps['deeper'])),
             ('上升段裡一般的回檔', 'A typical pullback in an upswing', mn1(ps['med']), mn1(ps['med']), 'neu',
              '前四輪上升段裡，一半的日子回檔比這個淺，四分之三在 %s 以內；每一輪最深的一次落在 %s 到 %s。%s' % (mn1(abs(ps['p25'])), mn(min(dlo)), mn(max(dlo)), '現在比每一輪最深的都深。' if dwr else ''),
-             'In the past four upswings, half of all days had a shallower pullback than this and three quarters stayed within %s; each cycle\'s deepest fell %s to %s.%s' % (mn1(abs(ps['p25'])), mn(min(dlo)), mn(max(dlo)), ' Today is deeper than every one of them.' if dwr else '')),
-            ('離歷史高點', 'From the all-time high', mn1(da['value']), mn1(da['value']), 'neu',
-             '收盤比 %s 的歷史最高收盤 $%s 低這麼多，已經 %d 天沒有回到那裡。' % (sl(da['high']), format(da['high_px'], ','), da['days']),
-             'The close is this far below the record close of $%s on %s, and has not been back for %d days.' % (format(da['high_px'], ','), da['high'], da['days']))],
+             'In the past four upswings, half of all days had a shallower pullback than this and three quarters stayed within %s; each cycle\'s deepest fell %s to %s.%s' % (mn1(abs(ps['p25'])), mn(min(dlo)), mn(max(dlo)), ' Today is deeper than every one of them.' if dwr else ''))] + ([] if fr else [ita]),
           sz_ if fr else '比這輪的高點低 %s：放在前幾輪的上升段裡算%s的回檔%s' % (mn(abs(dc['value'])), '偏深' if dhv else '一般', '，而且只比 %s 的低點高 %.0f%%，跌破的話這段就不算上升段' % (ymz(dc['bottom']), dgap) if 0 < dgap < 10 else '') + '。',
           se_ if fr else "%s below this cycle's high: %s for an upswing in past cycles%s" % (mn(abs(dc['value'])), 'a fairly deep pullback' if dhv else 'an ordinary pullback', ', and only %.0f%% above the %s low; a break below it would mean this is no upswing at all' % (dgap, dc['bottom'][:7]) if 0 < dgap < 10 else '') + '.')
     ce = o['capeff']; cema = max(math.log10(1 + max(0, c_['add_b'])) for c_ in ce['cycles'] + [ce['cur']]) or 1; cemm = max(math.log10(max(1, c_['mult'])) for c_ in ce['cycles'] + [ce['cur']]) or 1
-    X['capeff'] = dict(k='capeff', zh='每輪資金效率', en='Capital efficiency by cycle', hz='這一輪從目前最低漲了幾倍', he='This cycle\'s multiple from its lowest close so far', hs=dict(v=ce['cur']['mult'], f='x2'),
+    X['capeff'] = dict(k='capeff', zh='每輪資金效率', en='Capital efficiency by cycle', hz='這一輪從目前最低漲了幾倍', he='This cycle\'s multiple from its lowest close so far', hs=dict(v='剛創新低', ve='Fresh low', f='txt') if clo and clo['fresh'] else dict(v=ce['cur']['mult'], f='x2'),   # 2026-12-07 剛創新低時 1.00× 沒有意義
       list=dict(rows=[row('%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s 目前最低 → 現在' % yr(c['bottom']), '%s → %s' % (yr(c['bottom']), yr(c['top'])) if not now_ else '%s low so far → now' % yr(c['bottom']), ('%.0f×' % c['mult']) if c['mult'] >= 20 else ('%.1f×' % c['mult']) if c['mult'] >= 10 else ('%.2f×' % c['mult']),
                           col='c4' if now_ else None, bar=math.log10(1 + max(0, c['add_b'])) / cema * 100, bc='c4', bar2=math.log10(max(1, c['mult'])) / cemm * 100, bc2='c5',
                           nz='剛創新低，還沒有反彈段' if now_ and clo and clo['fresh'] else '流入 %s 億美元 · %d 天' % (format(int(round(c['add_b'] * 10)), ','), c.get('days') or 0), ne='Fresh low, no bounce yet' if now_ and clo and clo['fresh'] else '$%sB in · %d days' % (format(c['add_b'], ',.1f'), c.get('days') or 0)) for c, now_ in [(c_, 0) for c_ in ce['cycles']] + [(ce['cur'], 1)]]),

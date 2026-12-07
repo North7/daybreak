@@ -466,18 +466,26 @@ def cyccmp(L):   # 2026-11-25 改寫（WRITING.md）：先講這輪跌得比前�
            'How long past cycles took, counting from the top, to close above it again. %s' % ('This one fell less, so it may not take that long, but there is no guarantee it will be faster.' if sh else 'This cycle need not follow.'))]
 
 def capeff(L):   # 2026-11-25 改寫：先解釋已實現市值，一串倍數只留頭尾
-    c = L['onchain']['capeff']; cy = c['cycles']; cu = c['cur']; sm = [x['same'] for x in cy]
+    c = L['onchain']['capeff']; cy = c['cycles']; cu = c['cur']; sm = [x['same'] for x in cy if x.get('same')]   # 從底部起算 0 天時前幾輪沒有「同一時間」
     mm = lambda m: ('%.0f' % m) if m >= 20 else ('%.1f' % m)
-    lo, hi = min(s['mult'] for s in sm), max(s['mult'] for s in sm); flat = abs(cu['mult'] - 1) < .1
+    lo, hi = (min(s['mult'] for s in sm), max(s['mult'] for s in sm)) if sm else (1, 1); flat = abs(cu['mult'] - 1) < .1
     pz = '比前幾輪同一時間都慢' if cu['mult'] < lo else '比前幾輪同一時間都快' if cu['mult'] > hi else '和前幾輪同一時間差不多'
     pe = 'slower than every past cycle at this point' if cu['mult'] < lo else 'faster than every past cycle at this point' if cu['mult'] > hi else 'in line with past cycles at this point'
     sz = '這一輪從底部到現在，%s，%s；而且比特幣越大，每一輪能漲的倍數越小，這張只是背景。' % (('價格幾乎沒動（%.2f 倍）' if flat else '價格是底部的 %.2f 倍') % cu['mult'], pz)
     se = 'Since this cycle\'s bottom, %s, %s. And the bigger Bitcoin gets, the smaller each cycle\'s run: this chart is context only.' % (('price has barely moved (%.2f×)' if flat else 'price has reached %.2f× the bottom') % cu['mult'], pe)
-    more = cu['add_b'] > max(s['add_b'] for s in sm) and cu['mult'] < lo
+    more = bool(sm) and cu['add_b'] > max(s['add_b'] for s in sm) and cu['mult'] < lo
+    lw = L['cycle'].get('low')
+    fr = (bool(lw) and lw['fresh']) or not sm   # 2026-12-07 剛創新低：這一輪還沒有反彈段，「從底部起算 0 天」的比較沒有意義
+    if fr:
+        sz = '這一輪 %s 剛收出新低，還沒有反彈段可以和前幾輪比；比特幣越大，每一輪能漲的倍數越小，這張只是背景。' % ymd(lw['date'])
+        se = 'This cycle made a new low close on %s, so there is no bounce yet to set against past cycles. The bigger Bitcoin gets, the smaller each cycle\'s run: this chart is context only.' % ymde(lw['date'])
     return sz, se, [
         it('每輪能漲的倍數', 'How far each cycle ran', '%s×' % mm(cy[-1]['mult']), '%s×' % mm(cy[-1]['mult']), 'neu',
            '從熊市底部漲到牛市頂部的倍數一輪比一輪小：最早一輪 %s 倍，上一輪只剩這麼多；流進來的錢卻一輪比一輪多，上一輪約 %s 億美元。' % (mm(cy[0]['mult']), n0(cy[-1]['add_b'] * 10)),
            'The climb from bear bottom to bull top shrinks every cycle: %s× in the first, only this much in the last, even though more money came in each time (about $%sB last cycle).' % (mm(cy[0]['mult']), n0(cy[-1]['add_b']))),
+        it('這一輪', 'This cycle', '剛創新低', 'Fresh low', 'warn',
+           '這一輪到目前的最低收盤是 %s 的 $%s，新低之後還不到 30 天。等反彈出一段，才和前幾輪從底部起算同樣天數時比。' % (ymd(lw['date']), n0(lw['price'])),
+           'This cycle\'s lowest close so far is $%s on %s, less than 30 days ago. Once a bounce forms, it can be set against past cycles the same number of days after their bottoms.' % (n0(lw['price']), ymde(lw['date']))) if fr else
         it('前幾輪同一時間', 'Past cycles at this point', '%.2f–%.2f×' % (lo, hi), '%.2f–%.2f×' % (lo, hi), 'neu',
            ('前幾輪從底部起算 %d 天時，價格已經是底部的這麼多倍，已實現市值卻幾乎沒增加；這一輪多流進 %s，價格反而漲得比較少。' % (cu['days'], yiz(abs(cu['add_b'])).lstrip('+'))) if more else
            ('前幾輪從底部起算 %d 天時，價格是底部的這麼多倍；同一時間已實現市值的變化在 %s 到 %s 之間。' % (cu['days'], yiz(min(s['add_b'] for s in sm)), yiz(max(s['add_b'] for s in sm)))),

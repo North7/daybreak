@@ -366,6 +366,13 @@ def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只
              'Past bottoms came on days %d–%d after the halving at MVRV %s–%s; with only three cycles, the timetable is a guide at most.' % (min(ld), max(ld), f2(min(lv)), f2(max(lv))), cz, ce)
 def dd(L):   # 2026-11-25 改寫：前提是這輪的低點守住，跌破就要重算
     x = O(L)['dd']['cyc']; bp = x['bottom_px']; more = sum(1 for d in x['past']['deep'] if d['v'] < x['value'])
+    lo = C(L).get('low')
+    if lo and lo['fresh']:   # 2026-12-07 剛創新低：從新低起算的回撤是 0，不能拿去和前幾輪上升段的回檔比
+        a = O(L)['dd']['ath']['value']
+        return V('neu', '剛創新低，回撤要重算', 'A fresh low; the drawdown restarts',
+                 '這一輪 %s 收出新低，離歷史高點 %s。新低之後還沒有反彈段，不能和前幾輪上升段的回檔比；這張只說明跌得多深，不說接下來的方向。' % (lo['date'].replace('-', '/'), ('%.1f%%' % a).replace('-', '−')),
+                 'This cycle made a new low close on %s, %.1f%% below the all-time high. There is no bounce since, so it cannot be compared with pullbacks in past upswings; the chart says how deep the fall is, not where price goes next.' % (lo['date'], abs(a)),
+                 '新低之後 30 天沒有再創新低，才重新和前幾輪的上升段比', '30 days without a new low before comparing with past upswings again')
     bz = x['bottom'][:7].replace('-', '/'); be = x['bottom'][:7]
     cz = '收盤跌破 %s 的低點 %s：這段就不算上升段，要重算' % (bz, usd(bp)); ce = 'A close below the %s low of %s: this would no longer count as an upswing and gets redrawn' % (be, usd(bp))
     if x['value'] > x['past']['p25']: return V('neu', '上升段裡一般的回檔', 'A typical pullback for an upswing', '前四輪的上升段裡，這種幅度的回檔很常見；這張只說明現在跌得多深，不說接下來的方向，而且前提是這輪的低點守住。',
