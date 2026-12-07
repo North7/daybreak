@@ -2842,6 +2842,10 @@ function initOC() {
       rest.slice(0, KB).map(rowH).join('') + '</div>' + (rest.length > KB ? `<div class="frl frl2" data-k="_rows${k}b" style="--i:2">${rest.slice(KB).map((x, j) => rowH(x, j)).join('')}</div>` : '');
     if (IO) box.querySelectorAll('.fc, .frl').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
     const R = fill($('#oc-ol' + k + '_' + li), c0, k + '_' + li, true); cur1(R, null); pcur1(R, null); SEC[k] = []; SEC[k][li] = R;
+    /* ㊽-4（2026-12-08）：主卡比較矮時（對齊圖、清單卡），右邊照主卡的實際高度只放放得下的列數（照這一段每列實際的高度算，超出不到六成列高就不搬，至少 3 列），其餘移到主卡下面兩欄；不然換成主卡下面空一塊 */
+    if (!ph && window.innerWidth >= 701) { const ld = box.querySelector('.fc.ld'), f1 = box.querySelector('.frl'), H = ld ? ld.offsetHeight : 0, n1 = f1 ? f1.children.length : 0, rh = n1 ? f1.offsetHeight / n1 : 0, fit = rh ? Math.max(3, Math.floor((H + rh * .6) / rh)) : n1;   /* rh＝這一段每列實際要多高（平分後，最長那列決定） */
+      if (H > 0 && f1 && f1.offsetHeight > H + 40 && n1 > fit) { let f2 = box.querySelector('.frl2'); if (!f2) { f1.insertAdjacentHTML('afterend', `<div class="frl frl2" data-k="_rows${k}b" style="--i:2"></div>`); f2 = box.querySelector('.frl2'); if (IO) { if (SEEN.has(seenK(f2))) f2.classList.add('in'); else IO.observe(f2); } }
+        [].slice.call(f1.children, fit).reverse().forEach(el2 => f2.insertBefore(el2, f2.firstChild)); f1.style.setProperty('--n', fit); } }
     const big = b => !ph && b.clientHeight > 40 ? 1.7 : undefined, draw = (c, i) => { const b = $('#oc-s' + k + '-r' + i); if (!b) return; b._wh = [b.clientWidth, b.clientHeight]; try { mkItem(c, $('#oc-v' + k + '-r' + i), b, t0, big(b)); } catch (e) {} };
     rest.forEach(([c, i]) => draw(c, i));
     if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => { const b = e.target; if (!b.isConnected) { ro.disconnect(); return; } const o = b._wh || [0, 0]; if (Math.abs(o[0] - b.clientWidth) < 2 && Math.abs(o[1] - b.clientHeight) < 2) return; draw(b._it[0], b._it[1]); })); rest.forEach(([c, i]) => { const b = $('#oc-s' + k + '-r' + i); if (b) { b._it = [c, i]; ro.observe(b); } }); }
