@@ -605,6 +605,14 @@ BTC 收盤 $46,386 (+7.8%)
 
 單頁：https://daybreak.aronlab.dev/charts/pnlr/
 
+### 虧損中的轉移量佔比（Transfer Volume in Loss）（Share of Transfer Volume in Loss）
+
+
+
+資料來源：Bitview · 12/6
+
+單頁：https://daybreak.aronlab.dev/charts/spl/
+
 ### 短期持有者已實現獲利／虧損尖峰（Short-Term Holder Realized Profit/Loss Spikes）
 
 偏空：集中認賠第 4 天：已實現虧損強度 4.2。
@@ -675,6 +683,14 @@ BTC 收盤 $46,386 (+7.8%)
 
 單頁：https://daybreak.aronlab.dev/charts/oldc/
 
+### 公鑰已公開的供給（量子曝險）（Supply with Exposed Public Keys (quantum exposure)）
+
+
+
+資料來源：Bitview · 12/6
+
+單頁：https://daybreak.aronlab.dev/charts/qexp/
+
 ### SOPR：全網、長期、短期（SOPR: network, long-term, short-term）
 
 偏空：短期持有者賠錢賣已連一個月，這次跌得比 10 月那次更深，賣壓在加重；賣出的人整體回到不賺不賠，才代表這波換手完成。
@@ -714,6 +730,14 @@ BTC 收盤 $46,386 (+7.8%)
 資料來源：Bitview · 12/6
 
 單頁：https://daybreak.aronlab.dev/charts/rlossr/
+
+### 現貨成交量（Spot Volume）（Spot Volume）
+
+
+
+資料來源：Binance · Coinalyze · 12/6
+
+單頁：https://daybreak.aronlab.dev/charts/svol/
 
 ### 賣方風險比（Sell-Side Risk Ratio）
 
@@ -1231,6 +1255,14 @@ BTC 收盤 $46,386 (+7.8%)
 
 單頁：https://daybreak.aronlab.dev/charts/basis/
 
+### 3 個月年化基差 vs 2 年期美債（3-Month Annualized Basis vs the 2-Year Treasury）
+
+
+
+資料來源：Binance · 美國財政部 · 12/6
+
+單頁：https://daybreak.aronlab.dev/charts/basis3m/
+
 ### 全市場未平倉量（Total open interest）
 
 偏空：未平倉 36.3 萬顆，30 天 +5.7%、價格 −38.8%：槓桿在堆。
@@ -1240,6 +1272,14 @@ BTC 收盤 $46,386 (+7.8%)
 資料來源：Coinalyze · 12/6
 
 單頁：https://daybreak.aronlab.dev/charts/oih/
+
+### 未平倉量和價格：誰在推價格（Open Interest vs Price: Who Is Moving It）
+
+
+
+資料來源：Coinalyze · 12/6
+
+單頁：https://daybreak.aronlab.dev/charts/oiq/
 
 ### 槓桿在 ETH 還是 BTC（Leverage: ETH or BTC）
 

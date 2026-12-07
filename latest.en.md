@@ -605,6 +605,14 @@ Source: CheckOnChain · ~1 day late · 1 year
 
 Page: https://daybreak.aronlab.dev/en/charts/pnlr/
 
+### Share of Transfer Volume in Loss
+
+
+
+Source: Bitview · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/spl/
+
 ### Short-Term Holder Realized Profit/Loss Spikes
 
 Bearish: Concentrated loss-taking, day 4: loss intensity 4.2.
@@ -675,6 +683,14 @@ Source: Bitview · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/oldc/
 
+### Supply with Exposed Public Keys (quantum exposure)
+
+
+
+Source: Bitview · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/qexp/
+
 ### SOPR: network, long-term, short-term
 
 Bearish: short-term holders have sold at a loss for a month, deeper than the October dip, so selling pressure is building. Handover is done only when sellers as a whole get back to break-even.
@@ -714,6 +730,14 @@ What it shows: The 7-day average of daily realized loss divided by realized prof
 Source: Bitview · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/rlossr/
+
+### Spot Volume
+
+
+
+Source: Binance · Coinalyze · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/svol/
 
 ### Sell-Side Risk Ratio
 
@@ -1231,6 +1255,14 @@ Source: annualized % · excludes expiries within 7 days
 
 Page: https://daybreak.aronlab.dev/en/charts/basis/
 
+### 3-Month Annualized Basis vs the 2-Year Treasury
+
+
+
+Source: Binance · U.S. Treasury · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/basis3m/
+
 ### Total open interest
 
 Bearish: Open interest is about 362.7K BTC, +5.7% over 30 days (price −38.8%): new positions against the move, leverage building.
@@ -1240,6 +1272,14 @@ What it shows: Open positions in 11 BTC perpetual contracts on 7 venues, in BTC,
 Source: Coinalyze · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/oih/
+
+### Open Interest vs Price: Who Is Moving It
+
+
+
+Source: Coinalyze · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/oiq/
 
 ### Leverage: ETH or BTC
 
