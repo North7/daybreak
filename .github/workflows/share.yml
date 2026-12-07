@@ -53,12 +53,17 @@ jobs:
         # 2026-11-11 首頁換成新版：頭條、各頁導言來自 notes，日報推送後要重建 data/next.js；失敗不擋分享圖提交
         continue-on-error: true
         run: python3 pipeline/next/build.py
+      - name: Log today's call (data/calls.jsonl)
+        # 2026-12-07 判讀記帳：日報有新內容就加一行（同一天重寫 rev+1，只增不改），之後的成績單頁從這裡算；失敗不擋提交
+        continue-on-error: true
+        run: python3 pipeline/calls_log.py
       - name: Commit
         run: |
           git config user.name "apogee-bot"
           git config user.email "apogee-bot@users.noreply.github.com"
           git add data/share.png data/share-en.png data/x_post.json 2>/dev/null || true   # 2026-12-02 share_card.py 會覆寫貼文的「位置」兩行
           git add -A data/picks 2>/dev/null || true
+          git add data/calls.jsonl 2>/dev/null || true
           git add -A -- data/next.js 'data/next-*.js' data/sigcards.json data/intro.js index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md 2>/dev/null || true
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "share: $(python3 -c "import json;print(json.load(open('data/notes.json'))['date'])")"
