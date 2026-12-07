@@ -390,6 +390,23 @@ def no_quota_accounts():
         return set()
 
 
+def image_title_notes(items):
+    """配圖標題（不擋，2026-12-07 使用者選 A 版：「以後回覆圖都是這個標準」）：上面是卡片的大數字＋一句結論，
+    標題要寫結論句；寫成卡片名稱就跟卡片自己的標題重複。"""
+    try:
+        _t = open(os.path.join(ROOT, 'data', 'next.js'), encoding='utf-8').read(); D = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
+        names = {x['k']: {x.get('zh', ''), x.get('en', '')} for c in D['site']['chapters'] for g in c.get('groups') or [] for x in g.get('charts') or []}
+    except Exception: return []
+    norm = lambda t: re.sub(r'[\s（）()：:、，,.。]', '', t or '').lower()
+    out = []
+    for it in items:
+        im = it.get('image') or {}; k = (im.get('site') or {}).get('k')
+        if it.get('status') == 'skip' or not k or not im.get('title'): continue
+        if any(norm(im['title']) == norm(nm) or (nm and norm(im['title']) in norm(nm)) for nm in names.get(k, ())):
+            out.append(f'#{it["n"]} 配圖標題「{im["title"]}」是卡片名稱：上面那段是大數字＋一句結論，標題改寫成白話結論（例：「一天賠掉的錢，是過去一年獲利的 2.8%，有資料以來最高」），卡片名稱圖上已經有了（RULES 第 5 節）')
+    return out
+
+
 def tone_notes(items):
     """整批回覆的 AI 腔提醒（不擋）：單則看不出來，排在一起才看得出是同一個模板。"""
     R = [it for it in items if it.get('status') != 'skip' and it.get('reply')]
@@ -704,6 +721,7 @@ if __name__ == '__main__':
     print('\n'.join(e) if e else 'replies.json OK')
     tn = tone_notes(json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('items', []))
     tn = take_notes(json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('items', [])) + tn
+    tn = image_title_notes(json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8')).get('items', [])) + tn
     if tn: print('AI 腔提醒（不擋，排在一起看）：\n- ' + '\n- '.join(tn))
     le, ln = check_longposts()
     if le: print('長貼文（要修，但不影響回覆的檢查結果；已發出的就留著，隔天清掉）：\n- ' + '\n- '.join(le))

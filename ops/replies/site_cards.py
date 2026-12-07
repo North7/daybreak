@@ -19,6 +19,9 @@ image 範例：
   新版用網站的分享模式 4:5 截（next_shot.py 的 share45），上面加大標題，整張最高 1080×1350；頁尾是網站自己的（Daybreak、網址、資料來源、日期）。
   2026-11-20：比 4:5 矮的卡片（例如 whstrip），網站會把內容和頁尾排在上面、下面整片空白；合成時把頁尾以下的空白裁掉，只留 BOTTOM 那段邊距，不再補成 1350。
   （2026-11-17 舊版 classic.html 已從倉庫刪除，--classic 退路拿掉了。）
+  2026-12-07（使用者選 A 版，「以後回覆圖都是這個標準」）：上面一段改成「紅色大數字＋一句白話結論」，大數字讀卡片自己的主讀數（.ol-big），
+  卡片裡跟它重複的東西藏掉（大數字和讀法那塊 .ol-hl、英文副標 .ol-e、底部統計 .ol-f），只留指標名、圖例、圖和頁尾；
+  image.title 寫一句結論（白話、可帶一個數字），不寫卡片名稱。卡片沒有大數字的，退回只放大標題（compose_next）。
 usage（倉庫根目錄）: python3 ops/replies/site_cards.py --fonts <字型資料夾> [--only 3,7]
 """
 import argparse, io, json, os, sys, time
@@ -98,8 +101,19 @@ def title_layout(title, Fn, W=2160):
     return lines, tf, band, pad
 
 
+Q_FX = '#oc-fx.on #oc-olF'
+# 2026-12-07 A 版：有大數字（.odv）的卡片，藏掉跟上面大數字重複的區塊；沒有的只藏英文副標和底部統計
+HIDE_JS = ('(function(q){var r=document.querySelector(q); if(!r) return false; var big=!!r.querySelector("#oc-bF .odv, #oc-bF");'
+           ' var h=function(s){r.querySelectorAll(s).forEach(function(e){e.style.display="none";});};'
+           ' h(".ol-e"); h(".ol-f"); if(big) h(".ol-hl"); window.__rcBig=big; return true;})(%s)' % json.dumps(Q_FX))
+READ_JS = ('(function(q){var r=document.querySelector(q); if(!r || !window.__rcBig) return null;'
+           ' var b=r.querySelector("#oc-bF .odv")||r.querySelector("#oc-bF"), u=r.querySelector("#oc-uF");'
+           ' var t=b?(b.querySelector(".odv")?b.querySelector(".odv").textContent:b.textContent):""; return [t.trim().split("\\n")[0], u?u.textContent.trim():""];})(%s)' % json.dumps(Q_FX))
+HERO_BAND = 340   # 2 倍解析度：紅線＋大數字那一段的高度（固定，標題擠在數字右邊）
+
+
 def shoot_next(items, lang, Fn):
-    """items: [(n, k, site, title)]，回傳 {n: PNG bytes}。新版首頁的分享模式 4:5；視窗高度先扣掉標題那一段，加上標題後整張是 1080×1350。"""
+    """items: [(n, k, site, title)]，回傳 {n: (PNG bytes, (大數字, 單位) 或 None)}。新版首頁的分享模式 4:5；視窗高度先扣掉上面那一段，合起來 1080×1350。"""
     cat = NS.catalog(); got = {}; classic = SS.SITE
     SS.SITE = NS.SITE
     try:
@@ -110,14 +124,78 @@ def shoot_next(items, lang, Fn):
                 why = ('data/next.js 裡沒有這個代號（next_shot.py --list 可查）' if not c else '出場框架的卡片不截' if NS.BLOCK(c['ch_id'], k)
                        else '這張卡片目前沒有資料' if c['na'] else '這張卡片不能放大' if not c['fx'] else '')
                 if why: print('ERROR', n, k, why); continue
-                band = title_layout(title, Fn)[2]
-                it = dict(view='share45', h=1350 - round(band / 2), **{a: st[a] for a in ('m', 'rg', 'ly', 'd3', 'nosay') if a in st})
+                band = HERO_BAND
+                pre = HIDE_JS + (';' + st['pre'] if st.get('pre') else '')
+                it = dict(view='share45', h=1350 - round(band / 2), pre=pre, **{a: st[a] for a in ('m', 'rg', 'ly', 'd3', 'nosay') if a in st})
                 png, why = NS.shoot_share(ws, view, k, it)
                 if png is None: print('ERROR', n, k, why); continue
-                got[n] = png; print('shot', n, lang, k, why)
+                hero = ws.js(READ_JS)
+                if hero and not hero[0]: hero = None
+                if not hero:   # 沒有大數字的卡片：照舊只放大標題，視窗高度要照標題重截
+                    band = title_layout(title, Fn)[2]
+                    it['h'] = 1350 - round(band / 2); it['pre'] = HIDE_JS
+                    png, why = NS.shoot_share(ws, view, k, it)
+                    if png is None: print('ERROR', n, k, why); continue
+                got[n] = (png, hero); print('shot', n, lang, k, why, '大數字', hero)
     finally:
         SS.SITE = classic
     return got
+
+
+def _wrap(text, font, width):
+    """中文逐字、英數整詞斷行"""
+    import re
+    d = ImageDraw.Draw(Image.new('RGB', (9, 9))); lines, cur = [], ''
+    for tok in re.findall(r'[A-Za-z0-9$.,%:+\-−–’\']+\s*|\s+|.', text):
+        if cur and d.textlength(cur + tok.rstrip(), font=font) > width and tok not in '，。、；：,.;:': lines.append(cur.rstrip()); cur = tok.lstrip()
+        else: cur += tok
+    lines.append(cur.rstrip()); return [l for l in lines if l]
+
+
+def clause_wrap(text, font, width):
+    """先在逗號、頓號處斷行（不把「獲利」這種詞拆開），一個子句放不下才逐字斷"""
+    import re
+    d = ImageDraw.Draw(Image.new('RGB', (9, 9))); lines = []
+    for c in [x for x in re.split(r'(?<=[，、；：,;])', text) if x]:   # 英文逗號後面的空格留在下一段開頭，接在同一行時照樣有空格
+        if lines and d.textlength(lines[-1] + c, font=font) <= width: lines[-1] += c
+        elif d.textlength(c.lstrip(), font=font) <= width: lines.append(c.lstrip())
+        else: lines += _wrap(c.lstrip(), font, width)
+    return lines
+
+
+def left_edge(im, bg):
+    """卡片內容的左邊界（分享模式維持 4:5 置中，邊距會跟著視窗高度變），上面那一段對齊它"""
+    top = im.crop((0, 0, im.width, int(im.height * 0.5)))
+    box = ImageChops.difference(top, Image.new('RGB', top.size, bg)).convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
+    return box[0] if box else PAD * 2
+
+
+def compose_hero(png, num, unit, title, Fn, out):
+    """A 版（2026-12-07）：上面紅色短線＋紅色大數字＋單位，右邊一句白話結論；下面網站分享圖（已藏掉重複的大數字區塊）。輸出 1080 寬。"""
+    import re
+    RED, INK, INK3 = '#FF3B1F', '#F2F0EA', '#8F8A80'
+    im = Image.open(io.BytesIO(png)).convert('RGB'); bg = im.getpixel((8, 8)); im = trim_bottom(im, bg); W = im.width; pad = left_edge(im, bg)
+    d0 = ImageDraw.Draw(Image.new('RGB', (9, 9)))
+    size = 250
+    while True:   # 數字太長（例如 $46,386）就縮，最多占一半寬
+        nf = Fn['num'](size); uf = (Fn['cjk'](round(size * 0.26), 700) if re.search(r'[\u4e00-\u9fff]', unit or '') else Fn['num'](round(size * 0.32)))   # 單位是中文（萬顆）用中文字型
+        nw = d0.textlength(num, font=nf) + (14 + d0.textlength(unit, font=uf) if unit else 0)
+        if nw <= (W - 2 * pad) * 0.5 or size <= 150: break
+        size -= 10
+    tx = pad + nw + 56; tw = W - pad - tx
+    for ts in (64, 58, 52, 46):   # 標題放在數字右邊，最多三行
+        tf = Fn['cjk'](ts, 900); lines = clause_wrap(title, tf, tw); lh = round(ts * 1.32)
+        if len(lines) <= 3: break
+    base = 64 + 232
+    img = Image.new('RGB', (W, HERO_BAND + im.height), bg); d = ImageDraw.Draw(img)
+    d.rectangle([pad, 44, pad + 110, 54], fill=RED)
+    d.text((pad - 8, base), num, font=nf, fill=RED, anchor='ls')
+    if unit: d.text((pad + d0.textlength(num, font=nf) + 14, base), unit, font=uf, fill=INK3, anchor='ls')
+    ty = base - 232 / 2 + 12 - lh * len(lines) / 2
+    for i, t in enumerate(lines): d.text((tx, ty + lh * i + lh / 2), t, font=tf, fill=INK, anchor='lm')
+    img.paste(im, (0, HERO_BAND))
+    img = img.resize((1080, round(img.height * 1080 / img.width)), Image.LANCZOS)
+    img.save(out, optimize=True); print('wrote', out, img.size)
 
 
 BOTTOM = 72   # 2 倍解析度：頁尾文字下面留的邊距（約 36px）
@@ -188,8 +266,10 @@ def main():
     done = set()
     for lang, items in new.items():
         if not items: continue
-        for n, png in shoot_next(items, lang, Fn).items():
-            compose_next(png, meta[n][0], Fn, os.path.join(a.out, f'{n}.png')); done.add(n)
+        for n, (png, hero) in shoot_next(items, lang, Fn).items():
+            if hero: compose_hero(png, hero[0], hero[1], meta[n][0], Fn, os.path.join(a.out, f'{n}.png'))
+            else: compose_next(png, meta[n][0], Fn, os.path.join(a.out, f'{n}.png'))
+            done.add(n)
     for lang, items in todo.items():
         if not items: continue
         for n, png in shoot(items, lang, None, mobile=not a.desktop).items():
