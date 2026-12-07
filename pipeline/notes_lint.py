@@ -270,6 +270,27 @@ def lint_head(n, en, prev, pen):
     if k > HEAD_NUM: bad.append(f'頭條有 {k} 個數字，上限 {HEAD_NUM}：頭條寫判斷，讀值（連 N 天、流入多少）放摘要、changes、watch')
     return bad
 
+
+PRICE_RX = re.compile(r'(?<![\d.])(?:\$)?(\d{1,3}(?:,\d{3})+|\d{5,6})(?![\d.,%])')
+def lint_watch(n, close):
+    """2026-12-07 頭版三格＝今天的轉折價位（使用者同意「頭部三格改成今天真正要看的價位」）：
+    頭條、摘要「轉折點」寫的現價 ±30% 內的價位要是三格裡的價位（歷史高點這類遠的不算），三格要有上有下，note 不重寫距離（頁面自己算）"""
+    bad = []; W = n.get('watch') or []
+    vs = [w.get('value') for w in W if isinstance(w.get('value'), (int, float))]
+    if len(vs) != len(W): return ['watch 每一項都要有數字 value']
+    if close and vs and not (any(v > close for v in vs) and any(v < close for v in vs)):
+        bad.append(f'watch 三個價位要有在收盤 {close:,.0f} 上方的、也有下方的：放今天的轉折價位（上方要站回的、下方守不住的），不是固定的出場價位')
+    for w in W:
+        if len(w.get('label') or '') > 8: bad.append(f'watch「{w.get("label")}」超過 8 個字：手機三格並排會折成兩行，大數字對不齊')
+        if re.search(r'距離|[+＋−-]\d+(\.\d+)?%', w.get('note') or ''): bad.append(f'watch「{w.get("label")}」的 note 不要寫距離（頁面自己算、大字已經有）：寫站上／跌破代表什麼')
+    h = n.get('headline', ''); s = n.get('summary', '')
+    for t, where in ((h, '頭條'), (s.split('轉折點')[-1] if '轉折點' in s else '', '摘要「轉折點」')):
+        for m in PRICE_RX.finditer(t):
+            p = float(m.group(1).replace(',', ''))
+            if close and abs(p / close - 1) < .3 and not any(abs(p / v - 1) < .002 for v in vs):
+                bad.append(f'{where}的價位 {m.group(1)} 不在 watch 三個價位裡：頭條、轉折點、頭部三格要用同一組價位')
+    return bad
+
 if __name__ == '__main__':
     D = lambda f: os.path.join(ROOT, 'data', f)
     n = json.load(open(D('notes.json'))); en = json.load(open(D('notes.en.json'))) if os.path.exists(D('notes.en.json')) else None
@@ -278,6 +299,7 @@ if __name__ == '__main__':
     arc = sorted(f for f in os.listdir(D('archive')) if re.fullmatch(r'\d{4}-\d{2}-\d{2}\.json', f) and f[:10] < n.get('date', '')) if os.path.isdir(D('archive')) else []
     prev = json.load(open(os.path.join(D('archive'), arc[-1]))) if arc else None
     bad += lint_findings(n, en, L, prev)
+    bad += lint_watch(n, ((L.get('price') or {}).get('bar') or {}).get('c'))
     pen = os.path.join(D('archive'), arc[-1][:10] + '.en.json') if arc else ''
     warn = []
     for doc, zh, pv in ((n, True, prev), (en, False, json.load(open(pen)) if os.path.exists(pen) else None)):
