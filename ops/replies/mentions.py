@@ -5,7 +5,8 @@
 1. /2/profile/aronlabX/statuses?with_replies=true：我們最近的原創和回覆（翻頁到 --since-hours 之前）。
 2. 每一則 /2/conversation/<id>：底下別人的直接回覆。
 3. 已經接過的不列：我們有一則回覆的對象就是那則留言、或 data/replies.json 裡已經有那則留言的 id。
-4. 算「第幾輪」：從我們那則往上追，同一串裡我們已經回過幾次（同串最多兩輪，見 README「X 演算法的限制」）。
+4. 引用：7 天內原創和置頂文的引用數比上一輪多的，列出引用頁網址（2026-12-07，fxtwitter 列不出引用清單，只能列數字；上一輪的數字存在 ~/.cache/daybreak-quotes.json）。
+5. 算「第幾輪」：從我們那則往上追，同一串裡我們已經回過幾次（同串最多兩輪，見 README「X 演算法的限制」）。
 
 2026-11-25 補：只看最近 30 小時的貼文，會漏掉舊原創和置頂文底下的留言（11/12 置頂介紹文 11/21–11/24 有 3 則留言沒接，
 使用者在手機上看到才發現）。現在另外掃：最近 --orig-days 天的原創（不含回覆）＋ EVERGREEN 列的置頂、宣傳文，
@@ -210,6 +211,31 @@ def main():
         print(f'#{i} @{o["author"]}（{o["followers"] or 0:,} 粉{"，藍勾" if o["verified"] else ""}）{o["posted"]}  {tag}  {o["url"]}')
         print('   他：' + (o['text'] or '').replace('\n', ' ')[:200])
         print('   我們：' + (o['our_text'] or '').replace('\n', ' ')[:120])
+    # 2026-12-07：X 12/05 起，在「引用我們帖子的那則」底下回覆也不會被貼 spam 標籤（invited-core 的 quoted_user），
+    # 那裡的留言要像我們原創底下一樣接（RULES 第 1 節）。fxtwitter 列不出引用清單（搜尋接口 503），
+    # 只拿得到每則的引用數：7 天內原創和置頂文引用數比上一輪多的，列出引用頁網址，打開找到引用那則後照接話處理。
+    qpath = os.path.expanduser('~/.cache/daybreak-quotes.json')
+    try: qseen = json.load(open(qpath))
+    except Exception: qseen = {}
+    quoted = []
+    for t in olds:
+        n = t.get('quotes') or 0
+        if n and (t['id'] in EVERGREEN or t['id'] in pinned or (t.get('created_timestamp') or 0) >= o0):
+            quoted.append({'id': t['id'], 'quotes': n, 'new': n - int(qseen.get(t['id'], 0)),
+                           'url': f'https://x.com/{HANDLE}/status/{t["id"]}/quotes', 'text': (t.get('text') or '')[:60]})
+    quoted = list({q['id']: q for q in quoted}.values())
+    if a.json:
+        json.dump(quoted, open(a.json.rsplit('.', 1)[0] + '-quotes.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    fresh = [q for q in quoted if q['new'] > 0]
+    if fresh:
+        print(f'\n★ {len(fresh)} 則有新的引用（引用那則底下回覆不會被標 spam，照原創底下的接話處理；打開引用頁看）：')
+        for q in fresh:
+            print(f'   {q["url"]}  共 {q["quotes"]} 則、新 {q["new"]} 則  ' + q['text'].replace('\n', ' '))
+    if not os.environ.get('MENTIONS_NO_SAVE'):
+        try:
+            qseen.update({q['id']: q['quotes'] for q in quoted})
+            os.makedirs(os.path.dirname(qpath), exist_ok=True); json.dump(qseen, open(qpath, 'w'))
+        except Exception as e: print('存引用數失敗', e, file=sys.stderr)
     if olds_fail:
         print(f'\n⚠ {olds_fail}：{a.orig_days:g} 天內更早的原創底下沒掃到，請重跑一次，或在瀏覽器打開 https://x.com/notifications/mentions 補看')
     if gaps:
