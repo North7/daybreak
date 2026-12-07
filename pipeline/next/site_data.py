@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """整站骨架原型的資料：照「一個今天、六個問題」分章。價位是完整的一片；賣壓、買盤、週期先放已經做好的圖。build.py 會 import。"""
-import oc_data, pm_data, cycle_data, today_data, exit_data, sell_data, lev_data, buy_data
+import oc_data, pm_data, cycle_data, today_data, exit_data, sell_data, lev_data, buy_data, refs5_data
 
 def build(L, N, E, dn):
     oc = oc_data.build(L, N, E, dn); X = dict(oc['charts']); pm = pm_data.build(L); tE = dn(L['meta']['bar_date']); close = pm['px']
@@ -305,6 +305,7 @@ def build(L, N, E, dn):
     TDG, TDB = today_data.build(L, N, E, dn, pm)
     TDB['px20'] = [[tE - (n20 - 1 - i_), r_[4]] for i_, r_ in enumerate(r20)]   # 頭部那個大數字上面壓的價格線
     EXG, EXR = exit_data.build(L, N, E, dn, X)
+    refs5_data.build(L, dn, X)   # 2026-12-07 參考圖第一批五張（qexp spl svol basis3m oiq）
     SLG = sell_data.build(L, N, E, dn, X)
     LVG = lev_data.build(L, N, E, dn, X)
     BYG = buy_data.build(L, N, E, dn, X)

@@ -276,7 +276,7 @@ def build(L, N, E, dn, X):
     return [
         grp('sum', '總表', 'Summary', '五盞燈亮了幾盞，弱勢拖了多久', 'How many of the five lights are lit, and how long weakness has dragged on', ['pullback', 'sx']),
         grp('who', '誰套牢', 'Who is underwater', '最近買進的人有多少還在賺', 'How many recent buyers are still in profit', ['profit']),
-        grp('pnl', '賣的人賺還是賠', 'Are sellers in profit or at a loss', '賣出的人是獲利了結還是認賠，是哪一群人在賣', 'Whether sellers are taking profit or cutting losses, and which holders are selling', [k_ for k_ in ['sopr', 'pnlr', 'sthsig', 'conf', 'npl', 'agepl', 'lthvs', 'oldc', 'soprf'] if k_ != 'oldc' or 'oldc' in X]),
-        grp('exh', '衰竭', 'Exhaustion', '賣壓在加大還是快耗盡', 'Is selling building up or running dry', ['rpl', 'rloss', 'ssr', 'sec', 'mom', 'lthrl', 'lthpk']),
+        grp('pnl', '賣的人賺還是賠', 'Are sellers in profit or at a loss', '賣出的人是獲利了結還是認賠，是哪一群人在賣', 'Whether sellers are taking profit or cutting losses, and which holders are selling', [k_ for k_ in ['sopr', 'pnlr', 'spl', 'sthsig', 'conf', 'npl', 'agepl', 'lthvs', 'oldc', 'qexp', 'soprf'] if k_ != 'oldc' or 'oldc' in X]),
+        grp('exh', '衰竭', 'Exhaustion', '賣壓在加大還是快耗盡', 'Is selling building up or running dry', ['rpl', 'rloss', 'svol', 'ssr', 'sec', 'mom', 'lthrl', 'lthpk']),
         grp('miners', '礦工', 'Miners', '礦工有沒有被迫關機、賣幣', 'Are miners being forced to switch off and sell', [k_ for k_ in ['miners', 'pcost'] if k_ in X]),
     ]

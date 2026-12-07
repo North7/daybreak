@@ -948,6 +948,14 @@ except Exception as e: errors.append(f'bv_more {e}')
 try:
     import pcost; R['pcost'] = pcost.build(LAST, px=globals().get('PXC'))
 except Exception as e: errors.append(f'pcost {e}')
+# G4d-1d. 2026-12-07 參考圖調查第一批（使用者：「先做第一批 5 張」）：公鑰已公開的供給、花出去的幣獲利 vs 虧損（bv_spent.py，Bitview 3 次）；
+#   3 個月年化基差 vs 2 年期美債（basis3m.py，Binance 公開檔，歷史在 data/basis_hist.json）。失敗只記 errors，build.py 沿用前一天的
+try:
+    import bv_spent; R.update(bv_spent.build(LAST, pxc=globals().get('PXC')))
+except Exception as e: errors.append(f'bv_spent {e}')
+try:
+    import basis3m; R['basis3m'] = basis3m.build(LAST, globals().get('PXC') or {})
+except Exception as e: errors.append(f'basis3m {e}')
 try:
     import bitview as _bvm
     try: _cr, _c1 = _bvm.conc_rows(LAST)
@@ -1640,7 +1648,8 @@ except Exception as e: errors.append(f'liq_vol {e}')
 try:
     import coinalyze, cz_viz
     if coinalyze.ok():
-        for k_, f_ in (('fund_hist', cz_viz.fund_hist), ('taker', cz_viz.taker), ('oi_hist', cz_viz.oi_hist), ('ls_acct', cz_viz.ls_acct), ('oi_eth', cz_viz.oi_eth)):   # oi_eth：2026-11-12，多 2 次 Coinalyze
+        for k_, f_ in (('fund_hist', cz_viz.fund_hist), ('taker', cz_viz.taker), ('oi_hist', cz_viz.oi_hist), ('ls_acct', cz_viz.ls_acct), ('oi_eth', cz_viz.oi_eth),   # oi_eth：2026-11-12，多 2 次 Coinalyze
+                       ('svol', cz_viz.spot_vol), ('oiq', cz_viz.oi_quad)):   # 2026-12-07 參考圖第一批：現貨成交量（多 1 次 Coinalyze＋3 次 Binance）、未平倉四象限（共用日線）
             try: R[k_] = f_(LAST)
             except Exception as e: errors.append(f'{k_} {e}')
 except Exception as e: errors.append(f'cz_viz {e}')
