@@ -466,6 +466,15 @@ except Exception as e: errors.append(f'bitstamp {e}')
 # G1. CoinMetrics community（免金鑰、自 2010 年、每日）：MVRV 比值、實現價、週期衰減校正、價格新高 vs MVRV 背離、交易所供給
 try:
     cmj = get('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD,CapMVRVCur,CapMrktCurUSD,SplyCur,SplyExNtv,IssTotUSD,FlowInExNtv,FlowOutExNtv&frequency=1d&start_time=2010-07-18&page_size=10000')['data']
+    # 2026-12-08 交易所公告的內部搬移（Binance 12/06 換冷錢包，34 萬顆）：資料源還沒把新地址算進交易所，先把公告地址的餘額變化加回淨流量（exch_moves.py）。
+    #   放在最前面，下面的流量推算餘額、淨流量卡（exflow_viz）、階段證據 xs90 都跟著用修正後的流量。抓不到用快取，出錯就不修正、不擋資料
+    EXM = None
+    try:
+        import exch_moves
+        EXM = exch_moves.apply(cmj, LAST)
+        if EXM: EXM.update(sum7=exch_moves.summ(EXM, LAST, 7), sum30=exch_moves.summ(EXM, LAST, 30), sum90=exch_moves.summ(EXM, LAST, 90))
+        errors.extend('exch_moves 鏈上資料沒抓到（用快取）%s' % e_ for e_ in exch_moves.ERR)
+    except Exception as e: errors.append(f'exch_moves {e}')
     # 2026-12-04 使用者要求（「連鏈上換 Bitview」）：CoinMetrics 的已實現市值晚一天（00:05 跑的時候最新一天只有價格），鏈上十幾張卡停在前一天。
     #   還沒出的日子用 Bitview 接上：已實現市值＝前一天 CoinMetrics 值 + Bitview 當天淨已實現損益（各年齡帶獲利 − 虧損）+ 當天新發行（Bitview 供給變化 × 價格）；
     #   供給＝前一天 CoinMetrics 供給 + Bitview 供給變化；價格用 Kraken 收盤（網站的收盤）。歷史照用 CoinMetrics（門檻、回測都是用它定的）。
@@ -527,6 +536,8 @@ try:
         else: break
         if not _consec(j): break
     ex = [(d_, e) for d_, _, _, _, _, e in cm if e]
+    _excum = lambda d_: sum(v_ for dd_, v_ in (EXM or {}).get('days', []) if dd_ <= d_)
+    _exraw = lambda n_: round(((ex[-1][1] - _excum(ex[-1][0])) / (ex[-1 - n_][1] - _excum(ex[-1 - n_][0])) - 1) * 100, 2) if EXM and _e0 else None
     R['cm_radar'] = dict(date=dts[i], mvrv=round(M_[i], 4), realized_price=round(rp), prior_cycle_peak=round(prior, 4),
                          mvrv_vs_prior=round(M_[i] / prior, 4), k070_price=round(0.70 * prior * rp), k075_price=round(0.75 * prior * rp), k080_price=round(0.80 * prior * rp),
                          mvrv_365d_max=round(mx365, 4), mvrv_vs_365d_max=round(M_[i] / mx365, 4), price_ath_close=round(ath), is_ath=PR[i] >= ath,
@@ -536,6 +547,7 @@ try:
                          exchange_supply_btc=round(ex[-1][1]), exchange_supply_date=ex[-1][0], exchange_supply_share_pct=round(ex[-1][1] / cm[-1][4] * 100, 3),
                          exchange_supply_chg30_pct=round((ex[-1][1] / ex[-31][1] - 1) * 100, 2), exchange_supply_chg7_pct=round((ex[-1][1] / ex[-8][1] - 1) * 100, 2), exchange_supply_chg7_1y_pctile=round(sum((ex[j][1] / ex[j - 7][1] - 1) < (ex[-1][1] / ex[-8][1] - 1) for j in range(len(ex) - 365, len(ex))) / 365 * 100, 1), exchange_supply_chg90_pct=round((ex[-1][1] / ex[-91][1] - 1) * 100, 2),
                          exchange_supply_reported_btc=round(_exr[ex[-1][0]]) if ex[-1][0] in _exr else None, exchange_supply_flow_from=EX_ANC if _e0 else None,
+                         exchange_moves=EXM, exchange_supply_chg7_raw_pct=_exraw(7), exchange_supply_chg30_raw_pct=_exraw(30),   # raw＝沒有加回內部搬移的變化（卡片上對照用）
                          note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬；' + EX_ANC + ' 起用淨流量推算（CoinMetrics 餘額自 2026-02 起和它自己的流量對不起來）',
                          bitview_fill=CM_FILL)
 except Exception as e: errors.append(f'coinmetrics {e}')
