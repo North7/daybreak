@@ -1281,7 +1281,7 @@ Source: Coinalyze · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/oih/
 
-### Open Interest vs Price: Who Is Moving It
+### Open Interest quadrants: who is moving price
 
 Bearish: Over 30 days price is −38.8% and open interest +5.7%: positions grew into the fall, so leverage has not been flushed; this quadrant was higher 90 days later 42% of the time (any day 52%).
 

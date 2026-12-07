@@ -1281,7 +1281,7 @@ BTC 收盤 $46,386 (+7.8%)
 
 單頁：https://daybreak.aronlab.dev/charts/oih/
 
-### 未平倉量和價格：誰在推價格（Open Interest vs Price: Who Is Moving It）
+### 未平倉量四象限：誰在推價格（Open Interest quadrants: who is moving price）
 
 偏空：近 30 天價格 −38.8%、未平倉 +5.7%：跌的時候倉位反而增加，槓桿還沒洗掉；過去這一格之後 90 天 42% 較高（任一天 52%）。
 
