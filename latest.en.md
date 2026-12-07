@@ -14,7 +14,7 @@ Overall: Short-term bearish: loss-taking takes over from liquidations. Long-term
 
 BTC close $43,028 (-5.3%)
 
-137 charts. Today: 35 bullish, 53 bearish, 46 neutral, 3 reference charts without a lean.
+137 charts. Today: 35 bullish, 52 bearish, 40 neutral, 10 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -271,7 +271,7 @@ Page: https://daybreak.aronlab.dev/en/charts/vddm/
 
 ### Realized Price by Coin Age: the Cross
 
-Neutral: Coins bought 6–12 months ago cost $79.4K, 22.4% below those bought 12–18 months ago ($102.3K); the lines crossed down in Jul 2026, and price is −34% since.
+Coins bought 6–12 months ago cost $79.4K, 22.4% below those bought 12–18 months ago ($102.3K); the lines crossed down in Jul 2026, and price is −34% since.
 
 What it shows: What it is: the average cost of coins bought (last moved) 6–12 months ago and 12–18 months ago. Reading it: the newer group's cost falling below the older group's (red dots, a cross down) means new buyers paid less, which has come near past bear-market bottoms; crossing back above (green dots, a cross up) has roughly marked the start of the main bull leg. Caveats: both lines are what people paid six to eighteen months ago, so they lag price a long way and price has usually moved by the time they cross; only 4 cycles, plus a brief post-pandemic cross in 2020.
 
@@ -645,7 +645,7 @@ Page: https://daybreak.aronlab.dev/en/charts/agepl/
 
 ### Old-coin realized profit, daily
 
-Neutral: On Dec 5 coins held 2+ years realized $964M of profit, $801M of it from 5+ years, the largest day of the past year.
+On Dec 5 coins held 2+ years realized $964M of profit, $801M of it from 5+ years, the largest day of the past year.
 
 What it shows: How much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. No 30-day sum and no shares: just the dollar amount old coins sold (or moved) that day. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only.
 
@@ -705,7 +705,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rloss/
 
 ### Realized Loss ÷ 1-Year Realized Profit
 
-Neutral: Daily realized loss (7-day average) is 251.2 bp of the past year's realized profit, above the 47.9 line, the highest on record.
+Daily realized loss (7-day average) is 251.2 bp of the past year's realized profit, above the 47.9 line, the highest on record.
 
 What it shows: The 7-day average of daily realized loss divided by realized profit over the past year, in basis points per day. Using a year of profit as the base puts different eras on one scale: above the dashed line (the 95th percentile of history up to that day) the losses are as large as only past lows have seen; those days are the red dots on the price above, bigger the further above the line. Now 251.2, above the 47.9 line, the highest on record. It crossed 24 times since 2014: higher 60 days later 13 times, median +6%; higher 180 days later 16 times, median +27%, though the median drawdown along the way was −14%, and in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18% to 39% afterwards. Bitview data, not entity-adjusted. A reading, not a signal.
 
@@ -814,9 +814,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $6,052M over the last 20 sessions (through 12/4). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 19.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 12/4
+Source: CoinMarketCap · 12/4 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -994,7 +994,7 @@ Page: https://daybreak.aronlab.dev/en/charts/stab/
 
 ### Stablecoin supply vs the T-bill yield
 
-Neutral: Stablecoins are −7.2% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 78% of days.
+Stablecoins are −7.2% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 78% of days.
 
 What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −7.2% over 90 days and the yield is +45 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
 
@@ -1140,7 +1140,7 @@ Page: https://daybreak.aronlab.dev/en/charts/stk/
 
 ### Nasdaq drawdowns and how far BTC follows
 
-Neutral: The Nasdaq's deepest fall this year is 18.1%, deeper than the 54-year median (14.9%); a 10% drop for BTC within four months is common anyway (60% from any day), rising to 86% when the Nasdaq fell 10% or more over the same stretch.
+The Nasdaq's deepest fall this year is 18.1%, deeper than the 54-year median (14.9%); a 10% drop for BTC within four months is common anyway (60% from any day), rising to 86% when the Nasdaq fell 10% or more over the same stretch.
 
 What it shows: Two views: how far the Nasdaq fell from each year's high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.
 
@@ -1150,7 +1150,7 @@ Page: https://daybreak.aronlab.dev/en/charts/ndd/
 
 ### BTC vs the Nasdaq 100: rising less, falling more
 
-Bearish: Over the last 60 US sessions BTC kept 35% of the Nasdaq 100's up days and took 137% of its down days: rising less and falling more, since Nov 18.
+Over the last 60 US sessions BTC kept 35% of the Nasdaq 100's up days and took 137% of its down days: rising less and falling more, since Nov 18.
 
 What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 34.8% on up days, 137.4% on down days (stock data to 2026-12-04). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 43% ended lower 60 days later, median +6.2%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
 
@@ -1299,7 +1299,7 @@ Page: https://daybreak.aronlab.dev/en/charts/vol/
 
 ### After DVOL spikes
 
-Neutral: DVOL is 102.4, with another spike on Dec 4 (high 139), outcome pending; of 7 past fall-driven volatility spikes, 4 bottomed within 90 days and 3 fell 29%–41% further.
+DVOL is 102.4, with another spike on Dec 4 (high 139), outcome pending; of 7 past fall-driven volatility spikes, 4 bottomed within 90 days and 3 fell 29%–41% further.
 
 What it shows: What it is: every daily DVOL close since data began in March 2021, with BTC price on top. A spike means DVOL hit 90 or more intraday while BTC sat 20% or more below its highest close of the past 30 days: fear from a fall. Hits within 30 days count as one. How to read it: circles mark the first day of each spike; green means BTC fell less than 5% further within 90 days (4 times, the low 7–32 days later), red means it fell 29%–41% further (3 times). Caveats: only 7 cases, split about evenly, so this does not call a bottom; DVOL measures how big moves may be, not their direction.
 
