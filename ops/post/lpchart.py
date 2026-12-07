@@ -42,7 +42,7 @@ GLOSS = {
     r'未平倉': ('Open Interest', 'OI'),
     r'長期持有者': ('LTH', 'Long-Term Holder'),
     r'短期持有者': ('STH', 'Short-Term Holder'),
-    r'強平|爆倉': ('Liquidation',),
+    r'強平|爆倉|清算': ('Liquidation',),
     r'資金費率': ('Funding',),
     r'淨已實現損益': ('Net Realized',),
     r'(?<!淨)已實現虧損': ('Realized Loss',),
@@ -60,6 +60,9 @@ GLOSS = {
     r'多空比': ('Long/Short',),
     r'恐懼貪婪': ('Fear', 'Greed'),
     r'雜湊率': ('Hashrate',),
+    r'公鑰已公開|量子曝險': ('Exposed', 'Quantum'),                 # 網站 qexp（12/07）
+    r'虧損中的轉移量|虧本花出': ('in Loss',),                         # 網站 spl（12/07）
+    r'現貨成交量': ('Spot Volume',),                                  # 網站 svol（12/07）
     r'市值實現值比|MVRV': ('MVRV',),
 }
 
