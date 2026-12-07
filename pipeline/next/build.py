@@ -103,6 +103,27 @@ import lean_str   # 2026-12-02 偏向的強度（略偏／明顯／強烈）：�
 print('lean strength', lean_str.apply(SITE['chapters'], L))
 import horizon   # 2026-12-06 每張圖的看法管多久（短線／中線／長線），看法膠囊、找圖、段落統計用
 print('horizon', horizon.apply(SITE['chapters']))
+def _exm_note():
+    """2026-12-08 交易所公告的內部搬移（pipeline/exch_moves.py）：資料被修過的卡，在「這是什麼」最後加一句說明這筆已經拿掉；
+    搬移後 155 天（Bitview 自己把這批幣算回長期持有者）之後不再寫。量子曝險那張是真的變化、沒有拿掉，只說明原因。"""
+    e = L['onchain'].get('exchange') or {}; b = e.get('exchange_moves_bv'); m = e.get('exchange_moves') or {}
+    if not b or L['meta']['bar_date'] >= b['back']: return 0
+    wz = '、'.join(q['zh'] for q in m.get('sets') or []) or '交易所公告換冷錢包'; we = ', '.join(q['en'] for q in m.get('sets') or []) or 'an announced exchange cold-wallet migration'
+    qz = ('%.1f' % (b['btc'] / 1e4)).rstrip('0').rstrip('.') + ' 萬顆'; qe = ('%.1f' % (b['btc'] / 1e3)).rstrip('0').rstrip('.') + 'K BTC'
+    fz = ' 資料說明：%s，把 %s舊幣搬到新地址。這只是換地址、不是買賣，已經從這張圖的資料裡拿掉。' % (wz, qz)
+    fe = ' Data note: %s moved %s of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart\'s data.' % (we, qe)
+    xz = ' 資料說明：最近少掉的幣主要來自 %s（%s）：舊地址重複使用過、公鑰已經公開，新地址還沒公開。這是曝險真的變少，沒有從資料裡拿掉。' % (wz, qz)
+    xe = ' Data note: most of the recent drop comes from %s (%s): the old addresses had been reused, so their public keys were exposed, and the new ones are not yet. Exposure really fell, so it is left in the data.' % (we, qe)
+    FIX = {'lthnet', 'lsrchg', 'sthd', 'levels', 'sthgap', 'hnupl', 'profit', 'agepl', 'oldpl', 'lthrl', 'lthpk', 'lthvs', 'rloss', 'rlossr', 'vddm', 'capflow', 'urpd', 'urpdchg', 'cohort', 'conc'}; n = 0
+    for ch in SITE['chapters']:
+        for g in ch.get('groups') or []:
+            for c in g.get('charts') or []:
+                if c.get('k') in FIX or c.get('k') == 'qexp':
+                    z, e_ = (xz, xe) if c['k'] == 'qexp' else (fz, fe)
+                    c['dz'] = ((c.get('dz') or '') + z).strip(); c['de'] = ((c.get('de') or '') + e_).strip(); n += 1
+    return n
+try: print('exch moves note', _exm_note())
+except Exception as e: print('exch moves note failed:', e)
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}

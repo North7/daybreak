@@ -282,9 +282,16 @@ except Exception as e: errors.append(f'samesource {e}')
 #   並新增短期持有者成本帶與 6–12／12–18 個月成本線（見 bitview.py、G4f）。兩條線一律同一家（_CSRC）；Bitview 失敗且快取超過 4 天時退回 bitcoin-data。
 #   每天拿 CheckOnChain 的真實市場均價驗算，差超過 0.5% 記進 errors
 BV, _ST, _TM, _CSRC, _BVCHK = None, None, None, 'bitcoin-data', None
+EXB = None   # exch_moves.fix_bv 的摘要（修了哪幾筆搬移）
 try:
     import bitview
     _bvr, _bvst = bitview.get(); BV = bitview.cols(_bvr)
+    # 2026-12-08 交易所公告的內部搬移（Binance 12/06 換冷錢包）：Bitview 逐筆 UTXO、不認實體，會把它記成長期持有者賣出、短期持有者買進，
+    #   還記一筆已實現損益。在這裡一次修掉（exch_moves.fix_bv），後面用 BV 的長短期供給、成本、NUPL、各幣齡已實現損益、銷毀幣天數都跟著用修正後的。出錯就不修、不擋資料
+    try:
+        import exch_moves
+        exch_moves.refresh(); EXB = exch_moves.fix_bv(BV, LAST)
+    except Exception as e: errors.append(f'exch_moves fix_bv {e}')
     if _bvst != 'live': errors.append(f'bitview 用快取：{_bvst}')
     if BV['sth'] and BV['tmm']: _ST, _TM, _CSRC = BV['sth'], BV['tmm'], 'Bitview'
     try:
@@ -547,7 +554,7 @@ try:
                          exchange_supply_btc=round(ex[-1][1]), exchange_supply_date=ex[-1][0], exchange_supply_share_pct=round(ex[-1][1] / cm[-1][4] * 100, 3),
                          exchange_supply_chg30_pct=round((ex[-1][1] / ex[-31][1] - 1) * 100, 2), exchange_supply_chg7_pct=round((ex[-1][1] / ex[-8][1] - 1) * 100, 2), exchange_supply_chg7_1y_pctile=round(sum((ex[j][1] / ex[j - 7][1] - 1) < (ex[-1][1] / ex[-8][1] - 1) for j in range(len(ex) - 365, len(ex))) / 365 * 100, 1), exchange_supply_chg90_pct=round((ex[-1][1] / ex[-91][1] - 1) * 100, 2),
                          exchange_supply_reported_btc=round(_exr[ex[-1][0]]) if ex[-1][0] in _exr else None, exchange_supply_flow_from=EX_ANC if _e0 else None,
-                         exchange_moves=EXM, exchange_supply_chg7_raw_pct=_exraw(7), exchange_supply_chg30_raw_pct=_exraw(30),   # raw＝沒有加回內部搬移的變化（卡片上對照用）
+                         exchange_moves=EXM, exchange_moves_bv=EXB, exchange_supply_chg7_raw_pct=_exraw(7), exchange_supply_chg30_raw_pct=_exraw(30),   # raw＝沒有加回內部搬移的變化（卡片上對照用）
                          note='CoinMetrics community；MVRV 口徑與 bitcoin-data 的 MVRV Z 不同，不相減、不混用。交易所供給為 CoinMetrics 自有地址歸屬；' + EX_ANC + ' 起用淨流量推算（CoinMetrics 餘額自 2026-02 起和它自己的流量對不起來）',
                          bitview_fill=CM_FILL)
 except Exception as e: errors.append(f'coinmetrics {e}')
@@ -873,7 +880,11 @@ try:
         note=(_CSRC + ' 自身兩條序列同日比較；') + ('2026-11-04 起由 bitcoin-data 改用 Bitview（bitcoin-data 版的交叉日是 2023-11-23 上穿、2026-04-26 下穿）' if _CSRC == 'Bitview' else '已知 2023-11-23 上穿、2026-04-27 下穿可驗算'))
 except Exception as e: errors.append(f'flow true-market-mean: {e}'); R['murphy_flow']['sth_vs_tmm'] = None
 try:
-    js = bd('urpd'); MFS['urpd_raw'] = js   # 2026-10-27：原始 63 格留給 G4e 存檔
+    js = bd('urpd')
+    try:
+        if EXB and BV: exch_moves.fix_urpd(js, BV['px'])   # 2026-12-08 內部搬移的幣放回原本成本那一格（見 B0 的 fix_bv）
+    except Exception as e: errors.append(f'exch_moves fix_urpd {e}')
+    MFS['urpd_raw'] = js   # 2026-10-27：原始 63 格留給 G4e 存檔
     try: json.dump(js, open('raw_urpd.json', 'w'))
     except Exception: pass
     B = sorted((float(r['priceLower']), float(r['priceUpper']), float(r['btcSupply']), float(r.get('pctSupply') or 0)) for r in js); ud = js[-1].get('theDate'); MFS['urpd'] = B; MFS['urpd_date'] = ud
@@ -979,6 +990,9 @@ try:
     except Exception as e:
         if not BVX: raise
         _cr, _c1 = None, None; errors.append(f'conc urpd {e}')
+    try:
+        if EXB and BV and _cr: _cr, _c1 = exch_moves.fix_conc(_cr, _c1, BV['px'], {d_: BV['sths'][d_] + BV['lths'][d_] for d_ in BV['sths'] if d_ in BV['lths']})   # 2026-12-08 內部搬移的幣不算「現價附近的籌碼」
+    except Exception as e: errors.append(f'exch_moves fix_conc {e}')
     if _c1 and _c1['date'] == LAST:
         _old = (R.get('murphy_flow') or {}).get('conc5') or {}
         R.setdefault('murphy_flow', {})['conc5'] = dict(urpd_date=LAST, price=round(_c1['close']), lo=round(_c1['close'] * 0.95), hi=round(_c1['close'] * 1.05), btc=_c1['btc5'], supply=_c1['supply'],
@@ -1079,11 +1093,12 @@ try:
     try: _hw = bd('hodl-waves-supply')
     except Exception as e: _hw = []; errors.append(f'cohort hodl-waves-supply: {e}')
     _px = {x[0]: (x[1], x[1]) for x in cm}; _px.update({b_['d']: (b_['l'], b_['h']) for b_ in bars})
+    _exurpd = (lambda d_, *a_: exch_moves.fix_cohort(bitview.urpd_rows(d_, *a_), BV['px'])) if EXB and BV else bitview.urpd_rows   # 2026-12-08 內部搬移的幣放回「長期、原本成本那一格」
     _cohn = _coh   # 2026-11-16（使用者同意；Bitview 官方問為什麼現在和 30 天前用不同來源）：「現在」也改用 Bitview，和「30 天前」同一個來源、同一種分格；抓不到才退回 CheckOnChain（B4）
     if BV:
-        try: _cohn = dict(bitview.urpd_rows(LAST), src='bitview')
+        try: _cohn = dict(_exurpd(LAST), src='bitview')
         except Exception as e: errors.append(f'bitview urpd-cohort {e}（「現在」退回 CheckOnChain）')
-    R['cohort'] = cohort_urpd.daily(MFS.get('urpd_raw'), _hw, _px, c, SER.get('sth-realized-price'), _cohn, bitview.urpd_rows if BV else None)   # 2026-11-04：30 天前也用 Bitview 實際分布
+    R['cohort'] = cohort_urpd.daily(MFS.get('urpd_raw'), _hw, _px, c, SER.get('sth-realized-price'), _cohn, _exurpd if BV else None)   # 2026-11-04：30 天前也用 Bitview 實際分布
 except Exception as e: errors.append(f'cohort {e}'); R['cohort'] = None
 
 # G4h. 2026-11-06 使用者要求（指標擴充，見 oc_extra.py、opt_flow.py；Bitview／Deribit／OKX 免費，不佔 bitcoin-data 額度）：
