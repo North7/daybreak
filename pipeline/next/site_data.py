@@ -309,6 +309,7 @@ def build(L, N, E, dn):
     SLG = sell_data.build(L, N, E, dn, X)
     LVG = lev_data.build(L, N, E, dn, X)
     BYG = buy_data.build(L, N, E, dn, X)
+    import views5; views5.apply(L, dn, X)   # 2026-12-07 參考圖調查的視圖（cvdd agecost floors lqv tk）
     def hrows(c):   # 一張圖的主要數列（大數字那一條）
         if not c: return [], None
         s_ = dict(c)

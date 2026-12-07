@@ -125,7 +125,7 @@ if not out['onchain']['pcost']:
 # 2026-12-07 參考圖第一批：今天沒抓到就沿用上一份的（最多晚 4 天，圖上的日期照實寫）
 try: _ol = json.load(open(P('data', 'latest.json')))
 except Exception: _ol = {}
-for _sec, _k in (('onchain', 'qexp'), ('onchain', 'spl'), ('deriv', 'svol'), ('deriv', 'oiq'), ('deriv', 'basis3m')):
+for _sec, _k in (('onchain', 'qexp'), ('onchain', 'spl'), ('deriv', 'svol'), ('deriv', 'oiq'), ('deriv', 'basis3m'), ('onchain', 'bvv')):
     out[_sec][_k] = td.get(_k)
     _o = (_ol.get(_sec) or {}).get(_k)
     if not out[_sec][_k] and _o and (dt.date.fromisoformat(td['bar_date']) - dt.date.fromisoformat(_o['date'])).days <= 4: out[_sec][_k] = dict(_o, stale=True)

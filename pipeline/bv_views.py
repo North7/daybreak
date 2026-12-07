@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+"""2026-12-07 參考圖調查「便宜的視圖」（使用者：「可以加到現有卡上的視圖 也一起做」），三個 Bitview 讀數，各自加在現有卡上：
+1 delta：Delta Price（已實現價格 − 平均價格，Willy Woo／David Puell 的長期地板模型），加在 cvdd 卡「對照 Delta Price」。
+2 c13：1–3 個月前買進的幣的平均成本（1–2、2–3 個月兩段已實現市值合計 ÷ 供給合計），加在 sthgap 卡。
+3 awl：常動的幣（Bitview awake 加權）在虧損的比例，就是損失地板（floors）背後的讀數，加在 floors 卡。
+都是地址層級的 Bitview 公開序列；只作讀值。"""
+import datetime as dt
+import bv_more
+
+NAMES = ['price_close', 'delta_price', 'age_1m_to_2m_realized_cap', 'age_2m_to_3m_realized_cap', 'age_1m_to_2m_supply', 'age_2m_to_3m_supply', 'awake_supply_in_loss_share']
+E0 = dt.date(2009, 1, 1); EP = dt.date(1970, 1, 1); START = bv_more.START
+LOWS = ['2011-11-18', '2015-01-14', '2018-12-15', '2020-03-12', '2022-11-21']   # 各輪週期低點（收盤）
+
+
+def build(last, S=None, pxc=None):
+    S = S or bv_more.fetch(NAMES); N = (dt.date.fromisoformat(last) - E0).days - START + 1
+    if min(len(v) for v in S.values()) < N: raise RuntimeError(f'Bitview 還沒有 {last} 的資料')
+    day = lambda i: (E0 + dt.timedelta(days=START + i)).isoformat(); dnum = lambda i: (E0 - EP).days + START + i; ix = lambda d: (dt.date.fromisoformat(d) - E0).days - START
+    px = [(pxc or {}).get(day(i), v) for i, v in enumerate(S['price_close'][:N])]
+    near = lambda d, k=10: [i for i in range(max(0, ix(d) - k), min(N, ix(d) + k + 1))]
+
+    # ── 1 Delta Price ──
+    de = S['delta_price']
+    if not de[N - 1]: raise RuntimeError('Bitview delta_price 最新一天缺值')
+    a14 = ix('2014-01-01')
+    lows = []
+    for d in LOWS[1:]:
+        i = ix(d)
+        if de[i]: lows.append(dict(d=d, px=round(px[i]), v=round(de[i]), r=round(px[i] / de[i], 2), mn=round(min(px[j] / de[j] for j in near(d, 30) if de[j]), 2)))
+    delta = dict(v=round(de[N - 1]), r=round(px[N - 1] / de[N - 1], 2), v30=round(de[N - 31]), v365=round(de[N - 366]), lows=lows,
+                 rows=[[dnum(i), round(de[i])] for i in range(a14, N) if de[i]])
+
+    # ── 2 1–3 個月的成本 ──
+    rc = lambda i: (S['age_1m_to_2m_realized_cap'][i] or 0) + (S['age_2m_to_3m_realized_cap'][i] or 0)
+    sp = lambda i: (S['age_1m_to_2m_supply'][i] or 0) + (S['age_2m_to_3m_supply'][i] or 0)
+    c = {i: rc(i) / sp(i) for i in range(ix('2012-01-01'), N) if sp(i) > 0 and rc(i) > 0}
+    if N - 1 not in c: raise RuntimeError('Bitview 1–3 個月成本最新一天缺值')
+    run = 0
+    for i in range(N - 1, 0, -1):
+        if i not in c or (px[i] >= c[i]) != (px[N - 1] >= c[N - 1]): break
+        run += 1
+    c13 = dict(v=round(c[N - 1]), gap=round((px[N - 1] / c[N - 1] - 1) * 100, 1), above=px[N - 1] >= c[N - 1], run=run, v30=round(c[N - 31]) if N - 31 in c else None,
+               rows=[[dnum(i), round(v)] for i, v in sorted(c.items())])
+
+    # ── 3 常動的幣在虧損的比例 ──
+    aw = S['awake_supply_in_loss_share']
+    if aw[N - 1] is None: raise RuntimeError('Bitview awake_supply_in_loss_share 最新一天缺值')
+    a12 = ix('2012-01-01'); K = [i for i in range(a12, N) if aw[i] is not None]
+    lw = [dict(d=d, v=round(max(aw[j] for j in near(d) if aw[j] is not None), 1)) for d in LOWS[1:]]
+    cur = aw[N - 1]; mx30 = max(aw[i] for i in range(N - 30, N) if aw[i] is not None)
+    awl = dict(v=round(cur, 1), hi30=round(mx30, 1), v30=round(aw[N - 31], 1), pct=round(sum(1 for i in K if aw[i] < cur) / len(K) * 100, 1),
+               hi=dict(d=day(max(K, key=lambda i: aw[i])), v=round(max(aw[i] for i in K), 1)), lows=lw,
+               rows=[[dnum(i), round(px[i]), round(aw[i], 1)] for i in sorted(set(range(N - 1, a12 - 1, -3)) | set(range(N - 120, N))) if aw[i] is not None and px[i]])
+    return dict(date=day(N - 1), delta=delta, c13=c13, awl=awl, src='Bitview', link='https://bitview.space',
+                note='Delta Price＝已實現價格 − 平均價格；1–3 個月成本＝1–2、2–3 個月已實現市值合計 ÷ 供給合計；常動的幣虧損比例＝Bitview awake 加權；只作讀值')
