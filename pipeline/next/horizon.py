@@ -18,7 +18,7 @@ for _h, _ks in (
           'stkc ndd staby rlossr volspk oldpl '
           'qexp spl svol basis3m oiq'),   # 2026-12-07 拆出來的卡（layout.py）
     ('l', 'dawn dawnc avgd avgdc hnupl rup aviv rrisk pl p6 p6v p20 radar radarv pi tm tmh lthloss npl365 psx cvdd vddm mvrvh '
-          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd'),
+          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd capeff'),   # capeff 2026-12-08 補（每輪資金效率：比的是整輪）
 ):
     for _k in _ks.split(): HR[_k] = _h
 
