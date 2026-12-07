@@ -458,7 +458,7 @@ Page: https://daybreak.aronlab.dev/en/charts/urpdchg/
 
 ### Long- vs short-term holder supply
 
-Bearish: Short-term holders hold 4.25M BTC at an average cost of $65,870; the close is 29.6% below.
+Bearish: Short-term holders hold 4.25M BTC at an average cost of $65,968; the close is 29.7% below.
 
 What it shows: The same distribution split by holding time, back to back: short-term holders on the left, long-term on the right. Short-term holder coins above price are underwater sellers; below price they form the first support. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -498,11 +498,11 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$15M: −$6M above price and −$9M below.
+Neutral: Total gamma within 45 days is −$14M: −$5M above price and −$9M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-07 23:40 UTC
+Source: Deribit · 12-07 23:53 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -518,11 +518,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $626M of bids and $470M of asks, a ratio of 1.33: thicker support below.
+Bullish: Within ±15%: $595M of bids and $452M of asks, a ratio of 1.32: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-07 23:42 UTC
+Source: 13 exchanges · ±15% · snapshot 12-07 23:55 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -667,7 +667,7 @@ Page: https://daybreak.aronlab.dev/en/charts/agepl/
 
 ### Old-coin realized profit, daily
 
-Neutral: On Dec 6 coins held 2+ years realized $631M of profit, $573M of it from 5+ years.
+Neutral: On Dec 6 coins held 2+ years realized $620M of profit, $562M of it from 5+ years.
 
 What it shows: How much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. No 30-day sum and no shares: just the dollar amount old coins sold (or moved) that day. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -727,7 +727,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rpl/
 
 ### Realized Loss (daily)
 
-Bullish: Daily realized loss is $1.43B (15.3 basis points of market cap), $27.13B over 7 days.
+Bullish: Daily realized loss is $1.42B (15.2 basis points of market cap), $27.12B over 7 days.
 
 What it shows: The dollar amount sold at a loss each day. Lines link price lows and loss peaks: a lower price with smaller losses is a divergence. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -737,9 +737,9 @@ Page: https://daybreak.aronlab.dev/en/charts/rloss/
 
 ### Realized Loss ÷ 1-Year Realized Profit
 
-Neutral: Daily realized loss (7-day average) is 260.9 bp of the past year's realized profit, above the 48.0 line, the highest on record.
+Neutral: Daily realized loss (7-day average) is 260.8 bp of the past year's realized profit, above the 48.0 line, the highest on record.
 
-What it shows: The 7-day average of daily realized loss divided by realized profit over the past year, in basis points per day. Using a year of profit as the base puts different eras on one scale: above the dashed line (the 95th percentile of history up to that day) the losses are as large as only past lows have seen; those days are the red dots on the price above, bigger the further above the line. Now 260.9, above the 48.0 line, the highest on record. It crossed 24 times since 2014: higher 60 days later 13 times, median +6%; higher 180 days later 16 times, median +27%, though the median drawdown along the way was −14%, and in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18% to 39% afterwards. Bitview data, not entity-adjusted. A reading, not a signal. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
+What it shows: The 7-day average of daily realized loss divided by realized profit over the past year, in basis points per day. Using a year of profit as the base puts different eras on one scale: above the dashed line (the 95th percentile of history up to that day) the losses are as large as only past lows have seen; those days are the red dots on the price above, bigger the further above the line. Now 260.8, above the 48.0 line, the highest on record. It crossed 24 times since 2014: higher 60 days later 13 times, median +6%; higher 180 days later 16 times, median +27%, though the median drawdown along the way was −14%, and in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18% to 39% afterwards. Bitview data, not entity-adjusted. A reading, not a signal. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
 Source: Bitview · 12/6
 
@@ -1210,7 +1210,7 @@ Page: https://daybreak.aronlab.dev/en/charts/netliq/
 
 ### Business cycle (PMI) vs BTC
 
-Neutral: Business confidence does not lead BTC: BTC turned first in 5 of 6 turns, and this cycle BTC fell while confidence rose.
+Neutral: Business confidence does not lead BTC: BTC turned first in 6 of 7 turns, and this cycle BTC fell while confidence rose.
 
 What it shows: A common claim is that the four-year cycle rides the PMI business cycle. The first view lines up turns in US business confidence (in step with the ISM manufacturing PMI) against BTC cycle tops and bottoms; the second checks whether the two moved together in each cycle.
 
@@ -1228,7 +1228,7 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
-Bearish: The market prices a hike at 98%
+Bearish: The market prices a hike at 99%
 
 What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
@@ -1263,9 +1263,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −2.2% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −3.9% to 3.0% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −2.2–3.1%, which is very low: little demand to be long; perpetual funding is −1.8% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.9–3.0%, which is very low: little demand to be long; perpetual funding is −1.5% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1381,9 +1381,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $38K and $57.5K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $37.9K and $57.6K, with a 58% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $38K to $57.5K; at the 2027/09/24 expiry the median is $46.7K, with a 57% chance of settling below the realized price $51.8K and 23% of settling above the STH cost $66.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $37.9K to $57.6K; at the 2027/09/24 expiry the median is $46.6K, with a 58% chance of settling below the realized price $51.8K and 23% of settling above the STH cost $66.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
