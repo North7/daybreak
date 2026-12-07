@@ -49,8 +49,8 @@ def apply(L, dn, X):
     cc, c = bv.get('c13'), X.get('agecost')
     if cc and c and c.get('modes') and cc.get('rows'):
         cm = {r[0]: r[1] for r in cc['rows']}; m0 = c['modes'][0]; rows = [list(r[:2]) + [cm.get(r[0])] for r in m0['rows']]
-        i = next((j + 1 for j, m in enumerate(c['modes']) if m.get('mz') == '3–6 個月'), len(c['modes']))
-        c['modes'].insert(i, dict(mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='Cost of buyers from 1–3 months ago', hero=1, one=1, f='usd0', rows=[r for r in rows if r[2]],
+        c['modes'].append(dict(   # 放最後：前面的視圖編號（舊網址、運營截圖的 m）不動
+mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='Cost of buyers from 1–3 months ago', hero=1, one=1, f='usd0', rows=[r for r in rows if r[2]],
           ser=[ser(1, zh='BTC 價格', en='BTC price', col='ink', w=1.3, op=.7), ser(2, zh='持有 1–3 個月的成本', en='Cost of coins held 1–3 months', col='ac', w=2)],
           say=own([('1–3 個月的成本', 'Cost, 1–3 months', U(cc['v']), U(cc['v']), 'neu',
                     '1–3 個月前買的人平均成本 %s，價格%s %s，已經 %d 天%s。反彈到這條線附近，這批人會想解套。' % (U(cc['v']), '高出' if cc['above'] else '低了', P1(abs(cc['gap'])), cc['run'], '在上面' if cc['above'] else '在下面'),
