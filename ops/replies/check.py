@@ -47,7 +47,7 @@ ROBOT = re.compile(r'^(補一個|補一組|補兩個|Daily data|Our .{0,40}estim
 # 2026-11-09 使用者改稿：同意對方不用說出來、不幫對方核對數字（n60「我很同意」、n45「這句我同意」「跟你寫的 73,150 對得上」、n47「我是佩服的」都被刪）
 # 2026-11-11 使用者看推薦圖表「歷史只說 11 月漲多跌少，說不了這個月」：「這句話什麼意思，看不懂」。省掉受詞的「說不了／說不準這個月」改成講清楚說不出什麼（「說不出今年這個 11 月最後會怎麼收」）。
 # 2026-11-11 使用者看賣壓滿格長文「（跟 Glassnode 的 BRS）算法不一樣，抓的是同一件事」：「不能這樣說，因為我們完全不知道 BRS 的算法」。別人的指標沒公開算法，只能比結果（節奏、時間點），不寫一樣或不一樣。
-AI_WORDS = re.compile(r'(算法|演算法|公式|算的方式)(不一樣|不同|一樣|相同)|(different|same) (math|formula|algorithm|methodology)|那條[^，。\n]{0,2}(重|輕|強|弱)得很|最低的 ?\d+ ?%|說不了(這|今|本)|潑.{0,2}冷水|這(兩|幾)個字就|打個?問號|味道就?不太?一樣|的燃料|蠻有意思|很有意思|先緩一下|我倒擔心|我很好奇|我很同意|這句我同意|這點我同意|我是佩服|跟你寫的[^，。\n]{0,12}對得上|看錯|照舊走|照舊在走|could be wrong|I\'m wrong|I was wrong|找不到誰|找不到有誰|看了一圈|我找不到|我沒找到|nobody I can find|I can\'t find any|我這邊|我们这边|我們這邊|我算(的|在|出來|到)|算出來是|新手|老手|新買家|老買家|短線的人|值得注意的是|值得一提|整體而言|總的來說|總而言之|綜上|我的(看法|判斷|結論)是|所以我的判斷|什麼情況會讓我改看法|會讓我改看法|我會說(是|它)|(不會|會)叫它|再說它|(得|要)先看到|我會把[^，。\n]{1,20}看成|先講清楚|什麼情況代表我看錯|最後提醒一下|說白了|說穿了|先說結論|結論先講|首先[，,].{0,40}其次|不僅僅?是|而且老實說|說到底|這就是全部|'
+AI_WORDS = re.compile(r'(算法|演算法|公式|算的方式)(不一樣|不同|一樣|相同)|(different|same) (math|formula|algorithm|methodology)|那條[^，。\n]{0,2}(重|輕|強|弱)得很|(?:最低|最高|最貴|最便宜)的 ?\d+ ?%|說不了(這|今|本)|潑.{0,2}冷水|這(兩|幾)個字就|打個?問號|味道就?不太?一樣|的燃料|蠻有意思|很有意思|先緩一下|我倒擔心|我很好奇|我很同意|這句我同意|這點我同意|我是佩服|跟你寫的[^，。\n]{0,12}對得上|看錯|照舊走|照舊在走|could be wrong|I\'m wrong|I was wrong|找不到誰|找不到有誰|看了一圈|我找不到|我沒找到|nobody I can find|I can\'t find any|我這邊|我们这边|我們這邊|我算(的|在|出來|到)|算出來是|新手|老手|新買家|老買家|短線的人|值得注意的是|值得一提|整體而言|總的來說|總而言之|綜上|我的(看法|判斷|結論)是|所以我的判斷|什麼情況會讓我改看法|會讓我改看法|我會說(是|它)|(不會|會)叫它|再說它|(得|要)先看到|我會把[^，。\n]{1,20}看成|先講清楚|什麼情況代表我看錯|最後提醒一下|說白了|說穿了|先說結論|結論先講|首先[，,].{0,40}其次|不僅僅?是|而且老實說|說到底|這就是全部|'
                       r'\b(delve|crucial|pivotal|underscores?|testament|tapestry|showcases?|Additionally|Moreover|Furthermore|'
                       r"on (my|our) end|on my side|by my (math|count|numbers|estimate)|my estimate (puts|is|has)|Here's the thing|That's the whole story|Fun (fact|detail)|No fluff|Let that sink in|"
                       # 2026-11-09 第二輪（voice.md「去 AI 味第二輪」）：泛指來源、過度禮貌、固定收尾、淺層分析尾句、書面填充詞、英文套話
@@ -228,7 +228,7 @@ def check():
         if not t and not (it.get('mode') == 'quote' and it.get('quote')): err.append(f'{tag} 沒有回覆內容')   # 只引用不回覆的可以留空（2026-11-06）
         if t and it.get('lang') == 'zh' and not it.get('posted') and REPLY_ONLY.search(t): err.append(f'{tag} 回覆 AI 腔（「說明」）：回覆直接把意思講出來，「說明」是長文的動作（voice.md 第四輪，2026-11-11）')
         rlim = 25000 if it.get('long') and not it.get('quote') else 420 if (it.get('followers') or 0) >= 30000 else 280   # 2026-11-15 使用者要長篇回覆（Premium）：回覆也可以 "long": true，X 先露前 280 字左右，重點放前面；2026-11-30 使用者：「大帳號的回覆字數限制可以再提高一點」，3 萬粉以上 280 → 420（約 210 個中文字），重點還是放前 280
-        if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not ('打分數' in e and R.get('date', '') < PRAISE_FROM)]   # 2026-11-30（Gemini 審稿抓到）：原本用 it.get('posted') 想跳過「已發出」的，但回覆的 posted 存的是對方發文時間、每則都有，AI 腔／英文常用名／百分數三條其實從沒對回覆生效過；replies.json 每天換新，直接全擋   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
+        if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not ('打分數' in e and R.get('date', '') < PRAISE_FROM) and not (R.get('date', '') < GEMINI_1208 and re.search(r'改作業|「(?:最高|最貴|最便宜)的', e))]   # 2026-11-30（Gemini 審稿抓到）：原本用 it.get('posted') 想跳過「已發出」的，但回覆的 posted 存的是對方發文時間、每則都有，AI 腔／英文常用名／百分數三條其實從沒對回覆生效過；replies.json 每天換新，直接全擋   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
         if t and not it.get('long') and ONE_LINE.search(t): err.append(f'{tag} 回覆一行裡有兩句（「{ONE_LINE.search(t).group(0)}」）：每句話換一行，見 voice.md 2026-11-08')
         if HASH.search(t): err.append(f'{tag} 回覆不加 hashtag（引用文和快訊才加）')
         q = it.get('quote')
@@ -321,6 +321,7 @@ ECHO = re.compile(r'我這邊(也|的數據也|看到的也|算的也)?|跟你(�
 
 
 # 2026-11-20 使用者（貼 11/19 165 則角度分析）：AI 味在「同意＋補充」，第一句先幫原文打分數（這個觀察很準、拆出來很有用、這個說法我同意、好問題、只同意一半）。直接講自己的看法，見 voice.md「回覆角度的 AI 指紋」
+GEMINI_1208 = '2026-12-08'   # 這天以前的 replies.json 已發出，不擋 TEACH 和「最高的 N%」
 PRAISE_FROM = '2026-11-20'   # 這天以前的 replies.json（多半已發出）不擋 PRAISE
 PRAISE = re.compile(r'^(好問題|只同意一半|同意)|(觀察|說法|拆法|對照|比喻|設計|問題|角度|分法|比較|整理|提醒|快照|習慣)[^，,\n]{0,4}?(做得|寫得|抓得)?(很|真|挺|蠻|超)?(準|好|妙|有用|貼切|實在|誠實|到位|完整|清楚)|(說法|觀點|看法|結論|這句)[^，,\n]{0,3}我(很|也)?(同意|認同|喜歡)|我(很|也)?(同意|認同)(你|他)?(的|這|說)|我(很)?喜歡(這|你)|'
                     r'^(great|good|fair|solid|nice) (point|question|call|take|catch)|\b(love|like) (this|the|your) (framing|take|breakdown|point)', re.I)
@@ -340,6 +341,8 @@ EN_NAMES = {'比特幣': 'BTC', '比特币': 'BTC', '以太坊': 'ETH', '以太�
 EN_NAME = re.compile(r'(?<!#)(' + '|'.join(EN_NAMES) + ')')
 
 
+# 2026-12-08 Gemini 審 12/07 整天（voice.md 同日）：結尾像老師改作業、切開對方句子打分數、對大帳號帶嘲諷
+TEACH = re.compile(r'最好(?:標|寫|加|補|附|註明|說|講|查)[^，。\n]{0,8}(?:一下|出處|清楚)|(?:這|那)(?:半句|句話?|點|段)[^。\n]{0,12}站(?:不|得)住|還是第一次看到')
 REPLY_ONLY = re.compile(r'說明')   # 回覆才擋（長文 Murphy 式可以用，一篇最多兩處），voice.md 第四輪 2026-11-11
 
 
@@ -355,6 +358,7 @@ def text_errors(tag, t, lang, lim=280):
     if lang == 'zh' and EN_NAME.search(t):
         w = sorted(set(EN_NAME.findall(t))); err.append(f'{tag} 有英文常用名的詞要用英文：' + '、'.join(f'{x}→{EN_NAMES[x]}' for x in w) + '（voice.md 用詞，2026-11-09）')
     if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
+    if TEACH.search(t): err.append(f'{tag} 「{TEACH.search(t).group(0)}」：像在改作業或給對方打分數，講完自己的讀數就停，不教對方怎麼寫、不評他哪句站不站得住（2026-12-08 Gemini 審 12/07）')
     if FINDING_ID.search(t): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t).group(0)}」：改成「11/16 第一則發現」／"finding 1 of Nov 16"，或直接寫結論（網站 #235，2026-11-19）')
     if lang == 'zh' and CHENG.search(t): err.append(f'{tag} 「{CHENG.search(t).group(0)}」改成百分數（2026-11-17 使用者：幾成都換成百分數）')
     if BRAND.search(t): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
@@ -605,9 +609,14 @@ def tone_notes(items):
             seen.setdefault(tok, []).append(it['n'])
     rep = {k: v for k, v in seen.items() if len(v) > 4}
     if rep: out.append('同一個讀數超過 4 則：' + '、'.join(f'{k} {len(v)} 則 {v[:8]}' for k, v in sorted(rep.items(), key=lambda kv: -len(kv[1]))[:8]) + '，一天最多 4 則，之後換讀數或改閒聊角度（2026-11-29 使用者：「限制4次」，取代 11/27 的 3 次）')
-    mainland = {'松口': '鬆口', '放松': '放鬆', '彩票': '樂透／彩券', '视频': '影片', '质量': '品質'}
-    mw = [(it['n'], w) for it in R for w in mainland if w in it['reply']]
-    if mw: out.append('大陸用語或簡體：' + '、'.join(f'#{n}「{w}」→{mainland[w]}' for n, w in mw) + '（11/29）')
+    mainland = {'松口': '鬆口', '放松': '放鬆', '彩票': '樂透／彩券', '视频': '影片', '质量': '品質',
+                '黑客': '駭客', '(?<!已)實現價格': '已實現價格', '(?<=\\d) ?家所': ' 家交易所', '加息': '升息', '抄(?:得|不)走': '學得走／抄不來'}   # 12/08 Gemini 審 12/07
+    mw = [(it['n'], m.group(0), v) for it in R for w, v in mainland.items() for m in [re.search(w, it['reply'])] if m]
+    if mw: out.append('大陸用語或簡體：' + '、'.join(f'#{n}「{w}」→{v}' for n, w, v in mw) + '（11/29、12/08）')
+    # 2026-12-08 Gemini 審 12/07：同一個比喻一天用太多次，連著看會熟臉
+    for fam, alt in ((r'換鎖|鑰匙', '搬地址、舊格式老幣、公鑰露在鏈上'), (r'[這一兩哪]把尺|同一把尺', '口徑、看法、算法')):
+        hit = [it['n'] for it in R if re.search(fam, it['reply'])]
+        if len(hit) > 3: out.append(f'比喻「{fam}」{len(hit)} 則：{hit}，一天 3 則以內，其他直接講（{alt}）（2026-12-08 Gemini）')
     heads = {}
     orig = [it for it in R if it.get('kind') != 'followup']   # 第三輪：回原創的回覆整批太平就提醒
     if len(orig) >= 6:
@@ -675,6 +684,10 @@ REGRESS = [
     ('zh', '說得好，費率確實回來了'),                        # 11/09 過度禮貌
     ('zh', '只有 3 次，只能當參考'),                         # 11/09 固定收尾
     ('zh', '這凸顯了現貨的重要性'),                          # 11/09 淺層分析尾句
+    ('zh', '選擇權的保險費也貴到近一年最高的 1%'),          # 12/08 Gemini：讀成「費率 1%」，改「近一年 99% 的日子都比現在便宜」
+    ('zh', '比你寫的低快一千，這幾條線最好標一下出處'),      # 12/08 Gemini：結尾像老師改作業
+    ('zh', '只是老幣交得少這半句，這週不太站得住'),          # 12/08 Gemini：切開對方句子打分數
+    ('zh', '熊市第 426 天就喊超級週期的，我還是第一次看到'),  # 12/08 Gemini：對 6.7 萬粉帶嘲諷
     ('en', '0.75 on my end'),
     ('en', 'By my estimate the average is near 79K'),
     ('en', 'Great point, funding is back'),
