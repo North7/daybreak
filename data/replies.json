@@ -7,6 +7,54 @@
    "lang": "zh",
    "style": "口語版",
    "quote_own": null,
+   "image": null,
+   "tone": null,
+   "kind": "followup",
+   "thread": "ours",
+   "status": "send",
+   "author": "ColdWaterDai",
+   "name": "ColdWaterDai",
+   "followers": 7513,
+   "id": "2129736502292955218",
+   "url": "https://x.com/ColdWaterDai/status/2129736502292955218",
+   "posted": "Mon Dec 07 00:35:25 +0000 2026",
+   "summary": "觀點：空單回補推的反彈最虛，接手的人出現前要站回關鍵位才算（附和日報）",
+   "angle": "不重講日報，往前一步：接手的人最早在哪裡看得到（今晚美股開盤後的 ETF）",
+   "take": "先看今晚 ETF 有沒有人買",
+   "sources": "data/notes.json events（12/07 美股週一開盤：ETF 對週末跌勢的第一個反應，流量隔天公布）",
+   "note": "原創底下（12/07 日報「反彈是空單回補推的」）；mentions.py",
+   "reply": "接手的人最早露臉的地方，是今晚美股開盤後 ETF 有沒有人買\n不過數字要晚一天才看得到",
+   "n": 7,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "image": null,
+   "tone": null,
+   "kind": "followup",
+   "thread": "chain",
+   "status": "skip",
+   "author": "Xingge888668",
+   "name": "COYPTO阿星",
+   "followers": 3186,
+   "id": "2129741376216572202",
+   "url": "https://x.com/Xingge888668/status/2129741376216572202",
+   "posted": "Mon Dec 07 00:54:47 +0000 2026",
+   "summary": "附和：幾乎照我們上一則的話重講一次",
+   "angle": "按讚就好",
+   "take": "",
+   "sources": "無",
+   "note": "mentions.py；他把我們的話重講一遍，寫不出新東西；今天 #3 已回過他的原創",
+   "reply": null,
+   "n": 8,
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
    "image": {
     "site": {
      "k": "rlossr"
@@ -30,7 +78,7 @@
    "reply": "價格追平 2022 那三場，賠錢賣的這邊是直接翻倍\n這週認賠的錢拿去比過去一年大家賺到的，是 FTX 那週的兩倍多，有資料以來最高\nFTX 那次這條線衝頂後沒幾天就見底，這次到昨天都還在往上",
    "url": "https://x.com/Wuming_Mr_/status/2129732104233549968",
    "n": 1,
-   "order": 1
+   "order": 3
   },
   {
    "lang": "zh",
@@ -54,7 +102,7 @@
    "reply": "",
    "url": "https://x.com/MacroLeadX/status/2129072783779053987",
    "n": 2,
-   "order": 2
+   "order": 4
   },
   {
    "lang": "zh",
@@ -78,7 +126,7 @@
    "reply": "底一次比一次高，我也是這樣讀\n只是老幣交得少這半句，這週不太站得住，拿超過五個月的人這 7 天賠著賣了一百一十多億美元，這次砸出來的深度有他們一份",
    "url": "https://x.com/Xingge888668/status/2129721943930687640",
    "n": 3,
-   "order": 3
+   "order": 5
   },
   {
    "lang": "zh",
@@ -102,7 +150,7 @@
    "reply": "清單裡最早倒的其實是 BTC，Nasdaq 還在創新高的時候它已經跌了一年\n近三個月 Nasdaq 漲的日子它只跟到三分之一，跌的日子反而跌得比 Nasdaq 多\n在等確認的人，BTC 這邊的對帳單早就印好了",
    "url": "https://x.com/LaoChenTalks/status/2129663158897750252",
    "n": 4,
-   "order": 4
+   "order": 6
   },
   {
    "lang": "zh",
@@ -126,7 +174,7 @@
    "reply": "現貨那邊昨天才剛有點動靜，Coinbase 的價格翻回比別家高，一天而已\nETF 到最新一筆都還是天天往外流，美國的錢回不回來，這週還看不出來",
    "url": "https://x.com/Yxnh8023/status/2129734683751850179",
    "n": 5,
-   "order": 5
+   "order": 7
   },
   {
    "lang": "zh",
@@ -150,7 +198,7 @@
    "reply": "這週平均每天 3.6 億出頭，只比前面快一點，中間還夾了一天流入\n真正踩踏的在鏈上，這週認賠的金額是有紀錄以來最大",
    "url": "https://x.com/yabuliskiclub/status/2129621014162342217",
    "n": 6,
-   "order": 6
+   "order": 8
   }
  ]
 }
