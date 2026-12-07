@@ -884,7 +884,8 @@ html.share .sy-v > .hrc { display: none !important; }
 .bp-bar { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1cqw; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font: 500 max(10px, 1.05cqw) var(--f-mono); letter-spacing: .08em; color: var(--k2); white-space: nowrap; }
 .bp-bar b { color: var(--ink); font-weight: 500; }
 .bp-big { position: relative; cursor: ew-resize; touch-action: pan-y; }
-.bp-n { display: inline-block; font: 900 min(25cqw, 24cqh)/.84 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; letter-spacing: -.005em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.bp-n { position: relative; z-index: 1; display: inline-block; font: 900 min(25cqw, 24cqh)/.84 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; letter-spacing: -.005em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); -webkit-text-stroke: .06em var(--bg); paint-order: stroke fill; }
+/* 2026-12-07：價格線從大數字「後面」穿過，數字外圈一道底色描邊把線斷開，不再畫在字上（手機上橘線穿過 46,386） */
 .bp-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .bp-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--ac); pointer-events: none; }
 .bp-hint { margin: 0; text-align: right; font: 500 max(10px, .95cqw) var(--f-mono); letter-spacing: .06em; color: var(--k2); }
@@ -897,8 +898,10 @@ html.share .sy-v > .hrc { display: none !important; }
 .bp-kp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bp-k { display: flex; flex-direction: column; gap: .5cqw; min-width: 0; padding: 0 0 0 1.5cqw; border-left: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
 .bp-k span { font-size: max(11px, 1.15cqw); color: var(--k2); }
-.bp-k b { font: 900 clamp(22px, min(5.2cqw, 8.2cqh), 76px)/.95 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-k b { font: 900 clamp(22px, min(4.6cqw, 8.2cqh), 76px)/.95 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bp-k em { font: 500 max(11px, 1.15cqw) var(--f-mono); font-style: normal; color: var(--ink); }
+/* 2026-12-07：三格＝今天的轉折價位（notes.watch，有上有下），照價位高到低排，距離照方向上色（上方綠、下方紅）。
+   原本固定放出場價位（離現價 +52% 到 +170%），往上的距離用強調色，和綠漲紅跌不一致，也和頭條、轉折點寫的價位對不上 */
 .bp-k small { font-size: max(10.5px, 1cqw); line-height: 1.5; color: var(--k2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @container (max-width: 560px) { .bp-bot { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bp-n { font-size: 27cqw; } .br-h { font-size: 7.4cqw; } .bp-top span:nth-of-type(1) { display: none; } .bp-k { padding-left: 10px; } .bp-k b { font-size: 8.4cqw; } .bp-hint { display: none; } }
 /* 六頁共用的海報版型 */
@@ -1150,6 +1153,9 @@ html.share .sy-v > .hrc { display: none !important; }
   .oc .ag-dock { transition: translate .6s var(--spring), transform .55s var(--spring), opacity .3s, visibility 0s; }
   .oc.scd .ag-dock { translate: calc(100% + 2px) 0; }
   .oc.scd .oc-side.on:not(.open) { transform: translateX(22px); }
+  /* 2026-12-07：手機上沒有訊號的膠囊（只有畫圖進度的小點、「這一頁今天沒有訊號」）不顯示。
+     分批畫卡（㊹）之後整頁很少一次畫完，小點膠囊一直停在右下、蓋住卡片的判讀句；有訊號（.has）才留著，那是要帶人去看的提示 */
+  .oc .ag-dock:not(.has) { opacity: 0; visibility: hidden; pointer-events: none; }
  }
 @media (max-width: 700px) { .ag-dock { right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); height: 22px; padding: 0 8px; } .ag-dock b { display: none; } .ag-dock:not(.x) u, .ag-dock.rest:hover u, .ag-dock.rest:focus-visible u { display: inline; margin-left: 6px; } }
 /* 有訊號（⑲ 6 .has）：訊號點＋數字色塊＋字＋箭頭。要放在上面那條手機規則之後，才蓋得過 u 的顯示規則 */
@@ -2728,7 +2734,7 @@ function initOC() {
   }
   /* 這一頁已經出現過（畫過）的卡片和段落標題（⑱）：重建時直接顯示，不再進場、不再畫。換頁時清掉 */
   const SEEN = new Set(), seenK = x => x.classList.contains('fs-h') ? 'h:' + ((x.closest('.fs') || {}).id || '') : 'c:' + (x.dataset.k || '');
-  const IO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { const root = document.getElementById('oc'); if (root) root.classList.add('io'); es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); SEEN.add(seenK(e.target)); IO.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  const IO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { const root = document.getElementById('oc'); if (root) root.classList.add('io'); es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); SEEN.add(seenK(e.target)); IO.unobserve(e.target); } }); }, { rootMargin: '0px 0px 8% 0px' }) : null;   /* 2026-12-07：從「進畫面 6% 才開始」改成「離畫面底 8% 就開始」，快速往下滑時不會先看到一片空白再淡入 */
   /* 把一張卡片的內容排成固定的四層：圖名 → 數字＋結論 → 控制＋圖 → 補充 */
   function tidy(ol, sayH, sigH) {
     const q = sel => ol.querySelector(sel), t = q('.ol-t'); if (!t) return;
@@ -2820,7 +2826,7 @@ function initOC() {
         <div class="bp-bar"><span>BTC / USD · ${T('收盤', 'close')} <b id="oc-bpd">${n ? dts(P[n - 1][0]) : ''}</b> UTC</span><span>${T('日漲跌', 'Daily change')} <b style="color:${CV(br.chg >= 0 ? 'up' : 'dn')}">${sgn(br.chg, 2)}%</b></span></div>
         <div class="bp-big" id="oc-bp"><span class="bp-n" id="oc-bpn">${n0(br.close)}</span>${n > 1 ? `<svg class="bp-l" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map((r, i2) => F1(px(i2)) + ',' + F1(py(r[1]))).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line id="oc-bpx" x1="1000" x2="1000" y1="0" y2="300" stroke="var(--ink)" stroke-opacity=".0" vector-effect="non-scaling-stroke"/></svg><i class="bp-dot" id="oc-bpo" style="left:100%;top:${F1(py(P[n - 1][1]) / 3)}%"></i>` : ''}</div>
         <p class="bp-hint">${T('滑過數字，逐日回看近 ' + n + ' 天', 'Move across the number to step back through the last ' + n + ' days')}</p>`;
-      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${sumLines(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.map(w => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k"><span>${esc(T(w.zh, w.en))}</span><b style="color:${CV(dv < 0 ? 'c3' : 'ac')}">${sgn(dv, 1)}%</b><em>$${n0(w.v)}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
+      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${sumLines(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.slice().sort((a, b) => b.v - a.v).map(w => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k"><span>${esc(T(w.zh, w.en))}</span><b style="color:${CV(dv < 0 ? 'dn' : 'up')}">${sgn(dv, 1)}%</b><em>$${n0(w.v)}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
       { const bx = $('#oc-bp'), nn = $('#oc-bpn'), dd = $('#oc-bpd'), xl = $('#oc-bpx'), dot = $('#oc-bpo'); if (bx && n > 1) { const set = i2 => { const r = P[i2]; nn.textContent = n0(r[1]); dd.textContent = dts(r[0]); dot.style.left = F1(px(i2) / 10) + '%'; dot.style.top = F1(py(r[1]) / 3) + '%'; xl.setAttribute('x1', F1(px(i2))); xl.setAttribute('x2', F1(px(i2))); xl.setAttribute('stroke-opacity', i2 === n - 1 ? '0' : '.35'); };
           bx.onpointermove = e => { const b = bx.getBoundingClientRect(); set(Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left) / b.width * (n - 1))))); }; bx.onpointerleave = () => set(n - 1); } }
       REG[0] = { c: { na: 1 }, s: {}, L: null, t0, key: 0, lg: [], items: [] };
@@ -2912,7 +2918,7 @@ function initOC() {
     let agQ = 0; const agSpeed = () => { agQ = 0; if (performance.now() > dkU + 200) return; el.getAnimations({ subtree: true }).forEach(a => { if (agSeen.has(a)) return; agSeen.add(a); const tg = a.effect && a.effect.target, tm = a.effect && a.effect.getTiming ? a.effect.getTiming() : null; if (!tg || !tg.closest || !tm || tm.iterations === Infinity) return; if (tg.closest('.ag-l, .fc.ag, .agx, .agm, .ag-boot, .fs-h.m-in, .frl.in')) a.playbackRate = AGR; }); };
     new MutationObserver(() => { if (!agQ) agQ = requestAnimationFrame(agSpeed); }).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     el.classList.add('mo'); if (AGV) el.classList.add('agv'); const secs = $('#oc-secs'), bar = $('#oc-bar'), prog = $('#oc-prog'); let scanQ = 0;
-    const MIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; MIO.unobserve(t); const run = () => { if (!t.isConnected) return; SEEN.add(seenK(t)); if (t.classList.contains('fs-h')) { t.classList.add('m-in'); agHead(t); } else if (t.classList.contains('frl')) { t.classList.add('in'); agRows(t); } else { agent(t); rollDigits(t.querySelector('.ol-big'), 1000 + (parseFloat(t.style.getPropertyValue('--i')) || 0) * 110); } }, wait = bootEnd - performance.now(); if (wait > 0) setTimeout(run, wait); else run(); }), { rootMargin: '0px 0px -6% 0px' });
+    const MIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; MIO.unobserve(t); const run = () => { if (!t.isConnected) return; SEEN.add(seenK(t)); if (t.classList.contains('fs-h')) { t.classList.add('m-in'); agHead(t); } else if (t.classList.contains('frl')) { t.classList.add('in'); agRows(t); } else { agent(t); rollDigits(t.querySelector('.ol-big'), 1000 + (parseFloat(t.style.getPropertyValue('--i')) || 0) * 110); } }, wait = bootEnd - performance.now(); if (wait > 0) setTimeout(run, wait); else run(); }), { rootMargin: '0px 0px 8% 0px' });
     /* 2026-12-04 使用者：「整個網站感覺還是有點卡」。手機（CPU 降 4 倍）量到捲動時一半的主執行緒時間花在無限循環的裝飾動畫
        （圖上的光點掃描、脈衝圈、流動虛線、標題反光、訊號點），畫面外的也一直在跑。看不到的區塊加 .pzd，裡面所有動畫暫停，捲回來從原處接著動（㊸） */
     const PIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pzd', !e.isIntersecting)), { rootMargin: '160px 0px' }) : null;

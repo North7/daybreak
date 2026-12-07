@@ -8,22 +8,22 @@
     "short": "Short bear, long bull"
   },
   "headline": "A short-covering bounce, no real buyer yet: the 360k BTC added at this price look like old coins changing address; a close above $47,793 counts.",
-  "summary": "Short-term bearish: funding was −1.75% on the up day and open interest fell 3%, so the buying was shorts forced to cover, with nothing behind it once they are done. Long-term bullish: MVRV at 0.90 and 42.5% of supply in profit are both still inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $43,000, the weekend's turnover has failed to hold.",
+  "summary": "Short-term bearish: funding was −1.75% on the up day and open interest fell 3%, so the buying was shorts forced to cover, with nothing behind it once they are done. Long-term bullish: MVRV at 0.90 and 42.5% of supply in profit are both still inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $43,918, the weekend's turnover has failed to hold.",
   "watch": [
     {
-      "label": "200-day MA",
-      "value": 70702,
-      "note": "Close 34.4% below, 25 days in a row; needs +52.4% to get back above"
+      "label": "End of the decline",
+      "value": 49482,
+      "note": "A close above ends the decline that began in September: someone is buying beyond short covering"
     },
     {
-      "label": "MVRV 0.75 line",
-      "value": 107730,
-      "note": "+132.2% away (CoinMetrics, Dec 6)"
+      "label": "Long-term holder cost",
+      "value": 47793,
+      "note": "The headline’s “a close above counts”: the intraday high of $47,289 has not reached it"
     },
     {
-      "label": "$125,000 level",
-      "value": 125000,
-      "note": "+169.5% away"
+      "label": "±5% range low",
+      "value": 43918,
+      "note": "A close below means the weekend turnover failed and the covering had no follow-through"
     }
   ],
   "modules": {

@@ -12,7 +12,7 @@ def build(L, N, E, dn, pm):
     # ── 六個問題各一句（page.html 規則 ㊵，2026-11-20 使用者：「六張概覽卡內容重複，要整理」）──
     # 一張卡只有四樣：問題、一個大數字、那一版的 lead 一句、這一頁的偏向統計（build.py 的 _qa_tally 補）。
     # 各版的 points 只放在那一頁的頭部，不再搬到這裡（原本四行重點和頭版摘要、彼此之間一再重複）。
-    # 大數字不能和頭部重複：頭部已經有收盤價和「要盯的價位」（200 日均線、MVRV 0.75 線、出場第一階），所以價位卡不用收盤、出場卡不用離第一階多遠
+    # 大數字不能和頭部重複：頭部已經有收盤價和「要盯的價位」（2026-12-07 起是當天的三個轉折價位，原本是 200 日均線、MVRV 0.75 線、出場第一階），所以價位卡不用收盤
     sb = (L['onchain'].get('sth_bands') or {}).get('rows') or []; sbg = (sb[-1][1] / sb[-1][2] - 1) * 100 if sb and sb[-1][2] else None
     e20 = (L.get('flows') or {}).get('etf20') or {}; nh = len(ex.get('steps_hit') or []); nl = len(fw.get('ladder') or [])
     Q = [('cycle', '週期', 'Cycle', '現在在週期的哪裡', 'Where we are in the cycle', 'cycle', dict(v=dw['heat'], f='n1'), '晨昏指數的熱度', 'Dawn–Dusk heat'),
