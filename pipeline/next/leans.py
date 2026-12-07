@@ -351,6 +351,12 @@ def cyccmp(L):   # 2026-11-25 改寫（WRITING.md）：背景圖，講這輪和�
         return V('neu', '這輪跌得淺，舊時間表套不上', 'A shallow fall; the old timetable doesn\'t fit', '前幾輪頂部後都跌掉四分之三以上、大約一年後見底；這輪跌得淺得多。跌得淺可能代表這輪的底比較高，也可能還沒跌完，這張圖分不出來，只當背景。',
                  'Past cycles lost three quarters or more after the top and bottomed about a year later; this one has fallen far less. That could mean a higher bottom this time, or that the fall is not over. This chart cannot tell which, so treat it as context.')
     return V('neu', '只是背景，不指方向', 'Context only', '這輪頂部後的跌幅和前幾輪同一時間差不多或更深；但只有三輪可以比，時間表只當參考。', 'This cycle\'s fall since the top is about as deep as past cycles by the same day, or deeper; with only three to compare, the timetable is a guide at most.')
+def simd(L):   # 2026-12-08 歷史相似日（simdays.py）：回測猜方向輸給「每天都猜漲」，固定中性
+    m = C(L).get('simdays')
+    if not m or not m.get('eps'): return None
+    E = m['eps']; n = len(E); nup = sum(1 for e in E if e['r365'] > 0); wf = m['wf']
+    return V('neu', '只當歷史對照', 'A history comparison only', '最像今天的 %d 次裡 %d 次一年後比當時高；但回頭測這個方法，猜一年後的方向對 %d%%，每天都猜漲是 %d%%，沒有比較準，所以不指方向。' % (n, nup, wf['y1'][0], wf['y1'][1]),
+             'Of the %d closest matches %d were higher a year later; but back-tested the method called the one-year direction right %d%% of the time against %d%% for always guessing up, so it gives no direction.' % (n, nup, wf['y1'][0], wf['y1'][1]))
 def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只有三輪、時間表套不上就不指方向
     m = C(L).get('mvrv_halv')
     if not m: return None

@@ -90,6 +90,9 @@ import oc_data
 E_ = _rid(json.load(open(os.path.join(REPO, 'data', 'notes.en.json'), encoding='utf-8')), True) if os.path.exists(os.path.join(REPO, 'data', 'notes.en.json')) else None
 import site_data
 SITE = site_data.build(L, N, E_, dn)
+import simdays   # 2026-12-08 歷史相似日卡（simdays.py）：讀各頁卡片已經算好的數列，要在拆卡之前；出錯只印出來、不出卡
+try: print('simdays', simdays.apply(SITE['chapters'], L))
+except Exception as e: print('simdays failed:', e)
 import layout   # 2026-12-07 拆卡和換段（layout.py）：要在讀數、看法、強度、管多久之前
 print('layout', layout.apply(SITE['chapters']))
 import say_data, reads
