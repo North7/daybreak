@@ -408,7 +408,8 @@ X = {}
 try:
     raw = get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10')
     ser = [(l.split(',')[0], float(l.split(',')[1])) for l in raw.splitlines()[1:] if l.split(',')[1] not in ('.', '')]
-    X['dfii10'] = dict(date=ser[-1][0], value=ser[-1][1], chg_20obs_bp=round((ser[-1][1] - ser[-21][1]) * 100))
+    X['dfii10'] = dict(date=ser[-1][0], value=ser[-1][1], chg_20obs_bp=round((ser[-1][1] - ser[-21][1]) * 100),
+                       hist=[[(dt.date.fromisoformat(d_) - dt.date(1970, 1, 1)).days, v_] for d_, v_ in ser[-1500:-1][::5] + ser[-1:]])   # 2026-12-08 近 6 年每 5 個交易日一點：給「利率、美元與相關性」卡排強度（lean_str.py 的 macro）
 except Exception as e: errors.append(f'dfii10 {e}')
 # 2026-10-01 月度複盤：NFCI、穩定幣總市值、Coinbase 價差、OKX 未平倉退役（180 日與五年非重疊檢定皆無資訊量、本月零結論變更），不再抓取
 R['extra'] = X

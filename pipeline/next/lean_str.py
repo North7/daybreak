@@ -8,7 +8,8 @@
 - 1 略偏：其他（剛過門檻、或只是看正負號的規則讀數其實不大）
 只有偏多、偏空才分級；中性不分。強度說的是讀數多極端，不是之後漲跌的把握（把握看卡上的回測）。
 沒有夠長歷史的卡（只有一張快照、或資料不到 90 個點、不到 11 個月）不分級，頁面上照舊只寫偏多／偏空，滑過看法會說明為什麼不分級（2026-12-03）。
-快照或模型型、沒有歷史可排的：book、liq、oi、path、pullback、legs、miners、macro、treasury；還在累積的：pr-asia、pcr、ivt、fedmkt（滿 11 個月自動分級）。
+快照、模型或看狀態、沒有歷史可排的：liq、oi、path、pullback、legs、miners、treasury；還在累積的：pr-asia、pcr、ivt、fedmkt、svd、book（滿 11 個月自動分級）。
+2026-12-08 補：agepl（6 個月以上佔已實現獲利的比重）、basis（借 3 個月年化基差的歷史，曲線中位數本身只有快照）、macro（10 年期實質利率，collect.py 多存一份每週一點的歷史 flows.dfii10.hist）、book（掛單簿買賣比，ob_hist 從 2026-10-07 起累積）。
 看狀態、樣本很少的：lthpk（退潮了沒，2026-12-04 從 lthrl 拆出來）只寫偏多／偏空不分級；lthvs 永遠中性。
 
 SP 每張卡的設定：(模式, 讀數, 轉換)
@@ -61,6 +62,7 @@ SP = {
     'fedmkt': {'down': (None, 1, 'lvl'), 'up': (None, 3, 'lvl')},
     'r2y': ('L', lambda L, X: [(r[0], r[3]) for r in (L['flows'].get('rates2y') or {}).get('rows') or []], 'lvl'),   # 2 年期殖利率減目標利率上限，2021 起
     'etfcost': (None, _r(1, 2), 'lvl'),
+    'macro': ('L', lambda L, X: [(r[0], r[1]) for r in (L['flows'].get('dfii10') or {}).get('hist') or []], 'lvl'),   # 10 年期實質利率（2026-12-08 起 collect.py 存每週一點的歷史）
     # ── 週期 ──
     'dawn': (None, 1, 'lvl'),
     'regime': (None, 1, 'lvl'),
@@ -99,6 +101,7 @@ SP = {
     'cvdd': (1, 5, 'lvl'),
     'vddm': (None, 1, 'lvl'),
     'oldc': (0, 3, 'lvl'),
+    'agepl': (0, lambda r: r[4] + r[5] + r[6] + r[7] if len(r) > 7 and all(_num(q) for q in r[4:8]) else None, 'lvl'),   # 「獲利」檢視第 3–6 組（6 個月以上）佔已實現獲利的比重＝leans.agepl 看的 lth_prof
     # ── 價位 ──
     'levels': (None, _r(1, 6), 'lvl'),
     'sthgap': (1, 1, 'lvl'),
@@ -115,6 +118,8 @@ SP = {
     'lqv': (None, 4, 'lvl'),
     'prem': (None, 3, 'lvl'),
     'fng': (None, 2, 'lvl'),
+    'basis3m': (None, 2, 'lvl'), 'basis': ('ref', 'basis3m'),   # 基差曲線只有當天快照；強度借 3 個月年化基差在自己近 4 年的排名（basis3m 本身固定中性，不會用到）
+    'book': ('L', lambda L, X: [(r[0], r[2]) for r in (X.get('bookimb') or {}).get('rows') or [] if isinstance(r, list) and len(r) > 2], 'lvl'),   # ±15% 內買單比賣單多幾 %（每日快照，2026-10-07 起累積）
 }
 
 

@@ -1636,8 +1636,18 @@ html.share .frl { display: none; }
   .fg.rw .fr-v { grid-column: 1; grid-row: 2; font-size: 20px; letter-spacing: -.01em; }
   .fg.rw .fr-t { grid-column: 1; grid-row: 3; -webkit-line-clamp: 3; }
   .fg.rw .fr-s { grid-column: 2; grid-row: 1 / 4; width: auto; height: auto; min-height: 68px; align-self: stretch; }
+  .fg.rw .fr-s svg { position: absolute; inset: 0; }   /* ㊽-6：小圖不佔版面高度。原本畫好的小圖會照自己的長寬比把列撐住，主卡之後變矮（字型載入、收起證據）時右欄縮不回來 */
   .fg.rw .fr > .fr-go { grid-column: 3; grid-row: 1 / 4; align-self: center; }
   .fg.rw .fr:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+}
+/* ㊽-7（2026-12-08）：視窗不到 1240px 時右欄只剩 350–430px，列的說明一行 11–13 個字、多數被截成「…」。這個範圍兩欄改成 1.15:1、小圖從 46% 收到 38%，說明一行至少約 15 個字（1024 寬）；1240 以上照舊 */
+@media (min-width: 701px) and (max-width: 1239px) {
+  .fg.rw { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 24px; }
+  .fg.rw .fr { grid-template-columns: minmax(0, 1fr) minmax(0, 38%) 14px; column-gap: 14px; }
+}
+@media (min-width: 701px) and (max-width: 899px) {   /* 平板直放：兩欄對半、小圖 30%，說明一行約 12 個字（原本 8 個） */
+  .fg.rw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .fg.rw .fr { grid-template-columns: minmax(0, 1fr) minmax(0, 30%) 14px; column-gap: 12px; }
 }
 .fc.ld { position: relative; }
 .ld-chg { position: absolute; z-index: 2; top: -10px; left: 18px; font: 600 11px/1 var(--f-mono); letter-spacing: .04em; padding: 5px 10px; border-radius: 99px; background: var(--ac); color: var(--bg); pointer-events: none; }
