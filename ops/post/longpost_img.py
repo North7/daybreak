@@ -3,15 +3,21 @@
 原因：拼成一張長圖，電腦上點開會整張縮到螢幕高度，字很小、也不好放大（使用者 12/03）。多圖格子在時間軸會裁掉一點，點開就是單張全尺寸。
 usage（倉庫根目錄）: LP_SPLIT=1 python3 ops/post/longpost_img.py <輸出.png> <字型資料夾> <圖1.png> [<圖2.png> ...]
 不設 LP_SPLIT 時照舊合成一張直式圖（只剩單張圖或特別需要時用）。
-英文長貼文：前面加 LP_TAG='Chart ' 讓標籤變成「Chart 1」"""
+英文長貼文：前面加 LP_TAG='Chart ' 讓標籤變成「Chart 1」
+每張圖自動加淡水印 Daybreak＋@aronlabX（lpchart.watermark；lpchart 畫的已經有就跳過）；LP_WM=0 關掉。"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'pipeline'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
 import share_card as SC
 
 out, fonts, *panels = sys.argv[1:]
 Fn = SC.fonts(fonts); RED, INK, INK3, LINE = '#FF3B1F', '#F2F0EA', '#9C978E', '#3A3936'
-ims = [Image.open(p).convert('RGB') for p in panels]
+import lpchart as L   # 2026-12-07 使用者：「給我發出的圖上都加淡淡的水印」→ Daybreak＋@aronlabX；lpchart 畫的圖已經帶（PNG 註記 wm=1），截圖這類在這裡補
+def _load(p):
+    im = Image.open(p); has = im.info.get('wm') == '1'; im = im.convert('RGB')
+    return im if has or os.environ.get('LP_WM') == '0' else L.watermark(im)
+ims = [_load(p) for p in panels]
 bg = ims[0].getpixel((ims[0].width // 2, 30))
 P, TAG, GAP, TOP, FOOT = 72, 60, 64, 56, 140
 if len(ims) == 1: TAG = -14   # 2026-11-06：只有一張圖（短貼文）就不標「圖1」

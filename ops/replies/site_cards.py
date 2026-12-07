@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'ops', 'post')); sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
 import site_shot as SS
 import next_shot as NS
+import lpchart as L   # 淡水印 Daybreak＋@aronlabX，蓋在截圖那塊中間（2026-12-07 使用者：「給我發出的圖上都加淡淡的水印」）
 from PIL import Image, ImageChops, ImageDraw
 
 OUT = os.path.join(ROOT, 'data', 'replies')
@@ -193,7 +194,7 @@ def compose_hero(png, num, unit, title, Fn, out):
     if unit: d.text((pad + d0.textlength(num, font=nf) + 14, base), unit, font=uf, fill=INK3, anchor='ls')
     ty = base - 232 / 2 + 12 - lh * len(lines) / 2
     for i, t in enumerate(lines): d.text((tx, ty + lh * i + lh / 2), t, font=tf, fill=INK, anchor='lm')
-    img.paste(im, (0, HERO_BAND))
+    img.paste(L.watermark(im), (0, HERO_BAND))
     img = img.resize((1080, round(img.height * 1080 / img.width)), Image.LANCZOS)
     img.save(out, optimize=True); print('wrote', out, img.size)
 
@@ -218,7 +219,7 @@ def compose_next(png, title, Fn, out):
     img = Image.new('RGB', (im.width, band + im.height), bg); d = ImageDraw.Draw(img)
     d.rectangle([pad, 36, pad + 110, 46], fill=RED)
     for i, t in enumerate(lines): d.text((pad, TITLE_TOP + i * TITLE_LH + TITLE_LH / 2), t, font=tf, fill=INK, anchor='lm')
-    img.paste(im, (0, band))
+    img.paste(L.watermark(im), (0, band))
     img = img.resize((1080, round(img.height * 1080 / img.width)), Image.LANCZOS)
     img.save(out, optimize=True); print('wrote', out, img.size)
 
@@ -238,7 +239,7 @@ def compose(png, title, lang, Fn, out, mobile=True):
     img = Image.new('RGB', (W, TOP + im.height + FOOT), bg); d = ImageDraw.Draw(img)
     d.rectangle([P, 40, P + 90, 48], fill=RED)
     for i, t in enumerate(lines): d.text((P, 64 + i * lh + lh / 2), t, font=tf, fill=INK, anchor='lm')
-    img.paste(im, ((W - im.width) // 2, TOP))
+    img.paste(L.watermark(im), ((W - im.width) // 2, TOP))
     fy = img.height - 70; d.line([P, fy - 52, W - P, fy - 52], fill=LINE, width=2)
     d.arc([P, fy - 26, P + 52, fy + 26], 180, 360, fill=RED, width=8); d.line([P - 8, fy, P + 60, fy], fill=INK, width=8)
     d.text((P + 84, fy), 'DAYBREAK', font=Fn['cjk'](38, 900), fill=INK, anchor='lm')   # 2026-11-12 使用者：中文也不寫「破曉」

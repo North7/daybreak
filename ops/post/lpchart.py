@@ -18,6 +18,9 @@
 自檢會印出「⚠ 字疊在一起」「⚠ 字壓在線上」「⚠ 超出畫布」「⚠ 指標名第一次出現沒有英文」（對照表 GLOSS），有就改位置再出圖；預覽 .m.png 要打開看（X 手機上約 390px 寬）。
 
     python3 ops/post/lpchart.py --demo /tmp/x.png   # 畫一張範例，確認字型和自檢正常
+    python3 ops/post/lpchart.py --stamp a.png [b.png …]   # 現成的圖（截圖）補淡水印，覆寫原檔
+
+每張圖預設帶淡水印 Daybreak＋@aronlabX（Chart(W, H, wm=False) 關掉；12/07 使用者要的）。
 """
 import os, sys, math
 from PIL import Image, ImageDraw
@@ -84,14 +87,56 @@ def nu(s): return fonts()['num'](s * K)                # 大數字（沒有中�
 def rgba(h, a): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (int(255 * a),)
 
 
+# 淡水印（2026-12-07 使用者：「給我發出的圖上都加淡淡的水印」→ 選 Daybreak＋@aronlabX；7% 時說「看不清」→ 調深）
+# 放圖中間偏下（裁不掉），先畫在最底層，線和字蓋在上面。截圖、回覆配圖這類不是 lpchart 畫的，用 stamp() 補。
+WM_A, WM_A2 = 0.16, 0.26     # Daybreak 大字、@aronlabX 小字的不透明度（小字要深一點才讀得到）
+
+
+def _wm_fonts(W):
+    from PIL import ImageFont
+    a = ImageFont.truetype(os.path.join(FONTS, 'Archivo[wdth,wght].ttf'), max(12, int(W * 0.075)))
+    a.set_variation_by_axes([100, 800])
+    b = ImageFont.truetype(os.path.join(FONTS, 'JetBrainsMono[wght].ttf'), max(10, int(W * 0.026)))
+    b.set_variation_by_axes([650])
+    return a, b
+
+
+def watermark(im, behind=False, cy=0.55):
+    """在 im（RGB）中間畫 Daybreak＋@aronlabX。behind=True：畫在空白畫布上（之後的線和字會蓋過去）。
+    底色亮的圖（淺色截圖）自動改用深色字。"""
+    W, H = im.size
+    x, y = W // 2, int(H * cy)
+    box = im.crop((x - W // 6, y - H // 10, x + W // 6, y + H // 10)).convert('L').resize((1, 1)).getpixel((0, 0))
+    ink = (11, 11, 12) if box > 140 else (242, 240, 234)
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    f = 1 if behind else 0.8   # 蓋在截圖上面（不是墊在底下）看起來比較重，淡一點才跟自畫的圖一樣
+    fa, fb = _wm_fonts(W)
+    g.text((x, y), 'Daybreak', font=fa, fill=ink + (int(255 * WM_A * f),), anchor='ms')
+    g.text((x, y + int(W * 0.042)), '@aronlabX', font=fb, fill=ink + (int(255 * WM_A2 * f),), anchor='mm')
+    im.paste(Image.alpha_composite(im.convert('RGBA'), lay).convert('RGB'))
+    return im
+
+
+def stamp(src, dst=None, cy=0.55):
+    """給現成的圖（截圖、回覆配圖）補水印；dst 省略就覆寫。"""
+    im = Image.open(src).convert('RGB')
+    watermark(im, cy=cy)
+    im.save(dst or src)
+    return dst or src
+
+
 class Chart:
-    def __init__(self, W, H):
+    def __init__(self, W, H, wm=True):
         self.W, self.H = W, H
         self.im = Image.new('RGB', (W * K, H * K), BG)
         self.g = ImageDraw.Draw(self.im, 'RGBA')
         self.boxes = []      # (x0, y0, x1, y1, 字) 自檢用
         self.lines = []      # line() 畫的折線，自檢「字壓在線上」用
         self.bgtxt = set()   # label(bg=True) 墊了底的字，壓線沒關係
+        self.wm = wm
+        if wm:
+            watermark(self.im, behind=True)
 
     # ---------- 字 ----------
     def T(self, xy, t, fo, c, a='la', check=True):
@@ -207,7 +252,9 @@ class Chart:
 
     def save(self, path, mobile=True):
         out = self.im.resize((self.W * SS, self.H * SS), Image.LANCZOS)
-        out.save(path)
+        from PIL.PngImagePlugin import PngInfo
+        meta = PngInfo(); meta.add_text('wm', '1' if self.wm else '0')   # longpost_img.py 看這個，已有水印就不再蓋一次
+        out.save(path, pnginfo=meta)
         if mobile:   # X 手機上大約 390px 寬（3 倍螢幕＝1170 像素）
             m = self.im.resize((1170, round(self.H * 1170 / self.W)), Image.LANCZOS)
             m.save(os.path.splitext(path)[0] + '.m.png')
@@ -237,5 +284,8 @@ def demo(path):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--demo':
         demo(sys.argv[2])
+    elif len(sys.argv) >= 3 and sys.argv[1] == '--stamp':
+        for f in sys.argv[2:]:
+            print(stamp(f))
     else:
         print(__doc__)
