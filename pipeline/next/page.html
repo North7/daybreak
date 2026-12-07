@@ -713,6 +713,14 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
    2 下面三種拆成自己的卡：換了讀數本身（分子分母或資料不同）；自己有一套門檻或回測、會得出不同看法；管的時間長度和卡片不同。
    3 歸類：頁＝大問題，段＝小問題，卡放在它的看法真正回答的那一段（例：頂部三指標放頂部訊號、Hash Ribbons 放礦工、各幣齡成本放成本線）。
    4 拆卡和換段寫在 layout.py（各頁建好之後、讀數之前），新卡的看法、讀數、強度、管多久照常各加一筆；舊的 k＋m 截圖網址在下面 MV 對到新卡。 */
+/* ㊼ 整頁讀得到、找得到（2026-12-07 使用者：「整體優化一下產品UI」，看了盤點和六條規則後「1–6 全做」）。
+   1 判讀句一行至少約 18 個中文字：卡片窄於 760px 時大數字和判讀上下排（改 ② 的「左邊數字，右邊結論」：寬卡左右、窄卡上下）。原本 520px 才換，1440px 寬的半寬卡有 40 張判讀句被擠到 130–300px。
+   2 沒有展開可點的字不截斷（㊳ 擴到卡片和找圖）：圖名旁的資料來源放不下就換行；找圖小卡的圖名完整顯示；手機清單列兩排（上排圖名｜數值｜走勢，下排看法整寬、最多兩行，點了打開整張卡）。
+   3 圖不出框：縱軸截斷（dom）時線裁在圖框裡，截掉的那一邊畫一條虛線加一行小字「高於 X 的部分截掉」；小圖（MINI）不畫線尾標籤（原本底塊寬度算成負的，console 一直報錯）。
+   4 手機浮動元件不蓋內容：往下捲時訊號膠囊、段落圓環收到右緣只露一點；往上捲或停 0.9 秒就用彈簧回來（.oc.scd）。
+   5 找得到：找圖搜圖名、英文名、段名、頁名，再加代號、主讀數名、別名（MALS）和視圖名；用視圖名搜到時小卡標「符合：「四象限」視圖」，點了直接開到那個視圖。
+     圖名照「業界叫法＋冒號白話」：大家怎麼叫這張圖（四象限、OI、URPD），名字裡就要有；英文名正式指標名照官方大小寫，冒號後面句首大寫。
+   6 新加的卡、視圖照這幾條檢查：判讀句寬度、字有沒有被截、縱軸截斷有沒有出框、搜它的常見叫法找不找得到。 */
 .hrc { display: inline-block; font: 600 9.5px/1.2 var(--f-mono); font-style: normal; letter-spacing: .08em; color: var(--k2); padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
 .sy-v > .hrc { margin-right: 6px; padding: 2px 6px; font-size: 10.5px; vertical-align: 3px; } .sy-t .hrc { margin-left: 8px; vertical-align: 1px; } .fr-t > .hrc { margin-right: 6px; }
 html.share .sy-v > .hrc { display: none !important; }
@@ -845,8 +853,8 @@ html.share .sy-v > .hrc { display: none !important; }
 .oc .rl-n a { color: var(--ink); text-decoration: none; }
 .oc .rl-n a:hover { color: var(--ac); }
 
-/* 窄的卡片：數字和結論上下排 */
-@container (max-width: 520px) { .ol-hl { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } }
+/* 窄的卡片：數字和結論上下排（㊼-1：原本 520px，半寬卡的判讀句被擠到一行 8–15 字，2026-12-07 改 760px） */
+@container (max-width: 760px) { .ol-hl { grid-template-columns: minmax(0, 1fr); row-gap: 14px; } }
 /* 每段的主圖（整列寬）：左邊是答案，右邊是圖，補充在最下面橫跨 */
 @container (min-width: 980px) {
   .fc .ol[data-kind="t"] { display: grid; grid-template-columns: minmax(300px, 31%) minmax(0, 1fr); column-gap: 40px; row-gap: 16px; align-items: start; }
@@ -1137,6 +1145,12 @@ html.share .sy-v > .hrc { display: none !important; }
 .ag-dock.rest b { max-width: 0; margin-left: 0; opacity: 0; }
 .ag-dock.rest:hover b, .ag-dock.rest:focus-visible b { max-width: 260px; margin-left: 8px; opacity: 1; }
 .ag-dock.rest.none { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .8s, visibility 0s .8s; }
+@media (max-width: 700px) {
+  /* ㊼-4 往下捲時讓位：膠囊滑到右緣外、留 10px；段落圓環往右收、留 8px。往上捲或停下就用彈簧回來 */
+  .oc .ag-dock { transition: translate .6s var(--spring), transform .55s var(--spring), opacity .3s, visibility 0s; }
+  .oc.scd .ag-dock { translate: calc(100% + 2px) 0; }
+  .oc.scd .oc-side.on:not(.open) { transform: translateX(22px); }
+ }
 @media (max-width: 700px) { .ag-dock { right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); height: 22px; padding: 0 8px; } .ag-dock b { display: none; } .ag-dock:not(.x) u, .ag-dock.rest:hover u, .ag-dock.rest:focus-visible u { display: inline; margin-left: 6px; } }
 /* 有訊號（⑲ 6 .has）：訊號點＋數字色塊＋字＋箭頭。要放在上面那條手機規則之後，才蓋得過 u 的顯示規則 */
 .ag-dock.has { height: 34px; padding: 0 11px; background: var(--sheet); border-color: color-mix(in srgb, var(--ac) 55%, transparent); color: var(--ink); font-size: 12px; font-weight: 600; transition: opacity .3s, visibility 0s, scale .18s; }
@@ -1278,7 +1292,8 @@ html.share .sy-v > .hrc { display: none !important; }
 .mp-sg i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); animation: lvbeat 1.6s ease-in-out infinite; } .mp-sg.on { color: var(--k2); } .mp-sg.on i { background: var(--k2); animation: none; }
 .mp-sw { display: none; font-size: 11.5px; line-height: 1.45; color: var(--ink); }   /* ㊺ 異動內容用中性字，顏色只留給偏向 */ .mp-sw.on { color: var(--k2); } .oc-map.sgf .mp-sw { display: block; }   /* 選了「異動」才列出異動內容（手機沒有滑過提示） */
 .mp-s svg { display: block; width: 100%; height: 100%; }
-.mp-nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mp-nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; }
+.mp-hv { font: 500 10.5px/1.35 var(--f-mono); letter-spacing: .02em; color: var(--ink); padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); width: fit-content; }   /* ㊼-5 用視圖名搜到時，標出是哪個視圖（中性色，顏色只留給偏向） */ .mp-hv[hidden] { display: none; }   /* ㊼-2 圖名完整顯示，不截兩行 */
 .mp-r { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: auto; min-height: 1.3em; font-size: var(--t-note); color: var(--k2); font-variant-numeric: tabular-nums; }   /* ㊺ 讀數那一行：偏向（左）、數值（右） */
 .mp-x { margin-left: auto; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-e { margin: 40px 0; font-size: var(--t-body); color: var(--k2); }
@@ -1564,10 +1579,11 @@ html .oc-srcs { padding-left: var(--gx); padding-right: var(--gx); }
 .fr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 58px 12px; align-items: center; column-gap: 10px; min-height: 58px; padding: 9px 4px 9px 8px; border: 0; border-bottom: 1px solid var(--rule); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .5s var(--spring, cubic-bezier(.3, 1.4, .5, 1)), background-color .25s, opacity .45s; }
 .fr:active { transform: scale(.97); background: color-mix(in srgb, var(--ink) 6%, transparent); transition-duration: .12s; }
 .fr:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
-.fr-a { min-width: 0; display: grid; gap: 1px; }
-.fr-n { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.3; } .fr-n span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fr-a { display: contents; }   /* ㊼-2 清單列兩排：上排圖名｜數值｜走勢，下排看法整寬（原本看法擠在圖名下面只剩 5–6 個字） */
+.fr { grid-template-rows: auto auto; row-gap: 3px; } .fr > .fr-go { grid-row: 1 / span 2; } .fr-n { grid-column: 1; grid-row: 1; } .fr-v, .fr-s { grid-row: 1; }
+.fr-n { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.3; } .fr-n span { min-width: 0; text-wrap: pretty; }
 .fr-l { font-style: normal; font: 600 10.5px/1.3 var(--f-mono); letter-spacing: .06em; margin-right: 6px; }   /* ㉞-8 清單列前面的偏向 */
-.fr-t { font-size: 12px; line-height: 1.4; color: var(--soft, var(--k2)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fr-t { grid-column: 1 / 4; grid-row: 2; font-size: 12px; line-height: 1.45; color: var(--soft, var(--k2)); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* 點一列就打開整張卡，所以這裡可以截兩行（㊳） */
 .fr-v { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fr-s { position: relative; width: 58px; height: 24px; } .fr-s svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .fr-go { color: var(--k2); display: grid; place-items: center; } .fr-go svg { width: 12px; height: 12px; }
@@ -1596,7 +1612,7 @@ html.share .frl { display: none; }
    5. 數量型指標和價格的 30 天漲跌並排，只放在卡片寫了 pr（一升一降各代表什麼）的圖；方向相反時標那張卡自己的白話標籤（不寫「背離」），點開寫怎麼算、代表什麼，圖上淡色標出比的那 30 天（2026-12-06 使用者：「背離」沒解釋、圖上沒標記；賣壓累積這種用價格算出來的指數本來就跟價格反向，不放）。
    6. 不帶方向的分段（籌碼厚、薄）不用綠和紅，用琥珀和青，並在圖上直接標價位和顆數。
    7. 分享模式（?share、?share=45，可加 &k=圖代號）：字級 ×1.3、藏按鈕和導覽、加頁尾、固定 16:9 或 4:5、動畫全關。 */
-.ol-src { margin-left: auto; min-width: 0; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .02em; color: var(--k2); }
+.ol-src { margin-left: auto; min-width: 0; max-width: 46%; text-align: right; overflow-wrap: anywhere; font: 500 10.5px/1.4 var(--f-mono);   /* ㊼-2 放不下就換行，不截成「…」 */ letter-spacing: .02em; color: var(--k2); }
 .ol-src ~ .fx-b { margin-left: 10px; }
 /* ㉑ 圖示（2026-11-11，使用者：「看看還有沒有文字可以換 icon 的地方，或者文字可以加 icon 的地方」，選 1–7 全做）。整套規則：
    1. 一套畫法：16×16 格、1.5 線寬、圓頭、只有線沒有填色，顏色跟旁邊的字（currentColor）。路徑都在程式的 ICP，用 IC(名) 畫按鈕裡的 16px 圖示、ICS(名) 畫跟字一起排的小圖示（大小 = 字的 .95 倍）。
@@ -1909,6 +1925,7 @@ function initOC() {
        網點只留在晨昏指數（dots）和頁首的點陣，那是指數本身的畫法，不是填色 */
     const AF = .22;
     defs += `<linearGradient id="${id}g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><mask id="${id}k" maskUnits="userSpaceOnUse" x="0" y="${y1}" width="${pw}" height="${yb - y1}"><rect x="0" y="${y1}" width="${pw}" height="${yb - y1}" fill="url(#${id}g)"/></mask><clipPath id="${id}c"><rect x="0" y="0" width="${pw}" height="${yb}"/></clipPath>`;
+    if (s.dom) defs += `<clipPath id="${id}d"><rect x="-3" y="${y1 - 2}" width="${pw + 6}" height="${yb - y1 + 4}"/></clipPath>`;   /* ㊼-3 */
     /* 上格：價格（對數）。可以是 K 線，可以疊成本線、籌碼柱、泡泡 */
     let Yp = null, btcY = null;
     if (!one && !MINI) {
@@ -1932,7 +1949,7 @@ function initOC() {
     const tf = TF[s.tf || (s.log || one ? 'log' : 'lin')], vs = [];
     S.forEach(q => { if (q.hide || q.y2) return; rows.forEach(r => { const v = r[q.c]; if (v != null && (tf !== TF.log || v > 0)) vs.push(v); }); if (q.t === 'cand') rows.forEach(r => { vs.push(r[q.h], r[q.l]); }); if (q.base != null) vs.push(q.base); if (q.t === 'bar') vs.push(q.base || 0); });
     { const d0 = Math.min.apply(null, vs), d1 = Math.max.apply(null, vs), sp = (d1 - d0) || Math.abs(d1) || 1; (s.refs || []).forEach(r => { if (r.v >= d0 - sp && r.v <= d1 + sp) vs.push(r.v); }); }   /* 離資料太遠的參考線不拿來撐開刻度，不然線會被壓成一條 */
-    let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); if (s.dom) { lo = s.dom[0]; hi = s.dom[1]; } if (s.sym) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; } if (s.minr) { lo = Math.min(lo, -s.minr); hi = Math.max(hi, s.minr); }
+    let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); const cutH = s.dom && hi > s.dom[1], cutL = s.dom && lo < s.dom[0]; if (s.dom) { lo = s.dom[0]; hi = s.dom[1]; } if (s.sym) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; } if (s.minr) { lo = Math.min(lo, -s.minr); hi = Math.max(hi, s.minr); }
     const a = tf(lo), b = tf(hi), pad = s.dom ? 0 : ((b - a) * .07 || 1), Y = v => yb - 4 - (tf(v) - (a - pad)) / ((b - a + 2 * pad) || 1) * (yb - y1 - 8), cl = y => Math.max(y1, Math.min(yb, y)), af = s.f;
     /* 底色：期間、區帶 */
     const spl = [];   /* 段落的標籤：擠在一起時留比較長的那一段（㉕） */
@@ -1983,7 +2000,7 @@ function initOC() {
         g += `<path d="${d}" fill="none" stroke="${CV(h1)}" stroke-width="${sw}" stroke-linejoin="round" clip-path="url(#${ca})"/><path d="${d}" fill="none" stroke="${CV(l1)}" stroke-width="${sw}" stroke-linejoin="round" clip-path="url(#${cb})"/>`;
       } else {
         if (q.fill || (nvis === 1 && !one)) g += `<path d="${area(rows, col, X, Y, yb)}" fill="${CV(q.col || 'ink')}" fill-opacity=".3" mask="url(#${id}k)"/>`;
-        g += `<path d="${d}" fill="none" stroke="${CV(q.col)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linejoin="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ''}/>`;
+        g += `<path d="${d}" fill="none" stroke="${CV(q.col)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linejoin="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ''}${s.dom ? ` clip-path="url(#${id}d)"` : ''}/>`;   /* ㊼-3 縱軸截斷（dom）時線裁在圖框裡 */
       }
       if (main) shim = d; const z = atv(rows, col, null); if (z[col] != null && !q.dash) ends.push([X(z[0]), Y(z[col]), CV(tone(s, q)), main, s.notag ? null : tg(q, z[q.vc != null ? q.vc : col])]); dots.push({ c: col, Y, col: q.col });
     })(q.y2 && Y2 ? Y2 : Y); if (g.length > g0) g = g.slice(0, g0) + `<g class="sr" data-s="${i}">` + g.slice(g0) + '</g>'; for (let j = e0; j < ends.length; j++) ends[j].si = i; });
@@ -1998,10 +2015,12 @@ function initOC() {
     /* 標記：空心圓＋文字；文字太擠就只留比較新的 */
     const gm0 = g.length, lm0 = ltxt.length; const kept = []; (s.marks || []).filter(m => m.d >= t0 && m.d <= tE).sort((p, q) => q.d - p.d).forEach(m => { const onP = m.on === 'p', Ym = onP ? Yp : Y; if (!Ym) return; const x = X(m.d), y = Ym(m.v), cc = CV(m.col), lb = T(m.zh, m.en); g += `<circle cx="${F1(x)}" cy="${F1(y)}" r="3.6" fill="var(--sheet)" stroke="${cc}" stroke-width="1.5"/>`; if (!lb) return; const wd = tw(lb) + 18, side = m.up ? 1 : 0, tx = Math.max(wd / 2, Math.min(pw - wd / 2, x)); if (kept.some(q => q[2] === side && Math.abs(q[0] - tx) < (q[1] + wd) / 2)) return; kept.push([tx, wd, side]); const ty = m.up ? Math.max((onP ? 10 : y1 + 10), y - 9) : Math.min(yb - 3, y + 15); ltxt += `${PL(tx, ty, lb, cc, 'middle', 1, [0, pw])}`; });
     if (g.length > gm0) g = g.slice(0, gm0) + '<g class="mk">' + g.slice(gm0) + '</g>'; if (ltxt.length > lm0) ltxt = ltxt.slice(0, lm0) + '<g class="mk">' + ltxt.slice(lm0) + '</g>';   /* ㉟ 3 標記是主角那條的：單看別條時一起變淡 */
-    g += ltxt + ltx2; if (shim) g += `<path class="shim" pathLength="1000" d="${shim}"/>`;
+    g += ltxt + ltx2; if (shim) g += `<path class="shim" pathLength="1000" d="${shim}"${s.dom ? ` clip-path="url(#${id}d)"` : ''}/>`;   /* ㊼-3 流光也裁在框裡 */
     ends.forEach(e => { const ga = e.si != null ? `<g class="sr" data-s="${e.si}">` : '', gz = ga ? '</g>' : ''; g += ga; if (e[3]) g += `<circle class="pulse" style="stroke:${e[2]}" cx="${F1(e[0])}" cy="${F1(e[1])}" r="5"/>`; g += `<circle cx="${F1(e[0])}" cy="${F1(e[1])}" r="${e[3] ? 4 : 2.6}" fill="${e[2]}"/>` + gz; if (e[4] != null) tags.push(Object.assign([e[1], e[4], e[2], e[3]], { si: e.si })); });
     { const th = 14 * FSC; tags.sort((p1, p2) => p1[0] - p2[0]); let ly = -1e9; tags.forEach(t => { t[4] = Math.max(t[0], ly + th, y1 + 8); ly = t[4]; }); let uy = yb - 7; for (let i = tags.length - 1; i >= 0; i--) { tags[i][4] = Math.min(tags[i][4], uy); uy = tags[i][4] - th; }
-      tags.forEach(t => { if (t[4] < y1 + 2) return; if (t.si != null) g += `<g class="sr" data-s="${t.si}">`; g += t[3] ? `<rect x="${pw + 6}" y="${F1(t[4] - th / 2 - .5)}" width="${MR - 7}" height="${F1(th + 1)}" rx="3" fill="${t[2]}"/><text x="${pw + 10}" y="${F1(t[4] + 3.6 * FSC)}" style="fill:var(--sheet);font-weight:600">${esc(t[1])}</text>` : `<rect x="${pw + 6}" y="${F1(t[4] - th / 2)}" width="${MR - 7}" height="${F1(th)}" fill="var(--sheet)"/><text x="${pw + 10}" y="${F1(t[4] + 3.6 * FSC)}" style="fill:${t[2]}">${esc(t[1])}</text>`; if (t.si != null) g += '</g>'; }); }
+      tags.forEach(t => { if (MINI || t[4] < y1 + 2) return; if (t.si != null) g += `<g class="sr" data-s="${t.si}">`; g += t[3] ? `<rect x="${pw + 6}" y="${F1(t[4] - th / 2 - .5)}" width="${MR - 7}" height="${F1(th + 1)}" rx="3" fill="${t[2]}"/><text x="${pw + 10}" y="${F1(t[4] + 3.6 * FSC)}" style="fill:var(--sheet);font-weight:600">${esc(t[1])}</text>` : `<rect x="${pw + 6}" y="${F1(t[4] - th / 2)}" width="${MR - 7}" height="${F1(th)}" fill="var(--sheet)"/><text x="${pw + 10}" y="${F1(t[4] + 3.6 * FSC)}" style="fill:${t[2]}">${esc(t[1])}</text>`; if (t.si != null) g += '</g>'; }); }
+    /* ㊼-3 縱軸截斷的那一邊：框邊一條虛線，旁邊一行小字說截在多少（小圖不標） */
+    if (!MINI) [[cutH, s.dom && s.dom[1], 1], [cutL, s.dom && s.dom[0], 0]].forEach(([on, v, up]) => { if (!on) return; const y = Y(v), vt = split(fm(af, v))[0].replace(/\.0+(?=\D|$)/, ''), tx = T((up ? '↑ 高於 ' : '↓ 低於 ') + vt + ' 的部分截掉', (up ? '↑ Cut above ' : '↓ Cut below ') + vt); g += `<line x1="0" x2="${pw}" y1="${F1(y)}" y2="${F1(y)}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="4" y="${F1(up ? y + 12 * FSC : y - 5 * FSC)}" style="fill:var(--k2);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round">${esc(tx)}</text>`; });
     /* 時間軸、游標 */
     g += xAxis(X, t0, tE, pw, y1, yb, h - 3);
     g += `<g class="cx" visibility="hidden"><line y1="2" y2="${yb}" stroke="var(--ink)" stroke-opacity=".5"/>${dots.map(dd => `<circle r="${dd.p ? 3 : 3.4}" fill="${dd.p ? 'var(--ink)' : CV(dd.col)}" stroke="var(--sheet)" stroke-width="1.5"/>`).join('')}${MINI ? '' : `<g class="cxd" data-pw="${F1(pw)}"><rect y="1" height="${F1(16 * FSC)}" rx="${F1(8 * FSC)}" fill="var(--ink)"/><text y="${F1(1 + 12 * FSC)}" text-anchor="middle" style="fill:var(--sheet);font-weight:600"></text></g>`}</g>`;   /* 2026-11-17 使用者：「hover 的時候需要顯示數據對應的日期」：游標線頂端一個日期標籤（放底下會被手機和主卡的下方小圖列擋住） */
@@ -3155,6 +3174,8 @@ function initOC() {
     sd.addEventListener('pointermove', e => { if (!dg || e.pointerId !== dg.id) return; if (!dg.moved) { if (Math.abs(e.clientY - dg.y0) < 8) return; dg.moved = true; SIDE.scrub = true; try { sd.setPointerCapture(e.pointerId); } catch (e2) {} SIDE.set(1); } const i = at(e.clientY); if (i >= 0 && i !== dg.pick) { dg.pick = i; SIDE.mark(i); } });
     sd.addEventListener('pointerup', end); sd.addEventListener('pointercancel', end); }
   let spyT = 0; window.addEventListener('scroll', () => { if (spyT) return; spyT = setTimeout(() => { spyT = 0; spy(); }, 90); }, { passive: true });
+  /* ㊼-4 手機往下捲時，訊號膠囊和段落圓環收到右緣讓出內容；往上捲或停下 0.9 秒就彈回來 */
+  { let ly = window.scrollY, idT = 0; window.addEventListener('scroll', () => { if (!PHQ || !PHQ.matches) { el.classList.remove('scd'); return; } const y = window.scrollY, d = y - ly; ly = y; if (d > 4 && y > 160) el.classList.add('scd'); else if (d < -4) el.classList.remove('scd'); clearTimeout(idT); idT = setTimeout(() => el.classList.remove('scd'), 900); }, { passive: true }); }
   /* 頭部那句話裡的關鍵數字用主題色（整頁只有這裡和異動的小點用橘紅） */
   const hx = () => Array.prototype.slice.call(stg.querySelectorAll('.ov-lead, .br-h')).forEach(e2 => { e2.innerHTML = esc(e2.textContent).replace(/([+\-−]?[$]?\d[\d,.]*\s?(?:%|億|萬|兆|[KMB](?![A-Za-z])))/g, '<b class="hx">$1</b>'); });
   /* 一頁的代表圖和代表數字（給退到後面的卡片當預覽） */
@@ -3285,12 +3306,14 @@ function initOC() {
   const reOne = key => { if (key === 'F') { if (!fx) return; renderLead('F'); key = fx.k + '_' + fx.i; } const pp = String(key).split('_'), ol = $('#oc-ol' + key), c = keyC(key); if (!ol || !c || !SEC[+pp[0]]) return; { const f0 = ol.closest('.fc'); if (f0) f0.classList.add('m-re'); } const ob0 = $('#oc-b' + key), ot0 = ob0 ? ob0.textContent : ''; keep(() => { const R1 = fill(ol, c, key, true); SEC[+pp[0]][+pp[1]] = R1; cur1(R1, null); pcur1(R1, null); const ph0 = ol.closest('.fc.ph'); if (ph0) { ph0.classList.remove('lg-all'); phLg(ph0); } }); if (agReHook) agReHook(ol, key, ot0); };
   const goSec = k => { const t = k ? $('#oc-s' + k) : hd; if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
   /* ── 找圖地圖 ── */
+  /* ㊼-5 找圖別名：業界常見叫法、縮寫，圖名和視圖名裡沒有的才加（圖名、英文名、代號、主讀數名、視圖名都已經搜得到） */
+  const MALS = { oiq: 'OI quadrant 象限 OI 未平倉 open interest', oih: 'OI 未平倉 open interest', oieth: 'OI 未平倉 open interest', fh: 'funding 資金費率', basis: 'basis 基差 期貨溢價', basis3m: 'basis carry 套利 基差交易 cash and carry', lqv: 'liquidation 爆倉 清算', urpd: '籌碼 籌碼分布 籌碼地形', strike: 'max pain 最大痛點 期權 選擇權', ivt: 'IV 期權 選擇權 波動率曲面 skew', vol: 'IV RV DVOL 期權 選擇權', qexp: 'quantum 量子 P2PK', 'pr-us': 'premium 溢價 coinbase premium', stab: 'stablecoin 穩定幣 USDT USDC', dd: 'drawdown 回撤 跌幅', pl: 'power law 冪律 彩虹', hnupl: 'NUPL', soprf: 'SOPR', npl: 'NRPL', cvdd: 'CVDD 地板', profit: '獲利供給 supply in profit', etfb: 'ETF basis 基差交易', lsa: '多空比 long short ratio', hlw: 'Hyperliquid whale 鯨魚 大戶', svol: 'volume 成交量', spl: 'transfer volume in loss 虧損轉移', tk: 'taker CVD 主動買賣', svd: 'CVD taker' };
   let MAP = [], MLN = '', MLV = '', MHR = '', MSG = false;   /* MSG＝只看有異動（獨立開關，可以和偏向、管多久一起用，㊺） */   /* MHR＝看法管多久的篩選（2026-12-06） */
     /* MLN＝找圖的偏向篩選（2026-12-02 使用者：「我需要知道今天什麼指標偏多，或者偏空」）；同一次瀏覽內記住 */
   const mapVw = c => ((c.say || {}).items || []).find(q => q.view), mapLn = c => { const v = mapVw(c); return v ? (TN[v.tone] ? v.tone : 'neu') : ''; };
   const mapVal = c => { try { if (isT(c)) { const s0 = SP(c), q0 = hero(s0); return fm(q0.f || s0.f, atv(s0.rows, q0.c, null)[q0.c]); } return c.hs ? sval(c) : ''; } catch (e0) { return ''; } };
   function mapDraw() { const list = MAP.filter(it => it.el && !it.el.hidden && !it.ok); let i = 0; const step = () => { if ($('#oc-map').hidden) return; for (let n = 0; n < 7 && i < list.length; n++, i++) { const it = list[i], bx = it.el.querySelector('.mp-s'), c = it.c; if (it.ok || !document.contains(bx)) continue; try { if (isT(c)) mini(bx, c, 2.4); else if (c.dist) dspark(bx, c); else if (c.list) lspark(bx, c); else if (c.grid) gspark(bx, c); else if (c.xy) xspark(bx, c); else if (c.strip) sspark(bx, c); } catch (e0) {} it.ok = 1; } if (i < list.length) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  function mapFilter() { const q = ($('#oc-mapq').value || '').trim().toLowerCase(); let n = 0; MAP.forEach(it => { const hit = (!q || it.key.indexOf(q) >= 0 || (hz && window.DaybreakHans && (it.hk || (it.hk = window.DaybreakHans.conv(it.key))).indexOf(q) >= 0)) && (!MLN || it.ln === MLN) && (!MSG || !!it.sg) && (!MHR || it.hr === MHR) && (!MLV || !mapLvOn() || String(it.lv) === MLV); it.el.hidden = !hit; if (hit) n++; }); $('#oc-map').classList.toggle('sgf', MSG); $$('.mp-sec', $('#oc-mapg')).forEach(sec => { sec.hidden = !sec.querySelector('.mp-t:not([hidden])'); }); mapLvBar(); $('#oc-mapn').textContent = q || MLN || MHR || MSG ? T(n + ' 張符合', n + ' match' + (n === 1 ? '' : 'es')) : T('共 ' + MAP.length + ' 張圖', MAP.length + ' charts'); const em = $('#oc-mape'); if (em) em.hidden = n > 0; mapDraw(); }
+  function mapFilter() { const q = ($('#oc-mapq').value || '').trim().toLowerCase(); let n = 0; const cv = t => hz && window.DaybreakHans ? window.DaybreakHans.conv(t) : t; MAP.forEach(it => { const main = !q || it.key.indexOf(q) >= 0 || (hz && window.DaybreakHans && (it.hk || (it.hk = cv(it.key))).indexOf(q) >= 0), vh = !main ? (it.vws || []).find(v => v.t.indexOf(q) >= 0 || (hz && cv(v.t).indexOf(q) >= 0)) : null; it.mv = vh ? vh.vi : -1; { const hv = it.el.querySelector('.mp-hv'); if (hv) { hv.hidden = !vh; hv.textContent = vh ? T('符合：「' + vh.zh + '」視圖', 'Match: “' + (vh.en || vh.zh) + '” view') : ''; } } const hit = (main || !!vh) && (!MLN || it.ln === MLN) && (!MSG || !!it.sg) && (!MHR || it.hr === MHR) && (!MLV || !mapLvOn() || String(it.lv) === MLV); it.el.hidden = !hit; if (hit) n++; }); $('#oc-map').classList.toggle('sgf', MSG); $$('.mp-sec', $('#oc-mapg')).forEach(sec => { sec.hidden = !sec.querySelector('.mp-t:not([hidden])'); }); mapLvBar(); $('#oc-mapn').textContent = q || MLN || MHR || MSG ? T(n + ' 張符合', n + ' match' + (n === 1 ? '' : 'es')) : T('共 ' + MAP.length + ' 張圖', MAP.length + ' charts'); const em = $('#oc-mape'); if (em) em.hidden = n > 0; mapDraw(); }
   /* 找圖的強度篩選（2026-12-02）：選了偏多或偏空才出現第二排：全部／強烈／明顯／略偏／不分級（有才出現），數字跟著上面選的偏向；下面一行小字講強度怎麼量 */
   const mapLvOn = () => MLN === 'up' || MLN === 'down';
   function mapLvBar() { const b = $('#oc-mapv'); if (!b) return; if (!mapLvOn()) { b.hidden = true; return; }
@@ -3304,7 +3327,7 @@ function initOC() {
     const m = $('#oc-map'); if (!m.hidden) return; if (CH.some(c => c.lz)) { el.classList.add('lzw'); loadAll().then(() => { el.classList.remove('lzw'); openMap(); }, () => el.classList.remove('lzw')); return; } MAP = [];
     $('#oc-mapt').textContent = T('找圖', 'Find a chart'); $('#oc-mapi').innerHTML = IC('find'); const inp = $('#oc-mapq'); inp.value = ''; inp.placeholder = T('輸入圖名，例如「溢價」「SOPR」', 'Type a name, e.g. “premium”, “SOPR”'); inp.setAttribute('aria-label', T('搜尋圖名', 'Search chart names'));
     { const xb = $('#oc-mapx'), tc = T('關閉（Esc）', 'Close (Esc)'); xb.innerHTML = IC('close'); xb.dataset.tip = tc; xb.setAttribute('aria-label', tc); }
-    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length, ln = mapLn(c), vw = mapVw(c), lv = LVD(vw), g2 = c.sig || [], sg = g2.length ? (sgOn(c) ? 'new' : 'on') : ''; MAP.push({ c, ci: c2, gi, i, ln, lv, sg, hr: c.hr || '', key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '')).toLowerCase() }); tiles += `<button type="button" class="mp-t${sg === 'new' ? ' sg' : ''}" data-mi="${idx}"><span class="mp-m">${HRC(c.hr)}${sg ? `<span class="mp-sg${sg === 'on' ? ' on' : ''}" data-tip="${esc(L2(g2[0].tz, g2[0].te))}${g2.length > 1 ? esc(T('（另有 ' + (g2.length - 1) + ' 則）', ' (+' + (g2.length - 1) + ' more)')) : ''}"><i aria-hidden="true"></i>${sg === 'on' ? T('持續中', 'Ongoing') : T('異動', 'Signal')}</span>` : ''}</span><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span>${sg ? `<span class="mp-sw${sg === 'on' ? ' on' : ''}">${g2.map(q => esc(L2(q.tz, q.te))).join(T('；', '; '))}</span>` : ''}<span class="mp-r">${ln ? `<b class="mp-l" style="--lc:var(--${TN[ln][2]})"${lvTip(vw)}>${T(TN[ln][0], TN[ln][1])}${lvm(vw)}</b>` : ''}<span class="mp-x">${esc(mapVal(c))}</span></span></button>`; }));
+    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length, ln = mapLn(c), vw = mapVw(c), lv = LVD(vw), g2 = c.sig || [], sg = g2.length ? (sgOn(c) ? 'new' : 'on') : ''; MAP.push({ c, ci: c2, gi, i, ln, lv, sg, hr: c.hr || '', key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '') + ' ' + (c.k || '') + ' ' + (c.hz || '') + ' ' + (c.he || '') + ' ' + (MALS[c.k] || '')).toLowerCase(), vws: (c.modes || []).map((m, vi) => ({ vi, zh: m.mz || '', en: m.me || '', t: ((m.mz || '') + ' ' + (m.me || '')).toLowerCase() })).filter(v => v.t.trim()) });   /* ㊼-5 搜尋也找代號、主讀數名、別名；視圖名另外放，搜到時標出是哪個視圖 */ tiles += `<button type="button" class="mp-t${sg === 'new' ? ' sg' : ''}" data-mi="${idx}"><span class="mp-m">${HRC(c.hr)}${sg ? `<span class="mp-sg${sg === 'on' ? ' on' : ''}" data-tip="${esc(L2(g2[0].tz, g2[0].te))}${g2.length > 1 ? esc(T('（另有 ' + (g2.length - 1) + ' 則）', ' (+' + (g2.length - 1) + ' more)')) : ''}"><i aria-hidden="true"></i>${sg === 'on' ? T('持續中', 'Ongoing') : T('異動', 'Signal')}</span>` : ''}</span><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span><span class="mp-hv" hidden></span>${sg ? `<span class="mp-sw${sg === 'on' ? ' on' : ''}">${g2.map(q => esc(L2(q.tz, q.te))).join(T('；', '; '))}</span>` : ''}<span class="mp-r">${ln ? `<b class="mp-l" style="--lc:var(--${TN[ln][2]})"${lvTip(vw)}>${T(TN[ln][0], TN[ln][1])}${lvm(vw)}</b>` : ''}<span class="mp-x">${esc(mapVal(c))}</span></span></button>`; }));
       if (tiles) html += `<section class="mp-sec"><h4><span>${p2(c2)}</span>${CHI(ch.id) ? ICS(ch.id, 'ch') : ''}${esc(T(ch.zh, ch.en))}<small>${esc(T(ch.qz, ch.qe))}</small></h4><div class="mp-g">${tiles}</div></section>`; });
     $('#oc-mapg').innerHTML = html + `<p class="mp-e" id="oc-mape" hidden>${T('沒有符合的圖。試試別的字，或清空搜尋。', 'No chart matches. Try another word or clear the search.')}</p>`;
     $$('.mp-t', $('#oc-mapg')).forEach(b2 => { MAP[+b2.dataset.mi].el = b2; });
@@ -3336,7 +3359,7 @@ function initOC() {
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, () => { const sc = $('#oc-secs'), on = sc && sc.classList.contains('spot'); if (on || ev === 'wheel' || ev === 'touchstart') seekN++; if (on) sc.classList.remove('spot'); }, { passive: true }));   /* 捲到一半使用者自己滑，就不再補捲 */
   const seekEl = (gk, i, key) => { const o2 = document.getElementById('oc-ol' + gk + '_' + i), card = o2 ? o2.closest('.fc') : null; if (card) { card.classList.add('in'); return card; } const rw = $('#oc-secs .fr[data-fx="' + gk + '_' + i + '"]') || (key ? $('#oc-secs .fr[data-k="' + key + '"]') : null); if (rw) { const l = rw.closest('.frl'); if (l) l.classList.add('in'); } return rw; };
   function mapGo(idx) { const it = MAP[idx]; if (!it) return; closeMap(); if (fx) closeFx(); const far = it.ci !== ci; if (far) goCh(it.ci);
-    const t0 = performance.now(), sc = $('#oc-secs'), find = () => { if (ci !== it.ci) { if (performance.now() - t0 < 8000) setTimeout(find, 80); return; } const t = +sc.dataset.ci === it.ci && !sc.classList.contains('sw') ? seekEl(it.gi + 1, it.i, it.c.k) : null; if (t) { seek(t); return; } if (performance.now() - t0 < 8000) setTimeout(find, 60); }; setTimeout(find, far ? 200 : 40); }
+    const t0 = performance.now(), sc = $('#oc-secs'), find = () => { if (ci !== it.ci) { if (performance.now() - t0 < 8000) setTimeout(find, 80); return; } const t = +sc.dataset.ci === it.ci && !sc.classList.contains('sw') ? seekEl(it.gi + 1, it.i, it.c.k) : null; if (t) { if (it.mv >= 0 && (it.c._m || 0) !== it.mv) { const key = (it.gi + 1) + '_' + it.i; it.c._m = it.mv; if ($('#oc-ol' + key)) reOne(key); }   /* ㊼-5 用視圖名找到的，直接開到那個視圖 */ seek(t); return; } if (performance.now() - t0 < 8000) setTimeout(find, 60); }; setTimeout(find, far ? 200 : 40); }
   document.addEventListener('keydown', e => { const m = $('#oc-map'); if (!m) return;
     if (m.hidden) { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) && !fx && el.getBoundingClientRect().bottom > 80 && el.getBoundingClientRect().top < window.innerHeight - 80) { e.preventDefault(); openMap(); } return; }
     if (e.key === 'Escape') { e.preventDefault(); closeMap(); } else if (e.key === 'Enter') { const f1 = MAP.find(it => it.el && !it.el.hidden); if (f1) mapGo(MAP.indexOf(f1)); } });
