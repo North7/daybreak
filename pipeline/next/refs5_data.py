@@ -152,7 +152,7 @@ def build(L, dn, X):
         Q, QE, qs, b = x['names'], x['names_en'], x['quads'], x['base']; QC = ['up', 'c3', 'c4', 'dn']; f = x['fst']
         mk = [dict(d=e['dn'], v=e['px'], on=0, col='c5', up=0, zh='%s 去槓桿' % ym(e['d']), en='%s flush' % e['d'][:7]) for e in x['flush']]
         rws = [[r[0], r[1], r[2], r[3], r[4]] for r in x['rows']]
-        X['oiq'] = dict(k='oiq', zh='未平倉量和價格：誰在推價格', en='Open Interest vs Price: Who Is Moving It', src='Coinalyze · {d}', link=x.get('link'),
+        X['oiq'] = dict(k='oiq', zh='未平倉量四象限：誰在推價格', en='Open Interest quadrants: who is moving price', src='Coinalyze · {d}', link=x.get('link'),
           hs=dict(v=Q[x['q']], ve=QE[x['q']], f='txt'),
           modes=[dict(mz='四象限', me='Quadrants', hz='BTC 價格（顏色＝近 30 天屬於哪一格）', he='BTC price (colour = the quadrant of the past 30 days)', f='usd0', rows=rws, p=None, one=1, kw=0, hero=0, hs=dict(v=Q[x['q']], ve=QE[x['q']], f='txt'),
                       ser=[ser(1, zh='BTC 價格', en='BTC price', t='cat', cc=2, cols=QC, w=2, names=[[Q[i], QE[i]] for i in range(4)])], marks=mk,
@@ -176,7 +176,7 @@ def build(L, dn, X):
           de='What it is: the 30-day change in price and in open interest (in BTC) placed in four quadrants: price up, OI up = new longs; price up, OI down = short covering; price down, OI down = long liquidation; price down, OI up = new shorts. Analysts at Coinalyze and CryptoQuant use it to see who is moving price. It also marks full deleveraging days, with open interest down %d%%+ in a day and funding not positive; 2026-02-06 was one. '
              'How to read it: the price line takes the colour of each day\'s quadrant (the legend shows how often each was higher 90 days later), and orange circles mark full deleveraging. The second view is the 30-day change in open interest. '
              'Caveats: open interest covers 11 perpetuals on 7 venues, added over time, so part of the long-run rise is new contracts; the quadrant backtest is daily, so neighbouring days overlap heavily and there are far fewer independent cases. A reading only.' % -x['th'])
-    else: _na(X, 'oiq', '未平倉量和價格：誰在推價格', 'Open Interest vs Price: Who Is Moving It', 'deriv.oiq', 'Coinalyze')
+    else: _na(X, 'oiq', '未平倉量四象限：誰在推價格', 'Open Interest quadrants: who is moving price', 'deriv.oiq', 'Coinalyze')
 
 
 def rows_v(rows, d, c):
