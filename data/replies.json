@@ -2,30 +2,5 @@
  "date": "2026-12-07",
  "data_date": "2026-12-06",
  "edition": 61,
- "items": [
-  {
-   "lang": "en",
-   "style": "口語版",
-   "quote_own": null,
-   "image": null,
-   "tone": null,
-   "thread": null,
-   "kind": "reply",
-   "status": "send",
-   "author": "ThePeterMick",
-   "name": "Peter Mick",
-   "followers": 39769,
-   "id": "2129552553641644454",
-   "url": "https://x.com/ThePeterMick/status/2129552553641644454",
-   "posted": "Sun Dec 06 12:24:28 +0000 2026",
-   "summary": "分析：X 公開了演算法的正式設定，陌生人看你的帖打 75 折、同一個 feed 第二則 62.5%、自己串裡的回覆不被 spam 標籤查",
-   "angle": "不重講他的清單，補一個他沒寫、我們自己在原始碼裡找到的：新帳號開關（陌生人權重 0.00001），門檻現在是 0 所以沒開",
-   "take": "還有一個沒開的新帳號開關",
-   "sources": "xai-org/x-algorithm e19d150（2026-12-05）：vm-ranker/params.rs rust_home_mixer_new_user_oon_weight_factor 0.00001、rust_home_mixer_new_user_age_threshold_secs 0、rust_home_mixer_oon_weight_factor 0.75；vm-ranker/scoring/value_model.rs scoring_context()、NEW_USER_MIN_FOLLOWING 5",
-   "note": "使用者點名（貼網址）；英文帖用回覆；39,769 粉、發文約 12 小時、21 萬瀏覽；不是 BTC 帖",
-   "reply": "One more in vm-ranker/params.rs: a new-user switch\nViewer account younger than a set age, following 5+ people, and strangers' posts drop from 0.75 to 0.00001\nThat age is set to 0 seconds right now, so it never fires\nWorth watching if that number moves",
-   "n": 1,
-   "order": 1
-  }
- ]
+ "items": []
 }
