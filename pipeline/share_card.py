@@ -11,7 +11,6 @@ import json, os, re, sys, argparse, datetime as dt
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from post_facts import stage_progress, etf7, facts
-from watermark import watermark, pnginfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -61,7 +60,7 @@ def card(lang, latest, notes, F, out):
         f = y / (H - 1); d.line([(0, y), (W, y)], fill=tuple(round(t[j] + (b[j] - t[j]) * f) for j in range(3)))
     for gy in range(DOT_STEP // 2, H, DOT_STEP):   # 網點底紋
         for gx in range(DOT_STEP // 2, W, DOT_STEP): d.ellipse([gx - 1, gy - 1, gx + 1, gy + 1], fill=DOT)
-    watermark(img, F['dir'], behind=True)   # 2026-12-07 淡水印 Daybreak＋@aronlabX 墊在底紋上、字的下面（規格見 watermark.py）
+    # 2026-12-07 不加水印（使用者：「日報分享圖不需要水印，上面主要是文字，加水印太花」）；推薦圖表配圖照加，見 watermark.py
     d.rectangle([M, 52, W - M, 58], fill=INK)   # 號外粗頂線
     tag = F['cjk'](26, 900) if lang == 'zh' else F['mono'](22, 800)
     tw = d.textlength(T['tag'], font=tag); d.rectangle([M, 76, M + tw + 28, 116], fill=RED); d.text((M + 14, 96), T['tag'], font=tag, fill='#FFFFFF', anchor='lm')
@@ -128,7 +127,7 @@ def card(lang, latest, notes, F, out):
     d.arc([M, fy - 14, M + 28, fy + 14], 180, 360, fill=RED, width=4); d.line([M - 4, fy, M + 32, fy], fill=INK, width=4)
     d.text((M + 44, fy), 'DAYBREAK', font=F['cjk'](20, 900) if lang == 'zh' else F['mono'](20, 800), fill=INK, anchor='lm')
     d.text((W - M, fy), 'X @aronlabX', font=F['mono'](19), fill=INK3, anchor='rm')
-    img.save(out, optimize=True, pnginfo=pnginfo())
+    img.save(out, optimize=True)
     print('wrote', out, 'headline lines', len(lines), 'size', size)
 
 if __name__ == '__main__':
