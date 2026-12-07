@@ -1,6 +1,6 @@
 # Daybreak · Dec 6, 2026 close edition, No.62
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 142 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 143 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-06
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: a bounce built on short covering. Long-term: valuat
 
 BTC close $46,386 (+7.8%)
 
-142 charts. Today: 35 bullish, 53 bearish, 52 neutral, 2 reference charts without a lean.
+143 charts. Today: 35 bullish, 53 bearish, 53 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -298,6 +298,16 @@ What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many time
 Source: CoinMetrics · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
+
+### Similar Days in History
+
+Neutral: The readings most like today's were in Dec 2018. Of the 5 closest matches, 5 were higher a year later, but after Jun 2022 price first fell another 29% within the year; back-tested, this method called direction no better than always guessing up, so it is a history comparison only.
+
+What it shows: What it is: today's readings on 10 on-chain and cycle indicators (valuation, long- and short-term holder profit and loss, realized profit and loss, old-coin movement, miners, sell pressure, liquidity) are each turned into a percentile against their own history since 2013, and history is searched for the days whose percentiles sit closest to today's. Hits within 60 days count as one episode, only days more than a year back qualify, and the 5 closest are listed. How to read it: each line is price over the year after one match, all starting at 0% (the close on the match day); the thick white line is the closest match, and a red line marks an episode that first fell 15% or more within the year. Above 0% means higher than that day, below means lower. Caveats: there are only 5 episodes. Back-tested (each day using only data available then, taking the five closest matches and a majority vote on up or down), the method got the one-year direction right 68% of the time since 2016, about the same as the 69% from always guessing up; at 90 days it was 46% against 60%, which is worse. It shows how similar moments played out; it does not forecast direction.
+
+Source: Daybreak · 12/6
+
+Page: https://daybreak.aronlab.dev/en/charts/simd/
 
 ### Drawdown from the high
 
