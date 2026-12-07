@@ -745,5 +745,39 @@ def netliq(L):   # 2026-12-04 美元淨流動性：和 BTC 同時動、不領先
     x = F(L)['macro_cycle']['nl']
     return V('neu', '流動性和 BTC 同步、不領先', 'Liquidity moves with BTC, not ahead', '淨流動性一年 %s，和 BTC 同方向但同時發生，不能提前看。' % pc(x['yoy'], 1), 'Net liquidity is %s over a year; it moves with BTC at the same time, so it cannot be read ahead.' % pc(x['yoy'], 1))
 
+# ══ 2026-12-07 參考圖第一批五張（refs5_data.py）══
+def qexp(L):   # 搬到新地址和賣出分不出來：一律中性
+    x = O(L).get('qexp')
+    if not x: return None
+    return V('neu', '老幣在搬，搬動不等於賣出', 'Old coins are moving; moving is not selling', '公鑰已公開的幣 7 天 %s 顆，多半是交易所、託管換到新地址；鏈上看不出是換地址還是賣出，不指方向。' % format(x['chg7'], '+,').replace('-', '−'),
+             'Exposed-key coins changed by %s BTC in 7 days, mostly exchanges and custodians moving to new addresses; on-chain data cannot tell a new address from a sale, so no direction.' % format(x['chg7'], '+,'))
+def spl(L):   # 回測：越過 52% 之後 90 天漲跌各半，2025 年以後更差 → 中性
+    x = O(L).get('spl')
+    if not x: return None
+    s = x['st']
+    return V('neu', '虧本賣的人多，但不是底部訊號', 'Many sell at a loss, but it is not a bottom signal', '7 天 %.1f%% 的幣虧本花出（2012 年以來第 %.0f 百分位）；過去越過 %d%% 的 %d 次，90 天後 %d 次較高，和任一天差不多。' % (x['v'], x['pct'], x['th'], s['n'], s['up']),
+             '%.1f%% of coins spent over 7 days moved at a loss (the %.0f percentile since 2012); of %d past crossings above %d%%, %d were higher 90 days later, about the same as any day.' % (x['v'], x['pct'], s['n'], x['th'], s['up']))
+def svol(L):   # 回測：跌勢裡的爆量 8 次 5 次較高，但 3 次又跌 20% 以上 → 中性
+    x = D(L).get('svol')
+    if not x: return None
+    s = x['st']
+    return V('neu', '爆量有人接，但不保證是底', 'Heavy volume was absorbed, but that is no guarantee of a bottom', '跌勢裡的爆量過去 %d 次有 %d 次 90 天後較高，但 %d 次之後又跌 20%% 以上。' % (s['n'], s['up'], len(x['bad'])),
+             'Of %d past volume spikes in a fall, %d were higher 90 days later, but %d fell another 20%%+ first.' % (s['n'], s['up'], len(x['bad'])))
+def basis3m(L):   # 回測：低於美債和高於美債的日子 90 天後差不多 → 中性
+    x = D(L).get('basis3m')
+    if not x: return None
+    a, b = x['below90'], x['above90']
+    return V('neu', '基差%s美債，但不指方向' % ('低於' if x['below'] else '只比'), 'Basis %s the Treasury yield, but no direction' % ('below' if x['below'] else 'barely above' if x['spread'] < 2 else 'above'),
+             '基差 %.1f%%、2 年期美債 %.2f%%。低於美債的日子 90 天後 %d%% 較高，高於美債 %d%%，差別不大。' % (x['v'], x['y2'], a['upp'], b['upp']),
+             'Basis %.1f%%, 2-year yield %.2f%%. Days below the yield were higher 90 days later %d%% of the time, above it %d%%: little difference.' % (x['v'], x['y2'], a['upp'], b['upp']))
+def oiq(L):   # 回測：倉位增加的兩格 90 天後較弱，倉位減少的兩格較好
+    x = D(L).get('oiq')
+    if not x: return None
+    q = x['quads'][x['q']]; b = x['base']; t = better(q, b)
+    nz, ne = x['names'][x['q']], x['names_en'][x['q']]
+    return V(t, nz, ne, '近 30 天價格 %s、未平倉 %s。過去這一格的日子 90 天後 %d%% 較高、中位數 %s；任一天 %d%%、%s。' % (pc(x['px30']), pc(x['oi30']), q['upp'], pc(q['med']), b['upp'], pc(b['med'])),
+             'Price %s and open interest %s over 30 days. Days in this quadrant were higher 90 days later %d%% of the time (median %s); any day %d%% (%s).' % (pc(x['px30']), pc(x['oi30']), q['upp'], pc(q['med']), b['upp'], pc(b['med'])),
+             '未平倉一天少 %d%% 以上的全面去槓桿，或倉位轉為減少' % -x['th'] if x['q'] in (0, 3) else '倉位轉為增加', 'A full deleveraging day (OI down %d%%+), or positions starting to shrink' % -x['th'] if x['q'] in (0, 3) else 'Positions growing again')
+
 FN = {k: v for k, v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('V', 'pc', 'usd', 'better', 'O', 'F', 'D', 'C')}
 FN.update({'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'pr-neg': pr_neg, 'usdt-usd': usdt_usd})

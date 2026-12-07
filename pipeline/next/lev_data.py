@@ -420,7 +420,7 @@ def build(L, N, E, dn, X):
              % (format(top_, ','), fe, z[0], cm(z[2]), z[4], cm(z[3]), z[5], a0[0], days_ + 1))
     else:
         na('hlw', 'Hyperliquid 大戶部位', 'Hyperliquid big accounts', 'deriv.hl_whales', 'Hyperliquid', '這張圖畫 Hyperliquid 帳戶淨值前 2,000 名的 BTC 永續多單、空單和淨部位。', 'This chart shows BTC perpetual longs, shorts and the net position of the top 2,000 Hyperliquid accounts by equity.')
-    return [grp('槓桿', 'Leverage', '做多的槓桿擠不擠，最近是誰在被清算', 'How crowded leveraged longs are, and who has been getting liquidated', ['fh', 'basis', 'oih', 'oieth', 'lsa', 'bfx', 'hlw', 'lqv']),
+    return [grp('槓桿', 'Leverage', '做多的槓桿擠不擠，最近是誰在被清算', 'How crowded leveraged longs are, and who has been getting liquidated', ['fh', 'basis', 'basis3m', 'oih', 'oiq', 'oieth', 'lsa', 'bfx', 'hlw', 'lqv']),
             grp('波動', 'Volatility', '選擇權市場預期接下來會動多大', 'How big a move the options market is pricing', ['vol', 'ivt', 'orng']),
             grp('選擇權', 'Options', '未平倉堆在哪個到期日，錢押在哪一邊', 'Which expiries hold the open interest, and which side money is paying for', ['oi', 'prem', 'pcr']),
             grp('情緒', 'Sentiment', '大家是害怕還是貪心，新手有沒有湧進來', 'Whether the crowd is fearful or greedy, and whether newcomers are pouring in', ['fng', 'wiki'])]

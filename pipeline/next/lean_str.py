@@ -110,6 +110,7 @@ SP = {
     # ── 槓桿 ──
     'fh': (None, 2, 'lvl'),
     'oih': (None, 2, ('pchg', 30)),
+    'oiq': (1, 3, 'lvl'),   # 2026-12-07 四象限：倉位 30 天變化多極端（第二個視圖的 rows）
     'lsa': (None, 2, 'lvl'),
     'lqv': (None, 4, 'lvl'),
     'prem': (None, 3, 'lvl'),

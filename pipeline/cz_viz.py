@@ -218,3 +218,109 @@ def oi_eth(last, to=None):
                 rows=[[dn(d), round(px[d]), round(sh[i], 2), round(tb[d] / 1e9, 2), round(te[d] / 1e9, 2)] for i, d in enumerate(D)][::-1][::2][::-1],
                 src='Coinalyze', link=cz.LINK, exch=cz.exch([s_ for s_, h in E.items() if h]),
                 note='ETH 永續未平倉 ÷（BTC＋ETH 永續未平倉），都換成美元；7 家交易所各 11 個合約；合約陸續上線；只作讀值')
+
+
+# ---------- 2026-12-07 參考圖調查第一批（使用者：「先做第一批 5 張」）----------
+def _bn_spot_long(to, frm='2018-12-01'):
+    """Binance 現貨 BTCUSDT 日線成交量（顆），從 frm 起（_bn_spot 只抓到 TK_FROM）"""
+    out, end = {}, int(to) * 1000 - 1
+    for _ in range(6):
+        u = f'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000&endTime={end}'
+        r = json.loads(subprocess.run(['curl', '-sS', '--max-time', '40', u], capture_output=True, text=True).stdout or '[]')
+        if not isinstance(r, list) or not r: break
+        for k in r:
+            if k[6] < int(to) * 1000: out[ymd(k[0] // 1000)] = float(k[5])
+        end = r[0][0] - 1
+        if ymd(r[0][0] // 1000) < frm: break
+    return out
+
+
+SV_TH, SV_DD, SV_FROM = 3, -15, '2020-01-01'   # 爆量：成交量 ≥ 一年中位數 3 倍，而且 30 天跌 15% 以上；隔 45 天才算新的一次
+
+
+def spot_vol(last, to=None):
+    """現貨成交量 ÷ 自己過去一年的中位數（Binance BTCUSDT＋Coinbase BTC-USD，顆）。Glassnode、CryptoQuant、K33 都用成交量看投降和枯竭。
+    Binance 2022-07 到 2023-03 零手續費，那段量偏大；一年中位數會跟著墊高，影響有限。回測只算跌勢裡的爆量（30 天跌 15% 以上）"""
+    import statistics as st
+    to = int(to or __import__('time').time()) // 86400 * 86400
+    px = _px(to); bn = _bn_spot_long(to)
+    cb = {ymd(t): r['v'] for t, r in (cz.daily('ohlcv-history', ('BTCUSD.C',), to).get('BTCUSD.C') or {}).items()}
+    V = {d: bn[d] + cb[d] for d in bn if d in cb and d <= last}
+    D = sorted(V)
+    if len(D) < 800: raise RuntimeError(f'現貨成交量資料不足（{len(D)} 天）')
+    med = {D[i]: st.median(V[x] for x in D[i - 365:i]) for i in range(365, len(D))}
+    K = [d for d in D if d in med and d >= SV_FROM and d in px]; r = {d: V[d] / med[d] for d in K}
+    A = lambda d, k: (dt.date.fromisoformat(d) + dt.timedelta(days=k)).isoformat()
+    fw = lambda d, k: round((px[A(d, k)] / px[d] - 1) * 100, 1) if A(d, k) in px else None
+    lo = lambda d, k: (lambda v: round((min(v) / px[d] - 1) * 100, 1) if len(v) > k * .9 and A(d, k) in px else None)([px[A(d, j)] for j in range(k + 1) if A(d, j) in px])
+    p30 = lambda d: fw(A(d, -30), 30) if A(d, -30) in px else None
+    ev, lastd = [], None
+    for d in K:
+        hit = r[d] >= SV_TH and (p30(d) or 0) <= SV_DD
+        if hit and (lastd is None or (dt.date.fromisoformat(d) - dt.date.fromisoformat(lastd)).days > 45): ev.append(d)
+        if hit: lastd = d
+    E = [dict(d=d, dn=dn(d), v=round(r[d], 1), px=round(px[d]), p30=p30(d), r90=fw(d, 90), low90=lo(d, 90)) for d in ev]
+    done = [e for e in E if e['r90'] is not None]
+    d1 = K[-1]; top = sorted(K, key=lambda d: -r[d])[:10]
+    rec = [d for d in K if dn(d) > dn(d1) - 14]; pk = max(rec, key=lambda d: r[d])
+    keep = set(top) | set(ev) | set(K[-120:])
+    rows = [[dn(d), round(px[d]), round(r[d], 2)] for k, d in enumerate(K) if k % 2 == 0 or d in keep]
+    return dict(date=d1, v=round(r[d1], 2), vol=round(V[d1]), med=round(med[d1]), pct=_pct(list(r.values()), r[d1]), peak=dict(d=pk, v=round(r[pk], 1), px=round(px[pk])),
+                top=[dict(d=d, dn=dn(d), v=round(r[d], 1)) for d in sorted(top)], low30=round(min(r[d] for d in K[-30:]), 2), ev=E,
+                st=dict(n=len(done), up=sum(1 for e in done if e['r90'] > 0), med=round(st.median(e['r90'] for e in done), 1) if done else None),
+                bad=[e for e in done if e['low90'] is not None and e['low90'] <= -20], base=_base(K, px, SV_FROM), th=SV_TH, dd=SV_DD, rows=rows, from_=SV_FROM,
+                venues=['Binance', 'Coinbase'], src='Binance · Coinalyze', link=cz.LINK,
+                note='Binance BTCUSDT＋Coinbase BTC-USD 現貨日成交量（顆）÷ 過去 365 天中位數；只作讀值')
+
+
+OQ_FROM, OQ_FLUSH = '2021-02-01', -8   # 全面去槓桿：未平倉一天少 8% 以上，而且當天資金費率不是正的；隔 30 天才算新的一次
+OQ = ['新多單進場', '空單回補', '多單被清', '新空單進場']; OQE = ['New longs', 'Short covering', 'Long liquidation', 'New shorts']
+
+
+def oi_quad(last, to=None):
+    """未平倉量（顆，oi_hist 同一組 11 個合約）和價格的 30 天變化放進四格：價漲倉增＝新多單進場、價漲倉減＝空單回補、
+    價跌倉減＝多單被清、價跌倉增＝新空單進場（Coinalyze 自訂指標、CryptoQuant BaykusCharts 的讀法）。
+    另外標出「全面去槓桿」的日子：未平倉一天少 8% 以上、當天資金費率（未平倉加權）不是正的。統計看各格 90 天後"""
+    import statistics as st
+    to = int(to or __import__('time').time()) // 86400 * 86400
+    O = cz.daily('open-interest-history', cz.SYM, to); px = _px(to); tot = {}
+    for s, h in O.items():
+        for t, r in (h or {}).items():
+            d = ymd(t)
+            if d in px: tot[d] = tot.get(d, 0) + (r['c'] / px[d] if s in cz.USD else r['c'])
+    F = cz.daily('funding-rate-history', tuple(FS.values()), to); FO = cz.daily('open-interest-history', tuple(FS.values()), to); w = {}
+    for s in FS.values():
+        for t, r in (F.get(s) or {}).items():
+            oi = ((FO.get(s) or {}).get(t) or {}).get('c')
+            if oi: x = w.setdefault(ymd(t), [0.0, 0.0]); x[0] += r['c'] * PER.get(s, 3) * 365 * oi; x[1] += oi
+    fund = {d: v[0] / v[1] for d, v in w.items() if v[1]}
+    D = [d for d in sorted(tot) if d <= last]; I = {d: i for i, d in enumerate(D)}
+    ch = lambda X, d, k: (X[d] / X[D[I[d] - k]] - 1) * 100 if I[d] >= k else None
+    K = [d for d in D if d >= OQ_FROM]
+    Q = {d: (0 if ch(px, d, 30) >= 0 and ch(tot, d, 30) >= 0 else 1 if ch(px, d, 30) >= 0 else 2 if ch(tot, d, 30) < 0 else 3) for d in K}
+    base = [_fwd(D, px, I[d]) for d in K]; bs = [x for x in base if x is not None]
+    qs = []
+    for q in range(4):
+        v = [_fwd(D, px, I[d]) for d in K if Q[d] == q]; v = [x for x in v if x is not None]
+        qs.append(dict(n=len(v), upp=round(sum(x > 0 for x in v) / len(v) * 100) if v else None, med=round(st.median(v), 1) if v else None))
+    fl, lastd = [], None
+    for d in K:
+        hit = ch(tot, d, 1) <= OQ_FLUSH and fund.get(d, 1) <= 0
+        if hit and (lastd is None or (dt.date.fromisoformat(d) - dt.date.fromisoformat(lastd)).days > 30):
+            lo = [px[D[j]] for j in range(I[d], min(len(D), I[d] + 61))]
+            fl.append(dict(d=d, dn=dn(d), oi1=round(ch(tot, d, 1), 1), px=round(px[d]), r90=_fwd(D, px, I[d]), low60=round((min(lo) / px[d] - 1) * 100, 1) if len(lo) > 55 else None))
+        if hit: lastd = d
+    d1 = K[-1]; run = 0
+    for d in reversed(K):
+        if Q[d] != Q[d1]: break
+        run += 1
+    c1 = {d: ch(tot, d, 1) for d in K}; big = min(K[-30:], key=lambda d: c1[d]); bigu = max(K[-30:], key=lambda d: c1[d])
+    keep = set(K[-120:]) | {e['d'] for e in fl}
+    rows = [[dn(d), round(px[d]), Q[d], round(ch(tot, d, 30), 1), round(ch(px, d, 30), 1)] for k, d in enumerate(K) if k % 2 == 0 or d in keep]
+    done = [e for e in fl if e['r90'] is not None]
+    return dict(date=d1, q=Q[d1], run=run, oi30=round(ch(tot, d1, 30), 1), px30=round(ch(px, d1, 30), 1), oi1=round(c1[d1], 1), fund=round(fund.get(d1, 0), 1),
+                drop30=dict(d=big, v=round(c1[big], 1), f=round(fund.get(big, 0), 1)), jump30=dict(d=bigu, v=round(c1[bigu], 1)),
+                quads=qs, base=dict(upp=round(sum(x > 0 for x in bs) / len(bs) * 100), med=round(st.median(bs), 1)), names=OQ, names_en=OQE,
+                flush=fl, fst=dict(n=len(done), up=sum(1 for e in done if e['r90'] > 0), med=round(st.median(e['r90'] for e in done), 1) if done else None),
+                th=OQ_FLUSH, rows=rows, from_=OQ_FROM, src='Coinalyze', link=cz.LINK,
+                note='未平倉量（顆）和價格（Binance 永續收盤）的 30 天變化分四格；全面去槓桿＝未平倉一天少 8% 以上且資金費率不是正的；只作讀值')
