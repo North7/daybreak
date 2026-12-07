@@ -7,12 +7,14 @@
 
 講實話（卡片文字一定要帶）：照這個方法回頭測（walk-forward，每一天只用當時的資料、找最像的 5 次多數決猜漲跌），
 2016 年以來一年後猜對 68%，和「每天都猜漲」的 69% 差不多；90 天 46% 對 60%，更差。所以只當歷史對照：偏向固定中性、不寫機率、5 次全列（含之後再跌的）。
-WF 是 2026-12-08 用每日收盤、和卡片同一套分群重跑的結果（研究階段用 3 天一點的價格和較寬的分群，是 66% 對 69%、52% 對 60%，結論一樣）；要重跑：python3 pipeline/next/simdays.py --walk（讀 data/next-*.js，約一兩分鐘），再手動更新 WF。
+回測數字（2026-12-08 起自動更新）：存在 data/simdays_wf.json；建置時那份比資料日舊 WF_DAYS 天以上就重跑一次（約 5 秒）再寫回去，每日流程會把它提交。
+新數字如果讓卡片上的結論站不住（一年那組贏「每天都猜漲」3 個百分點以上，或 90 天那組不再輸），不採用、沿用舊的，建置日誌印「simdays WF held」，要人來看文字該不該改。
+檔案讀不到時用下面的 WF（2026-12-08 用每日收盤、和卡片同一套分群跑的結果；研究階段用 3 天一點的價格和較寬的分群，是 66% 對 69%、52% 對 60%，結論一樣）。手動看：python3 pipeline/next/simdays.py --walk（讀 data/next-*.js）。
 
 資料：直接讀各張卡已經算好的數列（卡片代號、第幾欄見 IND），所以要在各頁卡片組好之後、拆卡（layout.py）之前跑。
 指標最新一點離資料日超過 STALE 天就當天不用那一個（至少要 MINF 個才出卡）。
 異動：今天最像的那一次和「昨天的讀數」算出來的不是同一次（相差 90 天以上），就標一則新的異動（不用另存狀態檔）。"""
-import bisect, datetime as dt, math, statistics as st
+import bisect, datetime as dt, json, math, os, statistics as st
 
 IND = [   # (代號, 卡片, 第幾欄, 中文名, 英文名)
     ('aviv', 'aviv', 2, 'AVIV 估值', 'AVIV valuation'),
@@ -30,7 +32,9 @@ PRICE = ('long', 1)       # 備用：價格長期走勢那張卡（每 3 天一�
 START = 15706              # 2013-01-01
 STEP, GAP, NEP, HITS = 4, 60, 5, 50
 STALE, MINF = 6, 8
-WF = dict(date='2026-12-08', since=2016, y1=(68, 69), d90=(46, 60))   # walk-forward：(這個方法猜對 %, 每天都猜漲 %)
+WF = dict(date='2026-12-08', since=2016, y1=(68, 69), d90=(46, 60))   # walk-forward：(這個方法猜對 %, 每天都猜漲 %)；data/simdays_wf.json 讀不到時的備用
+WF_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'simdays_wf.json')
+WF_DAYS = 7               # 存檔比資料日舊這麼多天就重跑
 EP = dt.date(1970, 1, 1)
 iso = lambda d: (EP + dt.timedelta(int(d))).isoformat()
 
@@ -146,6 +150,32 @@ class Model:
         return {h: (round(100 * sum(p == y for p, y in r) / len(r), 1), round(100 * sum(y for _, y in r) / len(r), 1), len(r)) for h, r in res.items()}
 
 
+def wf_load():
+    try:
+        w = json.load(open(WF_FILE, encoding='utf-8'))
+        if all(isinstance(q, (int, float)) for q in list(w['y1']) + list(w['d90'])) and len(w['y1']) == 2 and len(w['d90']) == 2 and dt.date.fromisoformat(w['date']): return w
+    except Exception: pass
+    return None
+
+
+def wf_refresh(m, bar):
+    """回傳 (回測數字, 狀態)。狀態：cached 沿用存檔、refreshed 重跑並寫檔、held 新數字和卡片結論不合所以不採用、fallback 用程式裡的備用值"""
+    cur = wf_load()
+    if cur and (dt.date.fromisoformat(bar) - dt.date.fromisoformat(cur['date'])).days < WF_DAYS: return cur, 'cached'
+    try:
+        w = m.walk(); y, d = w[365], w[90]
+        new = dict(date=bar, since=2016, y1=[round(y[0]), round(y[1])], d90=[round(d[0]), round(d[1])], days=[y[2], d[2]], raw=dict(y1=[y[0], y[1]], d90=[d[0], d[1]]),
+                   note='歷史相似日的回頭測試（walk-forward）：[這個方法猜對 %%, 每天都猜漲 %%]；pipeline/next/simdays.py 每 %d 天重跑一次' % WF_DAYS)
+    except Exception as e:
+        print('simdays WF failed:', e); return cur or WF, 'cached' if cur else 'fallback'
+    if not (new['y1'][0] - new['y1'][1] < 3 and new['d90'][0] < new['d90'][1]):   # 卡片寫的是「一年和每天猜漲差不多、90 天更差」
+        print('simdays WF held: 新回測 %s 和卡片上的結論不合，沿用舊數字，請看 simdays.py 的文字要不要改' % new['raw']); return cur or WF, 'held'
+    try:
+        with open(WF_FILE, 'w', encoding='utf-8') as f: json.dump(new, f, ensure_ascii=False, indent=1); f.write('\n')
+    except Exception as e: print('simdays WF not saved:', e)
+    return new, 'refreshed'
+
+
 # ── 卡片 ──
 M = '−'
 def pc0(v): return ('+' if v > 0 else M if v < 0 else '') + '%d%%' % round(abs(v))
@@ -221,10 +251,11 @@ def apply(chapters, L):
     if len(m.F) < MINF: return dict(skipped='only %d indicators fresh' % len(m.F))
     R = m.today()
     if len(R['eps']) < 3: return dict(skipped='too few episodes')
+    R['wf'], wfs = wf_refresh(m, L['meta']['bar_date'])
     cy = next(ch for ch in chapters if ch['id'] == 'cycle'); g = next(g for g in cy['groups'] if g.get('zh') == '和歷史比')
     ks = [c['k'] for c in g['charts']]; g['charts'].insert(ks.index('mvrvh') + 1 if 'mvrvh' in ks else min(1, len(ks)), card(R))
     L.setdefault('cycle', {})['simdays'] = {k: v for k, v in R.items() if k != 'eps'} | dict(eps=[{k: v for k, v in e.items() if k != 'path'} for e in R['eps']])
-    return dict(n=R['n'], top=[(e['d'], e['dist']) for e in R['eps']], prev=R['prev'], changed=R['changed'])
+    return dict(n=R['n'], top=[(e['d'], e['dist']) for e in R['eps']], prev=R['prev'], changed=R['changed'], wf=(wfs, R['wf']['date'], list(R['wf']['y1']), list(R['wf']['d90'])))
 
 
 if __name__ == '__main__':
