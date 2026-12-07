@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """對外圖片的淡水印 Daybreak＋@aronlabX（2026-12-07 使用者：「給我發出的圖上都加淡淡的水印」，兩種樣張裡選了這一種；7% 說「看不清」）。
-規格和 ops/post/lpchart.py 的 watermark() 一樣（長文、回覆配圖用那一份），這裡給 share_card.py、picks.py 用，字型資料夾由 --fonts 傳進來：
+規格和 ops/post/lpchart.py 的 watermark() 一樣（長文、回覆配圖用那一份），這裡給 picks.py 用（日報分享圖 share_card.py 不加：使用者 12/07「上面主要是文字，加水印太花」），字型資料夾由 --fonts 傳進來：
 - 放圖中間偏下（高度 55%），只放一個，不斜著鋪滿。
 - Daybreak：Archivo 粗體（wght 900、wdth 100；12/07 使用者「字體是不是可以粗一點」，原本軸寫反成最細），字高＝寬度 7.5%，不透明度 16%。
 - @aronlabX：JetBrains Mono 粗體（wght 800），字高＝寬度 2.6%，不透明度 26%，在 Daybreak 下面、間隔寬度 4.2%。
