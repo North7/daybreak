@@ -498,31 +498,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$7M: −$4M above price and −$3M below.
+Neutral: Total gamma within 45 days is −$14M: −$5M above price and −$9M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-07 13:16 UTC
+Source: Deribit · 12-07 17:38 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $40.0K–$40.7K (−13.9%) and above $61.5K–$63.6K (+33.5%).
+Bullish: The brightest band below is $42.6K–$43.4K (−9.4%) and above $61.5K–$63.6K (+31.9%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/7 13:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/7 17:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $583M of bids and $452M of asks, a ratio of 1.29: thicker support below.
+Bullish: Within ±15%: $547M of bids and $454M of asks, a ratio of 1.20: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-07 13:18 UTC
+Source: 13 exchanges · ±15% · snapshot 12-07 17:40 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -918,7 +918,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is +0.12%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is +0.03%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (35 days so far).
 
@@ -948,7 +948,7 @@ Page: https://daybreak.aronlab.dev/en/charts/kp/
 
 ### Exchange Netflow
 
-Neutral: Coins are leaving exchanges: −309.7K BTC over 30 days, net outflows for 1 days.
+Neutral: Coins are moving onto exchanges: +30.8K BTC over 30 days, net inflows for 4 days.
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years.
 
@@ -958,7 +958,7 @@ Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
 ### Exchange Balance
 
-Bullish: Exchange supply is 9.81%, −13.57% over 30 days (coins are leaving exchanges).
+Bearish: Exchange supply is 11.50%, +1.35% over 30 days (coins are moving onto exchanges).
 
 What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size. CoinMetrics' raw balance is 2.44M BTC.
 
@@ -1026,7 +1026,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $278.6B, down $11.6B (−4.00%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $278.6B, down $11.6B (−3.98%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1263,9 +1263,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −3.1% to 3.2% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −1.9% to 3.2% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.1–3.2%, which is very low: little demand to be long; perpetual funding is −5.5% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −1.9–3.2%, which is very low: little demand to be long; perpetual funding is −8.7% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1381,9 +1381,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $35.9K and $57.1K, with a 60% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $37.5K and $57.5K, with a 58% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $35.9K to $57.1K; at the 2027/09/24 expiry the median is $44.7K, with a 60% chance of settling below the realized price $51.8K and 24% of settling above the STH cost $65.2K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $37.5K to $57.5K; at the 2027/09/24 expiry the median is $46.7K, with a 58% chance of settling below the realized price $51.8K and 25% of settling above the STH cost $65.2K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
