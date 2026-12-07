@@ -140,7 +140,36 @@ def _lean_flip():
     for k, v in vw.items():
         if P.get(k) and P[k] != v['tone']: v['pt'] = P[k]; v['pd'] = S.get('prev_date'); n += 1
     return dict(date=bd, prev=S.get('prev_date'), flips=n)
-print('lean flip', _lean_flip() if not HELD else 'skipped (held)')   # 沿用上一期時不動 leans.json，免得把新一天的紀錄蓋回前一天
+_LF = _lean_flip() if not HELD else None
+print('lean flip', _LF if _LF else 'skipped (held)')   # 沿用上一期時不動 leans.json，免得把新一天的紀錄蓋回前一天
+def _flip_card():
+    """2026-12-08「今天」頁的看法翻轉總表（t_flip）：卡片分層之後，每段標題只寫「今天變 N」，要一頁一頁翻才知道是哪幾張換了方向。
+    這裡把全站「我們的看法」和前一個資料日不同的卡列成一張清單（卡名、從什麼翻成什麼、在哪一頁、現在的立場句），放在「跟昨天比」最前面，點卡名跳到那張圖（page.html 的 .rl-j → sgGo）。
+    沒有翻轉的日子不出這張卡（不留空框）；異動另有右下角的訊號面板，這裡不重複。"""
+    TZ = {'up': ('偏多', 'Bullish', 'up'), 'down': ('偏空', 'Bearish', 'dn'), 'neu': ('中性', 'Neutral', 'k2')}
+    rows, seen = [], set()
+    for ch in SITE['chapters']:
+        if ch['id'] == 'today': continue
+        for g in ch.get('groups') or []:
+            for c in g.get('charts') or []:
+                y = c.get('say') or {}; v = next((q for q in y.get('items') or [] if q.get('view')), None)
+                if not v or not v.get('pt') or y.get('copy') or c.get('na') or c['k'] in seen or v['pt'] not in TZ or v.get('tone') not in TZ: continue
+                seen.add(c['k']); a, b = TZ[v['pt']], TZ[v['tone']]
+                rows.append(dict(zh=c['zh'], en=c.get('en') or c['zh'], v='%s → %s' % (a[0], b[0]), ve='%s → %s' % (a[1], b[1]), col=b[2], jp=ch['id'], jk=c['k'],
+                                 nz='%s頁 · 現在的看法：%s' % (ch['zh'], (v.get('vz') or '').rstrip('。')), ne='%s page · the view now: %s' % (ch.get('en') or ch['zh'], (v.get('ve') or '').rstrip('.'))))
+    if not rows: return 0
+    pd = (_LF or {}).get('prev') or ''; pdz = pd[5:].replace('-', '/') if pd else '前一天'
+    card = dict(k='t_flip', zh='看法翻轉：今天哪幾張圖換了方向', en='View flips: which charts changed side today', nofx=1, wide=1,
+                dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。翻成中性的代表原本的理由不成立了，不等於反向。' % (pdz, len(rows)),
+                de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call.' % (pd or 'the previous day', len(rows)),
+                list=dict(rows=rows))
+    td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
+    if not td: return 0
+    g = next((g for g in td['groups'] if g.get('zh') == '跟昨天比'), None)
+    if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(0, g)
+    g['charts'].insert(0, card); g['sz'], g['se'] = '哪幾張圖換了看法、幾個關鍵讀數變了多少', 'Which charts changed side, and how key readings moved'
+    return len(rows)
+print('flip card', _flip_card() if _LF else 'skipped (held)')
 def _sigs():
     """2026-11-18 訊號清單（page.html ㉟ 6）：右下角的訊號提示點開是今天全部的訊號，其他頁的卡片資料是之後才載入的，所以清單先放在 next.js"""
     out = []
