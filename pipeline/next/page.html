@@ -631,7 +631,9 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
 @keyframes flin { from { stroke-dashoffset: 13.1; } to { stroke-dashoffset: 0; } }
 @keyframes flout { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 13.1; } }
 @media (prefers-reduced-motion: reduce) { .fl-d { animation: none !important; } }
-@container (max-width: 560px) { svg.fl text.n { font-size: 19px; } svg.fl text { font-size: 14px; } svg.fl.cw text.n { font-size: 16.5px; } svg.fl text.v { font-size: 16px; } }
+@container (max-width: 560px) { svg.fl text.n { font-size: 19px; } svg.fl text { font-size: 14px; } svg.fl.cw text.n { font-size: 16.5px; } svg.fl text.v { font-size: 16px; }
+  /* 窄版字放大後，擁擠度點陣右邊的數值和「一年來第 N 百分位」會上下疊在一起、右邊被切（2026-12-08）：兩行各往外讓開、往點陣靠 5 格，「一年來」收掉（表頭已經寫了一年來最低／最高） */
+  svg.fl.cw text.v { transform: translate(-5px, -4px); } svg.fl.cw text.p { transform: translate(-5px, 4px); } svg.fl.cw .cw-y { display: none; } }
 /* ════════════════════════════════════════════════════════════════════
    Daybreak next：整站骨架的樣式（2026-11-10 照整體規則重寫，取代之前一輪一輪疊上去的覆寫）
    規則：① 一頁三層：頭部（答案）→ 段落（小問題）→ 卡片（一張圖）
@@ -2685,10 +2687,11 @@ function initOC() {
     const n = fl.src.length, nb = fl.nb; for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832, on = i < Math.round(nb / n * 28); g2 += `<circle cx="${F1(cx + 34 * Math.sin(a))}" cy="${F1(cy - 34 * Math.cos(a))}" r="2.2" fill="${on ? 'var(--up)' : 'var(--dn)'}" fill-opacity=".9"/>`; }
     g2 += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" class="c">BTC</text><text x="${cx}" y="${cy + 12}" text-anchor="middle">${T(nb + ' 買 ' + fl.ns + ' 賣', nb + ' in ' + fl.ns + ' out')}</text>`;
     return `<svg class="fl" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="${T('買盤來源圖', 'Where demand comes from')}">${g2}</svg>`; };
+  const od = n => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
   const crowdSvg = cw => { const rows = cw.rows, W2 = 560, RH = Math.min(50, 400 / rows.length), H2 = rows.length * RH + 24, x0 = 170, cw2 = 10.5, NB = rows[0].bins.length; let g2 = `<text x="${x0}" y="10">${T('一年來最低', '1-year low')}</text><text x="${F1(x0 + NB * cw2)}" y="10" text-anchor="end">${T('一年來最高', '1-year high')}</text>`;
     rows.forEach((r, i) => { const yb = 24 + i * RH + RH - 12, mx = Math.max.apply(null, r.bins) || 1, hot = r.pct >= 90, cold = r.pct <= 10, tc = hot ? 'var(--ac)' : cold ? 'var(--c4)' : 'var(--ink)'; let cells = '';
       r.bins.forEach((b, j) => { const k = b ? Math.max(1, Math.round(b / mx * 5)) : 0, me = j === r.bi, cc = me ? tc : j >= r.c90 ? 'var(--ac)' : j <= r.c10 ? 'var(--c4)' : 'var(--ink)', op = me ? 1 : j >= r.c90 || j <= r.c10 ? .42 : .2; for (let q = 0; q < Math.max(k, me ? 1 : 0); q++) cells += `<circle cx="${F1(x0 + j * cw2 + cw2 / 2)}" cy="${F1(yb - q * 6.2)}" r="${me ? 2.6 : 2.1}" fill="${cc}" fill-opacity="${op}"/>`; });
-      const mxp = x0 + r.bi * cw2 + cw2 / 2; g2 += `<g class="fl-s" data-jump="${r.k}"><text x="${x0 - 14}" y="${F1(yb - 8)}" text-anchor="end" class="n">${esc(T(r.zh, r.en))}</text>${cells}<circle class="pulse" cx="${F1(mxp)}" cy="${F1(yb)}" r="5" style="stroke:${tc}"/><line x1="${x0}" x2="${F1(x0 + NB * cw2)}" y1="${F1(yb + 6)}" y2="${F1(yb + 6)}" stroke="var(--ink)" stroke-opacity=".1"/><text x="${F1(x0 + NB * cw2 + 14)}" y="${F1(yb - 8)}" class="v" style="fill:${tc}">${esc(fm(r.f, r.v))}</text><text x="${F1(x0 + NB * cw2 + 14)}" y="${F1(yb + 5)}">${T('一年來第 ' + r.pct + ' 百分位', r.pct + 'th percentile, 1y')}</text><rect x="0" y="${F1(yb - RH + 14)}" width="${W2}" height="${F1(RH - 2)}" fill="transparent"/></g>`; });
+      const mxp = x0 + r.bi * cw2 + cw2 / 2; g2 += `<g class="fl-s" data-jump="${r.k}"><text x="${x0 - 14}" y="${F1(yb - 8)}" text-anchor="end" class="n">${esc(T(r.zh, r.en))}</text>${cells}<circle class="pulse" cx="${F1(mxp)}" cy="${F1(yb)}" r="5" style="stroke:${tc}"/><line x1="${x0}" x2="${F1(x0 + NB * cw2)}" y1="${F1(yb + 6)}" y2="${F1(yb + 6)}" stroke="var(--ink)" stroke-opacity=".1"/><text x="${F1(x0 + NB * cw2 + 14)}" y="${F1(yb - 8)}" class="v" style="fill:${tc}">${esc(fm(r.f, r.v))}</text><text x="${F1(x0 + NB * cw2 + 14)}" y="${F1(yb + 5)}" class="p">${T('<tspan class="cw-y">一年來</tspan>第 ' + r.pct + ' 百分位', od(r.pct) + ' percentile<tspan class="cw-y">, 1y</tspan>')}</text><rect x="0" y="${F1(yb - RH + 14)}" width="${W2}" height="${F1(RH - 2)}" fill="transparent"/></g>`; });
     return `<svg class="fl cw" viewBox="0 0 ${W2} ${F1(H2)}" role="img" aria-label="${T('擁擠程度', 'How crowded')}">${g2}</svg>`; };
   /* 一張圖的內容：名稱、大數字、說明、圖例、圖。平鋪的卡片和放大後的主圖都用這一個 */
   let fx = null, SEC = {};
@@ -2845,9 +2848,10 @@ function initOC() {
       rest.slice(0, KB).map(rowH).join('') + '</div>' + (rest.length > KB ? `<div class="frl frl2" data-k="_rows${k}b" style="--i:2">${rest.slice(KB).map((x, j) => rowH(x, j)).join('')}</div>` : '');
     if (IO) box.querySelectorAll('.fc, .frl').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
     const R = fill($('#oc-ol' + k + '_' + li), c0, k + '_' + li, true); cur1(R, null); pcur1(R, null); SEC[k] = []; SEC[k][li] = R;
-    /* ㊽-4（2026-12-08）：主卡比較矮時（對齊圖、清單卡），右邊照主卡的實際高度只放放得下的列數（照這一段每列實際的高度算，超出不到六成列高就不搬，至少 3 列），其餘移到主卡下面兩欄；不然換成主卡下面空一塊 */
-    if (!ph && window.innerWidth >= 701) { const ld = box.querySelector('.fc.ld'), f1 = box.querySelector('.frl'), H = ld ? ld.offsetHeight : 0, n1 = f1 ? f1.children.length : 0, rh = n1 ? f1.offsetHeight / n1 : 0, fit = rh ? Math.max(3, Math.floor((H + rh * .6) / rh)) : n1;   /* rh＝這一段每列實際要多高（平分後，最長那列決定） */
-      if (H > 0 && f1 && f1.offsetHeight > H + 40 && n1 > fit) { let f2 = box.querySelector('.frl2'); if (!f2) { f1.insertAdjacentHTML('afterend', `<div class="frl frl2" data-k="_rows${k}b" style="--i:2"></div>`); f2 = box.querySelector('.frl2'); if (IO) { if (SEEN.has(seenK(f2))) f2.classList.add('in'); else IO.observe(f2); } }
+    /* ㊽-4（2026-12-08）：主卡比較矮時（對齊圖、清單卡），右邊照主卡的實際高度只放放得下的列數（照這一段每列實際的高度算，至少 3 列），其餘移到主卡下面兩欄；不然換成主卡下面空一塊 */
+    if (!ph && window.innerWidth >= 701) { const ld = box.querySelector('.fc.ld'), f1 = box.querySelector('.frl'), H = ld ? ld.offsetHeight : 0, n1 = f1 ? f1.children.length : 0, rh = n1 ? f1.offsetHeight / n1 : 0, fit = rh ? Math.max(3, Math.floor((H + 6) / rh)) : n1;   /* rh＝這一段每列實際要多高（平分後，最長那列決定） */
+      /* ㊽-6（2026-12-08）：原本容許右欄比主卡多出六成列高，結果 7 個段落的主卡下面空一條（27–86px）。改成只要超出就把放不下的列搬到下面，留下的列平分主卡高度，兩欄底邊對齊 */
+      if (H > 0 && f1 && f1.offsetHeight > H + 6 && n1 > fit) { let f2 = box.querySelector('.frl2'); if (!f2) { f1.insertAdjacentHTML('afterend', `<div class="frl frl2" data-k="_rows${k}b" style="--i:2"></div>`); f2 = box.querySelector('.frl2'); if (IO) { if (SEEN.has(seenK(f2))) f2.classList.add('in'); else IO.observe(f2); } }
         [].slice.call(f1.children, fit).reverse().forEach(el2 => f2.insertBefore(el2, f2.firstChild)); f1.style.setProperty('--n', fit); } }
     const big = b => !ph && b.clientHeight > 40 ? 1.7 : undefined, draw = (c, i) => { const b = $('#oc-s' + k + '-r' + i); if (!b) return; b._wh = [b.clientWidth, b.clientHeight]; try { mkItem(c, $('#oc-v' + k + '-r' + i), b, t0, big(b)); } catch (e) {} };
     rest.forEach(([c, i]) => draw(c, i));
