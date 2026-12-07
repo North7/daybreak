@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""長文自己畫的圖：共用畫布、配色、版頭版尾和自檢（2026-12-07 起，使用者：「以後長文圖都要提高視覺效果」）。
+
+從 12/07 融合版 bounce 兩張圖整理出來（私人 ops/research/2026-12-07-bounce/figs_v2.py）。
+規則寫在私人 ops/research/GEMINI.md 4.4「自己畫的圖」；這支只放畫法，不放資料。
+
+用法（公開倉庫根目錄跑，研究腳本放私人倉庫）：
+
+    import sys; sys.path.insert(0, 'ops/post')
+    import lpchart as L
+    c = L.Chart(1600, 1180)
+    c.head('12/6 反彈 ＋7.8%', '一句結論當標題', '副標寫口徑：誰、多久、怎麼算')
+    c.legend([(L.AM, '2026 年 2 月'), (L.CY, '這次')], y=196)
+    ...  c.line(pts, L.CY, now=True) / c.area(...) / c.dot(...) / c.hero(x, y, '48.7', '萬顆', L.CY)
+    c.foot('資料：Bitview；Daybreak 整理')
+    c.save('out/1.png')        # 存檔＋自檢（字疊字、出界）＋輸出手機尺寸預覽 out/1.m.png
+
+自檢會印出「⚠ 字疊在一起」「⚠ 超出畫布」，有就改位置再出圖；預覽 .m.png 要打開看（X 手機上約 390px 寬）。
+
+    python3 ops/post/lpchart.py --demo /tmp/x.png   # 畫一張範例，確認字型和自檢正常
+"""
+import os, sys, math
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'pipeline'))
+import share_card as SC  # noqa: E402
+
+FONTS = os.path.expanduser('~/.claude/daybreak-fonts')
+K, SS = 4, 2            # 4 倍畫、存成 2 倍（LANCZOS 縮），線和字邊緣才乾淨
+PD = 64                 # 左右留白
+
+# 底、字、格線
+BG, INK, INK2, INK3, LINE = '#060607', '#F2F0EA', '#C9C5BC', '#8E897F', '#232220'
+# 強調色：主角用 CY（這次／現在），對照用 AM（過去那次）；RD／GR 只給有方向的東西（跌漲、流出流入）
+CY, AM, RD, GR, GRY = '#3FD8E0', '#FFB23D', '#FF5A4E', '#3FBF7F', '#5B5852'
+
+_F = None
+
+
+def fonts():
+    global _F
+    if _F is None:
+        _F = SC.fonts(FONTS)
+    return _F
+
+
+def cj(s, w=500): return fonts()['cjk'](s * K, w)      # 中文和帶中文的字
+def mo(s, w=500): return fonts()['mono'](s * K, w)     # 刻度、純數字小字
+def nu(s): return fonts()['num'](s * K)                # 大數字（沒有中文字形，單位要用 cj，見 hero）
+
+
+def rgba(h, a): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (int(255 * a),)
+
+
+class Chart:
+    def __init__(self, W, H):
+        self.W, self.H = W, H
+        self.im = Image.new('RGB', (W * K, H * K), BG)
+        self.g = ImageDraw.Draw(self.im, 'RGBA')
+        self.boxes = []      # (x0, y0, x1, y1, 字) 自檢用
+        self.lines = []      # line() 畫的折線，自檢「字壓在線上」用
+
+    # ---------- 字 ----------
+    def T(self, xy, t, fo, c, a='la', check=True):
+        X, Y = xy[0] * K, xy[1] * K
+        self.g.text((X, Y), t, font=fo, fill=c, anchor=a)
+        if check and t.strip():
+            b = self.g.textbbox((X, Y), t, font=fo, anchor=a)
+            self.boxes.append((b[0] / K, b[1] / K, b[2] / K, b[3] / K, t))
+        return self.g.textlength(t, font=fo) / K
+
+    def head(self, kicker, title, sub):
+        """版頭三行：小字 kicker（哪天、什麼事）、一句結論標題、副標寫口徑。"""
+        self.T((PD, 44), kicker, cj(15, 700), INK3)
+        self.T((PD, 74), title, cj(34, 900), INK)
+        if sub:
+            self.T((PD, 130), sub, cj(18, 500), INK2)
+
+    def foot(self, src, date=None):
+        s = src + ('　到 %s' % date if date else '')
+        self.T((PD, self.H - 46), s, cj(13.5), INK3)
+        self.T((self.W - PD, self.H - 46), 'Daybreak　daybreak.aronlab.dev', cj(14, 700), INK3, 'ra')
+
+    def legend(self, items, y, x=PD, gap=280):
+        for c, s in items:
+            self.g.line([x * K, y * K, (x + 34) * K, y * K], fill=c, width=5 * K)
+            self.T((x + 46, y), s, cj(16, 800), INK, 'lm')
+            x += gap
+
+    def hero(self, x, y, num, unit, c, ns=40, us=16, c2=None):
+        """主角大數字＋單位（數字用 num 字型、單位用中文字型，基線對齊）。回傳右緣 x。"""
+        w = self.T((x, y), num, nu(ns), c, 'ls')
+        return x + w + 6 + self.T((x + w + 6, y), unit, cj(us, 800), c2 or c, 'ls')
+
+    def label(self, x, y, title, note=None, c=INK, a='la'):
+        """直接標在線旁邊的兩行字：粗的結論＋細的補充。"""
+        self.T((x, y), title, cj(16, 900), c, a)
+        if note:
+            self.T((x, y + 24), note, cj(14), INK2, a)
+
+    # ---------- 線和面 ----------
+    def line(self, pts, c, w=3.4, now=False):
+        """now=True：這次那條加粗、終點畫大點。"""
+        w = 4.2 if now else w
+        self.lines.append(list(pts))
+        self.g.line([(x * K, y * K) for x, y in pts], fill=c, width=int(w * K), joint='curve')
+        if now and pts:
+            self.dot(*pts[-1], c, 7)
+
+    def area(self, pts, y0, c, a=.14):
+        self.g.polygon([(pts[0][0] * K, y0 * K)] + [(x * K, y * K) for x, y in pts] + [(pts[-1][0] * K, y0 * K)], fill=rgba(c, a))
+
+    def dot(self, x, y, c, r=6, ring=False):
+        bx = [(x - r) * K, (y - r) * K, (x + r) * K, (y + r) * K]
+        self.g.ellipse(bx, fill=BG if ring else c, outline=c if ring else None, width=int(2.5 * K) if ring else 0)
+
+    def dash(self, x0, y0, x1, y1, c, w=1.5, on=7, off=6):
+        L = math.hypot(x1 - x0, y1 - y0) or 1
+        for i in range(int(L // (on + off)) + 1):
+            a = i * (on + off) / L
+            b = min(1, (i * (on + off) + on) / L)
+            self.g.line([((x0 + (x1 - x0) * a) * K, (y0 + (y1 - y0) * a) * K),
+                         ((x0 + (x1 - x0) * b) * K, (y0 + (y1 - y0) * b) * K)], fill=c, width=int(w * K))
+
+    def bar(self, x0, y0, x1, y1, c, a=1.0, outline=None):
+        """細柱（籌碼分布這類沒有時間順序的分類）。outline=顏色：只畫框（「消失的」那一塊）。"""
+        y0, y1 = min(y0, y1), max(y0, y1)
+        if outline:
+            self.g.rectangle([x0 * K, y0 * K, x1 * K, y1 * K], outline=outline, width=int(1.5 * K))
+        else:
+            self.g.rectangle([x0 * K, y0 * K, x1 * K, y1 * K], fill=rgba(c, a) if a < 1 else c)
+
+    def grid(self, X0, X1, ys, fmt, zero=None):
+        """橫格線＋左側刻度。ys=[(y, 值)]；zero=零線的 y（畫亮一點）。"""
+        for y, v in ys:
+            self.g.line([X0 * K, y * K, X1 * K, y * K], fill=LINE, width=K)
+            self.T((X0 - 12, y), fmt(v), mo(13), INK3, 'rm', check=False)
+        if zero is not None:
+            self.g.line([X0 * K, zero * K, X1 * K, zero * K], fill=rgba(INK3, .6), width=K)
+
+    # ---------- 存檔＋自檢 ----------
+    def check(self):
+        bad = []
+        for i, a in enumerate(self.boxes):
+            if a[0] < 0 or a[1] < 0 or a[2] > self.W or a[3] > self.H:
+                bad.append('⚠ 超出畫布：「%s」' % a[4])
+            for b in self.boxes[i + 1:]:
+                ox = min(a[2], b[2]) - max(a[0], b[0]); oy = min(a[3], b[3]) - max(a[1], b[1])
+                if ox > 2 and oy > 2:
+                    bad.append('⚠ 字疊在一起：「%s」×「%s」' % (a[4], b[4]))
+        for a in self.boxes:
+            hit = False
+            for pts in self.lines:
+                for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                    n = max(2, int(math.hypot(x1 - x0, y1 - y0) // 3))
+                    if any(a[0] + 2 < x0 + (x1 - x0) * i / n < a[2] - 2 and a[1] + 2 < y0 + (y1 - y0) * i / n < a[3] - 2
+                           for i in range(n + 1)):
+                        hit = True; break
+                if hit: break
+            if hit:
+                bad.append('⚠ 字壓在線上：「%s」' % a[4])
+        return bad
+
+    def save(self, path, mobile=True):
+        out = self.im.resize((self.W * SS, self.H * SS), Image.LANCZOS)
+        out.save(path)
+        if mobile:   # X 手機上大約 390px 寬（3 倍螢幕＝1170 像素）
+            m = self.im.resize((1170, round(self.H * 1170 / self.W)), Image.LANCZOS)
+            m.save(os.path.splitext(path)[0] + '.m.png')
+        bad = self.check()
+        for s in bad:
+            print(s)
+        print('%s　%dx%d　自檢 %s' % (path, out.width, out.height, '有 %d 處要改' % len(bad) if bad else '通過'))
+        return bad
+
+
+def demo(path):
+    c = Chart(1600, 900)
+    c.head('範例', '標題是一句結論，不是「XX 走勢圖」', '副標寫口徑：誰、多久、怎麼算')
+    c.legend([(AM, '過去那次'), (CY, '這次')], y=196)
+    X0, X1, y0, y1 = PD + 64, 1600 - PD - 250, 250, 760
+    fy = lambda v: y1 - (y1 - y0) * (v + 10) / 40
+    c.grid(X0, X1, [(fy(v), v) for v in range(-10, 31, 10)], lambda v: ('%+d%%' % v) if v else '0', zero=fy(0))
+    past = [(X0 + i * 40, fy(10 * math.sin(i / 4) + i * .3)) for i in range(25)]
+    now = [(X0 + i * 40, fy(8 * math.sin(i / 3))) for i in range(10)]
+    c.area(now, fy(0), CY); c.line(past, AM); c.line(now, CY, now=True)
+    c.label(now[-1][0] + 14, now[-1][1] - 40, '這次走到這裡', '直接標在線旁邊', CY)
+    c.hero(X1 + 30, 300, '48.7', '萬顆', CY)
+    c.foot('資料：範例；Daybreak 整理', '2026-12-07')
+    return c.save(path)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--demo':
+        demo(sys.argv[2])
+    else:
+        print(__doc__)
