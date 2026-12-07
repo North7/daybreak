@@ -14,7 +14,7 @@ Overall: Short-term bearish: a bounce built on short covering. Long-term: valuat
 
 BTC close $46,386 (+7.8%)
 
-142 charts. Today: 36 bullish, 52 bearish, 52 neutral, 2 reference charts without a lean.
+142 charts. Today: 35 bullish, 53 bearish, 52 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -133,7 +133,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rrisk/
 
 ### Power law: Bitcoin's long-run trend price
 
-Bullish: Bitcoin is down to 0.32× its long-run trend price, below the line through past bear bottoms: on this chart that is long-run bottom territory, though price can fall further inside it and stay there a long time.
+Bullish: Bitcoin is down to 0.31× its long-run trend price, below the line through past bear bottoms: on this chart that is long-run bottom territory, though price can fall further inside it and stay there a long time.
 
 What it shows: What a power law is: plot Bitcoin's price since 2010 on a log chart and it keeps climbing along a curve that flattens over time. That curve is the power-law trend: roughly what Bitcoin is worth today if it keeps growing at its past pace, called the trend price here (each day fitted only on prices up to that day, so no hindsight). Price swings around it: bull-market tops reach several times the trend, bear-market bottoms fall to 0.24–0.48× of it. Place in the channel: past bear bottoms are joined into a bottom line and past bull tops into a top line; 0% is on the bottom line (below it also shows 0%) and 100% is at the top line, coloured from cool to hot in five bands. Multiple of trend: price divided by the trend price; 1× is exactly on trend. Caveats: the bottom and top lines join past lows and highs after the fact, and there are only four cycles. As Bitcoin grows its swings may shrink, and cheap can stay cheap for a long time.
 
@@ -235,7 +235,7 @@ Bearish: Over the past year the market has sold at a loss on balance, and it is 
 
 What it shows: What it is: every day some coins are sold or moved; above the price paid counts as profit (realized profit), below as a loss. Netting each day's profit against loss, converting to coins and summing a whole year shows whether the market has been selling at a profit or at a loss on balance. Around bear-market bottoms, typically a year of heavy loss-selling moves a lot of coins to new buyers. Reading it: green means the one-year total is net profit-taking, red net loss-taking; markers show the highs around past tops and the lows around bear bottoms. It sums a whole year, so its deepest point usually comes a few months after price bottoms. Caveats: exchange wallet reshuffles count too; this cycle's negative reading is far shallower than past ones, either because the holder base has changed or because it is not finished.
 
-Source: CoinMetrics＋Bitview · 12/6
+Source: CoinMetrics · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/npl365/
 
@@ -263,7 +263,7 @@ Page: https://daybreak.aronlab.dev/en/charts/cvdd/
 
 Neutral: Old coins are not moving unusually and price is not splitting from them: no bottom divergence, so the chart gives no direction now.
 
-What it shows: What it is: VDD (value-days destroyed) is each day's coins moved, times how long they sat, times that day's price: the older and more valuable the coins that move, the bigger it gets. The multiple is its 30-day average ÷ its one-year average; above 1 means long-held coins moved more than usual lately. One common pattern around bear bottoms is a "bottom divergence": price still falling while old coins move heavily (veterans capitulating, coins changing hands). Reading it: the line is the multiple (log scale), with bands from the Checkonchain original: cold below 0.75, warm 1.4–2.9, hot above 2.9. Circles on price are the loose divergence (the close within 3% of its 60-day low and down 10% or more on 60 days earlier while the multiple reached 1.5× its level then; one count per 60 days), coloured by whether price was higher or lower a year later; circles on the multiple are the strict version (2× or more). Caveats: since 2012 the strict version fired only 3 times, 3 higher a year later; the loose version 10 times with a full year, 7 higher, median +93%, about the same as any day (71% higher, median +84%). A rising multiple only means old coins are moving: capitulation or continued distribution. One-day wallet moves are taken out: a day whose coin-days destroyed is 8× or more the median of the two weeks around it, with 85% or more of the 1-year-plus coins moved coming from a single age band, is most likely an exchange or custodian rotating cold storage, and is replaced by that median; 0 days since 2012. The dashed line leaves them in. This works from the shape alone and will not catch every case. Coin-days from Bitview, within about 5% of Checkonchain in recent years and further apart early on; Checkonchain does not take out wallet moves. A reading only.
+What it shows: What it is: VDD (value-days destroyed) is each day's coins moved, times how long they sat, times that day's price: the older and more valuable the coins that move, the bigger it gets. The multiple is its 30-day average ÷ its one-year average; above 1 means long-held coins moved more than usual lately. One common pattern around bear bottoms is a "bottom divergence": price still falling while old coins move heavily (veterans capitulating, coins changing hands). Reading it: the line is the multiple (log scale), with bands from the Checkonchain original: cold below 0.75, warm 1.4–2.9, hot above 2.9. Circles on price are the loose divergence (the close within 3% of its 60-day low and down 10% or more on 60 days earlier while the multiple reached 1.5× its level then; one count per 60 days), coloured by whether price was higher or lower a year later; circles on the multiple are the strict version (2× or more). Caveats: since 2012 the strict version fired only 3 times, 3 higher a year later; the loose version 8 times with a full year, 6 higher, median +93%, about the same as any day (71% higher, median +84%). A rising multiple only means old coins are moving: capitulation or continued distribution. One-day wallet moves are taken out: a day whose coin-days destroyed is 8× or more the median of the two weeks around it, with 85% or more of the 1-year-plus coins moved coming from a single age band, is most likely an exchange or custodian rotating cold storage, and is replaced by that median; 28 days since 2012, the latest on 2026-12-06. The dashed line leaves them in. This works from the shape alone and will not catch every case. Coin-days from Bitview, within about 5% of Checkonchain in recent years and further apart early on; Checkonchain does not take out wallet moves. A reading only.
 
 Source: Bitview · 12/06
 
@@ -293,9 +293,9 @@ Page: https://daybreak.aronlab.dev/en/charts/cyccmp/
 
 Neutral: Day 960 after the halving: all three past cycles had bottomed by now (lowest MVRV on days 777–912), while this cycle has only just fallen to 0.90, above the 0.56–0.75 of past bottoms. By the calendar it is late; by valuation it has not reached past bottoms.
 
-What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder's cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. How to read it: each line is one cycle; the thick orange line is this one, now on day 960 after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today's realized price ($51,743); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.
+What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder's cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. How to read it: each line is one cycle; the thick orange line is this one, now on day 960 after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today's realized price ($51,760); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.
 
-Source: CoinMetrics＋Bitview · 12/6
+Source: CoinMetrics · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
 
@@ -313,7 +313,7 @@ Neutral: This cycle made a new low close on Dec 5, 2026, so there is no bounce y
 
 What it shows: What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. Caveats: only four cycles; bottom and top dates follow this site's cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.
 
-Source: CoinMetrics＋Bitview · 12/6
+Source: CoinMetrics · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/capeff/
 
@@ -488,31 +488,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$12M: −$9M above price and −$3M below.
+Neutral: Total gamma within 45 days is −$7M: −$4M above price and −$3M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-07 03:02 UTC
+Source: Deribit · 12-07 13:16 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $40.0K–$40.7K (−14.6%) and above $61.5K–$63.6K (+32.5%).
+Bearish: The brightest band below is $40.0K–$40.7K (−13.9%) and above $61.5K–$63.6K (+33.5%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/7 03:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/7 13:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Neutral: Within ±15%: $455M of bids and $476M of asks, a ratio of 0.96.
+Bullish: Within ±15%: $583M of bids and $452M of asks, a ratio of 1.29: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-07 03:04 UTC
+Source: 13 exchanges · ±15% · snapshot 12-07 13:18 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -597,7 +597,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sopr/
 
 ### Short-Term Holder Realized Profit and Loss
 
-Bearish: Short-term holders realized 0.09 times as much profit as loss (0.21 a week ago), mostly because loss-taking rose.
+Bearish: Short-term holders realized 0.12 times as much profit as loss (0.18 a week ago), mostly because loss-taking rose.
 
 What it shows: Profit and loss realized by short-term holders each day (BTC, log scale). Orange above green means more loss-taking.
 
@@ -637,7 +637,7 @@ Page: https://daybreak.aronlab.dev/en/charts/conf/
 
 ### Net Realized Profit/Loss
 
-Bearish: Net realized P&L on the latest day was −$1.13B, the 4th percentile of the year.
+Bearish: Net realized P&L on the latest day was −$778M, the 9th percentile of the year.
 
 What it shows: Network-wide profit realized each day minus losses. Bubbles on the price line are sized by that day's amount. Switch to the 30-day total for the longer view.
 
@@ -908,7 +908,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bullish: The Asian OTC USDT premium is +0.72%, above the exchange rate: Asian buyers are keen.
+Neutral: The Asian OTC USDT premium is +0.12%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (35 days so far).
 
@@ -942,7 +942,7 @@ Neutral: Coins are leaving exchanges: −309.7K BTC over 30 days, net outflows f
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years.
 
-Source: CoinMetrics＋Bitview · 12/6
+Source: CoinMetrics · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
@@ -996,11 +996,11 @@ Page: https://daybreak.aronlab.dev/en/charts/grad/
 
 ### Capital inflow: realized cap, 30-day change
 
-Bearish: Realized cap is −4.04% over 30 days: new money stopped coming in 24 days ago.
+Bearish: Realized cap is −4.00% over 30 days: new money stopped coming in 24 days ago.
 
 What it shows: Realized cap values every coin at the price it last moved at, so it is roughly the total cost of all holders. A 30-day change above 0 means new money is paying higher prices; at or below 0 (orange-red shading) means inflows have stalled. Background only, not a trading signal.
 
-Source: CoinMetrics＋Bitview · 12/6 · since 2019 · red shading = ≤0
+Source: CoinMetrics · 12/6 · since 2019 · red shading = ≤0
 
 Page: https://daybreak.aronlab.dev/en/charts/rcliq/
 
@@ -1016,7 +1016,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $278.5B, down $11.7B (−4.02%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $278.6B, down $11.6B (−4.00%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1026,9 +1026,9 @@ Page: https://daybreak.aronlab.dev/en/charts/stab/
 
 ### Stablecoin supply vs the T-bill yield
 
-Neutral: Stablecoins are −7.1% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 76% of days.
+Neutral: Stablecoins are −7.0% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 76% of days.
 
-What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 76% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −7.1% over 90 days and the yield is +45 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
+What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 76% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −7.0% over 90 days and the yield is +45 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
 
 Source: DefiLlama · FRED DTB3 · 12/6
 
@@ -1036,11 +1036,11 @@ Page: https://daybreak.aronlab.dev/en/charts/staby/
 
 ### Stablecoin Supply Ratio (SSR) Oscillator
 
-Neutral: The SSR Oscillator is −2.41, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
+Neutral: The SSR Oscillator is −2.42, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
 
 What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 58% of the time, about the same as any day (58%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
 
-Source: CoinMetrics＋Bitview · DefiLlama · 12/6
+Source: CoinMetrics · DefiLlama · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
@@ -1253,9 +1253,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −4.9% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −3.1% to 3.2% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −4.9–3.1%, which is very low: little demand to be long; perpetual funding is −22.1% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.1–3.2%, which is very low: little demand to be long; perpetual funding is −5.5% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1263,11 +1263,11 @@ Page: https://daybreak.aronlab.dev/en/charts/basis/
 
 ### 3-Month Annualized Basis vs the 2-Year Treasury
 
-Neutral: The 3-month annualized basis is 3.7%, 0.2 points above the 2-year Treasury: carry barely beats Treasuries, so demand for long BTC is lukewarm.
+Neutral: The 3-month annualized basis is 3.5%, 0.0 points below the 2-year Treasury: the carry trade pays less than Treasuries and institutional appetite for long BTC is low.
 
 What it shows: What it is: how much more a quarterly future costs than spot, expressed as an annual return at a constant 3-month maturity. Buying spot and selling the future earns that spread at expiry (the basis trade, part of what drives ETF inflows). Against the 2-year Treasury: when the basis is lower, the trade pays less than Treasuries and institutional appetite for long BTC is low. In August 2026 Glassnode noted the basis had been below the 2-year yield for 157 days, with only the August 2022 to January 2023 stretch longer on record, ending at the cycle low. How to read it: the blue line is the basis (7-day average) and the orange dashed line the 2-year Treasury yield; red shading marks stretches of 60+ days below the yield. Unlike the futures basis curve card, which shows today's expiries only, this is the history of the 3-month point. Caveats: Binance USDT-margined quarterlies only, so it differs slightly from CME and other venues; in 2021–2023 there was often only one quarterly contract, and the one nearest 90 days is used. Daily futures files are published the next day, so the latest reading is usually a day behind. The basis reached 59% in 2021; the axis is cut at 20%. Only two long below-yield stretches to compare. A reading only.
 
-Source: Binance · U.S. Treasury · 12/5
+Source: Binance · U.S. Treasury · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/basis3m/
 
@@ -1323,7 +1323,7 @@ Page: https://daybreak.aronlab.dev/en/charts/bfx/
 
 Neutral: Net short 1,013 BTC, down 264 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-06: longs 13,554 BTC (150 accounts), shorts 14,567 BTC (140 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 33 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-06: longs 13,554 BTC (150 accounts), shorts 14,567 BTC (140 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 33 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/06
 
@@ -1371,9 +1371,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $36.5K and $58K, with a 59% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $35.9K and $57.1K, with a 60% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $36.5K to $58K; at the 2027/09/24 expiry the median is $44.8K, with a 59% chance of settling below the realized price $51.8K and 26% of settling above the STH cost $65.2K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 81 days out) the 25–75 range is $35.9K to $57.1K; at the 2027/09/24 expiry the median is $44.7K, with a 60% chance of settling below the realized price $51.8K and 24% of settling above the STH cost $65.2K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1417,11 +1417,11 @@ Page: https://daybreak.aronlab.dev/en/charts/fng/
 
 ### Retail attention: Wikipedia page views
 
-Neutral: Wikipedia views are 1.34 times the one-year median (about 4,520 a day).
+Neutral: Wikipedia views are 1.46 times the one-year median (about 4,944 a day).
 
-What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-06.
+What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
 
-Source: Wikimedia · English · 12/5
+Source: Wikimedia · English · 12/6
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
