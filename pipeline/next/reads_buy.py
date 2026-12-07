@@ -64,22 +64,34 @@ def kp(L):
         it('衝上 5% 之後', 'After topping 5%', '%d/%d' % (h['up'], h['n']), '%d/%d' % (h['up'], h['n']), 'neu', '90 天後上漲的次數，中位數 %s；任一天是 %d%% 上漲、%s。' % (pc(h['med']), b['up'], pc(b['med'])), 'Rises 90 days later, median %s; any day: %d%% up, %s.' % (pc(h['med']), b['up'], pc(b['med']))),
         it('最近一次', 'Last time', ym(lh['start']), yme(lh['start']), 'neu', '%s 衝上 5%%（$%s），90 天後 %s。' % (ymd(lh['start']), n0(lh['price']), pc(lh['r90']) if lh.get('r90') is not None else '還沒滿 90 天'), 'Topped 5%% on %s at $%s; %s 90 days later.' % (ymde(lh['start']), n0(lh['price']), pc(lh['r90']) if lh.get('r90') is not None else 'not yet'))]
 
+def _exm(L):
+    """交易所公告的內部搬移（pipeline/exch_moves.py）：(摘要, 名稱中文, 名稱英文)；最近 30 天沒有加回任何東西就回傳 None"""
+    m = (L['onchain'].get('exchange') or {}).get('exchange_moves')
+    if not m or not m.get('sum30'): return None
+    return m, '、'.join(q['zh'] for q in m['sets']), ', '.join(q['en'] for q in m['sets'])
+
+
 def exflow(L):
-    x = L['flows']['exflow']; o, i_, b = x['out_r90'], x['in_r90'], x['base90']
+    x = L['flows']['exflow']; o, i_, b = x['out_r90'], x['in_r90'], x['base90']; xm = _exm(L)
+    mz = '已加回 %s搬走的 %s（資料源記成流出，幣其實還在交易所）；不加回是 %s。' % (xm[1].replace('公告換冷錢包', '換冷錢包'), wan(xm[0]['sum30'], False), wan(x['s30'] - xm[0]['sum30'])) if xm else ''
+    me = ' Adds back %s moved in the %s (the source logs it as an outflow, but the coins never left the exchange); without it the total is %s.' % (kb(xm[0]['sum30'], False), xm[2], kb(x['s30'] - xm[0]['sum30'])) if xm else ''
     sz = ('幣在離開交易所：30 天合計 %s，已連續 %d 天淨流出。' if x['s30'] < 0 else '幣在流入交易所：30 天合計 %s，已連續 %d 天淨流入。') % (wan(x['s30']), x['run'])
     se = ('Coins are leaving exchanges: %s over 30 days, net outflows for %d days.' if x['s30'] < 0 else 'Coins are moving onto exchanges: %s over 30 days, net inflows for %d days.') % (kb(x['s30']), x['run'])
     return sz, se, [
-        it('30 天合計', '30-day total', wan(x['s30']), kb(x['s30']), 'neu', '近 4 年第 %d 百分位；30 天前 %s。' % (round(x['pct4']), wan(x['s30_30'])), 'The %s percentile over four years; %s thirty days ago.' % (ord_en(x['pct4']), kb(x['s30_30']))),
+        it('30 天合計', '30-day total', wan(x['s30']), kb(x['s30']), 'neu', '近 4 年第 %d 百分位；30 天前 %s。' % (round(x['pct4']), wan(x['s30_30'])) + mz, 'The %s percentile over four years; %s thirty days ago.' % (ord_en(x['pct4']), kb(x['s30_30'])) + me),
         it('強流出之後', 'After heavy outflows', '%d/%d' % (o['up'], o['n']), '%d/%d' % (o['up'], o['n']), 'neu', '進入近 4 年最低 10%% 後 90 天上漲次數，中位數 %s（任一天 %d%%、%s）。' % (pc(o['med']), b['up'], pc(b['med'])), 'Rises 90 days after entering the lowest 10%%, median %s (any day: %d%%, %s).' % (pc(o['med']), b['up'], pc(b['med']))),
         it('強流入之後', 'After heavy inflows', '%d/%d' % (i_['up'], i_['n']), '%d/%d' % (i_['up'], i_['n']), 'neu', '中位數 %s。流量本身分不出方向，要和價格一起看。' % pc(i_['med']), 'Median %s. Flows alone do not tell direction; read them with price.' % pc(i_['med']))]
 
 def exch(L):
-    e = L['onchain']['exchange']; c30, c90 = e['exchange_supply_chg30_pct'], e['exchange_supply_chg90_pct']
+    e = L['onchain']['exchange']; c30, c90 = e['exchange_supply_chg30_pct'], e['exchange_supply_chg90_pct']; xm = _exm(L)
     sz = '交易所供給 %s，30 天 %s（幣在%s交易所）。' % (pu(e['exchange_supply_share_pct'], 2), pc(c30, 2), '流入' if c30 > 0 else '離開')
     se = 'Exchange supply is %s, %s over 30 days (coins are %s exchanges).' % (pu(e['exchange_supply_share_pct'], 2), pc(c30, 2), 'moving onto' if c30 > 0 else 'leaving')
     return sz, se, [
         it('30 天', '30 days', pc(c30, 2), pc(c30, 2), 'neu', '流入代表潛在賣壓增加，流出代表幣被提走保管。' if c30 > 0 else '幣被提走保管，潛在賣壓減少。', 'Inflows add potential selling; outflows mean coins are being withdrawn.' if c30 > 0 else 'Coins are being withdrawn, which lowers potential selling.'),
-        it('90 天', '90 days', pc(c90, 2), pc(c90, 2), 'neu', ('和 30 天方向相反，趨勢還不明確。' if (c30 > 0) != (c90 > 0) else '和 30 天同方向。'), ('The opposite direction to 30 days, so the trend is unclear.' if (c30 > 0) != (c90 > 0) else 'The same direction as 30 days.'))]
+        it('90 天', '90 days', pc(c90, 2), pc(c90, 2), 'neu', ('和 30 天方向相反，趨勢還不明確。' if (c30 > 0) != (c90 > 0) else '和 30 天同方向。'), ('The opposite direction to 30 days, so the trend is unclear.' if (c30 > 0) != (c90 > 0) else 'The same direction as 30 days.'))] + (
+        [it('已加回的內部搬移', 'Internal transfer added back', wan(xm[0]['sum30'], False), kb(xm[0]['sum30'], False), 'neu',
+            '%s：幣搬到新公告的地址，資料源還沒把新地址算進交易所，會多記一筆流出。這裡把它算回交易所；不算回的話 30 天是 %s。' % (xm[1], pc(e['exchange_supply_chg30_raw_pct'], 2)),
+            '%s: the coins went to newly announced addresses that the data source does not yet count as the exchange, so it logs an extra outflow. They are counted back here; without that the 30-day change is %s.' % (xm[2], pc(e['exchange_supply_chg30_raw_pct'], 2)))] if xm and e.get('exchange_supply_chg30_raw_pct') is not None else [])
 
 def ad(L):   # 2026-11-27 搬家或它一年後的回音落在窗口裡時，讀數改用扣掉它們的版本（stage_viz.ad_viz 的 adj），原始數字放在說明裡
     a = L['onchain']['ad']; y = a['y1']; cb = y['combo']; x = a.get('adj') or {}

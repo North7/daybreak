@@ -1,0 +1,13 @@
+{
+ "binance-2026-12": {
+  "who": "Binance",
+  "url": "https://x.com/binance/status/2129417642910142687",
+  "days": {
+   "2026-12-06": 340526.22
+  },
+  "status": "applied",
+  "src": "mempool.space",
+  "checked": "2026-12-07 17:33",
+  "note": "公告地址每天的餘額變化（顆）；pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量。status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的"
+ }
+}
