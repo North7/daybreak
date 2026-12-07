@@ -301,7 +301,7 @@ Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
 
 ### Drawdown from the high
 
-Neutral: A new cycle-low close of $43,028 on 2026-12-05, breaking the $58,525 low of 2026-06-30 (first close below on 2026-12-03): drawdowns restart from the new low, with no bounce to compare yet.
+Neutral: 62.8% below the all-time high: a new cycle-low close of $43,028 on 2026-12-05, breaking the $58,525 low of 2026-06-30 (first close below on 2026-12-03), so drawdowns restart from the new low, with no bounce to compare yet.
 
 What it shows: What it is: how far the close sits below the highest close before it, known as a drawdown. "From this cycle's low" starts at this cycle's lowest close so far (2026-12) and measures against the highest close since, to show how deep pullbacks get within an upswing; "Against the all-time high" measures against the highest close on record. How to read it: the lower the line, the further below the high; 0% means right at the high. "From this cycle's low" draws only each cycle's climb from bottom to top; the grey dashed line is the median of the past four upswings and red circles mark each cycle's deepest pullback. In "Against the all-time high", circles mark each cycle bottom and the red one is this cycle's low so far. Caveats: this cycle's lowest close moves with every new low and is not a settled bottom until the next top; a new low redraws the first view. The chart says how deep the fall is, not where price goes next.
 
@@ -309,7 +309,7 @@ Page: https://daybreak.aronlab.dev/en/charts/dd/
 
 ### Capital efficiency by cycle
 
-Neutral: Since this cycle's bottom, price has barely moved (1.08×), in line with past cycles at this point. And the bigger Bitcoin gets, the smaller each cycle's run: this chart is context only.
+Neutral: This cycle made a new low close on Dec 5, 2026, so there is no bounce yet to set against past cycles. The bigger Bitcoin gets, the smaller each cycle's run: this chart is context only.
 
 What it shows: What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. Caveats: only four cycles; bottom and top dates follow this site's cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.
 
