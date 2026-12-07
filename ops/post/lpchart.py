@@ -95,9 +95,9 @@ WM_A, WM_A2 = 0.16, 0.26     # Daybreak 大字、@aronlabX 小字的不透明度
 def _wm_fonts(W):
     from PIL import ImageFont
     a = ImageFont.truetype(os.path.join(FONTS, 'Archivo[wdth,wght].ttf'), max(12, int(W * 0.075)))
-    a.set_variation_by_axes([100, 800])
+    a.set_variation_by_axes([900, 100])   # 這支字型的軸順序是 [字重, 字寬]；12/07 第一版寫反成 [100, 800]＝最細字重，使用者問「字體是不是可以粗一點」
     b = ImageFont.truetype(os.path.join(FONTS, 'JetBrainsMono[wght].ttf'), max(10, int(W * 0.026)))
-    b.set_variation_by_axes([650])
+    b.set_variation_by_axes([800])
     return a, b
 
 
