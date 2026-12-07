@@ -8,7 +8,7 @@ Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-
 
 **A short-covering bounce, no real buyer yet: the 360k BTC added at this price look like old coins changing address; a close above $47,793 counts.**
 
-Short-term bearish: funding was −1.75% on the up day and open interest fell 3%, so the buying was shorts forced to cover, with nothing behind it once they are done. Long-term bullish: MVRV at 0.90 and 42.5% of supply in profit are both still inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $43,000, the weekend's turnover has failed to hold.
+Short-term bearish: funding was −1.75% on the up day and open interest fell 3%, so the buying was shorts forced to cover, with nothing behind it once they are done. Long-term bullish: MVRV at 0.90 and 42.5% of supply in profit are both still inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $43,918, the weekend's turnover has failed to hold.
 
 Overall: Short-term bearish: a bounce built on short covering. Long-term: valuations in the bear-bottom zone
 
