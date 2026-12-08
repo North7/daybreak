@@ -217,6 +217,17 @@ def rup(L):   # 依據 oc_extra 的近地板區回測（near.waves）
     tmin = min(x['value'] for x in r['tops'])
     if r['value'] >= 60: return V('down', '帳面獲利很厚，接近頂部區', 'Fat paper profits, near top territory', '過去四輪頂部附近，帳面獲利都在市值的 %.0f%% 以上，現在已在這個範圍。' % tmin, 'Near the past four tops paper profit was %.0f%% of market cap or more, and it is in that range now.' % tmin, '回到 50% 以下', 'A drop below 50%')
     return V('neu', '不在底部也不在頂部', 'Neither bottom nor top', '離 %.0f%% 的週期地板和過去頂部的水準都還遠。' % r['floor'], 'Far from both the %.0f%% cycle floor and past-top levels.' % r['floor'])
+def rupl(L):   # 2026-12-08 RUP < RUL（＝NUPL < 0、MVRV < 1）：交叉的期間是熊底附近的位置，但一年後的表現沒有比任一天好（中位數還低），和 aviv 跌破 1 一樣不給方向；依據 oc_extra.rupl_viz 的各段回測
+    r = O(L).get('rupl')
+    if not r: return None
+    EP = [e for e in r['eps'] if e['full']]; nu = sum(1 for e in EP if e['r365'] > 0); dds = [e['dd'] for e in EP]; b = r['base365']
+    r1 = sorted(e['r365'] for e in EP); m1 = r1[len(r1) // 2]
+    if r['below']: return V('neu', '整體在賠，熊底附近的位置', 'The market is underwater: bear-bottom territory',
+                            '2011 年以來 %d 段，一年後 %d 段比第一天高、中位數 %s，任一天是 %d%%、%s，沒有比較好；交叉之後一年內還再跌過 %d%% 到 %d%%。這是位置，不是買點。' % (len(EP), nu, pc(m1, 0), b['up'], pc(b['med'], 0), abs(max(dds)), abs(min(dds))),
+                            'Of %d stretches since 2011, %d were higher a year after the first day, median %s, against %d%% and %s for any day, so no better; price still fell another %d%% to %d%% within that year. This marks a position, not an entry.' % (len(EP), nu, pc(m1, 0), b['up'], pc(b['med'], 0), abs(max(dds)), abs(min(dds))),
+                            '帳面獲利重新大過虧損（站回已實現價格%s）' % ('，約 $' + format(r['rp'], ',') if r.get('rp') else ''), 'Paper profit back above loss (a close back over the realized price%s)' % (', about $' + format(r['rp'], ',') if r.get('rp') else ''))
+    return V('neu', '帳面獲利還大過虧損', 'Paper profit still exceeds loss', '這張看的是整體市場有沒有跌到帳面在賠；現在獲利還多 %.1f 個百分點。' % r['gap'], 'This chart shows whether the market as a whole is underwater; profit still leads by %.1f points.' % r['gap'],
+             '帳面虧損大過獲利（跌破已實現價格）', 'Paper loss above profit (a close under the realized price)')
 def aviv(L):   # 依據跌破 1 之後一年的回測（aviv.r365）
     a = O(L)['aviv']; r = a['r365']; b = a['base365']
     if a['value'] >= 1.5:

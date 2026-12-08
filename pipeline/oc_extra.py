@@ -194,6 +194,44 @@ def rup_viz(bv, px, last, tops=(), step=4):
                 note='相對未實現獲利＝全體未實現獲利 ÷ 市值（Bitview，逐筆 UTXO）；地板 35% 與近地板區 37.5% 是本站依 2012 年起的歷史設定；只作讀值')
 
 
+
+# ---------- 相對未實現獲利 vs 虧損（RUP／RUL）----------
+# 2026-12-08 使用者看了貝格先生的「RUP 正式下穿 RUL」（Glassnode 圖）後要求做。RUP、RUL 都除以市值，RUP − RUL ＝ NUPL，
+#   所以 RUP < RUL ＝ NUPL < 0 ＝ MVRV < 1 ＝ 收盤在已實現價格以下（三種說法同一件事）。
+#   2011 年起每一段 RUP < RUL（60 天內再跌進去算同一段）：持續幾天、從第一天算一年內最多再跌多少、最低點在第幾天、一年後漲跌。只作讀值
+RUPL_FROM, RUPL_GAP, RUPL_DRAW = '2011-01-01', 60, '2013-01-01'   # 畫圖從 2013 年起：2011 年 RUL 衝到市值的近 200%，整張圖會被壓扁（回測仍從 2011 年算）
+
+
+def rupl_viz(bv, px, last, step=5):
+    P = _P(bv, px); up, ul, rp = bv.get('rup') or {}, bv.get('rul') or {}, bv.get('rp') or {}
+    D = [d for d in sorted(up) if RUPL_FROM <= d <= last and d in ul and P(d)]
+    if len(D) < 1500: return None
+    ix = {d: i for i, d in enumerate(D)}; d1 = D[-1]; N = [dn(d) for d in D]
+    g = {d: up[d] - ul[d] for d in D}   # 百分點；÷100 就是 NUPL
+    eps = []
+    for d in D:
+        if g[d] >= 0: continue
+        if eps and dn(d) - dn(eps[-1]['end']) <= RUPL_GAP: eps[-1]['end'] = d; eps[-1]['days'] += 1
+        else: eps.append(dict(start=d, end=d, days=1))
+    for e in eps:
+        i = ix[e['start']]; W = [D[k] for k in range(i, len(D)) if N[k] - N[i] <= 365]; lo = min(W, key=P)
+        mg = min((d for d in D[i:ix[e['end']] + 1]), key=g.get)
+        e.update(price=round(P(e['start'])), low=round(P(lo)), low_date=lo, low_in=dn(lo) - dn(e['start']), dd=round((P(lo) / P(e['start']) - 1) * 100),
+                 min=round(g[mg], 1), min_date=mg, rup=round(up[mg], 1), rul=round(ul[mg], 1),
+                 r365=_fwd(D, ix, P, e['start'], 365), full=N[-1] - N[i] >= 365, open=dn(d1) - dn(e['end']) <= RUPL_GAP and g[d1] < 0)
+        if e['r365'] is not None: e['r365'] = round(e['r365'])
+    rows = []
+    for i in range(0, len(D), step):   # 每段取帳面虧損最重的一天，交叉不會被抽樣抽掉
+        blk = D[i:i + step]; m = min(blk, key=g.get); rows.append([dn(m), round(P(m)), round(up[m], 1), round(ul[m], 1), round(g[m], 1)])
+    rows = [r for r in rows if r[0] >= dn(RUPL_DRAW)]
+    if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), round(up[d1], 1), round(ul[d1], 1), round(g[d1], 1)])
+    back = lambda n: max((d for d in D if dn(d) <= dn(d1) - n), default=None); d30 = back(30)
+    op = next((e for e in eps if e['open']), None)
+    return dict(date=d1, rup=round(up[d1], 1), rul=round(ul[d1], 1), gap=round(g[d1], 1), below=g[d1] < 0, d30=round(g[d30], 1) if d30 else None,
+                rp=round(rp[d1]) if rp.get(d1) else None, px=round(P(d1)), open=op, eps=eps, base365=_base(D, ix, P, 365, RUPL_FROM),
+                share=round(sum(g[d] < 0 for d in D) / len(D) * 100, 1), rows=rows, since=RUPL_FROM, src='Bitview',
+                note='RUP＝全體未實現獲利 ÷ 市值、RUL＝全體未實現虧損 ÷ 市值（Bitview，逐筆 UTXO）；RUP − RUL ＝ NUPL，RUP < RUL 等於 MVRV < 1；只作讀值')
+
 # ---------- 全網已實現虧損：峰值背離 ----------
 # 每日已實現虧損（Bitview realized_loss_sum_24h，美元，不是實體調整）÷ 市值。價格擺動低點（前後 7 天最低、比之前 30 天最高跌 ≥ 6%）
 #   取前後 3 天內最大的認賠；和前一個擺動低點（75 天內）比：價格更低但認賠峰值小 20% 以上＝背離（想賣的人變少），更大＝投降。
