@@ -916,13 +916,13 @@
 "date": "2026-12-07",
 "close": 47400.0,
 "chg_pct": 2.19,
-"p20": 0.3307,
-"pl_ratio": 0.321,
+"p20": 0.3325,
+"pl_ratio": 0.323,
 "dvol": 78.68,
 "tm_top": 0.0,
-"tm_bottom": 78.1,
+"tm_bottom": 83.0,
 "conc5": 4.97,
 "conc5_urpd": "2026-12-07",
-"usdt_prem": 0.075
+"usdt_prem": -0.09
 }
 ]

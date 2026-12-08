@@ -849,7 +849,7 @@
   },
   "status": "restated",
   "src": "mempool.space",
-  "checked": "2026-12-08 00:07",
+  "checked": "2026-12-08 06:14",
   "note": "days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列"
  }
 }

@@ -1,4 +1,4 @@
-{"fetched_utc": "2026-12-08T00:07:03+00:00", "source": "https://charts.checkonchain.com/btconchain/unrealised/seller_exhaustion_constant_supply/seller_exhaustion_constant_supply_light.html", "rows": [
+{"fetched_utc": "2026-12-08T06:14:48+00:00", "source": "https://charts.checkonchain.com/btconchain/unrealised/seller_exhaustion_constant_supply/seller_exhaustion_constant_supply_light.html", "rows": [
 ["2010-09-15", 1.04811, 0.06],
 ["2010-09-16", 0.90783, 0.06],
 ["2010-09-17", 0.90882, 0.06],
@@ -5914,5 +5914,6 @@
 ["2026-12-04", 0.3187, 45462.42],
 ["2026-12-05", 0.31411, 42779.37],
 ["2026-12-06", 0.36078, 46228.97],
-["2026-12-07", 0.38061, 47791.02]
+["2026-12-07", 0.38034, 47825.55],
+["2026-12-08", 0.37314, 47113.06]
 ]}
