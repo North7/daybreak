@@ -648,5 +648,31 @@
         "meaning": "Negative funding holds for a second day, at −0.06% on the five-venue weighted rate, but both were up days, which is what short covering looks like. The public listing shows no newer issue."
       }
     ]
+  },
+  "cards": {
+    "dawn": "Leaning bullish long-term: valuations sit in the coldest stretch of the cycle, but the weekly trend score is about to flip bearish, so this bottom zone can last months; heat back above 10 ends it.",
+    "avgd": "Bullish on value: 7 of the nine cost and trend lines rank in their cheapest tenth ever. But after the 2014 visit here, price still fell 46.6% within a year, so cheap is not the same as the low.",
+    "p20": "Bullish in the sense of no top risk: market heat is under half the last cycle's peak and the other top gauges are cold too; price would need to more than double to reach the warning line.",
+    "lthloss": "Leaning bullish: the share of long-term holders underwater is in the range of the last 3 cycle bottoms and eased after the Dec 5 high. A close below ~$42,000 would set a new high and push the bottom lower.",
+    "cyccmp": "Neutral: this drawdown is far shallower than past cycles at the same point, so the old bottom-a-year-after-the-top clock doesn't fit, and MVRV is still above past lows of 0.56–0.75. Higher floor, or not done.",
+    "levels": "Bearish: price sits below all eight cost lines, over a third under the true market mean. The nearest overhead are the long-term holder cost at $47.7K and realized price at $51.7K; below them, rallies stay bearish.",
+    "urpd": "Neutral: little cost-basis support below price, the thickest band being $42K–44K, while the next big wall is $60K–62K. Coins moved at a loss outnumber those moved at a profit nearly 4 to 1 this week.",
+    "strike": "Neutral: the Dec 25 expiry holds over 40% of open interest, with most calls at $60,000 and most puts at $45,000; price sits near the lower wall, and evidence of a pull toward max pain is thin.",
+    "legs": "Bearish: still in the down-leg that began Sep 21, already deeper than each of the last 12 declines, with price below the busiest volume zone. A close at $49,482 would end the leg.",
+    "pullback": "Bearish pressure is at its peak: most recent buyers are underwater, and after similar setups the 90-day median was −1.4%. Yet selling pressure has been maxed for 28 days, so peak stress and a near-bottom coexist.",
+    "profit": "Leaning bullish: most recent buyers have been underwater for 33 days straight; after past readings this deep, price was higher a month later 12 of 17 times. In bear markets it can still climb above 90%.",
+    "sopr": "Bearish: recent buyers have sold at a loss for 32 days, deeper than the Oct 30 dip, and their realized profit is a small fraction of realized loss. The selling ends when sellers get back to breakeven.",
+    "rpl": "Bearish for now: the ratio is in past cycles' bottom zone, but realized losses run 5x profits this week and long-term holder losses are the largest since 2015. A rebound to 0.67 would firm up a bottom.",
+    "miners": "Bearish: price is over 20% below the break-even power cost for mainstream rigs at $62,501, so miners are under pressure to sell; machines are switching off and difficulty should drop about 6% on Dec 12.",
+    "etf": "Bearish: institutional money is still leaving. ETFs shed $1.81B over 5 trading days, the 20-day total is in an outflow phase, and Strategy's average cost sits well above price. Several inflow days would change it.",
+    "pr-us": "Neutral: after stripping out USDT's own discount, US buyers look like offshore ones. Most of the visible negative premium is USDT below $1 as people cash out; Asia and Korea aren't chasing either.",
+    "ad": "Neutral, tilting weak: net of a wallet reshuffle, 30-day demand is positive, but the 1-year gap is still 1.056M BTC and realized cap is shrinking, so fresh money isn't arriving yet.",
+    "whale": "Bearish: holders of 100–1,000 BTC are the heaviest sellers this month and this week, long-term holders have been net sellers since Aug 4, and coins keep flowing to short-term hands.",
+    "svd": "Bearish: market sellers still outweigh buyers. Sellers led 5 of the last 7 days, Coinbase spot is selling unusually hard and big orders lean sell; the last 24 hours flipped slightly to buying on one venue only.",
+    "stk": "Bearish: BTC is the weakest major asset over two months, down over three times as much as the Nasdaq and joining its down days more than its up days, while bond markets price a Fed hike.",
+    "fh": "Neutral: longs still pay a small fee, so leverage isn't crowded, yet open interest rose 6.4% in 30 days as price fell. A flip negative or a jump above 30% annualized would give a clearer signal.",
+    "vol": "Neutral: expected volatility is high for the year but has cooled since the Dec 4 spike and matches realized moves; near-dated options still cost more than far ones, a sign of nerves, not direction.",
+    "oi": "Leaning bearish: the Dec 25 expiry holds over 40% of open interest, and money is paying up for downside, with puts pricier than calls and buyers favoring puts for 40 days. Max pain at $65,000 is a weak pull.",
+    "fng": "Bearish near term: fear is the deepest since 2018 on both major gauges, yet after first plunges into extreme fear the next 30 days were usually lower. A move back above 25 would mark a turn."
   }
 }
