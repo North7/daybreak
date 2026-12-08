@@ -1,5 +1,4 @@
-{"m": "supply-in-profit-pct", "fetched_utc": "2026-12-07T22:40:49+00:00", "rows": [
-{"d":"2022-12-07","supplyInProfitPct":51.13},
+{"m": "supply-in-profit-pct", "fetched_utc": "2026-12-08T22:40:50+00:00", "rows": [
 {"d":"2022-12-08","supplyInProfitPct":55.65},
 {"d":"2022-12-09","supplyInProfitPct":54.85},
 {"d":"2022-12-10","supplyInProfitPct":54.34},
@@ -1452,5 +1451,6 @@
 {"d":"2026-12-03","supplyInProfitPct":42.41},
 {"d":"2026-12-04","supplyInProfitPct":39.68},
 {"d":"2026-12-05","supplyInProfitPct":38.99},
-{"d":"2026-12-06","supplyInProfitPct":42.82}
+{"d":"2026-12-06","supplyInProfitPct":42.82},
+{"d":"2026-12-07","supplyInProfitPct":43.54}
 ]}
