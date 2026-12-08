@@ -8,7 +8,7 @@ Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Tradi
 
 ## Latest reading
 
-The bounce met loss-taking at the long-term holder cost: $47,716 was crossed intraday and lost, as long-term holders realized $1.8B of losses. — Short-term bearish: funding never turned positive across two up days and spot takers were net sellers of 3,540 BTC on Monday, so the push is still coming from futures. Long-term bullish: MVRV at 0.92 and a Puell Multiple of 0.58 put both valuation and miner revenue inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $46,000, the thickest layer of coins at this price is underwater.
+This bounce probably won't go far: long-term holders sold at a loss as soon as price reached their $47,716 average cost, losing $1.8B in a day. — Short-term bearish: the bounce likely won't last; 41 charts on the selling, buying and leverage pages lean bearish against 11 bullish, and spot buyers were net sellers on Monday. Long-term bullish: probably in the bottom zone, with price under the market's average cost (MVRV 0.92), though bottoms often dip further first. Turning point: a close above $49,482 ends the decline from September; below $46,000, recent buyers are all underwater, which can bring more selling.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)
