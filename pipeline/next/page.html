@@ -3670,6 +3670,11 @@ function initOC() {
   if (!SHARE && SHK) addEventListener('load', () => { for (let i = 0; i < CH.length; i++) { const gs = CH[i].groups || []; for (let j = 0; j < gs.length; j++) { const n = (gs[j].charts || []).findIndex(x => x.k === SHK); if (n < 0) continue;
       loadCh(i).then(() => { const c9 = CH[i].groups[j].charts[n], mq = QS.get('m'); if (mq != null && mq !== '' && c9.modes) { const mi = mq === 'd3' ? (c9.d3 ? 1 : 0) : +mq; if (mi >= 0 && mi < c9.modes.length) c9._m = mi; }
         if (i !== ci) goCh(i); setTimeout(() => { if (!c9.na && !c9.nofx && !c9.go) openFx((j + 1) + '_' + n); else { const a = document.querySelector('article[data-k="' + SHK + '"], .fr[data-k="' + SHK + '"]'); if (a) a.scrollIntoView({ block: 'center' }); } }, 260); }, () => {}); return; } } }, { once: true });
+  /* 2026-12-08 使用者：「找圖頁有沒有 link 打開後直接可以到找圖頁面」→「加上這個連結」。?find 打開網站就是找圖；?find=溢價 搜尋框先填好、直接列出結果（可加 &lang=en／hans）。
+     ?k= 同時出現時以那張圖為準。打開後網址拿掉 find（重新整理、關掉之後不會一直彈出來），其他參數保留。章節還沒載完時 openMap 會先載，這裡等它真的打開再填字 */
+  if (!SHARE && !SHK && QS.has('find')) addEventListener('load', () => { const fq = (QS.get('find') || '').trim().slice(0, 40); let n9 = 0; openMap();
+    const fill = () => { if ($('#oc-map').hidden) { if (++n9 < 120) setTimeout(fill, 100); return; } if (fq) { const inp = $('#oc-mapq'); inp.value = fq; mapFilter(); } };
+    fill(); try { const q = new URLSearchParams(location.search); q.delete('find'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch (e) {} }, { once: true });
   if (SHARE && SHK) loadAll().then(() => { for (let i = 0; i < CH.length; i++) { const gs = CH[i].groups || []; for (let j = 0; j < gs.length; j++) { const n = (gs[j].charts || []).findIndex(x => x.k === SHK); if (n < 0) continue; { const c9 = gs[j].charts[n], mq = QS.get('m'); if (mq != null && mq !== '' && c9.modes) { const mi = mq === 'd3' ? (c9.d3 ? 1 : 0) : +mq; if (mi >= 0 && mi < c9.modes.length) c9._m = mi; } }   /* ㉛-10：m＝第幾個檢視，d3＝立體那一個 */
       if (i !== ci) goCh(i); setTimeout(() => openFx((j + 1) + '_' + n), 60); return; } } });
   return layout;

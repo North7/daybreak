@@ -6,11 +6,11 @@
 <title>Daybreak · 比特幣多維判讀｜比特幣數據分析：鏈上、週期、ETF 與宏觀</title>
 <script>
 /* 2026-11-20 根網址＝介紹頁，數據頁在 /app/。這段在最前面跑，下面三種情況直接轉去 /app/（網址參數、#錨點原封帶過去）：
-   1. 舊連結：帶 #（#onchain/sthsig 這種）或數據頁的參數（?share&k=…、?k=…、?m= 等，X 貼文、分享圖、運營截圖工具都在用）
+   1. 舊連結：帶 #（#onchain/sthsig 這種）或數據頁的參數（?share&k=…、?k=…、?m= 等，X 貼文、分享圖、運營截圖工具都在用）；?find（直接打開找圖，2026-12-08）
    2. 來過數據頁的人（數據頁會記 daybreak.seen），天天來的人不用每次看一遍動畫
    3. 網址帶 ?intro 的（數據頁頁尾「Daybreak 是什麼」）不轉 */
 (function () { var s = location.search, h = location.hash, q = new URLSearchParams(s); if (q.has('intro')) return;
-  var go = /^#./.test(h) || ['share', 'k', 'm', 'sel', 'wk', 'fit', 'xr', 'yr', 'd3v'].some(function (k) { return q.has(k); });
+  var go = /^#./.test(h) || ['share', 'k', 'm', 'sel', 'wk', 'fit', 'xr', 'yr', 'd3v', 'find'].some(function (k) { return q.has(k); });
   if (!go) try { go = !!localStorage.getItem('daybreak.seen'); } catch (e) {}
   if (go) { window.DAYBREAK_GO = 1; location.replace('app/' + s + h); } })();
 </script>
