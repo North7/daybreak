@@ -108,6 +108,7 @@ SP = {
     'quant': (None, _r(1, 2), 'lvl'),
     'pcost': (None, _r(1, 2), 'lvl'),
     'floors': (None, _r(1, 2), 'lvl'),
+    'mvrvb': (None, _r(1, 2), 'lvl'),   # 2026-12-08 MVRV 估值帶：收盤離 −1 SD 幾 %
     'tiercost': (None, _r(1, 3), 'lvl'),
     'pnlb': (0, 2, 'lvl'),
     # ── 槓桿 ──
