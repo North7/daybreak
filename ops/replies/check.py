@@ -220,6 +220,9 @@ def check():
         ids[key] = it.get('n')
         if it.get('status') not in ('send', 'optional', 'skip'): err.append(f'{tag} status 只能是 send／optional／skip')
         if str(it.get('id')) not in str(it.get('url')): err.append(f'{tag} id 和網址對不上')
+        # 2026-12-09 使用者：主動回覆每次都被 X 收起來的帳號停掉（watchlist.json stopped），接話照常
+        if (R.get('date') or '') >= STOPPED_FROM and it.get('kind') != 'followup' and it.get('status') != 'skip' and (it.get('author') or '').lower() in stopped_accounts():
+            err.append(f'{tag} @{it.get("author")} 已停掉主動回覆（每次都被 X 收起來，2026-12-09 使用者）：改成 status skip，或不寫；他在我們帖子底下留言才接話')
         t = it.get('reply') or ''
         if it.get('status') == 'skip':
             if not it.get('note'): err.append(f'{tag} 跳過要寫原因（note）')
@@ -384,6 +387,19 @@ def known_accounts():
     return out
 
 
+STOPPED_FROM = '2026-12-09'
+
+
+def stopped_accounts():
+    """私人 watchlist.json 的 stopped：主動回覆每次都被 X 收起來、2026-12-09 使用者決定停掉的帳號。讀不到就當沒有。"""
+    try:
+        import opsprivate
+        W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))
+        return {h.lower() for h in (W.get('stopped') or {}).get('accounts', {})}
+    except Exception:
+        return set()
+
+
 def no_quota_accounts():
     """私人 watchlist 標 no_quota 的帳號：（「3 萬粉以上一天 1–2 則」11/27 起取消），也不算進熟帳號比例（2026-11-14 起）；同一張圖一天一次也不算他（2026-11-15）。讀不到就當沒有。"""
     try:
@@ -523,7 +539,8 @@ def tone_notes(items):
     # 2026-11-27 使用者：「大帳號不設限」，取消「3 萬粉以上一天 1–2 則」的提醒（1 小時內、一律配圖照舊）
     noimg = [it['n'] for it in big if not it.get('image')]
     # 2026-11-30 使用者：「恢復 1 萬粉以上配圖」（11/29 晚照 Grok 拿掉之後，11/30 早上 76 則回原創只配 2 張，連十幾萬粉的大帳號都沒配）
-    if noimg: out.append(f'3 萬粉以上的回覆沒配圖：{noimg}，大帳號先找一張對得上的網站圖，能配就配（RULES.md 5，不強制）')
+    # 2026-12-09 使用者：配圖改成「圖本身是重點才配」，不分粉絲數（12/08 配圖 24 則，對方回話 0、回追 1），這條提醒拿掉
+    noimg = []
     # 2026-11-13 使用者同意：配圖門檻從 3 萬粉降到 1 萬粉（依據見私人倉庫 ops/replies/README.md）
     mid = [it['n'] for it in live if it.get('kind') != 'followup' and it.get('mode') != 'quote' and 10000 <= (it.get('followers') or 0) < 30000
            and not it.get('image') and '不配圖' not in (it.get('note') or '')]
