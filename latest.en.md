@@ -115,7 +115,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rup/
 
 Neutral: Price is only 0.66× the average cost of active investors, who have been underwater as a group for 33 days: a typical bear-market spot, though past bear markets stayed below cost for over a year.
 
-What it shows: What it is: the true market mean is roughly what investors still active in the market paid on average: coins that have not moved for a very long time (some likely lost) are left out, and the average cost of the rest is worked out (the Cointime method). Price divided by it is above 1 when they are in profit as a group and below 1 when they are at a loss. How to read it: the line is price as a multiple of that cost (log scale); shading below 1 means a loss overall; markers show past cycle tops and bottoms. Caveats: the cost is modelled and differs from the usual realized price; bear markets can stay below 1 for more than a year.
+What it shows: What it is: the true market mean is roughly what investors still active in the market paid on average: coins that have not moved for a very long time (some likely lost) are left out, and the average cost of the rest is worked out (the Cointime method). Price divided by it is above 1 when they are in profit as a group and below 1 when they are at a loss. How to read it: the line is price as a multiple of that cost (log scale); shading below 1 means a loss overall; the dashed line at 0.55 is a depth only the 2015, 2018 and 2022 bear bottoms ever broke; markers show past cycle tops and bottoms. Caveats: the cost is modelled and differs from the usual realized price; bear markets can stay below 1 for more than a year.
 
 Source: Bitview · 12/7
 
@@ -856,9 +856,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $6,052M over the last 20 sessions (through 12/4). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 19.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 12/4
+Source: CoinMarketCap · 12/4 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
