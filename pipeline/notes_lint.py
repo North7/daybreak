@@ -43,6 +43,17 @@ TRADE = re.compile(r"分批(買|賣|進|出|布局|佈局|獲利)|留(點|些)?�
 # 2026-11-17 使用者：「今日判讀…需要的是綜合所有數據後的判讀，需要有觀點」：頭條或摘要要有一個表態的詞
 VIEW_ZH = re.compile(r"偏多|偏空|看多|看空|中性|偏強|偏弱|轉強|轉弱|築底|見底|見頂|過熱|出清|便宜|偏貴|短空|長多|短多|長空")
 VIEW_EN = re.compile(r"\b(bullish|bearish|neutral|cheap|expensive|overheated|bottoming|topping|washed out|leans? (up|down))\b", re.I)
+# 2026-12-08 使用者：「現在的日報總結總感覺看不太懂，講的不是很清晰」。頭條和摘要是給一般讀者的：指標名、交易行話不能直接當主詞，
+#   要嘛換成白話（誰在做什麼），要嘛放進括號當附註（「價格已經跌到全市場平均成本以下（MVRV 0.92）」）。括號外出現就擋。
+JARGON_ZH = (('資金費率', '做多的人付給做空的人的費用'), ('吃單', '用市價買／賣的人'), ('主動買', '用市價買的人'), ('主動賣', '用市價賣的人'), ('未平倉', '合約裡押著的部位'),
+             ('永續', '借錢押漲跌的合約'), ('合約這一邊', '借錢押漲跌的人'), ('基差', '期貨比現貨貴多少'), ('逆價差', '期貨比現貨便宜'), ('正價差', '期貨比現貨貴'),
+             ('賣權', '買來防跌的保險'), ('買權', '押漲的選擇權'), ('籌碼', '一大批人的買進成本'), ('套牢', '買在上面、現在賠錢'),
+             ('MVRV', '價格對全市場平均成本'), ('Puell', '礦工收入對過去一年平均'), ('SOPR', '賣出的人賺還是賠'), ('NUPL', '帳面賺賠佔市值多少'), ('URPD', '各價位買進成本的分布'),
+             ('AVIV', '價格對活躍投資人成本'), ('VDD', '放久的幣動得多不多'), ('CVDD', '歷次熊底的長期地板'), ('Gamma', '做市商避險的方向'), ('Tidemark', '外部的週期模型'))
+JARGON_SOFT = ('強平', '清算帶', '獲利供給', '已實現價格', '已實現虧損', '持有者成本')
+VAGUE_ZH = ('換手', '接手', '這一邊', '那一邊', '這層', '那層', '撐著', '牆', '後勁', '承接')   # 抽象的比喻：讀者要自己猜指的是誰、在做什麼；寫成具體的人和動作（「沒有新買家」「買的人用市價買了多少」）   # 只提醒：第一次出現要讓人看得懂（轉折點的價位名稱可以用正式說法，但要接著說站上／跌破代表什麼）
+JARGON_EN = re.compile(r"\b(funding( rate)?|takers?|open interest|perps?|basis|backwardation|contango|MVRV|Puell|SOPR|NUPL|URPD|AVIV|VDD|CVDD|gamma|Tidemark)\b", re.I)
+PAREN = re.compile(r'（[^（）]*）|\([^()]*\)')
 EVENTS = {'CPI': 'CPI', 'FOMC': 'FOMC', '非農': '非農', '難度調整': '難度', 'Deribit 到期': 'Deribit', '月底路徑重估': '路徑'}
 
 
@@ -189,6 +200,30 @@ def _check_ok(ck, L, date, need):
     return bad
 
 
+def lint_plain(n, en):
+    """2026-12-08 白話（使用者：「現在的日報總結總感覺看不太懂，講的不是很清晰」）。回傳 (要修, 提醒)。
+    行話不放在括號外；短線、長線兩句第一個逗號前先講白話結論、不放數字；英文版的行話只提醒"""
+    bad, warn = [], []
+    h, s = n.get('headline', ''), n.get('summary', ''); sents = [x for x in re.split(r'[。！？]', s) if x.strip()]
+    for nm, t in (('頭條', h), ('摘要', s)):
+        bare = PAREN.sub('', t)
+        hit = [(w, g) for w, g in JARGON_ZH if w in bare]
+        if hit: bad.append(f'{nm}有沒解釋的行話：' + '、'.join(f'「{w}」→ 寫成「{g}」' for w, g in hit) + '；指標名要用就放進括號當附註，見 CLAUDE_DAILY.md「頭版要讓一般讀者看得懂」')
+    for i in (0, 1):
+        if len(sents) > i:
+            body_ = PAREN.sub('', re.sub(SUM_LAB_ZH[i][0], '', sents[i].strip(), count=1)); first = re.split(r'[，；,]', body_)[0]
+            if re.search(r'\d', first) and any(w in first for w, _ in JARGON_ZH): bad.append(f'摘要第 {i + 1} 句一開頭就是指標名加數字（「{first[:24]}」）：先用白話講結論（「這兩天的上漲沒有真買盤」），指標和數字放後面或括號裡')
+            elif re.search(r'\d', first): warn.append(f'摘要第 {i + 1} 句第一個逗號前就有數字（「{first[:24]}」）：如果是讀者一看就懂的事實（「ETF 連 10 個交易日流出」）可以留；是指標讀數就先講它代表什麼')
+    soft = [w for w in JARGON_SOFT if w in PAREN.sub('', h + s)]
+    if soft: warn.append('頭條／摘要用了「' + '」「'.join(soft) + '」：第一次出現時讀者看得懂嗎？轉折點的價位名可以用正式說法，但要接著寫站上／跌破對市場代表什麼')
+    vg = [w for w in VAGUE_ZH if w in h + s]
+    if vg: warn.append('頭條／摘要用了比喻「' + '」「'.join(vg) + '」：讀者要自己猜指誰、在做什麼；寫成具體的人和動作，再講對價格代表什麼')
+    if en is not None:
+        w = sorted({m.group(0).lower() for m in JARGON_EN.finditer(PAREN.sub('', en.get('headline', '') + ' ' + en.get('summary', '')))})
+        if w: warn.append('英文頭條／摘要有行話：' + '、'.join(w) + '：一般讀者看得懂嗎？換成白話（"shorts were forced to buy back"），指標名放括號')
+    return bad, warn
+
+
 def lint(n, en, bar_date):
     bad = []
     if n.get('date') != bar_date: bad.append(f"date {n.get('date')} ≠ bar_date {bar_date}")
@@ -306,6 +341,7 @@ if __name__ == '__main__':
         if doc is None: continue
         b, w = lint_voice(doc, zh, pv); bad += b; warn += w
     bad += lint_head(n, en, prev, json.load(open(pen)) if pen and os.path.exists(pen) else None)
+    b, w = lint_plain(n, en); bad += b; warn += w
     try:   # 2026-12-02 日報三層（使用者：「現在每天日報的文字內容，感覺主次不明，文章結構不清楚」）：
         #   ① 頭條一行（＝分享圖大字）② 摘要三句（短線／長線／轉折點，一句一行）③「今天的變化：」一段 ＋ 位置兩行（post_facts.py 產生）④ 連結與 hashtag
         xp = json.load(open(D('x_post.json'))); sq = lambda t: re.sub(r'\s+', '', t or '')
