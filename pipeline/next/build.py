@@ -155,7 +155,7 @@ def _lean_flip():
                 v = next((q for q in (c.get('say') or {}).get('items') or [] if q.get('view')), None)
                 if v: vw[c['k']] = v
     if S.get('date') != bd: S = dict(prev_date=S.get('date'), prev=S.get('today') or {}) if S.get('date') and S['date'] < bd else {}
-    S.update(date=bd, today={k: v['tone'] for k, v in vw.items()})
+    S.update(date=bd, today={k: v['tone'] for k, v in vw.items()}, lv={k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():
