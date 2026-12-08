@@ -161,9 +161,30 @@ def aviv(L):
         it('跌破成本之後', 'After falling below cost', '一年後 %d / %d 段漲' % (r['up'], r['n']), 'Up a year on: %d of %d' % (r['up'], r['n']), 'neu',
            '過去價格跌到成本下面 10 天以上有 %d 段，一年後比當時高的有這麼多、中位數 %s；隨便挑一天是 %d%%。單看跌破，%s。' % (r['n'], pc(r['med']), b['up'], '不比平常好' if r['up'] * 100.0 / max(1, r['n']) < b['up'] else '比平常好一些'),
            'Price has spent 10+ days below cost %d times; that many were higher a year later, median %s (any day: %d%%). On its own, a break below is %s.' % (r['n'], pc(r['med']), b['up'], 'no better than usual' if r['up'] * 100.0 / max(1, r['n']) < b['up'] else 'a little better than usual')),
+        (a.get('deep') and deep_item(a)) or
         it('底部一輪比一輪高', 'Each bottom is higher', '%.2f→%.2f 倍' % (a['bottoms'][0]['value'], a['bottoms'][-1]['value']), '%.2f→%.2f×' % (a['bottoms'][0]['value'], a['bottoms'][-1]['value']), 'neu',
            '歷次熊底跌到成本的幾倍：%s，一輪比一輪接近 1，跌得越來越淺。' % '、'.join('%s 年 %.2f' % (x['date'][:4], x['value']) for x in a['bottoms']),
            'Each bear bottom as a multiple of cost: %s. Each is closer to 1 than the last, so the falls are getting shallower.' % ', '.join('%.2f in %s' % (x['value'], x['date'][:4]) for x in a['bottoms']))]
+
+def deep_item(a):
+    # 2026-12-08 使用者要求（Murphy「AVIV 觸及 0.55 下沿」之後）：跌到 0.55 以下的回測，和剛跌到 0.6 以下之後還跌多少；底部一輪比一輪高併進這一條
+    g5, g6 = a['deep']; e5 = [e for e in g5['eps'] if e['full']]; e6 = [e for e in g6['eps'] if e['full']]; r = g5['r365']
+    if not e5: return None
+    now5 = next((e for e in g5['eps'] if not e['full'] and e['end'] == a['date']), None)
+    bt = sorted(dt.date.fromisoformat(b['date']) for b in a['bottoms'])
+    nb = sum(any(abs((dt.date.fromisoformat(e['min_date']) - b).days) <= 45 for b in bt) for e in e5)
+    yz, ye = '、'.join(e['start'][:4] for e in e5), ', '.join(e['start'][:4] for e in e5)
+    d5 = max(abs(e['dd']) for e in e5); d6 = sorted(abs(e['dd']) for e in e6); lo = a['low1y']
+    past = [b for b in a['bottoms'] if (dt.date.fromisoformat(lo['date']) - dt.date.fromisoformat(b['date'])).days > 365]; chain = '→'.join('%.2f' % x['value'] for x in past + [lo])
+    allup = r['up'] == r['n']
+    vz = '%d 次，一年後%s' % (r['n'], '都漲' if allup else '%d 次漲' % r['up']); ve = '%d times, %s a year on' % (r['n'], 'all up' if allup else '%d up' % r['up'])
+    sz = ('過去跌到 0.55 以下只有 %s 這 %d 段，%s，一年後%s（中位數 %s）；第一次碰到之後一年內最多再跌 %d%%。' % (yz, r['n'], '都在熊市底部附近' if nb == len(e5) else '%d 段在熊市底部附近' % nb, '都比當時高' if allup else '%d 段比當時高' % r['up'], pc(r['med'], 0), d5) +
+          ('剛跌到 0.6 以下時（%d 次）%s，之後一年內又再跌過 %d%% 到 %d%%。' % (len(e6), '都還沒到底' if d6[0] >= 5 else '多半還沒到底', d6[0], d6[-1]) if e6 else '') +
+          ('現在 %.2f，在這一區。' % a['value'] if now5 else '這一輪最低是 %s 的 %.2f，還沒碰到；底部一輪比一輪高（%s），不一定會碰到 0.55。' % (md(lo['date']), lo['value'], chain)))
+    se = ('Only %d stretches went below 0.55 (%s), %s; a year later %s (median %s). After first touching it, price fell at most another %d%% within a year. ' % (r['n'], ye, 'all near bear-market bottoms' if nb == len(e5) else '%d near bear-market bottoms' % nb, 'all were higher' if allup else '%d were higher' % r['up'], pc(r['med'], 0), d5) +
+          ('First dips below 0.6 (%d times) %s: price fell another %d%% to %d%% within a year. ' % (len(e6), 'were never the bottom' if d6[0] >= 5 else 'were mostly not the bottom', d6[0], d6[-1]) if e6 else '') +
+          ('It is %.2f now, inside that zone.' % a['value'] if now5 else 'This cycle\'s low so far is %.2f on %s, not there yet; each bottom has been higher than the last (%s), so it may never reach 0.55.' % (lo['value'], mde(lo['date']), chain)))
+    return it('跌到 0.55 以下', 'Below 0.55', vz, ve, 'neu', sz, se)
 
 def rrisk(L):
     r = L['onchain']['rrisk']; v = r['value'] * 1000; low = r['pct4'] <= 10; high = r['pct4'] >= 90; e = r['r365']

@@ -63,16 +63,17 @@ def build(L, N, E, dn):
             c_profit['dz'] += '「塗在價格上」把同一個比例（近 5 天的平均）變成價格線的顏色：越暖代表越多短期持有者在賺，越冷代表越多在賠。趨勢行情裡可以連續好幾個月都是暖色，暖色不等於頂，冷色也不等於底。只作讀值。'
             c_profit['de'] += ' "On the price" turns the same share (averaged over the last 5 days) into the colour of the price line: warmer means more short-term holders in profit, cooler more at a loss. In a trending market it can stay warm for months, so warm is not a top and cool is not a bottom. A reading only.'
     except Exception as _e: print('profit heat view skipped', _e)
-    av = o['aviv']
+    av = o['aviv']; _y5 = [e['start'][:4] for e in ((av.get('deep') or [{}])[0].get('eps') or [])] or ['2015', '2018', '2022']
+    _y55z = '、'.join(_y5) + ' 這 %d 輪' % len(_y5); _y55e = ', '.join(_y5[:-1]) + ' and ' + _y5[-1] if len(_y5) > 1 else _y5[0]
     c_aviv = dict(k='aviv', zh='AVIV 比率：價格是活躍投資人成本的幾倍', en='AVIV Ratio: price as a multiple of active investors\' cost', f='x2', rows=av['rows'], p=1, log=1, ser=[ser(2, zh='價格 ÷ 真實市場均價', en='Price ÷ true market mean', col='ac', w=1.8)],
-      zones=[dict(lo=None, hi=1, col='c4', zh='低於 1', en='Below 1', nz='1 以下', ne='below 1')], refs=[dict(v=1, col='c4')], leg=[['c4', '1 以下', 'Below 1', 'box']],
+      zones=[dict(lo=None, hi=1, col='c4', zh='低於 1', en='Below 1', nz='1 以下', ne='below 1')], refs=[dict(v=1, col='c4'), dict(v=0.55, col='c4')], leg=[['c4', '1 以下', 'Below 1', 'box']],   # 2026-12-08 使用者要求：0.55 虛線（過去只有三輪熊底跌破，見 reads_cycle.deep_item）
       marks=[dict(d=dn(t['date']), v=t['value'], col='c5', up=1, zh=yr(t['date']) + ' ' + ('%.2f' % t['value']), en=yr(t['date']) + ' ' + ('%.2f' % t['value'])) for t in av['tops']] +
             [dict(d=dn(t['date']), v=t['value'], col='c4', up=0, zh=yr(t['date']) + ' ' + ('%.2f' % t['value']), en=yr(t['date']) + ' ' + ('%.2f' % t['value'])) for t in av['bottoms']],
       dz='這是什麼：真實市場均價是「還在市場裡活動的投資人，平均買在多少」：先排除放了很久沒動、可能已經遺失的幣，再算剩下的人的平均成本（Cointime 的算法）。價格除以它，大於 1 是這些人整體在賺，小於 1 是整體在賠。'
-         '怎麼看：線是價格是成本的幾倍（對數刻度），1 以下的底色代表整體在賠；標記是歷次週期的頂和底。'
+         '怎麼看：線是價格是成本的幾倍（對數刻度），1 以下的底色代表整體在賠；0.55 那條虛線是過去只有 ' + _y55z + '熊底跌破過的深度；標記是歷次週期的頂和底。'
          '要保留的地方：平均成本是模型推算的，和一般說的「實現價」不同；熊市可以在 1 以下待一年以上。',
       de='What it is: the true market mean is roughly what investors still active in the market paid on average: coins that have not moved for a very long time (some likely lost) are left out, and the average cost of the rest is worked out (the Cointime method). Price divided by it is above 1 when they are in profit as a group and below 1 when they are at a loss. '
-         'How to read it: the line is price as a multiple of that cost (log scale); shading below 1 means a loss overall; markers show past cycle tops and bottoms. '
+         'How to read it: the line is price as a multiple of that cost (log scale); shading below 1 means a loss overall; the dashed line at 0.55 is a depth only the ' + _y55e + ' bear bottoms ever broke; markers show past cycle tops and bottoms. '
          'Caveats: the cost is modelled and differs from the usual realized price; bear markets can stay below 1 for more than a year.')
     ru = o['rup']; fl = ru['floor']; nr = ru.get('near') or {}; nh = nr.get('hi')   # 2026-11-11 近地板區（地板以上、37.5% 以下），舊資料沒有這一欄
     c_rup = dict(k='rup', zh='相對未實現獲利', en='Relative Unrealized Profit', f='p1', rows=ru['rows'], p=1, ser=[ser(2, zh='相對未實現獲利', en='Relative Unrealized Profit', col='c3', fill=1, w=1.8)],
