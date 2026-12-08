@@ -1,6 +1,6 @@
 # Daybreak · Dec 7, 2026 close edition, No.63
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 144 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 145 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-07
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: the bounce probably won't go far. Long-term: in the
 
 BTC close $47,400 (+2.2%)
 
-144 charts. Today: 36 bullish, 51 bearish, 55 neutral, 2 reference charts without a lean.
+145 charts. Today: 36 bullish, 51 bearish, 56 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -110,6 +110,16 @@ What it shows: What it is: for every unsold bitcoin, the paper gain at today's p
 Source: Bitview · 12/7
 
 Page: https://daybreak.aronlab.dev/en/charts/rup/
+
+### Relative Unrealized Profit vs Loss
+
+Neutral: Paper losses of 38.9% exceed paper profits of 30.8% (of market cap), day 4 of this stretch: the market as a whole is underwater, seen only near past cycle bottoms, though price often fell further after the cross.
+
+What it shows: What it is: for every unsold bitcoin at today's price, paper gains as a share of market cap (green, RUP) and paper losses as a share of market cap (red, RUL). The difference is NUPL, so red above green means the market as a whole is underwater: MVRV below 1, price below the realized price (the average cost of all holders, now $51,713). How to read it: teal bands mark stretches with red above green (a new cross within 60 days counts as the same stretch); labels give the month each began and how many days it lasted. In 2011 red reached almost 200% of market cap, so the chart starts in 2013; the backtest still includes it. Caveats: only 5 stretches since 2011, all near cycle bottoms, but the cross was not the low: price fell another 0% to 70% within the year, with the low 0–149 days after the cross. It measures the same cost line as "MVRV Pricing Bands" and "MVRV Since Each Halving", drawn differently. A reading only.
+
+Source: Bitview · Dec 7
+
+Page: https://daybreak.aronlab.dev/en/charts/rupl/
 
 ### AVIV Ratio: price as a multiple of active investors' cost
 
@@ -508,31 +518,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$13M: −$5M above price and −$8M below.
+Neutral: Total gamma within 45 days is −$12M: −$4M above price and −$9M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-08 09:47 UTC
+Source: Deribit · 12-08 12:55 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $42.2K–$43.5K (−10.3%) and above $61.5K–$63.6K (+30.9%).
+Bullish: The brightest band below is $42.2K–$43.5K (−10.4%) and above $61.5K–$63.6K (+30.7%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/8 09:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/8 12:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $625M of bids and $431M of asks, a ratio of 1.45: thicker support below.
+Bullish: Within ±15%: $640M of bids and $464M of asks, a ratio of 1.38: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-08 09:49 UTC
+Source: 13 exchanges · ±15% · snapshot 12-08 12:57 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -928,7 +938,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.32%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.42%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (36 days so far).
 
@@ -1238,7 +1248,7 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
-Bearish: The market prices a hike at 99%
+Bearish: The market prices a hike at 98%
 
 What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
@@ -1273,9 +1283,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −1.4% to 3.2% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −2.0% to 3.2% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −1.4–3.2%, which is very low: little demand to be long; perpetual funding is −1.2% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −2.0–3.2%, which is very low: little demand to be long; perpetual funding is −0.3% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1391,9 +1401,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $38.5K and $57.3K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $38.4K and $57K, with a 58% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 80 days out) the 25–75 range is $38.5K to $57.3K; at the 2027/09/24 expiry the median is $46.8K, with a 57% chance of settling below the realized price $51.7K and 23% of settling above the STH cost $66.1K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 80 days out) the 25–75 range is $38.4K to $57K; at the 2027/09/24 expiry the median is $46.3K, with a 58% chance of settling below the realized price $51.7K and 23% of settling above the STH cost $66.1K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1437,11 +1447,11 @@ Page: https://daybreak.aronlab.dev/en/charts/fng/
 
 ### Retail attention: Wikipedia page views
 
-Neutral: Wikipedia views are 1.46 times the one-year median (about 4,944 a day).
+Neutral: Wikipedia views are 1.55 times the one-year median (about 5,238 a day).
 
-What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
+What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-06.
 
-Source: Wikimedia · English · 12/6
+Source: Wikimedia · English · 12/7
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
