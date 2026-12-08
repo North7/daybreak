@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 143 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 6, 2026 close, No.62.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 7, 2026 close, No.63.
 
 ## Latest reading
 
-A short-covering bounce, no real buyer yet: the 360k BTC added at this price look like old coins changing address; a close above $47,793 counts. — Short-term bearish: funding was −1.75% on the up day and open interest fell 3%, so the buying was shorts forced to cover, with nothing behind it once they are done. Long-term bullish: MVRV at 0.90 and 42.5% of supply in profit are both still inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $43,918, the weekend's turnover has failed to hold.
+The bounce met loss-taking at the long-term holder cost: $47,716 was crossed intraday and lost, as long-term holders realized $1.8B of losses. — Short-term bearish: funding never turned positive across two up days and spot takers were net sellers of 3,540 BTC on Monday, so the push is still coming from futures. Long-term bullish: MVRV at 0.92 and a Puell Multiple of 0.58 put both valuation and miner revenue inside the range of past bear bottoms. Turning point: a close above $49,482 ends the decline that began in September; back below $46,000, the thickest layer of coins at this price is underwater.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)
