@@ -51,6 +51,10 @@ JARGON_ZH = (('資金費率', '做多的人付給做空的人的費用'), ('吃�
              ('MVRV', '價格對全市場平均成本'), ('Puell', '礦工收入對過去一年平均'), ('SOPR', '賣出的人賺還是賠'), ('NUPL', '帳面賺賠佔市值多少'), ('URPD', '各價位買進成本的分布'),
              ('AVIV', '價格對活躍投資人成本'), ('VDD', '放久的幣動得多不多'), ('CVDD', '歷次熊底的長期地板'), ('Gamma', '做市商避險的方向'), ('Tidemark', '外部的週期模型'))
 JARGON_SOFT = ('強平', '清算帶', '獲利供給', '已實現價格', '已實現虧損', '持有者成本')
+COND_ZH = re.compile(r'才算數?|才能確認|才是真的|才算是|要等到')   # 2026-12-08 條件句只放轉折點
+AHEAD_ZH = re.compile(r'會|大概|多半|可能|恐怕|很難|走不遠|撐不久|撐不住|守不住|守得住|還沒(走完|結束|到底|見底|出清|完)|見底|築底|見頂|離底|底部|再跌|再漲|續跌|續漲|止跌|止穩|偏多|偏空|看多|看空|轉強|轉弱|偏強|偏弱|延續|結束|沒變|不變|還在|仍在|依舊')   # 頭條第一段要往前看：方向、強弱或判斷沒變
+SURE_ZH = re.compile(r'很可能|多半|大概|可能|還說不準|說不準|幾乎|八成|不確定|把握|\d+ ?次裡|\d+ ?張(圖)?(裡|有|偏)|明顯|強烈')   # 短線、長線兩句要說有多確定
+SAME_ZH = re.compile(r'沒變|不變|還是|還在|仍|依舊|又|再|更|第一次|開始|鬆動|減弱|變小|變大|加強')   # 立場和上一期一樣：頭條第一段說判斷沒變或更強／更弱
 VAGUE_ZH = ('換手', '接手', '這一邊', '那一邊', '這層', '那層', '撐著', '牆', '後勁', '承接')   # 抽象的比喻：讀者要自己猜指的是誰、在做什麼；寫成具體的人和動作（「沒有新買家」「買的人用市價買了多少」）   # 只提醒：第一次出現要讓人看得懂（轉折點的價位名稱可以用正式說法，但要接著說站上／跌破代表什麼）
 JARGON_EN = re.compile(r"\b(funding( rate)?|takers?|open interest|perps?|basis|backwardation|contango|MVRV|Puell|SOPR|NUPL|URPD|AVIV|VDD|CVDD|gamma|Tidemark)\b", re.I)
 PAREN = re.compile(r'（[^（）]*）|\([^()]*\)')
@@ -216,6 +220,14 @@ def lint_plain(n, en):
             elif re.search(r'\d', first): warn.append(f'摘要第 {i + 1} 句第一個逗號前就有數字（「{first[:24]}」）：如果是讀者一看就懂的事實（「ETF 連 10 個交易日流出」）可以留；是指標讀數就先講它代表什麼')
     soft = [w for w in JARGON_SOFT if w in PAREN.sub('', h + s)]
     if soft: warn.append('頭條／摘要用了「' + '」「'.join(soft) + '」：第一次出現時讀者看得懂嗎？轉折點的價位名可以用正式說法，但要接著寫站上／跌破對市場代表什麼')
+    lead = re.split(r'[：:]', h)[0]
+    if COND_ZH.search(h): bad.append(f'頭條有條件句「{COND_ZH.search(h).group(0)}」：「站回 X 才算數」是轉折點的工作，頭條直接講接下來偏漲還是偏跌、有多強（見 CLAUDE_DAILY.md「今日判讀要有觀點」）')
+    if not AHEAD_ZH.search(lead): bad.append(f'頭條第一段「{lead[:30]}」沒有往前看：先講接下來偏漲還是偏跌、有多強（「這波反彈大概走不遠」「跌勢還沒走完」），機制和數字放冒號後面')
+    for i, nm in ((0, '短線'), (1, '長線')):
+        if len(sents) > i:
+            t_ = sents[i]
+            if COND_ZH.search(t_): warn.append(f'摘要{nm}那句有條件句「{COND_ZH.search(t_).group(0)}」：條件放轉折點，{nm}這句直接講判斷')
+            if not SURE_ZH.search(t_): warn.append(f'摘要{nm}那句沒說有多確定：用「很可能／多半／還說不準」，依據是 leans 的卡片統計、強度或 brief 的回測次數')
     vg = [w for w in VAGUE_ZH if w in h + s]
     if vg: warn.append('頭條／摘要用了比喻「' + '」「'.join(vg) + '」：讀者要自己猜指誰、在做什麼；寫成具體的人和動作，再講對價格代表什麼')
     if en is not None:
@@ -293,11 +305,14 @@ LABEL_ZH = re.compile(r'^\s*短線[^：:，,、；;]{0,6}[、，,]\s*長線')
 LABEL_EN = re.compile(r'^\s*(short|near)[- ]term [a-z]+,\s*(long|longer)[- ]term', re.I)
 HEAD_NUM = 2
 def _lead(h): return re.split(r'[：:；;]', h or '')[0].strip().lower()
+warn_head = []   # lint_head 的提醒（主程式一起印）
 def lint_head(n, en, prev, pen):
     bad = []
     for doc, pv, lab, tag in ((n, prev, LABEL_ZH, '頭條'), (en, pen, LABEL_EN, '英文頭條')):
         if not doc: continue
         h = doc.get('headline', '')
+        if tag == '頭條' and pv and pv.get('date') != doc.get('date') and (pv.get('stance') or {}).get('short') and (pv.get('stance') or {}).get('short') == (doc.get('stance') or {}).get('short') and not SAME_ZH.search(_lead(h)):
+            warn_head.append(f'立場和上一期一樣（{(doc.get("stance") or {}).get("short")}），頭條第一段「{_lead(h)[:24]}」沒說判斷沒變或更強／更弱：直接講「還在偏空」「跌勢還沒走完，今天又多一個證據」，不要另找新角度')
         if lab.search(h): bad.append(f'{tag}用「短線X、長線Y」開頭：那是 stance 和摘要第一句的工作，頭條直接寫判斷（「止跌還不是見底：……」）')
         if pv and pv.get('date') != doc.get('date') and _lead(h) and _lead(h) == _lead(pv.get('headline')):
             bad.append(f'{tag}的第一段「{_lead(h)}」和上一期一樣：從今天的變化出發，寫它讓看法更強還是更弱')
@@ -341,7 +356,7 @@ if __name__ == '__main__':
         if doc is None: continue
         b, w = lint_voice(doc, zh, pv); bad += b; warn += w
     bad += lint_head(n, en, prev, json.load(open(pen)) if pen and os.path.exists(pen) else None)
-    b, w = lint_plain(n, en); bad += b; warn += w
+    b, w = lint_plain(n, en); bad += b; warn += w + warn_head
     try:   # 2026-12-02 日報三層（使用者：「現在每天日報的文字內容，感覺主次不明，文章結構不清楚」）：
         #   ① 頭條一行（＝分享圖大字）② 摘要三句（短線／長線／轉折點，一句一行）③「今天的變化：」一段 ＋ 位置兩行（post_facts.py 產生）④ 連結與 hashtag
         xp = json.load(open(D('x_post.json'))); sq = lambda t: re.sub(r'\s+', '', t or '')

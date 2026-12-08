@@ -40,13 +40,16 @@ try:
     _nx = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'next.js'), encoding='utf-8').read(); _nx = json.loads(_nx[_nx.index('{'):_nx.rindex('}') + 1])
     _pg = {c['k']: ch['id'] for ch in _nx['site']['chapters'] for g in ch.get('groups') or [] for c in g.get('charts') or []}
     _lv = {}
+    try: _LS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'leans.json'), encoding='utf-8')).get('lv') or {}   # 2026-12-08 強度（1 略偏／2 明顯／3 強烈），網站上一次建置算的
+    except Exception: _LS = {}
     for _k, _f in _ln.FN.items():
         if _k not in _pg or _k in ('dawnc', 'regc', 'p6v', 'radarv', 'tm', 'soprf', 'avgdc', 'whalet'): continue   # 附屬卡和主卡同一個看法，不重複算
         try: _v = _f(d)
         except Exception: continue
         if not _v: continue
-        _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, cards=[])); _e[_v[0]] += 1; _e['cards'].append([_k, _v[0], _v[1]])
-    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒（短線）', pages=_lv)
+        _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[_v[0]] += 1; _st = _LS.get(_k); _e['cards'].append([_k, _v[0], _v[1]] + ([_st] if _st else []))
+        if _st and _st >= 2 and _v[0] in ('up', 'down'): _e['strong'][_v[0]] += 1
+    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數在自己近 4 年排多極端；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒（短線）', pages=_lv)
 except Exception as _e:
     out['leans'] = dict(error=repr(_e))
 # 2026-12-02 日報三層：X 日報的「位置」兩行（市場階段＋往下一階段的進度、ETF 7 個交易日）照這裡抄，和分享圖同一份（pipeline/post_facts.py）
