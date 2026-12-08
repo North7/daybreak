@@ -20,6 +20,26 @@ def _na(X, k, zh, en, path, src):
     X[k] = dict(k=k, zh=zh, en=en, na=dict(zh='今天沒有資料：%s（來源 %s）是空的。' % (path, src), en='No data today: %s (source: %s) is empty.' % (path, src)))
 
 
+def _qwk(x):   # qexp 第 4 個視圖「每週變化」（2026-12-09 加）：同一個讀數換成每週增減，放最後，前面視圖的 m 編號不動
+    w = x.get('wk')
+    if not w or not w.get('rows'): return []
+    top = w['top']; cur = w['cur']
+    mk = [dict(d=q['dn'], v=q['v'], col='k2', up=0, zh='%s %s 顆' % (ym(q['d']), sw(q['v'])), en='%s %s BTC' % (q['d'][:7], ke(q['v']))) for q in top[:3]]
+    if cur is not None: mk.append(dict(d=w['rows'][-1][0], v=cur, col='dn', up=0, zh='這週 %s 顆' % sw(cur), en='This week %s BTC' % ke(cur)))
+    rk = ('2012 年以來 %d 週裡少最多的一週' % w['n']) if w['rank'] == 1 else ('2012 年以來 %d 週裡第 %d 多' % (w['n'], w['rank']))
+    rke = ('the largest weekly drop of %d weeks since 2012' % w['n']) if w['rank'] == 1 else ('number %d of %d weeks since 2012' % (w['rank'], w['n']))
+    return [dict(mz='每週變化', me='Weekly change', hz='公鑰已公開的幣，每週增減', he='Exposed-key coins, weekly change', f='btc0', rows=w['rows'], p=1, sym=1, hero=0, rng=0, wk=1,
+                 ser=[ser(2, zh='每週增減', en='Weekly change', t='bar')], refs=[dict(v=0, col='k2', solid=1)], marks=mk,
+                 leg=[['up', '增加', 'Rose', 'box'], ['dn', '減少', 'Fell', 'box'], ['k2', '之前少最多的幾週', 'Largest earlier drops', 'ring']],
+                 say=own([('這一週', 'This week', sw(cur) + ' 顆', ke(cur) + ' BTC', 'neu',
+                           '最近 7 天%s %s 顆，%s。之前少最多的是 %s。一週少 10 萬顆以上，之前有 %d 次。' % ('少了' if cur < 0 else '多了', wan(abs(cur)), rk, '、'.join('%s %s 顆' % (ym(q['d']), sw(q['v'])) for q in top[:3]), w['n_big']),
+                           'The last 7 days %s by %s BTC, %s. The largest earlier drops were %s. A week down 100K BTC or more happened %d times before.' % ('fell' if cur < 0 else 'rose', ke(abs(cur)).lstrip('+'), rke, ', '.join('%s %s BTC' % (q['d'][:7], ke(q['v'])) for q in top[:3]), w['n_big']))],
+                         '公鑰已公開的幣這週%s %s 顆，%s；多半是交易所換冷錢包，搬動不等於賣出。' % ('少了' if cur < 0 else '多了', wan(abs(cur)), rk),
+                         'Exposed-key coins %s by %s BTC this week, %s; mostly exchanges rotating cold wallets, and moving is not selling.' % ('fell' if cur < 0 else 'rose', ke(abs(cur)).lstrip('+'), rke)),
+                 dz='同一條線換成每週增減：從最新一天往回每 7 天一根，不重疊。往下的柱子是那一週有幣搬離公鑰已公開的地址（換到新地址或賣掉）。灰圈是之前少最多的幾週，大多也是交易所或託管整理錢包。只作讀值。',
+                 de='The same line as weekly changes: one bar per 7 days counting back from the latest day, not overlapping. A bar below zero means coins left exposed-key addresses that week (to fresh addresses or sold). Grey circles mark the largest earlier drops, most of them also exchanges or custodians reorganizing wallets. A reading only.')]
+
+
 def build(L, dn, X):
     o = L.get('onchain') or {}; d = L.get('deriv') or {}
 
@@ -37,7 +57,7 @@ def build(L, dn, X):
                  dict(mz='P2PK', me='P2PK', hz='P2PK（中本聰時代的格式）', he='P2PK (Satoshi-era format)', f='btc0', rows=rows, p=1, npc=1,
                       ser=[ser(4, zh='P2PK 的幣', en='P2PK coins', col='c5', w=1.8)]),
                  dict(mz='佔流通量', me='Share of supply', hz='佔流通量', he='Share of circulating supply', f='p1', rows=rows, p=1, npc=1,
-                      ser=[ser(3, zh='佔流通量', en='Share of supply', col='c3', w=1.8)])],
+                      ser=[ser(3, zh='佔流通量', en='Share of supply', col='c3', w=1.8)])] + _qwk(x),
           say=own([('這一週', 'This week', sw(x['chg7']) + ' 顆', ke(x['chg7']) + ' BTC', 'warn' if x['pct7'] <= 1 else 'neu',
                     '公鑰已公開的幣 7 天%s %s 顆，2012 年以來只有 %.1f%% 的週比這次少得多。最大的一天是 %s（%s 顆）%s。' % ('少了' if x['chg7'] < 0 else '多了', wan(abs(x['chg7'])), x['pct7'], sl(jb['d']), sw(jb['v']),
                         '，其中持有 10 萬顆以上的地址 7 天 %s 顆：像是交易所或託管把幣搬到新地址，不是賣出' % sw(bigv) if bigv is not None and bigv <= -100000 else ''),

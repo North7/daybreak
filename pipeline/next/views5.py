@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """2026-12-07 參考圖調查的「便宜的視圖」（使用者：「可以加到現有卡上的視圖 也一起做」）。
 都是同一個讀數換個方式看（layout.py 的拆卡規則），沒有自己的看法，加在現有卡上：
-  cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）
+  cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）；對照平衡價格（bv_views.bal，2026-12-09 加）
   agecost 1–3 個月（買家成本換一組幣齡，bv_views.c13）
   floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
@@ -44,6 +44,27 @@ def apply(L, dn, X):
           dz='Delta Price＝已實現價格減平均價格（市值從 2009 年起的平均），Willy Woo 和 David Puell 2019 年提出的長期地板模型。和 CVDD 一樣是事後找出來、讓過去低點落在附近的線，但算法不同，可以互相對照：兩條都在價格下面時，看價格離哪一條近。2020/03 那次是單日崩跌，最接近時還在 1.47 倍。只作讀值。',
           de='Delta Price is realized price minus average price (the average market cap since 2009), a long-run floor model proposed by Willy Woo and David Puell in 2019. Like CVDD it was found after the fact so past lows sit near it, but it is computed differently, so the two can be compared: with both below price, see which one price is nearer. The March 2020 low was a one-day crash and only got to 1.47 times. A reading only.'))
         done.append('cvdd')
+
+    # ── cvdd：對照平衡價格（2026-12-09 Glassnode 週報「Balanced 是更深的地板」→ 使用者：「兩個都加」）──
+    ba, c = bv.get('bal'), X.get('cvdd')
+    if ba and c and c.get('modes') and ba.get('rows'):
+        bm = {r[0]: r[1] for r in ba['rows']}; cr = (o.get('bvx') or {}).get('cvdd', {}).get('rows') or []
+        rows = [[r[0], r[3], r[1], bm.get(r[0])] for r in cr if bm.get(r[0])]
+        lo = ba['lows']; mn, mx = min(w['mn'] for w in lo), max(w['mn'] for w in lo); und = [w for w in lo if w['mn'] < 1]
+        c['modes'].append(dict(mz='對照平衡價格', me='Against Balanced Price', hz='平衡價格', he='Balanced Price', one=1, f='usd0', log=1, rng=0, hero=2, rows=rows,
+          ser=[ser(1, zh='BTC 價格', en='BTC price', col='ink', w=1.3, op=.7), ser(2, zh='CVDD', en='CVDD', col='c5', w=1.6), ser(3, zh='平衡價格', en='Balanced Price', col='c4', w=1.8)],
+          marks=[dict(d=dn(w['d']), v=w['px'], on=0, col='c4', up=0, **({} if w['d'][:4] == '2020' else dict(zh='%s %.2f 倍' % (YM(w['d']), w['mn']), en='%s %.2f×' % (w['d'][:7], w['mn'])))) for w in lo],   # 2020/03 只畫圈：標籤和 2018/12 撞在一起（倍數寫在說明裡）
+          leg=[['c4', '歷次熊底前後 30 天，價格最接近平衡價格時是它的幾倍', 'Closest price ÷ Balanced Price within 30 days of each bear low', 'ring']],
+          say=own([('平衡價格', 'Balanced Price', U(ba['v']), U(ba['v']), 'neu',
+                    '平衡價格 %s，價格是它的 %.2f 倍；30 天前 %s、一年前 %s。歷次熊底前後 30 天最接近時是它的 %.2f–%.2f 倍（%s），%d 次跌到它下面。' % (U(ba['v']), ba['r'], U(ba['v30']), U(ba['v365']), mn, mx, '、'.join('%s %.2f' % (YM(w['d']), w['mn']) for w in lo), len(und)),
+                    'Balanced Price is %s and price is %.2f times it; it was %s thirty days ago and %s a year ago. Within 30 days of past bear lows the closest was %.2f–%.2f times (%s); %d of them went below it.' % (U(ba['v']), ba['r'], U(ba['v30']), U(ba['v365']), mn, mx, ', '.join('%s %.2f' % (w['d'][:7], w['mn']) for w in lo), len(und)))],
+                  '平衡價格 %s：比 CVDD 低的另一條熊底線，價格還在它的 %.2f 倍，歷次熊底最接近時 %.2f–%.2f 倍。' % (U(ba['v']), ba['r'], mn, mx),
+                  'Balanced Price %s, another bear-low line below CVDD: price is %.2f times it, against %.2f–%.2f times at the closest point of past bear lows.' % (U(ba['v']), ba['r'], mn, mx)),
+          dz='平衡價格（Balanced Price）＝已實現價格減「轉移價格」，David Puell 2019 年提出。轉移價格是每顆幣被移動時的「放了幾天 × 當時價格」累計起來，平均到整段歷史，和 CVDD 用的是同一份原料。'
+             '過去幾次熊底，價格跌到這條線附近：2015/01、2018/12、2022/11 都碰到或跌破，2020/03 單日崩跌只到 1.19 倍。它和 CVDD 一樣是事後找出來的線，只作讀值。',
+          de='Balanced Price is realized price minus "transferred price", proposed by David Puell in 2019. Transferred price adds up "days held × price at the time" for every coin as it moves, averaged over the whole history: the same ingredient as CVDD. '
+             'At past bear lows price came to this line: January 2015, December 2018 and November 2022 reached or broke it, while the one-day crash of March 2020 only got to 1.19 times. Like CVDD it was found after the fact. A reading only.'))
+        done.append('cvdd·bal')
 
     # ── agecost：1–3 個月 ──
     cc, c = bv.get('c13'), X.get('agecost')
