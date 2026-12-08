@@ -159,8 +159,20 @@ def aviv_viz(bv, px, last, tops=(), bottoms=(), step=4):
     rows = thin([[dn(d), round(P(d)), v[d]] for d in D], step)
     if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), v[d1]])
     tmm = (bv.get('tmm') or {}).get(d1)
+    # 2026-12-08 使用者要求（Murphy「AVIV 觸及 0.55 下沿」那則之後）：跌到 0.55、0.60 以下的各段（60 天內再碰到算同一段），
+    #   第一次碰到之後一年內還再跌多少（一年內最低收盤 ÷ 第一天收盤）、一年後漲跌、這一段最低到多少；還沒走完一年的段不算進統計
+    def deep(th):
+        out = []
+        for e in _zone_eps(v, D, ix, P, lambda x: x <= th, gap=60):
+            j = ix[e['start']]; W = D[j:j + 366]; full = j + 365 < len(D)
+            mv = min((d for d in D[j:ix[e['end']] + 1]), key=lambda d: v[d])
+            out.append(dict(start=e['start'], end=e['end'], days=e['days'], min=round(v[mv], 3), min_date=mv, full=full,
+                            dd=round((min(P(d) for d in W) / P(e['start']) - 1) * 100), r365=e['r365']))
+        return dict(th=th, eps=out, r365=_stat([e['r365'] for e in out if e['full']]))
+    y1 = D[-365:]; lo = min(y1, key=lambda d: v[d])
     return dict(date=d1, value=v[d1], pct=_pct(v, D, v[d1]), pct4=_roll(v, D).get(d1), run=run, below=v[d1] < 1, tmm=tmm, eps=[e for e in below if e['days'] >= 10][-10:],
                 r365=_stat([e['r365'] for e in below if e['days'] >= 10]), base365=_base(D, ix, P, 365, FROM), tops=tp, bottoms=bt, rows=rows, src='Bitview',
+                deep=[deep(0.55), deep(0.6)], low1y=dict(date=lo, value=round(v[lo], 3)),
                 note='價格 ÷ 真實市場均價（Bitview aviv，Cointime）；低於 1＝活躍投資人整體虧損；只作讀值')
 
 
