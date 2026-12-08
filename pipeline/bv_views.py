@@ -3,11 +3,12 @@
 1 delta：Delta Price（已實現價格 − 平均價格，Willy Woo／David Puell 的長期地板模型），加在 cvdd 卡「對照 Delta Price」。
 2 c13：1–3 個月前買進的幣的平均成本（1–2、2–3 個月兩段已實現市值合計 ÷ 供給合計），加在 sthgap 卡。
 3 awl：常動的幣（Bitview awake 加權）在虧損的比例，就是損失地板（floors）背後的讀數，加在 floors 卡。
+4 bal：平衡價格（Balanced Price，已實現價格 − 轉移價格，David Puell），加在 cvdd 卡「對照平衡價格」（2026-12-09 使用者看 Glassnode 週報後：「兩個都加」）。
 都是地址層級的 Bitview 公開序列；只作讀值。"""
 import datetime as dt
 import bv_more
 
-NAMES = ['price_close', 'delta_price', 'age_1m_to_2m_realized_cap', 'age_2m_to_3m_realized_cap', 'age_1m_to_2m_supply', 'age_2m_to_3m_supply', 'awake_supply_in_loss_share']
+NAMES = ['price_close', 'delta_price', 'age_1m_to_2m_realized_cap', 'age_2m_to_3m_realized_cap', 'age_1m_to_2m_supply', 'age_2m_to_3m_supply', 'awake_supply_in_loss_share', 'balanced_price']
 E0 = dt.date(2009, 1, 1); EP = dt.date(1970, 1, 1); START = bv_more.START
 LOWS = ['2011-11-18', '2015-01-14', '2018-12-15', '2020-03-12', '2022-11-21']   # 各輪週期低點（收盤）
 
@@ -30,6 +31,16 @@ def build(last, S=None, pxc=None):
     delta = dict(v=round(de[N - 1]), r=round(px[N - 1] / de[N - 1], 2), v30=round(de[N - 31]), v365=round(de[N - 366]), lows=lows,
                  rows=[[dnum(i), round(de[i])] for i in range(a14, N) if de[i]])
 
+    # ── 1b 平衡價格 ──
+    ba = S['balanced_price']
+    if not ba[N - 1]: raise RuntimeError('Bitview balanced_price 最新一天缺值')
+    blows = []
+    for d in LOWS[1:]:
+        i = ix(d)
+        if ba[i]: blows.append(dict(d=d, px=round(px[i]), v=round(ba[i]), r=round(px[i] / ba[i], 2), mn=round(min(px[j] / ba[j] for j in near(d, 30) if ba[j]), 2)))
+    bal = dict(v=round(ba[N - 1]), r=round(px[N - 1] / ba[N - 1], 2), v30=round(ba[N - 31]), v365=round(ba[N - 366]), lows=blows,
+               rows=[[dnum(i), round(ba[i])] for i in range(a14, N) if ba[i]])
+
     # ── 2 1–3 個月的成本 ──
     rc = lambda i: (S['age_1m_to_2m_realized_cap'][i] or 0) + (S['age_2m_to_3m_realized_cap'][i] or 0)
     sp = lambda i: (S['age_1m_to_2m_supply'][i] or 0) + (S['age_2m_to_3m_supply'][i] or 0)
@@ -51,5 +62,5 @@ def build(last, S=None, pxc=None):
     awl = dict(v=round(cur, 1), hi30=round(mx30, 1), v30=round(aw[N - 31], 1), pct=round(sum(1 for i in K if aw[i] < cur) / len(K) * 100, 1),
                hi=dict(d=day(max(K, key=lambda i: aw[i])), v=round(max(aw[i] for i in K), 1)), lows=lw,
                rows=[[dnum(i), round(px[i]), round(aw[i], 1)] for i in sorted(set(range(N - 1, a12 - 1, -3)) | set(range(N - 120, N))) if aw[i] is not None and px[i]])
-    return dict(date=day(N - 1), delta=delta, c13=c13, awl=awl, src='Bitview', link='https://bitview.space',
-                note='Delta Price＝已實現價格 − 平均價格；1–3 個月成本＝1–2、2–3 個月已實現市值合計 ÷ 供給合計；常動的幣虧損比例＝Bitview awake 加權；只作讀值')
+    return dict(date=day(N - 1), delta=delta, bal=bal, c13=c13, awl=awl, src='Bitview', link='https://bitview.space',
+                note='Delta Price＝已實現價格 − 平均價格；平衡價格＝已實現價格 − 轉移價格；1–3 個月成本＝1–2、2–3 個月已實現市值合計 ÷ 供給合計；常動的幣虧損比例＝Bitview awake 加權；只作讀值')

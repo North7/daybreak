@@ -45,6 +45,13 @@ def build(last, S=None, pxc=None):
                 drops=[dict(d=day(i), dn=dnum(i), v=round(v), px=round(px[i])) for v, i in d1],
                 rows=[[dnum(i), round(px[i]), round(ex[i] / 1e6, 3), round(sh[i], 2), round(pk[i] / 1e6, 3)] for i in samp(a12, [i for _, i in d1]) if ex[i] and pk[i] and px[i]],
                 src='Bitview', note='公鑰已在鏈上公開的地址裡的幣（P2PK、重複使用的地址、Taproot 等），地址層級；交易所和託管搬錢包會讓它大幅變動；只作讀值')
+    # 每週變化（2026-12-09 使用者看 Glassnode「曝險供給一週少 34.1 萬，2011 年以來最多」後：「兩個都加」）：從最新一天往回每 7 天一根，不重疊
+    wi = [i for i in range(N - 1, a12 + 7, -7) if ex[i] and ex[i - 7]][::-1]
+    wk = {i: ex[i] - ex[i - 7] for i in wi}
+    wtop = sorted(wi[:-1], key=lambda i: wk[i])[:4]   # 這週以外少最多的幾週
+    qexp['wk'] = dict(rows=[[dnum(i), round(px[i]), round(wk[i])] for i in wi if px[i]], cur=round(wk[N - 1]) if N - 1 in wk else None,
+                      rank=sum(1 for i in wi if wk[i] < wk[wi[-1]]) + 1, n=len(wi), top=[dict(d=day(i), dn=dnum(i), v=round(wk[i])) for i in wtop],
+                      n_big=sum(1 for i in wi[:-1] if wk[i] <= -100000))
     # P2PK 一週減少的排名：比這次少得更多的上一次在哪天
     prev = [i for i in pk7 if pk7[i] <= cpk7 and i < N - 30]
     qexp['p2pk_prev'] = day(max(prev)) if prev else None
