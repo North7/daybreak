@@ -87,6 +87,53 @@ def build(L, N, E, dn):
       de='What it is: for every unsold bitcoin, the paper gain at today\'s price, as a share of market cap (gains only, losses not netted). Bear markets eat into those gains and the share falls; near the end of every past bear market it dropped to about %g%% or lower, called the cycle floor here. ' % fl +
          'How to read it: the line is the share; cyan bands mark past stays below the floor' + ('; pale-yellow bands mark the %g–%g%% near-floor zone (seen only from late bear markets into early recoveries)' % (fl, nh) if nh else '') + '; circles mark the low of each stay. '
          'Caveats: the floor and near-floor zone are set by this site from history since 2012, only four or five cycles; price often fell further after getting here.')
+    c_rupl = None; rl = o.get('rupl')   # 2026-12-08 使用者看了貝格先生「RUP 正式下穿 RUL」（Glassnode）後說「加一個視角」；照規則 ㊻（自己的門檻和回測）拆成獨立的卡，緊接在 rup 後面（oc_extra.rupl_viz）
+    if rl and len(rl.get('rows') or []) > 300:
+        from say_data import own
+        ymz = lambda s_: s_[:7].replace('-', '/'); mdz = lambda s_: '%d/%d' % (int(s_[5:7]), int(s_[8:10])); mde_ = lambda s_: '%s %d' % (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(s_[5:7]) - 1], int(s_[8:10]))
+        a0 = lambda v: '%d%%' % abs(round(v)); p0 = lambda v: ('%+d%%' % round(v)).replace('-', '−'); U0 = lambda v: '$' + format(int(round(v)), ',')
+        EP = [e for e in rl['eps'] if e['full']]; op = rl.get('open'); r1 = [e['r365'] for e in EP]; r1m = sorted(r1)[len(r1) // 2]; dds = [e['dd'] for e in EP]
+        lis = sorted(e['low_in'] for e in EP); neg = [e for e in EP if e['r365'] <= 0]; b1 = rl['base365']; rp_ = rl['rp']
+        mo_ = lambda d_: round(d_ / 30.4)
+        near_ = lambda d_: min(rl['rows'], key=lambda r: abs(r[0] - d_))
+        mk = [dict(d=dn(e['min_date']), v=e['rul'], col='c4', up=1, **(dict(zh='%s 起 %d 天' % (ymz(e['start']), e['days']), en='%s, %d day%s' % (e['start'][:7], e['days'], '' if e['days'] == 1 else 's')) if e['days'] >= 30 else {}))   # 不到 30 天的（2020/03）只留圓圈，標籤會和 2018 撞在一起
+              for e in rl['eps'] if e['start'] >= '2013-01-01' and not e['open']]
+        if op: mk.append(dict(d=dn(op['min_date']), v=op['rul'], col='ac', up=1, zh='%s 起第 %d 天' % (mdz(op['start']), op['days']), en='Day %d since %s' % (op['days'], mde_(op['start']))))
+        c_rupl = dict(k='rupl', zh='相對未實現獲利與虧損', en='Relative Unrealized Profit vs Loss', hz='獲利減虧損（＝NUPL）', he='Profit minus loss (= NUPL)', f='p1', rows=rl['rows'], p=1, hero=2,
+          src='Bitview · ' + mdz(rl['date']), srce='Bitview · ' + mde_(rl['date']),
+          ser=[ser(2, zh='相對未實現獲利（RUP）', en='Relative Unrealized Profit (RUP)', col='up', w=1.6, noext=1), ser(3, zh='相對未實現虧損（RUL）', en='Relative Unrealized Loss (RUL)', col='dn', w=1.6, noext=1), ser(4, zh='獲利減虧損', en='Profit minus loss', hide=1)],
+          spans=[dict(a=dn(e['start']), b=dn(e['end']), col='c4', op=.16) for e in rl['eps'] if e['end'] >= '2013-01-01'], marks=mk,
+          leg=[['c4', '虧損大過獲利的期間', 'Stretches with loss above profit', 'box']],
+          dz='這是什麼：所有還沒賣的比特幣照現在的價格算，帳面賺的錢佔市值多少（綠線，RUP），帳面賠的錢佔市值多少（紅線，RUL）。兩條相減就是 NUPL，所以紅線跑到綠線上面，等於整個市場帳面在賠：MVRV 跌破 1、價格跌破已實現價格（全體平均成本%s）。'
+             '怎麼看這張圖：青色區塊是紅線在上面的期間（60 天內再交叉算同一段），標記寫那一段從哪個月開始、待了幾天。2011 年那段紅線衝到市值的近 200%%，圖從 2013 年畫起，回測照樣算進去。'
+             '要保留的地方：2011 年以來只有 %d 段，都在週期底部附近；但交叉那天不是最低點，之後一年內還再跌 %s 到 %s，最低點在交叉後 %d–%d 天。和「MVRV 估值帶」「減半後的 MVRV」看的是同一條成本線，差在畫法。只作讀值。'
+             % ('，現在 %s' % U0(rp_) if rp_ else '', len(EP), a0(max(dds)), a0(min(dds)), lis[0], lis[-1]),
+          de='What it is: for every unsold bitcoin at today\'s price, paper gains as a share of market cap (green, RUP) and paper losses as a share of market cap (red, RUL). The difference is NUPL, so red above green means the market as a whole is underwater: MVRV below 1, price below the realized price (the average cost of all holders%s). '
+             'How to read it: teal bands mark stretches with red above green (a new cross within 60 days counts as the same stretch); labels give the month each began and how many days it lasted. In 2011 red reached almost 200%% of market cap, so the chart starts in 2013; the backtest still includes it. '
+             'Caveats: only %d stretches since 2011, all near cycle bottoms, but the cross was not the low: price fell another %s to %s within the year, with the low %d–%d days after the cross. It measures the same cost line as "MVRV Pricing Bands" and "MVRV Since Each Halving", drawn differently. A reading only.'
+             % (', now %s' % U0(rp_) if rp_ else '', len(EP), a0(max(dds)), a0(min(dds)), lis[0], lis[-1]))
+        if rl['below']:
+            sz = '帳面虧損 %.1f%% 大過帳面獲利 %.1f%%（佔市值）%s：整體市場在賠，過去只在週期底部附近出現；但交叉之後還常再跌一段。' % (rl['rul'], rl['rup'], '，這一段第 %d 天' % op['days'] if op else '')
+            se = 'Paper losses of %.1f%% exceed paper profits of %.1f%% (of market cap)%s: the market as a whole is underwater, seen only near past cycle bottoms, though price often fell further after the cross.' % (rl['rul'], rl['rup'], ', day %d of this stretch' % op['days'] if op else '')
+        else:
+            sz = '帳面獲利 %.1f%% 大過帳面虧損 %.1f%%（佔市值），整體市場還在賺。' % (rl['rup'], rl['rul']); se = 'Paper profits of %.1f%% exceed paper losses of %.1f%% (of market cap); the market as a whole is still in profit.' % (rl['rup'], rl['rul'])
+        c_rupl['say'] = own([
+            ('虧損 vs 獲利', 'Loss vs profit', '%.1f%% / %.1f%%' % (rl['rul'], rl['rup']), '%.1f%% / %.1f%%' % (rl['rul'], rl['rup']), 'warn' if rl['below'] else 'neu',
+             ('紅線 %.1f%%、綠線 %.1f%%，相差 %.1f 個百分點（NUPL %.2f）。' % (rl['rul'], rl['rup'], abs(rl['gap']), rl['gap'] / 100))
+             + ('這一段從 %s 開始，%s 最深：虧損 %.1f%%、獲利 %.1f%%。' % (mdz(op['start']), mdz(op['min_date']), op['rul'], op['rup']) if op else '')
+             + ('收盤 %s，已實現價格 %s。' % (U0(rl['px']), U0(rp_)) if rp_ else ''),
+             ('Red %.1f%%, green %.1f%%, %.1f points apart (NUPL %.2f). ' % (rl['rul'], rl['rup'], abs(rl['gap']), rl['gap'] / 100))
+             + ('This stretch began on %s and was deepest on %s: loss %.1f%%, profit %.1f%%. ' % (mde_(op['start']), mde_(op['min_date']), op['rul'], op['rup']) if op else '')
+             + ('Close %s, realized price %s.' % (U0(rl['px']), U0(rp_)) if rp_ else '')),
+            ('交叉之後', 'After the cross', '再跌 %s–%s' % (a0(max(dds)), a0(min(dds))), 'Another %s–%s lower' % (a0(max(dds)), a0(min(dds))), 'neu',
+             '；'.join('%s 交叉，%d 天後到最低、再跌 %s' % (ymz(e['start']), e['low_in'], a0(e['dd'])) for e in EP) + '。交叉時離最低點多半還有 3 個月以上。',
+             '; '.join('%s cross, low %d days later, another %s down' % (e['start'][:7], e['low_in'], a0(e['dd'])) for e in EP) + '. At the cross the low was usually still three months or more away.'),
+            ('一年後', 'A year later', '%d / %d 段漲' % (sum(x > 0 for x in r1), len(r1)), 'Up in %d of %d' % (sum(x > 0 for x in r1), len(r1)), 'neu',
+             '從第一天交叉算，一年後 %d 段裡 %d 段比當時高，中位數 %s；任一天是 %d%% 比較高、中位數 %s，交叉沒有比較好。%s' % (len(r1), sum(x > 0 for x in r1), p0(r1m), b1['up'], p0(b1['med']),
+                 ''.join('%s 那段在下面待了 %d 天，一年後還是 %s。' % (ymz(e['start']), e['days'], p0(e['r365'])) for e in neg)),
+             'Counting from the first day of each cross, price was higher a year later in %d of %d, median %s (any day: %d%%, median %s), so the cross did no better.%s' % (sum(x > 0 for x in r1), len(r1), p0(r1m), b1['up'], p0(b1['med']),
+                 ''.join(' The %s stretch stayed below for %d days and was still %s a year later.' % (e['start'][:7], e['days'], p0(e['r365'])) for e in neg)))],
+            sz, se)
     cs = ch['conc_stats']; co = ch['cohort']; pr = co['price']
     from conc_bt import bt as conc_bt   # 2026-11-26 使用者「加」（Murphy：集中度最好回落到 6% 以下）：7 日平均線、6% 線、高檔之後第一次降到 6% 以下的回測
     ch_ = ch['conc_hist']; cb = conc_bt(ch_); import datetime as _dt; cmd = lambda n: (lambda t: '%d/%d' % (t.month, t.day))(_dt.date(1970, 1, 1) + _dt.timedelta(int(n)))
@@ -587,7 +634,7 @@ def build(L, N, E, dn):
     c_lthpk = card_('lthpk', '長期持有者已實現虧損高峰', 'LTH Realized Loss Peaks', PKV)
     c_lthvs = card_('lthvs', '長短期持有者已實現虧損對比', 'STH vs LTH Realized Loss', VSV)
     G = [
-      dict(id='cost', zh='成本與位置', en='Cost and position', sz='價格相對各群人的成本在哪裡', se="Where price sits against each group's cost", charts=[c_sth, c_profit, c_aviv, c_rup, c_conc, c_lthloss]),
+      dict(id='cost', zh='成本與位置', en='Cost and position', sz='價格相對各群人的成本在哪裡', se="Where price sits against each group's cost", charts=[c_sth, c_profit, c_aviv, c_rup] + ([c_rupl] if c_rupl else []) + [c_conc, c_lthloss]),
       dict(id='pnl', zh='賣出的人賺還是賠', en='Are sellers in profit or at a loss', sz='短期持有者和全市場賣出時是獲利還是認賠', se='Whether short-term holders, and the market as a whole, sell at a profit or a loss', charts=[c_sopr, c_pnl, c_conf, c_npl, c_n365]),
       dict(id='sell', zh='賣壓強弱與衰竭', en='Selling pressure and exhaustion', sz='賣壓在加大還是快耗盡', se='Is selling building up or running dry', charts=[c_rpl, c_rloss, c_ssr, c_sec, c_mom]),
       dict(id='lth', zh='長期持有者與大戶', en='Long-term holders and whales', sz='長期持有者和大戶在加碼、出貨還是認賠', se='Are long-term holders and whales adding, distributing or selling at a loss', charts=[c_lth, c_lsr, c_sthd, c_dorm, c_lthrl] + [c for c in (c_lthpk, c_lthvs) if c]),

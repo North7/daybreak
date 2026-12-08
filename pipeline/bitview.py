@@ -40,7 +40,8 @@ COLS = [('px', 'price_close', 2), ('sth', 'sth_realized_price', 2), ('tmm', 'tru
         #   全體獲利供給 %、相對未實現獲利（未實現獲利 ÷ 市值 %）、全網每日已實現虧損（美元）、每日銷毀幣天數、全網 SOPR
         ('q45', 'cost_basis_by_coin_p45', 2), ('q50', 'cost_basis_by_coin_median', 2), ('q55', 'cost_basis_by_coin_p55', 2), ('q60', 'cost_basis_by_coin_p60', 2),
         ('q65', 'cost_basis_by_coin_p65', 2), ('q75', 'cost_basis_by_coin_p75', 2), ('q85', 'cost_basis_by_coin_p85', 2), ('q95', 'cost_basis_by_coin_p95', 2),
-        ('psip', 'supply_in_profit_share', 2), ('rup', ('share', ['unrealized_profit'], 'market_cap'), 2),
+        ('psip', 'supply_in_profit_share', 2), ('rup', ('share', ['unrealized_profit'], 'market_cap'), 2), ('rul', ('share', ['unrealized_loss'], 'market_cap'), 2),   # 2026-12-08 相對未實現虧損（oc_extra.rupl_viz）
+       
         ('rloss', 'realized_loss_sum_24h', 0), ('cdd', 'coindays_destroyed_sum_24h', 0), ('sopr', 'sopr_24h', 4),
         # 2026-11-06 使用者要求（Bitview 推薦的都做）：賣方風險比（全網／短期／長期，7 日）、長短期持有者 NUPL（可為負，見 NEG）、儲備風險、AVIV（價格 ÷ 真實市場均價）、
         #   Dormancy（7 日，賣出的幣平均放了幾天）、Liveliness；依持有時間的每日已實現獲利／虧損（22 個年齡帶併成 6 組再存，快取不存原始帶）

@@ -1116,7 +1116,7 @@ if BV:
         _md2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
         _pxc, _trf = globals().get('PXC') or {}, (R.get('cohort') or {}).get('transfers') or []
         for _k, _fn in (('quant', lambda: oc_extra.quant_viz(BV, _pxc, LAST, _md2['cycle_bottoms'])), ('sthl', lambda: oc_extra.sthl_viz(BV, _pxc, LAST)),
-                        ('rup', lambda: oc_extra.rup_viz(BV, _pxc, LAST, _md2['cycle_tops'])), ('rloss', lambda: oc_extra.rloss_viz(BV, _pxc, LAST, _trf)),
+                        ('rup', lambda: oc_extra.rup_viz(BV, _pxc, LAST, _md2['cycle_tops'])), ('rupl', lambda: oc_extra.rupl_viz(BV, _pxc, LAST)), ('rloss', lambda: oc_extra.rloss_viz(BV, _pxc, LAST, _trf)),
                         ('lsrchg', lambda: oc_extra.lsrchg_viz(BV, _pxc, LAST, _md2['cycle_bottoms'], _md2['cycle_tops'])),
                         ('dd', lambda: oc_extra.dd_viz(BV, _pxc, LAST, _md2['cycle_bottoms'], _md2['cycle_tops'])),   # 2026-11-13 離高點的回撤
                         ('avgd', lambda: oc_extra.avg_viz(BV, _pxc, LAST, _md2['cycle_tops'])),   # 2026-11-15 離成本線和均線多遠
