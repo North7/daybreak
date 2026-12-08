@@ -622,6 +622,65 @@ def build(L, N, E, dn, X):
              '換算是 %s–%s%s。從這一天起一年後 %d 輪裡 %d 輪較高（%s 到 %s），之間最深再跌 %s（%s）%s' % (kU(min(ats)), kU(max(ats)), '，但這是前幾輪見底之後、已經在回升時的值，不是它們的底' if late else '', len(aft), nup, p0(min(a_['r365'] for a_ in aft)), p0(max(a_['r365'] for a_ in aft)), p0(min(a_['worst'] for a_ in aft)), ymz(min(aft, key=lambda a_: a_['worst'])['worst_date']), '；那時它們都已經見底，這一輪還沒有，不能直接套。' if late else '。'),
              'That converts to %s–%s%s. A year on, %d of %d were higher (%s to %s), with the deepest further fall %s (%s)%s' % (kU(min(ats)), kU(max(ats)), ', but these are values from after past bottoms, already on the way back up, not the bottoms themselves' if late else '', nup, len(aft), p0(min(a_['r365'] for a_ in aft)), p0(max(a_['r365'] for a_ in aft)), p0(min(a_['worst'] for a_ in aft)), min(aft, key=lambda a_: a_['worst'])['worst_date'][:7], '; those cycles had already bottomed and this one has not, so it does not carry over.' if late else '.'))],
             mz, me)
+    mb = cy.get('mvrvb')   # 2026-12-08 使用者看了 wander 的「MVRV 估值帶 −1 SD 只待 2 天」後說「做」（pipeline/mvrv_bands.py，CheckOnChain MVRV Pricing Bands）
+    if mb and len(mb.get('rows') or []) > 200:
+        from say_data import own; import datetime as dt
+        bd = mb['band']; m1 = bd['-1.0sd']; m05 = bd['-0.5sd']; rp_ = bd['Realised Price']; px_ = mb['px']; mv1 = mb['mband']['MVRV -1.0sd']
+        U0 = lambda v: '$' + format(int(round(v)), ','); ymz = lambda s_: s_[:7].replace('-', '/'); mdz = lambda s_: '%d/%d' % (int(s_[5:7]), int(s_[8:10])); mde_ = lambda s_: '%s %d' % (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(s_[5:7]) - 1], int(s_[8:10]))
+        p0 = lambda v: ('%+.0f%%' % v).replace('-', '−'); a0 = lambda v: '%d%%' % abs(round(v))
+        EP = [e for e in mb['eps'] if e['full']]; op = mb.get('open'); nre = sum(e['refell'] for e in EP)
+        r1 = [e['r365'] for e in EP]; dds = [e['dd'] for e in EP]; r1m = sorted(r1)[len(r1) // 2] if r1 else None
+        nxt = lambda e: next((f for f in mb['eps'] if f['start'] > e['end'] and (dt.date.fromisoformat(f['start']) - dt.date.fromisoformat(e['end'])).days <= 365), None)
+        def epz(e):
+            if e['refell']: return '%s 先待 %d 天就站回，之後又跌回 %d 次、一共 %d 天' % (ymz(e['start']), e['runs'][0], len(e['runs']) - 1, e['days'])
+            n_ = nxt(e)
+            return '%s 只待 %d 天%s' % (ymz(e['start']), e['runs'][0], '，%d 個月後又跌破、價格再低 %s' % (round((dt.date.fromisoformat(n_['start']) - dt.date.fromisoformat(e['end'])).days / 30.4), a0(e['dd'])) if n_ else '，沒有再跌回')
+        def epe(e):
+            if e['refell']: return '%s: %d day%s, back above, then below again %s, %d days in all' % (e['start'][:7], e['runs'][0], '' if e['runs'][0] == 1 else 's', 'once' if len(e['runs']) == 2 else '%d times' % (len(e['runs']) - 1), e['days'])
+            n_ = nxt(e)
+            return '%s: %d day%s%s' % (e['start'][:7], e['runs'][0], '' if e['runs'][0] == 1 else 's', ', then below again %d months later with price %s lower' % (round((dt.date.fromisoformat(n_['start']) - dt.date.fromisoformat(e['end'])).days / 30.4), a0(e['dd'])) if n_ else ', not back below')
+        BCOL = ['c4', 'c3', 'k2', 'c5', 'dn', 'dn']
+        BN = [('−1 SD', '−1 SD'), ('−0.5 SD', '−0.5 SD'), ('平均', 'Mean'), ('+0.5 SD', '+0.5 SD'), ('+1 SD', '+1 SD'), ('+2 SD', '+2 SD')]
+        bser = lambda c0, f_=None: [ser(c0 + i_, zh=BN[i_][0], en=BN[i_][1], col=BCOL[i_], w=1.9 if i_ == 0 else 1.1, noext=1, **(dict(dash='4 3') if i_ == 5 else {}), **(dict(f=f_) if f_ else {})) for i_ in range(6)]
+        emk = lambda vk: [dict(d=dn(e['start']), v=vk(e), col='c4', up=0, zh='%s 待 %d 天' % (ymz(e['start']), e['days']), en='%s, %d day%s' % (e['start'][:7], e['days'], '' if e['days'] == 1 else 's')) for e in mb['eps'] if e['start'] >= '2014-01-01' and e['full']]
+        pxs = {r[0]: r for r in mb['rows']}; mxs = {r[0]: r for r in mb['mrows']}
+        near = lambda R_, d_: min(R_, key=lambda r: abs(r[0] - d_))
+        X['mvrvb'] = dict(k='mvrvb', zh='MVRV 估值帶', en='MVRV Pricing Bands', hz='−1 SD 價位', he='−1 SD price', one=1, f='usd0', hero=1, rows=mb['rows'],
+          src='CheckOnChain · ' + mdz(mb['date']), srce='CheckOnChain · ' + mde_(mb['date']),
+          ser=[ser(1, zh='BTC 價格', en='BTC price', col='ink', w=1.5)] + bser(2) + [ser(8, zh='已實現價格', en='Realized price', col='k2', w=1, dash='2 3', noext=1)],
+          marks=emk(lambda e: near(mb['rows'], dn(e['start']))[1]),
+          modes=[dict(mz='價格', me='Price'),
+                 dict(mz='MVRV 比值', me='MVRV ratio', one=0, hero=0, p=1, f='n2', log=1, hz='MVRV', he='MVRV', rows=mb['mrows'],
+                      ser=[ser(2, zh='MVRV', en='MVRV', col='ink', w=1.6)] + bser(3), marks=emk(lambda e: near(mb['mrows'], dn(e['start']))[2]))],
+          dz='這是什麼：已實現價格是全體持有者的平均成本，MVRV＝價格 ÷ 已實現價格。這張把 MVRV 從 2010 年以來的平均和標準差換回價格：「平均」那條是 MVRV 在歷史平均時的價格，往下 0.5 個、1 個標準差就是 −0.5 SD、−1 SD 兩條，往上同理。平均和標準差只用到當天為止的歷史，逐日累積；早年 MVRV 很高，所以這幾條線一路往已實現價格靠近，現在的 −1 SD 是 MVRV %.2f，比平均成本低 %d%%。'
+             '怎麼看這張圖：粗的青線是 −1 SD，收盤跌到它下面是這套算法最便宜的一區；圓圈是 2014 年以來每一段跌破，標的是那一段一共待了幾天（60 天內再跌破算同一段）。「MVRV 比值」是同一組線換成倍數來看。'
+             '要保留的地方：數字直接用 CheckOnChain 的 MVRV Pricing Bands，和外面引用的一致；2012 年以來跌破只有 %d 段，2012 年那次的 −1 SD 在 MVRV 1 以上，跟現在不是同一個水準。只作讀值。' % (mv1, round((1 - mv1) * 100), len(EP)),
+          de='What it is: realized price is the average cost of all holders, and MVRV = price ÷ realized price. This chart turns MVRV\'s average and standard deviation since 2010 back into prices: "Mean" is the price at which MVRV would sit at its historical average, and the −0.5 SD and −1 SD lines are half and one standard deviation below it, with the upper bands likewise. The average and deviation use only the history up to each day, so they accumulate; early MVRV readings were very high, so the lines have drifted toward realized price, and −1 SD is now MVRV %.2f, %d%% below the average cost. '
+             'How to read it: the thick teal line is −1 SD, and a close below it is the cheapest zone in this scheme; circles mark each stretch below it since 2014, labelled with the total days spent there (a new break within 60 days counts as the same stretch). "MVRV ratio" shows the same lines as multiples. '
+             'Caveats: the numbers come straight from CheckOnChain\'s MVRV Pricing Bands, so they match what others quote; there have been only %d stretches below since 2012, and in 2012 −1 SD sat above MVRV 1, a different level from today. A reading only.' % (mv1, round((1 - mv1) * 100), len(EP)))
+        if mb['below']:
+            mz = '收盤 %s 在 −1 SD（%s）下面%s：這套算法最便宜的一區。過去 %d 段跌破，一年後都比當時高，但第一次跌破後一年內還再跌過最多 %s。' % (U0(px_), U0(m1), '，這一段第 %d 天' % op['days'] if op else '', len(EP), a0(min(dds)))
+            me = 'The close of %s is below −1 SD (%s)%s, the cheapest zone in this scheme. After each of the past %d stretches price was higher a year later, but after the first break it still fell as much as another %s within a year.' % (U0(px_), U0(m1), ', day %d of this stretch' % op['days'] if op else '', len(EP), a0(min(dds)))
+        elif op and mb.get('since_out') is not None:
+            mz = '收盤 %s 剛站回 −1 SD（%s）上方 %s，在下面待了 %d 天。過去 %d 段裡 %d 段第一次站回後又跌回去，站回不等於底部確認。' % (U0(px_), U0(m1), '%.1f%%' % mb['gap1'], op['days'], len(EP), nre)
+            me = 'The close of %s is just back above −1 SD (%s), by %.1f%%, after %d days below. In %d of the past %d stretches price went back below after first recovering, so recovering is not a confirmed bottom.' % (U0(px_), U0(m1), mb['gap1'], op['days'], nre, len(EP))
+        else:
+            mz = '收盤 %s 在 −1 SD（%s）上方 %s%s。' % (U0(px_), U0(m1), '%.1f%%' % mb['gap1'], '，還在 −0.5 SD（%s）下面，屬於偏低估的區間' % U0(m05) if px_ < m05 else '')
+            me = 'The close of %s is %.1f%% above −1 SD (%s)%s.' % (U0(px_), mb['gap1'], U0(m1), ', still below −0.5 SD (%s), in the undervalued range' % U0(m05) if px_ < m05 else '')
+        z1, z5, za = mb['zone']['m1'], mb['zone']['m05'], mb['zone']['any']
+        X['mvrvb']['say'] = own([
+            ('−1 SD 價位', '−1 SD price', U0(m1), U0(m1), 'warn' if mb['below'] or mb['gap1'] < 5 else 'neu',
+             ('收盤 %s，在 −1 SD %s %s。' % (U0(px_), '下面' if mb['below'] else '上方', '%.1f%%' % abs(mb['gap1']))) + '−1 SD 對應 MVRV %.2f，比全體平均成本 %s 低 %d%%。' % (mv1, U0(rp_), round((1 - mv1) * 100))
+             + ('這一輪 %s–%s 收在它下面 %d 天%s。' % (mdz(op['start']), mdz(op['end']), op['days'], '，%s 站回' % mdz(op['first_out']) if op.get('first_out') and not mb['below'] else '') if op else ''),
+             ('The close of %s is %.1f%% %s −1 SD. ' % (U0(px_), abs(mb['gap1']), 'below' if mb['below'] else 'above')) + '−1 SD is MVRV %.2f, %d%% below the average cost of all holders (%s). ' % (mv1, round((1 - mv1) * 100), U0(rp_))
+             + ('This cycle closed below it for %d days, %s–%s%s.' % (op['days'], mde_(op['start']), mde_(op['end']), ', back above on %s' % mde_(op['first_out']) if op.get('first_out') and not mb['below'] else '') if op else '')),
+            ('跌破之後一年', 'A year after a break', '%d / %d 段漲' % (sum(x > 0 for x in r1), len(r1)), 'Up in %d of %d' % (sum(x > 0 for x in r1), len(r1)), 'neu',
+             '2012 年以來跌破 −1 SD 有 %d 段（%s），一年後%s比第一次跌破時高，中位數 %s；但第一次跌破之後一年內還再跌過 %s 到 %s。收在 −1 SD 和 −0.5 SD 之間的日子，一年後 %d%% 比當時高；任一天是 %d%%。' % (len(EP), '、'.join(ymz(e['start']) for e in EP), '都' if all(x > 0 for x in r1) else '多半', p0(r1m), a0(max(dds)), a0(min(dds)), z5['up'], za['up']),
+             '%d stretches below −1 SD since 2012 (%s); a year after the first break price was %s higher, median %s, though it first fell another %s to %s within that year. On days between −1 SD and −0.5 SD, %d%% were higher a year later, against %d%% for any day.' % (len(EP), ', '.join(e['start'][:7] for e in EP), 'always' if all(x > 0 for x in r1) else 'mostly', p0(r1m), a0(max(dds)), a0(min(dds)), z5['up'], za['up'])),
+            ('站回又跌回', 'Back above, then below again', '%d / %d 段' % (nre, len(EP)), '%d of %d' % (nre, len(EP)), 'neu',
+             '；'.join(epz(e) for e in EP) + '。很快站回以前就常見，之後跌回去也常見，所以站回不等於底部確認，也不代表一定會再跌。',
+             '; '.join(epe(e) for e in EP) + '. Quick recoveries have been common, and so have drops back below, so a recovery neither confirms a bottom nor means another fall.')],
+            mz, me)
     ddv = o.get('dd')   # 2026-11-13 離高點的回撤（oc_extra.dd_viz）：兩個視角，週期的頂底沿用全站同一套
     if ddv:
         dc, da = ddv['cyc'], ddv['ath']; ps = dc['past']; ymz = lambda s_: s_[:7].replace('-', '/'); sl = lambda s_: s_.replace('-', '/'); mn = lambda v: ('%.0f%%' % v).replace('-', '−'); mn1 = lambda v: ('%.1f%%' % v).replace('-', '−')
@@ -708,7 +767,7 @@ def build(L, N, E, dn, X):
          'Caveats: each month has only a dozen or so samples, and one or two extreme years can flip the result; seasonality describes the past and cannot tell you which way this month or the next will go.' % mo['since'])
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
     G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc']),
-         grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'aviv', 'rrisk', 'pl', 'p6', 'p6v']),
+         grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
          grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'dd', 'capeff', 'path', 'long', 'mon'])]

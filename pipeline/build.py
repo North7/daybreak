@@ -83,7 +83,7 @@ out = {
   'cycle': {'cm': {k: cmr.get(k) for k in ('date', 'mvrv', 'realized_price', 'prior_cycle_peak', 'mvrv_vs_prior', 'k075_price', 'k080_price', 'mvrv_vs_365d_max', 'price_ath_close', 'divergence', 'p20_run_ge075', 'p20_run_ge080')},
             'p20': (td.get('ex_viz') or {}).get('p20'), 'p6': (td.get('ex_viz') or {}).get('p6'), 'p6_date': (td.get('ex_viz') or {}).get('p6_date'),
             'powerlaw': dict(td.get('powerlaw') or {}, rows=((td.get('ex_viz') or {}).get('powerlaw') or {}).get('rows')),
-            'tidemark': td.get('tidemark'), 'stage': stage, 'regime': td.get('regime'), 'dawn': td.get('dawn'), 'levels': td.get('levels'), 'age_cost': td.get('age_cost'), 'cycle_cmp': td.get('cycle_cmp'), 'mvrv_halv': td.get('mvrv_halv'), 'model': model['paths'], 'halvings': model['halvings'],
+            'tidemark': td.get('tidemark'), 'stage': stage, 'regime': td.get('regime'), 'dawn': td.get('dawn'), 'levels': td.get('levels'), 'age_cost': td.get('age_cost'), 'cycle_cmp': td.get('cycle_cmp'), 'mvrv_halv': td.get('mvrv_halv'), 'mvrvb': td.get('mvrvb'), 'model': model['paths'], 'halvings': model['halvings'],
             'next_halving_est': model['next_halving_est'], 'tops': model['cycle_tops'], 'bottoms': model['cycle_bottoms'],
             'low': __import__('cycle_low').info(model, td['bar_date'])},   # 2026-12-03 這一輪到目前的最低收盤（開放的低點，見 pipeline/cycle_low.py）
   'exit': {'framework': model['exit_framework'], 'status': {

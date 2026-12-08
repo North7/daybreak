@@ -1085,6 +1085,12 @@ try:
     import mvrv_halv
     if globals().get('cm'): R['mvrv_halv'] = mvrv_halv.build(cm, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['halvings'], LAST)
 except Exception as e: errors.append(f'mvrv_halv {e}')
+# 2026-12-08 使用者看了 wander 的「MVRV 估值帶 −1 SD 只待 2 天」後說「做」：MVRV 估值帶（mvrv_bands.py，資料直接用 CheckOnChain 的 MVRV Pricing Bands）
+try:
+    import mvrv_bands
+    _mbr, _mbh = mvrv_bands.fetch(); R['mvrvb'] = mvrv_bands.build(_mbr, LAST, globals().get('PXC') or {})
+    if R['mvrvb'] and _mbh != 'live': R['mvrvb']['fetch'] = _mbh
+except Exception as e: errors.append(f'mvrvb {e}')
 # G4e. 2026-10-27 使用者要求：長期／短期持有者籌碼（LTH／STH URPD）。bitcoin-data 的 URPD 不分持有時間，
 #   用 G4 的 URPD × 前一晚 A 組快取的幣齡分布（hodl-waves-supply）× 每日價格區間（Kraken 日線、更早用 CoinMetrics）推算，見 cohort_urpd.py。
 #   推算、不是實體調整，只作讀值；每天的 URPD 與幣齡分布存進 cohort_cache/（bitcoin-data 免費層的 URPD 歷史只到約 2026-08-10）
