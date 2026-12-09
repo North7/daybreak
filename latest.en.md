@@ -221,21 +221,21 @@ Page: https://daybreak.aronlab.dev/en/charts/pi/
 
 ### Tidemark: an outside model's top and bottom scores
 
-Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 83, above 70.
+Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 87, above 70.
 
 What it shows: What it is: Tidemark is an outside composite model, not one of ours. It scores on-chain valuation, holder behaviour, flows, leverage and sentiment, adds how long it has been since the last top or bottom, and combines them into two 0–100 scores: the top score for how close a top is, the bottom score for how close a bottom is. Reading it: each row is one score, and the ticks on the bars are the lines: 50 opens the top window and 70 is high alert; 50 is the bottom zone and 70 a strong bottom. The rows below are its categories (higher is hotter); any without data today are marked. Caveats: Tidemark sets the rules and weights and may change them; we copy its daily scores and have not backtested them ourselves.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/7
+Source: third-party model · weekly since 2011, daily for the past year · 12/8
 
 Page: https://daybreak.aronlab.dev/en/charts/tm/
 
 ### Tidemark scores over time
 
-Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 83, above 70.
+Bullish: This outside model puts us in its strong-bottom zone: a bottom score of 87, above 70.
 
 What it shows: What it is: the history of the two scores from the outside model Tidemark (see the previous card), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. Reading it: in the top view the thick line is the top score, the other solid line is heat (how expensive) and the grey dashes are timing (how close to when past tops came); horizontal lines mark the 50 window and 70 alert, vertical dashes past tops. In the bottom view the thick green line is the bottom score and the blue line is cold (how cheap); the horizontal line is the 50 bottom zone, vertical dashes past bottoms, and the green dotted line this cycle's low so far. Caveats: the history is back-calculated under today's rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark's live reading for that day (the same figure as the previous card); the back-calculated history can differ by a few points on the same day.
 
-Source: third-party model · weekly since 2011, daily for the past year · 12/7
+Source: third-party model · weekly since 2011, daily for the past year · 12/8
 
 Page: https://daybreak.aronlab.dev/en/charts/tmh/
 
@@ -512,7 +512,7 @@ Neutral, a map of walls: for the big 12/25 expiry, puts cluster at $45,000 and c
 
 What it shows: Open interest by strike for the main expiry: puts on the left, calls on the right. Strikes with large open interest often act as levels into expiry.
 
-Source: 12/25 · Max Pain 65K · all expiries: calls $12.6B / puts $9.8B
+Source: 12/25 · Max Pain 65K · all expiries: calls $12.6B / puts $9.9B
 
 Page: https://daybreak.aronlab.dev/en/charts/strike/
 
@@ -522,27 +522,27 @@ Neutral: Total gamma within 45 days is −$12M: −$4M above price and −$8M be
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-09 00:06 UTC
+Source: Deribit · 12-09 01:21 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $42.2K–$43.5K (−9.4%) and above $48.8K–$49.9K (+4.3%).
+Bullish: The brightest band below is $42.2K–$43.5K (−9.5%) and above $48.8K–$49.9K (+4.2%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/9 00:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/9 01:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $546M of bids and $445M of asks, a ratio of 1.23: thicker support below.
+Bullish: Within ±15%: $550M of bids and $448M of asks, a ratio of 1.23: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-09 00:08 UTC
+Source: 13 exchanges · ±15% · snapshot 12-09 01:23 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -876,9 +876,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $5,386M over the last 20 sessions (through 12/7). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 20.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
 
-Source: CoinMarketCap · 12/7 · Yahoo
+Source: CoinMarketCap · 12/7
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -938,7 +938,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.32%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.23%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (37 days so far).
 
@@ -1046,31 +1046,31 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $279.4B, down $10.8B (−3.73%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $280.1B, down $9.8B (−3.39%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
-Source: DefiLlama · 12/7
+Source: DefiLlama · 12/8
 
 Page: https://daybreak.aronlab.dev/en/charts/stab/
 
 ### Stablecoin supply vs the T-bill yield
 
-Neutral: Stablecoins are −6.8% over 90 days and the 3-month T-bill yield is +46 bp; since 2022 the two have moved the same way on about 78% of days.
+Neutral: Stablecoins are −6.6% over 90 days and the 3-month T-bill yield is +45 bp; since 2022 the two have moved the same way on about 78% of days.
 
-What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −6.8% over 90 days and the yield is +46 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
+What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −6.6% over 90 days and the yield is +45 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
 
-Source: DefiLlama · FRED DTB3 · 12/7
+Source: DefiLlama · FRED DTB3 · 12/8
 
 Page: https://daybreak.aronlab.dev/en/charts/staby/
 
 ### Stablecoin Supply Ratio (SSR) Oscillator
 
-Neutral: The SSR Oscillator is −2.23, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
+Neutral: The SSR Oscillator is −2.25, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
 
 What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 58% of the time, about the same as any day (58%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
 
-Source: CoinMetrics · DefiLlama · 12/7
+Source: CoinMetrics＋Bitview · DefiLlama · 12/8
 
 Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
@@ -1283,9 +1283,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −1.2% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −1.5% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −1.2–3.1%, which is very low: little demand to be long; perpetual funding is −0.7% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −1.5–3.1%, which is very low: little demand to be long; perpetual funding is −0.7% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1351,9 +1351,9 @@ Page: https://daybreak.aronlab.dev/en/charts/bfx/
 
 ### Hyperliquid big accounts
 
-Neutral: Net long 84 BTC, up 396 BTC from the day before
+Neutral: Net long 77 BTC, up 389 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-08: longs 12,967 BTC (141 accounts), shorts 12,883 BTC (136 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 35 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-08: longs 12,925 BTC (140 accounts), shorts 12,848 BTC (135 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 35 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/08
 
@@ -1391,19 +1391,19 @@ Page: https://daybreak.aronlab.dev/en/charts/volspk/
 
 ### Implied volatility term structure
 
-Bearish: 7-day 78.7%, 90-day 66.2%: a +12.5-point gap (inverted: the front is dearer).
+Bearish: 7-day 78.2%, 90-day 65.8%: a +12.4-point gap (inverted: the front is dearer).
 
-What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 78.7% and 90 days 66.2%, near-dated is pricier: inverted.
+What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 78.2% and 90 days 65.8%, near-dated is pricier: inverted.
 
-Source: Deribit mark IV · at the money · snapshot 2026-12-09 00:06 UTC
+Source: Deribit mark IV · at the money · snapshot 2026-12-09 01:21 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $38.4K and $56.8K, with a 58% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $38.6K and $56.7K, with a 58% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 79 days out) the 25–75 range is $38.4K to $56.8K; at the 2027/09/24 expiry the median is $46.9K, with a 58% chance of settling below the realized price $51.5K and 23% of settling above the STH cost $65.5K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 79 days out) the 25–75 range is $38.6K to $56.7K; at the 2027/09/24 expiry the median is $46.6K, with a 58% chance of settling below the realized price $51.5K and 22% of settling above the STH cost $65.5K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1429,7 +1429,7 @@ Page: https://daybreak.aronlab.dev/en/charts/prem/
 
 ### Put/call ratio and risk reversal
 
-Bearish: 25-delta risk reversal −15.50: puts are dearer, so the market is buying downside protection; put/call ratio 0.78.
+Bearish: 25-delta risk reversal −15.36: puts are dearer, so the market is buying downside protection; put/call ratio 0.78.
 
 What it shows: Two readings of which way the options market leans. A put ÷ call ratio above 1 (the tick) means more hedging or bearish positions than bullish ones; the risk reversal compares equally distant calls and puts, and negative means puts cost more, so the market is buying downside protection. Both have been saved daily since 2026-11-08 (31 readings so far); a history chart needs more of them.
 
