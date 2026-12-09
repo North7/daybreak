@@ -4,7 +4,7 @@
  "edition": 64,
  "items": [
   {
-   "lang": "en",
+   "lang": "zh",
    "style": "口語版",
    "quote_own": null,
    "tone": null,
@@ -12,7 +12,7 @@
    "thread": null,
    "image": {
     "custom": true,
-    "title": "The faster a key falls, the less a 10-minute block protects a spend"
+    "title": "私鑰算得越快，等區塊確認就越擋不住"
    },
    "status": "send",
    "kind": "big",
@@ -27,11 +27,11 @@
    "take": "新的不是數學，是時鐘",
    "sources": "arXiv 2612.13694（Khattar、Zalcman、Ekerå、Babbush、Gidney，2026-12-08）摘要：13 台量子聯網或 37 台傳統聯網、約 21 秒、on-spend 成功率 ~61%→~96%；Table 1 用 e^(-t/600)：292 s→61.4%、21 s→96.6%；慢時脈 ~2,100 s 超過 3%；Sec I.3.1 原文 hashing public keys at rest cannot substitute for post-quantum digital signatures；需事先 priming；Bitcoin Security Consortium（Cointelegraph）：沒有一台存在、多數估計 2030 年代前不會有；BIP-360 是 P2MR 草案、沒有抗量子簽名（12/03 satoshi 長文查過）",
    "reply": "",
-   "note": "使用者點名「發個引用」（12/09）；英文帳號照規則寫英文引用；Premium 長引用（long），X 先露前 280 字；配圖自畫（論文的 e^(-t/600) 曲線，標 21 s／292 s／2,100 s 三點），腳本在 scratchpad q21/fig.py",
+   "note": "使用者點名「發個引用」（12/09），之後要「用中文」；Premium 長引用（long）；配圖自畫（論文的 e^(-t/600) 曲線，標 21／292／2,100 秒三點），腳本 scratchpad q21/fig_zh.py；接 12/03 中本聰長文（2128406881995780289）",
    "url": "https://x.com/coindesk/status/2130657210090811408",
    "n": 294,
    "order": 0,
-   "quote": "The new part is the clock. At ~21 s per key, the key falls before the next block about 97% of the time, so hiding your public key until you spend stops helping the moment you spend.\n\nThe authors say it plainly: hashing public keys at rest can't substitute for post-quantum signatures. BIP-360 is still a draft and doesn't add one.\n\nNone of these machines exist, and the paper gives no date. What it fixes is the order: post-quantum signatures have to ship before the first one does.\n#Bitcoin #QuantumComputing"
+   "quote": "12/3 我寫過，中本聰說簽名慢慢被破還來得及換鎖；把幣搬家、公鑰藏起來，前提是破解夠慢。Google 這篇把「夠慢」算出來了。\n\n13 到 37 台聯網的量子電腦，算一把私鑰約 21 秒。BTC 平均 10 分鐘才出一個區塊，有 96.6% 的機會趕在交易確認前把幣搶走。公鑰平常藏得再好，花錢那一刻還是會露面。\n\n作者自己也寫了，把公鑰藏在雜湊後面，取代不了後量子簽名。BIP-360 還是草案，本身也沒有抗量子簽名。\n\n這種機器現在一台都沒有，論文也沒說哪年做得出來。它定下的是先後，後量子簽名要在第一台機器出現前上線。\n\n中本聰那篇：https://x.com/aronlabX/status/2128406881995780289\n\n#比特幣 #BTC #量子電腦"
   },
   {
    "lang": "zh",
