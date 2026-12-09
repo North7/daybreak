@@ -1,4 +1,4 @@
-{"fetched_utc": "2026-12-08T16:35:23+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/sthsopr_indicator/sthsopr_indicator_light.html", "rows": [
+{"fetched_utc": "2026-12-09T00:07:02+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/sthsopr_indicator/sthsopr_indicator_light.html", "rows": [
 ["2022-10-31", 1.00133],
 ["2022-11-01", 1.00186],
 ["2022-11-02", 0.99821],
@@ -1498,5 +1498,5 @@
 ["2026-12-05", 0.91211],
 ["2026-12-06", 0.93833],
 ["2026-12-07", 0.95452],
-["2026-12-08", 0.96382]
+["2026-12-08", 0.95521]
 ]}
