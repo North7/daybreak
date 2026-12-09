@@ -521,7 +521,7 @@ RL_FROM, RL_WIN = '2015-01-01', 30
 DL_FROM = '2017-01-01'   # 2026-12-04 單日金額檢視從 2017 起（和 Glassnode 那類圖對照）
 
 
-def lthrl_viz(bv, px, last, bottoms, tops, step=3):
+def lthrl_viz(bv, px, last, bottoms, tops, step=3, lblk=None):
     L, ls, ss = bv.get('lthrl') or {}, bv.get('lths') or {}, bv.get('sths') or {}
     P = lambda d: px.get(d, bv['px'].get(d))
     D = [d for d in sorted(L) if d <= last and P(d) and ls.get(d) and ss.get(d)]
@@ -577,7 +577,42 @@ def lthrl_viz(bv, px, last, bottoms, tops, step=3):
         v = [fw(Ei[d], 90) for d in E if a <= pq(rel[d]) < b and fw(Ei[d], 90) is not None]
         return dict(n=len(v), up=round(sum(x > 0 for x in v) / len(v) * 100), med=round(sorted(v)[len(v) // 2] * 100)) if v else None
     bt = dict(top5=top5, band=bstat(60, 95), any=bstat(0, 101))
-    return dict(date=d1, rel=round(rel[d1], 3), usd7_m=round(usd[d1] / 1e6), price=round(P(d1)), pct=round(sum(v < rel[d1] for v in H) / len(H) * 100, 1),
+    # 2026-12-09 使用者「加分散版」：扣掉單一區塊的大額批次（lth_blocks.py），只留很多人一起賠的部分；7 日合計 ÷ 市值，和上面同一個尺度
+    disp = None
+    if lblk:
+        DD = [d for d in D if d >= RL_FROM and d in lblk]
+        if len(DD) > 1500 and DD[-1] == d1:
+            Ld = {d: max(0.0, min(L[d], lblk[d][0] - lblk[d][1])) for d in DD}; mc = lambda d: P(d) * (ls[d] + ss[d])
+            rd, ud, bx = {}, {}, {}
+            for j in range(6, len(DD)):
+                w_ = DD[j - 6:j + 1]
+                if dn(w_[-1]) - dn(w_[0]) != 6: continue
+                d = DD[j]; ud[d] = sum(Ld[q] for q in w_); rd[d] = ud[d] / mc(d) * 100; bx[d] = sum(lblk[q][1] for q in w_)
+            K_ = sorted(rd); Hd = sorted(rd.values()); pqd = lambda v: bisect.bisect_left(Hd, v) / len(Hd) * 100
+            pk_ = []
+            for d in sorted(K_, key=lambda q: -rd[q]):   # 各段高點：彼此相隔 45 天以上
+                if all(abs(dn(d) - dn(q)) > 45 for q in pk_): pk_.append(d)
+                if len(pk_) >= 8: break
+            cur = max((d for d in K_ if dn(d) > dn(d1) - 30), key=lambda q: rd[q])
+            prev = sorted((q for q in pk_ if dn(q) <= dn(d1) - 45), key=lambda q: -rd[q])
+            Ki = {d: i for i, d in enumerate(D)}; ep2, li2 = [], -999
+            for d in K_[1:]:   # 第一次進入最高 5%（60 天內再進入算同一次），一年後漲跌、半年內最深再跌：和原始版比，看扣掉批次有沒有比較準
+                i = Ki[d]
+                if pqd(rd[d]) >= 95:
+                    if i - li2 > 60 and D[i - 1] in rd and pqd(rd[D[i - 1]]) < 95: ep2.append(i)
+                    li2 = i
+            t5d = [dict(date=D[i], rel=round(rd[D[i]], 3), r365=round(fw(i, 365) * 100) if fw(i, 365) is not None else None,
+                        dd180=round((min(P(D[k]) for k in range(i, min(len(D), i + 181))) / P(D[i]) - 1) * 100), full=i + 365 < len(D)) for i in ep2]
+            drw = []
+            for i in range(0, len(K_), step):
+                b_ = K_[i:i + step]; m = max(b_, key=rd.get); drw.append([dn(m), round(rd[m], 3), round(P(m)), round(rel[m], 3)])
+            if drw[-1][0] != dn(d1): drw.append([dn(d1), round(rd[d1], 3), round(P(d1)), round(rel[d1], 3)])
+            disp = dict(rel=round(rd[d1], 3), usd7_m=round(ud[d1] / 1e6), raw7_m=round(usd[d1] / 1e6), batch7_m=round(bx[d1] / 1e6), pct=round(pqd(rd[d1]), 1),
+                        cur=dict(date=cur, rel=round(rd[cur], 3), raw=round(rel[cur], 3), rank=1 + sum(1 for q in prev if rd[q] > rd[cur])),
+                        peaks=[dict(date=q, rel=round(rd[q], 3), raw=round(rel[q], 3), price=round(P(q))) for q in sorted(pk_)],
+                        raw_peaks=[dict(date=q, rel=round(rel[q], 3), disp=round(rd[q], 3)) for q in sorted(rel, key=lambda q: -rel[q])[:400] if q in rd and rel[q] >= 4 * rd[q] and rel[q] >= .5][:3],
+                        top5=t5d, from_=K_[0], rows=drw)
+    return dict(disp=disp, date=d1, rel=round(rel[d1], 3), usd7_m=round(usd[d1] / 1e6), price=round(P(d1)), pct=round(sum(v < rel[d1] for v in H) / len(H) * 100, 1),
                 since=RL_FROM, lows_now=[x for x in lows if t_last and x['date'] > t_last], bears=bear, rows=rows, src='Bitview', daily=daily, shuf=shuf, bt=bt,
                 note='長期持有者已實現虧損（Bitview，美元，不是實體調整；疑似搬錢包的單日尖峰已排除，見 lth_shuffle.py）7 日合計 ÷ 市值；擺動低點＝前後 30 天最低且比之前 180 天最高跌 ≥ 20%；只作讀值')
 
