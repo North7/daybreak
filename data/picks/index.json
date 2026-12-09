@@ -1,16 +1,16 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/urpd",
-   "chart": "data/picks/onchain-urpd.png",
-   "chart_en": "data/picks/onchain-urpd-en.png",
+   "id": "deriv/oih",
+   "chart": "data/picks/deriv-oih.png",
+   "chart_en": "data/picks/deriv-oih-en.png",
    "name": {
-    "zh": "UTXO 已實現價格分布（URPD）",
-    "en": "UTXO Realized Price Distribution (URPD)"
+    "zh": "全市場未平倉量",
+    "en": "Total open interest"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=urpd"
+   "link": "https://daybreak.aronlab.dev/app/?k=oih"
   }
  ]
 }
