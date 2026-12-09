@@ -427,6 +427,10 @@ def ad_viz(ser, last, step=3):
     w30, w365 = win(30), win(365)
     adj = dict(value=round(adx[d1]), y1=round(adx1[d1]) if d1 in adx1 else None, pct=round(sum(x < adx[d1] for x in valx) / len(valx) * 100, 1),
                on30=bool(w30), on1y=bool(w365), cut30=round(sum(exc[d] for d in w30)), days30=w30, cut1y=round(sum(exc[d] for d in w365)))
+    # 2026-12-09 使用者說「修」：cut 是搬家（1 年以上供給減少）和回音（增加）相抵後的淨額，說明要分開寫；mv＝搬家扣掉的顆數（正數）、ec＝回音扣掉的顆數
+    for t, w in (('30', w30), ('1y', w365)):
+        adj['mv' + t] = round(-sum(exc[d] for d in w if exc[d] < 0)); adj['ec' + t] = round(sum(exc[d] for d in w if exc[d] > 0))
+        adj['mvd' + t] = [d for d in w if exc[d] < 0]; adj['ecd' + t] = [d for d in w if exc[d] > 0]
     rows = [[dn(d), round(ad[d]), round(sma[d]) if d in sma else None, round(px[d]), round(ad1y[d]) if d in ad1y else None, round(adx[d])] for d in A if d >= AD_FROM][::-1][::step][::-1]
     # 2026-11-05 使用者要求（補充指標 PDF）：1 年版。「30 天負、1 年正」常被說成牛市中的回調，照實列出 2016 起這種組合之後 90 天的價格變化
     v1 = sorted(ad1y[d] for d in A if d >= AD_FROM and d in ad1y)

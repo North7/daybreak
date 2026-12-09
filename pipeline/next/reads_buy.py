@@ -93,6 +93,18 @@ def exch(L):
             '%s：幣搬到新公告的地址，資料源還沒把新地址算進交易所，會多記一筆流出。這裡把它算回交易所；不算回的話 30 天是 %s。' % (xm[1], pc(e['exchange_supply_chg30_raw_pct'], 2)),
             '%s: the coins went to newly announced addresses that the data source does not yet count as the exchange, so it logs an extra outflow. They are counted back here; without that the 30-day change is %s.' % (xm[2], pc(e['exchange_supply_chg30_raw_pct'], 2)))] if xm and e.get('exchange_supply_chg30_raw_pct') is not None else [])
 
+def _adparts(x, t, diff):   # 2026-12-09 使用者說「修」：搬家和回音分開寫，各自往哪個方向推讀數；cut 是兩者相抵後的淨額，不能寫成「其中 N 是搬家」
+    rg = lambda dd, f: f(dd[0]) + ('–' + f(dd[-1]) if len(dd) > 1 else '')
+    if x.get('mv' + t) is None:
+        return ('搬家和回音相抵後讓讀數%s了 %s（疑似交易所或託管整理錢包，不是真的需求）。' % ('低' if diff < 0 else '高', wan(abs(diff), False)),
+                'Net of each other, reshuffles and echoes %s the reading by %s (likely an exchange or custodian moving wallets, not real demand). ' % ('lowered' if diff < 0 else 'raised', kb(abs(diff), False)))
+    ec, mv, ecd, mvd = x['ec' + t], x['mv' + t], x['ecd' + t], x['mvd' + t]
+    z = ([('%s 是一年前搬家的回音（1 年以上的幣一下多了 %s，把讀數壓低）' % (rg(ecd, md), wan(ec, False)))] if ec else []) + \
+        ([('%s 是搬家（1 年以上的幣一下少了 %s，把讀數墊高）' % (rg(mvd, md), wan(mv, False)))] if mv else [])
+    e = ([('%s is the echo of a reshuffle a year ago (coins held a year or more jumped %s, pulling the reading down)' % (rg(ecd, mde), kb(ec, False)))] if ec else []) + \
+        ([('%s is a reshuffle (coins held a year or more fell %s, pushing the reading up)' % (rg(mvd, mde), kb(mv, False)))] if mv else [])
+    return ('；'.join(z) + '，都是疑似交易所或託管整理錢包，不是真的需求。', '; '.join(e) + '; both look like an exchange or custodian moving wallets, not real demand. ')
+
 def ad(L):   # 2026-11-27 搬家或它一年後的回音落在窗口裡時，讀數改用扣掉它們的版本（stage_viz.ad_viz 的 adj），原始數字放在說明裡
     a = L['onchain']['ad']; y = a['y1']; cb = y['combo']; x = a.get('adj') or {}
     o30 = bool(x.get('on30')); o1 = bool(x.get('on1y')) and x.get('y1') is not None
@@ -106,14 +118,20 @@ def ad(L):   # 2026-11-27 搬家或它一年後的回音落在窗口裡時，讀
               ('Both the 30-day and 1-year readings are negative: old coins being taken up cannot keep pace with coins ageing past a year.' + te if neg else 'At least one horizon is positive: new buying still keeps pace with coins settling.'), view=1)
     sz = ('30 天和 1 年的表觀需求都是負的，新買盤偏弱。' if neg else '表觀需求 30 天 %s。' % wan(v30)); se = ('Apparent demand is negative over both 30 days and a year: new buying is weak.' if neg else 'Apparent demand over 30 days is %s.' % kb(v30))
     if o30:
-        i30 = it('30 天（扣掉%s）' % ('搬家' if mv else '回音'), '30 days (ex-%s)' % ('reshuffle' if mv else 'echo'), wan(v30), kb(v30), 'warn' if v30 < 0 else 'neu',
-                 '原始讀數 %s，看起來像 %s 年以來最差；其中 %s 是 %s %s（疑似交易所或託管整理錢包，不是真的需求）。扣掉之後是 %s 年以來 %d%% 的日子比現在低。' % (wan(a['value']), a['since'][:4], wan(abs(x['cut30']), False), dz_, kz, a['since'][:4], round(x['pct'])),
-                 'The raw reading is %s, which looks like the worst since %s; %s of it is the %s on %s (likely an exchange or custodian moving wallets, not real demand). Excluding it, %d%% of days since %s were lower.' % (kb(a['value']), a['since'][:4], kb(abs(x['cut30']), False), ke, de_, round(x['pct']), a['since'][:4]))
+        eo = x.get('ec30') if x.get('mv30') is not None else not mv; lz, le = ('搬家和回音', 'reshuffle & echo') if mv and eo else ('搬家', 'reshuffle') if mv else ('回音', 'echo')
+        i30 = it('30 天（扣掉%s）' % lz, '30 days (ex-%s)' % le, wan(v30), kb(v30), 'warn' if v30 < 0 else 'neu',
+                 '原始讀數 %s，%s 年以來 %d%% 的日子比現在低。%s扣掉之後是 %s 年以來 %d%% 的日子比現在低。' % (wan(a['value']), a['since'][:4], round(a['pct']), _adparts(x, '30', a['value'] - v30)[0], a['since'][:4], round(x['pct'])),
+                 'The raw reading is %s; %d%% of days since %s were lower. %sExcluding them, %d%% of days since %s were lower.' % (kb(a['value']), round(a['pct']), a['since'][:4], _adparts(x, '30', a['value'] - v30)[1], round(x['pct']), a['since'][:4]))
     else:
         i30 = it('30 天', '30 days', wan(a['value']), kb(a['value']), 'warn' if a['value'] < 0 else 'neu', '新挖 %s，1 年以上沒動的幣多了 %s；%s 年以來第 %d 百分位。' % (wan(a['issued30'], False), wan(a['inact_chg30'], False), a['since'][:4], round(a['pct'])),
                  '%s newly mined while coins unmoved for a year rose %s; the %s percentile since %s.' % (kb(a['issued30'], False), kb(a['inact_chg30'], False), ord_en(a['pct']), a['since'][:4]))
     cz = '%s 年以來這種組合 %d 天，之後 90 天 %d%% 上漲（任一天 %d%%）。' % (cb['since'][:4], cb['days'], cb['up90_pct'], cb['all_up90_pct']); ce = 'This combination came on %d days since %s; %d%% rose over the next 90 days (any day: %d%%).' % (cb['days'], cb['since'][:4], cb['up90_pct'], cb['all_up90_pct'])
-    if o1: cz = '已扣掉 %s 的搬家回音（原始 %s）。' % (wan(abs(x['cut1y']), False), wan(y['value'])) + cz; ce = 'Excludes %s of reshuffle echoes (raw %s). ' % (kb(abs(x['cut1y']), False), kb(y['value'])) + ce
+    if o1:
+        if x.get('mv1y') is not None:
+            pz = '、'.join(([('回音讓 1 年以上的幣多了 %s' % wan(x['ec1y'], False))] if x['ec1y'] else []) + ([('搬家讓它少了 %s' % wan(x['mv1y'], False))] if x['mv1y'] else []))
+            pe = ', '.join(([('the echo added %s to coins held a year or more' % kb(x['ec1y'], False))] if x['ec1y'] else []) + ([('the reshuffle took %s away' % kb(x['mv1y'], False))] if x['mv1y'] else []))
+            cz = '已扣掉搬家和回音：%s（原始 %s）。' % (pz, wan(y['value'])) + cz; ce = 'Reshuffles and echoes excluded: %s (raw %s). ' % (pe, kb(y['value'])) + ce
+        else: cz = '已扣掉搬家和回音（原始 %s）。' % wan(y['value']) + cz; ce = 'Reshuffles and echoes excluded (raw %s). ' % kb(y['value']) + ce
     return sz, se, [view, i30, it('1 年', '1 year', wan(v1), kb(v1), 'neu', cz, ce)]
 
 def dmd(L):
