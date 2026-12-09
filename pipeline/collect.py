@@ -1060,7 +1060,16 @@ if BV:
     except Exception as e: errors.append(f'bitview lsr {e}')
     try:
         _md = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
-        R['lthrl'] = stage_viz.lthrl_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_bottoms'], _md['cycle_tops'])
+        _lb = None
+        try:   # 2026-12-09 使用者「加分散版」：逐區塊扣掉大額批次（lth_blocks.py）；抓不到用快取，再不行就不畫這個檢視
+            import lth_blocks
+            _mc = {d: BV['px'][d] * (BV['lths'][d] + BV['sths'][d]) for d in BV['lths'] if d in BV['sths'] and BV['px'].get(d)}
+            _lb = lth_blocks.refresh(_mc)
+        except Exception as e:
+            errors.append(f'lth_blocks {e}')
+            try: _lb = lth_blocks.cached() or None
+            except Exception: _lb = None
+        R['lthrl'] = stage_viz.lthrl_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_bottoms'], _md['cycle_tops'], lblk=_lb)
     except Exception as e: errors.append(f'bitview lthrl {e}')
     # 2026-11-08 使用者要求：短期持有者供給 90 天變化（sthd）
     try: R['sthd'] = stage_viz.sthd_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_tops'])
