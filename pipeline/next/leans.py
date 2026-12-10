@@ -372,9 +372,10 @@ def mvrvb(L):   # 2026-12-08 MVRV 估值帶（mvrv_bands.py）：依區間的一
     m = C(L).get('mvrvb'); z = m['zone']; b = m['band']; ep = [e for e in m['eps'] if e['full']]
     if m['below']: return V('up', '跌破 −1 SD，最便宜的一區', 'Below −1 SD, the cheapest zone', '2012 年以來 %d 段跌破，一年後%s比當時高；但第一次跌破後一年內還再跌過最多 %d%%。' % (len(ep), '都' if all(e['r365'] > 0 for e in ep) else '多半', abs(min(e['dd'] for e in ep))),
                             'Of %d stretches below since 2012, price was %s higher a year on, though it first fell as much as another %d%% within that year.' % (len(ep), 'always' if all(e['r365'] > 0 for e in ep) else 'mostly', abs(min(e['dd'] for e in ep))), '站回 −0.5 SD（%s）之上' % usd(b['-0.5sd']), 'A close above −0.5 SD (%s)' % usd(b['-0.5sd']))
-    if m['px'] < b['-0.5sd']: return V('up', '偏低估的區間', 'Undervalued range', '收盤在 −1 SD 和 −0.5 SD 之間；過去收在這一區的日子，一年後 %d%% 比當時高，任一天是 %d%%。' % (z['m05']['up'], z['any']['up']),
+    px = m.get('pxo', m['px'])   # 2026-12-11 和 eps 同口徑：CheckOnChain 自己的價格
+    if px < b['-0.5sd']: return V('up', '偏低估的區間', 'Undervalued range', '收盤在 −1 SD 和 −0.5 SD 之間；過去收在這一區的日子，一年後 %d%% 比當時高，任一天是 %d%%。' % (z['m05']['up'], z['any']['up']),
                                        'The close is between −1 SD and −0.5 SD; on past days in this range, %d%% were higher a year later, against %d%% for any day.' % (z['m05']['up'], z['any']['up']), '站上 −0.5 SD（%s）' % usd(b['-0.5sd']), 'A close above −0.5 SD (%s)' % usd(b['-0.5sd']))
-    if m['px'] >= b['+1.0sd']: return V('down', '高估區', 'Overvalued range', '收盤在 +1 SD 之上；過去收在這一區的日子，一年後只有 %d%% 比當時高。' % z['p1']['up'], 'The close is above +1 SD; on past days there, only %d%% were higher a year later.' % z['p1']['up'], '回到 +1 SD（%s）以下' % usd(b['+1.0sd']), 'A close below +1 SD (%s)' % usd(b['+1.0sd']))
+    if px >= b['+1.0sd']: return V('down', '高估區', 'Overvalued range', '收盤在 +1 SD 之上；過去收在這一區的日子，一年後只有 %d%% 比當時高。' % z['p1']['up'], 'The close is above +1 SD; on past days there, only %d%% were higher a year later.' % z['p1']['up'], '回到 +1 SD（%s）以下' % usd(b['+1.0sd']), 'A close below +1 SD (%s)' % usd(b['+1.0sd']))
     return V('neu', '估值在中間', 'Mid-range valuation', '收盤在 −0.5 SD 和 +1 SD 之間，這張只在兩端有方向。', 'The close is between −0.5 SD and +1 SD; this chart only leans at the extremes.', '跌破 −0.5 SD 或站上 +1 SD', 'A close below −0.5 SD or above +1 SD')
 def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只有三輪、時間表套不上就不指方向
     m = C(L).get('mvrv_halv')
