@@ -576,5 +576,31 @@
         "meaning": "To the title's question of whether capitulation has peaked, Wednesday's answer is that the amount has begun to shrink: network-wide realized losses were $3.54B on the day, under Tuesday's $4.30B, and the long-term holder share fell to $1.59B."
       }
     ]
+  },
+  "cards": {
+    "dawn": "Leaning bullish: valuation sits in the coldest stretch of the cycle, but the weekly trend still points down and this zone can last months; heat back above 10 means leaving it.",
+    "avgd": "Leaning bullish: price is far below all nine cost lines and averages, a rarely seen cheap zone; yet after the first such dip in 2014 it still fell 46.6% within a year.",
+    "p20": "Bullish: the top is still far off. Market heat is well below the last two peaks and the other top gauges are cold; at today's cost basis the warning line sits near $106,907.",
+    "lthloss": "Leaning bullish: the share of long-term holders underwater is in past bear-bottom range and has eased off its 12/5 high; a close below about $41,000 would break that pattern.",
+    "cyccmp": "Neutral: this cycle's drawdown is far shallower than past ones, which were down 74–80% by now. That could mean a higher floor or an unfinished decline; treat it as background.",
+    "levels": "Bearish: price sits below most cost lines, far under the True Market Mean that splits bull from bear. Next up is Realized Price at $51.4K; below, only the long-term holder cost at $47.5K.",
+    "urpd": "Neutral: price is wedged between two thick supply clusters, support at 46K–48K below and break-even sellers at 60K–62K above; recent repricing is mostly high buyers selling at a loss.",
+    "strike": "Neutral: the big 12/25 expiry has puts piled at $45,000 and calls at $60,000, with price in between. Evidence of a pull toward max pain is thin, and negative gamma can amplify moves.",
+    "legs": "Leaning bullish: the prior decline ended on 12/5 and a new up-leg is in its early days, still well short of the median of the last 12 rallies; it ends only on a close at $42,866.",
+    "pullback": "Bearish: short-term holders are back below cost and deep underwater, so pullback pressure is high; after similar setups the 90-day median was still a small loss, common mid-bear.",
+    "profit": "Leaning bullish: most recent buyers are underwater; past readings above 60% were usually followed by a 30-day bounce, though in a bear market the share can climb past 90%.",
+    "sopr": "Bearish: short-term holders have sold at a loss for over a month, deeper than the 10/30 dip, with realized profit just 0.16x realized loss; the flush ends when sellers break even.",
+    "rpl": "Leaning bearish: the 1-year ratio is in past cycle-bottom territory, but 7-day realized loss is still 5x profit and the ratio has not turned up; a rebound to 0.65 marked past bottoms.",
+    "miners": "Bearish: price is below the roughly $62,547 power-cost breakeven for mainstream rigs, so miners are losing money and under pressure to sell; hashrate has not dropped much yet.",
+    "etf": "Leaning bearish: two days of inflows don't undo a 20-day outflow near $4.7B, and net of basis-trade unwinds ETFs are still selling; it takes several straight inflow days to turn.",
+    "pr-us": "Neutral: US demand is in line with offshore. The negative premium most people see comes mainly from USDT trading below $1 as stablecoins are redeemed, not from US selling.",
+    "ad": "Neutral: demand has no clear direction. Net of wallet reshuffles the past month turned positive but the past year is still negative, and Realized Cap is still shrinking.",
+    "whale": "Bearish: whale holdings are shrinking, led by the 100–1K BTC tier, and still falling this week; long-term holders have been net sellers since 8/4 as coins move to short-term hands.",
+    "svd": "Leaning bearish: market buyers returned for a day, but sellers led 4 of the last 7 days and big orders and Coinbase spot are still selling; the rally was driven by futures, not spot.",
+    "stk": "Bearish: BTC has been the weakest asset for two months, lagging stocks and gold; it caught only 32% of Nasdaq up days but more than all of the down days, while bonds price hikes.",
+    "fh": "Neutral: funding is low, so longs aren't crowded; but open interest rose through last month's slide, leverage isn't flushed, and only negative funding or 30%+ would give a signal.",
+    "vol": "Neutral: options still expect big moves, though priced below realized volatility; near-dated vol is richer as traders buy downside cover, with even odds of $41.7K–$59.5K by 2/26.",
+    "oi": "Neutral: open interest is concentrated in the 12/25 expiry with max pain far above price, but evidence of a pull there is thin; premium keeps flowing into puts as traders buy protection.",
+    "fng": "Leaning bearish: sentiment is at its most fearful since 2018, and past first drops into extreme fear saw a lower 30-day median, often not the bottom; back above 25 ends the panic."
   }
 }
