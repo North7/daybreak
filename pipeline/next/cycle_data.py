@@ -632,7 +632,8 @@ def build(L, N, E, dn, X):
         r1 = [e['r365'] for e in EP]; dds = [e['dd'] for e in EP]; r1m = sorted(r1)[len(r1) // 2] if r1 else None
         # 2026-12-11 長文指出「5 段裡 4 段站回後又跌回」把貼線晃也算進去：改成分開「貼線晃」和「真正彈開」（第一次站回後最高離線 ≥ BOUNCE%），比較條件用最高離線
         BT = mb.get('bounce', 5); bo = lambda e: e.get('bounce') or {}
-        BB = [e for e in EP if (bo(e).get('max') or 0) >= BT]; WB = [e for e in EP if e not in BB]; nbb = sum(1 for e in BB if bo(e).get('back'))
+        HB = bool(EP) and all(e.get('bounce') for e in EP) and bool(op is None or op.get('bounce'))   # 舊的 latest.json（12/11 以前）沒有 bounce：先只寫離線多少，不比站回後的歷史
+        BB = [e for e in EP if (bo(e).get('max') or 0) >= BT]; WB = [e for e in EP if e not in BB] if HB else []; nbb = sum(1 for e in BB if bo(e).get('back'))
         bdays = [bo(e)['days'] for e in BB if bo(e).get('back')]
         p1 = lambda v: ('%+.1f%%' % v).replace('-', '−'); pH = lambda v: ('%+d%%' % int(v + 0.5 if v >= 0 else v - 0.5)).replace('-', '−'); worst = min(EP, key=lambda e: e['r365']) if EP else None
         def fell(e):   # 跌回落在下一段（不在本段裡）：補一句跌回後再低多少
@@ -672,6 +673,9 @@ def build(L, N, E, dn, X):
         if mb['below']:
             mz = '收盤在 −1 SD（%s）下面 %s%s：這套算法最便宜的一區。過去 %d 段跌破，一年後都比當時高，但第一次跌破後一年內還再跌過最多 %s。' % (U0(m1), a0(mb['gap1']), '，這一段第 %d 天' % op['days'] if op else '', len(EP), a0(min(dds)))
             me = 'The close is %s below −1 SD (%s)%s, the cheapest zone in this scheme. After each of the past %d stretches price was higher a year later, but after the first break it still fell as much as another %s within a year.' % (a0(mb['gap1']), U0(m1), ', day %d of this stretch' % op['days'] if op else '', len(EP), a0(min(dds)))
+        elif op and mb.get('since_out') is not None and not HB:
+            mz = '收盤 %s 站回 −1 SD（%s），之前在下面待了 %d 天，現在離線 %s。過去 %s。' % (mdz(op['first_out']), U0(m1), op['days'], p1(mb['gap1']), yz)
+            me = 'The close got back above −1 SD (%s) on %s after %d days below, now %s above. In the past, %s.' % (U0(m1), mde_(op['first_out']), op['days'], p1(mb['gap1']), ye)
         elif op and mb.get('since_out') is not None:
             cb = bo(op); cm = cb.get('max') or mb['gap1']
             now_z = '現在離線 %s' % p1(mb['gap1']) + ('（%s 最高 %s）' % (mdz(cb['max_d']), p1(cm)) if cm - mb['gap1'] >= 0.5 else '')
@@ -699,7 +703,7 @@ def build(L, N, E, dn, X):
              '；'.join(x for x in (bz, wz) if x) + ('。這次站回後%s。' % ('最高離線 %s、現在 %s' % (p1(bo(op)['max']), p1(mb['gap1'])) if (bo(op).get('max') or mb['gap1']) - mb['gap1'] >= 0.5 else '目前離線 %s' % p1(mb['gap1'])) if op and mb.get('since_out') is not None else '。')
              + ('彈開之後早晚都跌回過，間隔從幾天到幾個月，時間抓不準；' if BB and nbb == len(BB) else '') + '跌回也不代表一年後比較差，%s。' % yz,
              '; '.join(x for x in (be, we) if x) + ('. This time %s. ' % ('the peak so far is %s and the close is now %s' % (p1(bo(op)['max']), p1(mb['gap1'])) if (bo(op).get('max') or mb['gap1']) - mb['gap1'] >= 0.5 else 'the close is %s above so far' % p1(mb['gap1'])) if op and mb.get('since_out') is not None else '. ')
-             + ('Every bounce has fallen back sooner or later, anywhere from days to months, so the timing is unreliable; ' if BB and nbb == len(BB) else '') + 'falling back did not mean a weaker year: %s.' % ye)],
+             + ('Every bounce has fallen back sooner or later, anywhere from days to months, so the timing is unreliable; ' if BB and nbb == len(BB) else '') + 'falling back did not mean a weaker year: %s.' % ye)][:3 if HB else 2],
             mz, me)
     ddv = o.get('dd')   # 2026-11-13 離高點的回撤（oc_extra.dd_viz）：兩個視角，週期的頂底沿用全站同一套
     if ddv:
