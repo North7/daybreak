@@ -1,16 +1,16 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "captions": true,
  "picks": [
   {
-   "id": "deriv/oih",
-   "chart": "data/picks/deriv-oih.png",
-   "chart_en": "data/picks/deriv-oih-en.png",
+   "id": "flows/etf",
+   "chart": "data/picks/flows-etf.png",
+   "chart_en": "data/picks/flows-etf-en.png",
    "name": {
-    "zh": "全市場未平倉量",
-    "en": "Total open interest"
+    "zh": "現貨 ETF 每日淨流量",
+    "en": "Spot ETF daily net flows"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=oih"
+   "link": "https://daybreak.aronlab.dev/app/?k=etf"
   }
  ]
 }
