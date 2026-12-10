@@ -133,7 +133,7 @@ Page: https://daybreak.aronlab.dev/en/charts/aviv/
 
 ### MVRV Pricing Bands
 
-Bullish: The close of $50,430 is just back above −1 SD ($46,177), by 9.2%, after 3 days below. In 4 of the past 5 stretches price went back below after first recovering, so recovering is not a confirmed bottom.
+Bullish: The close got back above −1 SD ($46,177) on Dec 7 after 3 days below, now +9.2% above. In the past, all 5 stretches were higher a year after the first break, median +114%.
 
 What it shows: What it is: realized price is the average cost of all holders, and MVRV = price ÷ realized price. This chart turns MVRV's average and standard deviation since 2010 back into prices: "Mean" is the price at which MVRV would sit at its historical average, and the −0.5 SD and −1 SD lines are half and one standard deviation below it, with the upper bands likewise. The average and deviation use only the history up to each day, so they accumulate; early MVRV readings were very high, so the lines have drifted toward realized price, and −1 SD is now MVRV 0.90, 10% below the average cost. How to read it: the thick teal line is −1 SD, and a close below it is the cheapest zone in this scheme; circles mark each stretch below it since 2014, labelled with the total days spent there (a new break within 60 days counts as the same stretch). "MVRV ratio" shows the same lines as multiples. Caveats: the numbers come straight from CheckOnChain's MVRV Pricing Bands, so they match what others quote; there have been only 5 stretches below since 2012, and in 2012 −1 SD sat above MVRV 1, a different level from today. A reading only.
 
@@ -876,9 +876,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $4,745M over the last 20 sessions (through 12/8). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 21.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 12/8
+Source: CoinMarketCap · 12/8 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
