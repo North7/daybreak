@@ -8,6 +8,8 @@
 - rows：價格檢視 [日, 價格, −1, −0.5, 平均, +0.5, +1, +2, 已實現價格]（2014 起每 3 天一點）
 - mrows：MVRV 檢視 [日, 價格, MVRV, MVRV −1, −0.5, 平均, +0.5, +1, +2]
 - eps：2012 起收盤跌破 −1 SD 的各段（60 天內再跌破算同一段）：各次連續待幾天（runs）、第一次跌破後一年內最多再跌多少、90／365 天後漲跌
+  bounce：第一次站回之後、下一次收回線下之前，最高離線多少（max）、哪天（max_d）、哪天跌回（back，None＝還沒）、隔幾天（days，日曆天）
+- 離線比例（gap1）、在不在線下（below）都用 CheckOnChain 自己的價格（pxo），和 eps 同口徑；px 是全站收盤，只拿來顯示
 - zone：依區間的一年後漲跌（逐日），和任一天比
 快取 coc_cache/mvrv_bands.json（整段歷史；超過 4 天沒抓到就不再沿用，見 coc._cache）。"""
 import json, os, statistics as st
@@ -19,6 +21,7 @@ P_KEYS = ['Price', '-1.0sd', '-0.5sd', 'Mean', '+0.5sd', '+1.0sd', '+2.0sd', 'Re
 M_KEYS = ['MVRV Ratio', 'MVRV -1.0sd', 'MVRV -0.5sd', 'MVRV Mean', 'MVRV +0.5sd', 'MVRV +1.0sd', 'MVRV +2.0sd']
 COLS = P_KEYS + M_KEYS
 FROM, DRAW, STEP, GAP = '2012-01-01', '2014-01-01', 5, 60
+BOUNCE = 5   # 2026-12-11 第一次站回後最高離線 5% 以上才算「彈開」；2018/12、2022/11 只 +0.5%、+1.2%、隔天掉回，是貼線晃
 
 
 def fetch():
@@ -39,6 +42,18 @@ def fetch():
 def _st(v):
     v = [x for x in v if x is not None]
     return dict(n=len(v), up=round(sum(x > 0 for x in v) * 100.0 / len(v)) if v else None, med=round(st.median(v), 1) if v else None)
+
+
+def _bounce(D, i, below, g):
+    """第一次站回（第 i 天）之後、下一次收回線下之前：最高離線、跌回日"""
+    if i >= len(D): return None
+    import datetime as dt
+    j = i
+    while j < len(D) and not below[j]: j += 1
+    gp = lambda r: (g(r, 'Price') / g(r, '-1.0sd') - 1) * 100
+    mx = max(D[i:j], key=gp)
+    back = D[j][0] if j < len(D) else None
+    return dict(max=round(gp(mx), 1), max_d=mx[0], back=back, days=(dt.date.fromisoformat(back) - dt.date.fromisoformat(D[i][0])).days if back else None)
 
 
 def build(rows, last, pxc=None):
@@ -69,14 +84,14 @@ def build(rows, last, pxc=None):
         eps.append(dict(start=D[f][0], end=D[l][0], runs=[b - a + 1 for a, b in gr], days=sum(b - a + 1 for a, b in gr), refell=len(gr) > 1,
                         first_out=D[gr[0][1] + 1][0] if gr[0][1] + 1 < len(D) else None, px=round(g(D[f], 'Price')),
                         dd=round((min(g(r, 'Price') for r in W) / g(D[f], 'Price') - 1) * 100), mvrv=round(g(mn, 'MVRV Ratio'), 2), mvrv_d=mn[0],
-                        r90=fwd(f, 90), r365=fwd(f, 365), full=f + 365 < len(D)))
+                        r90=fwd(f, 90), r365=fwd(f, 365), full=f + 365 < len(D), bounce=_bounce(D, gr[0][1] + 1, below, g)))
     z = lambda c: _st([fwd(i, 365) for i, r in enumerate(D) if c(r)])
     zone = dict(any=z(lambda r: True), m1=z(lambda r: g(r, 'Price') < g(r, '-1.0sd')),
                 m05=z(lambda r: g(r, '-1.0sd') <= g(r, 'Price') < g(r, '-0.5sd')), p1=z(lambda r: g(r, 'Price') >= g(r, '+1.0sd')))
-    c = R[-1]; d1 = c[0]; px = (pxc or {}).get(d1) or g(c, 'Price')
+    c = R[-1]; d1 = c[0]; pxo = g(c, 'Price'); px = (pxc or {}).get(d1) or pxo
     band = {k: round(g(c, k)) for k in P_KEYS[1:]}
     lv = [('-1.0sd', -1), ('-0.5sd', -0.5), ('Mean', 0), ('+0.5sd', 0.5), ('+1.0sd', 1), ('+2.0sd', 2)]
-    pos = max([k for n, k in lv if px >= band[n]], default=None)   # 收盤在哪一條之上（None＝−1 以下）
+    pos = max([k for n, k in lv if pxo >= g(c, n)], default=None)   # 收盤在哪一條之上（None＝−1 以下）
     last_ep = eps[-1] if eps else None
     open_ep = last_ep if last_ep and not last_ep['full'] and (ix.get(d1, len(D) - 1) - ix[last_ep['end']]) <= GAP else None
     since_out = None
@@ -86,8 +101,8 @@ def build(rows, last, pxc=None):
     pick = lambda xs: [r for k, r in enumerate(xs) if k % STEP == 0 or k == len(xs) - 1]
     rows_p = [[dn(r[0])] + [round(g(r, k)) for k in P_KEYS] for r in pick(dr)]
     rows_m = [[dn(r[0]), round(g(r, 'Price'))] + [round(g(r, k), 2) for k in M_KEYS] for r in pick(dr)]
-    return dict(date=d1, px=round(px), mvrv=round(g(c, 'MVRV Ratio'), 3), band=band, mband={k: round(g(c, k), 3) for k in M_KEYS[1:]}, pos=pos,
-                gap1=round((px / band['-1.0sd'] - 1) * 100, 1), below=px < band['-1.0sd'], eps=eps, open=open_ep, since_out=since_out, zone=zone,
+    return dict(date=d1, px=round(px), pxo=round(pxo), bounce=BOUNCE, mvrv=round(g(c, 'MVRV Ratio'), 3), band=band, mband={k: round(g(c, k), 3) for k in M_KEYS[1:]}, pos=pos,
+                gap1=round((pxo / g(c, '-1.0sd') - 1) * 100, 1), below=pxo < g(c, '-1.0sd'), eps=eps, open=open_ep, since_out=since_out, zone=zone,
                 rows=rows_p, mrows=rows_m, src='CheckOnChain',
                 note='CheckOnChain MVRV Pricing Bands：已實現價格 × MVRV 逐日累積平均 ± k 個標準差；eps＝2012 起收盤跌破 −1 SD 的各段（60 天內算同一段）')
 

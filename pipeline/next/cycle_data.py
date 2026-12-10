@@ -628,17 +628,28 @@ def build(L, N, E, dn, X):
         bd = mb['band']; m1 = bd['-1.0sd']; m05 = bd['-0.5sd']; rp_ = bd['Realised Price']; px_ = mb['px']; mv1 = mb['mband']['MVRV -1.0sd']
         U0 = lambda v: '$' + format(int(round(v)), ','); ymz = lambda s_: s_[:7].replace('-', '/'); mdz = lambda s_: '%d/%d' % (int(s_[5:7]), int(s_[8:10])); mde_ = lambda s_: '%s %d' % (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(s_[5:7]) - 1], int(s_[8:10]))
         p0 = lambda v: ('%+.0f%%' % v).replace('-', '−'); a0 = lambda v: '%d%%' % abs(round(v))
-        EP = [e for e in mb['eps'] if e['full']]; op = mb.get('open'); nre = sum(e['refell'] for e in EP)
+        EP = [e for e in mb['eps'] if e['full']]; op = mb.get('open')
         r1 = [e['r365'] for e in EP]; dds = [e['dd'] for e in EP]; r1m = sorted(r1)[len(r1) // 2] if r1 else None
-        nxt = lambda e: next((f for f in mb['eps'] if f['start'] > e['end'] and (dt.date.fromisoformat(f['start']) - dt.date.fromisoformat(e['end'])).days <= 365), None)
-        def epz(e):
-            if e['refell']: return '%s 先待 %d 天就站回，之後又跌回 %d 次、一共 %d 天' % (ymz(e['start']), e['runs'][0], len(e['runs']) - 1, e['days'])
-            n_ = nxt(e)
-            return '%s 只待 %d 天%s' % (ymz(e['start']), e['runs'][0], '，%d 個月後又跌破、價格再低 %s' % (round((dt.date.fromisoformat(n_['start']) - dt.date.fromisoformat(e['end'])).days / 30.4), a0(e['dd'])) if n_ else '，沒有再跌回')
-        def epe(e):
-            if e['refell']: return '%s: %d day%s, back above, then below again %s, %d days in all' % (e['start'][:7], e['runs'][0], '' if e['runs'][0] == 1 else 's', 'once' if len(e['runs']) == 2 else '%d times' % (len(e['runs']) - 1), e['days'])
-            n_ = nxt(e)
-            return '%s: %d day%s%s' % (e['start'][:7], e['runs'][0], '' if e['runs'][0] == 1 else 's', ', then below again %d months later with price %s lower' % (round((dt.date.fromisoformat(n_['start']) - dt.date.fromisoformat(e['end'])).days / 30.4), a0(e['dd'])) if n_ else ', not back below')
+        # 2026-12-11 長文指出「5 段裡 4 段站回後又跌回」把貼線晃也算進去：改成分開「貼線晃」和「真正彈開」（第一次站回後最高離線 ≥ BOUNCE%），比較條件用最高離線
+        BT = mb.get('bounce', 5); bo = lambda e: e.get('bounce') or {}
+        BB = [e for e in EP if (bo(e).get('max') or 0) >= BT]; WB = [e for e in EP if e not in BB]; nbb = sum(1 for e in BB if bo(e).get('back'))
+        bdays = [bo(e)['days'] for e in BB if bo(e).get('back')]
+        p1 = lambda v: ('%+.1f%%' % v).replace('-', '−'); pH = lambda v: ('%+d%%' % int(v + 0.5 if v >= 0 else v - 0.5)).replace('-', '−'); worst = min(EP, key=lambda e: e['r365']) if EP else None
+        def fell(e):   # 跌回落在下一段（不在本段裡）：補一句跌回後再低多少
+            b_ = bo(e)['back']
+            return '（%s 跌回，價格比第一次跌破時再低 %s）' % (ymz(b_), a0(e['dd'])) if b_ and b_ > e['end'] and e['dd'] <= -5 else ''
+        def felle(e):
+            b_ = bo(e)['back']
+            return ' (back below in %s, price %s under the first break)' % (b_[:7], a0(e['dd'])) if b_ and b_ > e['end'] and e['dd'] <= -5 else ''
+        dz_ = lambda n: '隔天' if n == 1 else '%d 天後' % n; de_ = lambda n: 'the next day' if n == 1 else '%d days later' % n
+        bz = '；'.join(('%s 站回後最高離線 %s，%s跌回%s' if k == 0 else '%s %s，%s%s') % (ymz(e['start']), pH(bo(e)['max']), dz_(bo(e)['days']), fell(e)) for k, e in enumerate(BB) if bo(e).get('back'))
+        be = '; '.join('%s peaked %s above, back below %s%s' % (e['start'][:7], pH(bo(e)['max']), de_(bo(e)['days']), felle(e)) for e in BB if bo(e).get('back'))
+        wz = '%s 站回只離線 %s，%s掉回，只算貼線晃' % (' 和 '.join(ymz(e['start']) for e in WB), '、'.join(p1(bo(e)['max']) for e in WB), '隔天就' if all(bo(e).get('days') == 1 for e in WB) else '很快') if WB else ''
+        we = '%s recovered by only %s and slipped back %s, mere wobbles around the line' % (' and '.join(e['start'][:7] for e in WB), ' and '.join(p1(bo(e)['max']) for e in WB), 'the next day' if all(bo(e).get('days') == 1 for e in WB) else 'soon after') if WB else ''
+        yz = ('%d 段跌破一年後都比當時高，中位數 %s' % (len(EP), p0(r1m)) if all(x > 0 for x in r1) else '%d 段裡 %d 段跌破一年後比當時高，中位數 %s' % (len(EP), sum(x > 0 for x in r1), p0(r1m))) if EP else ''
+        ye = ('all %d stretches were higher a year after the first break, median %s' % (len(EP), p0(r1m)) if all(x > 0 for x in r1) else '%d of %d stretches were higher a year after the first break, median %s' % (sum(x > 0 for x in r1), len(EP), p0(r1m))) if EP else ''
+        bbz = ('真的彈開（離線 %d%% 以上）的 %d 次%s' % (BT, len(BB), '最後都又跌回線下' if nbb == len(BB) else '有 %d 次又跌回線下' % nbb) + ('，間隔 %d 到 %d 天' % (min(bdays), max(bdays)) if len(bdays) > 1 else '')) if BB else ''
+        bbe = ('the %d that truly bounced (%d%%+ above) %s' % (len(BB), BT, 'all fell back below' if nbb == len(BB) else '%d fell back below' % nbb) + (', %d to %d days later' % (min(bdays), max(bdays)) if len(bdays) > 1 else '')) if BB else ''
         BCOL = ['c4', 'c3', 'k2', 'c5', 'dn', 'dn']
         BN = [('−1 SD', '−1 SD'), ('−0.5 SD', '−0.5 SD'), ('平均', 'Mean'), ('+0.5 SD', '+0.5 SD'), ('+1 SD', '+1 SD'), ('+2 SD', '+2 SD')]
         bser = lambda c0, f_=None: [ser(c0 + i_, zh=BN[i_][0], en=BN[i_][1], col=BCOL[i_], w=1.9 if i_ == 0 else 1.1, noext=1, **(dict(dash='4 3') if i_ == 5 else {}), **(dict(f=f_) if f_ else {})) for i_ in range(6)]
@@ -659,27 +670,36 @@ def build(L, N, E, dn, X):
              'How to read it: the thick teal line is −1 SD, and a close below it is the cheapest zone in this scheme; circles mark each stretch below it since 2014, labelled with the total days spent there (a new break within 60 days counts as the same stretch). "MVRV ratio" shows the same lines as multiples. '
              'Caveats: the numbers come straight from CheckOnChain\'s MVRV Pricing Bands, so they match what others quote; there have been only %d stretches below since 2012, and in 2012 −1 SD sat above MVRV 1, a different level from today. A reading only.' % (mv1, round((1 - mv1) * 100), len(EP)))
         if mb['below']:
-            mz = '收盤 %s 在 −1 SD（%s）下面%s：這套算法最便宜的一區。過去 %d 段跌破，一年後都比當時高，但第一次跌破後一年內還再跌過最多 %s。' % (U0(px_), U0(m1), '，這一段第 %d 天' % op['days'] if op else '', len(EP), a0(min(dds)))
-            me = 'The close of %s is below −1 SD (%s)%s, the cheapest zone in this scheme. After each of the past %d stretches price was higher a year later, but after the first break it still fell as much as another %s within a year.' % (U0(px_), U0(m1), ', day %d of this stretch' % op['days'] if op else '', len(EP), a0(min(dds)))
+            mz = '收盤在 −1 SD（%s）下面 %s%s：這套算法最便宜的一區。過去 %d 段跌破，一年後都比當時高，但第一次跌破後一年內還再跌過最多 %s。' % (U0(m1), a0(mb['gap1']), '，這一段第 %d 天' % op['days'] if op else '', len(EP), a0(min(dds)))
+            me = 'The close is %s below −1 SD (%s)%s, the cheapest zone in this scheme. After each of the past %d stretches price was higher a year later, but after the first break it still fell as much as another %s within a year.' % (a0(mb['gap1']), U0(m1), ', day %d of this stretch' % op['days'] if op else '', len(EP), a0(min(dds)))
         elif op and mb.get('since_out') is not None:
-            mz = '收盤 %s 剛站回 −1 SD（%s）上方 %s，在下面待了 %d 天。過去 %d 段裡 %d 段第一次站回後又跌回去，站回不等於底部確認。' % (U0(px_), U0(m1), '%.1f%%' % mb['gap1'], op['days'], len(EP), nre)
-            me = 'The close of %s is just back above −1 SD (%s), by %.1f%%, after %d days below. In %d of the past %d stretches price went back below after first recovering, so recovering is not a confirmed bottom.' % (U0(px_), U0(m1), mb['gap1'], op['days'], nre, len(EP))
+            cb = bo(op); cm = cb.get('max') or mb['gap1']
+            now_z = '現在離線 %s' % p1(mb['gap1']) + ('（%s 最高 %s）' % (mdz(cb['max_d']), p1(cm)) if cm - mb['gap1'] >= 0.5 else '')
+            now_e = 'now %s above' % p1(mb['gap1']) + (' (peak %s on %s)' % (p1(cm), mde_(cb['max_d'])) if cm - mb['gap1'] >= 0.5 else '')
+            if cm >= BT:
+                mz = '收盤 %s 站回 −1 SD（%s），之前在下面待了 %d 天，%s。過去 %d 段跌破，%s；但 %s。' % (mdz(op['first_out']), U0(m1), op['days'], now_z, len(EP), bbz, yz)
+                me = 'The close got back above −1 SD (%s) on %s after %d days below, %s. Of the past %d stretches, %s; yet %s.' % (U0(m1), mde_(op['first_out']), op['days'], now_e, len(EP), bbe, ye)
+            else:
+                mz = '收盤 %s 站回 −1 SD（%s），之前在下面待了 %d 天，%s，還貼著線。過去 %s；%s。%s。' % (mdz(op['first_out']), U0(m1), op['days'], now_z, wz or '沒有只貼線的例子', bbz, yz)
+                me = 'The close got back above −1 SD (%s) on %s after %d days below, %s, still hugging the line. In the past, %s; %s. %s.' % (U0(m1), mde_(op['first_out']), op['days'], now_e, we or 'no recovery stayed this close', bbe, ye[:1].upper() + ye[1:])
         else:
-            mz = '收盤 %s 在 −1 SD（%s）上方 %s%s。' % (U0(px_), U0(m1), '%.1f%%' % mb['gap1'], '，還在 −0.5 SD（%s）下面，屬於偏低估的區間' % U0(m05) if px_ < m05 else '')
-            me = 'The close of %s is %.1f%% above −1 SD (%s)%s.' % (U0(px_), mb['gap1'], U0(m1), ', still below −0.5 SD (%s), in the undervalued range' % U0(m05) if px_ < m05 else '')
+            mz = '收盤在 −1 SD（%s）上方 %s%s。' % (U0(m1), '%.1f%%' % mb['gap1'], '，還在 −0.5 SD（%s）下面，屬於偏低估的區間' % U0(m05) if mb.get('pxo', px_) < m05 else '')
+            me = 'The close is %.1f%% above −1 SD (%s)%s.' % (mb['gap1'], U0(m1), ', still below −0.5 SD (%s), in the undervalued range' % U0(m05) if mb.get('pxo', px_) < m05 else '')
         z1, z5, za = mb['zone']['m1'], mb['zone']['m05'], mb['zone']['any']
         X['mvrvb']['say'] = own([
             ('−1 SD 價位', '−1 SD price', U0(m1), U0(m1), 'warn' if mb['below'] or mb['gap1'] < 5 else 'neu',
-             ('收盤 %s，在 −1 SD %s %s。' % (U0(px_), '下面' if mb['below'] else '上方', '%.1f%%' % abs(mb['gap1']))) + '−1 SD 對應 MVRV %.2f，比全體平均成本 %s 低 %d%%。' % (mv1, U0(rp_), round((1 - mv1) * 100))
+             ('收盤在 −1 SD %s %s（用 CheckOnChain 的價格算，和過去各段同口徑）。' % ('下面' if mb['below'] else '上方', '%.1f%%' % abs(mb['gap1']))) + '−1 SD 對應 MVRV %.2f，比全體平均成本 %s 低 %d%%。' % (mv1, U0(rp_), round((1 - mv1) * 100))
              + ('這一輪 %s–%s 收在它下面 %d 天%s。' % (mdz(op['start']), mdz(op['end']), op['days'], '，%s 站回' % mdz(op['first_out']) if op.get('first_out') and not mb['below'] else '') if op else ''),
-             ('The close of %s is %.1f%% %s −1 SD. ' % (U0(px_), abs(mb['gap1']), 'below' if mb['below'] else 'above')) + '−1 SD is MVRV %.2f, %d%% below the average cost of all holders (%s). ' % (mv1, round((1 - mv1) * 100), U0(rp_))
+             ('The close is %.1f%% %s −1 SD (on CheckOnChain\'s price, as for past stretches). ' % (abs(mb['gap1']), 'below' if mb['below'] else 'above')) + '−1 SD is MVRV %.2f, %d%% below the average cost of all holders (%s). ' % (mv1, round((1 - mv1) * 100), U0(rp_))
              + ('This cycle closed below it for %d days, %s–%s%s.' % (op['days'], mde_(op['start']), mde_(op['end']), ', back above on %s' % mde_(op['first_out']) if op.get('first_out') and not mb['below'] else '') if op else '')),
             ('跌破之後一年', 'A year after a break', '%d / %d 段漲' % (sum(x > 0 for x in r1), len(r1)), 'Up in %d of %d' % (sum(x > 0 for x in r1), len(r1)), 'neu',
-             '2012 年以來跌破 −1 SD 有 %d 段（%s），一年後%s比第一次跌破時高，中位數 %s；但第一次跌破之後一年內還再跌過 %s 到 %s。收在 −1 SD 和 −0.5 SD 之間的日子，一年後 %d%% 比當時高；任一天是 %d%%。' % (len(EP), '、'.join(ymz(e['start']) for e in EP), '都' if all(x > 0 for x in r1) else '多半', p0(r1m), a0(max(dds)), a0(min(dds)), z5['up'], za['up']),
-             '%d stretches below −1 SD since 2012 (%s); a year after the first break price was %s higher, median %s, though it first fell another %s to %s within that year. On days between −1 SD and −0.5 SD, %d%% were higher a year later, against %d%% for any day.' % (len(EP), ', '.join(e['start'][:7] for e in EP), 'always' if all(x > 0 for x in r1) else 'mostly', p0(r1m), a0(max(dds)), a0(min(dds)), z5['up'], za['up'])),
-            ('站回又跌回', 'Back above, then below again', '%d / %d 段' % (nre, len(EP)), '%d of %d' % (nre, len(EP)), 'neu',
-             '；'.join(epz(e) for e in EP) + '。很快站回以前就常見，之後跌回去也常見，所以站回不等於底部確認，也不代表一定會再跌。',
-             '; '.join(epe(e) for e in EP) + '. Quick recoveries have been common, and so have drops back below, so a recovery neither confirms a bottom nor means another fall.')],
+             '2012 年以來跌破 −1 SD 有 %d 段（%s），一年後%s比第一次跌破時高，中位數 %s（最弱 %s 也 %s）；但第一次跌破之後一年內還再跌過 %s 到 %s。收在 −1 SD 和 −0.5 SD 之間的日子，一年後 %d%% 比當時高；任一天是 %d%%。' % (len(EP), '、'.join(ymz(e['start']) for e in EP), '都' if all(x > 0 for x in r1) else '多半', p0(r1m), ymz(worst['start']), p0(worst['r365']), a0(max(dds)), a0(min(dds)), z5['up'], za['up']),
+             '%d stretches below −1 SD since 2012 (%s); a year after the first break price was %s higher, median %s (weakest %s, %s), though it first fell another %s to %s within that year. On days between −1 SD and −0.5 SD, %d%% were higher a year later, against %d%% for any day.' % (len(EP), ', '.join(e['start'][:7] for e in EP), 'always' if all(x > 0 for x in r1) else 'mostly', p0(r1m), worst['start'][:7], p0(worst['r365']), a0(max(dds)), a0(min(dds)), z5['up'], za['up'])),
+            ('站回之後', 'After getting back above', '彈開 %d 次，%d 次跌回' % (len(BB), nbb), '%d bounced, %d fell back' % (len(BB), nbb), 'neu',
+             '；'.join(x for x in (bz, wz) if x) + ('。這次站回後%s。' % ('最高離線 %s、現在 %s' % (p1(bo(op)['max']), p1(mb['gap1'])) if (bo(op).get('max') or mb['gap1']) - mb['gap1'] >= 0.5 else '目前離線 %s' % p1(mb['gap1'])) if op and mb.get('since_out') is not None else '。')
+             + ('彈開之後早晚都跌回過，間隔從幾天到幾個月，時間抓不準；' if BB and nbb == len(BB) else '') + '跌回也不代表一年後比較差，%s。' % yz,
+             '; '.join(x for x in (be, we) if x) + ('. This time %s. ' % ('the peak so far is %s and the close is now %s' % (p1(bo(op)['max']), p1(mb['gap1'])) if (bo(op).get('max') or mb['gap1']) - mb['gap1'] >= 0.5 else 'the close is %s above so far' % p1(mb['gap1'])) if op and mb.get('since_out') is not None else '. ')
+             + ('Every bounce has fallen back sooner or later, anywhere from days to months, so the timing is unreliable; ' if BB and nbb == len(BB) else '') + 'falling back did not mean a weaker year: %s.' % ye)],
             mz, me)
     ddv = o.get('dd')   # 2026-11-13 離高點的回撤（oc_extra.dd_viz）：兩個視角，週期的頂底沿用全站同一套
     if ddv:
