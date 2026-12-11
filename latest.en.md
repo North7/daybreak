@@ -93,7 +93,7 @@ Page: https://daybreak.aronlab.dev/en/charts/avgdc/
 
 ### LTH and STH Net Unrealized Profit/Loss (NUPL)
 
-Bullish: Long-term holders' paper profit is thin (NUPL −0.01), in the range seen from late bear markets into bottoms; but this cycle's bottom sat higher than earlier ones, so it need not turn into a loss.
+Bullish: Long-term holders are at a slight paper loss overall (NUPL −0.01), in the range seen from late bear markets into bottoms; this cycle's low so far, −0.12, is shallower than past bear bottoms (−0.34 or lower).
 
 What it shows: What it is: NUPL is paper profit or loss as a share of market cap: for every unsold coin, gains minus losses at today's price, divided by market cap. It is split into long-term holders (coins unmoved for 150+ days) and short-term holders (under 150 days, mostly recent buyers). The fatter long-term holders' paper profit, the nearer a top; the thinner, the nearer a bottom. How to read it: the thick line is long-term holders and the thin orange line short-term holders; orange above 0 means recent buyers are in profit as a group, below 0 at a loss. The shading marks five long-term holder bands, cold to hot: below 0 capitulation, 0–0.25 hope, 0.25–0.5 optimism, 0.5–0.75 belief, above 0.75 overheated; circles mark readings at past tops and bottoms. Caveats: top readings fall every cycle, and this cycle's long-term holders never went underwater at the bottom; the bands are a common convention, not a law. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
