@@ -377,6 +377,16 @@ def mvrvb(L):   # 2026-12-08 MVRV 估值帶（mvrv_bands.py）：依區間的一
                                        'The close is between −1 SD and −0.5 SD; on past days in this range, %d%% were higher a year later, against %d%% for any day.' % (z['m05']['up'], z['any']['up']), '站上 −0.5 SD（%s）' % usd(b['-0.5sd']), 'A close above −0.5 SD (%s)' % usd(b['-0.5sd']))
     if px >= b['+1.0sd']: return V('down', '高估區', 'Overvalued range', '收盤在 +1 SD 之上；過去收在這一區的日子，一年後只有 %d%% 比當時高。' % z['p1']['up'], 'The close is above +1 SD; on past days there, only %d%% were higher a year later.' % z['p1']['up'], '回到 +1 SD（%s）以下' % usd(b['+1.0sd']), 'A close below +1 SD (%s)' % usd(b['+1.0sd']))
     return V('neu', '估值在中間', 'Mid-range valuation', '收盤在 −0.5 SD 和 +1 SD 之間，這張只在兩端有方向。', 'The close is between −0.5 SD and +1 SD; this chart only leans at the extremes.', '跌破 −0.5 SD 或站上 +1 SD', 'A close below −0.5 SD or above +1 SD')
+def mrsi(L):   # 2026-12-11 月線 RSI（stage_viz.mrsi_viz）：比歷次熊底都低＝沒有前例 → 中性；在熊底範圍（<45，過去 10/10 一年後漲）→ 偏多；剛頂背離、還在 60 以上 → 偏空
+    m = (L.get('price') or {}).get('mrsi')
+    if not m: return None
+    lw = m['lows']; lo, hi = min(w['rsi'] for w in lw), max(w['rsi'] for w in lw); z = m['z45']; dv = m['divs']
+    if m['record']: return V('neu', '比歷次熊底都弱', 'Weaker than every past bear low', '月線 RSI %.1f，低於 2015、2019、2022 三次熊底（%.1f–%.1f），2012 年以來最低；過去低於 45 的 %d 個月一年後都漲，但現在已經在那個範圍之外，沒有前例可以對照。' % (m['rsi'], lo, hi, z['n']),
+                            'Monthly RSI is %.1f, below all three past bear lows (%.1f–%.1f) and the lowest since 2012; the %d past months under 45 were all higher a year later, but today is outside that range, with no precedent.' % (m['rsi'], lo, hi, z['n']), '月線 RSI 回到 %.1f 以上（歷次熊底的範圍）' % lo, 'Monthly RSI back above %.1f (the range of past bear lows)' % lo)
+    if m['rsi'] < 45 and z['n'] and z['up'] == 100: return V('up', '歷次熊底的範圍', 'The range of past bear lows', '月線 RSI %.1f；過去低於 45 的 %d 個月，一年後都比當時高（中位數 %+d%%）。只有三輪。' % (m['rsi'], z['n'], z['med']), 'Monthly RSI is %.1f; the %d past months under 45 were all higher a year later (median %+d%%). Only three cycles.' % (m['rsi'], z['n'], z['med']), '月線 RSI 跌破 %.1f（比歷次熊底都低）' % lo, 'Monthly RSI below %.1f (under every past bear low)' % lo)
+    mi = lambda s_: int(s_[:4]) * 12 + int(s_[5:7])
+    if dv and mi(m['month']) - mi(dv[-1]['m']) <= 3 and m['rsi'] >= 60: return V('down', '剛出現頂背離', 'A fresh bearish divergence', '月收盤創新高，月線 RSI 卻比上一個高點低：漲勢在變弱。樣本少，只作讀值。', 'A record monthly close with a lower RSI than the last high: the rally is fading. Few cases; a reading only.', '月線 RSI 創新高', 'A new high in monthly RSI')
+    return V('neu', '不在兩端', 'Not at either extreme', '月線 RSI %.1f，不在歷次熊底的範圍，也沒有新的頂背離。' % m['rsi'], 'Monthly RSI is %.1f, neither in the range of past bear lows nor showing a new divergence.' % m['rsi'], '跌到 45 以下，或出現頂背離', 'A drop below 45, or a bearish divergence')
 def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只有三輪、時間表套不上就不指方向
     m = C(L).get('mvrv_halv')
     if not m: return None
