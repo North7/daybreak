@@ -54,6 +54,8 @@ AI_WORDS = re.compile(r'(算法|演算法|公式|算的方式)(不一樣|不同|
                       r"Lots of people|Many people|Some say|A lot of people (are )?(saying|think)|The reality is|Let's be (clear|honest)|To be clear|At the end of the day|bottom line|In other words|Think of it (as|this way)|key takeaway|game.?changers?|not a forecast|"
                       r"Great (point|post|thread|analysis|chart|call)|Well said|Spot on|Nice (breakdown|work|chart|call)|Thanks for sharing|Love this)\b|"
                       r'很多人說|不少人說|大家都說|某種程度|一定程度上|本質上|換句話說|不難發現|毋庸置疑|顯而易見|凸顯了?|彰顯|體現了|只能當個?參考|說得好|好文|感謝分享|謝謝分享|受教了|學到了|兩堆|分堆|幾堆|那堆|這堆|第[一二三]堆|——|—', re.I)   # 2026-11-09 使用者：「分成兩堆，沒人會用堆來形容」→ 分類寫「兩種走法」；「一堆多單」這種量詞不擋
+# 2026-12-11 使用者：「不要用量的什麼這樣的說法，改成看的就行」（「這條線量的是…」→「看的是…」）。只擋 12/11 起的長文，舊文不動
+LIANG = re.compile(r'(?<![成交能流])量的是|衡量的是|在量(?:誰|什麼)')
 # 只提醒、不擋：一天裡出現太多次才是問題
 CONTRAST = re.compile(r'不是[^，。？\n]{1,24}[，,、 ]?(而)?是|不等於|兩回事|\bnot (just |only )?an? [^,.]{1,30}, (but )?|, not an? |isn\'t [^,.]{1,30}[,.] it\'s|rather than', re.I)
 # 2026-11-20 Gemini 三篇改稿學到的（voice.md「去 AI 味第五輪」）：只提醒、不擋
@@ -167,6 +169,7 @@ def check_longposts():
             tag = f'長貼文 {it.get("id")} {lang}'
             if AI_WORDS.search(t): err.append(f'{tag} AI 腔（「{AI_WORDS.search(t).group(0)}」）')
             if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
+            if (it.get('time') or '') >= '2026-12-11' and LIANG.search(t + (it.get('title') or '')): err.append(f'{tag} 「{LIANG.search(t + (it.get("title") or "")).group(0)}」改成「看的是」（2026-12-11 使用者）')
             # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「沒有括號英文」「標題或第一段有括號英文」（英文放哪一段自己決定）
             if not it.get('posted') and FINDING_ID.search(t + (it.get('title') or '')): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t + (it.get("title") or "")).group(0)}」：改成「11/16 第一則發現」或直接寫結論（網站 #235，2026-11-19）')
             if not it.get('posted') and BRAND.search(t + (it.get('title') or '')): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
