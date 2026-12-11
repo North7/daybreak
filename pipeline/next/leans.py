@@ -205,7 +205,7 @@ def regime(L):   # 理由用過去同方向翻轉之後一年的結果（regime.
              '分數跌回 0 以下' if pos else '分數回到 0 以上', 'The score back below 0' if pos else 'The score back above 0')
 def hnupl(L):   # 長期持有者的區間沒有回測，照位置；理由寫歷次頂和底的讀數
     h = O(L)['hnupl']; s = h['stage']; tmin = min(x['value'] for x in h['tops'])
-    if s in ('cap', 'hope'): return V('up', '老手獲利很薄，接近底部區', 'Thin profits, near bottom territory', '長期持有者的帳面獲利，過去只在熊市後段和底部才這麼薄。這張沒有回測之後的漲跌，看的是位置。',
+    if s in ('cap', 'hope'): return V('up', '老手帳面轉賠，接近底部區' if h['lth'] < 0 else '老手獲利很薄，接近底部區', 'Paper loss, near bottom territory' if h['lth'] < 0 else 'Thin profits, near bottom territory', '長期持有者的帳面獲利，過去只在熊市後段和底部才這麼薄。這張沒有回測之後的漲跌，看的是位置。',
                                       'Long-term holders\' paper profit has only been this thin late in bear markets and at bottoms. There is no backtest of what followed; this is about position.', '升到 0.25 以上，離開底部那一端', 'A rise above 0.25, leaving the bottom end')
     if s in ('belief', 'euph'): return V('down', '老手獲利很厚，接近頂部區', 'Fat profits, near top territory', '過去四輪頂部，長期持有者 NUPL 都在 %.2f 以上，現在已在這個範圍。這張沒有回測之後的漲跌，看的是位置。' % tmin,
                                          'At the past four tops long-term holder NUPL was %.2f or higher, and it is in that range now. No backtest of what followed; this is about position.' % tmin, '回到 0.5 以下', 'A drop below 0.5')
