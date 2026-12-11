@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """2026-12-07 參考圖調查的「便宜的視圖」（使用者：「可以加到現有卡上的視圖 也一起做」）。
 都是同一個讀數換個方式看（layout.py 的拆卡規則），沒有自己的看法，加在現有卡上：
+  mvrvb   月線 Z（collect.py G1a2 onchain.mvzm，2026-12-11 加）
   cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）；對照平衡價格（bv_views.bal，2026-12-09 加）；月線綠柱（bv_more cvdd.green，2026-12-11 加）
   agecost 1–3 個月（買家成本換一組幣齡，bv_views.c13）
   floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
@@ -120,6 +121,63 @@ def apply(L, dn, X):
              'Caveats: a common version draws a fixed lower band (such as −0.05) and marks months that close below it. On standard CVDD each cycle\'s bottom month closed nearer the line than the last (46%% above in January 2015, 8%% in December 2022), so a fixed band only fits in hindsight; this version compares with its own past four years instead. '
              'The 48-month window was also chosen after seeing the results: with 36 months it would also have lit in February, June and November 2026, followed by further falls of 27%%–36%%. The 2011 cycle lacks four years of data, and the one-day crash of March 2020 did not light. Only three cycles; a reading only.' % W))
         done.append('cvdd·green')
+
+    # ── mvrvb：月線 Z（2026-12-11 Jeffrey 更正他等的綠柱是 MVRV-Z，Ken 問「月收什麼價格會觸發」→ 使用者：「加」；collect.py G1a2 → onchain.mvzm）──
+    zq, c = o.get('mvzm'), X.get('mvrvb')
+    if zq and c and c.get('modes') and len(zq.get('mons') or []) > 60:
+        ms = zq['mons']; cur = zq['cur']; fs = zq['firsts']; lw = zq['lows']; ZL = zq['line']
+        Z2 = lambda v: ('%.2f' % v).replace('-', '−'); MD = lambda d_: '%d/%d' % (int(d_[5:7]), int(d_[8:10]))
+        dn13 = [m_ for m_ in zq['done'] if m_['m'] >= '2013' and m_['y1'] is not None]
+        rows = [[m_['dn'], m_['z'], m_['px']] for m_ in ms]
+        spans = [dict(a=m_['a'], b=m_['dn'] + 1, col='up', op=.12 if m_['open'] else .3, **(dict(zh='進行中', en='In progress') if m_['open'] else {})) for m_ in ms if m_['g']]
+        marks = [dict(d=m_['dn'], v=m_['z'], col='up', up=0, zh='%s 第一根' % YM(m_['m']), en='%s first' % m_['m']) for m_ in fs]
+        fz = '、'.join(YM(m_['m']) for m_ in fs); fe = ', '.join(m_['m'] for m_ in fs)
+        wz = '、'.join('%d%%' % abs(m_['worst']) for m_ in fs if m_['worst'] is not None); yz = '、'.join(S1(m_['y1']).replace('.0', '') for m_ in fs if m_['y1'] is not None)
+        lz = '、'.join('%s %s' % (YM(w['m']), Z2(w['z'])) for w in lw); le = ', '.join('%s %s' % (w['m'], Z2(w['z'])) for w in lw)
+        cutz = '月底收在 %s 以下才算（Z 0 就是已實現價格 %s，Z 每 0.1 約 %s）' % (U(zq['cut']), U(zq['cut0']), U(zq['per01']))
+        cute = 'it counts only if the month closes below %s (Z 0 is the realized price, %s; each 0.1 of Z is about %s)' % (U(zq['cut']), U(zq['cut0']), U(zq['per01']))
+        mo = int(cur['m'][5:])
+        if cur['open'] and cur['g'] and cur.get('first'):
+            hz_ = '%d 月還沒收，照 %s 的 Z %s，會亮這一輪第一根綠柱；%s。前 %d 輪第一根（%s）之後一年內最多再跌 %s，一年後都比當時高。' % (mo, MD(cur['d']), Z2(cur['z']), cutz, len(fs), fz, wz)
+            he_ = '%s is not closed yet; at the %s Z of %s it would light this cycle\'s first green bar, but %s. After the first bar of each of the past %d cycles (%s), price fell at most another %s within a year and was higher a year later every time.' % (cur['m'], cur['d'][5:].replace('-', '/'), Z2(cur['z']), cute, len(fs), fe, wz.replace('、', ', '))
+        elif cur['open'] and cur['g']:
+            hz_, he_ = '%d 月還沒收，照 %s 的 Z %s 會再亮一根綠柱；%s。' % (mo, MD(cur['d']), Z2(cur['z']), cutz), '%s is not closed yet; at the %s Z of %s it would light another green bar, but %s.' % (cur['m'], cur['d'][5:].replace('-', '/'), Z2(cur['z']), cute)
+        elif cur['open']:
+            hz_ = '%d 月還沒收，%s 的 Z 是 %s，還在 %s 上面；月底收在 %s 以下才會亮綠柱（照今天的已實現價格和標準差）。' % (mo, MD(cur['d']), Z2(cur['z']), Z2(ZL), U(zq['cut']))
+            he_ = '%s is not closed yet; Z on %s is %s, still above %s. A month-end close below %s would light a green bar (on today\'s realized price and spread).' % (cur['m'], cur['d'][5:].replace('-', '/'), Z2(cur['z']), Z2(ZL), U(zq['cut']))
+        elif cur['g']:
+            hz_, he_ = '%s 月底 Z %s，亮了綠柱（低於 %s）。' % (YM(cur['m']), Z2(cur['z']), Z2(ZL)), 'The %s month-end Z was %s, a green bar (below %s).' % (cur['m'], Z2(cur['z']), Z2(ZL))
+        else:
+            hz_, he_ = '上個月底 Z %s，低於 %s 才會亮綠柱。' % (Z2(cur['z']), Z2(ZL)), 'Last month-end Z was %s; a green bar needs a close below %s.' % (Z2(cur['z']), Z2(ZL))
+        items = [('這個月' if cur['open'] else '上個月', 'This month' if cur['open'] else 'Last month',
+                  (('進行中：會亮' if cur['g'] else '進行中：沒亮') if cur['open'] else ('亮了' if cur['g'] else '沒亮')), (('In progress: lit' if cur['g'] else 'In progress: not lit') if cur['open'] else ('Lit' if cur['g'] else 'Not lit')), 'neu',
+                  '%sZ %s（收盤 %s）。照今天的已實現價格和標準差，月底收在 %s 以下 Z 會低於 %s，收在 %s 以下 Z 低於 0（價格跌破已實現價格）；Z 每 0.1 約 %s。月中先碰到線不算，要看月底。' % (
+                      '%s 還沒收，照 %s ' % (YM(cur['m']), MD(cur['d'])) if cur['open'] else '%s 月底 ' % YM(cur['m']), Z2(cur['z']), U(cur['px']), U(zq['cut']), Z2(ZL), U(zq['cut0']), U(zq['per01'])),
+                  '%sZ is %s (close %s). On today\'s realized price and spread, a month-end close below %s puts Z under %s, and below %s puts it under 0 (price below realized price); each 0.1 of Z is about %s. Touching the line mid-month does not count; only the month-end does.' % (
+                      '%s is not closed; on %s ' % (cur['m'], cur['d'][5:].replace('-', '/')) if cur['open'] else 'At the end of %s ' % cur['m'], Z2(cur['z']), U(cur['px']), U(zq['cut']), Z2(ZL), U(zq['cut0']), U(zq['per01'])))]
+        if fs:
+            items.append(('每一輪第一根', 'First bar of each cycle', '%d 輪' % len(fs), '%d cycles' % len(fs), 'neu',
+                          '%s 各是那一輪第一根綠柱，月底之後一年內最多再跌 %s（收盤價），一年後 %s。2013 年以來亮過的 %d 個月，一年後 %d 個比當時高（%s 到 %s）。' % (
+                              fz, wz, yz, len(dn13), sum(1 for m_ in dn13 if m_['y1'] > 0), S1(min(m_['y1'] for m_ in dn13)).replace('.0', ''), S1(max(m_['y1'] for m_ in dn13)).replace('.0', '')),
+                          '%s each lit the first green bar of their cycle; after the month-end close price fell at most another %s (closes) within a year and was %s a year later. Of the %d months lit since 2013, %d were higher a year on (%s to %s).' % (
+                              fe, wz.replace('、', ', '), yz.replace('、', ', '), len(dn13), sum(1 for m_ in dn13 if m_['y1'] > 0), S1(min(m_['y1'] for m_ in dn13)).replace('.0', ''), S1(max(m_['y1'] for m_ in dn13)).replace('.0', ''))))
+        items.append(('各輪月底最低', 'Lowest month-end each cycle', Z2(lw[-1]['z']), Z2(lw[-1]['z']), 'neu',
+                      '%s：一輪比一輪淺。−0.05 這條線是看著過去的底畫的，這一輪如果又比上一輪淺，月底可能一直到不了線下。' % lz,
+                      '%s: shallower every cycle. The −0.05 line was drawn by looking at past bottoms; if this cycle is shallower again, month-ends may never get below it.' % le))
+        c['modes'].append(dict(mz='月線 Z', me='Monthly Z', hz='每個月底的 MVRV Z', he='MVRV Z at each month-end', one=0, f='n2', log=0, rng=0, p=2, npc=1, hero=0, rows=rows, dom=[-0.6, 2],   # 只看底部：頂部（最高 9.5）截掉，−0.05 和 0 兩條線才分得開
+          src='CoinMetrics', srce='CoinMetrics',
+          ser=[ser(1, zh='月底 MVRV Z', en='Month-end MVRV Z', col='c5', w=1.8)],
+          refs=[dict(v=0, col='k2'), dict(v=ZL, col='up', zh='%s 綠柱線' % Z2(ZL), en='%s green-bar line' % Z2(ZL))],   # 兩條線只差 0.05，0 不標字免得疊在一起（圖例說明）
+          spans=spans, marks=marks,
+          leg=[['up', '綠柱：月底 Z 低於 %s' % Z2(ZL), 'Green bar: month-end Z below %s' % Z2(ZL), 'box'], ['k2', '0：價格等於已實現價格', '0: price at realized price', 'dash']],
+          say=own(items, hz_, he_),
+          dz='這是什麼：MVRV Z＝（市值 − 已實現市值）÷ 市值的標準差（用到當天為止的全部歷史），意思是「價格離全體平均成本有多遠，換算成和平常相比的倍數」。0 就是價格剛好等於已實現價格，負的代表整體在賠。這裡每個月只取最後一天（實線，上面一格是價格），月底 Z 低於 %s 的月份標綠柱。縱軸只畫到 2，牛市頂部截掉了，這個檢視看的是底部。'
+             '怎麼看：綠柱要等那個月收完才算數，月中先碰到線不算。這個月還沒收時先用最新一天，綠柱畫淡、標「進行中」。'
+             '要保留的地方：%s 這條線取自外面常見的 TradingView 圖，是看著過去的底畫的。各輪月底最低一輪比一輪淺（%s），所以固定線越來越難碰到。各家的 Z 算法不同（已實現市值、標準差的取法），同一天差 0.1 很常見，這裡是 CoinMetrics 的數字自己算。2020/03 單日崩跌，月底沒有亮。只作讀值。' % (Z2(ZL), Z2(ZL), lz),
+          de='What it is: MVRV Z = (market cap − realized cap) ÷ the standard deviation of market cap (over all history up to that day): how far price sits from the average cost of all holders, scaled against its usual swings. 0 means price equals the realized price; below 0 holders are at a loss overall. Only the last day of each month is used (solid line, with price in the panel above), and months closing below %s get a green bar. The axis stops at 2, cutting off bull-market tops: this view is about bottoms. '
+             'Reading it: a green bar counts only once the month closes; touching the line mid-month does not count. While the month is open the latest day is used, and the bar is drawn faint and marked "in progress". '
+             'Caveats: the %s line comes from a widely shared TradingView chart and was drawn by looking at past bottoms. Each cycle\'s lowest month-end is shallower than the last (%s), so a fixed line gets harder to reach. Sources compute Z differently (realized cap and the spread), so a gap of 0.1 on the same day is common; these are our own numbers from CoinMetrics. The one-day crash of March 2020 did not light at month-end. A reading only.' % (Z2(ZL), Z2(ZL), le)))
+        done.append('mvrvb·mz')
 
     # ── agecost：1–3 個月 ──
     cc, c = bv.get('c13'), X.get('agecost')
