@@ -781,6 +781,54 @@ def build(L, N, E, dn, X):
       de='What it is: every Bitcoin close on record, with each cycle\'s top, bottom and halving marked. A halving cuts the new bitcoin paid to miners in half, about every four years. Past tops came roughly 12–18 months after a halving and bottoms about a year after the top; that is the familiar "four-year cycle". '
          'How to read it: the price axis is logarithmic, so equal heights are equal percentage moves (10k to 20k looks as tall as 50k to 100k). Circles mark each cycle\'s top and bottom (colours in the legend); grey dashed verticals are the halvings. '
          'Caveats: only three or four cycles, so the timing need not repeat; this cycle has fallen less from its top than before, so the rhythm may already be different.')
+    mr = p.get('mrsi')   # 2026-12-11 月線 RSI（stage_viz.mrsi_viz）：Jeffrey 回我們「月線 RSI 連續頂背離後要重置到 30」，核對後使用者：「加」
+    if mr and len(mr.get('rows') or []) > 100:
+        from say_data import own
+        YMr = lambda s_: s_[:7].replace('-', '/'); Ur = lambda v: '$' + format(int(round(v)), ','); Kr = lambda v: '$%.1fK' % (v / 1000) if v < 1e5 else '$%dK' % round(v / 1000); Pr = lambda v: ('%+d%%' % v).replace('-', '−')
+        lw, dv, z45, za = mr['lows'], mr['divs'], mr['z45'], mr['any']; lr = '%.1f–%.1f' % (min(w['rsi'] for w in lw), max(w['rsi'] for w in lw)) if lw else ''
+        mi_ = lambda s_: int(s_[:4]) * 12 + int(s_[5:7]); nxtd = lambda k_: k_ + 1 < len(dv) and mi_(dv[k_ + 1]['m']) - mi_(dv[k_]['m']) <= 12
+        dgrp = lambda x: [q_ for q_ in dv if 0 <= mi_(x['m']) - mi_(q_['m']) <= 12 * len(dv) and all(mi_(dv[t_ + 1]['m']) - mi_(dv[t_]['m']) <= 12 for t_ in range(dv.index(q_), dv.index(x)))]
+        mlab = ('%s（還沒收，照 %d/%d）' % (YMr(mr['month']), int(mr['date'][5:7]), int(mr['date'][8:10]))) if mr['open'] else YMr(mr['month'])
+        mlae = ('%s (not closed; as of %s)' % (mr['month'], mr['date'][5:].replace('-', '/'))) if mr['open'] else mr['month']
+        X['mrsi'] = dict(k='mrsi', zh='月線 RSI：這一輪跌到多弱', en='Monthly RSI: how weak this cycle has got', hz='RSI（14 個月，月收盤）', he='RSI (14 months, monthly closes)', f='n1', rng=0, p=1, rows=mr['rows'],
+          src='Kraken · CoinMetrics', srce='Kraken · CoinMetrics',
+          ser=[ser(2, zh='月線 RSI', en='Monthly RSI', col='c5', w=1.8)],
+          refs=[dict(v=70, col='k2', zh='70', en='70'), dict(v=mr['min_prior'], col='c4', zh='歷次熊底最低 %.1f' % mr['min_prior'], en='Lowest past bear low %.1f' % mr['min_prior']), dict(v=30, col='dn', zh='30', en='30')],
+          marks=[dict(d=w['dn'], v=w['rsi'], col='c4', up=0, zh='%s %.1f' % (YMr(w['m']), w['rsi']), en='%s %.1f' % (w['m'], w['rsi'])) for w in lw]
+                + [dict(d=x['dn'], v=x['rsi'], col='dn', up=1, **(dict(zh='頂背離 %s' % '、'.join([YMr(q_['m']) for q_ in dv[:k_] if q_ in dgrp(x)] + [YMr(x['m'])]), en='Divergence %s' % ', '.join([q_['m'] for q_ in dv[:k_] if q_ in dgrp(x)] + [x['m']])) if not nxtd(k_) else {})) for k_, x in enumerate(dv)]   # 連續的頂背離只在最後一個標字，免得標籤疊在一起
+                + [dict(d=mr['rows'][-1][0], v=mr['rsi'], col='ac', up=0, zh='%s %.1f' % ('現在' if mr['open'] else YMr(mr['month']), mr['rsi']), en='%s %.1f' % ('Now' if mr['open'] else mr['month'], mr['rsi']))],
+          leg=[['c4', '歷次熊底月線 RSI 最低的那個月', 'Lowest monthly RSI in each past bear', 'ring'], ['dn', '頂背離：月收盤創新高，RSI 比上一個高點低', 'Bearish divergence: a record monthly close with lower RSI than the last high', 'ring']],
+          dz='這是什麼：RSI（相對強弱指標）比較一段時間裡上漲和下跌的幅度，0 到 100，越低代表最近跌得越多、越弱。這張用每個月最後一天的收盤，算 14 個月的 RSI（Wilder 算法）；這個月還沒收時先用最新一天，月底前還會變。'
+             '怎麼看：上格是月收盤價格（對數），下格是月線 RSI。圓圈是 2015、2019、2022 三次熊底 RSI 最低的那個月（%s），紅圈是頂背離：月收盤創歷史新高，RSI 卻比上一個高點低，代表漲勢在變弱。青色虛線是歷次熊底的最低值，紅線是 30。'
+             '要保留的地方：價格橫著不動，RSI 也會停住，要繼續跌才會往下，所以「到 30」不只看價格，也看時間。2011 年 RSI 才剛算得出來，不列入熊底比較；只有三輪，只作讀值。' % lr,
+          de='What it is: RSI (Relative Strength Index) compares the size of gains and losses over a window, from 0 to 100; lower means a weaker, more one-sided fall. This chart uses month-end closes and a 14-month RSI (Wilder\'s method); while the month is open the latest close is used, so it can still change. '
+             'How to read it: the upper panel is the monthly close (log scale), the lower one the monthly RSI. Circles mark the month of lowest RSI in the 2015, 2019 and 2022 bear lows (%s); red circles mark bearish divergences, where a record monthly close came with a lower RSI than the previous high, a sign of a fading rally. The teal dashed line is the lowest past bear-low reading; the red line is 30. '
+             'Caveats: if price moves sideways the RSI stalls; it only falls with further declines, so reaching 30 is about time as well as price. The 2011 reading had barely warmed up and is left out of the bear-low comparison. Only three cycles; a reading only.' % lr.replace('–', ' to '))
+        st = mr.get('steps') or []
+        sz_ = '、'.join('每月跌 %d%% 要 %d 個月（約 %s）' % (-x['st'], x['months'], Kr(x['px'])) for x in st); se_ = '; '.join('%d%% a month takes %d months (about %s)' % (-x['st'], x['months'], Kr(x['px'])) for x in st)
+        items = [('和歷次熊底比', 'Against past bear lows', '%.1f' % mr['rsi'], '%.1f' % mr['rsi'], 'neu',
+                  '%s的月線 RSI %.1f（上個月 %.1f）。2015、2019、2022 三次熊底最低是 %s（%s），%s。' % (mlab, mr['rsi'], mr['prev'], lr, '、'.join('%s %.1f' % (YMr(w['m']), w['rsi']) for w in lw),
+                      '現在已經比每一次熊底都低，是 2012 年以來最低' if mr['record'] else '現在還在 %.1f（%s）之上' % (mr['min_prior'], YMr(mr['min_prior_m']))),
+                  'Monthly RSI for %s is %.1f (last month %.1f). The 2015, 2019 and 2022 bear lows bottomed at %s (%s); %s.' % (mlae, mr['rsi'], mr['prev'], lr.replace('–', ' to '), ', '.join('%s %.1f' % (w['m'], w['rsi']) for w in lw),
+                      'today is below every one of them, the lowest since 2012' if mr['record'] else 'today is still above %.1f (%s)' % (mr['min_prior'], mr['min_prior_m'])))]
+        if dv:
+            items.append(('頂背離', 'Bearish divergences', '%d 次' % len(dv), '%d' % len(dv), 'neu',
+                          '；'.join('%s 收 %s 創新高，RSI %.1f，比 %s 的 %.1f 低%s' % (YMr(x['m']), Kr(x['px']), x['rsi'], YMr(x['pm']), x['prsi'], ('，一年後 %s' % Pr(x['y1'])) if x['y1'] is not None else ('，之後最低收盤到目前 %s' % Pr(x['low'])) if x['low'] is not None else '') for x in dv)
+                          + '。這一輪是第一次連續兩次頂背離；2021 年只有一次，2013、2017 年沒有。',
+                          '; '.join('%s closed at a record %s with RSI %.1f, below %.1f in %s%s' % (x['m'], Kr(x['px']), x['rsi'], x['prsi'], x['pm'], (', %s a year later' % Pr(x['y1'])) if x['y1'] is not None else (', lowest close since %s' % Pr(x['low'])) if x['low'] is not None else '') for x in dv)
+                          + '. This cycle is the first with two divergences in a row; 2021 had one, 2013 and 2017 none.'))
+        items.append(('到 30 要多久', 'How far to 30', Kr(mr['px30']), Kr(mr['px30']), 'neu',
+                      '過去熊底沒有一次到 30。這個月要直接到 30，月底得收在約 %s；分幾個月慢慢跌：%s。價格橫盤時 RSI 不會往下。' % (Ur(mr['px30']), sz_),
+                      'No past bear low reached 30. To get there this month, the month would need to close near %s; spread over time: %s. Sideways prices leave the RSI where it is.' % (Ur(mr['px30']), se_)))
+        if mr['record']:
+            hz2 = '月線 RSI %.1f，比 2015、2019、2022 三次熊底（%s）都低，2012 年以來最低。這一輪也是第一次連續兩次頂背離；過去熊底沒有一次到 30，再往下沒有前例可以對照。' % (mr['rsi'], lr)
+            he2 = 'Monthly RSI is %.1f, below all three past bear lows (%s) and the lowest since 2012. This cycle also had the first back-to-back bearish divergences; no past bear low reached 30, so there is no precedent below here.' % (mr['rsi'], lr.replace('–', ' to '))
+        elif mr['rsi'] < 45:
+            hz2 = '月線 RSI %.1f，在歷次熊底的範圍（%s）。過去低於 45 的 %d 個月，一年後都比當時高。' % (mr['rsi'], lr, z45['n']) if z45['up'] == 100 else '月線 RSI %.1f，在歷次熊底的範圍（%s）。' % (mr['rsi'], lr)
+            he2 = 'Monthly RSI is %.1f, within the range of past bear lows (%s).' % (mr['rsi'], lr.replace('–', ' to '))
+        else:
+            hz2, he2 = '月線 RSI %.1f，還沒到歷次熊底的範圍（%s）。' % (mr['rsi'], lr), 'Monthly RSI is %.1f, not yet in the range of past bear lows (%s).' % (mr['rsi'], lr.replace('–', ' to '))
+        X['mrsi']['say'] = own(items, hz2, he2)
     mo = p['monthly']
     X['mon'] = dict(k='mon', zh='月度報酬', en='Monthly returns', hz='今年到現在', he='Year to date', hs=dict(v=mo['ytd'], f='pct1'), grid=dict(rows=mo['rows'], stats=mo['stats'], ystat=mo.get('ystat'), month=mo.get('month')),
       dz='這是什麼：每個月月底和上個月月底比漲跌了多少，%d 年起每一年排成一列，用來看某些月份是不是特別容易漲或跌（季節性）。'
@@ -794,7 +842,7 @@ def build(L, N, E, dn, X):
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
-         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'dd', 'capeff', 'path', 'long', 'mon'])]
+         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'mrsi', 'dd', 'capeff', 'path', 'long', 'mon'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
     hvs = [dn(h) for h in cy['halvings']] + [dn(cy['next_halving_est'])]
     dial = dict(stage=k, heat=dw['heat'], weeks=dw['stage_weeks'], stages=[[s[0], s[1], s[2], s[3], s[4]] for s in SG], comp=comp, y1=(s1.get('y1') or {}), nweeks=s1.get('weeks'), th=th, hv=hvs,

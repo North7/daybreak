@@ -1141,6 +1141,63 @@ def cycle_cmp_viz(px, tops, last):
                 note='各輪週期頂部（model.json cycle_tops）之後每天收盤 ÷ 頂部收盤；at＝今天這個天數時的位置；low＝頂部後最低；back_day＝最低之後第一次收回頂部價的天數；只作讀值')
 
 
+# 2026-12-11 月線 RSI（Jeffrey @jeffreyac 回我們「月線 RSI 連續頂背離之後要重置到 30 附近」，核對後使用者：「加」）
+#   月收盤（統一收盤 PXC，2010-07 起）算 14 個月 Wilder RSI；這個月還沒收時用最新一天（open）。
+#   頂背離＝月收盤創歷史新高的波段高點（也比之後 2 個月高），RSI 卻比上一個這樣的高點低，兩個都在 60 以上、相隔 24 個月內；2011 年 RSI 才剛算出來（暖身不夠），熊底從 2015 起
+MRSI_LOWS = [('2014-06', '2015-12'), ('2018-06', '2019-06'), ('2022-01', '2023-03')]
+
+
+def mrsi_viz(px, last, n=14):
+    import datetime as dt
+    D = sorted(d for d in px if d <= last and px[d])
+    if not D: return None
+    me = {}
+    for d in D: me[d[:7]] = (d, px[d])
+    K = sorted(me); C = [me[k][1] for k in K]; R = [None] * len(C); g = l = 0.0; GL = [None] * len(C)
+    for i in range(1, len(C)):
+        ch = C[i] - C[i - 1]; up, dn_ = max(ch, 0), max(-ch, 0)
+        if i <= n: g += up / n; l += dn_ / n
+        else: g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn_) / n
+        if i >= n: R[i] = 100.0 if l == 0 else 100 - 100 / (1 + g / l); GL[i] = (g, l)
+    d_last = dt.date.fromisoformat(me[K[-1]][0]); op = (d_last + dt.timedelta(days=1)).month == d_last.month
+    fw = lambda i, h: round((C[i + h] / C[i] - 1) * 100) if i + h < len(C) - (1 if op else 0) else None
+    ix = {k: i for i, k in enumerate(K)}
+    lows = []
+    for a, b in MRSI_LOWS:
+        js = [i for i in range(len(K)) if a <= K[i] <= b and R[i] is not None]
+        if js: j = min(js, key=lambda i: R[i]); lows.append(dict(m=K[j], d=me[K[j]][0], dn=dn(me[K[j]][0]), px=round(C[j]), rsi=round(R[j], 1)))
+    sw = [i for i in range(2, len(C)) if R[i] is not None and C[i] > max(C[:i]) and (i + 2 >= len(C) or C[i] > max(C[i + 1:i + 3]))]   # 創歷史新高的波段高點
+    divs = []
+    for k_, i in enumerate(sw):
+        pr = [j for j in sw[:k_] if i - j <= 24 and C[j] < C[i]]
+        if not pr: continue
+        j = pr[-1]
+        if R[i] < R[j] and R[j] >= 60 and R[i] >= 60: divs.append(dict(m=K[i], d=me[K[i]][0], dn=dn(me[K[i]][0]), px=round(C[i]), rsi=round(R[i], 1), pm=K[j], ppx=round(C[j]), prsi=round(R[j], 1), y1=fw(i, 12), low=round((min(C[i + 1:]) / C[i] - 1) * 100) if i + 1 < len(C) else None))
+    i0 = len(C) - 1; done = range(n, i0 if op else i0 + 1)
+    def bt(sel):
+        v = [fw(i, 12) for i in done if R[i] is not None and sel(R[i]) and fw(i, 12) is not None]
+        return dict(n=len(v), up=round(sum(x > 0 for x in v) * 100 / len(v)) if v else None, med=sorted(v)[len(v) // 2] if v else None)
+    prior = [R[i] for i in range(n, i0) if R[i] is not None]
+    g0, l0 = GL[i0 - 1]
+    def at(c):   # 這個月月底收在 c 時的 RSI
+        ch = c - C[i0 - 1]; G = (g0 * (n - 1) + max(ch, 0)) / n; L_ = (l0 * (n - 1) + max(-ch, 0)) / n; return 100 - 100 / (1 + G / L_)
+    lo_, hi_ = 1.0, C[i0 - 1]
+    for _ in range(60):
+        mid = (lo_ + hi_) / 2
+        if at(mid) > 30: hi_ = mid
+        else: lo_ = mid
+    def steps(st):   # 從現在起每個月都跌 st%，幾個月後 RSI 到 30
+        gg, ll, p_ = GL[i0][0], GL[i0][1], C[i0]
+        for k_ in range(1, 61):
+            c = p_ * (1 + st / 100); ch = c - p_; gg = (gg * (n - 1) + max(ch, 0)) / n; ll = (ll * (n - 1) + max(-ch, 0)) / n; p_ = c
+            if 100 - 100 / (1 + gg / ll) <= 30: return dict(st=st, months=k_, px=round(p_))
+        return None
+    rows = [[dn(me[K[i]][0]), round(C[i]), round(R[i], 1)] for i in range(len(K)) if R[i] is not None]
+    return dict(date=me[K[-1]][0], month=K[-1], open=op, px=round(C[i0]), rsi=round(R[i0], 1), prev=round(R[i0 - 1], 1), min_prior=round(min(prior), 1), min_prior_m=K[n + prior.index(min(prior))],
+                record=R[i0] < min(prior), lows=lows, divs=divs, z45=bt(lambda r: r < 45), any=bt(lambda r: True), px30=round(hi_), steps=[x for x in (steps(-5), steps(-10), steps(-15)) if x],
+                rows=rows, n=n, note='月收盤 14 個月 Wilder RSI（統一收盤 PXC）；這個月還沒收時用最新一天；頂背離＝創歷史新高的月收盤波段高點、RSI 比上一個低（兩個都 ≥60、相隔 24 個月內）；只作讀值')
+
+
 # 2026-11-08 指標擴充：月度報酬熱力表。每格＝上個月最後一天收盤 → 這個月最後一天收盤（本月＝到最新收盤為止，月底前還會變）。
 #   2013 年起（更早的市場太小）；各月中位數、上漲次數不含本月。價格用統一收盤 PXC（Kraken 優先、更早 CoinMetrics）。只作讀值
 MON_FROM = 2013
