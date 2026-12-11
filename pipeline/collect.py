@@ -581,6 +581,32 @@ try:
                                chg7_pct=_dchg(ser, d_, 7, v_), chg30_pct=_dchg(ser, d_, 30, v_),
                                ma7=round(ma7, 4), ma7_pct_own=round(sum(x < ma7 for x in m7s) / len(m7s) * 100, 1), source='CoinMetrics')
 except Exception as e: errors.append(f'top3 coinmetrics {e}')
+# G1a2. 2026-12-11 MVRV Z 月線（Jeffrey @jeffreyac 更正他等的綠柱是 MVRV-Z、Ken 問「月收什麼價格會觸發」→ 使用者：「加」）：
+#   每個月最後一天的 Z（同上，CoinMetrics 自算），低於固定線 −0.05（他的 TradingView 圖）標綠柱；這個月還沒收時用最新一天，標 open。
+#   各輪月底最低一輪比一輪淺（2011 −0.48、2015 −0.39、2019 −0.35、2022 −0.23），固定線是事後畫的，卡上照寫。
+#   cut＝照最新一天的已實現市值和標準差，月底收在多少以下 Z 會低於線（Z＝(市值−已實現市值)÷標準差 → 價格＝(已實現市值＋Z×標準差)÷供給）
+try:
+    ZL = -0.05; _zs = SER['mvrv-zscore']; _mvd = {x[0]: x for x in mv}; _ep2 = dt.date(1970, 1, 1)
+    _zd = sorted(d_ for d_ in _zs if d_ in _mvd and _mvd[d_][1]); _me = {}
+    for d_ in _zd: _me[d_[:7]] = d_
+    _pd = {d_: _mvd[d_][1] for d_ in _zd}; _pk = sorted(_pd); _pi = {d_: j for j, d_ in enumerate(_pk)}
+    _mi = lambda m: int(m[:4]) * 12 + int(m[5:7]); _zm = []
+    for m in sorted(_me):
+        d_ = _me[m]; j = _pi[d_]; dd_ = dt.date.fromisoformat(d_); z_ = _zs[d_]; px_ = PXC.get(d_) or _pd[d_]
+        w_ = [_pd[x] for x in _pk[j + 1:j + 366]]
+        y1_ = next((_pd[_pk[q]] for q in range(j + 1, len(_pk)) if (dt.date.fromisoformat(_pk[q]) - dd_).days >= 365), None)
+        _zm.append(dict(m=m, d=d_, dn=(dd_ - _ep2).days, a=(dt.date.fromisoformat(m + '-01') - _ep2).days, z=round(z_, 4), px=round(px_), g=z_ < ZL,
+                        open=d_ == _zd[-1] and (dd_ + dt.timedelta(days=1)).month == dd_.month,
+                        worst=round((min(w_) / _pd[d_] - 1) * 100) if len(w_) >= 360 else None, y1=round((y1_ / _pd[d_] - 1) * 100) if y1_ else None))
+    _gm = [x for x in _zm if x['g']]
+    for x in _gm: x['first'] = not any(q['g'] and not q['open'] and q['m'] < x['m'] and _mi(x['m']) - _mi(q['m']) <= 12 for q in _gm)   # 前 12 個月沒亮過＝這一輪第一根
+    _cyc = [('2011', '2010-07', '2013-06'), ('2015', '2013-12', '2016-12'), ('2019', '2017-12', '2020-12'), ('2022', '2021-11', '2024-03')]   # 各輪熊市的範圍：月底 Z 最低
+    _lows = [dict(c=c_, **min(({'m': x['m'], 'z': x['z'], 'dn': x['dn']} for x in _zm if a_ <= x['m'] <= b_), key=lambda q: q['z'])) for c_, a_, b_ in _cyc]
+    _dl = _zd[-1]; _x = _mvd[_dl]; _rc = _x[3] / _x[2]; _sd = (_x[3] - _rc) / _zs[_dl]; _sp = _x[3] / _x[1]
+    R['mvzm'] = dict(date=_dl, line=ZL, mons=_zm, cur=_zm[-1], firsts=[x for x in _gm if x['first'] and not x['open'] and x['m'] >= '2013'], done=[x for x in _gm if not x['open']], lows=_lows,
+                     cut=round((_rc + ZL * _sd) / _sp), cut0=round(_rc / _sp), per01=round(0.1 * _sd / _sp),
+                     note='CoinMetrics 自算 MVRV Z（標準差用到當天為止的全歷史）；固定線 −0.05 取自外面常見的 TradingView 圖，是事後畫的；各家 Z 算法不同，差 0.1 很常見；只作讀值')
+except Exception as e: errors.append(f'mvzm {e}')
 # G1e. 2026-10-18 使用者要求：每日淨已實現損益（Glassnode 的 Net Realized Profit/Loss 24h，只作讀值）。不另打 API：
 #   已實現市值（市值 ÷ MVRV）當日變化 − 當日新發行美元＝當天移動的幣「賣價 − 上次移動價」的淨和。只有淨值，沒有獲利／認賠各自的總額。
 #   2026-10-18 對照 Glassnode 圖：8/1 −0.98B、8/21 +1.89B、9/22 +2.11B、10/14 −0.20B，方向與大小相符。
