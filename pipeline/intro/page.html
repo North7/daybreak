@@ -39,10 +39,7 @@ if (window.DAYBREAK_LANG === 'hans') { if (window.DaybreakHans) window.DaybreakH
 <meta name="twitter:image" content="https://daybreak.aronlab.dev/assets/og-en.png?v=20261112">
 <meta name="theme-color" content="#050506">
 <link rel="canonical" href="https://daybreak.aronlab.dev/">
-<link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/?lang=zh">
-<link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/?lang=hans">
-<link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://daybreak.aronlab.dev/">
+<!-- 2026-12-11 拿掉 hreflang：?lang=zh／en／hans 拿到的是同一份 HTML、canonical 又指回沒有參數的網址，Google 看到這種互相矛盾的標註會整組不採用。這頁的文字版本來就中英同頁，當成一頁就好 -->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

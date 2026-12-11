@@ -260,9 +260,9 @@ assert page.count('<!--STATIC-->') == 1 and page.count('<!--LDJSON-->') == 1
 CS_ALT = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="https://daybreak.aronlab.dev/case-study/%s"/>' % x for x in (('zh-Hant', ''), ('en', 'en/'), ('x-default', 'en/')))
 open(os.path.join(REPO, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + ''.join('<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (u, lm, x) for u, lm, x in (
-        ('https://daybreak.aronlab.dev/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://daybreak.aronlab.dev/"/>'),
-        ('https://daybreak.aronlab.dev/app/', L['meta']['bar_date'], '<changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://daybreak.aronlab.dev/app/?lang=zh"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://daybreak.aronlab.dev/app/?lang=hans"/><xhtml:link rel="alternate" hreflang="en" href="https://daybreak.aronlab.dev/app/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://daybreak.aronlab.dev/app/"/>'),
-        # 2026-11-30 GEO 清單：x-default 和 HTML <head> 一致；案例頁中英互標（x-default＝英文版）
+        ('https://daybreak.aronlab.dev/', L['meta']['bar_date'], '<changefreq>daily</changefreq>'),
+        ('https://daybreak.aronlab.dev/app/', L['meta']['bar_date'], '<changefreq>daily</changefreq>'),
+        # 2026-12-11 首頁和數據頁不標 hreflang（?lang= 是同一份 HTML，見 page.html）；案例頁中英互標（x-default＝英文版）
         ('https://daybreak.aronlab.dev/case-study/', '2026-11-30', CS_ALT), ('https://daybreak.aronlab.dev/case-study/en/', '2026-11-30', CS_ALT)))
     + '</urlset>\n')
 os.makedirs(os.path.join(REPO, 'app'), exist_ok=True)
