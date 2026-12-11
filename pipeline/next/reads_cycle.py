@@ -106,20 +106,39 @@ def regime(L):
            '2013 年以來翻%s %d 次，%d 次一年後價格比當時%s；看錯的是 %s。' % ('多' if on else '空', len(fl), len(good), '高' if on else '低', '、'.join('%s（之後一年 %s）' % (ym(f['date']), pc(f['r52'], 0)) for f in bad) or '沒有'),
            '%d %s turns since 2013; %d were followed by a %s price a year later. The misses: %s.' % (len(fl), 'long' if on else 'short', len(good), 'higher' if on else 'lower', ', '.join('%s (%s over the next year)' % (yme(f['date']), pc(f['r52'], 0)) for f in bad) or 'none'))]
 
+def lneg_it(h):   # 2026-12-11 長期持有者 NUPL 第一次跌破 0 之後（Murphy 回測，使用者：「加」）：這一輪跌破後一年內，取代「最近買的人轉賺之後」
+    x = h.get('lneg'); cur = x and x['eps'][-1]
+    if not cur or not cur['open']: return None
+    ps = [e for e in x['eps'] if not e['open']]
+    if len(ps) < 2: return None
+    p0 = lambda v: ('%d%%' % round(abs(v)))
+    pz = '、'.join('%s 再跌 %s（%d 天%s）' % (ym(e['date']), p0(e['worst']), e['to_low'], '到最低收盤' if j == 0 else '') for j, e in enumerate(ps))
+    pe = ', '.join('%s fell another %s (%d days%s)' % (yme(e['date']), p0(e['worst']), e['to_low'], ' to the lowest close' if j == 0 else '') for j, e in enumerate(ps))
+    yz = '、'.join(pc(e['y1'], 0) for e in ps if e['y1'] is not None); ye = ', '.join(pc(e['y1'], 0) for e in ps if e['y1'] is not None)
+    shr = round(x['near'] / x['n'] * 100) if x['n'] else None
+    tr = all(ps[j]['worst'] > ps[j - 1]['worst'] for j in range(1, len(ps))) and all(ps[j]['to_low'] > ps[j - 1]['to_low'] for j in range(1, len(ps)))
+    nowz = '這一輪 %s 收 $%s 跌破，到目前最低是 %s 的 $%s（%s）。' % (md(cur['date']), n0(cur['price']), md(cur['low']), n0(cur['low_px']), pu(cur['worst'], 1)) if cur['low'] != cur['date'] else '這一輪 %s 收 $%s 跌破。' % (md(cur['date']), n0(cur['price']))
+    nowe = 'This cycle broke below on %s at $%s; the lowest close since was $%s on %s (%s). ' % (mde(cur['date']), n0(cur['price']), n0(cur['low_px']), mde(cur['low']), pu(cur['worst'], 1)) if cur['low'] != cur['date'] else 'This cycle broke below on %s at $%s. ' % (mde(cur['date']), n0(cur['price']))
+    return it('第一次跌破 0 之後', 'After the first break below 0', '%d 輪都再跌' % len(ps) if all(e['worst'] < 0 for e in ps) else '%d 輪' % len(ps), 'Lower in all %d' % len(ps) if all(e['worst'] < 0 for e in ps) else '%d cycles' % len(ps), 'neu',
+        '長期持有者 NUPL 第一次跌破 0 之後：%s%s；一年後%s（%s）。%s%s只有 %d 輪，不能拿來推這一輪的底。' % (pz, '，再跌的幅度一輪比一輪小、花的時間一輪比一輪長' if tr else '', '都比跌破那天高' if all((e['y1'] or 0) > 0 for e in ps) else '的漲跌', yz, nowz,
+            '低於 0 的 %d 天裡 %d%% 在熊底前後 180 天內，但這條線本來就只在熊底附近才低於 0；' % (x['n'], shr) if shr is not None else '', len(ps)),
+        'After long-term holder NUPL first fell below 0: %s%s; a year later %s (%s). %s%sOnly %d cycles, so this cannot place this cycle\'s low.' % (pe, ', each fall smaller and each slower than the last' if tr else '', 'price was above the break every time' if all((e['y1'] or 0) > 0 for e in ps) else 'the changes were', ye, nowe,
+            'Of the %d days below 0, %d%% fell within 180 days of a bear low, but the line only goes below 0 near bear lows anyway. ' % (x['n'], shr) if shr is not None else '', len(ps)))
+
 def hnupl(L):
     h = L['onchain']['hnupl']; s = LNS.get(h['stage'], (h['stage'], h['stage'])); r = h['r30']; b = h['base30']; bt = h['bottoms'][-1]; pre = h['bottoms'][:-1]
     thin, fat = h['stage'] in ('cap', 'hope'), h['stage'] in ('belief', 'euph')
     pz, pe = ('落在過去熊市後段到底部的區間', 'in the range seen from late bear markets into bottoms') if thin else ('落在過去週期後段到頂部的區間', 'in the range seen late in past cycles, near tops') if fat else ('在中間，不在底部也不在頂部', 'mid-range, neither bottom nor top')
-    sz = '長期持有者的帳面獲利%s（NUPL %.2f），%s；%s。' % ('只剩薄薄一層' if thin else '很厚' if fat else '還有一些', h['lth'], pz,
-         ('但這一輪的底部比前幾輪高，不一定會跌成虧損' if bt['value'] > max(x['value'] for x in pre) else '短期持有者' + ('整體在賠' if h['sth'] < 0 else '整體在賺')) if thin else ('短期持有者整體在賠' if h['sth'] < 0 else '短期持有者整體也在賺'))
-    se = 'Long-term holders\' paper profit is %s (NUPL %.2f), %s; %s.' % ('thin' if thin else 'fat' if fat else 'moderate', h['lth'], pe,
-         ('but this cycle\'s bottom sat higher than earlier ones, so it need not turn into a loss' if bt['value'] > max(x['value'] for x in pre) else 'short-term holders are ' + ('underwater' if h['sth'] < 0 else 'in profit')) if thin else ('short-term holders are underwater' if h['sth'] < 0 else 'short-term holders are in profit too'))
+    sz = '長期持有者的帳面%s（NUPL %s），%s；%s。' % ('整體小賠' if h['lth'] < 0 else '獲利只剩薄薄一層' if thin else '獲利很厚' if fat else '獲利還有一些', sg(h['lth'], 2), pz,
+         (('這一輪最低到 %s，比前幾輪熊底（%s 以下）淺' % (sg(bt['value'], 2), sg(max(x['value'] for x in pre), 2)) if bt['value'] < 0 else '但這一輪的底部比前幾輪高，不一定會跌成虧損') if bt['value'] > max(x['value'] for x in pre) else '短期持有者' + ('整體在賠' if h['sth'] < 0 else '整體在賺')) if thin else ('短期持有者整體在賠' if h['sth'] < 0 else '短期持有者整體也在賺'))
+    se = 'Long-term holders %s (NUPL %s), %s; %s.' % ('are at a slight paper loss overall' if h['lth'] < 0 else 'have thin paper profits' if thin else 'have fat paper profits' if fat else 'have moderate paper profits', sg(h['lth'], 2), pe,
+         (('this cycle\'s low so far, %s, is shallower than past bear bottoms (%s or lower)' % (sg(bt['value'], 2), sg(max(x['value'] for x in pre), 2)) if bt['value'] < 0 else 'but this cycle\'s bottom sat higher than earlier ones, so it need not turn into a loss') if bt['value'] > max(x['value'] for x in pre) else 'short-term holders are ' + ('underwater' if h['sth'] < 0 else 'in profit')) if thin else ('short-term holders are underwater' if h['sth'] < 0 else 'short-term holders are in profit too'))
     return sz, se, [
         it('老手的帳面獲利', 'Long-term holders', sg(h['lth'], 2), sg(h['lth'], 2), 'neu', '幣放超過 150 天沒動的人，落在「%s」區；30 天前還有 %s。過去三輪熊底都跌到 −0.3 以下（整體虧損），這一輪最低只到 %s。' % (s[0], sg(h['lth30'], 2), sg(bt['value'], 2)),
            'Holders whose coins have not moved for 150+ days, now in the %s zone; %s thirty days ago. The past three bear bottoms all fell below −0.3 (a loss overall); this cycle\'s low was only %s.' % (s[1].lower(), sg(h['lth30'], 2), sg(bt['value'], 2))),
         it('最近買的人', 'Recent buyers', sg(h['sth'], 2), sg(h['sth'], 2), 'down' if h['sth'] < 0 else 'up', '幣放不到 150 天的人，%s %s 0：%s。30 天前是 %s。' % (md(h['cross']['date']), '升上' if h['cross']['up'] else '跌破', '最近買的人平均買貴了，整體在賠' if h['sth'] < 0 else '最近買的人整體有賺', sg(h['sth30'], 2)),
            'Holders of under 150 days %s 0 on %s: %s. It was %s thirty days ago.' % ('rose above' if h['cross']['up'] else 'fell below', mde(h['cross']['date']), 'recent buyers paid too much on average and are underwater' if h['sth'] < 0 else 'recent buyers are in profit as a group', sg(h['sth30'], 2))),
-        it('最近買的人轉賺之後', 'After recent buyers turn profitable', '%d 次裡 %d 次漲' % (r['n'], r['up']), 'Up %d of %d' % (r['up'], r['n']), 'neu',
+        lneg_it(h) or it('最近買的人轉賺之後', 'After recent buyers turn profitable', '%d 次裡 %d 次漲' % (r['n'], r['up']), 'Up %d of %d' % (r['up'], r['n']), 'neu',
            '過去短期持有者由賠轉賺 %d 次，30 天後價格上漲的佔這麼多、中位數 %s；隨便挑一天是 %d%%、%s。%s' % (r['n'], pc(r['med']), b['up'], pc(b['med']), '現在還是負的，這一條要等它轉正才用得上。' if h['sth'] < 0 else ''),
            'Short-term holders have turned from loss to profit %d times; that many were followed by a rise 30 days later, median %s (any day: %d%%, %s).%s' % (r['n'], pc(r['med']), b['up'], pc(b['med']), ' It is still negative now, so this only applies once it turns positive.' if h['sth'] < 0 else ''))]
 

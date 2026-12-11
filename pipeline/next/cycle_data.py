@@ -137,6 +137,8 @@ def build(L, N, E, dn, X):
       de='What it is: NUPL is paper profit or loss as a share of market cap: for every unsold coin, gains minus losses at today\'s price, divided by market cap. It is split into long-term holders (coins unmoved for 150+ days) and short-term holders (under 150 days, mostly recent buyers). The fatter long-term holders\' paper profit, the nearer a top; the thinner, the nearer a bottom. '
          'How to read it: the thick line is long-term holders and the thin orange line short-term holders; orange above 0 means recent buyers are in profit as a group, below 0 at a loss. The shading marks five long-term holder bands, cold to hot: below 0 capitulation, 0–0.25 hope, 0.25–0.5 optimism, 0.5–0.75 belief, above 0.75 overheated; circles mark readings at past tops and bottoms. '
          'Caveats: top readings fall every cycle, and this cycle\'s long-term holders never went underwater at the bottom; the bands are a common convention, not a law.')
+    for e_ in ((hn.get('lneg') or {}).get('eps') or []):   # 2026-12-11 長期持有者第一次跌破 0 的位置（reads_cycle.lneg_it）
+        X['hnupl']['marks'].append(dict(d=dn(e_['date']), v=0, col='dn', up=1, zh='%s 跌破 0' % e_['date'][:7].replace('-', '/'), en='%s below 0' % e_['date'][:7]))
     nx_ = (o.get('bvx') or {}).get('lnx')
     if nx_ and len(nx_.get('rows') or []) > 300:   # 2026-11-29 使用者問長期持有者的圖要不要扣 OG 老幣，比較兩種扣法後說「兩種都同時要」：第二個檢視（bv_more 第 14 段）
         N3 = lambda v: '0.00' if abs(v) < .005 else ('%+.2f' % v).replace('-', '−'); MV = lambda v: '%.2f' % (1 / (1 - v)); ym_ = lambda d: d[:7].replace('-', '/')

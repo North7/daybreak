@@ -111,11 +111,25 @@ def nupl_viz(bv, px, last, tops=(), bottoms=(), step=4):
         d = D[i]
         if s_[d] >= 0 > s_[D[i - 1]] and (prev is None or dn(d) - dn(prev) > 60):
             ups.append(dict(date=d, price=round(P(d)), r30=_fwd(D, ix, P, d, 30), r90=_fwd(D, ix, P, d, 90))); prev = d
+    # 2026-12-11 長期持有者 NUPL 第一次跌破 0（Murphy 回測「剩餘跌幅逐輪遞減、觸底耗時逐輪遞增」，使用者：「加」）：
+    #   隔 365 天以上再跌破才算新的一輪；之後一年內的最低收盤、花幾天、一年後漲跌。near＝已結束各輪低於 0 的日子，有幾天在當時以前的週期底部前後 180 天內
+    lx = []
+    for d in D:
+        if l_[d] >= 0: continue
+        if lx and dn(d) - dn(lx[-1]['last']) <= 365: lx[-1]['last'] = d; lx[-1]['days'] += 1
+        else: lx.append(dict(date=d, last=d, days=1))
+    lx = [e for e in lx if e['date'] != D[0]]   # 資料從 2012 年開始：開頭就在 0 以下的那段（2011 年那輪的尾巴）不算第一次跌破
+    for e in lx:
+        i = ix[e['date']]; w = D[i:i + 366]; k = min(w, key=P)
+        e.update(price=round(P(e['date'])), low=k, low_px=round(P(k)), worst=round((P(k) / P(e['date']) - 1) * 100, 1), to_low=dn(k) - dn(e['date']), y1=_fwd(D, ix, P, e['date'], 365), open=dn(d1) - dn(e['date']) < 365)
+    pb = [b[0] for b in bottoms if lx and b[0] < lx[-1]['date']] if lx and lx[-1]['open'] else [b[0] for b in bottoms]
+    nd = [d for e in lx if not e['open'] for d in D[ix[e['date']]:ix[e['last']] + 1] if l_[d] < 0]
+    lneg = dict(eps=lx, n=len(nd), near=sum(1 for d in nd if any(abs(dn(d) - dn(b)) <= 180 for b in pb))) if lx else None
     back = lambda n: max((d for d in D if dn(d) <= dn(d1) - n), default=None); d30 = back(30)
     rows = thin([[dn(d), round(P(d)), l_[d], s_[d]] for d in D], step)
     if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), l_[d1], s_[d1]])
     return dict(date=d1, lth=l_[d1], sth=s_[d1], lth30=l_[d30] if d30 else None, sth30=s_[d30] if d30 else None, stage=_stage(l_[d1]), since=since,
-                tops=tp, bottoms=bt, sth_tops=stp, sth_bottoms=sbt, cross=cross, ups=ups[-8:], n_ups=len(ups), r30=_stat([u['r30'] for u in ups]), r90=_stat([u['r90'] for u in ups]),
+                tops=tp, bottoms=bt, sth_tops=stp, sth_bottoms=sbt, cross=cross, lneg=lneg, ups=ups[-8:], n_ups=len(ups), r30=_stat([u['r30'] for u in ups]), r90=_stat([u['r90'] for u in ups]),
                 base30=_base(D, ix, P, 30, FROM), base90=_base(D, ix, P, 90, FROM), rows=rows, src='Bitview',
                 note='（帳面獲利 − 帳面虧損）÷ 市值，分長期持有者（不動 ≥150 天）與短期持有者（Bitview）；只作讀值')
 
