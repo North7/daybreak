@@ -113,7 +113,14 @@ def build(L, N, E, dn, X):
         se = ('Net of basis-trade unwinds, ETFs still sold %s over four weeks, %s.' % (kb_(abs(S['cur4']), False), 'with few futures buybacks alongside' if out4 and shr(off4, out4) < 30 else 'part of it basis unwinds')) if S['cur4'] < 0 else 'Net of the basis trade, ETFs bought %s over four weeks.' % kb_(S['cur4'], False)
         mk = [dict(d=lw['d'], v=lw['adj'], col='dn' if lw['adj'] < 0 else 'up', up=0 if lw['adj'] < 0 else 1, zh='扣掉基差 %s（原始 %s）' % (wan_(lw['adj']), wan_(lw['fl'])), en='Net of basis %s (raw %s)' % (kb_(lw['adj']), kb_(lw['fl'])))]
         if pend: mk.append(dict(d=pend[-1]['d'], v=pend[-1]['fl'], col='k2', up=0 if pend[-1]['fl'] < 0 else 1, zh='待 COT（%s 公布）' % md(day(pend[0]['d'] + 3).isoformat()), en='Awaiting COT (%s)' % mde_(day(pend[0]['d'] + 3).isoformat())))
-        wkm = dict(mz='每週', me='Weekly', hz='扣掉基差後（%s 那週）' % md(lds), he='Net of basis (week to %s)' % mde_(lds), f='sbtc', rows=rows, hero=1, rng=365,
+        # 2026-12-12 使用者看到「12/1 那週」以為資料停在 12/1：標題寫整週起訖，大數字下面那行（hd）說之後的週為什麼還沒扣、CFTC 哪天公布
+        if pend:
+            p0d = day(pend[0]['d'] - 6).isoformat(); fd = day(pend[0]['d'] + 3)
+            late = fd.isoformat() < str((L.get('meta') or {}).get('bar_date') or '')
+            hd = ['%s 起還沒扣：%s' % (md(p0d), 'CFTC 持倉晚了，還沒公布' if late else 'CFTC 持倉 %s（週五）公布' % md(fd.isoformat())),
+                  'From %s not netted yet: %s' % (mde_(p0d), 'CFTC positions are late' if late else 'CFTC positions out %s (Fri)' % mde_(fd.isoformat()))]
+        else: hd = ['最後一個扣完的週', 'Latest netted week']
+        wkm = dict(mz='每週', me='Weekly', hz='扣掉基差後（%s–%s）' % (md(wd0), md(lds)), he='Net of basis (%s – %s)' % (mde_(wd0), mde_(lds)), hd=hd, f='sbtc', rows=rows, hero=1, rng=365,
           ser=[ser(1, zh='ETF 淨流量（原始）', en='ETF net flow (raw)', t='bar', col='k2', dim=4), ser(2, zh='扣掉基差交易後', en='Net of the basis trade', t='bar'), ser(3, hide=1, zh='扣掉的基差', en='Basis netted out', f='sbtc')],
           refs=[dict(v=0, col='k2', solid=1)], marks=mk,
           leg=[['k2', '淡灰：ETF 原始淨流量；深灰：還沒有 COT、還沒扣的週', 'Light grey: raw ETF net flow; darker grey: weeks without COT yet, not netted', 'box']])
