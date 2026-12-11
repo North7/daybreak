@@ -108,13 +108,14 @@ def main():
                 d = fetch(f'https://api.fxtwitter.com/2/profile/{h}/statuses')
                 v = sorted(x.get('views') or 0 for x in d.get('results') or []
                            if (x.get('author') or {}).get('screen_name', '').lower() == hl and not x.get('replying_to'))
-                meds[hl] = v[len(v) // 2] if v else 0
+                meds[hl] = v[len(v) // 2] if v else None
             except Exception:
-                meds[hl] = 0
+                meds[hl] = None   # 12/11：fxtwitter 帳號時間線 404 時不能當成 0，改用這則自己的瀏覽
             time.sleep(0.25)
-        if meds[hl] < 50: drop('平常瀏覽不到 50'); continue
+        med = meds[hl] if meds[hl] is not None else (s.get('views') or 0)
+        if med < 50: drop('平常瀏覽不到 50'); continue
         sc, _ = scan.score({'type': 'blogger'}, s, hrs, tps)
-        rows.append({'score': sc, 's': s, 'hrs': hrs, 'tps': tps, 'med': meds[hl],
+        rows.append({'score': sc, 's': s, 'hrs': hrs, 'tps': tps, 'med': med if meds[hl] is not None else f'本則 {med}',
                      'chart': next((c for _, c in tps if c), None)})
 
     ok = sorted([r for r in rows if r['score'] >= 7 or o.all], key=lambda r: (-r['score'], r['hrs']))
