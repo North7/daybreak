@@ -14,7 +14,7 @@ Overall: Short-term neutral: the decline has ended but spot hasn't followed; lon
 
 BTC close $50,430 (+6.7%)
 
-145 charts. Today: 35 bullish, 51 bearish, 57 neutral, 2 reference charts without a lean.
+145 charts. Today: 37 bullish, 50 bearish, 56 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -538,7 +538,7 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Neutral: Within ±15%: $441M of bids and $466M of asks, a ratio of 0.95.
+Bullish: Within ±15%: $441M of bids and $466M of asks, a ratio of 0.95.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
@@ -558,7 +558,7 @@ Page: https://daybreak.aronlab.dev/en/charts/bookimb/
 
 ### The current leg
 
-Bullish: Leaning bullish: the prior decline ended on 12/5 and a new up-leg is in its early days, still well short of the median of the last 12 rallies; it ends only on a close at $42,866.
+Bearish: Leaning bullish: the prior decline ended on 12/5 and a new up-leg is in its early days, still well short of the median of the last 12 rallies; it ends only on a close at $42,866.
 
 What it shows: A new leg starts only after a 15% reversal on closes. Shading shows each leg's direction; markers give its size and length. The dashed line ends this leg: a close below it and the leg is over.
 
@@ -597,7 +597,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pullback/
 
 ### Sell Pressure Index and momentum quality
 
-Bearish: Pressure 96, momentum 0.25: pressure is building.
+Bullish: Pressure 96, momentum 0.25: pressure is building.
 
 What it shows: Home-made, from daily closes only. Momentum quality is the mean ÷ standard deviation of the last 21 daily returns × √21, mapped to 0–1 with the normal distribution (drawn × 100): near 1 for a fast, steady rise, near 0 for a fast, steady fall. The Sell Pressure Index is half a slow line and half a fast one. The slow line runs on a second, shorter momentum: the exponentially weighted mean ÷ standard deviation of daily returns (span 10 days, recent days weigh more), mapped to 0–1 the same way. It adds up each day that sits below 0.45 (more the further below) and drains at the same rate when above. The fast line uses the 5-day average of each day’s move ÷ the 30-day volatility: it adds when that average is negative and drains when positive, so a big down day moves it at once. Both are capped at 0–100 and a bounce pulls them back the same day; pressure reads 100 only when both lines are there, so a one- or two-day drop does not take it to 100. Pressure at 100 with momentum quality under 0.3 is the bottom combination; cyan bands run from each one until pressure resets. Pressure at 100 only says the short-term drop has run long; for how close the cycle floor is, also read relative unrealized profit: since 2012, of the days with pressure at 100, 100% were higher a year later when it was at or below 37.5%, and only 34% when above (pressure also reaches 100 early in bear markets). The backtest has only about twenty cases; a different close source or a small parameter change shifts the counts by a few. Since 2026-11-11 the index is calculated this way, and the history was recalculated. Reading only, not a trade signal.
 
@@ -677,7 +677,7 @@ Page: https://daybreak.aronlab.dev/en/charts/npl/
 
 ### Realized Profit/Loss by Coin Age
 
-Neutral: Holders of 6+ months account for 58% of realized profit and 39% of realized loss; most loss-taking is by recent buyers.
+Bearish: Holders of 6+ months account for 58% of realized profit and 39% of realized loss; most loss-taking is by recent buyers.
 
 What it shows: Coins sold each day are grouped by holding time; each layer is that group's share of the 30-day total, stacked to 100% with the oldest at the bottom. Switch between realized profit and realized loss. The headline figure is the four groups held 6+ months combined: when it rises in realized loss, holders of more than half a year are selling at a loss too. The data is per transaction output, so an exchange moving coins internally counts as a sale. Daily dollar amounts are on the separate "Old-coin realized profit, daily" chart. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -874,11 +874,11 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 ### Spot ETF 20-session net flow
 
-Bearish: Net outflow of $4,745M over the last 20 sessions (through 12/8). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 21.
+Bearish: Net outflow of $4,453M over the last 20 sessions (through 12/9). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 22.
 
 What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 12/8 · Yahoo
+Source: CoinMarketCap · 12/9 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -966,7 +966,7 @@ Page: https://daybreak.aronlab.dev/en/charts/kp/
 
 ### Exchange Netflow
 
-Bearish: Coins are moving onto exchanges: +33.4K BTC over 30 days, net inflows for 6 days.
+Neutral: Coins are moving onto exchanges: +33.4K BTC over 30 days, net inflows for 6 days.
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years.
 
@@ -1014,7 +1014,7 @@ Page: https://daybreak.aronlab.dev/en/charts/capflow/
 
 ### Capital vs price momentum
 
-Neutral: Over 30 days price is falling much faster than capital is leaving; over 120 days price and capital are roughly in step (−0.86 standard deviations).
+Bullish: Over 30 days price is falling much faster than capital is leaving; over 120 days price and capital are roughly in step (−0.86 standard deviations).
 
 What it shows: The N-day change in price minus the N-day change in realized price (the average cost of all coins), divided by its own 4-year standard deviation. Positive means price is running ahead of the money actually coming in. Dashed lines are divergences on the 120-day line: price makes a new high or low and the gauge does not follow.
 
@@ -1144,7 +1144,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sthd/
 
 ### Dormancy
 
-Bearish: Coins spent had sat 27.3 days on average (30-day average), high: old coins are moving.
+Neutral: Coins spent had sat 27.3 days on average (30-day average), high: old coins are moving.
 
 What it shows: The average number of days each spent coin had been dormant. High means old coins are moving. Markers show the level at past cycle tops.
 
