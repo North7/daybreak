@@ -1648,6 +1648,33 @@
    "url": "https://x.com/gcc_web3/status/2131071679895830997",
    "n": 4,
    "order": 67
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "thread": null,
+   "image": null,
+   "status": "send",
+   "kind": "big",
+   "mode": "quote",
+   "long": true,
+   "author": "robertjfclarke",
+   "followers": 14348,
+   "id": "2131155113192329631",
+   "posted": "Thu Dec 10 22:32:28 +0000 2026",
+   "summary": "安全警告：Ledger OS 2.6.0 以前的韌體可能讓 Taproot（bc1p）私鑰外洩，只有 Taproot 地址被清空、同助記詞其他地址沒事；建議更新韌體、轉到新地址或新助記詞；Ledger 未證實",
+   "angle": "長引用文：先轉述他的發現，再講為什麼只有 Taproot 被搬（強化衍生分支），推測 Schnorr 簽名隨機數問題並標明可能錯，結尾免責",
+   "take": "漏的是 Taproot 這一支的金鑰，助記詞還在",
+   "sources": "原帖；TFTC、Crypto Briefing、TokenPost、cryptodnes 報導（Ledger 未公開證實、2.6.0 為 2025-11 版本）；BIP32 強化衍生、BIP86 路徑 m/86'；Schnorr 隨機數反推私鑰為推測",
+   "reply": "",
+   "quote": "Ledger 舊韌體疑似讓 Taproot 私鑰外洩，助記詞目前看沒事\n\nRobert Clarke 說，這幾天他幫好幾個人處理被盜，每一起都只有 Taproot 地址（bc1p 開頭）被清空，同一組助記詞底下的其他地址一顆都沒少。他的判斷是：韌體版本在 Ledger OS 2.6.0 以前的，某些條件下 Taproot 私鑰會外洩，助記詞沒有。他給的處理方式是先更新韌體和 Bitcoin app，再把 Taproot 裡的幣轉走，轉到沒用過的新地址，最好在裝置上重新產生一組助記詞。細節他已經交給 Ledger，等大家轉完才公開。\n\n我看最有資訊量的，是「只有 Taproot 被搬」這件事。硬體錢包從一組助記詞往下分好幾支：1、3 開頭的舊地址，bc1q 的隔離見證，bc1p 的 Taproot，各走各的路徑，中間隔著一層強化衍生（hardened derivation）。拿到其中一支的私鑰，推不回助記詞，也碰不到另外幾支。被搬的只有 Taproot，代表漏出來的就是這一支的金鑰，跟他說的助記詞沒事對得上。\n\n接下來是我的推測，他還沒公開細節，這段可能錯。Taproot 用 Schnorr 簽名，其他地址用 ECDSA，是兩套程式碼。簽名時要用一個不能重複、也不能被猜到的隨機數，這個數一旦有規律，別人拿鏈上幾筆簽名就能反推私鑰，這是簽名漏洞最常見的一種。他特別要大家轉到「沒用過」的地址，也像在暗示外洩跟過去簽過的交易有關：沒簽過名的地址，鏈上沒有東西可以拿來算。照這個推測，從沒從 Taproot 地址轉出過的，風險可能小一些，但官方說清楚以前，這不能當成安全的依據。\n\n還沒確定的地方：Ledger 還沒公開證實，2.6.0 改了什麼也沒說明。有些報導標題寫「已證實」，目前看不到官方公告。\n\n以上是我依公開資訊整理的理解和推測，不是 Ledger 官方說法，也不是資安或投資建議，細節以 Ledger 公告為準。\n\n#比特幣 #BTC #Ledger",
+   "note": "使用者點名（12/11 長文 session）：「寫個引用文章，把你的理解和推測寫進去，結尾要免責」；Premium 長引用（long）",
+   "url": "https://x.com/robertjfclarke/status/2131155113192329631",
+   "n": 69,
+   "order": 68
   }
  ]
 }
