@@ -1,16 +1,16 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "captions": true,
  "picks": [
   {
-   "id": "flows/etf",
-   "chart": "data/picks/flows-etf.png",
-   "chart_en": "data/picks/flows-etf-en.png",
+   "id": "deriv/lqv",
+   "chart": "data/picks/deriv-lqv.png",
+   "chart_en": "data/picks/deriv-lqv-en.png",
    "name": {
-    "zh": "現貨 ETF 每日淨流量",
-    "en": "Spot ETF daily net flows"
+    "zh": "每日多空清算量",
+    "en": "Daily long and short liquidations"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=etf"
+   "link": "https://daybreak.aronlab.dev/app/?k=lqv"
   }
  ]
 }
