@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X榜單（xbangdan.com）新帳號名單：抓榜、存進私人倉庫（2026-12-12 建立）。
 
-為什麼：12/08–12/11 回追最多的是 1 萬粉以下帳號；X榜單「財經、1千-1万、涨粉、7天」列的就是這一段、而且最近在漲粉。
+抓的是 X榜單「財經、1千-1万、涨粉、7天」那一頁（為什麼選這段寫在私人 RULES.md 附錄 12/12）。
 名單存私人 ops/replies/xbangdan.json，xsearch.py --list xbangdan 用 from: 分批搜這些人講 BTC 的帖。
 
 更新（名單超過 7 天、xsearch.py 會提醒）：
