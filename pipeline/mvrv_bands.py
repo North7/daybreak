@@ -11,6 +11,7 @@
   bounce：第一次站回之後、下一次收回線下之前，最高離線多少（max）、哪天（max_d）、哪天跌回（back，None＝還沒）、隔幾天（days，日曆天）
 - 離線比例（gap1）、在不在線下（below）都用 CheckOnChain 自己的價格（pxo），和 eps 同口徑；px 是全站收盤，只拿來顯示
 - zone：依區間的一年後漲跌（逐日），和任一天比
+MVRV＝Price ÷ Realised Price 自己算（CheckOnChain 的 MVRV Ratio 欄位有幾百天對不上，2026-12-11 改）。
 快取 coc_cache/mvrv_bands.json（整段歷史；超過 4 天沒抓到就不再沿用，見 coc._cache）。"""
 import json, os, statistics as st
 import coc
@@ -62,7 +63,9 @@ def build(rows, last, pxc=None):
     R = [r for r in rows if isinstance(r[0], str) and r[0][:2] == '20' and r[0] <= last]
     if len(R) < 4000: return None
     I = {k: 1 + COLS.index(k) for k in COLS}
-    g = lambda r, k: r[I[k]]
+    # 2026-12-11 長文 session 抽查：CheckOnChain 的「MVRV Ratio」欄位有 586 天和 Price ÷ Realised Price 差超過 0.03（2015-01-14 給 0.386，實際 0.554），
+    # 多半在 2010–2013、2017；估值帶本身（價格帶、MVRV ±k SD 欄）和 Price ÷ Realised Price 一致。所以 MVRV 一律自己算＝價格 ÷ 已實現價格。
+    g = lambda r, k: r[I['Price']] / r[I['Realised Price']] if k == 'MVRV Ratio' else r[I[k]]
     D = [r for r in R if r[0] >= FROM]; ix = {r[0]: i for i, r in enumerate(D)}
     fwd = lambda i, n: round((g(D[i + n], 'Price') / g(D[i], 'Price') - 1) * 100, 1) if i + n < len(D) else None
     below = [g(r, 'Price') < g(r, '-1.0sd') for r in D]
