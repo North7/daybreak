@@ -270,7 +270,25 @@ def build(last, S=None, pxc=None):
     def bstat(sel, h):
         v = sorted(fwd(k, h) for k in range(a14, N) if pm[k] is not None and sel(pm[k]) and fwd(k, h) is not None); return dict(n=len(v), up=round(sum(1 for x in v if x > 0) / len(v) * 100) if v else None, med=round(v[len(v) // 2]) if v else None)
     pl = sorted(w['prem'] for w in clows); pmed = (pl[1] + pl[2]) / 2
-    cvdd = dict(v=R0(cv[N - 1]), px=R0(px[N - 1]), prem=R2(pm[N - 1]), prem30=R2(pm[N - 31]), v365=R0(cv[N - 366]), grow=round((cv[N - 1] / cv[N - 366] - 1) * 100, 1),
+    # 2026-12-11 月線綠柱（Jeffrey @jeffreyac 回我們：「等 CVDD 在月線級別出現綠柱」→ 使用者：「做」）：
+    #   他的圖是固定下軌 −0.05，照標準 CVDD 各輪底部的月收盤離 CVDD 一輪比一輪近（2011 +97%、2015 +46%、2019 +14%、2022 +8%），固定線只能事後對齊；
+    #   改成「月收盤是 CVDD 的幾倍，低於之前 48 個月（約一次減半週期）的最低」就亮，只看當時以前的資料。這個月還沒收時用最新一天，標 open
+    WIN = 48; me_ = {}
+    for i in range(N):
+        if px[i] and cv[i]: me_[day(i)[:7]] = i
+    mk = sorted(me_); mx_ = [px[me_[k]] / cv[me_[k]] for k in mk]; mons = []
+    for j, k in enumerate(mk):
+        i = me_[k]; th = min(mx_[j - WIN:j]) if j >= WIN else None; d_ = dt.date.fromisoformat(day(i))
+        op_ = i == N - 1 and (d_ + dt.timedelta(days=1)).month == d_.month   # 最新一天不是月底＝這個月還沒收
+        w = [x for x in px[i + 1:min(N, i + 366)] if x]
+        mons.append(dict(m=k, d=day(i), dn=dnum(i), a=dnum(ix(k + '-01')), px=R0(px[i]), cv=R0(cv[i]), x=round(mx_[j], 4), th=None if th is None else round(th, 4),
+                         g=th is not None and mx_[j] < th, open=op_, worst=round((min(w) / px[i] - 1) * 100) if len(w) >= 365 else None, y1=round((px[i + 365] / px[i] - 1) * 100) if i + 365 < N and px[i + 365] else None))
+    gm = [m_ for m_ in mons if m_['g']]
+    for m_ in gm: m_['first'] = not any(q_['g'] and not q_['open'] and q_['m'] < m_['m'] and (int(m_['m'][:4]) * 12 + int(m_['m'][5:])) - (int(q_['m'][:4]) * 12 + int(q_['m'][5:])) <= 12 for q_ in gm)   # 前 12 個月沒亮過＝這一輪第一根
+    cur = mons[-1]
+    cgreen = dict(win=WIN, mons=mons, cur=cur, cut=R0(cv[N - 1] * cur['th']) if cur['th'] else None,
+                  firsts=[m_ for m_ in gm if m_['first'] and not m_['open']], done=[m_ for m_ in gm if not m_['open']])
+    cvdd = dict(green=cgreen, v=R0(cv[N - 1]), px=R0(px[N - 1]), prem=R2(pm[N - 1]), prem30=R2(pm[N - 31]), v365=R0(cv[N - 366]), grow=round((cv[N - 1] / cv[N - 366] - 1) * 100, 1),
                 lows=clows, now=cnow, eps=ep, low_med=round(pmed, 1), at_med=R0(cv[N - 1] * (1 + pmed / 100)), at25=R0(cv[N - 1] * 1.25),
                 z25=bstat(lambda v: v < 25, 180), any180=bstat(lambda v: True, 180), since='2014-01-01',
                 rows=[[dnum(i), R0(cv[i]), R0(cv[i] * 1.25), R0(px[i]), R2(pm[i]), round(px[i] / cv[i], 3)] for i in samp(a12, set(range(N - 1100, N)) | {w['dn'] - dnum(0) for w in clows + [cnow]} | {e['dn'] - dnum(0) for e in ep}) if cv[i] and pm[i] is not None])
