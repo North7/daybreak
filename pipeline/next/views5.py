@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """2026-12-07 參考圖調查的「便宜的視圖」（使用者：「可以加到現有卡上的視圖 也一起做」）。
 都是同一個讀數換個方式看（layout.py 的拆卡規則），沒有自己的看法，加在現有卡上：
-  cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）；對照平衡價格（bv_views.bal，2026-12-09 加）
+  cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）；對照平衡價格（bv_views.bal，2026-12-09 加）；月線綠柱（bv_more cvdd.green，2026-12-11 加）
   agecost 1–3 個月（買家成本換一組幣齡，bv_views.c13）
   floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
@@ -65,6 +65,61 @@ def apply(L, dn, X):
           de='Balanced Price is realized price minus "transferred price", proposed by David Puell in 2019. Transferred price adds up "days held × price at the time" for every coin as it moves, averaged over the whole history: the same ingredient as CVDD. '
              'At past bear lows price came to this line: January 2015, December 2018 and November 2022 reached or broke it, while the one-day crash of March 2020 only got to 1.19 times. Like CVDD it was found after the fact. A reading only.'))
         done.append('cvdd·bal')
+
+    # ── cvdd：月線綠柱（2026-12-11 有人回我們「等 CVDD 月線出綠柱」，看過回測後使用者：「做」；bv_more.py cvdd.green）──
+    gq, c = ((o.get('bvx') or {}).get('cvdd') or {}).get('green'), X.get('cvdd')
+    if gq and c and c.get('modes') and len(gq.get('mons') or []) > 60:
+        ms = gq['mons']; cur = gq['cur']; fs = gq['firsts']; dn_ = gq['done']; W = gq['win']
+        X2 = lambda v: '%.2f 倍' % v; XE = lambda v: '%.2f×' % v; MD = lambda d_: '%d/%d' % (int(d_[5:7]), int(d_[8:10]))
+        thm = None
+        if cur['th']:
+            k_ = ms.index(cur); thm = min(ms[k_ - W:k_], key=lambda m_: m_['x'])
+        rest = [m_ for m_ in dn_ if not m_['first'] and m_['y1'] is not None]
+        rows = [[m_['dn'], m_['x'], m_['th'], m_['px']] for m_ in ms]
+        spans = [dict(a=m_['a'], b=m_['dn'] + 1, col='up', op=.12 if m_['open'] else .3, **(dict(zh='進行中', en='In progress') if m_['open'] else {})) for m_ in ms if m_['g']]
+        marks = [dict(d=m_['dn'], v=m_['x'], col='up', up=0, zh='%s 第一根' % YM(m_['m']), en='%s first' % m_['m']) for m_ in fs]
+        fz = '、'.join(YM(m_['m']) for m_ in fs); fe = ', '.join(m_['m'] for m_ in fs)
+        wz = '、'.join('%d%%' % abs(m_['worst']) for m_ in fs if m_['worst'] is not None); yz = '、'.join(S1(m_['y1']).replace('.0', '') for m_ in fs if m_['y1'] is not None)
+        if cur['open'] and cur['g']:
+            hz_ = '%d 月還沒收，照目前價格會亮這一輪第一根綠柱：月收盤離 CVDD 比過去 4 年任何一個月底都近。前 %d 輪第一根（%s）亮完之後，一年內最多再跌 %s，一年後都比當時高。' % (int(cur['m'][5:]), len(fs), fz, wz) if cur['first'] else '%d 月還沒收，照目前價格會再亮一根綠柱。' % int(cur['m'][5:])
+            he_ = '%s is not closed yet, but at the current price it would light this cycle\'s first green bar: the monthly close nearer CVDD than at any month-end in four years. After the first bar of each of the past %d cycles (%s), price fell at most another %s within a year and was higher a year later every time.' % (cur['m'], len(fs), fe, wz.replace('、', ', ')) if cur['first'] else '%s is not closed yet; at the current price it would light another green bar.' % cur['m']
+        elif cur['open']:
+            hz_ = '%d 月還沒收；月底收在 %s 以下（照今天的 CVDD）才會亮綠柱。' % (int(cur['m'][5:]), U(gq['cut'])) if gq['cut'] else '這個月還沒收。'
+            he_ = '%s is not closed yet; a month-end close below %s (on today\'s CVDD) would light a green bar.' % (cur['m'], U(gq['cut'])) if gq['cut'] else 'This month is not closed yet.'
+        elif cur['g']:
+            hz_, he_ = '%s 月收盤亮了綠柱：比過去 4 年任何一個月底都貼近 CVDD。' % YM(cur['m']), 'The %s close lit a green bar: nearer CVDD than any month-end in four years.' % cur['m']
+        else:
+            hz_ = '上個月收盤是 CVDD 的 %s，要低於過去 4 年最低的 %s 才會亮綠柱。' % (X2(cur['x']), X2(cur['th'])) if cur['th'] else '月線綠柱'
+            he_ = 'Last month closed at %s CVDD; a green bar needs a close below the four-year low of %s.' % (XE(cur['x']), XE(cur['th'])) if cur['th'] else 'Monthly green bars'
+        items = []
+        if cur['th']:
+            cv_ = ('進行中：會亮' if cur['g'] else '進行中：沒亮') if cur['open'] else ('亮了' if cur['g'] else '沒亮')
+            ce_ = ('In progress: lit' if cur['g'] else 'In progress: not lit') if cur['open'] else ('Lit' if cur['g'] else 'Not lit')
+            items.append(('這個月' if cur['open'] else '上個月', 'This month' if cur['open'] else 'Last month', cv_, ce_, 'neu',
+                          '%s收盤 %s，是 CVDD（%s）的 %s；過去 %d 個月月底最低是 %s 的 %s。%s' % ('%s 還沒收，照 %s ' % (YM(cur['m']), MD(cur['d'])) if cur['open'] else '%s ' % YM(cur['m']), U(cur['px']), U(cur['cv']), X2(cur['x']), W, YM(thm['m']), X2(thm['x']),
+                              ('照今天的 CVDD，月底收在 %s 以下就會亮。' % U(gq['cut'])) if cur['open'] and gq['cut'] else ''),
+                          '%s%s is %s CVDD (%s); the lowest month-end of the past %d months was %s in %s.%s' % ('%s is not closed; the %s close of ' % (cur['m'], cur['d'][5:].replace('-', '/')) if cur['open'] else 'The %s close of ' % cur['m'], U(cur['px']), XE(cur['x']), U(cur['cv']), W, XE(thm['x']), thm['m'],
+                              (' On today\'s CVDD, a month-end close below %s lights it.' % U(gq['cut'])) if cur['open'] and gq['cut'] else '')))
+        if fs:
+            items.append(('每一輪第一根', 'First bar of each cycle', '%d 輪' % len(fs), '%d cycles' % len(fs), 'neu',
+                          '%s 各是那一輪第一根綠柱。月收盤之後一年內最多再跌 %s（收盤價），一年後 %s。%s同一輪後面又亮的 %d 根，一年後 %s 到 %s。' % (fz, wz, yz,
+                              '2018/11 早了一個月，最低收盤在 12/15；' if any(m_['m'] == '2018-11' for m_ in fs) else '', len(rest), S1(min(m_['y1'] for m_ in rest)).replace('.0', ''), S1(max(m_['y1'] for m_ in rest)).replace('.0', '')) if rest else '%s 各是那一輪第一根綠柱，之後一年內最多再跌 %s，一年後 %s。' % (fz, wz, yz),
+                          '%s each lit the first green bar of their cycle. After the month-end close price fell at most another %s (closes) within a year and was %s a year later.%s The %d later bars in the same cycles were %s to %s a year on.' % (fe, wz.replace('、', ', '), yz.replace('、', ', '),
+                              ' November 2018 came a month early; the lowest close was on Dec 15.' if any(m_['m'] == '2018-11' for m_ in fs) else '', len(rest), S1(min(m_['y1'] for m_ in rest)).replace('.0', ''), S1(max(m_['y1'] for m_ in rest)).replace('.0', '')) if rest else '%s each lit the first green bar of their cycle.' % fe))
+        c['modes'].append(dict(mz='月線綠柱', me='Monthly green bars', hz='月收盤是 CVDD 的幾倍', he='Month-end close ÷ CVDD', f='x2', log=1, rng=0, p=3, npc=1, hero=0, rows=rows,
+          ser=[ser(1, zh='月收盤 ÷ CVDD', en='Month-end close ÷ CVDD', col='c5', w=1.8), ser(2, zh='之前 %d 個月的最低' % W, en='Lowest of the prior %d months' % W, col='k2', dash='4 3', w=1)],
+          refs=[dict(v=1, col='dn', zh='CVDD', en='CVDD')], spans=spans, marks=marks,
+          leg=[['up', '綠柱：月收盤低於之前 4 年最低', 'Green bar: month-end close below the prior four-year low', 'box']],
+          say=own(items, hz_, he_),
+          dz='這是什麼：每個月最後一天的收盤是 CVDD 的幾倍（實線，上面一格是價格）。虛線是之前 %d 個月（約一次減半週期）月底的最低倍數；月收盤低於它，代表價格比過去 4 年任何一個月底都更貼近 CVDD，那個月就標綠柱。只用當時以前的資料，不是看著過去的底畫的線。'
+             '怎麼看：綠柱要等那個月收完才算數，不會提早告訴你底在哪，底通常已經在那個月裡。這個月還沒收時先用最新一天，綠柱畫淡、標「進行中」。'
+             '要保留的地方：外面常見的畫法是固定一條下軌（例如 −0.05），月收盤跌破就標綠。照標準 CVDD，各輪底部的月收盤離它一輪比一輪近（2015/01 高出 46%%、2022/12 高出 8%%），固定線只能事後對齊，所以這裡改成跟自己過去 4 年比。'
+             '48 個月也是看過結果才選的：改成 36 個月，2026/02、06、11 會多亮三次，之後又跌了 27%%–36%%。2011 年那一輪資料不夠 4 年，2020/03 單日崩跌沒有亮。只有三輪，只作讀值。' % W,
+          de='What it is: each month-end close as a multiple of CVDD (solid line, with price in the panel above). The dashed line is the lowest month-end multiple of the prior %d months (about one halving cycle); a close below it means price is nearer CVDD than at any month-end in four years, and that month gets a green bar. It uses only data available at the time, not a line drawn to fit past bottoms. '
+             'Reading it: a green bar counts only once the month closes, so it does not call the low in advance; the low is usually already inside that month. While the month is open the latest day is used, and the bar is drawn faint and marked "in progress". '
+             'Caveats: a common version draws a fixed lower band (such as −0.05) and marks months that close below it. On standard CVDD each cycle\'s bottom month closed nearer the line than the last (46%% above in January 2015, 8%% in December 2022), so a fixed band only fits in hindsight; this version compares with its own past four years instead. '
+             'The 48-month window was also chosen after seeing the results: with 36 months it would also have lit in February, June and November 2026, followed by further falls of 27%%–36%%. The 2011 cycle lacks four years of data, and the one-day crash of March 2020 did not light. Only three cycles; a reading only.' % W))
+        done.append('cvdd·green')
 
     # ── agecost：1–3 個月 ──
     cc, c = bv.get('c13'), X.get('agecost')
