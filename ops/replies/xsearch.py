@@ -12,7 +12,11 @@ fxtwitter 不能搜尋，所以分兩段：
      作者 1,000–30 萬粉、沒關注我們、不在固定名單、以前沒回過、平常瀏覽 50 以上；
      用 scan.py 同一套 12 分制排序，一個作者只列 1 則。輸出格式跟 discover.py 一樣。
 
-「有沒有關注我們」讀 log.py 的粉絲快取，太舊會提醒。"""
+「有沒有關注我們」讀 log.py 的粉絲快取，太舊會提醒。
+
+12/12 加 --list xbangdan：不用關鍵字，改用 from: 分批搜私人 ops/replies/xbangdan.json
+（X榜單財經 1千-1万、7 天漲粉榜）裡的帳號 N 小時內講 BTC 的原創帖；互關號單獨一批、放最後。
+第 2 段篩法一樣，加 --list xbangdan 只是把 note 開頭換成「X榜單找到」。"""
 import argparse, json, os, re, sys, time, urllib.parse
 from datetime import datetime, timezone
 
@@ -34,6 +38,28 @@ GROUPS = [
 JS = r"""const seen=new Set();for(let i=0;i<8;i++){document.querySelectorAll('article').forEach(a=>{const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.getAttribute('href')).find(h=>/^\/[^/]+\/status\/\d+$/.test(h));if(l)seen.add(l)});window.scrollBy(0,2500);await new Promise(r=>setTimeout(r,1500));} JSON.stringify([...seen])"""
 
 
+BTCQ = '(比特币 OR 比特幣 OR BTC OR 大饼 OR 大餅)'
+XB_BATCH = 18                                  # 一次搜幾個帳號：from: 太多 X 搜尋會不回
+
+
+def xb_accounts():
+    d = json.load(open(opsprivate.path('replies', 'xbangdan.json'), encoding='utf-8'))
+    age = (datetime.now() - datetime.strptime(d['updated'], '%Y-%m-%d')).days
+    if age > 7: print(f'⚠ X榜單名單是 {age} 天前抓的，照自動任務 SKILL B4 用內建瀏覽器重抓')
+    return d['accounts']
+
+
+def xb_urls(hours):
+    acc = xb_accounts()
+    out = []
+    for grp in ([a for a in acc if not a['mutual']], [a for a in acc if a['mutual']]):
+        hs = [a['h'] for a in grp]
+        for k in range(0, len(hs), XB_BATCH):
+            q = f'{BTCQ} ({" OR ".join("from:" + h for h in hs[k:k + XB_BATCH])}) -filter:replies -filter:retweets within_time:{int(hours)}h'
+            out.append('https://x.com/search?' + urllib.parse.urlencode({'q': q, 'src': 'typed_query', 'f': 'live'}))
+    return out
+
+
 def urls(hours):
     out = []
     for g in GROUPS:
@@ -51,11 +77,12 @@ def main():
     ap.add_argument('--max', type=int, default=300_000)
     ap.add_argument('--top', type=int, default=30)
     ap.add_argument('--all', action='store_true', help='低於 7 分的也列')
+    ap.add_argument('--list', choices=['xbangdan'], help='改用 from: 搜名單裡的帳號（xbangdan＝X榜單財經 1千-1万漲粉榜）')
     o = ap.parse_args()
 
     if o.urls or not o.files:
         print('逐個用內建瀏覽器打開，頁面載入後跑下面的 JS，回傳的陣列都存進同一個檔：\n')
-        for u in urls(min(o.hours, 6)):
+        for u in (xb_urls(o.hours) if o.list else urls(min(o.hours, 6))):
             print(u)
         print('\nJS：\n' + JS)
         return
@@ -67,6 +94,7 @@ def main():
 
     W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     wl = {a['handle'].lower() for a in W}
+    mutual = {a['h'].lower() for a in xb_accounts() if a['mutual']} if o.list else set()
     fol, fol_at = followers()
     known, skip, now = known_handles(), scan.done_ids(), time.time()
     if fol_at:
@@ -134,13 +162,14 @@ def main():
     for n, r in enumerate(kept, 1):
         s, a = r['s'], r['s']['author']
         print(f'| {n} | @{a.get("screen_name")}（{a.get("followers"):,}） | {"是" if (a.get("verification") or {}).get("verified") else "否"} '
-              f'| {r["hrs"]:.1f} | {r["med"]} | {"、".join(k for k, _ in r["tps"])} → {r["chart"] or "-"} '
+              f'| {r["hrs"]:.1f}{"（互關號）" if a.get("screen_name", "").lower() in mutual else ""} | {r["med"]} | {"、".join(k for k, _ in r["tps"])} → {r["chart"] or "-"} '
               f'| {s.get("likes")}／{s.get("replies")}／{s.get("views")} | {r["score"]} '
               f'| {(s.get("text") or "")[:50].replace(chr(10), " ").replace("|", "／")} | {s.get("url")} |')
     if why_n:
         print('\n排除：' + '、'.join(f'{w} {n} 則' for w, n in sorted(why_n.items(), key=lambda x: -x[1])))
     print('\n這只是初篩：寫之前用 fetch.py 讀原文，照 RULES.md 第 3 節第 1 點先判斷他在問、吐槽、講觀點還是分析數據。'
-          'note 用「xsearch.py 搜尋找到；<粉絲>；發文 N 小時」開頭。')
+          + ('note 用「X榜單找到；<粉絲>；發文 N 小時」開頭；標「互關號」的一天不超過 5 則。' if o.list else
+             'note 用「xsearch.py 搜尋找到；<粉絲>；發文 N 小時」開頭。'))
 
 
 if __name__ == '__main__':
