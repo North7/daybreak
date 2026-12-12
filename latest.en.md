@@ -719,7 +719,7 @@ Page: https://daybreak.aronlab.dev/en/charts/lthvs/
 
 Bearish: Coins over 1 year old are moving at 36,781 BTC a day (100th percentile), coins over 5 years at 15,566 (100th percentile).
 
-What it shows: How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages; the thin grey line is each day). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.
+What it shows: How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages; the grey bars are each day). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.
 
 Source: Bitview · 12/11
 
