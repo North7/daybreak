@@ -14,7 +14,7 @@ Overall: Short-term bearish: the bounce lasted one day; long-term in the bottom 
 
 BTC close $46,867 (-7.1%)
 
-144 charts. Today: 34 bullish, 51 bearish, 57 neutral, 2 reference charts without a lean.
+144 charts. Today: 37 bullish, 49 bearish, 56 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -528,7 +528,7 @@ Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $44.0K–$46.2K (−3.8%) and above $51.2K–$52.7K (+10.8%).
+Bullish: The brightest band below is $44.0K–$46.2K (−3.8%) and above $51.2K–$52.7K (+10.8%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
@@ -558,7 +558,7 @@ Page: https://daybreak.aronlab.dev/en/charts/bookimb/
 
 ### The current leg
 
-Neutral: technically still in the up-leg from 12/5, but after peaking at +17.2% it has given back about half, far short of a typical up-leg; a close at $42,866 would end it.
+Bearish: Neutral: technically still in the up-leg from 12/5, but after peaking at +17.2% it has given back about half, far short of a typical up-leg; a close at $42,866 would end it.
 
 What it shows: A new leg starts only after a 15% reversal on closes. Shading shows each leg's direction; markers give its size and length. The dashed line ends this leg: a close below it and the leg is over.
 
@@ -597,7 +597,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pullback/
 
 ### Sell Pressure Index and momentum quality
 
-Bearish: Pressure 99, momentum 0.21: pressure is building.
+Bullish: Pressure 99, momentum 0.21: pressure is building.
 
 What it shows: Home-made, from daily closes only. Momentum quality is the mean ÷ standard deviation of the last 21 daily returns × √21, mapped to 0–1 with the normal distribution (drawn × 100): near 1 for a fast, steady rise, near 0 for a fast, steady fall. The Sell Pressure Index is half a slow line and half a fast one. The slow line runs on a second, shorter momentum: the exponentially weighted mean ÷ standard deviation of daily returns (span 10 days, recent days weigh more), mapped to 0–1 the same way. It adds up each day that sits below 0.45 (more the further below) and drains at the same rate when above. The fast line uses the 5-day average of each day’s move ÷ the 30-day volatility: it adds when that average is negative and drains when positive, so a big down day moves it at once. Both are capped at 0–100 and a bounce pulls them back the same day; pressure reads 100 only when both lines are there, so a one- or two-day drop does not take it to 100. Pressure at 100 with momentum quality under 0.3 is the bottom combination; cyan bands run from each one until pressure resets. Pressure at 100 only says the short-term drop has run long; for how close the cycle floor is, also read relative unrealized profit: since 2012, of the days with pressure at 100, 100% were higher a year later when it was at or below 37.5%, and only 34% when above (pressure also reaches 100 early in bear markets). The backtest has only about twenty cases; a different close source or a small parameter change shifts the counts by a few. Since 2026-11-11 the index is calculated this way, and the history was recalculated. Reading only, not a trade signal.
 
@@ -607,7 +607,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sx/
 
 ### Short-Term Holder Supply in Profit (%)
 
-Bearish: Leaning bearish: almost all recent buyers are underwater, past the 90% line only bear markets reach, so the usual rebound signal fails here; their cost near $63K will cap rallies.
+Bullish: Leaning bearish: almost all recent buyers are underwater, past the 90% line only bear markets reach, so the usual rebound signal fails here; their cost near $63K will cap rallies.
 
 What it shows: The share of short-term holder coins currently in profit. Top pane: BTC weekly candles (log scale). "On the price" turns the same share (averaged over the last 5 days) into the colour of the price line: warmer means more short-term holders in profit, cooler more at a loss. In a trending market it can stay warm for months, so warm is not a top and cool is not a bottom. A reading only. Data note: an announced exchange cold-wallet migration moved 340.5K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -928,7 +928,7 @@ Page: https://daybreak.aronlab.dev/en/charts/pr-neg/
 
 ### USDT and USDC vs the dollar
 
-Neutral: USDT is 0.09% below $1 (7-day average)
+Bearish: USDT is 0.09% below $1 (7-day average)
 
 What it shows: The price of a stablecoin in dollars, minus 1. Switch between USDT (Coinbase price) and USDC (Bitstamp price; on Coinbase USDC converts 1:1 with dollars, so there is no traded price). Below 0 (a discount) means more people are selling USDT for dollars, which usually means stablecoins are being cashed out; above 0 (a premium) means more people are rushing into USDT. The blue-violet area is the 7-day average, the same line as the USDT part of the Coinbase premium Breakdown. The dashed line marks the lowest 5% of the 7-day average in four years (−0.123%); circles mark the deepest day of each break, labelled with the price change over the 30 days from the break. This is the price on one exchange, Coinbase, and others differ slightly; it is not the same as the Asia OTC USDT premium, which is USDT against the yuan. The large premium in March 2023 was money moving into USDT while USDC lost its peg. A reading only. The USDC view uses a cyan area and the same layout.
 
@@ -1144,7 +1144,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sthd/
 
 ### Dormancy
 
-Bearish: Coins spent had sat 31.2 days on average (30-day average), high: old coins are moving.
+Neutral: Coins spent had sat 31.2 days on average (30-day average), high: old coins are moving.
 
 What it shows: The average number of days each spent coin had been dormant. High means old coins are moving. Markers show the level at past cycle tops.
 
@@ -1246,7 +1246,7 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
-
+Bearish: 
 
 Page: https://daybreak.aronlab.dev/en/charts/fedmkt/
 

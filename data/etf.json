@@ -304,7 +304,7 @@
  ],
  "source": "CoinMarketCap",
  "source_url": "https://coinmarketcap.com/etf/bitcoin/",
- "updated_utc": "2026-12-11T06:53:27+00:00",
+ "updated_utc": "2026-12-12T00:13:05+00:00",
  "last_complete": "2026-12-10",
  "roll20": {
   "date": "2026-12-10",
@@ -3214,7 +3214,7 @@
    "d": "2026-12-03",
    "v": -8.62
   },
-  "vol_musd": 99257,
+  "vol_musd": 99273,
   "rows": [
    [
     19776,
