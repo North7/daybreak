@@ -1351,11 +1351,11 @@ try:
         def _tot(rows, sd): return {r_[0]: sum(r_[2]) for r_ in rows if r_[1] == sd}
         wa, wb = _tot(wide, 'a'), _tot(wide, 'b')
         def _top(d_, n_=5): return [[k_, round(v_, 1)] for k_, v_ in sorted(d_.items(), key=lambda z: -z[1])[:n_]]
-        def _lead(rows, bn, sd, keys):
+        def _lead(rows, bn, sd, keys, amt=False):   # 2026-12-12 Codex 檢視 02：amt＝連那家自己掛多少一起回（合計不是單一交易所）
             for r_ in rows:
                 if r_[0] == bn and r_[1] == sd:
-                    i_ = max(range(len(keys)), key=lambda j_: r_[2][j_]); return VEN[keys[i_]][0]
-            return None
+                    i_ = max(range(len(keys)), key=lambda j_: r_[2][j_]); return [VEN[keys[i_]][0], round(r_[2][i_], 1)] if amt else VEN[keys[i_]][0]
+            return [None, None] if amt else None
         rounds = {}
         for lv in range(int(vmid * 0.85 // 5000 + 1) * 5000, int(vmid * 1.15) - 999, 5000):
             sd = 'a' if lv > vmid else 'b'; d_ = wa if sd == 'a' else wb
@@ -1369,7 +1369,7 @@ try:
             ts=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), mid=round(vmid),
             wide=dict(step=1000, pct=WIDE_PCT, venues=wide_keys, rows=wide), near=dict(step=100, pct=NEAR_PCT, venues=near_keys, rows=near),
             meta={k_: dict(label=VEN[k_][0], kind=VEN[k_][1], quote=VEN[k_][2], bucket=VEN[k_][4], cov=COV[k_]) for k_ in OB},
-            walls=dict(ask=[x + [_lead(wide, x[0], 'a', wide_keys)] for x in _top(wa)], bid=[x + [_lead(wide, x[0], 'b', wide_keys)] for x in _top(wb)]),
+            walls=dict(ask=[x + _lead(wide, x[0], 'a', wide_keys, True) for x in _top(wa)], bid=[x + _lead(wide, x[0], 'b', wide_keys, True) for x in _top(wb)], cols='價位, %d 家合計（百萬美元）, 掛最多的一家, 那一家自己（百萬美元）' % len(wide_keys)),
             walls_spot=walls_spot, rounds=rounds, excluded_wide=excl,
             totals=dict(wide_bid=_sum(wide, 'b'), wide_ask=_sum(wide, 'a'), wide_bid_spot=_sum(wide, 'b', spot_i), wide_ask_spot=_sum(wide, 'a', spot_i),
                         near_bid=_sum(near, 'b'), near_ask=_sum(near, 'a')),

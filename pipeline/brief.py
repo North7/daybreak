@@ -39,17 +39,42 @@ try:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'next')); import leans as _ln
     _nx = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'next.js'), encoding='utf-8').read(); _nx = json.loads(_nx[_nx.index('{'):_nx.rindex('}') + 1])
     _pg = {c['k']: ch['id'] for ch in _nx['site']['chapters'] for g in ch.get('groups') or [] for c in g.get('charts') or []}
-    _lv = {}
-    try: _LS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'leans.json'), encoding='utf-8')).get('lv') or {}   # 2026-12-08 強度（1 略偏／2 明顯／3 強烈），網站上一次建置算的
-    except Exception: _LS = {}
-    for _k, _f in _ln.FN.items():
-        if _k not in _pg or _k in ('dawnc', 'regc', 'p6v', 'radarv', 'tm', 'soprf', 'avgdc', 'whalet'): continue   # 附屬卡和主卡同一個看法，不重複算
-        try: _v = _f(d)
-        except Exception: continue
-        if not _v: continue
-        _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[_v[0]] += 1; _st = _LS.get(_k); _e['cards'].append([_k, _v[0], _v[1]] + ([_st] if _st else []))
-        if _st and _st >= 2 and _v[0] in ('up', 'down'): _e['strong'][_v[0]] += 1
-    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數在自己近 4 年排多極端；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒（短線）', pages=_lv)
+    # 2026-12-12 Codex 檢視 04：日報的張數改讀網頁發布的方向（data/next-*.js，和卡片、概覽同一份：AI 判讀蓋過的方向、排除共用判讀 say.copy 和沒資料的卡），
+    #   強度也讀卡片上的 lv（不再讀 leans.json，那份 12/09–12/11 沒提交，強度停在 12/08）。另外照 horizon.py 分短線／中線／長線（hz），
+    #   「短線」只能用 hz.s 的張數；三頁合計要寫「賣壓、買盤、槓桿三頁」。讀不到發布檔才退回規則原始方向（舊做法）
+    _lv, _hz, _seen = {}, {}, set()
+    _dd = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+    def _walk(o, pg):
+        if isinstance(o, dict):
+            y = o.get('say') if isinstance(o.get('say'), dict) else None
+            if o.get('k') and y is not None:
+                v = next((q for q in y.get('items') or [] if q.get('view')), None)
+                if v and v.get('tone') in ('up', 'down', 'neu') and not y.get('copy') and not o.get('na') and o['k'] not in _seen:
+                    _seen.add(o['k']); t = v['tone']; st = int(v['lv']) if str(v.get('lv') or '').isdigit() else None
+                    _e = _lv.setdefault(pg, dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[t] += 1; _e['cards'].append([o['k'], t, v.get('vz') or ''] + ([st] if st else []))
+                    if st and st >= 2 and t in ('up', 'down'): _e['strong'][t] += 1
+                    h = v.get('hr') or o.get('hr')
+                    if h:
+                        _h = _hz.setdefault(h, dict(up=0, down=0, neu=0, strong=dict(up=0, down=0))); _h[t] += 1
+                        if st and st >= 2 and t in ('up', 'down'): _h['strong'][t] += 1
+                return
+            for x in o.values(): _walk(x, pg)
+        elif isinstance(o, list):
+            for x in o: _walk(x, pg)
+    for _p in ('cycle', 'lv', 'sell', 'buy', 'lev'):
+        try: _s = open(os.path.join(_dd, 'next-%s.js' % _p), encoding='utf-8').read(); _walk(json.loads(_s[_s.index(']=') + 2:_s.rindex(']') + 1]), _p)
+        except Exception: _lv, _hz = {}, {}; break
+    if not _lv:
+        try: _LS = json.load(open(os.path.join(_dd, 'leans.json'), encoding='utf-8')).get('lv') or {}
+        except Exception: _LS = {}
+        for _k, _f in _ln.FN.items():
+            if _k not in _pg or _k in ('dawnc', 'regc', 'p6v', 'radarv', 'tm', 'soprf', 'avgdc', 'whalet'): continue   # 附屬卡和主卡同一個看法，不重複算
+            try: _v = _f(d)
+            except Exception: continue
+            if not _v: continue
+            _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[_v[0]] += 1; _st = _LS.get(_k); _e['cards'].append([_k, _v[0], _v[1]] + ([_st] if _st else []))
+            if _st and _st >= 2 and _v[0] in ('up', 'down'): _e['strong'][_v[0]] += 1
+    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數在自己近 4 年排多極端；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒。pages 是按頁數，頁面不等於時間長度：sell＋buy＋lev 要寫「賣壓、買盤、槓桿三頁」，不能寫「短線三頁」；hz 是按看法管多久（s 短線／m 中線／l 長線，和找圖的篩選同一套），講「短線」就用 hz.s', pages=_lv, hz=_hz)
 except Exception as _e:
     out['leans'] = dict(error=repr(_e))
 # 2026-12-02 日報三層：X 日報的「位置」兩行（市場階段＋往下一階段的進度、ETF 7 個交易日）照這裡抄，和分享圖同一份（pipeline/post_facts.py）

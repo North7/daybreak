@@ -88,10 +88,13 @@ def build(L, N, E, dn, pm):
           dz='幾個關鍵讀數今天和前一天（%s）比變了多少，變化大的排前面。「平常算不算大」是和這個讀數過去一年每天的變化比；只有變化偏大的才上色，平常的小波動不用太在意。%s' % (md(DL['d0']), ('今天動得比平常大的是' + '、'.join(x['zh'].split('（')[0] for x in big) + '。') if big else '今天沒有哪一項動得比平常大。'),
           de='How much a few key readings moved since the previous day (%s), biggest moves first. "Usual or not" compares today\'s move with every day of the past year; only larger-than-usual moves are coloured, ordinary wiggles are not worth much attention. %s' % (md(DL['d0']), ('Moving more than usual today: ' + ', '.join(x['en'].split(' (')[0] for x in big) + '.') if big else 'Nothing moved more than usual today.'),
           list=dict(rows=[row(x['zh'], x['en'], v=dv(x)[0], ve=dv(x)[1], col='ac' if x['lvl'] == 2 else 'c5' if x['lvl'] == 1 else 'k2', nz=dz(x)[0], ne=dz(x)[1]) for x in DL['rows']]))
-    G = ([dict(zh='跟昨天比', en='Since yesterday', sz='幾個關鍵讀數今天變了多少，變化大的排前面', se='How key readings moved since yesterday, biggest first', charts=[c_dlt])] if c_dlt else []) + \
+    # 2026-12-12 Codex 檢視：手機上「今日發現」在 10,811px 才出現，前面是 8 則新聞和 8 篇研報；影響今天怎麼讀圖卡的事（例如 Upbit 搬錢包）就藏在後面。
+    #   改成頭條之後先放今日發現和之前發現的追蹤，再跟昨天比、六個問題，新聞和研報放最後
+    G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find, c_fol])] + \
+        ([dict(zh='跟昨天比', en='Since yesterday', sz='幾個關鍵讀數今天變了多少，變化大的排前面', se='How key readings moved since yesterday, biggest first', charts=[c_dlt])] if c_dlt else []) + \
         [dict(zh='六個問題各一句', en='The six questions, one line each', sz='每個問題今天的結論，點進去看證據', se="Today's verdict on each question; open the page for the evidence", charts=qc),
          dict(zh='今天要做什麼', en='What to do today', sz='行動、變化、接下來的日子', se='Actions, changes and dates ahead', charts=[c_act, c_chg, c_evt]),
-         dict(zh='消息', en='News', sz='新聞、研報、今天的發現', se="News, research and today's findings", charts=[c_news, c_res, c_find, c_fol])]
+         dict(zh='消息', en='News', sz='新聞和研報', se='News and research', charts=[c_news, c_res])]
     st = N.get('stance') or {}; ste = E.get('stance') or {}; W = N.get('watch') or []; WE = E.get('watch') or []
     brief = dict(edition=N.get('edition'), date=N.get('date'), hz=N.get('headline') or '', he=E.get('headline') or N.get('headline') or '', sz=N.get('summary') or '', se=E.get('summary') or N.get('summary') or '',
                  st=[st.get('label') or '', ste.get('label') or st.get('label') or '', st.get('tone') or 'neutral'], close=close, chg=L['price']['bar']['chg_pct'],

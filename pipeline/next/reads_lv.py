@@ -138,10 +138,19 @@ def liq(L):
 def book(L):
     ob = L['orderbook']; t = ob['totals']; r = t['wide_bid'] / t['wide_ask']; ask = ob['walls']['ask'][0]; bid = ob['walls']['bid'][0]
     lab = lambda s: s.replace(' 永續', '')
+    # 2026-12-12 Codex 檢視 02：牆的金額是 7 家交易所在這 $1,000 格裡的合計，不是一家掛的，也不代表有一筆這麼大的單。舊資料沒有「那一家自己」就只寫掛最多的是誰
+    nv = len((ob.get('wide') or {}).get('venues') or []) or 7
+    def _la(w, sd):   # 那一家自己掛多少：資料有就用，沒有就從 wide.rows 的分項找最大的
+        if len(w) > 3 and w[3] is not None: return w
+        r_ = next((r for r in (ob.get('wide') or {}).get('rows') or [] if r[0] == w[0] and r[1] == sd), None)
+        return list(w[:3]) + [max(r_[2]) if r_ else None]
+    ask, bid = _la(ask, 'a'), _la(bid, 'b')
+    wz = lambda w: ('%d 家合計 $%dM，掛最多的是 %s $%dM' % (nv, round(w[1]), lab(w[2]), round(w[3]))) if len(w) > 3 and w[3] is not None else ('%d 家合計 $%dM，掛最多的是 %s' % (nv, round(w[1]), lab(w[2])))
+    we = lambda w: ('$%dM across %d venues, the most on %s at $%dM' % (round(w[1]), nv, lab(w[2]).replace('Hyperliquid', 'Hyperliquid perps'), round(w[3]))) if len(w) > 3 and w[3] is not None else ('$%dM across %d venues, the most on %s' % (round(w[1]), nv, lab(w[2]).replace('Hyperliquid', 'Hyperliquid perps')))
     sz = '±15%% 內買單 $%dM、賣單 $%dM，買賣比 %.2f%s。' % (round(t['wide_bid']), round(t['wide_ask']), r, '，下方承接較厚' if r >= 1.2 else '，上方賣單較厚' if r <= .83 else ''); se = 'Within ±15%%: $%dM of bids and $%dM of asks, a ratio of %.2f%s.' % (round(t['wide_bid']), round(t['wide_ask']), r, ': thicker support below' if r >= 1.2 else ': heavier selling above' if r <= .83 else '')
     return sz, se, [
-        it('最大賣牆', 'Largest ask wall', '%s–%s' % (kk(ask[0]), kk(ask[0] + 1000)), '%s–%s' % (kk(ask[0]), kk(ask[0] + 1000)), 'neu', '%s 掛了 $%dM；掛單隨時可撤，假牆很常見。' % (lab(ask[2]), round(ask[1])), '$%dM on %s; orders can be pulled, and fake walls are common.' % (round(ask[1]), lab(ask[2]).replace('Hyperliquid', 'Hyperliquid perps'))),
-        it('最大買牆', 'Largest bid wall', '%s–%s' % (kk(bid[0]), kk(bid[0] + 1000)), '%s–%s' % (kk(bid[0]), kk(bid[0] + 1000)), 'neu', '%s 掛了 $%dM；同樣可以隨時撤。' % (lab(bid[2]), round(bid[1])), '$%dM on %s; it can be pulled too.' % (round(bid[1]), lab(bid[2]).replace('Hyperliquid', 'Hyperliquid perps'))),
+        it('最大賣牆', 'Largest ask wall', '%s–%s' % (kk(ask[0]), kk(ask[0] + 1000)), '%s–%s' % (kk(ask[0]), kk(ask[0] + 1000)), 'neu', wz(ask) + '；掛單隨時可撤，假牆很常見。', we(ask) + '; orders can be pulled, and fake walls are common.'),
+        it('最大買牆', 'Largest bid wall', '%s–%s' % (kk(bid[0]), kk(bid[0] + 1000)), '%s–%s' % (kk(bid[0]), kk(bid[0] + 1000)), 'neu', wz(bid) + '；同樣可以隨時撤。', we(bid) + '; it can be pulled too.'),
         it('快照時間', 'Snapshot', ob['ts'][11:16] + ' UTC', ob['ts'][11:16] + ' UTC', 'neu', '%s 的一張快照，七個交易所每 $1,000 一格。' % md(ob['ts'][:10]), 'One snapshot on %s across seven venues, per $1,000.' % mde(ob['ts'][:10]))]
 
 def legs(L):

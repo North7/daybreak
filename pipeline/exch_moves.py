@@ -30,6 +30,24 @@ SETS = [
                 'bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc', 'bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph', 'bc1qufj6y9n2l7r738n53gydte9j65qar6ja06m33m',
                 'bc1qvymnhqx5r0w26yklqurxwkf2p34sagtlnnpnkr']),
 ]
+# 2026-12-12 Codex 檢視 03：交易所沒公布地址、只有第三方追到的搬移（「待核對」）。SETS 的做法要官方公布、鏈上對得到的地址，這裡的不能扣，
+#   也不拿兩個來源相近的數字直接相減（交易所淨流出 206,131 和 Upbit 200,940 是不同口徑）。只做兩件事：
+#   1. 交易所餘額、淨流量兩張卡在 window 天內不表態（leans.py：讀數照列，標「搬移待核對」，不算進多空統計）；
+#   2. cards 裡的卡在「這是什麼」最後加一句資料說明（next/build.py _pend_note）。有了官方地址就搬進 SETS，這裡刪掉。
+#   cards＝12/10 單日跳動對得上的卡：交易所兩張、老幣移動、各幣齡損益、老幣獲利、VDD 倍數、SOPR（長期持有者）、長期持有者虧損三張
+PEND = [
+    dict(id='upbit-2026-12', who='Upbit', date='2026-12-10', btc=200940, window=30,
+         zh='Upbit 12/10 的內部搬移', en="Upbit's internal transfer on Dec 10",
+         src='Galaxy Research 2026-12-11', url='https://www.galaxy.com/insights/research/bitcoin-post-quantum-address-migration',
+         cards=['exch', 'exflow', 'oldc', 'agepl', 'oldpl', 'vddm', 'soprf', 'lthrl', 'lthpk', 'lthvs']),
+]
+def pending(date, card=None):
+    """date 當天還在 window 內的待核對搬移（card 給了就只回影響這張卡的）"""
+    if not date: return []
+    d = dt.date.fromisoformat(date[:10])
+    return [p for p in PEND if 0 <= (d - dt.date.fromisoformat(p['date'])).days < p['window'] and (card is None or card in p['cards'])]
+
+
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'exch_moves.json')
 MINBTC, PAGES = 1.0, 40   # 一天變化不到 1 顆不理；每個地址最多翻 40 頁（1,000 筆）
 STATE = {}                # apply() 跑完後每組的 {days, lots}，fix_bv 用（沒先跑 apply 就讀快取）

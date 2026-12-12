@@ -32,10 +32,23 @@ def side(s, which):
     m = re.search(which + r'偏?([多空中])', s or ''); return DIR[m.group(1)] if m else None
 
 
+def sides(short, label='', summ=''):
+    """2026-12-12 Codex 檢視：12/09 的立場寫成「短線轉中性」（不是「短中長多」），舊的只認「短X長Y」，短線長線都記成空白、中性日漏掉。
+    先認「短X長Y」；認不到就各自找「短線（轉）偏多／偏空／中性」，依序看 stance.short、stance.label、摘要的標籤"""
+    m = re.fullmatch(r'短([多空中])長([多空中])', (short or '').strip())
+    if m: return DIR[m.group(1)], DIR[m.group(2)]
+    def one(k):
+        for t in (short, label, summ):
+            q = re.search(k + r'(?:仍|還是|轉為|轉)?(?:偏([多空])|(中性))', t or '')
+            if q: return DIR[q.group(1)] if q.group(1) else 'neu'
+        return None
+    return one('短線'), one('長線')
+
+
 def row(n, close, leans=None, commit=None, ts=None):
     st = n.get('stance') or {}; sh = st.get('short') or ''; summ = n.get('summary') or ''
-    m = re.fullmatch(r'短([多空中])長([多空中])', sh.strip())
-    why = lambda k: (re.search(k + r'偏[多空中]性?[：:]\s*(.+?)\s*(?=(?:短線偏|長線偏)[多空中]性?[：:]|轉折點[：:]|\n|$)', summ) or [None, None])[1]   # 摘要三句常接在同一行，切到下一個標籤為止
+    sst, slt = sides(sh, st.get('label'), summ)
+    why = lambda k: (re.search(k + r'(?:偏[多空中]性?|中性)[：:]\s*(.+?)\s*(?=(?:短線|長線)(?:偏[多空中]性?|中性)[：:]|轉折點[：:]|\n|$)', summ) or [None, None])[1]   # 摘要三句常接在同一行，切到下一個標籤為止；12/12 也認「短線中性：」
     kind = 'turning' if n['date'] >= '2026-12-06' else 'exit'
     W = [dict(label=w.get('label'), value=w.get('value'), dir=(None if not close or not isinstance(w.get('value'), (int, float)) else 'up' if w['value'] > close else 'down')) for w in n.get('watch') or []]
     lz = None
@@ -43,7 +56,7 @@ def row(n, close, leans=None, commit=None, ts=None):
         t = leans.get('today') or {}; v = [x if isinstance(x, str) else (x or {}).get('l') for x in t.values()]
         lz = dict(up=v.count('up'), down=v.count('down'), neu=v.count('neu'), n=len(v))
     return dict(date=n['date'], edition=n.get('edition'), rev=None, written_utc=ts or n.get('written_utc'), commit=commit, close=close,
-                st=DIR[m.group(1)] if m else None, lt=DIR[m.group(2)] if m else None, st_why=why('短線'), lt_why=why('長線'),
+                st=sst, lt=slt, st_why=why('短線'), lt_why=why('長線'),
                 headline=n.get('headline'), stance_label=st.get('label'), stance_short=sh or None, tone=st.get('tone'),
                 watch_kind=kind, watch=W, leans=lz, h=dict(st=7, lt=[30, 90, 365]))
 

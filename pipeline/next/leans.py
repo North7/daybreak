@@ -57,9 +57,22 @@ def kp(L):
     if k['a7'] >= 5:
         t = better(k['hot90'], k['base90'], gap=0); return V('down' if t == 'down' else 'neu', '韓國散戶在追價', 'Korean retail is chasing', '溢價衝上 5%% 之後 90 天中位數 %s，%s任一天的 %s。' % (pc(k['hot90']['med']), '差於' if t == 'down' else '不輸', pc(k['base90']['med'])), 'After topping 5%%, the 90-day median was %s versus %s on any day.' % (pc(k['hot90']['med']), pc(k['base90']['med'])), '溢價回到 2% 以下', 'The premium back under 2%')
     return V('neu', '韓國沒有過熱', 'No Korean froth', '溢價在常態範圍，散戶沒有追價。', 'The premium is in its normal range: no retail chase.', '7 日平均衝上 5%', 'A 7-day average above 5%')
+def _pend(d, k):   # 2026-12-12 Codex 檢視 03：沒公布地址的交易所搬移（exch_moves.PEND）還在窗口內
+    try:
+        import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); import exch_moves as _em
+        return _em.pending(d, k)
+    except Exception: return []
+def _pz(p): return ('%.1f' % (p['btc'] / 1e4)).rstrip('0').rstrip('.') + ' 萬顆', ('%.0fK BTC' % (p['btc'] / 1e3))
 def exflow(L):
-    x = F(L)['exflow']
-    if x['pct4'] <= 10 and x['out_r90']['med'] > x['base90']['med']: return V('up', '幣在大量離開交易所', 'Coins are leaving exchanges fast', '30 天淨流出在近 4 年最低 10%%；過去這種時候 90 天後中位數 %s，好過任一天的 %s。' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), 'The 30-day outflow is in the lowest tenth of four years; past cases had a 90-day median of %s versus %s on any day.' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), '轉為淨流入', 'A turn to net inflows')
+    x = F(L)['exflow']; pm = _pend(x.get('date'), 'exflow'); lo = x['pct4'] <= 10; ok = x['out_r90']['med'] > x['base90']['med']
+    rz = '30 天淨%s %s 顆，在近 4 年排第 %.0f 百分位' % ('流出' if x['s30'] < 0 else '流入', format(abs(int(x['s30'])), ','), x['pct4']); re_ = '30-day net %s of %s BTC, at the %.0fth percentile of four years' % ('outflow' if x['s30'] < 0 else 'inflow', format(abs(int(x['s30'])), ','), x['pct4'])
+    if pm:   # 讀數照列、不表態，分開講：多極端、資料有沒有被干擾、對價格的意思
+        p = pm[0]; qz, qe = _pz(p)
+        return V('neu', '搬移待核對', 'Transfer under review', '%s；其中有 %s約 %s（%s），交易所沒有公布地址，資料還沒扣掉，先不據此判斷方向。' % (rz, p['zh'], qz, p['src']),
+                 '%s; it includes %s of about %s (%s). The exchange did not publish addresses and the data is not corrected yet, so no call from it.' % (re_, p['en'], qe, p['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
+    if lo and ok: return V('up', '幣在大量離開交易所', 'Coins are leaving exchanges fast', '30 天淨流出在近 4 年最低 10%%；過去這種時候 90 天後中位數 %s，好過任一天的 %s。' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), 'The 30-day net outflow is in the bottom tenth of four years; 90 days later the median was %s, better than %s on any day.' % (pc(x['out_r90']['med']), pc(x['base90']['med'])), '流出退回平常', 'Outflows back to normal')
+    if lo: return V('neu', '流出很多，但過去沒有比較好', 'Heavy outflows, but no better afterwards', '%s，很極端；但過去 %d 段大量流出之後，90 天後中位數 %s，不比任一天的 %s，所以不指方向。' % (rz, x['out_r90']['n'], pc(x['out_r90']['med']), pc(x['base90']['med'])),
+                    '%s: extreme. But after %d past stretches of heavy outflow the 90-day median was %s, no better than %s on any day, so no direction.' % (re_, x['out_r90']['n'], pc(x['out_r90']['med']), pc(x['base90']['med'])), '', '')
     if x['pct4'] >= 90: return V('down', '幣在大量流入交易所', 'Coins are flooding exchanges', '30 天淨流入在近 4 年最高 10%：潛在賣壓增加。', 'The 30-day inflow is in the top tenth of four years: more coins ready to sell.', '轉為淨流出', 'A turn to net outflows')
     return V('neu', '流量在平常範圍', 'Flows are ordinary', '30 天淨流量不極端；流量本身分不出方向。', 'The 30-day net flow is not extreme; flows alone do not set direction.')
 def whcorr(L):   # 2026-11-29 同一週的相關，沒有回測，不指方向
@@ -70,8 +83,17 @@ def ssro(L):   # 2026-12-01 藍區之後和任一天差不多，不指方向
              '比近 200 天便宜，場邊的錢相對多；但過去藍區的日子，之後漲跌和任一天差不多，不指方向。' if x.get('blue') else '比近 200 天貴；過去紅區之後的漲跌和任一天差不多，不指方向。',
              'Cheaper than the past 200 days, with more money on the sidelines; but past blue-zone days did about as well as any day, so no direction.' if x.get('blue') else 'Dearer than the past 200 days; past red-zone days did about as well as any day, so no direction.', '', '')
 def exch(L):
-    c = O(L)['exchange']['exchange_supply_chg30_pct']
-    return V('up', '交易所存幣在減', 'Exchange balances are falling', '幣被提走保管，潛在賣壓變少。', 'Coins are being withdrawn, which lowers potential selling.', '30 天轉為增加', 'A 30-day increase') if c < 0 else V('down', '交易所存幣在增', 'Exchange balances are rising', '幣在流進交易所，潛在賣壓增加。', 'Coins are moving onto exchanges, which adds potential selling.', '30 天轉為減少', 'A 30-day decrease')
+    # 2026-12-12 Codex 檢視 03：原本只看 30 天變化的正負就表態（沒有回測），Upbit 搬移那天還標強烈偏多。
+    #   改成和交易所淨流量同一套回測（餘額本來就是流量推算，lean_str 也拿 exflow 排強度）：夠極端、而且過去之後比任一天好才偏多；搬移待核對時不表態
+    c = O(L)['exchange']['exchange_supply_chg30_pct']; x = F(L)['exflow']; pm = _pend(x.get('date'), 'exch')
+    if pm:
+        p = pm[0]; qz, qe = _pz(p)
+        return V('neu', '搬移待核對', 'Transfer under review', '30 天 %s；其中有 %s約 %s（%s），幣沒有離開交易所，只是換到資料還沒認出的新地址，先不據此判斷方向。' % (pc(c), p['zh'], qz, p['src']),
+                 '%s over 30 days; it includes %s of about %s (%s). The coins did not leave the exchange, they moved to new addresses the data does not recognise yet, so no call from it.' % (pc(c), p['en'], qe, p['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
+    if c < 0 and x['pct4'] <= 10 and x['out_r90']['med'] > x['base90']['med']: return V('up', '交易所存幣在減', 'Exchange balances are falling', '30 天 %s，減得在近 4 年最快 10%%；過去這種時候 90 天後中位數 %s，好過任一天的 %s。' % (pc(c), pc(x['out_r90']['med']), pc(x['base90']['med'])), '%s over 30 days, among the fastest tenth of four years; 90 days later the median was %s, better than %s on any day.' % (pc(c), pc(x['out_r90']['med']), pc(x['base90']['med'])), '減少的速度退回平常', 'The decline slowing to normal')
+    if c > 0 and x['pct4'] >= 90: return V('down', '交易所存幣在增', 'Exchange balances are rising', '30 天 %s，增得在近 4 年最快 10%%：潛在賣壓增加。' % pc(c), '%s over 30 days, among the fastest tenth of four years: more coins ready to sell.' % pc(c), '轉為減少', 'A turn to falling balances')
+    return V('neu', '存幣在%s，但過去之後沒有比較好' % ('減' if c < 0 else '增') if x['pct4'] <= 10 or x['pct4'] >= 90 else '存幣變化不極端', 'Balances %s, but no better afterwards' % ('falling' if c < 0 else 'rising') if x['pct4'] <= 10 or x['pct4'] >= 90 else 'No extreme change in balances',
+             '30 天 %s；過去大量流出之後 90 天中位數 %s，不比任一天的 %s，存幣多少本身不指方向。' % (pc(c), pc(x['out_r90']['med']), pc(x['base90']['med'])), '%s over 30 days; after heavy outflows the 90-day median was %s, no better than %s on any day, so balances alone set no direction.' % (pc(c), pc(x['out_r90']['med']), pc(x['base90']['med'])), '', '')
 def ad(L):
     a = O(L)['ad']; y = a['y1']; x_ = a.get('adj') or {}   # 2026-11-27 搬家或回音落在窗口裡時，用扣掉它們的版本表態
     a = dict(a, value=x_['value']) if x_.get('on30') else a; y = dict(y, value=x_['y1']) if x_.get('on1y') and x_.get('y1') is not None else y
@@ -592,7 +614,11 @@ def vddm(L):   # 2026-11-25 VDD 倍數（bv_more.py 第 10 項）：嚴格版底
     if q['v'] > 2.9: return V('neu', '熱區', 'Hot zone', '放久的幣大量移動，過去多在牛市段出現，不能單獨當頂部訊號。', 'Long-held coins are moving heavily; this has mostly shown up in bull phases and is not a top signal on its own.', '回到 1.4 以下', 'A drop below 1.4')
     return V('neu', '沒有背離', 'No divergence', 'VDD 倍數 %.2f，價格和放久的幣的動靜沒有反向。' % q['v'], 'VDD Multiple %.2f, with no split between price and old-coin movement.' % q['v'], '價格在低點、倍數升到 60 天前的 2 倍以上', 'Price at a low with the multiple at 2× its level 60 days earlier')
 def oldc(L):
-    y5 = O(L)['bvx']['old']['y5']
+    y5 = O(L)['bvx']['old']['y5']; pm = _pend(L['meta']['bar_date'], 'oldc')
+    if pm and y5['pct'] >= 90:   # 2026-12-12 最高 10% 的讀數裡有待核對的搬移：讀數照列，先不表態
+        p = pm[0]; qz, qe = _pz(p)
+        return V('neu', '搬移待核對', 'Transfer under review', '5 年以上的幣第 %d 分位，但 %s約 %s 也算在裡面（%s），只是換地址、不是賣，先不據此判斷方向。' % (y5['pct'], p['zh'], qz, p['src']),
+                 '5-year-old coins at the %dth percentile, but %s of about %s is counted in (%s). It is a change of address, not selling, so no call from it.' % (y5['pct'], p['en'], qe, p['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
     if y5['pct'] >= 90: return V('down', '老幣大量移動', 'Old coins are moving', '5 年以上的幣移動量在 2016 年以來最高 10%。', '5-year-old coins are moving at a top-tenth pace since 2016.', '回到平常', 'A return to normal')
     return V('neu', '老幣移動在平常範圍', 'Old-coin moves are ordinary', '5 年以上的幣第 %d 分位，不算多。' % y5['pct'], '5-year-old coins at the %dth percentile: not heavy.' % y5['pct'], '升到最高 10%', 'A move into the top tenth')
 

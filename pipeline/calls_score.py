@@ -28,7 +28,14 @@ def load():
     first = {}
     for r in R:
         if r['date'] not in first or r['rev'] < first[r['date']]['rev']: first[r['date']] = r
-    return C, [first[d] for d in sorted(first)]
+    out = [first[d] for d in sorted(first)]
+    # 2026-12-12 Codex 檢視：舊版記帳漏掉不是「短X長Y」寫法的立場（12/09「短線轉中性」）。記帳檔只增不改，這裡用存下來的原文重新認，標 fixed 讓明細看得出是補認的
+    import calls_log as _cl
+    for r in out:
+        if r['date'] >= '2026-11-16' and not (r.get('st') or r.get('lt')):
+            a, b = _cl.sides(r.get('stance_short'), r.get('stance_label'))
+            if a or b: r.update(st=a, lt=b, fixed=1)
+    return C, out
 
 
 def ret(C, d, h):
@@ -43,7 +50,7 @@ def group(C, rows, call, h, name, note=''):
         c = call(r)
         if c not in ('up', 'down', 'neu'): continue
         x = ret(C, r['date'], h)
-        det.append(dict(date=r['date'], call=c, ret=None if x is None else round(x, 1), hit=None if x is None or c == 'neu' else (x > 0) == (c == 'up'),
+        det.append(dict(date=r['date'], call=c, ret=None if x is None else round(x, 1), rx=x, hit=None if x is None or c == 'neu' or x == 0 else (x > 0) == (c == 'up'),   # 2026-12-12 平盤不算對錯；基準比較用沒四捨五入的 rx
                         due=(D(r['date']) + dt.timedelta(h)).isoformat()))
     done = [x for x in det if x['ret'] is not None]; sc = [x for x in done if x['hit'] is not None]; pend = [x for x in det if x['ret'] is None]
     ind, last = [], None                      # 不重疊：每隔 h 天取一筆
@@ -51,8 +58,8 @@ def group(C, rows, call, h, name, note=''):
         if last is None or (D(x['date']) - last).days >= h: ind.append(x); last = D(x['date'])
     pc = lambda a, b: round(100 * a / b) if b else None
     return dict(name=name, note=note, h=h, n=len(sc), hits=sum(x['hit'] for x in sc), pct=pc(sum(x['hit'] for x in sc), len(sc)),
-                up_pct=pc(sum(x['ret'] > 0 for x in sc), len(sc)), down_pct=pc(sum(x['ret'] < 0 for x in sc), len(sc)),
-                mean=round(sum(x['ret'] for x in sc) / len(sc), 1) if sc else None, neu=sum(1 for x in done if x['call'] == 'neu'),
+                up_pct=pc(sum(x['rx'] > 0 for x in sc), len(sc)), down_pct=pc(sum(x['rx'] < 0 for x in sc), len(sc)),
+                mean=round(sum(x['rx'] for x in sc) / len(sc), 1) if sc else None, neu=sum(1 for x in done if x['call'] == 'neu'),
                 ind_n=len(ind), ind_hits=sum(x['hit'] for x in ind), calls={k: sum(1 for x in sc if x['call'] == k) for k in ('up', 'down')},
                 span=[sc[0]['date'], sc[-1]['date']] if sc else None, pending=len(pend), next_due=min((x['due'] for x in pend), default=None), det=det)
 
@@ -82,7 +89,12 @@ def score():
     G += [group(C, ex, lambda r: r.get('lt'), h, '長線立場 → %d 天後' % h) for h in (30, 90, 365)]
     bull = [r for r in rows if not (r.get('st') or r.get('lt')) and '牛市' in ((r.get('stance_short') or '') + (r.get('stance_label') or ''))]
     G.append(group(C, bull, lambda r: 'up', 30, '階段標籤「牛市」→ 30 天後', '10/09–11/15 的立場只寫階段標籤，這裡事後把「牛市」對應成長線偏多'))
-    flips = dict(st=sum(1 for a, b in zip(ex, ex[1:]) if a.get('st') != b.get('st')), lt=sum(1 for a, b in zip(ex, ex[1:]) if a.get('lt') != b.get('lt')))
+    def chg(k):   # 沒表態（None）的日子跳過，不算翻轉
+        d_ = [r.get(k) for r in ex if r.get(k)]; return sum(1 for a, b in zip(d_, d_[1:]) if a != b)
+    flips = dict(st=chg('st'), lt=chg('lt'))
+    def rev(k):   # 2026-12-12 分開「多空反向」（中間經過中性也算，只看有方向的前後兩次）和「轉中性／從中性開始有方向」
+        d_ = [r.get(k) for r in ex if r.get(k) in ('up', 'down')]; return sum(1 for a, b in zip(d_, d_[1:]) if a != b)
+    flips.update(st_rev=rev('st'), lt_rev=rev('lt'))
     ready = (flips['st'] + flips['lt']) >= MIN_FLIPS and G[0]['ind_n'] >= MIN_WEEKS
     return dict(asof=max(C), first=rows[0]['date'], last=rows[-1]['date'], days=len(rows), explicit=len(ex), explicit_from=ex[0]['date'] if ex else None,
                 groups=G, flips=flips, levels=levels(C, rows), ready=ready, need=dict(flips=MIN_FLIPS, weeks=MIN_WEEKS), rows=rows, closes=C)
@@ -96,7 +108,7 @@ def text(S):
         L.append('- %s：%d 次對 %d 次（%d%%）｜同一批日子都猜漲 %d%%、都猜跌 %d%%｜平均 %+.1f%%｜判讀 偏多 %d／偏空 %d｜不重疊 %d 次對 %d 次｜%s–%s｜還在等 %d 筆%s%s'
                  % (g['name'], g['n'], g['hits'], g['pct'], g['up_pct'], g['down_pct'], g['mean'], g['calls']['up'], g['calls']['down'], g['ind_n'], g['ind_hits'], g['span'][0], g['span'][1], g['pending'],
                     ('（最早 %s）' % g['next_due']) if g['next_due'] else '', ('｜' + g['note']) if g['note'] else ''))
-    L.append('- 立場翻轉：短線 %d 次、長線 %d 次' % (S['flips']['st'], S['flips']['lt']))
+    L.append('- 立場翻轉：短線 %d 次（其中多空反向 %d 次）、長線 %d 次（反向 %d 次）；其餘是轉中性或從中性開始有方向' % (S['flips']['st'], S['flips'].get('st_rev', 0), S['flips']['lt'], S['flips'].get('lt_rev', 0)))
     lv = S['levels']
     if lv:
         tr = [x for x in lv if x['hit']]
