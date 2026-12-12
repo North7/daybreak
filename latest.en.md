@@ -133,7 +133,7 @@ Page: https://daybreak.aronlab.dev/en/charts/aviv/
 
 ### MVRV Pricing Bands
 
-Bullish: The close got back above −1 SD ($45,883) on Dec 7 after 3 days below, now +1.9% above (peak +9.2% on Dec 9). Of the past 5 stretches, the 3 that truly bounced (5%+ above) all fell back below, 6 to 143 days later; yet all 5 stretches were higher a year after the first break, median +114%.
+Bullish: The close got back above −1 SD ($45,881) on Dec 7 after 3 days below, now +2.3% above (peak +9.2% on Dec 9). Of the past 5 stretches, the 3 that truly bounced (5%+ above) all fell back below, 6 to 143 days later; yet all 5 stretches were higher a year after the first break, median +114%.
 
 What it shows: What it is: realized price is the average cost of all holders, and MVRV = price ÷ realized price. This chart turns MVRV's average and standard deviation since 2010 back into prices: "Mean" is the price at which MVRV would sit at its historical average, and the −0.5 SD and −1 SD lines are half and one standard deviation below it, with the upper bands likewise. The average and deviation use only the history up to each day, so they accumulate; early MVRV readings were very high, so the lines have drifted toward realized price, and −1 SD is now MVRV 0.90, 10% below the average cost. How to read it: the thick teal line is −1 SD, and a close below it is the cheapest zone in this scheme; circles mark each stretch below it since 2014, labelled with the total days spent there (a new break within 60 days counts as the same stretch). "MVRV ratio" shows the same lines as multiples. Caveats: the numbers come straight from CheckOnChain's MVRV Pricing Bands, so they match what others quote; there have been only 5 stretches below since 2012, and in 2012 −1 SD sat above MVRV 1, a different level from today. A reading only.
 
@@ -528,31 +528,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$14M: −$3M above price and −$10M below.
+Neutral: Total gamma within 45 days is −$14M: −$3M above price and −$11M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-12 05:07 UTC
+Source: Deribit · 12-12 06:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Neutral: The brightest band below is $44.6K–$45.6K (−5.2%) and above $51.2K–$52.0K (+8.5%).
+Neutral: The brightest band below is $44.6K–$45.6K (−5.0%) and above $51.2K–$52.0K (+8.7%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/12 05:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/12 06:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Neutral: Within ±15%: $516M of bids and $486M of asks, a ratio of 1.06.
+Neutral: Within ±15%: $517M of bids and $498M of asks, a ratio of 1.04.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-12 05:09 UTC
+Source: 13 exchanges · ±15% · snapshot 12-12 06:03 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -637,7 +637,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sopr/
 
 ### Short-Term Holder Realized Profit and Loss
 
-Bearish: Short-term holders realized 0.11 times as much profit as loss (0.10 a week ago), mostly because profit-taking rose.
+Bearish: Short-term holders realized 0.09 times as much profit as loss (0.08 a week ago), mostly because profit-taking rose.
 
 What it shows: Profit and loss realized by short-term holders each day (BTC, log scale). Orange above green means more loss-taking.
 
@@ -797,7 +797,7 @@ Page: https://daybreak.aronlab.dev/en/charts/ssr/
 
 ### Seller Exhaustion Constant
 
-Neutral: The seller exhaustion constant is 0.378 (the 43rd percentile), not below 0.13.
+Neutral: The seller exhaustion constant is 0.385 (the 45th percentile), not below 0.13.
 
 What it shows: Supply in profit times 30-day volatility. When both are low, sellers are running out of force. Circles mark past lows inside the extreme zone.
 
@@ -946,7 +946,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.34%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.36%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (40 days so far).
 
@@ -1293,7 +1293,7 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 Bullish: Annualized basis runs from −0.2% to 3.5% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −0.2–3.5%, which is very low: little demand to be long; perpetual funding is −15.2% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −0.2–3.5%, which is very low: little demand to be long; perpetual funding is −11.9% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $39.6K and $56.3K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $39.4K and $56.2K, with a 57% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 76 days out) the 25–75 range is $39.6K to $56.3K; at the 2027/09/24 expiry the median is $47.2K, with a 57% chance of settling below the realized price $51.1K and 26% of settling above the STH cost $62.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 76 days out) the 25–75 range is $39.4K to $56.2K; at the 2027/09/24 expiry the median is $46.9K, with a 57% chance of settling below the realized price $51.1K and 26% of settling above the STH cost $62.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
