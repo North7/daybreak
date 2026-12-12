@@ -236,6 +236,8 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
 
     # ── tk：Coinbase vs Binance ──
     c = X.get('tk'); t = d.get('taker') or {}
+    if c and not (t.get('bn') and c.get('rows') and len(c['rows'][-1]) >= 6) and c.get('_dvm'):
+        ms = _modes(c, '現貨與永續', 'Spot and perpetuals'); ms.append(c.pop('_dvm'))
     if c and t.get('bn') and c.get('rows') and len(c['rows'][-1]) >= 6:
         ms = _modes(c, '現貨與永續', 'Spot and perpetuals'); cb, bn = t['cb'], t['bn']
         ms.append(dict(mz='Coinbase vs Binance', me='Coinbase vs Binance', hz='Coinbase 30 天合計', he='Coinbase, 30-day sum', f='kbtc', hero=0, zones=[], leg=[],
@@ -248,6 +250,8 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
                   'Spot taker selling is %s: Coinbase at the %d percentile over 30 days, Binance at the %d.' % ('mostly on the US side' if cb['pct'] < bn['pct'] - 20 else 'mostly on Binance' if bn['pct'] < cb['pct'] - 20 else 'similar on both', cb['pct'], bn['pct'])),
           dz='把現貨拆成兩家：Coinbase 是美國的買賣（機構、ETF 發行商的經紀商也在這裡），Binance 是全球散戶和亞洲的。兩家各自和自己的常態（虛線，中位數）比。Coinbase 只有 BTC/USD 一個交易對。只作讀值。',
           de='Spot split into two venues: Coinbase is US trading (where institutions and ETF issuers\' brokers trade too), Binance is global retail and Asia. Compare each with its own typical level (dashed, the median). Coinbase covers the BTC/USD pair only. A reading only.'))
+        dvm = c.pop('_dvm', None)   # 2026-12-12 現貨與永續 7 天分歧（buy_data.c_tk 算好）
+        if dvm: ms.append(dvm)
         done.append('tk')
     return done
 
