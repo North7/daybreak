@@ -228,6 +228,8 @@ def lint_plain(n, en):
             t_ = sents[i]
             if COND_ZH.search(t_): warn.append(f'摘要{nm}那句有條件句「{COND_ZH.search(t_).group(0)}」：條件放轉折點，{nm}這句直接講判斷')
             if not SURE_ZH.search(t_): warn.append(f'摘要{nm}那句沒說有多確定：用「很可能／多半／還說不準」，依據是 leans 的卡片統計、強度或 brief 的回測次數')
+    if re.search(r'短線(?:的)?[三3]頁', h + s): bad.append('寫了「短線三頁」：賣壓、買盤、槓桿三頁裡也有中線、長線的指標。按頁數就寫「賣壓、買盤、槓桿三頁 N 張」（brief leans.pages），講短線就用 brief leans.hz.s 的張數（2026-12-12 Codex 檢視 04）')
+    if re.search(r'short-term (?:three )?pages|three short-term pages', (en or {}).get('summary', '') + ' ' + (en or {}).get('headline', ''), re.I): bad.append('英文寫了 "short-term pages"：寫 "the selling, buying and leverage pages" 或用 leans.hz.s 的短線張數')
     vg = [w for w in VAGUE_ZH if w in h + s]
     if vg: warn.append('頭條／摘要用了比喻「' + '」「'.join(vg) + '」：讀者要自己猜指誰、在做什麼；寫成具體的人和動作，再講對價格代表什麼')
     if en is not None:

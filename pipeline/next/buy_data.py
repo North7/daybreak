@@ -313,7 +313,12 @@ def build(L, N, E, dn, X):
     def c_fed():   # 2026-11-12 新圖（舊版沒有）：預測市場對聯準會下次決議的機率。顏色：升息 c5（暖）、降息 c4（冷）、不變 k2
         from say_data import own
         x = f.get('fed_mkt') or {}; rows = x.get('rows') or []
-        if len(rows) < 5 or not x.get('opts'): return NA('fedmkt', '預測市場：聯準會下次決議', 'Prediction market: next Fed decision', 'Polymarket 的聯準會決議市場（flows.fed_mkt）', 'Polymarket\'s Fed decision market (flows.fed_mkt)')
+        if not x.get('opts'): return NA('fedmkt', '預測市場：聯準會下次決議', 'Prediction market: next Fed decision', 'Polymarket 的聯準會決議市場（flows.fed_mkt）', 'Polymarket\'s Fed decision market (flows.fed_mkt)')
+        if len(rows) < 5:   # 2026-12-12 Codex 檢視：有今天的讀值、只是歷史不夠，不能寫「沒有取得」；寫出現在的機率和「歷史累積中」
+            KZ0 = dict(up='升息', flat='不變', down='降息'); KE0 = dict(up='a hike', flat='no change', down='a cut')
+            return dict(k='fedmkt', zh='預測市場：聯準會下次決議', en='Prediction market: next Fed decision', na=dict(
+                zh='歷史累積中：%s（%s）現在的機率是升息 %.0f%%、不變 %.0f%%、降息 %.0f%%，最可能%s；走勢要累積幾天才畫得出來。' % (x.get('title') or '聯準會下次決議', x.get('date') or '', x['up'], x['flat'], x['down'], KZ0[x['lead']]),
+                en='History still building: %s (%s) now prices a hike at %.0f%%, no change %.0f%%, a cut %.0f%%; most likely %s. The chart needs a few more days.' % (x.get('title') or 'next Fed decision', x.get('date') or '', x['up'], x['flat'], x['down'], KE0[x['lead']])))
         KZ = dict(up='升息', flat='不變', down='降息'); KE = dict(up='a hike', flat='no change', down='a cut'); lead = x['lead']; mo = x.get('month')
         OZ = {'50+ bps decrease': '降 2 碼以上', '25 bps decrease': '降 1 碼', 'No change': '不變', '25 bps increase': '升 1 碼', '50+ bps increase': '升 2 碼以上'}
         d7 = None if x.get('lead_7d') is None else x['lead_p'] - x['lead_7d']

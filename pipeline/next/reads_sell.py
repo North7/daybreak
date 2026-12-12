@@ -172,7 +172,8 @@ def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：已實現虧�
     c = L['onchain']['rloss'].get('cap')
     if not c: return None
     bk = c['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']
-    hz = ('，是 %s 以來最高' % ym(c['hi_since']) if c.get('hi_since') else '，是有資料以來最高') if c['above'] else ''; he = (', the highest since %s' % yme(c['hi_since']) if c.get('hi_since') else ', the highest on record') if c['above'] else ''
+    _nr = c.get('hi_since') and (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(c['hi_since'])).days < 92   # 2026-12-12 近三個月寫到日
+    hz = ('，是 %s 以來最高' % (md(c['hi_since']) if _nr else ym(c['hi_since'])) if c.get('hi_since') else '，是有資料以來最高') if c['above'] else ''; he = (', the highest since %s' % (mde(c['hi_since']) if _nr else yme(c['hi_since'])) if c.get('hi_since') else ', the highest on record') if c['above'] else ''
     sz = '每日已實現虧損（7 日平均）是過去一年已實現獲利的萬分之 %.1f，%s門檻 %.1f%s。' % (c['v'], '超過' if c['above'] else '在', c['q'], hz if c['above'] else ' 以下')
     se = 'Daily realized loss (7-day average) is %.1f bp of the past year\'s realized profit, %s the %.1f line%s.' % (c['v'], 'above' if c['above'] else 'below', c['q'], he)
     return sz, se, [

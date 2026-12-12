@@ -2,6 +2,7 @@
 """鏈上內頁原型的資料：21 張圖的完整規格（多條線、色帶、門檻、標記、K 線、籌碼柱、背離連線），build.py 會 import。
 顏色對照現有網站：s1→c3、s2→ac、s3→c4、s4／warn→c5、up→up、down→dn。"""
 from daily1 import D1, D1s
+import datetime as dt
 
 def build(L, N, E, dn):
     o = L['onchain']; ch = L['chips']; cyc = L['cycle']
@@ -405,7 +406,7 @@ def build(L, N, E, dn):
                   leg=[['c4', '背離', 'Divergence', 'line'], ['dn', '背離被打破', 'Divergence broken', 'dash'], ['c5', '已實現虧損放大', 'Loss grows', 'dash']])])
     cp_ = rl.get('cap')
     if cp_ and cp_.get('rows'):   # 2026-11-18 使用者要求（Glassnode 週報那張「虧損到了只有週期低點才見過的程度」，見 oc_extra._rl_cap）：第三個檢視，用一年的獲利當分母
-        bk = cp_['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']; ymz = lambda d: d[:7].replace('-', '/')
+        bk = cp_['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']; _nr = lambda d: (dt.date.fromisoformat(cp_['date']) - dt.date.fromisoformat(d)).days < 92; ymz = lambda d: ('%d/%d' % (int(d[5:7]), int(d[8:10]))) if _nr(d) else d[:7].replace('-', '/')   # 2026-12-12 近三個月寫到日（「是 2026/12 以來最高」讀起來像本月才開始算）
         sg = lambda v: ('%+.0f%%' % v).replace('-', '−')
         now_z = ('現在 %.1f，超過門檻 %.1f' % (cp_['v'], cp_['q']) + ('，是 %s 以來最高' % ymz(cp_['hi_since']) if cp_.get('hi_since') else '，是有資料以來最高')) if cp_['above'] else '現在 %.1f，在門檻 %.1f 以下' % (cp_['v'], cp_['q'])
         now_e = ('Now %.1f, above the %.1f line' % (cp_['v'], cp_['q']) + (', the highest since %s' % ymz(cp_['hi_since']) if cp_.get('hi_since') else ', the highest on record')) if cp_['above'] else 'Now %.1f, below the %.1f line' % (cp_['v'], cp_['q'])

@@ -124,6 +124,21 @@ def _exm_note():
     return n
 try: print('exch moves note', _exm_note())
 except Exception as e: print('exch moves note failed:', e)
+def _pend_note():
+    """2026-12-12 Codex 檢視 03：沒公布地址的搬移（exch_moves.PEND，待核對）。影響到的卡在「這是什麼」最後加一句：哪一天、約多少、還沒扣掉；
+    交易所兩張卡的看法另外在 leans.py 改成不表態"""
+    sys.path.insert(0, os.path.join(HERE, '..')); import exch_moves as _em
+    n = 0
+    for ch in SITE['chapters']:
+        for g in ch.get('groups') or []:
+            for c in g.get('charts') or []:
+                for p in _em.pending(L['meta']['bar_date'], c.get('k')):
+                    qz = ('%.1f' % (p['btc'] / 1e4)).rstrip('0').rstrip('.') + ' 萬顆'; qe = '%.0fK BTC' % (p['btc'] / 1e3); dz_ = '%d/%d' % (int(p['date'][5:7]), int(p['date'][8:10]))
+                    c['dz'] = ((c.get('dz') or '') + ' 資料說明：數字含 %s約 %s（%s 追到；交易所沒有公布地址）。這只是換地址、不是買賣，資料還沒扣掉，%s前後的尖峰不要照字面讀。' % (p['zh'], qz, p['src'], dz_)).strip()
+                    c['de'] = ((c.get('de') or '') + ' Data note: the figures include %s of about %s (tracked by %s; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.' % (p['en'], qe, p['src'])).strip(); n += 1
+    return n
+try: print('pending moves note', _pend_note())
+except Exception as e: print('pending moves note failed:', e)
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}
@@ -154,8 +169,14 @@ def _lean_flip():
             for c in g.get('charts') or []:
                 v = next((q for q in (c.get('say') or {}).get('items') or [] if q.get('view')), None)
                 if v: vw[c['k']] = v
-    if S.get('date') != bd: S = dict(prev_date=S.get('date'), prev=S.get('today') or {}) if S.get('date') and S['date'] < bd else {}
-    S.update(date=bd, today={k: v['tone'] for k, v in vw.items()}, lv={k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
+    # 2026-12-12 Codex 檢視 01：12/09、12/10 的紀錄沒提交（share.yml 沒 git add leans.json），12/11 被拿去和 12/08 比，多列 3、漏列 2、前值錯 1。
+    #   改成 hist 存最近 14 個資料日各自最後一次的方向；「昨天」＝hist 裡比今天早的最近一天，同一天重跑只覆蓋那一天。前一天缺了，頁面寫「和 12/08 比」不寫「跟昨天比」
+    H = dict(S.get('hist') or {})
+    if S.get('date') and S.get('today') and S['date'] not in H: H[S['date']] = S['today']
+    if S.get('prev_date') and S.get('prev') and S['prev_date'] not in H: H[S['prev_date']] = S['prev']
+    td = {k: v['tone'] for k, v in vw.items()}; H[bd] = td; H = {d: H[d] for d in sorted(H)[-14:]}
+    pdt = max((d for d in H if d < bd), default=None)
+    S = dict(date=bd, today=td, prev_date=pdt, prev=H.get(pdt) or {}, hist=H, lv={k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():
@@ -180,14 +201,15 @@ def _flip_card():
                                  nz='%s頁 · 現在的看法：%s' % (ch['zh'], (v.get('vz') or '').rstrip('。')), ne='%s page · the view now: %s' % (ch.get('en') or ch['zh'], (v.get('ve') or '').rstrip('.'))))
     if not rows: return 0
     pd = (_LF or {}).get('prev') or ''; pdz = pd[5:].replace('-', '/') if pd else '前一天'
-    card = dict(k='t_flip', zh='看法翻轉：今天哪幾張圖換了方向', en='View flips: which charts changed side today', nofx=1, wide=1,
+    gap = bool(pd) and (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date.fromisoformat(pd)).days > 1   # 2026-12-12 前一個資料日不是昨天（漏了紀錄）：卡名寫明和哪天比，不冒稱昨天（同一段的「跟昨天比」讀數是另一份，和昨天比）
+    card = dict(k='t_flip', zh=('看法翻轉：和 %s 比，哪幾張圖換了方向' % pdz) if gap else '看法翻轉：今天哪幾張圖換了方向', en=('View flips: which charts changed side since %s' % pd[5:].replace('-', '/')) if gap else 'View flips: which charts changed side today', nofx=1, wide=1,
                 dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。翻成中性的代表原本的理由不成立了，不等於反向。' % (pdz, len(rows)),
                 de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call.' % (pd or 'the previous day', len(rows)),
                 list=dict(rows=rows))
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
     if not td: return 0
     g = next((g for g in td['groups'] if g.get('zh') == '跟昨天比'), None)
-    if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(0, g)
+    if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(1 if td['groups'] and td['groups'][0].get('zh') == '今日發現' else 0, g)   # 2026-12-12 今日發現排第一
     g['charts'].insert(0, card); g['sz'], g['se'] = '哪幾張圖換了看法、幾個關鍵讀數變了多少', 'Which charts changed side, and how key readings moved'
     return len(rows)
 print('flip card', _flip_card() if _LF else 'skipped (held)')

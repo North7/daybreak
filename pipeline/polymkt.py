@@ -24,8 +24,13 @@ def fed(get, last):
         try: p = float(json.loads(m['outcomePrices'])[0]); tok = json.loads(m['clobTokenIds'])[0]
         except Exception: continue
         opts.append(dict(label=t, kind=kind(t), p=round(p * 100, 1)))
-        h = get(f'https://clob.polymarket.com/prices-history?market={tok}&interval=max&fidelity=1440')
         day = {}
+        # 2026-12-12 Codex 檢視：舊的 clob.polymarket.com/prices-history 已停用（回 'CLOB price history has been retired'），歷史一直是空的、圖卡顯示「沒有取得」。
+        #   改用 data-api v2：bucket_seconds=86400 一天一筆，timestamp 是那一天 00:00 UTC（日線那一格），resolution 0 的是現在的即時價、不收
+        h2 = get(f'https://data-api.polymarket.com/v2/prices-history?token_id={tok}&interval=max&bucket_seconds=86400')
+        for q in (h2 or {}).get('data') or [] if isinstance(h2, dict) else []:
+            if q.get('resolution_seconds') == 86400 and q.get('price') is not None: day[int(q['timestamp']) // 86400] = q['price'] * 100
+        h = None if day else get(f'https://clob.polymarket.com/prices-history?market={tok}&interval=max&fidelity=1440')
         for q in (h or {}).get('history') or [] if isinstance(h, dict) else []: day[(q['t'] - 7200) // 86400] = q['p'] * 100   # 每天留最後一筆（2026-12-04：fidelity=1440 的點落在每天 00:00 過幾秒，是前一天收盤的價格，往前歸一天）
         T.append((kind(t), day))
     if not opts: return None
