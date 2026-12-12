@@ -278,8 +278,8 @@ def conf_viz(bv, px, last, step=3):
             if last_side == 'pos': downs.append(dict(date=d, price=round(P(d)), r30=_fwd(D, ix, P, d, 30), r90=_fwd(D, ix, P, d, 90)))
             last_side = 'neg'
     back = max((d for d in D if dn(d) <= dn(d1) - 7), default=None)
-    rows = thin([[dn(d), round(P(d)), round(sp[d]), round(sth[d]), round(cf[d], 4)] for d in D], step)
-    if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), round(sp[d1]), round(sth[d1]), round(cf[d1], 4)])
+    from stage_viz import thin_recent
+    rows = thin_recent([[dn(d), round(P(d)), round(sp[d]), round(sth[d]), round(cf[d], 4), round(raw[d], 4)] for d in D], step)   # 第 6 欄＝當天（D1）；最近 400 天每天都留
     lo = min(D, key=lambda d: cf[d]); hi = max(D, key=lambda d: cf[d])
     return dict(date=d1, value=round(cf[d1], 4), raw=round(raw[d1], 4), d7=round(cf[back], 4) if back else None, spend=round(sp[d1]), hold=round(sth[d1]), price=round(P(d1)),
                 band=b1, since=since, days=(dn(d1) - dn(since)) + 1, pct=_pct(cf, D, cf[d1]), nb=CF_NB, last_side=last_side,

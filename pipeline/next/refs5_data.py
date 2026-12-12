@@ -3,6 +3,7 @@
 五張卡：賣壓頁 qexp（公鑰已公開的供給）、spl（虧損中的轉移量佔比）、svol（現貨成交量）；槓桿頁 basis3m（3 個月年化基差 vs 2 年期美債）、oiq（未平倉量四象限）。
 資料：pipeline/bv_spent.py、cz_viz.spot_vol／oi_quad、basis3m.py。看法在 leans.py，管多久在 horizon.py，放哪一段在 sell_data／lev_data 的 grp。
 顏色：方向用 up／dn，類別用 c3／c4／c5，參考線 k2。"""
+from daily1 import D1, D1s
 from say_data import own
 
 ser = lambda c, **k: dict(c=c, **k)
@@ -87,8 +88,8 @@ def build(L, dn, X):
         s, s25, b = x['st'], x['st25'], x['base']
         mk = [dict(d=e['dn'], v=e['v'], col='k2' if e['r90'] is None else 'up' if e['r90'] > 0 else 'dn', up=1, zh='%s %s' % (ym(e['d']), '…' if e['r90'] is None else p0(e['r90'])), en='%s %s' % (e['d'][:7], '…' if e['r90'] is None else p0(e['r90']))) for e in x['ev'] if e['d'] < '2025-01-01' or e['r90'] is None]
         X['spl'] = dict(k='spl', zh='虧損中的轉移量佔比（Transfer Volume in Loss）', en='Share of Transfer Volume in Loss', hz='7 天花出去的幣裡，虧本花出的佔比', he='Share of coins spent at a loss, 7-day total',
-          f='p1', rows=x['rows'], p=1, npc=1, src='Bitview · {d}',
-          ser=[ser(2, zh='虧本花出的佔比', en='Spent at a loss', col='dn', w=1.6)],
+          f='p1', rows=x['rows'], p=1, npc=1, src='Bitview · {d}', hero=len(D1s(x['rows'], 3)),
+          ser=D1s(x['rows'], 3) + [ser(2, zh='虧本花出的佔比（7 天）', en='Spent at a loss (7 days)', col='dn', w=1.6)],
           refs=[dict(v=50, col='k2', solid=1, zh='50%：虧本和獲利一樣多', en='50%: as many coins spent at a loss as in profit')],
           marks=mk, leg=[['up', '越過門檻後 90 天較高', 'Higher 90 days after crossing', 'ring'], ['dn', '90 天後較低', 'Lower 90 days later', 'ring']],
           say=own([('現在', 'Now', '%.1f%%' % x['v'], '%.1f%%' % x['v'], 'warn' if x['pct'] >= 95 else 'neu',
@@ -144,8 +145,8 @@ def build(L, dn, X):
         lr = x['runs']; done = [r for r in lr if not r['open'] and r['days'] >= 100]
         sp = [dict(a=dn(r['a']), b=dn(r['b']), col='dn', op=.1) for r in lr]
         X['basis3m'] = dict(k='basis3m', zh='3 個月年化基差 vs 2 年期美債', en='3-Month Annualized Basis vs the 2-Year Treasury', hz='3 個月年化基差（7 日平均）', he='3-month annualized basis (7-day average)',
-          f='p1', rows=x['rows'], p=1, npc=1, src='Binance · U.S. Treasury · {d}', spans=sp, dom=[-2, 20],
-          ser=[ser(2, zh='3 個月年化基差', en='3-month annualized basis', col='c3', w=1.7), ser(3, zh='2 年期美債殖利率', en='2-year Treasury yield', col='c5', w=1.3, dash='5 4')],
+          f='p1', rows=x['rows'], p=1, npc=1, src='Binance · U.S. Treasury · {d}', spans=sp, dom=[-2, 20], hero=len(D1s(x['rows'], 4)),
+          ser=D1s(x['rows'], 4) + [ser(2, zh='3 個月年化基差', en='3-month annualized basis', col='c3', w=1.7), ser(3, zh='2 年期美債殖利率', en='2-year Treasury yield', col='c5', w=1.3, dash='5 4')],
           refs=[dict(v=0, col='k2', solid=1)],
           leg=[['dn', '基差低於美債 60 天以上', 'Basis below the yield for 60+ days', 'box']],
           say=own([('現在', 'Now', '%.1f%%' % x['v'], '%.1f%%' % x['v'], 'warn' if x['below'] else 'neu',

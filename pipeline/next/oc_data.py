@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """鏈上內頁原型的資料：21 張圖的完整規格（多條線、色帶、門檻、標記、K 線、籌碼柱、背離連線），build.py 會 import。
 顏色對照現有網站：s1→c3、s2→ac、s3→c4、s4／warn→c5、up→up、down→dn。"""
+from daily1 import D1, D1s
 
 def build(L, N, E, dn):
     o = L['onchain']; ch = L['chips']; cyc = L['cycle']
@@ -220,9 +221,9 @@ def build(L, N, E, dn):
     cf = o['sthconf']; nb = cf.get('nb', .05)
     c_conf = dict(k='conf', zh='對趨勢的信心', en='Confidence in the trend', f='n3', rows=cf['rows'], p=1, ph=.38, minr=.15,
       top=[ser(2, zh='賣出的人的成本', en='Cost of coins sold', col='c3'), ser(3, zh='還在持有的人的成本', en='Cost of coins still held', col='ac')],
-      ser=[ser(4, zh='信心', en='Confidence', t='bar', nb=nb, mid='c5')], zones=[dict(lo=-nb, hi=nb, col='c5')],
+      ser=[ser(4, zh='信心（7 日）', en='Confidence (7-day)', t='bar', nb=nb, mid='c5')] + D1s(cf['rows'], 5, zh='每日', en='Daily'), zones=[dict(lo=-nb, hi=nb, col='c5')],
       leg=[['up', '偏有信心（≥ +%g）' % nb, 'Confident (≥ +%g)' % nb, 'box'], ['dn', '信心不足（≤ −%g）' % nb, 'Lacking confidence (≤ −%g)' % nb, 'box'], ['c5', '轉換期', 'Transition', 'box']],
-      dz='短期持有者這 7 天賣出的幣的成本，和他們整體成本的差，除以收盤。上格兩條線就是這兩個成本。', de='Cost of the coins short-term holders sold in 7 days, minus their overall cost, divided by the close. The two lines in the top pane are those two costs.')
+      dz='短期持有者這 7 天賣出的幣的成本，和他們整體成本的差，除以收盤。上格兩條線就是這兩個成本；下格柱子是 7 天的值，灰色細線是只用當天賣出的幣算的值。', de='Cost of the coins short-term holders sold in 7 days, minus their overall cost, divided by the close. The two lines in the top pane are those two costs; the bars below are the 7-day value and the thin grey line uses only the coins sold that day.')
     npl = o['npl']; c30 = npl['cum30']
     c_npl = dict(k='npl', zh='淨已實現損益', en='Net Realized Profit/Loss', f='usdM', wide=1,   # 整排寬（2026-11-12 使用者：「這個圖需要比較寬的空間顯示」）：上格價格線上有圓圈、下格是每日柱子，半寬時 180 天擠在一起
        dz='全網每天實現的獲利減掉虧損。上格價格線上的圓圈大小是當天的金額。可以切換成 30 日累計。', de='Network-wide profit realized each day minus losses. Bubbles on the price line are sized by that day\'s amount. Switch to the 30-day total for the longer view.',
@@ -408,9 +409,9 @@ def build(L, N, E, dn):
         sg = lambda v: ('%+.0f%%' % v).replace('-', '−')
         now_z = ('現在 %.1f，超過門檻 %.1f' % (cp_['v'], cp_['q']) + ('，是 %s 以來最高' % ymz(cp_['hi_since']) if cp_.get('hi_since') else '，是有資料以來最高')) if cp_['above'] else '現在 %.1f，在門檻 %.1f 以下' % (cp_['v'], cp_['q'])
         now_e = ('Now %.1f, above the %.1f line' % (cp_['v'], cp_['q']) + (', the highest since %s' % ymz(cp_['hi_since']) if cp_.get('hi_since') else ', the highest on record')) if cp_['above'] else 'Now %.1f, below the %.1f line' % (cp_['v'], cp_['q'])
-        c_rloss['modes'].append(dict(mz='÷ 一年獲利', me='÷ 1-year profit', rows=[r + ([1, -round(r[2] - r[3], 1)] if r[2] > r[3] else [0, None]) for r in cp_['rows']], bub=dict(c=5, rank=6, r=7),   # 2026-11-25 使用者「要，標紅」：第 4 欄＝當天超過門檻，上格價格線那幾段畫成紅色；第 5 欄給價格上的紅點（大小＝超過門檻多少，最大半徑 7；畫圖照正負上色，存成負值才是紅色），照 Glassnode 那張的價格標紅
+        c_rloss['modes'].append(dict(mz='÷ 一年獲利', me='÷ 1-year profit', rows=[r[:4] + ([1, -round(r[2] - r[3], 1)] if r[2] > r[3] else [0, None]) + r[4:5] for r in cp_['rows']], bub=dict(c=5, rank=6, r=7), hero=len(D1s(cp_['rows'], 4)),   # 第 7 欄＝當天（D1，舊資料沒有就不畫）   # 2026-11-25 使用者「要，標紅」：第 4 欄＝當天超過門檻，上格價格線那幾段畫成紅色；第 5 欄給價格上的紅點（大小＝超過門檻多少，最大半徑 7；畫圖照正負上色，存成負值才是紅色），照 Glassnode 那張的價格標紅
           p=1, tf='sqrt', f='bp', rng=0, hz='7 日平均 ÷ 一年獲利（萬分之／天）', he='7-day average ÷ 1-year profit (bp per day)',
-          ser=[ser(2, zh='虧損 ÷ 一年獲利', en='Loss ÷ 1-year profit', col='dn', fill=1, w=1.1, cc=4, cols={1: 'dn'}), ser(3, zh='門檻：歷史第 95 百分位', en='Line: 95th percentile to date', col='k2', dash='4 3', w=1)],
+          ser=D1s(cp_['rows'], 4, draw=6) + [ser(2, zh='虧損 ÷ 一年獲利（7 日平均）', en='Loss ÷ 1-year profit (7-day average)', col='dn', fill=1, w=1.1, cc=4, cols={1: 'dn'}), ser(3, zh='門檻：歷史第 95 百分位', en='Line: 95th percentile to date', col='k2', dash='4 3', w=1)],
           marks=[dict(d=dn(e['peak']), v=e['peak_v'], col='dn', up=1, zh=ymz(e['peak']), en=ymz(e['peak'])) for e in cp_['eps'] if e['peak_v'] >= 90 or e is cp_['eps'][-1] or e['peak'] >= '2022-01-01'],
           leg=[['dn', '價格上的紅點：超過門檻的日子（越大超過越多）', 'Red dots on price: days above the line (bigger = further above)', 'ring']],
           dz='7 天平均的每日已實現虧損，除以過去一年的已實現獲利合計，單位是萬分之（每天）。用一年的獲利當分母，不同年代可以放在同一把尺上比：超過虛線（到當天為止的歷史第 95 百分位）代表認賠的規模，大到只有過去幾次低點附近才見過，上格價格上的紅點就是這些日子，點越大超過門檻越多。%s。'

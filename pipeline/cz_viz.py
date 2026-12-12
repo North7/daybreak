@@ -74,7 +74,8 @@ def fund_hist(last, to=None):
         if (m7[d] >= 0) != (m7[d1] >= 0): break
         run += 1
     hi = max((d for d in D7 if d >= FH_FROM), key=lambda d: m7[d])
-    rows = [[dn(d), round(px[d]), round(m7[d], 2)] for d in D7 if d >= FH_FROM][::-1][::2][::-1]
+    from stage_viz import thin_recent
+    rows = thin_recent([[dn(d), round(px[d]), round(m7[d], 2), round(day[d], 2)] for d in D7 if d >= FH_FROM], 2)   # 第 4 欄＝當天（D1）；最近 400 天每天都留
     return dict(date=d1, value=round(m7[d1], 2), day=round(day[d1], 2), v30=round(m7[D7[-31]], 2) if len(D7) > 30 else None,
                 pct=_pct([m7[d] for d in D7 if d >= FH_FROM], m7[d1]), run=run, hi=dict(date=hi, value=round(m7[hi], 1)),
                 neg=dict(ev=neg[-6:], st=_stat(neg)), hot=dict(th=FH_HOT, ev=hot[-6:], st=_stat(hot)), base=_base(D7, px, FH_FROM),

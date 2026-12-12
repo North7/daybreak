@@ -276,10 +276,10 @@ def _rl_cap(bv, D, P, L, skip, ix, step=4):
     if len(D) < 2000: return None
     pr = [sum(g[d] for g in G) for d in D]; lo = [0 if d in skip else L[d] for d in D]; cp = [0]
     for a in pr: cp.append(cp[-1] + a)
-    v = {}
+    v, v1 = {}, {}   # v1＝當天的虧損 ÷ 同一個一年獲利（D1，只畫淡線，不進門檻和回測）
     for i in range(365, len(D)):
         p365 = cp[i + 1] - cp[i - 364]
-        if p365 > 0: v[D[i]] = sum(lo[i - 6:i + 1]) / 7 / p365 * 1e4
+        if p365 > 0: v[D[i]] = sum(lo[i - 6:i + 1]) / 7 / p365 * 1e4; v1[D[i]] = lo[i] / p365 * 1e4
     V = [d for d in D if d in v]; hist, q = [], {}
     for d in V:
         if d >= CAP_FROM and len(hist) > 300: q[d] = hist[int(len(hist) * CAP_Q)]
@@ -293,10 +293,10 @@ def _rl_cap(bv, D, P, L, skip, ix, step=4):
     for e in eps:
         e.update(peak_v=round(v[e['peak']], 1), q=round(q[e['start']], 1), price=round(P(e['start'])), r60=_fwd(D, ix, P, e['start'], 60), r180=_fwd(D, ix, P, e['start'], 180),
                  dd180=_dd(D, ix, P, e['start'], 180) if dn(d1) - dn(e['start']) >= 180 else None)
-    rows = []
-    for i in range(0, len(Q), step):
-        m = max(Q[i:i + step], key=v.get); rows.append([dn(m), round(P(m)), round(v[m], 1), round(q[m], 1)])
-    if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), round(v[d1], 1), round(q[d1], 1)])
+    rows = []; cut = dn(d1) - 400; Qo = [d for d in Q if dn(d) < cut]
+    for i in range(0, len(Qo), step):
+        m = max(Qo[i:i + step], key=v.get); rows.append([dn(m), round(P(m)), round(v[m], 1), round(q[m], 1), round(v1[m], 1)])
+    rows += [[dn(d), round(P(d)), round(v[d], 1), round(q[d], 1), round(v1[d], 1)] for d in Q if dn(d) >= cut]   # 最近 400 天每天都留（D1）
     hi = next((d for d in reversed(Q) if d < d1 and v[d] > v[d1]), None)
     done = [e for e in eps if e['r180'] is not None]
     return dict(date=d1, v=round(v[d1], 1), q=round(q[d1], 1), above=v[d1] > q[d1], hi_since=hi, eps=eps, n=len(eps),

@@ -76,7 +76,8 @@ def build(last, S=None, pxc=None):
                hi=dict(d=day(max(K, key=lambda i: s7[i])), v=round(max(vals), 1)), years=[dict(y=y, d=day(i), v=round(s7[i], 1)) for y, i in sorted(yr.items())],
                th=SPL_TH, ev=evs, st=stat([e['r90'] for e in evs]), st25=stat([e['r90'] for e in e25]), worst=stat([e['low90'] for e in evs]),
                base=stat([fw(i, 90) for i in K]), med_all=round(st.median(vals), 1), med_pre25=round(st.median(s7[i] for i in K if day(i) < '2025-01-01'), 1), med_25=round(st.median(s7[i] for i in K if day(i) >= '2025-01-01'), 1),
-               rows=[[dnum(i), round(px[i]), round(s7[i], 1)] for i in samp(a12, ev + list(yr.values()))],
+               rows=[[dnum(i), round(px[i]), round(s7[i], 1), (lambda a, b: round(a / (a + b) * 100, 1) if a + b > 0 else None)(L[i] or 0, P[i] or 0)]   # 第 4 欄＝當天（D1）；最近 400 天每天都留
+                     for i in sorted(set(samp(a12, ev + list(yr.values()))) | set(range(max(a12, N - 400), N)))],
                src='Bitview', note='每天花出去的幣（顆）裡，花出時價格低於它上次移動時價格的佔比，7 天合計；包含交易所和託管自己搬幣；只作讀值')
     for k in ('base', 'st', 'st25', 'worst'):
         if spl[k]['n']: spl[k]['upp'] = round(spl[k]['up'] / spl[k]['n'] * 100)

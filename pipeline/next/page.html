@@ -722,6 +722,14 @@ svg.fl .fl-s { cursor: pointer; } svg.fl .fl-s:hover text.n { fill: var(--ac); }
    5 找得到：找圖搜圖名、英文名、段名、頁名，再加代號、主讀數名、別名（MALS）和視圖名；用視圖名搜到時小卡標「符合：「四象限」視圖」，點了直接開到那個視圖。
      圖名照「業界叫法＋冒號白話」：大家怎麼叫這張圖（四象限、OI、URPD），名字裡就要有；英文名正式指標名照官方大小寫，冒號後面句首大寫。
    6 新加的卡、視圖照這幾條檢查：判讀句寬度、字有沒有被截、縱軸截斷有沒有出框、搜它的常見叫法找不找得到。 */
+/* ㊾ 每日值也畫（2026-12-12 使用者：「網站很多曲線是 7 天均值，想觀察每天的數據無法看到……把能加入 1 天的數據也都加上」；資料端 next/daily1.py 的 D1／D1s）：
+   1 畫 7 日平均（或 7 天合計）的線，底下有每天的值就一起畫：灰色細線（k2、1px、45% 不透明），墊在 7 日線下面，圖例叫「每日」。
+     每日線帶 nox：最多把縱軸撐開 30%（對數刻度 1.6 倍），更遠的尖峰裁在圖框裡，線尾數字貼在框邊，7 日主線不會被壓扁。
+   2 7 日線照舊是主線：大數字、看法、門檻、回測都不變（每日雜訊大，拿來判斷會一直翻）；圖例和滑鼠讀值同時列出當天和 7 日的數字。
+   3 最近 400 天每天都留（stage_viz.thin_recent），更早的照原本抽稀，頁面不會變太大。
+   4 舊的 latest.json 沒有每日欄時不畫、不出錯（D1s 看最後一列有沒有那一欄）。
+   5 不加的：「7 天」本身就是問題的（近 7 天籌碼搬家、7 天持幣變化、清算地圖），資料源只給 7 天口徑的（Bitview Dormancy），已經有「每日／單日」檢視的（已實現虧損、長期持有者虧損的單日金額、穩定幣每天、Coinbase 溢價只看扣掉後）。
+   6 新加的 7 日線卡照這條：有每日值就用 D1s 一起畫。 */
 .hrc { display: inline-block; font: 600 9.5px/1.2 var(--f-mono); font-style: normal; letter-spacing: .08em; color: var(--k2); padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
 .sy-v > .hrc { margin-right: 6px; padding: 2px 6px; font-size: 10.5px; vertical-align: 3px; } .sy-t .hrc { margin-left: 8px; vertical-align: 1px; } .fr-t > .hrc { margin-right: 6px; }
 html.share .sy-v > .hrc { display: none !important; }
@@ -1974,7 +1982,7 @@ function initOC() {
        網點只留在晨昏指數（dots）和頁首的點陣，那是指數本身的畫法，不是填色 */
     const AF = .22;
     defs += `<linearGradient id="${id}g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><mask id="${id}k" maskUnits="userSpaceOnUse" x="0" y="${y1}" width="${pw}" height="${yb - y1}"><rect x="0" y="${y1}" width="${pw}" height="${yb - y1}" fill="url(#${id}g)"/></mask><clipPath id="${id}c"><rect x="0" y="0" width="${pw}" height="${yb}"/></clipPath>`;
-    if (s.dom) defs += `<clipPath id="${id}d"><rect x="-3" y="${y1 - 2}" width="${pw + 6}" height="${yb - y1 + 4}"/></clipPath>`;   /* ㊼-3 */
+    if (s.dom || S.some(q => q.nox)) defs += `<clipPath id="${id}d"><rect x="-3" y="${y1 - 2}" width="${pw + 6}" height="${yb - y1 + 4}"/></clipPath>`;   /* ㊼-3；㊾ 每日淡線（nox）超出的部分也裁在框裡 */
     /* 上格：價格（對數）。可以是 K 線，可以疊成本線、籌碼柱、泡泡 */
     let Yp = null, btcY = null;
     if (!one && !MINI) {
@@ -1996,7 +2004,9 @@ function initOC() {
     }
     /* 下格的刻度 */
     const tf = TF[s.tf || (s.log || one ? 'log' : 'lin')], vs = [];
-    S.forEach(q => { if (q.hide || q.y2) return; rows.forEach(r => { const v = r[q.c]; if (v != null && (tf !== TF.log || v > 0)) vs.push(v); }); if (q.t === 'cand') rows.forEach(r => { vs.push(r[q.h], r[q.l]); }); if (q.base != null) vs.push(q.base); if (q.t === 'bar') vs.push(q.base || 0); });
+    S.forEach(q => { if (q.hide || q.y2 || q.nox) return; rows.forEach(r => { const v = r[q.c]; if (v != null && (tf !== TF.log || v > 0)) vs.push(v); }); if (q.t === 'cand') rows.forEach(r => { vs.push(r[q.h], r[q.l]); }); if (q.base != null) vs.push(q.base); if (q.t === 'bar') vs.push(q.base || 0); });
+    /* ㊾ 每日淡線（nox）最多把刻度撐開 30%（對數刻度 1.6 倍），再遠的尖峰裁掉，不讓 7 日主線被壓扁 */
+    { const xs = S.filter(q => q.nox && !q.hide); if (xs.length && vs.length) { const m0 = Math.min.apply(null, vs), m1 = Math.max.apply(null, vs), sp = (m1 - m0) || Math.abs(m1) || 1, lg = tf === TF.log, b0 = lg ? m0 / 1.6 : m0 - sp * .3, b1 = lg ? m1 * 1.6 : m1 + sp * .3; xs.forEach(q => rows.forEach(r => { const v = r[q.c]; if (v != null && (!lg || v > 0)) vs.push(Math.max(b0, Math.min(b1, v))); })); } }
     { const d0 = Math.min.apply(null, vs), d1 = Math.max.apply(null, vs), sp = (d1 - d0) || Math.abs(d1) || 1; (s.refs || []).forEach(r => { if (r.v >= d0 - sp && r.v <= d1 + sp) vs.push(r.v); }); }   /* 離資料太遠的參考線不拿來撐開刻度，不然線會被壓成一條 */
     let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); const cutH = s.dom && hi > s.dom[1], cutL = s.dom && lo < s.dom[0]; if (s.dom) { lo = s.dom[0]; hi = s.dom[1]; } if (s.sym) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; } if (s.minr) { lo = Math.min(lo, -s.minr); hi = Math.max(hi, s.minr); }
     const a = tf(lo), b = tf(hi), pad = s.dom ? 0 : ((b - a) * .07 || 1), Y = v => yb - 4 - (tf(v) - (a - pad)) / ((b - a + 2 * pad) || 1) * (yb - y1 - 8), cl = y => Math.max(y1, Math.min(yb, y)), af = s.f;
@@ -2049,9 +2059,9 @@ function initOC() {
         g += `<path d="${d}" fill="none" stroke="${CV(h1)}" stroke-width="${sw}" stroke-linejoin="round" clip-path="url(#${ca})"/><path d="${d}" fill="none" stroke="${CV(l1)}" stroke-width="${sw}" stroke-linejoin="round" clip-path="url(#${cb})"/>`;
       } else {
         if (q.fill || (nvis === 1 && !one)) g += `<path d="${area(rows, col, X, Y, yb)}" fill="${CV(q.col || 'ink')}" fill-opacity=".3" mask="url(#${id}k)"/>`;
-        g += `<path d="${d}" fill="none" stroke="${CV(q.col)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linejoin="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ''}${s.dom ? ` clip-path="url(#${id}d)"` : ''}/>`;   /* ㊼-3 縱軸截斷（dom）時線裁在圖框裡 */
+        g += `<path d="${d}" fill="none" stroke="${CV(q.col)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linejoin="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ''}${s.dom || q.nox ? ` clip-path="url(#${id}d)"` : ''}/>`;   /* ㊼-3 縱軸截斷（dom）時線裁在圖框裡；㊾ nox 也裁 */
       }
-      if (main) shim = d; const z = atv(rows, col, null); if (z[col] != null && !q.dash) ends.push([X(z[0]), Y(z[col]), CV(tone(s, q)), main, s.notag ? null : tg(q, z[q.vc != null ? q.vc : col])]); dots.push({ c: col, Y, col: q.col });
+      if (main) shim = d; const z = atv(rows, col, null); if (z[col] != null && !q.dash) ends.push([X(z[0]), q.nox ? cl(Y(z[col])) : Y(z[col]), CV(tone(s, q)), main, s.notag ? null : tg(q, z[q.vc != null ? q.vc : col])]); dots.push({ c: col, Y, col: q.col });
     })(q.y2 && Y2 ? Y2 : Y); if (g.length > g0) g = g.slice(0, g0) + `<g class="sr" data-s="${i}">` + g.slice(g0) + '</g>'; for (let j = e0; j < ends.length; j++) ends[j].si = i; });
     (s.segs || []).forEach(q => { const x0 = Math.max(0, X(q.a)); g += `<line x1="${F1(x0)}" x2="${pw}" y1="${F1(Y(q.v))}" y2="${F1(Y(q.v))}" stroke="${CV(q.col)}" stroke-dasharray="5 4" stroke-opacity=".9"/>`; });
     let ltx2 = '';

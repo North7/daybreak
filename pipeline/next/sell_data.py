@@ -7,6 +7,7 @@
   持有時間 drawAge 的 AGE_COL：stg4, stg3, stg2, s3, stg1, stg0 → ac, c5, up, c4, c4, c3（s3 和 stg1 在這套色盤是同一個青色，2–5 年改用虛線分開）
   SOPR drawOc：線＝ocCol 預設 --s1→c3，參考線＝--down→dn
   礦工 ocInterp／hashRibRead：只有 warn／neu 兩種語氣，warn→c5，其餘不上色"""
+from daily1 import D1, D1s
 
 AGE_COL = ['ac', 'c5', 'up', 'c4', 'color-mix(in srgb, var(--c4) 45%, var(--c3))', 'c3']   # 2–5 年在現有網站是另一個藍青色，這裡用青和藍紫的中間色分開
 AGE_NM = [('1 個月內', '< 1 month'), ('1–6 個月', '1–6 months'), ('6–12 個月', '6–12 months'), ('1–2 年', '1–2 years'), ('2–5 年', '2–5 years'), ('5 年以上', '5+ years')]
@@ -137,13 +138,13 @@ def build(L, N, E, dn, X):
             v = vz.get(key); rows = [r for r in (v or {}).get('rows') or [] if r[1] is not None and r[1] > 0]
             if not rows: continue
             ry = (v.get('ref') or {}).get('y')
-            ms.append(dict(mz=mz, me=me, hz=zh, he=en, rows=rows, ser=[ser(1, zh=zh, en=en, col='c3', w=1.7)],
+            ms.append(dict(mz=mz, me=me, hz=zh, he=en, rows=rows, hero=len(D1s(rows, 2)), ser=D1s(rows, 2) + [ser(1, zh=zh, en=en, col='c3', w=1.7)],
                            refs=[dict(v=ry, col='dn', zh='%.1f＝賣在成本' % ry, en='%.1f = selling at cost' % ry)] if ry is not None else [],
                            zones=[dict(lo=None, hi=ry, col='dn', zh='低於 %g，賠錢賣' % ry, en='Below %g: selling at a loss' % ry, nz='%g 以下' % ry, ne='below %g' % ry)] if ry is not None else []))
         if not ms: return nodata('soprf', 'SOPR：全網、長期、短期', 'SOPR: network, long-term, short-term', '今天沒有這份資料。SOPR 是賣出的價格除以買進的價格，高於 1 是賺錢賣、低於 1 是賠錢賣。', 'No data today. SOPR is the price coins are sold at divided by the price they were bought at: above 1 is selling at a profit, below 1 at a loss.')
         return dict(k='soprf', zh='SOPR：全網、長期、短期', en='SOPR: network, long-term, short-term', f='n3', modes=ms,
-          dz='SOPR 是賣出的價格除以買進的價格，這裡取 7 日平均：高於 1 是賺錢賣，低於 1 是賠錢賣。三個視角是全網（排除一小時內轉手的幣）、長期持有者和短期持有者。長期持有者跌破 1 很少見，過去多半出現在深熊。',
-          de='SOPR is the price coins are sold at divided by the price they were bought at, here as a 7-day average: above 1 is selling at a profit, below 1 at a loss. The three views are the whole network (excluding coins moved within an hour), long-term holders and short-term holders. Long-term holders dropping below 1 is rare and has mostly come deep in bear markets.')
+          dz='SOPR 是賣出的價格除以買進的價格，粗線是 7 日平均、灰色細線是每天的值：高於 1 是賺錢賣，低於 1 是賠錢賣。三個視角是全網（排除一小時內轉手的幣）、長期持有者和短期持有者。長期持有者跌破 1 很少見，過去多半出現在深熊。',
+          de='SOPR is the price coins are sold at divided by the price they were bought at, the thick line a 7-day average and the thin grey line each day\'s value: above 1 is selling at a profit, below 1 at a loss. The three views are the whole network (excluding coins moved within an hour), long-term holders and short-term holders. Long-term holders dropping below 1 is rare and has mostly come deep in bear markets.')
 
     # ── 5. 礦工讀數（onchain.mining、onchain.hash_ribbons）：網站沒有圖，只有讀數 ──
     def miners():
@@ -213,12 +214,13 @@ def build(L, N, E, dn, X):
     if od and len(od.get('rows') or []) > 200:
         from say_data import own
         bxd = L['onchain']['bvx']['date']; mdd = '%d/%d' % (int(bxd[5:7]), int(bxd[8:10])); n0 = lambda v: format(int(round(v)), ','); y1, y5 = od['y1'], od['y5']; yr0 = int(od['since'][:4])
-        om = lambda mz, me, a, b, hz, he: dict(mz=mz, me=me, hz=hz, he=he, f='btc0', p=1, log=1, hero=1, rows=[[r[0], r[1], r[a], r[b]] for r in od['rows']],
-                                               ser=[ser(2, zh='7 日平均', en='7-day average', col='c3', w=.9, op=.55), ser(3, zh='30 日平均', en='30-day average', col='ac', w=1.8)])   # 和 Dormancy 同一組顏色：細的藍紫是短平均，粗的橘是 30 日
+        omr = lambda a, b: [[r[0], r[1], r[a], r[b]] + r[6 + (a - 2) // 2:7 + (a - 2) // 2] for r in od['rows']]   # 第 5 欄＝當天（D1，舊資料沒有就不畫）
+        om = lambda mz, me, a, b, hz, he: dict(mz=mz, me=me, hz=hz, he=he, f='btc0', p=1, log=1, hero=1 + len(D1s(omr(a, b), 4)), rows=omr(a, b),
+                                               ser=D1s(omr(a, b), 4) + [ser(2, zh='7 日平均', en='7-day average', col='c3', w=.9, op=.55), ser(3, zh='30 日平均', en='30-day average', col='ac', w=1.8)])   # 和 Dormancy 同一組顏色：細的藍紫是短平均，粗的橘是 30 日
         X['oldc'] = dict(k='oldc', zh='老幣移動', en='Old coins on the move', pr=dict(ud=['跌時老幣在動', 'Old coins moving in the drop', '價格跌、放了很久的幣反而動得更多：可能是長期持有者認賠或換手；但交易所和託管機構整理冷錢包也會算進來，不一定是賣出。', 'Price fell while long-dormant coins moved more: possibly long-term holders selling at a loss or handing over, but exchanges and custodians reshuffling cold wallets count too, so it is not necessarily selling.'], du=['漲時老幣不動', 'Old coins still on the rise', '價格漲、老幣反而動得更少：長期持有者沒有趁漲出貨。', 'Price rose while old coins moved less: long-term holders are not selling into the rise.']), modes=[om('1 年以上', 'Over 1 year', 2, 3, '放了 1 年以上的幣，每天移動', 'Coins held over 1 year, moved per day'), om('5 年以上', 'Over 5 years', 4, 5, '放了 5 年以上的幣，每天移動', 'Coins held over 5 years, moved per day')],
           src='Bitview · ' + mdd, srce='Bitview · ' + mdd,
-          dz='放了 1 年以上、5 年以上沒動的幣，每天有多少顆在鏈上移動（7 日和 30 日平均）。Dormancy 是所有被花掉的幣的平均年紀，這張直接數老幣的顆數。老幣大量移動通常出現在漲勢後段，是長期持有者在出貨；但換錢包、交易所和託管機構整理冷錢包也會算進來，不等於賣出，單日的尖峰尤其要小心。逐筆 UTXO、沒有做實體調整。只作讀值。',
-          de='How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.')
+          dz='放了 1 年以上、5 年以上沒動的幣，每天有多少顆在鏈上移動（7 日和 30 日平均，灰色細線是每天的值）。Dormancy 是所有被花掉的幣的平均年紀，這張直接數老幣的顆數。老幣大量移動通常出現在漲勢後段，是長期持有者在出貨；但換錢包、交易所和託管機構整理冷錢包也會算進來，不等於賣出，單日的尖峰尤其要小心。逐筆 UTXO、沒有做實體調整。只作讀值。',
+          de='How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages; the thin grey line is each day). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.')
         X['oldc']['say'] = own([
             ('1 年以上', 'Over 1 year', n0(y1['a30']) + ' 顆／日', n0(y1['a30']) + ' BTC/day', 'warn' if y1['pct'] >= 85 else 'neu',
              '放了 1 年以上的幣，近 30 天平均每天移動 %s 顆，在 %d 年以來的 %d 分位（中位數 %s 顆）；30 天前是 %s 顆。' % (n0(y1['a30']), yr0, y1['pct'], n0(y1['med']), n0(y1['a30_prev'])),

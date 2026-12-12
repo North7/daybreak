@@ -3,6 +3,7 @@
 顏色照現有網站 assets/app.js 每張圖自己的畫法（drawFh、drawOih、drawLsa、drawLqv、drawIvt、drawPr、drawFng、drawWiki，
 以及 V.deriv.after 裡的 c-vol、c-basis、c-oi）：s1→c3、s4／warn→c5、up→up、down→dn、ink-2→ink、ink-3→k2。
 履約價分布、Gamma、清算價位、掛單簿在「價位」那一頁，這裡不重複。"""
+from daily1 import D1, D1s
 
 
 def build(L, N, E, dn, X):
@@ -27,13 +28,13 @@ def build(L, N, E, dn, X):
     x = d.get('fund_hist')
     if has(x):
         th = (x.get('hot') or {}).get('th') or 30; hs_ = (x.get('hot') or {}).get('st') or {}
-        X['fh'] = dict(k='fh', zh='資金費率歷史', en='Funding rate history', hz='7 日平均，年化', he='7-day average, annualized', f='pct1', rng=365, rows=x['rows'], p=1,
-          ser=[ser(2, zh='資金費率 7 日平均', en='Funding, 7-day average', t='sign', base=0, w=1.4)],
+        X['fh'] = dict(k='fh', zh='資金費率歷史', en='Funding rate history', hz='7 日平均，年化', he='7-day average, annualized', f='pct1', rng=365, rows=x['rows'], p=1, hero=len(D1s(x['rows'], 3)),
+          ser=D1s(x['rows'], 3) + [ser(2, zh='資金費率 7 日平均', en='Funding, 7-day average', t='sign', base=0, w=1.4)],
           refs=[dict(v=th, col='c5', zh='%d%%：做多的槓桿很擠' % th, en='%d%%: leveraged longs are crowded' % th)],
           leg=[['up', '正值：多方付費給空方', 'Positive: longs pay shorts', 'line'], ['dn', '負值：空方付費給多方', 'Negative: shorts pay longs', 'line']],
-          dz='%d 家交易所永續合約的資金費率，用未平倉量加權、換成年化，再取 7 日平均。正值是多方付費給空方，越高代表做多的槓桿越擠；轉負代表槓桿偏空。現在高於 %s 以來 %d%% 的日子，虛線是 %d%%%s。' % (
+          dz='%d 家交易所永續合約的資金費率，用未平倉量加權、換成年化，再取 7 日平均（灰色細線是每天的值）。正值是多方付費給空方，越高代表做多的槓桿越擠；轉負代表槓桿偏空。現在高於 %s 以來 %d%% 的日子，虛線是 %d%%%s。' % (
               len(x.get('venues') or []), ym(x['from_']), x['pct'], th, ('，過去升到這裡 %d 次，90 天後有 %d 次上漲' % (hs_['n'], hs_['up'])) if hs_.get('n') else ''),
-          de='Funding on perpetuals across %d venues, weighted by open interest, annualized and averaged over 7 days. Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on %d%% of days since %s; the dashed line is %d%%%s.' % (
+          de='Funding on perpetuals across %d venues, weighted by open interest, annualized and averaged over 7 days (the thin grey line is each day). Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on %d%% of days since %s; the dashed line is %d%%%s.' % (
               len(x.get('venues') or []), x['pct'], ym(x['from_']), th, (', reached %d times before, with price higher 90 days later in %d of them' % (hs_['n'], hs_['up'])) if hs_.get('n') else ''))
     else:
         na('fh', '資金費率歷史', 'Funding rate history', 'deriv.fund_hist', 'Coinalyze', '這張圖畫多家永續合約以未平倉加權的資金費率，7 日平均、年化。', 'This chart shows open-interest-weighted perpetual funding, 7-day average, annualized.')
@@ -326,11 +327,11 @@ def build(L, N, E, dn, X):
     x = fw.get('wiki')
     if has(x):
         sp = x.get('spike', 2.5); nsp = len(x.get('spikes') or [])
-        X['wiki'] = dict(k='wiki', zh='散戶關注度：維基百科瀏覽量', en='Retail attention: Wikipedia page views', hz='7 日平均瀏覽量 ÷ 過去一年的中位數', he='7-day average views ÷ past-year median', f='x2', log=1, rows=[[r[0], r[1], r[3]] for r in x['rows']], p=1,
-          ser=[ser(2, zh='7 日平均 ÷ 過去一年中位數', en='7-day avg ÷ past-year median', col='c3', w=1.3)],
+        X['wiki'] = dict(k='wiki', zh='散戶關注度：維基百科瀏覽量', en='Retail attention: Wikipedia page views', hz='7 日平均瀏覽量 ÷ 過去一年的中位數', he='7-day average views ÷ past-year median', f='x2', log=1, rows=[[r[0], r[1], r[3]] + r[4:5] for r in x['rows']], p=1, hero=len(D1s(x['rows'], 4)),
+          ser=D1s([[r[0], r[1], r[3]] + r[4:5] for r in x['rows']], 3) + [ser(2, zh='7 日平均 ÷ 過去一年中位數', en='7-day avg ÷ past-year median', col='c3', w=1.3)],
           refs=[dict(v=1, col='k2', zh='1 倍：和過去一年差不多', en='1×: in line with the past year'), dict(v=sp, col='dn', zh='暴增 ≥ %g 倍' % sp, en='Spike ≥ %g×' % sp)],
           zones=[dict(lo=sp, hi=None, col='dn', zh='暴增：關注度是平常的 %g 倍以上' % sp, en='Spike: attention at %g× normal or more' % sp, nz='暴增線', ne='the spike line')],
-          dz='英文維基百科「Bitcoin」條目每天的瀏覽量，取 7 日平均，再除以自己過去一年的中位數，看關注度有沒有突然升溫。大量新手湧進來的時候會暴增，頂部和急跌都會出現；它只代表有人在查，不分買賣%s。' % (
+          dz='英文維基百科「Bitcoin」條目每天的瀏覽量，取 7 日平均，再除以自己過去一年的中位數（灰色細線是每天的值除以同一個中位數），看關注度有沒有突然升溫。大量新手湧進來的時候會暴增，頂部和急跌都會出現；它只代表有人在查，不分買賣%s。' % (
               ('。%s 以來到 %g 倍以上只有 %d 次' % (ym(ymd_of(x['rows'][0][0])), sp, nsp)) if nsp else ''),
           de='Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell%s.' % (
               ('. It has reached %g× only %d times since %s' % (sp, nsp, ymd_of(x['rows'][0][0])[:7])) if nsp else ''))

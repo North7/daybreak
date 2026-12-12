@@ -4,6 +4,7 @@
 每張圖旁邊的註解寫的是顏色取自哪一個函式。缺資料的圖改放「沒有資料」的卡片，不整張拿掉。
 為了控制頁面大小，很長的歷史在三年以前的部分抽稀（見 thin），近三年每一筆都留。"""
 import datetime as dt
+from daily1 import D1, D1s
 
 EP = dt.date(1970, 1, 1)
 
@@ -374,14 +375,14 @@ def build(L, N, E, dn, X):
     def c_prperp():   # 顏色：drawPrem 的 one('c-pr-perp', ma7(…), 'var(--s4)')→c5、零軸 ink-3→k2；「比平常貴／便宜」取自 premSay（自己歷史的第 70／30 百分位），現有網站圖上沒畫，區帶顏色依意義選
         x = p3.get('perp') or {}; rs = [r for r in x.get('rows') or [] if r[1] is not None]
         if len(rs) < 30: return NA('pr-perp', '槓桿：永續對現貨', 'Leverage: perpetual vs spot', 'OKX 永續對現貨的每日價差（flows.premium3.perp）', 'the daily OKX perpetual vs spot spread (flows.premium3.perp)')
-        a7 = ma7([r[1] for r in rs]); rows = [[r[0], round(a7[i], 4)] for i, r in enumerate(rs) if a7[i] is not None]
-        s = sorted(r[1] for r in rows); q30 = s[int((len(s) - 1) * .3)]; q70 = s[int((len(s) - 1) * .7)]
-        return dict(k='pr-perp', zh='槓桿：永續對現貨', en='Leverage: perpetual vs spot', hz='7 日平均', he='7-day average', f='p3', rows=rows,
-          ser=[ser(1, zh='永續對現貨（7 日平均）', en='Perpetual vs spot (7-day average)', col='c5', w=1.8)], refs=[dict(v=0, col='k2', solid=1)],
+        a7 = ma7([r[1] for r in rs]); rows = [[r[0], round(r[1], 4), round(a7[i], 4)] for i, r in enumerate(rs) if a7[i] is not None]   # 2026-12-12 每日值也畫（D1）
+        s = sorted(r[2] for r in rows); q30 = s[int((len(s) - 1) * .3)]; q70 = s[int((len(s) - 1) * .7)]
+        return dict(k='pr-perp', zh='槓桿：永續對現貨', en='Leverage: perpetual vs spot', hz='7 日平均', he='7-day average', f='p3', rows=rows, hero=1,
+          ser=[D1(1), ser(2, zh='永續對現貨（7 日平均）', en='Perpetual vs spot (7-day average)', col='c5', w=1.8)], refs=[dict(v=0, col='k2', solid=1)],
           zones=[dict(lo=q70, hi=None, col='up', zh='比平常貴：多單願意付溢價追價', en='Richer than usual: longs are paying up to chase', nz='比平常貴的那條線', ne='the richer-than-usual line'),
                  dict(lo=None, hi=q30, col='dn', zh='比平常便宜：槓桿偏空或在避險', en='Cheaper than usual: leverage leans short or is hedging')],
           leg=[['up', '近 %d 天最高的 30%%' % len(rs), 'Top 30%% of the last %d days' % len(rs), 'box'], ['dn', '最低的 30%', 'Bottom 30%', 'box']],
-          dz='OKX 永續合約的價格除以現貨價格再減 1，取 7 日平均。永續平常就略低於現貨，所以和自己的歷史比：落在近 %d 天最高的 30%% 是比平常貴，多單願意付溢價追價；落在最低的 30%% 是比平常便宜，槓桿偏空或在避險。' % len(rs),
+          dz='OKX 永續合約的價格除以現貨價格再減 1，取 7 日平均（灰色細線是每天的值）。永續平常就略低於現貨，所以和自己的歷史比：落在近 %d 天最高的 30%% 是比平常貴，多單願意付溢價追價；落在最低的 30%% 是比平常便宜，槓桿偏空或在避險。' % len(rs),
           de='The OKX perpetual price divided by spot, minus 1, as a 7-day average. Perpetuals usually sit slightly below spot, so the line is judged against its own history: in the top 30%% of the last %d days it is richer than usual (longs paying up to chase); in the bottom 30%% it is cheaper than usual (leverage leaning short or hedging).' % len(rs))
 
     def c_kp():   # 顏色：drawKp（每日 ink-3→k2 細線；7 日平均 溢價綠、折價紅；5% 線 warn→c5；壓縮刻度）
