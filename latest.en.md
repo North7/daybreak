@@ -669,7 +669,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sthsig/
 
 Bearish: Confidence is −0.307: lacking confidence, day 26.
 
-What it shows: Cost of the coins short-term holders sold in 7 days, minus their overall cost, divided by the close. The two lines in the top pane are those two costs.
+What it shows: Cost of the coins short-term holders sold in 7 days, minus their overall cost, divided by the close. The two lines in the top pane are those two costs; the bars below are the 7-day value and the thin grey line uses only the coins sold that day.
 
 Source: Bitview · 7-day average · 12/11
 
@@ -719,7 +719,7 @@ Page: https://daybreak.aronlab.dev/en/charts/lthvs/
 
 Bearish: Coins over 1 year old are moving at 36,781 BTC a day (100th percentile), coins over 5 years at 15,566 (100th percentile).
 
-What it shows: How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.
+What it shows: How many coins that had sat unmoved for over 1 year, and over 5 years, move on-chain each day (7-day and 30-day averages; the thin grey line is each day). Dormancy is the average age of all spent coins; this counts the old coins directly. Heavy movement of old coins has tended to come late in a rally, as long-term holders distribute; but wallet migrations and cold-wallet reshuffles by exchanges and custodians count too, so it is not the same as selling, and single-day spikes need particular care. Per UTXO, not entity-adjusted. A reading only.
 
 Source: Bitview · 12/11
 
@@ -739,7 +739,7 @@ Page: https://daybreak.aronlab.dev/en/charts/qexp/
 
 Bearish: short-term holders have sold at a loss for 36 days, deeper than the late-October dip, so the handover continues; a return to break-even selling would mark it done.
 
-What it shows: SOPR is the price coins are sold at divided by the price they were bought at, here as a 7-day average: above 1 is selling at a profit, below 1 at a loss. The three views are the whole network (excluding coins moved within an hour), long-term holders and short-term holders. Long-term holders dropping below 1 is rare and has mostly come deep in bear markets.
+What it shows: SOPR is the price coins are sold at divided by the price they were bought at, the thick line a 7-day average and the thin grey line each day's value: above 1 is selling at a profit, below 1 at a loss. The three views are the whole network (excluding coins moved within an hour), long-term holders and short-term holders. Long-term holders dropping below 1 is rare and has mostly come deep in bear markets.
 
 Source: CheckOnChain · ~1 day late · 1 year
 
@@ -1281,7 +1281,7 @@ Leverage is backing off: positions fell 1.5% in a day and options fear pricing c
 
 Neutral: longs are not crowded and funding is far below a month ago, but open interest rose while price fell over a third; past flips to negative funding often preceded gains.
 
-What it shows: Funding on perpetuals across 4 venues, weighted by open interest, annualized and averaged over 7 days. Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on 16% of days since 2021/01; the dashed line is 30%, reached 8 times before, with price higher 90 days later in 4 of them.
+What it shows: Funding on perpetuals across 4 venues, weighted by open interest, annualized and averaged over 7 days (the thin grey line is each day). Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on 16% of days since 2021/01; the dashed line is 30%, reached 8 times before, with price higher 90 days later in 4 of them.
 
 Source: Coinalyze · 12/11
 
