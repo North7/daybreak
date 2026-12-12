@@ -688,5 +688,31 @@
         "meaning": "Its point that durable demand is not yet visible still held on Friday: spot market orders net sold 13,698 BTC over 7 days and ETFs lost $253M over 7 sessions; supply in profit is 42.5%, almost the figure it gave."
       }
     ]
+  },
+  "cards": {
+    "dawn": "Bullish on the long view: valuation is in the cheapest stretch of the cycle, now week 4, but trend gauges still point down and this zone can last months; heat back above 10 ends it.",
+    "avgd": "Leaning bullish: 6 of nine cost lines and averages sit near historic lows, so this is cheap, but past bear bottoms went lower and a first drop under 10 once saw a further 46.6% fall.",
+    "p20": "Bullish: far from a top. Market heat is well below the last cycle peak and Pi Cycle and the top radar stay cold; at today's cost basis the warning line sits near $106K.",
+    "lthloss": "Leaning bullish: the share of long-term holders underwater is in past bear-bottom range but still near this cycle's high; a close below ~$41,500 would break the pattern of the last 3 cycles.",
+    "cyccmp": "Neutral: the drawdown and timing track past cycles, which bottomed about a year after the peak, but there are only three to compare and valuation has not reached their lows yet.",
+    "levels": "Bearish: price closes under all 8 cost lines and averages, even the long-term holder cost near $47.5K; the bull/bear divide, True Market Mean, is far above at $71,294.",
+    "urpd": "Neutral: supply below price is thin with no large cluster, while a heavy pile sits at 48K–50K; holders there break even on a return and tend to sell into it.",
+    "strike": "Neutral: the 12/25 expiry is the largest, with call open interest peaking at $60,000 and puts at $35,000, both far off; evidence of a pull toward max pain is thin.",
+    "legs": "Neutral: the bounce from the 12/5 low is still alive, but it is small next to a prior leg that halved price in 75 days; a close at $42,866 would turn it into a down leg.",
+    "pullback": "Bearish: more than half of the five pullback checks are on at once; in the past this mix saw a small median loss 90 days later and often showed up mid-bear, not at the low.",
+    "profit": "Leaning bullish: short-term holders are almost all underwater, 37 days above half, where bounces often followed; in bear markets the share can push past 90% first.",
+    "sopr": "Bearish: short-term holders have sold at a loss for 36 days, deeper than the late-October dip, so the handover continues; a return to break-even selling would mark it done.",
+    "rpl": "Leaning bearish: the yearly ratio is in past bottom territory, yet the last 7 days saw realized loss near 4x profit and the ratio has not turned; a rise above 0.64 would confirm.",
+    "miners": "Bearish: price is below the power break-even of mainstream rigs near $61,516, so miners run at a loss and hashrate is slipping; pressure eases only back above that level.",
+    "etf": "Neutral: the last 5 trading days netted small inflows, but 20-day flows are still -$4,177M, so ETFs remain in an outflow stretch; slower selling is not buying yet.",
+    "pr-us": "Neutral: US demand matches offshore once the USDT discount is removed; most of the visible negative Coinbase premium is USDT below $1, and Asia and Korea are not chasing.",
+    "ad": "Neutral: demand is split. Net of exchange wallet reshuffles the 30-day read turned positive, but the 1-year read is deeply negative and stablecoins and Realized Cap keep shrinking.",
+    "whale": "Bearish: whale holdings are shrinking this month, led by the 100–1K BTC tier and still selling this week; long-term holders have been net sellers since 8/4 as coins shift to newer hands.",
+    "svd": "Leaning bearish: OKX shows slightly more market buying over 7 days, but across venues small, mid and large orders all sold over 30 days and Coinbase spot selling runs heavy.",
+    "stk": "Bearish: BTC has lagged stocks and gold for two months and follows the Nasdaq down more than up; with the Nasdaq drawdown deeper than usual, further equity weakness tends to hit BTC harder.",
+    "fh": "Neutral: longs are not crowded and funding is far below a month ago, but open interest rose while price fell over a third; past flips to negative funding often preceded gains.",
+    "vol": "Neutral: option-implied volatility is high for the year yet below realized, and near-dated options cost more, a sign of short-term nerves; it sizes the move, not its direction.",
+    "oi": "Neutral: open interest clusters on 12/25 with max pain far above, while traders have bought downside protection for 44 days; money sits on defense and the max-pain pull is weak.",
+    "fng": "Bearish: the Fear & Greed Index is at its lowest since 2018, yet first drops into extreme fear were often not the low, with a small median loss 30 days later; 25 marks the exit."
   }
 }
