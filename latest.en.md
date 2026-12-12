@@ -1,6 +1,6 @@
 # Daybreak · Dec 11, 2026 close edition, No.67
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 145 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 146 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-11
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: fewer sellers, no buyers chasing; long-term in the 
 
 BTC close $46,933 (+0.1%)
 
-145 charts. Today: 34 bullish, 43 bearish, 66 neutral, 2 reference charts without a lean.
+146 charts. Today: 34 bullish, 44 bearish, 66 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -255,7 +255,7 @@ Bearish: Over the past year the market has sold at a loss on balance, and it is 
 
 What it shows: What it is: every day some coins are sold or moved; above the price paid counts as profit (realized profit), below as a loss. Netting each day's profit against loss, converting to coins and summing a whole year shows whether the market has been selling at a profit or at a loss on balance. Around bear-market bottoms, typically a year of heavy loss-selling moves a lot of coins to new buyers. Reading it: green means the one-year total is net profit-taking, red net loss-taking; markers show the highs around past tops and the lows around bear bottoms. It sums a whole year, so its deepest point usually comes a few months after price bottoms. Caveats: exchange wallet reshuffles count too; this cycle's negative reading is far shallower than past ones, either because the holder base has changed or because it is not finished.
 
-Source: CoinMetrics＋Bitview · 12/11
+Source: CoinMetrics · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/npl365/
 
@@ -313,9 +313,9 @@ Page: https://daybreak.aronlab.dev/en/charts/cyccmp/
 
 Neutral: Day 965 after the halving: all three past cycles had bottomed by now (lowest MVRV on days 777–912), while this cycle has only just fallen to 0.92, above the 0.56–0.75 of past bottoms. By the calendar it is late; by valuation it has not reached past bottoms.
 
-What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder's cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. How to read it: each line is one cycle; the thick orange line is this one, now on day 965 after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today's realized price ($51,026); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.
+What it shows: What it is: MVRV = market cap ÷ realized cap, i.e. how many times the average holder's cost price is; 1 means price equals the average cost, below 1 means holders are underwater on average. This chart lines each cycle up on its halving day (day 0) and plots MVRV for every day after, so this cycle can be compared with past ones on the same day after the halving. How to read it: each line is one cycle; the thick orange line is this one, now on day 965 after the halving (the "Today" line). The y-axis is MVRV on a log scale, with the dashed line at 1; circles mark the day each past cycle hit its lowest MVRV, with the value in the legend. Caveats: there are only three past cycles and each ran at its own pace, so the timetable does not simply carry over. Converting MVRV to a price uses today's realized price ($51,039); realized price also drifts down when price falls, so the conversion is a rough scale only. A reading only.
 
-Source: CoinMetrics＋Bitview · 12/11
+Source: CoinMetrics · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
 
@@ -353,7 +353,7 @@ Neutral: This cycle made a new low close on Dec 5, 2026, so there is no bounce y
 
 What it shows: What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. Caveats: only four cycles; bottom and top dates follow this site's cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.
 
-Source: CoinMetrics＋Bitview · 12/11
+Source: CoinMetrics · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/capeff/
 
@@ -528,31 +528,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$14M: −$3M above price and −$11M below.
+Neutral: Total gamma within 45 days is −$14M: −$3M above price and −$10M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-12 02:38 UTC
+Source: Deribit · 12-12 05:07 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Neutral: The brightest band below is $44.0K–$45.6K (−5.6%) and above $51.2K–$52.0K (+8.7%).
+Neutral: The brightest band below is $44.6K–$45.6K (−5.2%) and above $51.2K–$52.0K (+8.5%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/12 02:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/12 05:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Neutral: Within ±15%: $523M of bids and $502M of asks, a ratio of 1.04.
+Neutral: Within ±15%: $516M of bids and $486M of asks, a ratio of 1.06.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-12 02:41 UTC
+Source: 13 exchanges · ±15% · snapshot 12-12 05:09 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -677,7 +677,7 @@ Page: https://daybreak.aronlab.dev/en/charts/conf/
 
 ### Net Realized Profit/Loss
 
-Bearish: Net realized P&L on the latest day was −$5.72B, the 1st percentile of the year.
+Bearish: Net realized P&L on the latest day was −$5.45B, the 1st percentile of the year.
 
 What it shows: Network-wide profit realized each day minus losses. Bubbles on the price line are sized by that day's amount. Switch to the 30-day total for the longer view.
 
@@ -946,7 +946,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.36%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.34%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (40 days so far).
 
@@ -976,19 +976,19 @@ Page: https://daybreak.aronlab.dev/en/charts/kp/
 
 ### Exchange Netflow
 
-Neutral: Coins are leaving exchanges: −195.4K BTC over 30 days, net outflows for 1 days.
+Neutral: Coins are leaving exchanges: −388.6K BTC over 30 days, net outflows for 2 days.
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
 
-Source: CoinMetrics · 12/10
+Source: CoinMetrics · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
 ### Exchange Balance
 
-Neutral: Exchange supply is 10.34%, −8.58% over 30 days (coins are leaving exchanges).
+Neutral: Exchange supply is 9.41%, −17.03% over 30 days (coins are leaving exchanges).
 
-What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size. CoinMetrics' raw balance is 2.57M BTC. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
+What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size. CoinMetrics' raw balance is 2.39M BTC. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
 
 Page: https://daybreak.aronlab.dev/en/charts/exch/
 
@@ -1034,11 +1034,11 @@ Page: https://daybreak.aronlab.dev/en/charts/grad/
 
 ### Capital inflow: realized cap, 30-day change
 
-Bearish: Realized cap is −5.24% over 30 days: new money stopped coming in 29 days ago.
+Bearish: Realized cap is −5.22% over 30 days: new money stopped coming in 29 days ago.
 
 What it shows: Realized cap values every coin at the price it last moved at, so it is roughly the total cost of all holders. A 30-day change above 0 means new money is paying higher prices; at or below 0 (orange-red shading) means inflows have stalled. Background only, not a trading signal.
 
-Source: CoinMetrics＋Bitview · 12/11 · since 2019 · red shading = ≤0
+Source: CoinMetrics · 12/11 · since 2019 · red shading = ≤0
 
 Page: https://daybreak.aronlab.dev/en/charts/rcliq/
 
@@ -1074,11 +1074,11 @@ Page: https://daybreak.aronlab.dev/en/charts/staby/
 
 ### Stablecoin Supply Ratio (SSR) Oscillator
 
-Neutral: The SSR Oscillator is −2.19, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
+Neutral: The SSR Oscillator is −2.20, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
 
 What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 58% of the time, about the same as any day (58%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
 
-Source: CoinMetrics＋Bitview · DefiLlama · 12/11
+Source: CoinMetrics · DefiLlama · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
@@ -1220,11 +1220,11 @@ Page: https://daybreak.aronlab.dev/en/charts/ndd/
 
 ### BTC vs the Nasdaq 100: rising less, falling more
 
-Bearish: Over the last 60 US sessions BTC kept 46% of the Nasdaq 100's up days and took 129% of its down days: rising less and falling more, since Nov 18.
+Bearish: Over the last 60 US sessions BTC kept 47% of the Nasdaq 100's up days and took 129% of its down days: rising less and falling more, since Nov 18.
 
-What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 46.5% on up days, 129.1% on down days (stock data to 2026-12-10). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 43% ended lower 60 days later, median +6.2%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
+What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 46.7% on up days, 129.1% on down days (stock data to 2026-12-11). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 43% ended lower 60 days later, median +6.2%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
 
-Source: FRED NASDAQ100 · Kraken · 12/10
+Source: FRED NASDAQ100 · Kraken · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/stkc/
 
@@ -1256,7 +1256,9 @@ Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
+Bearish: The market prices a hike at 76%
 
+What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
 Page: https://daybreak.aronlab.dev/en/charts/fedmkt/
 
@@ -1289,9 +1291,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −0.7% to 3.5% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −0.2% to 3.5% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −0.7–3.5%, which is very low: little demand to be long; perpetual funding is −21.1% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −0.2–3.5%, which is very low: little demand to be long; perpetual funding is −15.2% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1407,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/02/26 between $39.2K and $56.2K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/02/26 between $39.6K and $56.3K, with a 57% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 76 days out) the 25–75 range is $39.2K to $56.2K; at the 2027/09/24 expiry the median is $46.8K, with a 57% chance of settling below the realized price $51.1K and 25% of settling above the STH cost $62.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/02/26 expiry (about 76 days out) the 25–75 range is $39.6K to $56.3K; at the 2027/09/24 expiry the median is $47.2K, with a 57% chance of settling below the realized price $51.1K and 26% of settling above the STH cost $62.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
