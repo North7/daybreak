@@ -1,4 +1,4 @@
-{"fetched_utc": "2026-12-12T00:08:37+00:00", "source": "https://charts-cdn.checkonchain.com/btconchain/pricing/pricing_mvrv_bands/pricing_mvrv_bands_light.html", "rows": [
+{"fetched_utc": "2026-12-12T02:40:34+00:00", "source": "https://charts-cdn.checkonchain.com/btconchain/pricing/pricing_mvrv_bands/pricing_mvrv_bands_light.html", "rows": [
 ["Price", "-1.0sd", "-0.5sd", "Mean", "+0.5sd", "+1.0sd", "+2.0sd", "Realised Price", "MVRV Ratio", "MVRV -1.0sd", "MVRV -0.5sd", "MVRV Mean", "MVRV +0.5sd", "MVRV +1.0sd", "MVRV +2.0sd"],
 ["2010-09-03", 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.01, 11.7474, 11.6729, 11.8001, 11.9272, 12.0543, 12.1814, 12.4357],
 ["2010-09-04", 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.07, 0.01, 11.4171, 11.4121, 11.5846, 11.7572, 11.9297, 12.1022, 12.4472],
