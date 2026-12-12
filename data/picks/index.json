@@ -1,16 +1,16 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "captions": true,
  "picks": [
   {
-   "id": "deriv/lqv",
-   "chart": "data/picks/deriv-lqv.png",
-   "chart_en": "data/picks/deriv-lqv-en.png",
+   "id": "flows/exflow",
+   "chart": "data/picks/flows-exflow.png",
+   "chart_en": "data/picks/flows-exflow-en.png",
    "name": {
-    "zh": "每日多空清算量",
-    "en": "Daily long and short liquidations"
+    "zh": "交易所淨流量",
+    "en": "Exchange net flows"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=lqv"
+   "link": "https://daybreak.aronlab.dev/app/?k=exflow"
   }
  ]
 }
