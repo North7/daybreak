@@ -1,5 +1,4 @@
-{"m": "lth-mvrv-zscore", "fetched_utc": "2026-12-11T22:40:44+00:00", "rows": [
-{"d":"2022-12-11","lthMvrvZscore":-0.0973},
+{"m": "lth-mvrv-zscore", "fetched_utc": "2026-12-12T22:40:48+00:00", "rows": [
 {"d":"2022-12-12","lthMvrvZscore":-0.0958},
 {"d":"2022-12-13","lthMvrvZscore":-0.0765},
 {"d":"2022-12-14","lthMvrvZscore":-0.0746},
@@ -1446,5 +1445,6 @@
 {"d":"2026-12-01","lthMvrvZscore":0.3656},
 {"d":"2026-12-02","lthMvrvZscore":0.3452},
 {"d":"2026-12-03","lthMvrvZscore":0.1662},
-{"d":"2026-12-04","lthMvrvZscore":-0.0661}
+{"d":"2026-12-04","lthMvrvZscore":-0.0661},
+{"d":"2026-12-05","lthMvrvZscore":-0.1512}
 ]}
