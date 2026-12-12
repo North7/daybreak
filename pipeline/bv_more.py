@@ -162,7 +162,7 @@ def build(last, S=None, pxc=None):
     def one(v):
         m30 = [ma(v, 30, i) for i in range(a16, N)]; cur30 = m30[-1]; top = max(range(len(m30)), key=lambda q: m30[q])
         return dict(d1=R0(v[N - 1]), a7=R0(ma(v, 7, N - 1)), a30=R0(cur30), a30_prev=R0(m30[-31]), pct=round(sum(1 for x in m30 if x < cur30) / len(m30) * 100), med=R0(sorted(m30)[len(m30) // 2]), max=R0(m30[top]), max_d=day(a16 + top))
-    old = dict(y1=one(o1), y5=one(o5), since='2016-01-01', rows=[[dnum(i), R0(px[i]), R0(ma(o1, 7, i)), R0(ma(o1, 30, i)), R0(ma(o5, 7, i)), R0(ma(o5, 30, i))] for i in samp(a16)])
+    old = dict(y1=one(o1), y5=one(o5), since='2016-01-01', rows=[[dnum(i), R0(px[i]), R0(ma(o1, 7, i)), R0(ma(o1, 30, i)), R0(ma(o5, 7, i)), R0(ma(o5, 30, i)), R0(o1[i]), R0(o5[i])] for i in sorted(set(samp(a16)) | set(range(N - 400, N)))])   # 第 7、8 欄＝當天（D1）；最近 400 天每天都留
     # ── 5 大戶地址的持幣成本 ──
     def cost(t):
         rc, sp = S['balance_%s_btc_realized_cap' % t], S['balance_%s_btc_supply' % t]; return [rc[i] / sp[i] if rc[i] and sp[i] and sp[i] > 1 else None for i in range(N)]
@@ -204,7 +204,7 @@ def build(last, S=None, pxc=None):
         if e7[i] > 60: arm = True
     ok = [x for x in e7[a12:] if x is not None]
     psx = dict(ex=R2(e7[N - 1]), raw=R2(r7[N - 1]), ex30=R2(e7[N - 31]), raw30=R2(r7[N - 31]), old=R2(osh[N - 1]), old_first=next(day(i) for i in range(a12, N) if osh[i]), pct=round(sum(1 for x in ok if x < e7[N - 1]) / len(ok) * 100, 1), since='2012-01-01',
-               lows=plows, cross45=cr, rows=[[dnum(i), R2(r7[i]), R2(e7[i]), R2(osh[i]), R0(px[i])] for i in samp(a12, [ix(q[k]['d']) for q in plows for k in ('ex', 'raw')]) if e7[i] is not None])
+               lows=plows, cross45=cr, rows=[[dnum(i), R2(r7[i]), R2(e7[i]), R2(osh[i]), R0(px[i]), R2(exr[i])] for i in sorted(set(samp(a12, [ix(q[k]['d']) for q in plows for k in ('ex', 'raw')])) | set(range(N - 400, N))) if e7[i] is not None])   # 第 6 欄＝扣掉老幣的當天值（D1）；最近 400 天每天都留
     # ── 9 長期持有者虧損比例：扣掉十年老幣 ──
     ls_, ll_ = S['lth_supply'], S['lth_supply_in_loss']; vq = lambda i: sum((S['vintage_%d_supply' % y][i] or 0) for y in range(2009, 2013))
     a14 = ix('2014-06-01'); lr, lx, lf = [None] * N, [None] * N, [None] * N

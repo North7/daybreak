@@ -126,8 +126,9 @@ def wiki_viz(px, last, step=2):
     spikes = _eps(D, ix, P, R_, lambda d: ratio[d] >= WK_SPIKE, gap=60)
     for e in spikes:   # 這一段的最高倍數
         w = [d for d in R_ if 0 <= dn(d) - dn(e['date']) <= 60]; m = max(w, key=lambda d: ratio[d]); e['peak'] = round(ratio[m], 1); e['peak_date'] = m
-    rows = thin([[dn(d), round(P(d)), round(v7[d]), round(ratio[d], 2)] for d in R_], step)
-    if rows[-1][0] != dn(d1): rows.append([dn(d1), round(P(d1)), round(v7[d1]), round(ratio[d1], 2)])
+    vd = dict(raw)   # 第 5 欄＝當天瀏覽量 ÷ 同一個一年中位數（D1）；最近 400 天每天都留
+    from stage_viz import thin_recent
+    rows = thin_recent([[dn(d), round(P(d)), round(v7[d]), round(ratio[d], 2), round(vd[d] / med[d], 2)] for d in R_], step)
     top = max(R_, key=lambda d: v7[d]); back = max((d for d in R_ if dn(d) <= dn(d1) - 30), default=None)
     return dict(date=d1, v7=round(v7[d1]), med=round(med[d1]), ratio=round(ratio[d1], 2), r30=round(ratio[back], 2) if back else None, pct=round(sum(h < v7[d1] for h in H) / len(H) * 100, 1),
                 peak=dict(date=top, v7=round(v7[top])), spike=WK_SPIKE, spikes=spikes, s30=_stat([e['r30'] for e in spikes]), s90=_stat([e['r90'] for e in spikes]),

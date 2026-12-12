@@ -13,6 +13,13 @@ def thin(rows, step=STEP):
     return rows[::-1][::step][::-1]
 
 
+def thin_recent(rows, step=STEP, keep=400):
+    """2026-12-12（D1，next/daily1.py）：有每日值的圖，最近 keep 天每天都留（每日淡線才看得出每天），更早的照 thin 抽稀"""
+    if not rows: return rows
+    cut = rows[-1][0] - keep; old = [r for r in rows if r[0] < cut]
+    return thin(old, step) + [r for r in rows if r[0] >= cut]
+
+
 def _at_or_before(dates, t):   # 以日期回推（資料缺日時不以列位置代替）；沒有回傳 None
     b = bisect.bisect_right(dates, t) - 1
     return b if b >= 0 else None
@@ -158,9 +165,9 @@ def onchain_viz(SER, years=YEARS, step=STEP):
         if len(ser) < 30: continue
         last = ser[-1][0]; start = (dt.date.fromisoformat(last) - dt.timedelta(days=365 * years)).isoformat()
         vals = [v for _, v in ser]
-        if how == 'ma7': pts = [[dn(ser[k][0]), round(sum(vals[k - 6:k + 1]) / 7, 4)] for k in range(6, len(ser)) if ser[k][0] >= start]
+        if how == 'ma7': pts = [[dn(ser[k][0]), round(sum(vals[k - 6:k + 1]) / 7, 4), round(vals[k], 4)] for k in range(6, len(ser)) if ser[k][0] >= start]   # 第 3 欄＝當天（D1）
         else: pts = [[dn(t), round(v, 4) if abs(v) < 1e4 else round(v)] for t, v in ser if t >= start]
-        o = dict(date=last, how=how, rows=thin(pts, step), last=pts[-1][1] if pts else None)
+        o = dict(date=last, how=how, rows=thin_recent(pts, step) if how == 'ma7' else thin(pts, step), last=pts[-1][1] if pts else None)
         if ref == 'p80':
             w4 = sorted(v for t, v in ser if t >= (dt.date.fromisoformat(last) - dt.timedelta(days=1461)).isoformat())
             o['ref'] = dict(kind='p80', y=round(w4[int(len(w4) * 0.8)], 4))

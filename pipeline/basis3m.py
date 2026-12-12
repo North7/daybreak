@@ -125,7 +125,7 @@ def build(last, px):
         run += 1
     hi = max(D, key=lambda d: b7[d]); lo = min(D, key=lambda d: b7[d])
     yr = [d for d in D if dn(d) > dn(d1) - 365]
-    rows = [[dn(d), round(px[d]) if px.get(d) else None, round(b7[d], 2), ty(d)] for k, d in enumerate(D) if k % 2 == 0 or k >= len(D) - 120]
+    rows = [[dn(d), round(px[d]) if px.get(d) else None, round(b7[d], 2), ty(d), round(B[d], 2)] for k, d in enumerate(D) if k % 2 == 0 or k >= len(D) - 400]   # 第 5 欄＝當天（D1）；最近 400 天每天都留
     return dict(date=d1, v=round(b7[d1], 2), v1=B[d1], y2=ty(d1), spread=round(sp[d1], 2), below=sp[d1] < 0, run=run, n=N.get(d1), added=add,
                 v30=round(b7[D[-31]], 2), hi=dict(d=hi, v=round(b7[hi], 1)), lo=dict(d=lo, v=round(b7[lo], 1)),
                 hi365=round(max(b7[d] for d in yr), 1), lo365=round(min(b7[d] for d in yr), 1), pct=round(sum(1 for d in D if b7[d] < b7[d1]) / len(D) * 100),

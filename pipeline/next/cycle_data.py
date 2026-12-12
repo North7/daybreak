@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """「週期」這一頁的資料：頭部的週期儀，加五個小問題。site_data.py 會 import。
 階段色照現有網站 stg0–4：深夜 c3、入夜 c4、破曉 up、白晝 c5、黃昏 ac。"""
+from daily1 import D1, D1s
 
 SG = [('深夜', 'Deep night', '底部區', 'bottom zone', 'c3'), ('入夜', 'Nightfall', '下跌', 'falling', 'c4'), ('破曉', 'Daybreak', '初升', 'early rise', 'up'), ('白晝', 'Daylight', '上升', 'rising', 'c5'), ('黃昏', 'Dusk', '過熱', 'overheated', 'ac')]
 SC = [s[4] for s in SG]
@@ -433,8 +434,8 @@ def build(L, N, E, dn, X):
         pmk = [dict(d=w['ex']['dn'], v=w['ex']['v'], col='c5', up=0, zh=ml(w, 'ex'), en=ml(w, 'ex')) for w in lw] + \
               [dict(d=w['raw']['dn'], v=w['raw']['v'], col='c3', up=1, zh=ml(w, 'raw'), en=ml(w, 'raw')) for w in lw if w['raw']['v'] - w['ex']['v'] >= 1]
         X['psx'] = dict(k='psx', zh='獲利供給：全體 vs 扣掉十年老幣', en='Supply in profit: all vs excluding 10-year-old coins',
-          modes=[dict(mz='兩條比較', me='Both', hz='扣掉十年老幣，在獲利的比例', he='In profit, excluding 10-year-old coins', f='p1', rng=0, p=4, npc=1, hero=1, dom=[25, 100], rows=q_['rows'],
-                      ser=[ser(1, zh='全體', en='All supply', col='c3', w=1.5), ser(2, zh='扣掉十年老幣', en='Excluding 10-year-old coins', col='c5', w=2)],
+          modes=[dict(mz='兩條比較', me='Both', hz='扣掉十年老幣，在獲利的比例', he='In profit, excluding 10-year-old coins', f='p1', rng=0, p=4, npc=1, hero=1 + len(D1s(q_['rows'], 5)), dom=[25, 100], rows=q_['rows'],
+                      ser=D1s(q_['rows'], 5, zh='每日（扣掉十年老幣）', en='Daily (excluding 10-year-old coins)') + [ser(1, zh='全體', en='All supply', col='c3', w=1.5), ser(2, zh='扣掉十年老幣', en='Excluding 10-year-old coins', col='c5', w=2)],
                       refs=[dict(v=50, col='k2', zh='50%', en='50%')], marks=pmk,
                       leg=[['c5', '扣掉十年老幣：歷次熊底', 'Excluding old coins: past bear lows', 'ring'], ['c3', '全體：歷次熊底（2020 年起兩條才分開）', 'All supply: past bear lows (the lines split from 2020)', 'ring']]),
                  dict(mz='十年老幣佔流通量', me='Share of 10-year-old coins', hz='放了 10 年以上的幣佔流通量', he='Coins unmoved for 10+ years, share of supply', f='p1', rng=0, p=4, npc=1, hero=0, rows=q_['rows'],
