@@ -645,6 +645,25 @@ def build(L, N, E, dn, X):
             fmode = [dict(mz='佔成交', me='Share of volume', hz='近 30 個交易日淨流入佔成交額', he='30-session net flow as a share of volume', f='pct1', rows=[[r[0], r[1], pxm.get(r[0])] for r in fv['rows']], p=2, hero=0,
                           ser=[ser(1, zh='淨流入佔成交', en='Net flow / volume', t='sign', base=0, w=1.5)], refs=[dict(v=0, col='k2', solid=1, zh='0：進出一樣多', en='0: inflows equal outflows')], zones=[], marks=[],
                           leg=[['up', '淨流入', 'Net inflow', 'box'], ['dn', '淨流出', 'Net outflow', 'box']])]
+        # 2026-12-12 Codex 檢視第三批（使用者「做新功能」）：「ETF 今天流出，為何 20 日合計反而改善？」第三個檢視拆開每天的變化：
+        #   合計的變化＝今天新納入的一天 − 移出的 20 個交易日前那一天。柱子是變化，兩條線是新納入的那一天和被移出的那一天。只說明合計怎麼變，不拿來預測漲跌
+        cg = x.get('chg') or []
+        if not cg:   # 舊資料沒有 chg：用最近 60 個交易日的單日流量自己拆（約 40 天）
+            E_ = [e for e in f.get('etf') or [] if not e.get('partial')]
+            cg = [[dn(E_[i]['d']), round(E_[i]['musd'] - E_[i - 20]['musd'], 1), E_[i]['musd'], E_[i - 20]['musd'], dn(E_[i - 20]['d'])] for i in range(20, len(E_))]
+        cmode = []
+        if len(cg) >= 20:
+            z = cg[-1]; ymd0 = lambda n: (dt.date(1970, 1, 1) + dt.timedelta(int(n))).isoformat(); dz0, oz0 = md(ymd0(z[0])), md(ymd0(z[4]))
+            opp = [r for r in cg if (r[2] < 0) != (r[1] < 0) and r[2] != 0 and r[1] != 0]; o1 = sum(1 for r in opp if r[2] < 0); o2 = len(opp) - o1
+            cz = '%s 新納入 %s，移出 %s 的 %s，所以 20 日合計%s %s。' % (dz0, bn(z[2]), oz0, bn(z[3]), '改善' if z[1] > 0 else '變差' if z[1] < 0 else '沒變', bn(abs(z[1]))[1:] if z[1] else '')
+            ce = '%s added %s and dropped %s from %s, so the 20-session sum %s by %s.' % (dz0, ben(z[2]), ben(z[3]), oz0, 'improved' if z[1] > 0 else 'worsened' if z[1] < 0 else 'held', ben(abs(z[1]))[1:])
+            cz += '這 %d 個交易日裡，有 %d 天當天流出、合計反而改善，%d 天當天流入、合計反而變差：被移出的那一天比今天還大。這是在拆合計怎麼變，不拿來預測漲跌。' % (len(cg), o1, o2)
+            ce += ' In these %d sessions, %d days had an outflow yet the sum improved, and %d had an inflow yet it worsened: the day dropped was bigger than the day added. This explains how the sum moves; it is not a forecast.' % (len(cg), o1, o2)
+            items.append(('今天合計怎麼變', 'How the sum moved today', bn(z[1]), ben(z[1]), 'neu', cz, ce))
+            cmode = [dict(mz='變化來源', me='What moved it', hz='20 日合計今天的變化（新納入 − 移出）', he='Change in the 20-session sum (added − dropped)', f='usdM', rows=[[r[0], r[1], r[2], r[3], pxm.get(r[0])] for r in cg], p=4, hero=0, rng=120,
+                          ser=[ser(1, zh='合計的變化', en='Change in the sum', t='bar', w=1), ser(2, zh='新納入的一天', en='Day added', col='c4', w=1.3), ser(3, zh='被移出的一天（20 個交易日前）', en='Day dropped (20 sessions back)', col='k2', w=1.1, dash='3 3')],
+                          refs=[dict(v=0, col='k2', solid=1)], zones=[], marks=[],
+                          leg=[['up', '合計改善', 'Sum improved', 'box'], ['dn', '合計變差', 'Sum worsened', 'box']])]
         thz = '流出段落線 ' + bn(th); the = 'Outflow-stretch line ' + ben(th)
         return dict(k='etf20', zh='現貨 ETF 近 20 個交易日合計', en='Spot ETF 20-session net flow', hz='近 20 個交易日合計淨流量', he='Net flow over the last 20 sessions', f='usdM', rows=rows, p=2, hero=0, rng=1095,
           ser=[ser(1, zh='近 20 個交易日合計', en='20-session net flow', t='sign', base=0, w=1.5)],
@@ -652,7 +671,7 @@ def build(L, N, E, dn, X):
           zones=[dict(lo=None, hi=th, col='dn', zh='在流出段落裡', en='In an outflow stretch', nz='流出段落線', ne='the outflow-stretch line')],
           marks=[dict(d=dn(q['min_d']), v=q['min'], col='dn', up=0, zh='%s %s' % (ymz(q['min_d']), bn(q['min'])), en='%s %s' % (ymz(q['min_d']), ben(q['min']))) for q in past],
           leg=[['up', '合計淨流入', 'Net inflow', 'box'], ['dn', '合計淨流出', 'Net outflow', 'box'], ['dn', '圓圈：每一段流出最深的那一天', 'Circles: the deepest day of each outflow stretch', 'ring']],
-          **({'modes': [dict(mz='合計', me='Sum')] + fmode} if fmode else {}),
+          **({'modes': [dict(mz='合計', me='Sum')] + fmode + cmode} if fmode or cmode else {}),
           src='CoinMarketCap · ' + md(d1) + (' · Yahoo' if fmode else ''), srce='CoinMarketCap · ' + md(d1) + (' · Yahoo' if fmode else ''), say=own(items, now_z, now_e),
           dz='美國現貨 ETF 每個交易日的淨流量，往回加 20 個交易日（大約一個月）。單日的流量很跳，加起來才看得出這一段是在進還是在出。合計低於 %s 算一段流出；圓圈是過去每一段最深的那一天。資料從 2024 年 1 月 ETF 上市起，來源是 CoinMarketCap 的逐檔數字（只算美國現貨 ETF）。流出段落只有幾段，只作讀值。' % bn(th) + ('「佔成交」檢視把近 30 個交易日的淨流量除以同期的成交額：成交裡有多少留下來變成淨買（正）或淨賣（負）。ETF 的成交規模一直在變大，用比例跨年比較公平。它和淨流量合計幾乎同步（相關係數 0.94），水位跟著過去一個多月的價格走；回測 2024 年到現在，從 0 以下快速回升只出現過 4 次，之後 3 次漲、1 次跌，不能當訊號。成交額是 Yahoo 各檔的成交量乘當天均價。' if fmode else ''),
           de='Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below %s counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap\'s per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.' % ben(th) + (' The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund\'s Yahoo share volume times the day\'s average price.' if fmode else ''))
@@ -797,11 +816,33 @@ def build(L, N, E, dn, X):
         x = dv.get('taker')
         if not has(x): return NA('tk', '現貨與永續的主動買賣', 'Spot vs perpetual taker flow', '多家交易所的主動買賣量（deriv.taker）', 'multi-exchange taker volumes (deriv.taker)')
         sm = (x.get('spot') or {}).get('med'); pm = (x.get('perp') or {}).get('med'); sv = ' + '.join(x.get('spot_venues') or []); pv = ', '.join(x.get('perp_venues') or [])
+        dv_ = x.get('div') or {}; dmode = []; ditem = []
+        if has(dv_, 'rows', 60):   # 2026-12-12 Codex 檢視第三批：現貨與永續分歧（cz_viz._tk_div），同一批交易所 7 天主動買賣各減一年中位數。回測沒有優勢，只作讀值
+            SD = dict(ps=('永續在買、現貨在賣', 'Perps buying, spot selling'), sp=('現貨在買、永續在賣', 'Spot buying, perps selling'), bs=('兩邊都比常態多賣', 'Both selling more than usual'), bb=('兩邊都比常態多買', 'Both buying more than usual'))
+            bt = dv_.get('bt') or {}; b0 = (bt.get('base') or {}); k_ = dv_['side']; bk = bt.get(k_) or {}
+            kb = lambda v: format(int(round(v)), ',').replace('-', '−'); sg = lambda v: '0.0%' if round(v, 1) == 0 else ('%+.1f%%' % v).replace('-', '−')
+            dz_ = '截至 %s，7 天主動買減主動賣：現貨 %s 顆（一年中位數 %s，第 %s 百分位），永續 %s 顆（中位數 %s，第 %s 百分位），所以是「%s」%s。' % (md(dv_['date']), kb(dv_['s7']), kb(dv_['ms']), dv_.get('qs', '—'), kb(dv_['p7']), kb(dv_['mp']), dv_.get('qp', '—'), SD[k_][0], ('，%s 起' % md(dv_['since'])) if dv_['since'] != dv_['date'] else '，今天開始')
+            de_ = 'As of %s, 7-day taker buys minus sells: spot %s BTC (one-year median %s, percentile %s), perps %s (median %s, percentile %s), so: %s%s.' % (md(dv_['date']), kb(dv_['s7']), kb(dv_['ms']), dv_.get('qs', '—'), kb(dv_['p7']), kb(dv_['mp']), dv_.get('qp', '—'), SD[k_][1].lower(), (' since %s' % md(dv_['since'])) if dv_['since'] != dv_['date'] else ', starting today')
+            if bk.get('d7') and b0.get('d7') and bk.get('d30') and b0.get('d30'):
+                dz_ += '2021 年 8 月起這種情況開始過 %d 次，之後 7 天中位數 %s、上漲 %d%%，30 天 %s；一般日子是 %s、%d%%、%s。差距很小，不能拿來猜方向。' % (bk['d7']['n'], sg(bk['d7']['med']), bk['d7']['up'], sg(bk['d30']['med']), sg(b0['d7']['med']), b0['d7']['up'], sg(b0['d30']['med']))
+                de_ += ' Since Aug 2021 this started %d times; the next 7 days had a median of %s (up %d%%), 30 days %s, against %s, %d%% and %s on any day. The gap is small; it does not call direction.' % (bk['d7']['n'], sg(bk['d7']['med']), bk['d7']['up'], sg(bk['d30']['med']), sg(b0['d7']['med']), b0['d7']['up'], sg(b0['d30']['med']))
+            ditem = [('現貨與永續分歧', 'Spot vs perps split', SD[k_][0], SD[k_][1], 'neu', dz_, de_)]
+            from say_data import own as _own
+            evc = dict(ps='dn', sp='up')
+            pz = {r[0]: r[2] for r in dv_['rows']}
+            dmode = [dict(mz='7 天分歧', me='7-day split', hz='現貨減永續（7 天主動買賣的一年百分位）', he='Spot minus perps (7-day taker flow, one-year percentile)', f='n0', rows=dv_['rows'], p=1, rng=365,
+                          ser=[ser(2, zh='現貨減永續', en='Spot minus perps', t='sign', base=0, w=1.5), ser(3, hide=1, zh='現貨百分位', en='Spot percentile', f='p0'), ser(4, hide=1, zh='永續百分位', en='Perps percentile', f='p0')],
+                          refs=[dict(v=0, col='k2', solid=1, zh='0：兩邊一樣', en='0: both alike'), dict(v=50, col='up', zh='+50 現貨明顯比較積極', en='+50 spot clearly leads'), dict(v=-50, col='dn', zh='−50 永續明顯比較積極', en='−50 perps clearly lead')], zones=[],
+                          marks=[dict(d=dn(e), v=pz.get(dn(e)), col=evc[kk], up=1 if kk == 'sp' else 0, zh=('現貨買永續賣' if kk == 'sp' else '永續買現貨賣') + ' ' + md(e), en=('Spot buys, perps sell' if kk == 'sp' else 'Perps buy, spot sells') + ' ' + md(e)) for e, kk in [x for x in dv_.get('ev') or [] if isinstance(x, list)][-6:] if pz.get(dn(e)) is not None],
+                          leg=[['up', '現貨比永續積極', 'Spot leads', 'box'], ['dn', '永續比現貨積極', 'Perps lead', 'box'], ['k2', '圓點：最近六次分歧開始的那天', 'Dots: the last six days a split started', 'ring']],
+                          say=_own(ditem, '%s；回測沒有優勢，只作讀值。' % SD[k_][0], '%s; no edge in the backtest, a reading only.' % SD[k_][1]),
+                          dz='同一批交易所（現貨 %s，永續 %s）7 天的主動買減主動賣，各自和自己過去一年比成百分位（永續的量比現貨大很多，不能直接比顆數），再用現貨的減永續的。正的是現貨比較積極，負的是永續比較積極；一邊在中位數以上、另一邊在以下就算分歧，圓點是最近六次分歧開始的那天（綠：現貨買、永續賣；紅：永續買、現貨賣）。2021 年 8 月起回測，分歧之後 7 天和 30 天的漲跌和一般日子差不多，只說明誰在主導成交，不拿來猜方向。' % (sv.replace(' + ', '＋'), pv.replace(', ', '、')),
+                          de='The same venues (spot: %s; perps: %s), 7-day taker buys minus sells, each turned into a percentile of its own past year (perp volumes dwarf spot, so raw BTC cannot be compared), then spot minus perps. Positive means spot is the keener buyer, negative means perps are; one side above its median and the other below counts as a split, and dots mark the last six days a split started (green: spot buying, perps selling; red: perps buying, spot selling). Backtested from Aug 2021, the 7 and 30 days after a split look like any other days; it shows who leads trading, not where price goes.' % (sv, pv))]
         return dict(k='tk', zh='現貨與永續的主動買賣', en='Spot vs perpetual taker flow', hz='現貨 30 天合計', he='Spot, 30-day sum', f='kbtc', rng=365, rows=thin(x['rows'], 2), p=1,
           ser=[ser(2, zh='現貨 30 天', en='Spot, 30 days', col='c3', w=1.5), ser(3, zh='永續 30 天', en='Perpetuals, 30 days', col='ac', w=1.5)],
           refs=[dict(v=0, col='k2', solid=1)] + ([dict(v=sm / 1e3, col='c3', zh='現貨的常態', en='Spot, typical')] if sm is not None else []) + ([dict(v=pm / 1e3, col='ac', zh='永續的常態', en='Perpetuals, typical')] if pm is not None else []),
           zones=[dict(lo=sm / 1e3, hi=None, col='up', zh='現貨比常態多買', en='Spot: more buying than usual', nz='現貨的常態線', ne='the typical spot level'), dict(lo=None, hi=sm / 1e3, col='dn', zh='現貨比常態多賣', en='Spot: more selling than usual')] if sm is not None else [],
-          leg=[['k2', '虛線：各自的常態（中位數）', 'Dashed: each one\'s typical level (median)', 'dash']],
+          leg=[['k2', '虛線：各自的常態（中位數）', 'Dashed: each one\'s typical level (median)', 'dash']], **({'_dvm': dmode[0]} if dmode else {}),
           dz='主動買減主動賣的 30 天加總（顆）。現貨是 %s 合計，永續是 %s 的 USDT 永續合計。永續長期就是主動賣比較多，所以要和虛線（各自的中位數）比，不是看正負；現貨主導的走勢通常比永續主導的走得穩。' % (sv.replace(' + ', '＋') or '幾家交易所', pv.replace(', ', '、') or '幾家交易所'),
           de='The 30-day sum of taker buys minus taker sells (BTC). Spot is %s combined; perpetuals are the USDT contracts on %s. Perpetual taker selling runs high over time, so compare each line with its dashed median rather than with zero; moves led by spot usually hold better than ones led by perpetuals.' % (sv or 'several exchanges', pv or 'several venues'))
 

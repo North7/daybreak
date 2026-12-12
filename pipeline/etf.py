@@ -40,7 +40,9 @@ def roll20(tb):
     xs = [x for x in s if x is not None]
     ep = dt.date(1970, 1, 1); dn = lambda d: (dt.date.fromisoformat(d) - ep).days
     return dict(date=D[-1], n=ROLL_N, th=ROLL_TH, sum=round(s[-1]), prev5=round(s[-6]) if s[-6] is not None else None, pct_own=round(sum(x < s[-1] for x in xs) / len(xs) * 100, 1),
-                in_stretch=s[-1] < ROLL_TH, stretches=st, since=D[0], rows=[[dn(D[i]), round(x)] for i, x in enumerate(s) if x is not None])
+                in_stretch=s[-1] < ROLL_TH, stretches=st, since=D[0], rows=[[dn(D[i]), round(x)] for i, x in enumerate(s) if x is not None],
+                # 2026-12-12 Codex 檢視第三批「ETF 今天流出，為何 20 日合計反而改善」：每天合計的變化＝今天新納入的一天 − 移出的 20 個交易日前那一天（最近 260 個交易日）
+                chg=[[dn(D[i]), round(v[i] - v[i - ROLL_N], 1), round(v[i], 1), round(v[i - ROLL_N], 1), dn(D[i - ROLL_N])] for i in range(max(ROLL_N, len(v) - 260), len(v))])
 
 FVR_N = 30   # 淨流入佔成交（2026-11-19）：近 30 個交易日淨流量合計 ÷ 同期成交額合計；和 Glassnode 的 ETF 淨流入成交比（Murphy 11/19 訂閱區）對得上
 

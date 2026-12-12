@@ -56,6 +56,34 @@ def build(L, N, E, dn, pm):
     F = N.get('findings') or []; FE = E.get('findings') or []
     c_find = dict(k='t_find', zh='今日發現', en="Today's findings", nofx=1, dz='今天從數據裡看到、值得記下來追蹤的幾件事。每一則之後會回頭檢查對不對。', de='What today\'s data showed that is worth recording and checking later. Each one is revisited to see whether it held.',
       list=dict(rows=[row(x.get('title') or '', en(FE, i, 'title', x.get('title') or ''), v=LN.get(x.get('lean'), LN['neutral'])[0], ve=LN.get(x.get('lean'), LN['neutral'])[1], col=LN.get(x.get('lean'), LN['neutral'])[2], ic=LN.get(x.get('lean'), LN['neutral'])[3], nz=(x.get('what') or '') + (x.get('lean_why') or ''), ne=en(FE, i, 'what', x.get('what') or '') + ' ' + en(FE, i, 'lean_why', x.get('lean_why') or '')) for i, x in enumerate(F)]))
+    # ── 昨天盯的價位，今天怎麼了（2026-12-12 Codex 檢視第三批，使用者「做新功能」）：上一期頭版的三個轉折價位（data/calls.jsonl 那天第一版＝讀者當時看到的），
+    #   對今天的最高、最低、收盤（Kraken 日線）分四種：沒碰到／盤中越過又收回／收盤越過；價位今天改了另外寫新值，分得出是價格動了還是線動了。只看收盤算不算越過，盤中不算
+    c_wtrk = None
+    try:
+        import json as _j, os as _o
+        _cl = [_j.loads(x) for x in open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', '..', 'data', 'calls.jsonl'), encoding='utf-8') if x.strip()]
+        _pv = [r for r in _cl if r['date'] < N['date'] and r.get('watch_kind') == 'turning']; bar = L['price']['bar']
+        if _pv and L['meta']['bar_date'] == N['date'] and bar.get('h') and bar.get('l'):
+            pd_ = max(r['date'] for r in _pv); P0 = min((r for r in _pv if r['date'] == pd_), key=lambda r: r.get('rev') or 1)
+            WN = {w.get('label'): w.get('value') for w in N.get('watch') or []}; WEN = {w.get('label'): (E.get('watch') or [{}] * 9)[i].get('label') if i < len(E.get('watch') or []) else None for i, w in enumerate(N.get('watch') or [])}
+            hi, lo, cl = bar['h'], bar['l'], bar['c']; n0 = lambda v: format(int(round(v)), ','); rows_ = []
+            for w in P0.get('watch') or []:
+                v, d = w.get('value'), w.get('dir')
+                if not isinstance(v, (int, float)) or d not in ('up', 'down'): continue
+                if d == 'up': st = ('收盤站上', 'Closed above', 'up', 'up') if cl >= v else ('盤中碰到、收盤沒站上', 'Touched, closed below', 'c5', 'pend') if hi >= v else ('沒碰到', 'Not reached', 'k2', 'flat')
+                else: st = ('收盤跌破', 'Closed below', 'dn', 'dn') if cl <= v else ('盤中跌破又收回', 'Broke intraday, closed back above', 'c5', 'pend') if lo <= v else ('沒碰到', 'Not reached', 'k2', 'flat')
+                gz = '最高 %s，還差 %s' % (n0(hi), n0(v - hi)) if d == 'up' and hi < v else '最低 %s，還高 %s' % (n0(lo), n0(lo - v)) if d == 'down' and lo > v else ('最高 %s、收盤 %s' % (n0(hi), n0(cl)) if d == 'up' else '最低 %s、收盤 %s' % (n0(lo), n0(cl)))
+                ge = 'high %s, %s short' % (n0(hi), n0(v - hi)) if d == 'up' and hi < v else 'low %s, still %s above' % (n0(lo), n0(lo - v)) if d == 'down' and lo > v else ('high %s, close %s' % (n0(hi), n0(cl)) if d == 'up' else 'low %s, close %s' % (n0(lo), n0(cl)))
+                nv = WN.get(w.get('label')); chz = ('；今天這條線改成 %s' % n0(nv)) if isinstance(nv, (int, float)) and abs(nv - v) >= 1 else ('；今天維持 %s' % n0(v)) if isinstance(nv, (int, float)) else '；今天不再列這條'
+                che = ('; today the line moved to %s' % n0(nv)) if isinstance(nv, (int, float)) and abs(nv - v) >= 1 else ('; still %s today' % n0(v)) if isinstance(nv, (int, float)) else '; dropped from today\'s list'
+                rows_.append(row('%s %s' % (w.get('label') or '', n0(v)), '%s %s' % (WEN.get(w.get('label')) or w.get('label') or '', n0(v)), v=st[0], ve=st[1], col=st[2], ic=st[3],
+                                 nz='%s 列的時候在價格%s，%s：%s%s。' % (md(pd_), '上方' if d == 'up' else '下方', '收盤站上算偏多' if d == 'up' else '收盤跌破算偏空', gz, chz), ne='Listed %s price on %s, %s: %s%s.' % ('above' if d == 'up' else 'below', md(pd_), 'a close above leans up' if d == 'up' else 'a close below leans down', ge, che)))
+            if rows_:
+                c_wtrk = dict(k='t_wtrk', zh='昨天盯的價位，今天怎麼了', en='Yesterday\'s levels, today', nofx=1,
+                              dz='%s 頭版列的三個轉折價位，對 %s 的最高 %s、最低 %s、收盤 %s。只有收盤越過才算數，盤中越過又收回不算；價位今天改了會另外寫新值，分得出是價格動了還是線動了。' % (md(pd_), md(N['date']), n0(hi), n0(lo), n0(cl)),
+                              de='The three turning levels on the %s front page, against %s\'s high %s, low %s and close %s. Only a close beyond a level counts; an intraday break that closes back does not. If a level moved today, the new value is noted, so price moves and line moves stay apart.' % (md(pd_), md(N['date']), n0(hi), n0(lo), n0(cl)),
+                              list=dict(rows=rows_))
+    except Exception as _e: print('t_wtrk failed:', _e)
     FU = (N.get('followups') or [])[:6]; FUE = E.get('followups') or []
     SN = dict(open=('追蹤中', 'Open', 'c5', 'pend'), confirmed=('成立', 'Held', 'up', 'ok'), refuted=('不成立', 'Failed', 'dn', 'close'))
     c_fol = dict(k='t_fol', zh='之前的發現，現在怎樣', en='Earlier findings, checked', nofx=1, dz='前幾天記下來的發現，今天回頭看有沒有成立。', de='Findings recorded on earlier days, checked again today.',
@@ -90,7 +118,7 @@ def build(L, N, E, dn, pm):
           list=dict(rows=[row(x['zh'], x['en'], v=dv(x)[0], ve=dv(x)[1], col='ac' if x['lvl'] == 2 else 'c5' if x['lvl'] == 1 else 'k2', nz=dz(x)[0], ne=dz(x)[1]) for x in DL['rows']]))
     # 2026-12-12 Codex 檢視：手機上「今日發現」在 10,811px 才出現，前面是 8 則新聞和 8 篇研報；影響今天怎麼讀圖卡的事（例如 Upbit 搬錢包）就藏在後面。
     #   改成頭條之後先放今日發現和之前發現的追蹤，再跟昨天比、六個問題，新聞和研報放最後
-    G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find, c_fol])] + \
+    G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find] + ([c_wtrk] if c_wtrk else []) + [c_fol])] + \
         ([dict(zh='跟昨天比', en='Since yesterday', sz='幾個關鍵讀數今天變了多少，變化大的排前面', se='How key readings moved since yesterday, biggest first', charts=[c_dlt])] if c_dlt else []) + \
         [dict(zh='六個問題各一句', en='The six questions, one line each', sz='每個問題今天的結論，點進去看證據', se="Today's verdict on each question; open the page for the evidence", charts=qc),
          dict(zh='今天要做什麼', en='What to do today', sz='行動、變化、接下來的日子', se='Actions, changes and dates ahead', charts=[c_act, c_chg, c_evt]),

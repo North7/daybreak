@@ -103,6 +103,39 @@ def _bn_spot(to):
     return out
 
 
+def _tk_div(D, S, P, px):
+    """現貨與永續分歧（2026-12-12 Codex 檢視第三批，使用者「做新功能」）：同一批交易所的 7 天主動買賣，各和自己過去一年比（百分位，50＝中位數）。
+    一條在常態以上、一條在常態以下＝分歧。回測：分歧開始的第一天（7 個交易日內連續的只算一次），之後 7／30 天漲跌對照所有日子。
+    2021-08 起：永續買、現貨賣 49 次，7 天中位數 −0.7%（一般日 0.0%）、上漲 43%（50%）；30 天 −0.4%（+0.9%）。差距小、樣本少，只作讀值"""
+    import statistics as st
+    s7 = {D[i]: sum(S.get(x, 0) for x in D[i - 6:i + 1]) for i in range(6, len(D))}; p7 = {D[i]: sum(P.get(x, 0) for x in D[i - 6:i + 1]) for i in range(6, len(D))}
+    K = [d for d in D if d >= TK_FROM and d in s7]; ms, mp, qs, qp = {}, {}, {}, {}
+    for i, d in enumerate(K):
+        if i >= 180:
+            ws = [s7[x] for x in K[max(0, i - 365):i]]; wp = [p7[x] for x in K[max(0, i - 365):i]]
+            ms[d] = st.median(ws); mp[d] = st.median(wp); qs[d] = sum(v < s7[d] for v in ws) / len(ws) * 100; qp[d] = sum(v < p7[d] for v in wp) / len(wp) * 100
+    M = [d for d in K if d in ms]; ix = {d: i for i, d in enumerate(D)}
+    fw = lambda d, n: (px[D[ix[d] + n]] / px[d] - 1) * 100 if ix[d] + n < len(D) else None
+    def side(d): a, b = s7[d] > ms[d], p7[d] > mp[d]; return 'ps' if b and not a else 'sp' if a and not b else 'bs' if not a and not b else 'bb'
+    ev = {k: [] for k in ('ps', 'sp', 'bs', 'bb')}; last = {}
+    for d in M:
+        k = side(d)
+        if last.get(k) is None or ix[d] - ix[last[k]] > 7: ev[k].append(d)
+        last[k] = d
+    def stat(L_, n):
+        r = [x for x in (fw(d, n) for d in L_) if x is not None]
+        return dict(n=len(r), med=round(st.median(r), 1), up=round(sum(x > 0 for x in r) / len(r) * 100), worst=round(min(r), 1)) if r else None
+    bt = {k: dict(d7=stat(v, 7), d30=stat(v, 30)) for k, v in ev.items()}; bt['base'] = dict(d7=stat(M, 7), d30=stat(M, 30))
+    d1 = M[-1]; run = d1
+    for d in reversed(M):
+        if side(d) != side(d1): break
+        run = d
+    R = M[-730:]
+    return dict(date=d1, side=side(d1), since=run, s7=round(s7[d1]), p7=round(p7[d1]), ms=round(ms[d1]), mp=round(mp[d1]), bt=bt,
+                ev=sorted([e, k] for k in ('ps', 'sp') for e in ev[k] if e >= R[0]),
+                qs=round(qs[d1]), qp=round(qp[d1]), rows=[[dn(d), round(px[d]), round(qs[d] - qp[d]), round(qs[d]), round(qp[d])] for d in R])   # 畫現貨百分位減永續百分位（各和自己過去一年比）：永續的量比現貨大很多，直接畫顆數現貨會被壓平；兩條百分位疊起來太亂
+
+
 def taker(last, to=None):
     """每天主動買 − 主動賣（顆）＝ 2 × 主動買 − 成交量。現貨：Binance＋Coinbase＋Bybit；永續：Binance、Bybit、OKX 的 USDT 永續。畫 30 天加總"""
     to = int(to or __import__('time').time()) // 86400 * 86400
@@ -125,12 +158,15 @@ def taker(last, to=None):
     K = [d for d in D if d >= TK_FROM and d in s30]; d1 = K[-1]; i1 = len(D) - 1
     rows = [[dn(d), round(px[d]), round(s30[d] / 1e3, 1), round(p30[d] / 1e3, 1), round(c30[d] / 1e3, 1), round(b30[d] / 1e3, 1)] for d in K][::-1][::2][::-1]
     md = lambda X: round(sorted(X[d] for d in K)[len(K) // 2])   # 中位數：永續的主動賣長期偏多（30 天加總常態是負的），要和自己的常態比，不能只看正負
+    div = None
+    try: div = _tk_div(D, S, P, px)
+    except Exception as e: print('現貨永續分歧失敗：', e)
     return dict(date=d1, spot=dict(d1=round(S[d1]), d7=round(sm(S, 7, i1)), d30=round(s30[d1]), pct=_pct([s30[d] for d in K], s30[d1]), med=md(s30)),
                 perp=dict(d1=round(P[d1]), d7=round(sm(P, 7, i1)), d30=round(p30[d1]), pct=_pct([p30[d] for d in K], p30[d1]), med=md(p30)),
                 cb=dict(d7=round(sm(CB, 7, i1)), d30=round(c30[d1]), pct=_pct([c30[d] for d in K], c30[d1]), med=md(c30)),
                 bn=dict(d7=round(sm(BN, 7, i1)), d30=round(b30[d1]), pct=_pct([b30[d] for d in K], b30[d1]), med=md(b30)),
                 spot_venues=['Binance'] + [k.replace(' 現貨', '') for k in TK_SPOT], perp_venues=list(TK_PERP),
-                rows=rows, from_=TK_FROM, src='Coinalyze＋Binance', link=cz.LINK,
+                rows=rows, div=div, from_=TK_FROM, src='Coinalyze＋Binance', link=cz.LINK,
                 note='顆；主動買 − 主動賣（吃單方向，不含掛單）；現貨 Binance BTCUSDT（Binance 公開資料）＋Coinbase＋Bybit，永續 Binance、Bybit、OKX 的 USDT 永續；畫 30 天加總；只作讀值')
 
 
