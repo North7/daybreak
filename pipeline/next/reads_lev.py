@@ -3,7 +3,7 @@
 from reads import sg, pc, pu, n0, sn0, wan, kb, yi, bn, md, ymd, ym, ord_en, it, M, mde, ymde, yme
 
 def usd(v): return '$' + n0(v)
-def st(s, z=True): return ('%d/%d 次上漲、中位數 %s' if z else '%d of %d higher, median %s') % (s['up'], s['n'], pc(s['med']))
+def st(s, z=True): return ('%d/%d 次上漲、中位數 %s' if z else '%d of %d higher, median %s') % (s['up'], s['n'], pc(s['med'])) + ((('、最差 %s' if z else ', worst %s') % pc(s['worst'])) if s.get('worst') is not None else '')   # 2026-12-12 Codex 檢視：回測要有最差的一次
 def mm(v): return (M if v < 0 else '') + ('$%.2fB' % (abs(v) / 1000) if abs(v) >= 1000 else '$%dM' % round(abs(v)))
 
 def fh(L):

@@ -39,7 +39,7 @@ def _base(D, ix, P, n, since):
 
 def _stat(v):
     v = [x for x in v if x is not None]
-    return dict(n=len(v), up=sum(x > 0 for x in v), med=round(st.median(v), 1)) if v else dict(n=0, up=0, med=None)
+    return dict(n=len(v), up=sum(x > 0 for x in v), med=round(st.median(v), 1), worst=round(min(v), 1)) if v else dict(n=0, up=0, med=None)   # worst：2026-12-12 Codex 檢視「回測要有最差的一次」
 
 
 # ---------- 供給分位成本線 ----------

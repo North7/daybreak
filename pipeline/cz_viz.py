@@ -51,6 +51,41 @@ PER = {'BTC.H': 24}          # 每天結算幾次（其他 3 次）
 FH_FROM, FH_HOT = '2021-01-01', 30
 
 
+def _fund_split(F, px, last):
+    """各家資金費率分歧（2026-12-12 Codex 檢視「加權平均在零附近，是普遍平靜，還是不同交易所互相抵銷？」，使用者「接著做」）。
+    各家 7 日平均（年化 %），有正有負＝分歧。回測 2021 起 Binance、Bybit、OKX：分歧開始（7 天內連續只算一次）42 次，
+    之後 30 天中位數 +0.3%、上漲 54%，一般日子 +0.6%、52%；按天數算會得到 +4%，那是重疊造成的假象。沒有優勢，只作讀值"""
+    import statistics as st
+    V = {}
+    for nm, s_ in FS.items():
+        for t, r in (F.get(s_) or {}).items(): V.setdefault(ymd(t), {})[nm] = (r['o'] + r['h'] + r['l'] + r['c']) / 4 * PER.get(s_, 3) * 365
+    B3 = ('Binance', 'Bybit', 'OKX')
+    D = [d for d in sorted(V) if d in px and d >= FH_FROM and d <= last and all(k in V[d] for k in B3)]; ix = {d: i for i, d in enumerate(D)}
+    def m7(d, k):
+        xs = [V[x][k] for x in D[max(0, ix[d] - 6):ix[d] + 1] if k in V[x]]
+        return sum(xs) / len(xs) if len(xs) >= 5 else None
+    A = {d: {k: v for k in FS if (v := m7(d, k)) is not None} for d in D[6:]}; K = sorted(A)
+    mix = lambda d, ks=B3: 0 < sum(A[d][k] > 0 for k in ks if k in A[d]) < sum(1 for k in ks if k in A[d])
+    fw = lambda d, n: (px[D[ix[d] + n]] / px[d] - 1) * 100 if ix[d] + n < len(D) else None
+    ev, la = [], None
+    for d in K:
+        if mix(d):
+            if la is None or ix[d] - ix[la] > 7: ev.append(d)
+            la = d
+    def stat(L_, n):
+        r = [x for x in (fw(d, n) for d in L_) if x is not None]
+        return dict(n=len(r), med=round(st.median(r), 1), up=round(sum(x > 0 for x in r) / len(r) * 100), worst=round(min(r), 1)) if r else None
+    d1 = K[-1]; run = d1; allk = tuple(k for k in FS if k in A[d1])
+    for d in reversed(K):
+        if mix(d, allk) != mix(d1, allk): break
+        run = d
+    R = K[-730:]
+    return dict(date=d1, now={k: round(v, 1) for k, v in A[d1].items()}, mixed=mix(d1, allk), since=run, npos=sum(v > 0 for v in A[d1].values()), n=len(A[d1]),
+                spread=round(max(A[d1].values()) - min(A[d1].values()), 1), names=list(FS),
+                bt=dict(ev=dict(d7=stat(ev, 7), d30=stat(ev, 30)), base=dict(d7=stat(K, 7), d30=stat(K, 30)), from_=K[0]),
+                rows=[[dn(d), round(px[d])] + [round(A[d][k], 1) if k in A[d] else None for k in FS] for d in R])
+
+
 def fund_hist(last, to=None):
     """各家 USDT 永續（Hyperliquid 是 USDC）每日資金費率年化 %，以當天未平倉美元加權；每日值＝當天（開＋高＋低＋收）÷ 4（和逐小時平均比誤差約 9%，只用收盤約 26%）。
     畫 7 日平均。統計：7 日平均轉負、升到 30% 以上之後 90 天"""
@@ -74,12 +109,15 @@ def fund_hist(last, to=None):
         if (m7[d] >= 0) != (m7[d1] >= 0): break
         run += 1
     hi = max((d for d in D7 if d >= FH_FROM), key=lambda d: m7[d])
+    split = None
+    try: split = _fund_split(F, px, last)
+    except Exception as e: print('資金費率各家分歧失敗：', e)
     from stage_viz import thin_recent
     rows = thin_recent([[dn(d), round(px[d]), round(m7[d], 2), round(day[d], 2)] for d in D7 if d >= FH_FROM], 2)   # 第 4 欄＝當天（D1）；最近 400 天每天都留
     return dict(date=d1, value=round(m7[d1], 2), day=round(day[d1], 2), v30=round(m7[D7[-31]], 2) if len(D7) > 30 else None,
                 pct=_pct([m7[d] for d in D7 if d >= FH_FROM], m7[d1]), run=run, hi=dict(date=hi, value=round(m7[hi], 1)),
                 neg=dict(ev=neg[-6:], st=_stat(neg)), hot=dict(th=FH_HOT, ev=hot[-6:], st=_stat(hot)), base=_base(D7, px, FH_FROM),
-                venues=[k for k, s in FS.items() if F.get(s)], n_last=w[d1][2], rows=rows, from_=FH_FROM, src='Coinalyze', link=cz.LINK,
+                venues=[k for k, s in FS.items() if F.get(s)], n_last=w[d1][2], rows=rows, split=split, from_=FH_FROM, src='Coinalyze', link=cz.LINK,
                 note='年化 %；每日值＝當天（開＋高＋低＋收）÷ 4，以未平倉美元加權，畫 7 日平均；Hyperliquid 2024-10 起才有；只作讀值')
 
 

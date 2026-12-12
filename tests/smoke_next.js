@@ -31,6 +31,11 @@ const ROOT = process.env.ROOT || 'http://localhost:8765/app/';   // 2026-11-20 �
       if (lang === 'hans') { const left = await count(p, TR); if (left.length) bad(`hans ${w}px 第 ${i} 頁：還有 ${left.length} 段繁體字，例如「${left[0]}」`); }
       cards += st.fc;
     }
+    // 2026-12-12 Codex 檢視：價格列的數字不能被截（英文 375px 曾被截成「+0.」），每一段都要整段放得進價格列
+    { await p.evaluate(() => document.querySelector('#oc-crumb [data-ch="0"], #oc-tab [data-ch="0"]').click()); await p.waitForTimeout(900);
+      const clip = await p.evaluate(() => { const bar = document.querySelector('.bp-bar'); if (!bar) return null; const br = bar.getBoundingClientRect();
+        return [...bar.children].filter(sp => { const r = sp.getBoundingClientRect(); return r.right > br.right + 1 || r.left < br.left - 1 || sp.scrollWidth > sp.clientWidth + 1; }).map(sp => sp.textContent.trim()); });
+      if (clip && clip.length) bad(`${lang} ${w}px 價格列被截：${clip.join('｜')}`); }
     errs.forEach(e => bad(`${lang} ${w}px JS 錯誤：${e}`));
     console.log(`${lang} ${w}px：${n} 頁、${cards} 張卡，錯誤 ${errs.length}`);
     if (lang === 'hans' && w === 1280) {   // 簡體 → 繁體：被轉過的字要換回來
@@ -45,6 +50,24 @@ const ROOT = process.env.ROOT || 'http://localhost:8765/app/';   // 2026-11-20 �
       console.log('簡體切回繁體、介紹頁簡體：' + (left.length + il.length ? '有問題' : '通過'));
     }
     if (lang === 'zh' && w === 1280) {
+      // 2026-12-12 Codex 檢視：回看價格時日漲跌要跟著換（原本停在今天），第一天沒有前一天收盤顯示「—」
+      { const r = await p.evaluate(async () => { const bx = document.getElementById('oc-bp'), c = document.getElementById('oc-bpc'); if (!bx || !c) return null; const t0 = c.textContent; bx.focus();
+          bx.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); await new Promise(f => setTimeout(f, 50)); const t1 = c.textContent;
+          bx.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true })); for (let i = 0; i < 400; i++) bx.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+          await new Promise(f => setTimeout(f, 50)); const t2 = c.textContent; bx.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })); await new Promise(f => setTimeout(f, 50));
+          return { t0, t1, t2, t3: c.textContent }; });
+        if (!r) bad('回看價格：找不到價格圖或日漲跌');
+        else { if (r.t1 === r.t0) bad(`回看價格：往前一天日漲跌沒變（${r.t0}）`); if (r.t2 !== '—') bad(`回看價格：第一天應顯示「—」，得到 ${r.t2}`); if (r.t3 !== r.t0) bad(`回看價格：按 End 沒回到今天（${r.t3}，應為 ${r.t0}）`);
+          console.log('回看價格：' + JSON.stringify(r)); } }
+      // 2026-12-12 Codex 檢視附錄 A 的 42 組查詢：每一組都要找得到；「OI」不能再撈出一堆含 oi 字母的圖
+      { const Q = ['現貨 CVD', '現貨CVD', 'STH-SOPR', 'STH SOPR', 'MVRV Z-Score', 'BTC ETF', '恐貪', '牛熊', '200MA', '200 日均線', '200日均線', 'MA200', '200WMA', '籌碼分佈', '持幣成本', 'LTH 成本', '長期持有者成本', '月線RSI', '礦工投降', '資金費率', 'funding rate', '恐懼貪婪', '爆倉', '籌碼分布', '比特幣', '交易所餘額', '成交量', 'RSI', '買賣差', 'SOPR', 'MVRV Z', '清算', 'URPD', '未平倉量', 'NUPL', 'CVD', 'MVRV', 'ETF', '已實現價格', 'LTH', '底部', 'OI'];
+        await p.goto(ROOT + '?find=x');
+        const ok = await p.waitForFunction(() => !document.getElementById('oc-map').hidden && document.querySelectorAll('#oc-mapg .mp-t').length > 50, null, { timeout: 45000 }).then(() => 1, () => 0);
+        if (!ok) bad('找圖：?find= 沒有打開找圖');
+        else { const res = await p.evaluate(Q => Q.map(q => { const i = document.getElementById('oc-mapq'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); return [q, document.querySelectorAll('#oc-mapg .mp-t:not([hidden])').length]; }), Q);
+          const zero = res.filter(r => !r[1]).map(r => r[0]); if (zero.length) bad(`找圖：${zero.length} 組查詢沒有結果：${zero.join('、')}`);
+          const oi = (res.find(r => r[0] === 'OI') || [])[1]; if (oi > 8) bad(`找圖：「OI」找到 ${oi} 張，短縮寫應該從字首比對`);
+          console.log(`找圖 42 組：零結果 ${zero.length}，OI ${oi} 張`); } }
       await p.goto(ROOT + '?from=post#onchain/sthsig');   // 從貼文點進來是整頁載入（只換 # 的話是同一頁裡跳，另由 hashchange 處理）
       // 2026-11-16 舊版對外下線（規則 ㉝）：舊網址轉到新版對應的那張圖（?k=sthsig），原本的參數（from）保留、# 拿掉，那張圖的放大檢視要打開
       await p.waitForFunction(() => /[?&]k=sthsig\b/.test(location.search) && /[?&]from=post\b/.test(location.search) && !location.hash && document.querySelector('#oc-fx.on #oc-olF[data-ck="sthsig"]'), null, { timeout: 30000 }).catch(() => bad('舊網址 #onchain/sthsig 沒有轉到新版的 sthsig'));

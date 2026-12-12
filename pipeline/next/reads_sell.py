@@ -10,7 +10,7 @@ def usd(v): return '$' + n0(v)
 def kusd(v): return '$%.1fK' % (v / 1000.0)
 def f1(v): return (M if v < 0 else '') + '%.1f' % abs(v)
 def st(s, z=True):   # {n, up, med} → '6/13 次上漲、中位數 −0.4%'
-    return ('%d/%d 次上漲、中位數 %s' if z else '%d of %d higher, median %s') % (s['up'], s['n'], pc(s['med']))
+    return ('%d/%d 次上漲、中位數 %s' if z else '%d of %d higher, median %s') % (s['up'], s['n'], pc(s['med'])) + ((('、最差 %s' if z else ', worst %s') % pc(s['worst'])) if s.get('worst') is not None else '')   # 2026-12-12 Codex 檢視：回測要有最差的一次
 
 def pullback(L):
     x = L['onchain']['pullback']; ok = [i for i in x['items'] if i['ok']]; op = next((e for e in x['eps'] if e.get('r30') is None and e is x['eps'][-1]), None); pv = [e for e in x['eps'] if e.get('r30') is not None][-1]

@@ -15,6 +15,7 @@ def pc(v, d=1):
 def usd(v): return '$' + format(int(round(v)), ',')
 def better(s, b, k='med', gap=3):   # 回測：比任一天好／差／差不多
     d = s[k] - b[k]; return 'up' if d >= gap else 'down' if d <= -gap else 'neu'
+NW = lambda s, z=True: ((('（%d 次，最差 %s）' if z else ' (%d cases, worst %s)') % (s['n'], pc(s['worst']))) if s.get('worst') is not None else ((('（%d 次）' if z else ' (%d cases)') % s['n']) if s.get('n') else ''))   # 2026-12-12 Codex 檢視：表態用的回測寫出次數和最差的一次
 O = lambda L: L['onchain']; F = lambda L: L['flows']; D = lambda L: L['deriv']; C = lambda L: L['cycle']
 
 # ══ 買盤 ══
@@ -468,7 +469,7 @@ def avgd(L):   # 2026-11-25 理由用 oc_extra.avg_viz 的回測（bk：讀值�
 # ══ 賣壓 ══
 def pullback(L):
     x = O(L)['pullback']
-    if x['n_ok'] >= 3: t = better(x['r90'], x['base90']); return V(t, '回調壓力在高點' if t != 'up' else '回調壓力可能見底', 'Pullback pressure is high' if t != 'up' else 'Pressure may be peaking', '過去三項同時成立後 90 天中位數 %s，任一天 %s：這張清單描述壓力，不是買點。' % (pc(x['r90']['med']), pc(x['base90']['med'])), 'After all three held, the 90-day median was %s versus %s on any day: it describes pressure, not an entry.' % (pc(x['r90']['med']), pc(x['base90']['med'])), '三項裡有兩項解除', 'Two of the three clearing')
+    if x['n_ok'] >= 3: t = better(x['r90'], x['base90']); return V(t, '回調壓力在高點' if t != 'up' else '回調壓力可能見底', 'Pullback pressure is high' if t != 'up' else 'Pressure may be peaking', '過去三項同時成立後 90 天中位數 %s%s，任一天 %s：這張清單描述壓力，不是買點。' % (pc(x['r90']['med']), NW(x['r90']), pc(x['base90']['med'])), 'After all three held, the 90-day median was %s%s versus %s on any day: it describes pressure, not an entry.' % (pc(x['r90']['med']), NW(x['r90'], False), pc(x['base90']['med'])), '三項裡有兩項解除', 'Two of the three clearing')
     return V('neu', '回調壓力不大', 'Little pullback pressure', '成立的條件不到三項。', 'Fewer than three conditions hold.', '三項同時成立', 'All three holding')
 def sx(L):
     s = L['chips']['stress']
@@ -478,7 +479,7 @@ def sx(L):
     return V('neu', '沒有賣壓', 'No pressure', '賣壓為零、動能普通。', 'Zero pressure and ordinary momentum.')
 def profit(L):
     x = O(L)['sthl']; v = x['value']
-    if v >= 60: t = better(x['stat30'], x['base30']); return V(t, '短期持有者大面積虧損', 'Short-term holders deep underwater', '升到 60%% 以上之後 30 天中位數 %s，任一天 %s；熊市裡會一路升到 90%% 以上。' % (pc(x['stat30']['med']), pc(x['base30']['med'])), 'After topping 60%%, the 30-day median was %s versus %s; in bears it climbs past 90%%.' % (pc(x['stat30']['med']), pc(x['base30']['med'])), '虧損比例再升到 90% 以上', 'A climb above 90%')
+    if v >= 60: t = better(x['stat30'], x['base30']); return V(t, '短期持有者大面積虧損', 'Short-term holders deep underwater', '升到 60%% 以上之後 30 天中位數 %s%s，任一天 %s；熊市裡會一路升到 90%% 以上。' % (pc(x['stat30']['med']), NW(x['stat30']), pc(x['base30']['med'])), 'After topping 60%%, the 30-day median was %s%s versus %s; in bears it climbs past 90%%.' % (pc(x['stat30']['med']), NW(x['stat30'], False), pc(x['base30']['med'])), '虧損比例再升到 90% 以上', 'A climb above 90%')
     if v <= 5: return V('down', '幾乎全部獲利', 'Nearly all in profit', '短期持有者幾乎全部獲利，獲利了結的壓力大。', 'Almost all short-term holders are in profit: heavy profit-taking pressure.', '回到 90% 以下', 'A drop below 90%')
     return V('neu', '中間區段', 'Middle zone', '短期持有者賺賠參半。', 'Short-term holders are split between profit and loss.')
 def sopr(L):
@@ -728,7 +729,7 @@ def lsa(L):
     return V('neu', '帳戶多空平常', 'Ordinary account split', '做多帳戶的比例在平常範圍。', 'The long share of accounts is ordinary.')
 def lqv(L):
     x = D(L)['liq_vol']; s = x['d30']['share']; h = x['hi_long']
-    if s >= h['th']: return V(better(h['st'], x['base']), '多單被大量清洗', 'Longs heavily flushed', '多單占比 %d%% 以上之後 90 天中位數 %s，任一天 %s；樣本少。' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), 'After long share above %d%%, the 90-day median was %s versus %s; few cases.' % (h['th'], pc(h['st']['med']), pc(x['base']['med'])), '多單占比回落到 60% 以下', 'A long share under 60%')
+    if s >= h['th']: return V(better(h['st'], x['base']), '多單被大量清洗', 'Longs heavily flushed', '多單占比 %d%% 以上之後 90 天中位數 %s%s，任一天 %s；樣本少。' % (h['th'], pc(h['st']['med']), NW(h['st']), pc(x['base']['med'])), 'After long share above %d%%, the 90-day median was %s%s versus %s; few cases.' % (h['th'], pc(h['st']['med']), NW(h['st'], False), pc(x['base']['med'])), '多單占比回落到 60% 以下', 'A long share under 60%')
     return V('neu', '清算平常', 'Ordinary liquidations', '多空清算比例沒有一面倒。', 'Liquidations are not one-sided.')
 def volspk(L):   # 2026-12-07 從 vol 拆出來（layout.py）：事件回測看之後 90 天，和看當下的隱含／實際波動分開
     k = D(L).get('dvol_spk') or {}; done = [e for e in k.get('ev') or [] if not e['pending']]
@@ -745,7 +746,7 @@ def ivt(L):
 def oi(L): return V('neu', '證據薄弱', 'Weak evidence', '到期前價格被拉向最大痛點的證據很薄，這張看的是關卡在哪。', 'The pull toward max pain is weakly supported; read it for where the levels are.')
 def prem(L):
     p = D(L)['prem']
-    if p['a7'] < 0: return V(better(p['r30'], {'med': 0}) if p['r30']['n'] >= 5 else 'down', '在買下跌保護', 'Buying protection', '7 日平均偏賣權；過去轉負之後 30 天中位數 %s（%d 次）。' % (pc(p['r30']['med']), p['r30']['n']), 'Tilted to puts; after past turns negative the 30-day median was %s (%d cases).' % (pc(p['r30']['med']), p['r30']['n']), '轉為偏買權', 'A tilt back to calls')
+    if p['a7'] < 0: return V(better(p['r30'], {'med': 0}) if p['r30']['n'] >= 5 else 'down', '在買下跌保護', 'Buying protection', '7 日平均偏賣權；過去轉負之後 30 天中位數 %s%s。' % (pc(p['r30']['med']), NW(p['r30'])), 'Tilted to puts; after past turns negative the 30-day median was %s%s.' % (pc(p['r30']['med']), NW(p['r30'], False)), '轉為偏買權', 'A tilt back to calls')
     return V('up', '在買上漲', 'Buying upside', '7 日平均偏買權。', 'The 7-day average tilts to calls.', '轉為偏賣權', 'A tilt to puts')
 def pcr(L):
     r = D(L)['pcr']['rr25']
@@ -754,7 +755,7 @@ def pcr(L):
     return V('neu', '情緒平衡', 'Balanced', '風險逆轉接近 0。', 'Risk reversal is near zero.')
 def fng(L):
     f = F(L)['fng_hist']; v = f['value']
-    if v <= f['lo']: return V(better(f['f30'], f['base30']), '極度恐懼', 'Extreme fear', '過去極度恐懼之後 30 天中位數 %s，比任一天（%s）差：第一次掉進去常不是底。' % (pc(f['f30']['med']), pc(f['base30']['med'])), 'After extreme fear the 30-day median was %s, worse than any day (%s): the first drop in is often not the bottom.' % (pc(f['f30']['med']), pc(f['base30']['med'])), '回到 25 以上', 'A move above 25')
+    if v <= f['lo']: return V(better(f['f30'], f['base30']), '極度恐懼', 'Extreme fear', '過去極度恐懼之後 30 天中位數 %s%s，比任一天（%s）差：第一次掉進去常不是底。' % (pc(f['f30']['med']), NW(f['f30']), pc(f['base30']['med'])), 'After extreme fear the 30-day median was %s%s, worse than any day (%s): the first drop in is often not the bottom.' % (pc(f['f30']['med']), NW(f['f30'], False), pc(f['base30']['med'])), '回到 25 以上', 'A move above 25')
     if v >= f['hi']: return V(better(f['g30'], f['base30']), '極度貪婪', 'Extreme greed', '過去極度貪婪之後 30 天中位數 %s（樣本很少）。' % pc(f['g30']['med']), 'After extreme greed the 30-day median was %s (very few cases).' % pc(f['g30']['med']), '回到 75 以下', 'A drop below 75')
     return V('neu', '情緒不極端', 'Not extreme', '恐懼貪婪在中間。', 'Fear & Greed is mid-range.')
 def wiki(L): return V('neu', '關注度不指方向', 'Attention has no direction', '散戶湧入時暴增，頂部和急跌都會；只有 4 次。', 'Spikes come with retail rushes at tops and crashes alike; only four cases.')

@@ -171,12 +171,8 @@ def _lean_flip():
                 if v: vw[c['k']] = v
     # 2026-12-12 Codex 檢視 01：12/09、12/10 的紀錄沒提交（share.yml 沒 git add leans.json），12/11 被拿去和 12/08 比，多列 3、漏列 2、前值錯 1。
     #   改成 hist 存最近 14 個資料日各自最後一次的方向；「昨天」＝hist 裡比今天早的最近一天，同一天重跑只覆蓋那一天。前一天缺了，頁面寫「和 12/08 比」不寫「跟昨天比」
-    H = dict(S.get('hist') or {})
-    if S.get('date') and S.get('today') and S['date'] not in H: H[S['date']] = S['today']
-    if S.get('prev_date') and S.get('prev') and S['prev_date'] not in H: H[S['prev_date']] = S['prev']
-    td = {k: v['tone'] for k, v in vw.items()}; H[bd] = td; H = {d: H[d] for d in sorted(H)[-14:]}
-    pdt = max((d for d in H if d < bd), default=None)
-    S = dict(date=bd, today=td, prev_date=pdt, prev=H.get(pdt) or {}, hist=H, lv={k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
+    import flipstate   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
+    S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():

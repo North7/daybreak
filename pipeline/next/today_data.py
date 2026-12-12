@@ -1,6 +1,16 @@
 # -*- coding: utf-8 -*-
 """「今天」這一頁的資料：頭版和消息併成一頁。頭部是晨報，下面三段：六個問題各一句、今天要做什麼、消息。site_data.py 會 import。"""
 
+WST = dict(close_up=('收盤站上', 'Closed above', 'up', 'up'), touch_up=('盤中碰到、收盤沒站上', 'Touched, closed below', 'c5', 'pend'),
+           close_dn=('收盤跌破', 'Closed below', 'dn', 'dn'), touch_dn=('盤中跌破又收回', 'Broke intraday, closed back above', 'c5', 'pend'), none=('沒碰到', 'Not reached', 'k2', 'flat'))
+
+
+def wstate(d, v, hi, lo, cl):
+    """昨天盯的價位今天怎樣（t_wtrk）：d＝up（在價格上方，收盤站上算數）／down。只有收盤越過才算，盤中越過又收回另列。tests/test_pipeline.py 測"""
+    if d == 'up': return 'close_up' if cl >= v else 'touch_up' if hi >= v else 'none'
+    return 'close_dn' if cl <= v else 'touch_dn' if lo <= v else 'none'
+
+
 def build(L, N, E, dn, pm):
     E = E or {}
     g = lambda d, k, dflt=None: (d or {}).get(k, dflt)
@@ -70,8 +80,7 @@ def build(L, N, E, dn, pm):
             for w in P0.get('watch') or []:
                 v, d = w.get('value'), w.get('dir')
                 if not isinstance(v, (int, float)) or d not in ('up', 'down'): continue
-                if d == 'up': st = ('收盤站上', 'Closed above', 'up', 'up') if cl >= v else ('盤中碰到、收盤沒站上', 'Touched, closed below', 'c5', 'pend') if hi >= v else ('沒碰到', 'Not reached', 'k2', 'flat')
-                else: st = ('收盤跌破', 'Closed below', 'dn', 'dn') if cl <= v else ('盤中跌破又收回', 'Broke intraday, closed back above', 'c5', 'pend') if lo <= v else ('沒碰到', 'Not reached', 'k2', 'flat')
+                st = WST[wstate(d, v, hi, lo, cl)]
                 gz = '最高 %s，還差 %s' % (n0(hi), n0(v - hi)) if d == 'up' and hi < v else '最低 %s，還高 %s' % (n0(lo), n0(lo - v)) if d == 'down' and lo > v else ('最高 %s、收盤 %s' % (n0(hi), n0(cl)) if d == 'up' else '最低 %s、收盤 %s' % (n0(lo), n0(cl)))
                 ge = 'high %s, %s short' % (n0(hi), n0(v - hi)) if d == 'up' and hi < v else 'low %s, still %s above' % (n0(lo), n0(lo - v)) if d == 'down' and lo > v else ('high %s, close %s' % (n0(hi), n0(cl)) if d == 'up' else 'low %s, close %s' % (n0(lo), n0(cl)))
                 nv = WN.get(w.get('label')); chz = ('；今天這條線改成 %s' % n0(nv)) if isinstance(nv, (int, float)) and abs(nv - v) >= 1 else ('；今天維持 %s' % n0(v)) if isinstance(nv, (int, float)) else '；今天不再列這條'
