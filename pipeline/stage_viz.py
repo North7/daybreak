@@ -968,7 +968,7 @@ def stress_viz(bv, px, last, step=3, keep=1095):
     med = lambda v: round(sorted(v)[len(v) // 2], 1) if v else None
     def stat(ix, h):
         v = [x for x in (fwd(i, h) for i in ix) if x is not None]
-        return dict(n=len(v), up=sum(x > 0 for x in v), med=med(v))
+        return dict(n=len(v), up=sum(x > 0 for x in v), med=med(v), worst=round(min(v), 1) if v else None)
     def base(h):
         v = [x for x in (fwd(i, h) for i in range(i0, n)) if x is not None]
         return dict(up=round(sum(x > 0 for x in v) / len(v) * 100), med=med(v))

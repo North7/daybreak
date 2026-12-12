@@ -233,7 +233,7 @@ def build_vol(now_s=None, last=None):
         return out
     def stat(ev):
         r = sorted(e['r90'] for e in ev); n = len(r)
-        return dict(n=n, up=sum(x > 0 for x in r), med=r[n // 2] if n % 2 else round((r[n // 2 - 1] + r[n // 2]) / 2, 1)) if n else dict(n=0)
+        return dict(n=n, up=sum(x > 0 for x in r), med=r[n // 2] if n % 2 else round((r[n // 2 - 1] + r[n // 2]) / 2, 1), worst=round(r[0], 1)) if n else dict(n=0)
     bi = [i for i, d in enumerate(D) if d >= LV_FROM and i + 90 < len(D)]
     br = sorted((px[D[i + 90]] / px[D[i]] - 1) * 100 for i in bi)
     base = dict(up=round(sum(x > 0 for x in br) / len(br) * 100), med=round(br[len(br) // 2], 1))

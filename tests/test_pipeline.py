@@ -1,0 +1,91 @@
+# -*- coding: utf-8 -*-
+"""資料流程的驗收測試（2026-12-12 Codex 檢視「建議加進每次發布的驗收」，使用者「接著做」）。
+不連網、不讀正式資料，只測容易改壞、改壞了頁面看不出來的邏輯：
+看法翻轉的「昨天」、記帳認得的立場寫法、平盤算法、昨天價位的四種狀態、ETF 20 日合計的拆解、待核對搬移的窗口、日報用語檢查。
+用法：python3 tests/test_pipeline.py（Site checks 會跑）。"""
+import os, sys
+
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path[:0] = [os.path.join(R, 'pipeline'), os.path.join(R, 'pipeline', 'next')]
+FAIL = []
+
+
+def eq(name, got, want):
+    if got != want: FAIL.append('%s：得到 %r，應該是 %r' % (name, got, want))
+
+
+# ── 1. 看法翻轉的「昨天」（flipstate.update；Codex 01：12/11 被拿去和 12/08 比）──
+import flipstate
+A, B, C = {'x': 'up', 'y': 'down'}, {'x': 'neu', 'y': 'down'}, {'x': 'down', 'y': 'down'}
+s = flipstate.update({}, '2026-12-09', A)
+eq('第一天沒有前一天', s['prev_date'], None)
+s = flipstate.update(s, '2026-12-10', B)
+eq('隔天：前一天是 12/09', (s['prev_date'], s['prev']), ('2026-12-09', A))
+s2 = flipstate.update(s, '2026-12-10', C)
+eq('同一天重跑：前一天不動', (s2['prev_date'], s2['prev']), ('2026-12-09', A))
+eq('同一天重跑：今天被覆蓋', s2['hist']['2026-12-10'], C)
+s3 = flipstate.update(s, '2026-12-12', C)
+eq('漏了 12/11：前一天是 12/10（頁面寫「和 12/10 比」）', s3['prev_date'], '2026-12-10')
+old = dict(date='2026-12-08', today=A, prev_date='2026-12-05', prev=B)
+s4 = flipstate.update(old, '2026-12-11', C)
+eq('舊格式（沒有 hist）讀得進來', (s4['prev_date'], sorted(s4['hist'])), ('2026-12-08', ['2026-12-05', '2026-12-08', '2026-12-11']))
+s5 = {}
+for i in range(20): s5 = flipstate.update(s5, '2026-11-%02d' % (i + 1), A)
+eq('只留最近 14 天', (len(s5['hist']), min(s5['hist'])), (14, '2026-11-07'))
+s6 = flipstate.update(s, '2026-12-08', C)
+eq('重建較早的一天：前一天不能是之後的日子', s6['prev_date'], None)
+
+# ── 2. 記帳認得的立場寫法（calls_log.sides；Codex：12/09「短線轉中性」被記成空白）──
+import calls_log
+for t, want in (('短空長空', ('down', 'down')), ('短多長空', ('up', 'down')), ('短線轉中性，長線仍偏空', ('neu', 'down')),
+                ('短線仍偏空、長線偏多', ('down', 'up')), ('短線中性', ('neu', None)), ('', (None, None))):
+    eq('立場「%s」' % t, tuple(calls_log.sides(t)[:2]), want)
+eq('立場寫在標籤裡', tuple(calls_log.sides('', '短線轉為偏多')[:2]), ('up', None))
+
+# ── 3. 平盤不算對錯、中性不算對錯（calls_score.group）──
+import calls_score
+C7 = {'2026-12-01': 100.0, '2026-12-08': 100.0, '2026-12-02': 100.0, '2026-12-09': 95.0, '2026-12-03': 100.0, '2026-12-10': 105.0}
+rows = [dict(date='2026-12-01', c='down'), dict(date='2026-12-02', c='down'), dict(date='2026-12-03', c='neu')]
+g = calls_score.group(C7, rows, lambda r: r['c'], 7, 't')
+eq('平盤和中性都不算：只剩一筆、而且對', (g['n'], g['hits']), (1, 1))
+
+# ── 4. 昨天盯的價位（today_data.wstate；Codex：46,000 盤中跌破又收回）──
+import today_data
+for args, want in ((('up', 47557, 47424, 45624, 46933), 'none'), (('down', 46000, 47424, 45624, 46933), 'touch_dn'),
+                   (('down', 42866, 47424, 45624, 46933), 'none'), (('down', 46000, 47000, 45000, 45900), 'close_dn'),
+                   (('up', 47000, 47500, 46000, 47200), 'close_up'), (('up', 47000, 47500, 46000, 46800), 'touch_up'),
+                   (('up', 47000, 47500, 46000, 47000), 'close_up')):
+    eq('價位 %s' % (args,), today_data.wstate(*args), want)
+
+# ── 5. ETF 20 日合計的拆解（etf.roll20 chg：變化＝新納入 − 移出）──
+import datetime as dt, etf
+d0 = dt.date(2026, 1, 1); tb = {}; v = [((i * 37) % 23 - 11) * 10.0 for i in range(60)]
+for i, x in enumerate(v): tb[(d0 + dt.timedelta(i)).isoformat()] = x
+r = etf.roll20(tb)
+ok = all(abs(c[1] - (c[2] - c[3])) < 0.2 for c in r['chg']) and abs(sum(v[-20:]) - sum(v[-21:-1]) - r['chg'][-1][1]) < 0.2
+eq('合計的變化＝新納入 − 移出，而且等於兩天合計的差', ok, True)
+eq('移出的是 20 個交易日前那一天', r['chg'][-1][3], v[-21])
+
+# ── 6. 待核對搬移的窗口（exch_moves.pending；Upbit 12/10，30 天）──
+import exch_moves
+eq('Upbit 當天', [p['id'] for p in exch_moves.pending('2026-12-10', 'exch')], ['upbit-2026-12'])
+eq('Upbit 第 29 天還在', len(exch_moves.pending('2027-01-08', 'exch')), 1)
+eq('Upbit 第 30 天結束', len(exch_moves.pending('2027-01-09', 'exch')), 0)
+eq('搬移之前不算', len(exch_moves.pending('2026-12-09', 'exch')), 0)
+eq('不受影響的卡', len(exch_moves.pending('2026-12-11', 'fh')), 0)
+
+# ── 7. 日報用語（notes_lint.lint_plain；Codex 04：「短線三頁」）──
+import notes_lint
+bad, _ = notes_lint.lint_plain(dict(headline='短線偏空', summary='短線三頁 85 張有 35 張偏空。'), {})
+eq('擋「短線三頁」', any('短線' in b and '頁' in b for b in bad), True)
+bad, _ = notes_lint.lint_plain(dict(headline='短線偏空', summary='賣壓、買盤、槓桿三頁 86 張有 35 張偏空。'), {})
+eq('「賣壓、買盤、槓桿三頁」可以', any('短線' in b and '頁' in b for b in bad), False)
+
+# ── 8. 回測統計帶最差的一次（oc_extra._stat；Codex：回測要有次數、最差、一般日基準）──
+import oc_extra
+eq('回測統計有最差', oc_extra._stat([3.0, -5.5, None, 8.0]), dict(n=3, up=2, med=3.0, worst=-5.5))
+eq('沒有樣本', oc_extra._stat([None]), dict(n=0, up=0, med=None))
+
+if FAIL:
+    print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
+print('資料流程測試全部通過')

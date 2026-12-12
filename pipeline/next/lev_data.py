@@ -36,6 +36,24 @@ def build(L, N, E, dn, X):
               len(x.get('venues') or []), ym(x['from_']), x['pct'], th, ('，過去升到這裡 %d 次，90 天後有 %d 次上漲' % (hs_['n'], hs_['up'])) if hs_.get('n') else ''),
           de='Funding on perpetuals across %d venues, weighted by open interest, annualized and averaged over 7 days (the thin grey line is each day). Positive means longs pay shorts, and the higher it is, the more crowded leveraged longs are; negative means leverage leans short. It is now higher than on %d%% of days since %s; the dashed line is %d%%%s.' % (
               len(x.get('venues') or []), x['pct'], ym(x['from_']), th, (', reached %d times before, with price higher 90 days later in %d of them' % (hs_['n'], hs_['up'])) if hs_.get('n') else ''))
+        sp_ = x.get('split') or {}
+        if has(sp_, 'rows') and len(sp_['rows']) >= 60:   # 2026-12-12 Codex 檢視「接下來值得驗證」第一項：各家分歧（cz_viz._fund_split）。回測沒有優勢，只作讀值
+            from say_data import own as _own
+            _FNM = sp_['names']; _FCOL = dict(Binance='c5', Bybit='c3', OKX='ink', Hyperliquid='c4'); _fbt = sp_['bt']; _fe30, _fb30, _fe7 = _fbt['ev']['d30'], _fbt['base']['d30'], _fbt['ev']['d7']
+            _fsg = lambda v: '0.0%' if round(v, 1) == 0 else ('%+.1f%%' % v).replace('-', '−')
+            _fnz = '、'.join('%s %s' % (k, _fsg(v)) for k, v in sp_['now'].items()); _fne = ', '.join('%s %s' % (k, _fsg(v)) for k, v in sp_['now'].items())
+            _fvz = '%d 家有 %d 家為正' % (sp_['n'], sp_['npos']); _fve = '%d of %d positive' % (sp_['npos'], sp_['n'])
+            _fsz = '各家 7 日平均（年化）：%s，最高最低差 %.1f 個百分點。%s' % (_fnz, sp_['spread'], ('有正有負，加權平均接近零是互相抵銷，不是大家都平靜。' if abs(x['value']) < 3 else '有正有負，各家不一致。') if sp_['mixed'] else '方向一致。')
+            _fse = 'Each venue, 7-day average (annualized): %s; top-to-bottom gap %.1f points. %s' % (_fne, sp_['spread'], ('Signs are mixed, so a near-zero average comes from venues offsetting each other, not from calm everywhere.' if abs(x['value']) < 3 else 'Signs are mixed across venues.') if sp_['mixed'] else 'All on the same side.')
+            if _fe30 and _fb30:
+                _fsz += '%s 起，Binance、Bybit、OKX 開始有正有負 %d 次，之後 30 天中位數 %s、上漲 %d%%、最差 %s；一般日子 %s、%d%%。沒有優勢，只說明槓桿在不同交易所不一致。' % (ym(_fbt['from_']), _fe30['n'], _fsg(_fe30['med']), _fe30['up'], _fsg(_fe30['worst']), _fsg(_fb30['med']), _fb30['up'])
+                _fse += ' Since %s, Binance, Bybit and OKX split signs %d times; 30 days later the median was %s, up %d%% of the time, worst %s, against %s and %d%% on any day. No edge; it only shows leverage disagreeing across venues.' % (ym(_fbt['from_']), _fe30['n'], _fsg(_fe30['med']), _fe30['up'], _fsg(_fe30['worst']), _fsg(_fb30['med']), _fb30['up'])
+            X['fh']['modes'] = [dict(mz='加權平均', me='Weighted'), dict(mz='各家分歧', me='By venue', hz='7 日平均，年化', he='7-day average, annualized', f='pct1', rows=sp_['rows'], p=1, rng=365, hero=0,
+                ser=[ser(2 + i, zh=k, en=k, col=_FCOL.get(k, 'k2'), w=1.4) for i, k in enumerate(_FNM)], refs=[dict(v=0, col='k2', solid=1)], zones=[], marks=[],
+                leg=[['k2', 'Hyperliquid 2024-10 起才有；Deribit 沒有歷史', 'Hyperliquid starts 2024-10; Deribit has no history', 'dash']],
+                say=_own([('各家分歧', 'By venue', _fvz, _fve, 'neu', _fsz, _fse)], _fsz, _fse),
+                dz='把加權平均拆回各家交易所，每家各畫 7 日平均（年化）。加權平均接近零有兩種情況：大家都接近零（真的平靜），或有正有負互相抵銷（槓桿在不同交易所站不同邊）。這張圖分得出是哪一種。回測沒有優勢，只作讀值。',
+                de='The weighted average split back into each venue, each a 7-day average (annualized). A near-zero average can mean every venue is near zero (genuinely calm) or that positive and negative venues cancel out (leverage taking different sides on different venues). This view shows which. No edge in the backtest; a reading only.')]
     else:
         na('fh', '資金費率歷史', 'Funding rate history', 'deriv.fund_hist', 'Coinalyze', '這張圖畫多家永續合約以未平倉加權的資金費率，7 日平均、年化。', 'This chart shows open-interest-weighted perpetual funding, 7-day average, annualized.')
 

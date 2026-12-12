@@ -79,7 +79,7 @@ def exflow(L):
     se = ('Coins are leaving exchanges: %s over 30 days, net outflows for %d days.' if x['s30'] < 0 else 'Coins are moving onto exchanges: %s over 30 days, net inflows for %d days.') % (kb(x['s30']), x['run'])
     return sz, se, [
         it('30 天合計', '30-day total', wan(x['s30']), kb(x['s30']), 'neu', '近 4 年第 %d 百分位；30 天前 %s。' % (round(x['pct4']), wan(x['s30_30'])) + mz, 'The %s percentile over four years; %s thirty days ago.' % (ord_en(x['pct4']), kb(x['s30_30'])) + me),
-        it('強流出之後', 'After heavy outflows', '%d/%d' % (o['up'], o['n']), '%d/%d' % (o['up'], o['n']), 'neu', '進入近 4 年最低 10%% 後 90 天上漲次數，中位數 %s（任一天 %d%%、%s）。' % (pc(o['med']), b['up'], pc(b['med'])), 'Rises 90 days after entering the lowest 10%%, median %s (any day: %d%%, %s).' % (pc(o['med']), b['up'], pc(b['med']))),
+        it('強流出之後', 'After heavy outflows', '%d/%d' % (o['up'], o['n']), '%d/%d' % (o['up'], o['n']), 'neu', '進入近 4 年最低 10%% 後 90 天上漲次數，中位數 %s%s（任一天 %d%%、%s）。' % (pc(o['med']), ('、最差 %s' % pc(o['worst'])) if o.get('worst') is not None else '', b['up'], pc(b['med'])), 'Rises 90 days after entering the lowest 10%%, median %s%s (any day: %d%%, %s).' % (pc(o['med']), (', worst %s' % pc(o['worst'])) if o.get('worst') is not None else '', b['up'], pc(b['med']))),
         it('強流入之後', 'After heavy inflows', '%d/%d' % (i_['up'], i_['n']), '%d/%d' % (i_['up'], i_['n']), 'neu', '中位數 %s。流量本身分不出方向，要和價格一起看。' % pc(i_['med']), 'Median %s. Flows alone do not tell direction; read them with price.' % pc(i_['med']))]
 
 def exch(L):

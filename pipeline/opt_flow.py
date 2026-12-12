@@ -135,7 +135,7 @@ def prem_viz(cache, px, last, days=365):
         else: break
     r30 = [f['r30'] for f in flips if f['r30'] is not None]
     return dict(date=d1, net=round(net[d1], 1), a7=round(a7[d1], 1), call=round(dd[d1][0] / 1e6, 1), put=round(dd[d1][1] / 1e6, 1), run=run,
-                flips=flips[-8:], n_flips=len(flips), r30=dict(n=len(r30), up=sum(x > 0 for x in r30), med=round(st.median(r30), 1) if r30 else None),
+                flips=flips[-8:], n_flips=len(flips), r30=dict(n=len(r30), up=sum(x > 0 for x in r30), med=round(st.median(r30), 1) if r30 else None, worst=round(min(r30), 1) if r30 else None),
                 since=D[0], rows=rows, src='Deribit',
                 note='每天主動買進買權的權利金 − 主動買進賣權的權利金（Deribit 逐筆成交，美元，UTC 日界）；只作讀值')
 
