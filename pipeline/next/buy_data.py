@@ -555,6 +555,40 @@ def build(L, N, E, dn, X):
           dz='已實現市值是每顆幣用最後一次移動時的價格計價後的加總，可以看成全體持有者的總成本。30 日變化大於 0 代表有新資金用更高的價格接手；小於等於 0（橘紅底色）代表新資金停止流入。這只是資金背景，不是買賣訊號。',
           de='Realized cap values every coin at the price it last moved at, so it is roughly the total cost of all holders. A 30-day change above 0 means new money is paying higher prices; at or below 0 (orange-red shading) means inflows have stalled. Background only, not a trading signal.')
 
+    def c_txu():   # 2026-12-13 鏈上用量（pipeline/bv_ideas.py；chart-ideas.md 第 16、21 則）。顏色：筆數 c3、每筆手續費 c5；轉帳量 k2、扣掉搬家 c3；搬家日 c5 圈
+        from say_data import own
+        x = (o.get('bvi') or {}).get('txu')
+        if not has(x, 'rows', 500): return NA('txu', '鏈上用量：筆數、手續費、轉帳量', 'On-chain use: transactions, fees and volume', 'Bitview 的鏈上用量（onchain.bvi.txu）', 'Bitview on-chain usage (onchain.bvi.txu)')
+        rv = {r[0]: r for r in x['rows']}; near = lambda d: min(x['rows'], key=lambda r: abs(r[0] - dn(d)))
+        wn = lambda v: '%.1f 萬' % (v / 1e4); n0 = lambda v: format(int(round(v)), ',')
+        mvz = '、'.join('%s %s 顆' % (md(d), n0(b)) for d, b in x['mv'][-4:]); mve = ', '.join('%s %s BTC' % (d, n0(b)) for d, b in x['mv'][-4:])
+        items = [('交易筆數', 'Transactions', wn(x['tx7']) + ' 筆', n0(x['tx7']), 'neu',
+                  '每天約 %s 筆（7 日平均），2012 年以來第 %d 百分位；一年前 %s 筆，最高是 %s 的 %s 筆。' % (wn(x['tx7']), x['tx_pct'], wn(x['tx365']) if x['tx365'] else '—', ymd(x['tx_max'][0]), wn(x['tx_max'][1])),
+                  'About %s a day (7-day average), the %dth percentile since 2012; %s a year ago, with a high of %s on %s.' % (n0(x['tx7']), x['tx_pct'], n0(x['tx365']) if x['tx365'] else '—', n0(x['tx_max'][1]), x['tx_max'][0])),
+                 ('每筆手續費', 'Fee per transaction', '$%.2f' % x['fpt'], '$%.2f' % x['fpt'], 'neu',
+                  '平均每筆付 $%.2f（一年前 $%.2f），第 %d 百分位；手續費只佔礦工收入 %.2f%%。筆數多、付得少，多半是便宜的小額交易（銘文、整理零錢），不是搶著上鏈的真需求。' % (x['fpt'], x['fpt365'] or 0, x['fpt_pct'], x['fsh']),
+                  'An average of $%.2f per transaction ($%.2f a year ago), the %dth percentile; fees are only %.2f%% of miner revenue. Many transactions paying little are mostly cheap small ones (inscriptions, consolidating change), not demand competing for block space.' % (x['fpt'], x['fpt365'] or 0, x['fpt_pct'], x['fsh'])),
+                 ('轉帳量', 'Transfer volume', '$%.0fB' % x['tv'], '$%.0fB' % x['tv'], 'neu',
+                  '每天約 %.0f 億美元（7 日平均），第 %d 百分位；扣掉已公布的交易所搬家（%s）後 %.0f 億，第 %d 百分位。轉帳量是地址層級，交易所整理錢包也會算進去。' % (x['tv'] * 10, x['tv_pct'], mvz, x['tvx'] * 10, x['tvx_pct']),
+                  'About $%.0fB a day (7-day average), the %dth percentile; $%.0fB after removing announced exchange wallet moves (%s), the %dth. It is address-level, so exchanges reorganising wallets count too.' % (x['tv'], x['tv_pct'], x['tvx'], mve, x['tvx_pct']))]
+        hz_ = '交易筆數在 2012 年以來第 %d 百分位，但每筆手續費只有 $%.2f（第 %d 百分位）：鏈上很忙，付費意願卻不高，「筆數創高＝需求強」這個說法要打折。' % (x['tx_pct'], x['fpt'], x['fpt_pct'])
+        he_ = 'Transactions are at the %dth percentile since 2012, but the fee per transaction is only $%.2f (%dth percentile): the chain is busy, yet few are paying up, so "record transactions = strong demand" needs a discount.' % (x['tx_pct'], x['fpt'], x['fpt_pct'])
+        mvk = [dict(d=near(d)[0], v=near(d)[5], col='c5', up=1, zh='%s 搬家 %s 萬顆' % (md(d), '%.1f' % (b / 1e4)), en='%s move %sK' % (d[5:], format(round(b / 1e3), ','))) for d, b in x['mv'] if dn(d) >= x['rows'][0][0]]
+        return dict(k='txu', zh='鏈上用量：筆數、手續費、轉帳量', en='On-chain use: transactions, fees and volume', src='Bitview · ' + md(x['date']), srce='Bitview · ' + x['date'], say=own(items, hz_, he_),
+          modes=[dict(mz='交易筆數', me='Transactions', hz='每天交易筆數（7 日平均）', he='Transactions a day (7-day average)', f='n0', rows=x['rows'], p=1, rng=0,
+                      ser=[ser(2, zh='交易筆數', en='Transactions', col='c3', w=1.6), ser(3, hide=1, zh='每筆平均手續費（美元）', en='Average fee per transaction (USD)', f='usd2'), ser(4, hide=1, zh='手續費佔礦工收入', en='Fees as share of miner revenue', f='p2')]),
+                 dict(mz='每筆手續費', me='Fee per transaction', hz='每筆平均手續費（美元，7 日平均）', he='Average fee per transaction (USD, 7-day)', f='usd2', log=1, rows=x['rows'], p=1, rng=0,   # 2017、2024/04 的尖峰幾十到上百美元，對數軸
+                      ser=[ser(3, zh='每筆平均手續費', en='Average fee per transaction', col='c5', w=1.6), ser(2, hide=1, zh='交易筆數', en='Transactions', f='n0'), ser(4, hide=1, zh='手續費佔礦工收入', en='Fees as share of miner revenue', f='p2')]),
+                 dict(mz='轉帳量', me='Transfer volume', hz='每天轉帳量（十億美元，7 日平均）', he='Daily transfer volume ($B, 7-day average)', f='n1', rows=x['rows'], p=1, rng=365,
+                      ser=[ser(5, zh='轉帳量', en='Transfer volume', col='k2', w=1.2), ser(6, zh='扣掉已公布的交易所搬家', en='Excluding announced exchange moves', col='c3', w=1.7)], marks=mvk,
+                      leg=[['c5', '已公布的交易所內部搬家', 'Announced exchange wallet moves', 'ring']])],
+          dz='這是什麼：比特幣鏈上每天有多少筆交易、每筆平均付多少手續費、一共轉了多少錢（都是 7 日平均）。常有人說「鏈上交易筆數創新高、價格卻在低點」是看多的背離，這張把筆數和付費意願放在一起看。'
+             '怎麼看：先看筆數，再切到「每筆手續費」（對數軸）；筆數多但每筆付得少，代表多半是便宜的小額交易。「轉帳量」視圖，灰線是全部，青線扣掉交易所公布過的內部搬家（黃圈）。'
+             '要保留的地方：資料是地址層級（Bitview），不是把同一個人的地址歸在一起的實體資料；轉帳量含交易所和託管自己的整理，只扣得掉有公布的那幾次。只作讀值。',
+          de='What it is: how many transactions the Bitcoin chain carries each day, the average fee paid per transaction and the total value moved (all 7-day averages). "Record transactions while price sits at a low" is often called a bullish divergence; this puts the count next to willingness to pay. '
+             'How to read it: start with the count, then switch to "Fee per transaction" (log scale); many transactions each paying little mostly means cheap small ones. The "Transfer volume" view: the grey line is everything, the teal line removes announced exchange wallet moves (yellow circles). '
+             'Caveats: the data is address-level (Bitview), not entity-adjusted; transfer volume includes exchanges and custodians reorganising, and only announced moves can be removed. A reading only.')
+
     def c_ssro():   # 2026-12-01 使用者看了貝格先生引用的 Glassnode「SSR Oscillator」後說「加這個指標」（ssr_osc.py）
         x = (f.get('stables') or {}).get('ssr')
         if not x or len(x.get('rows') or []) < 300: return NA('ssro', '穩定幣供應比率（SSR）震盪指標', 'Stablecoin Supply Ratio (SSR) Oscillator', '穩定幣供應比率（flows.stables.ssr）', 'the stablecoin supply ratio (flows.stables.ssr)')
@@ -1273,7 +1307,7 @@ def build(L, N, E, dn, X):
     return [
         grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_mnav(), c_cot(), c_etfb()]),
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
-        grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro()]),
+        grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro(), c_txu()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),

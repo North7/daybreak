@@ -45,8 +45,8 @@ HUBS = [
          ie='On-chain data tracks how bitcoin actually moves on the blockchain: the price each coin last changed hands at, who holds it, for how long, and whether it was sold at a profit or a loss. This page groups the Daybreak on-chain charts into holder cost and supply, profit and loss, what holders are doing, and miners. Data comes mainly from Bitview, CheckOnChain and CoinMetrics; every chart updates daily and is marked bullish, bearish or neutral with a reason.',
          secs=[('持有者成本與籌碼', 'Holder cost and supply', ['levels', 'sthgap', 'agecost', 'quant', 'floors', 'tiercost', 'urpd', 'urpdchg', 'cohort', 'conc', 'pnlb']),
                ('獲利與虧損：MVRV、SOPR、NUPL', 'Profit and loss: MVRV, SOPR, NUPL', ['hnupl', 'rup', 'rupl', 'p20', 'profit', 'psx', 'sopr', 'soprf', 'pnlr', 'npl', 'npl365', 'rpl', 'rloss', 'rlossr', 'spl', 'lthrl', 'lthpk', 'lthvs', 'agepl', 'sthsig']),
-               ('持有者在做什麼：長短期、大戶、交易所', 'What holders are doing: long vs short term, whales, exchanges', ['lthnet', 'lsrchg', 'sthd', 'oldc', 'oldpl', 'qexp', 'vddm', 'dorm', 'supliq', 'whale', 'whalet', 'whcorr', 'whstrip', 'exflow', 'exch', 'mom', 'conf', 'ssr', 'sec']),
-               ('礦工', 'Miners', ['miners', 'pcost', 'hashr'])],
+               ('持有者在做什麼：長短期、大戶、交易所', 'What holders are doing: long vs short term, whales, exchanges', ['lthnet', 'lsrchg', 'sthd', 'oldc', 'oldpl', 'qexp', 'txu', 'vddm', 'dorm', 'supliq', 'whale', 'whalet', 'whcorr', 'whstrip', 'exflow', 'exch', 'mom', 'conf', 'ssr', 'sec']),
+               ('礦工', 'Miners', ['miners', 'hashp', 'pcost', 'hashr'])],
          faq=[('比特幣短期持有者的成本現在多少？價格在成本之上還是之下？', 'What is the Bitcoin short-term holder cost basis now, and is price above or below it?', ['sthgap', 'levels']),
               ('現在有多少比特幣在獲利？', 'How much of the Bitcoin supply is in profit right now?', ['psx', 'profit', 'hnupl']),
               ('比特幣長期持有者現在有多少比例在虧損？', 'What percentage of Bitcoin long-term holders are in loss right now?', ['lthloss']),   # 2026-11-30 固定題第 3 題

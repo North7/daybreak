@@ -840,6 +840,17 @@ def mnav(L):   # 2026-12-13 Strategy 的 mNAV（mstr_nav.py）：沒有回測，
                             'Strategy\'s basic mNAV is %.2fx, below 1x%s: selling shares to buy bitcoin dilutes holders, so the cycle\'s biggest single buyer is left with debt and preferred stock.' % (x['b'], (' for %d days' % x['run']['days']) if x.get('run') else ''), 'basic mNAV 回到 1 倍以上', 'Basic mNAV back above 1x')
     if x['b'] >= 2: return V('up', '溢價夠高、買幣划算', 'A premium that pays for buying', 'basic mNAV %.2f 倍：發新股買幣每股分到的幣變多，Strategy 有理由繼續大買。' % x['b'], 'Basic mNAV is %.2fx: new shares buy more bitcoin per share, so Strategy has every reason to keep buying.' % x['b'], 'basic mNAV 跌回 2 倍以下', 'Basic mNAV back below 2x')
     return V('neu', '溢價不大', 'A modest premium', 'basic mNAV %.2f 倍：增發買幣還不會稀釋，但溢價不大。' % x['b'], 'Basic mNAV is %.2fx: buying with new shares does not dilute, but the premium is small.' % x['b'], '跌破 1 倍或升到 2 倍以上', 'Below 1x or above 2x')
+def hashp(L):   # 2026-12-13 hashprice 歷史（bv_ideas.py）：每次減半往下一階、和價格沒有固定先後 → 中性；礦工壓力看 hashr、pcost
+    x = (O(L).get('bvi') or {}).get('hashp')
+    if not x: return None
+    return V('neu', '礦工收入很薄', 'Thin miner revenue', 'hashprice $%.2f，只有 2022 年熊底的 %d%%：舊礦機壓力大；但每次減半都往下一階，低不代表價格到底，礦工是不是在投降看 Hash Ribbons。' % (x['v'], round(x['dec']['hp'] * 100)),
+             'Hashprice is $%.2f, %d%% of the 2022 bear low: older machines are squeezed; but each halving drops it a step, so a low reading is not a price bottom. For capitulation, see Hash Ribbons.' % (x['v'], round(x['dec']['hp'] * 100)))
+def txu(L):   # 2026-12-13 鏈上用量（bv_ideas.py）：描述用量，不指方向 → 中性
+    x = (O(L).get('bvi') or {}).get('txu')
+    if not x: return None
+    return V('neu', '忙但付得少', 'Busy but cheap', '交易筆數第 %d 百分位，每筆手續費 $%.2f 只在第 %d 百分位：多半是便宜的小額交易，用量高不等於買盤強。' % (x['tx_pct'], x['fpt'], x['fpt_pct']),
+             'Transactions are at the %dth percentile but the fee per transaction ($%.2f) only at the %dth: mostly cheap small transactions, so heavy use is not the same as strong buying.' % (x['tx_pct'], x['fpt'], x['fpt_pct'])) if x['tx_pct'] >= 60 and x['fpt_pct'] <= 50 else \
+           V('neu', '用量不指方向', 'Usage has no direction', '交易筆數第 %d 百分位、每筆手續費第 %d 百分位；用量描述鏈上有多忙，不指價格方向。' % (x['tx_pct'], x['fpt_pct']), 'Transactions at the %dth percentile, fee per transaction at the %dth; usage describes how busy the chain is, not where price goes.' % (x['tx_pct'], x['fpt_pct']))
 def dvix(L):   # 2026-12-13 DVOL ÷ VIX（macro_more.py）：最高五分之一之後 30 天較差 → 偏空；其他中性
     x = F(L).get('dvix')
     if not x: return None

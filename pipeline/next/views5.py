@@ -7,7 +7,9 @@
   floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
-沒做的：月度報酬（格子卡，不能加圖）、礦工（清單卡）的算力價格歷史；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
+  rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）
+  qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）
+沒做的：月度報酬（格子卡，不能加圖）；算力價格歷史 2026-12-13 另開卡 hashp（sell_data）；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
 from say_data import own
 
 ser = lambda c, **k: dict(c=c, **k)
@@ -253,6 +255,44 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
         dvm = c.pop('_dvm', None)   # 2026-12-12 現貨與永續 7 天分歧（buy_data.c_tk 算好）
         if dvm: ms.append(dvm)
         done.append('tk')
+
+    # ── 2026-12-13 回覆 session 轉來的點子（chart-ideas.md 第 1、11 則；bv_ideas.py）──
+    bvi = o.get('bvi') or {}
+    u, c = bvi.get('ulusd'), X.get('rupl')
+    if u and c and len(u.get('rows') or []) > 500:   # rupl：未實現虧損的美元金額。顏色：全部 dn、長期 c4、短期 c5
+        ms = _modes(c, '佔市值', 'Share of market cap'); pk = {p_['y']: p_ for p_ in u['peaks']}; nw, p22 = pk['now'], pk['2022']
+        B = lambda v: '%s 億美元' % format(int(round(v * 10)), ','); BE = lambda v: '$%.0fB' % v
+        ms.append(dict(mz='美元金額', me='In dollars', hz='帳面虧損（十億美元）', he='Unrealized loss ($B)', f='n1', rng=0, rows=u['rows'], p=1, hero=0,
+          ser=[ser(2, zh='全部', en='All holders', col='dn', w=1.7), ser(3, zh='長期持有者', en='Long-term holders', col='c4', w=1.3), ser(4, zh='短期持有者', en='Short-term holders', col='c5', w=1.1)],
+          marks=[dict(d=dn(p_['d']), v=p_['v'], col='dn', up=1, zh='%s 峰值 %s' % (YM(p_['d']), BE(p_['v'])), en='%s peak %s' % (p_['d'][:7], BE(p_['v']))) for p_ in u['peaks'] if p_['y'] in ('2018', '2022', 'now')],
+          say=own([('現在', 'Now', B(u['v']), BE(u['v']), 'neu', '帳面虧損 %s（%s），其中長期持有者 %s、短期 %s；30 天前 %s。' % (B(u['v']), u['date'][5:].replace('-', '/'), B(u['lth']), B(u['sth']), B(u['v30'])),
+                    'Unrealized loss is %s (%s): %s for long-term holders and %s for short-term; %s 30 days ago.' % (BE(u['v']), u['date'], BE(u['lth']), BE(u['sth']), BE(u['v30']))),
+                   ('和上一輪比', 'Against the last cycle', '%.1f 倍' % (nw['v'] / p22['v']), '%.1fx' % (nw['v'] / p22['v']), 'neu',
+                    '這一輪最高 %s（%s），2022 年最高 %s（%s）、2018 年 %s。金額是 2022 年的 %.1f 倍，但那天的價格也是 2022 年峰值那天的 %.1f 倍，市值跟著大；佔市值的比例看第一個視圖，絕對金額不能直接說「比 2022 慘幾倍」。' % (B(nw['v']), YM(nw['d']), B(p22['v']), YM(p22['d']), B(pk['2018']['v']), nw['v'] / p22['v'], nw['px'] / p22['px']),
+                    'This cycle peaked at %s (%s), against %s in 2022 (%s) and %s in 2018. That is %.1f times 2022 in dollars, but price that day was also %.1f times the price on the 2022 peak day, so market cap is larger too; the first view shows it as a share of market cap, so the dollar figure alone does not say "how many times worse than 2022".' % (BE(nw['v']), nw['d'][:7], BE(p22['v']), p22['d'][:7], BE(pk['2018']['v']), nw['v'] / p22['v'], nw['px'] / p22['px']))],
+                  '帳面虧損 %s，%s是長期持有者的；這一輪最高 %s，是 2022 年峰值的 %.1f 倍，但價格也是當時的 %.1f 倍，比例上沒有金額看起來那麼誇張。' % (B(u['v']), '大部分' if u['lth'] > u['v'] / 2 else '一半以下', B(nw['v']), nw['v'] / p22['v'], nw['px'] / p22['px']) if nw['v'] / p22['v'] < nw['px'] / p22['px'] * 1.3 else '帳面虧損 %s，%s是長期持有者的；這一輪最高 %s，是 2022 年峰值的 %.1f 倍，價格只是當時的 %.1f 倍，比例上也比較重。' % (B(u['v']), '大部分' if u['lth'] > u['v'] / 2 else '一半以下', B(nw['v']), nw['v'] / p22['v'], nw['px'] / p22['px']),
+                  'Unrealized loss is %s, %s held by long-term holders; this cycle peaked at %s, %.1f times the 2022 peak, with price %.1f times higher than then%s.' % (BE(u['v']), 'mostly' if u['lth'] > u['v'] / 2 else 'under half', BE(nw['v']), nw['v'] / p22['v'], nw['px'] / p22['px'], ', so as a share it is less dramatic than the dollar figure' if nw['v'] / p22['v'] < nw['px'] / p22['px'] * 1.3 else ', so it is heavier as a share too')),
+          dz='所有還沒賣、成本比現價高的幣，帳面一共虧了多少美元（Bitview），拆成長期持有者（持有 155 天以上）和短期持有者。大家轉貼的「浮虧幾千億」就是這個數字。市值變大了，絕對金額會跟著變大，跟過去比請看第一個視圖的「佔市值」。',
+          de='How many dollars all unsold coins with a cost above today\'s price are down on paper (Bitview), split into long-term holders (155+ days) and short-term holders. This is the "hundreds of billions underwater" figure people share. As market cap grows the dollar amount grows with it, so compare with the past using the first view, the share of market cap.'))
+        done.append('rupl')
+    q, c = bvi.get('qsplit'), X.get('qexp')
+    if q and c and c.get('modes') and len(q.get('rows') or []) > 300:   # qexp：結構性／操作性。顏色：結構性 c5、操作性 c3
+        W = lambda v: '%.0f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')
+        sw_ = lambda v: ('+' if v > 0 else '−') + W(abs(v)); swe = lambda v: ('+' if v > 0 else '−') + WE(abs(v))
+        tz = '、'.join('%s %s（%d%%）' % (t['zh'], W(t['v']), round(t['v'] / q['ex'] * 100)) for t in q['tiers']); te = ', '.join('%s %s (%d%%)' % (t['en'], WE(t['v']), round(t['v'] / q['ex'] * 100)) for t in q['tiers'])
+        c['modes'].append(dict(mz='結構性和操作性', me='Structural and operational', hz='公鑰已公開的幣，拆成兩種', he='Exposed coins, split two ways', f='btc0', rows=q['rows'], p=1, npc=1,
+          ser=[ser(2, zh='結構性（P2PK＋Taproot）', en='Structural (P2PK + Taproot)', col='c5', w=1.7), ser(3, zh='操作性（重複使用地址等）', en='Operational (reused addresses etc.)', col='c3', w=1.7), ser(4, hide=1, zh='其中 P2PK', en='of which P2PK', f='btc0'), ser(5, hide=1, zh='其中 Taproot', en='of which Taproot', f='btc0')],
+          say=own([('結構性', 'Structural', W(q['st']), WE(q['st']), 'neu', 'P2PK %s、Taproot %s：格式本身就把公鑰寫在鏈上，只能把幣搬到別的格式才不再曝險；P2PK 大多是 2009–2010 年從沒動過的挖礦獎勵（含中本聰的幣），搬不搬要看持有人還在不在。30 天 %s。' % (W(q['p2pk']), W(q['p2tr']), sw_(q['st30'])),
+                    'P2PK %s and Taproot %s: the format itself writes the public key on-chain, so the only fix is moving to another format; most P2PK coins are untouched 2009–2010 mining rewards (Satoshi\'s included), so whether they move depends on whether the owners are still around. %s over 30 days.' % (WE(q['p2pk']), WE(q['p2tr']), swe(q['st30']))),
+                   ('操作性', 'Operational', W(q['op']), WE(q['op']), 'neu', '其他公鑰已公開的幣，多半是重複使用的地址：換一個沒用過的新地址就解決，交易所和託管這兩週在搬的就是這種。30 天 %s。' % sw_(q['op30']),
+                    'The rest, mostly reused addresses: moving to a fresh address fixes it, which is what exchanges and custodians have been doing these two weeks. %s over 30 days.' % swe(q['op30'])),
+                   ('依地址持有量', 'By address balance', '%d 級' % len(q['tiers']), '%d tiers' % len(q['tiers']), 'neu', '%s。10–100 顆這一級最多，多半是 P2PK 時代每個 50 顆的挖礦獎勵；大地址多半是交易所和託管，好搬。' % tz,
+                    '%s. The 10–100 BTC tier is largest, mostly 50-BTC mining rewards from the P2PK era; large addresses are mostly exchanges and custodians, which can move easily.' % te)],
+                  '公鑰已公開的 %s 裡，結構性 %s（只能換格式）、操作性 %s（換地址就解決）；能靠搬家解的佔 %d%%。' % (W(q['ex']), W(q['st']), W(q['op']), round(q['op'] / q['ex'] * 100)),
+                  'Of %s with exposed keys, %s are structural (only a format change helps) and %s operational (a new address fixes it); %d%% can be solved by moving.' % (WE(q['ex']), WE(q['st']), WE(q['op']), round(q['op'] / q['ex'] * 100))),
+          dz='把公鑰已公開的幣拆成兩種：結構性是 P2PK 和 Taproot 這兩種格式，公鑰本來就寫在鏈上，只能把幣搬到別的格式；操作性是其他的（多半是同一個地址收過又花過、公鑰因此露出），換一個新地址就好。下面的讀數另外照地址持有量分級。資料是地址層級（Bitview），一個交易所可能有很多地址。',
+          de='Coins with exposed public keys split two ways: structural is the P2PK and Taproot formats, where the public key is on-chain by design and the only fix is moving to another format; operational is the rest (mostly addresses that received and then spent, exposing the key), fixed by moving to a fresh address. The readings below also split by address balance. Address-level data (Bitview); one exchange may use many addresses.'))
+        done.append('qexp')
     return done
 
 

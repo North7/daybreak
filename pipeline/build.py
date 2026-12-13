@@ -117,6 +117,7 @@ if not out['onchain']['bvx']:
     except Exception as e: print('bvx fallback failed', e)
 # 2026-11-17 生產成本（pcost.py）：今天沒抓到就沿用上一份的（最多晚 4 天）
 out['onchain']['pcost'] = td.get('pcost')
+out['onchain']['bvi'] = td.get('bvi')   # 2026-12-13 bv_ideas.py：hashprice 歷史、鏈上用量、未實現虧損美元、量子曝險拆分
 if not out['onchain']['pcost']:
     try:
         _op = (json.load(open(P('data', 'latest.json'))).get('onchain') or {}).get('pcost')
