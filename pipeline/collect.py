@@ -1771,8 +1771,20 @@ except Exception as e: errors.append(f'macro_cycle {e}')
 #   放在 deriv.dvol_spk，給「隱含波動 vs 實際波動」卡的第三個檢視。失敗只是沒有這個檢視
 try:
     import dvol_spk as _ds
-    R['dvol_spk'] = _ds.build(_ds.fetch(get, int(now.timestamp() * 1000)), globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST)
+    _dvs = _ds.fetch(get, int(now.timestamp() * 1000))
+    R['dvol_spk'] = _ds.build(_dvs, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST)
 except Exception as e: errors.append(f'dvol_spk {e}')
+# G9g-4. 2026-12-13 回覆 session 轉來的點子（chart-ideas.md），使用者：「開始做」：日圓和 BTC、DVOL ÷ VIX、信用利差（macro_more.py）。各自失敗只是沒有那張卡
+try:
+    import macro_more as _mm2
+    _pxm = globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}
+    for k_, f_ in (('jpy', lambda: _mm2.jpy(_mm2.jpy_fetch(get, LAST), _pxm, LAST)),
+                   ('dvix', lambda: _mm2.dvix(globals()['_dvs'], _mm2.fred(get, 'VIXCLS'), _pxm, LAST)),
+                   ('crd', lambda: _mm2.crd(_mm2.fred(get, 'BAA10Y'), _mm2.fred(get, 'BAMLH0A0HYM2'), _pxm, LAST)),
+                   ('mnav', lambda: __import__('mstr_nav').build(__import__('mstr_nav').fetch(), _pxm, LAST))):   # Strategy 的 mNAV（mstr_nav.py）
+        try: R[k_] = f_()
+        except Exception as e: errors.append(f'{k_} {e}')
+except Exception as e: errors.append(f'macro_more {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:

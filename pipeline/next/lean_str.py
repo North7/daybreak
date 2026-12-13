@@ -60,6 +60,7 @@ SP = {
     'supliq': (0, 1, ('pchg', 30)),
     'cvdsz': (2, 4, ('sum', 30)),
     'fedmkt': {'down': (None, 1, 'lvl'), 'up': (None, 3, 'lvl')},
+    'mnav': (None, 2, 'lvl'), 'dvix': (None, 2, 'lvl'), 'crd': (None, 2, ('chg', 28)),   # 2026-12-13 DVOL ÷ VIX、BAA 信用利差（macro_more.py）
     'r2y': ('L', lambda L, X: [(r[0], r[3]) for r in (L['flows'].get('rates2y') or {}).get('rows') or []], 'lvl'),   # 2 年期殖利率減目標利率上限，2021 起
     'etfcost': (None, _r(1, 2), 'lvl'),
     'macro': ('L', lambda L, X: [(r[0], r[1]) for r in (L['flows'].get('dfii10') or {}).get('hist') or []], 'lvl'),   # 10 年期實質利率（2026-12-08 起 collect.py 存每週一點的歷史）

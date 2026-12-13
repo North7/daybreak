@@ -808,6 +808,38 @@ def netliq(L):   # 2026-12-04 美元淨流動性：和 BTC 同時動、不領先
     x = F(L)['macro_cycle']['nl']
     return V('neu', '流動性和 BTC 同步、不領先', 'Liquidity moves with BTC, not ahead', '淨流動性一年 %s，和 BTC 同方向但同時發生，不能提前看。' % pc(x['yoy'], 1), 'Net liquidity is %s over a year; it moves with BTC at the same time, so it cannot be read ahead.' % pc(x['yoy'], 1))
 
+def jpy(L):   # 2026-12-13 日圓和 BTC（macro_more.py）：日圓急升之後 BTC 和任何一天差不多，一律中性
+    x = F(L).get('jpy')
+    if not x or not x.get('s30'): return None
+    s = x['s30']; sp = x['y5'] >= x['th']
+    return V('neu', '日圓正在急升' if sp else '日圓沒有急升', 'The yen is spiking' if sp else 'No yen spike',
+             '日圓 5 天 %s。2014 年起日圓 5 天升 %.0f%% 以上之後 30 天，BTC 上漲 %d%%（任何一天 %d%%）%s，看不出方向；只有 2024/7 那次升息帶出大跌。' % (pc(x['y5']), x['th'], s['up'], s['base']['up'], NW(s)),
+             'The yen is %s over five sessions. After %.0f%%+ five-day yen rallies since 2014, BTC was up %d%% of the time 30 days later (any day %d%%)%s, no clear direction; only the July 2024 hike led to a crash.' % (pc(x['y5']), x['th'], s['up'], s['base']['up'], NW(s, False)))
+def mnav(L):   # 2026-12-13 Strategy 的 mNAV（mstr_nav.py）：沒有回測，照定義：低於 1 倍＝增發買幣會稀釋 → 最大買家的買盤變小 → 偏空；2 倍以上＝增發買幣划算 → 偏多
+    x = F(L).get('mnav')
+    if not x: return None
+    if x['b'] < 1: return V('down', '最大買家的買盤在變小', 'The biggest buyer has less firepower', 'Strategy 的 basic mNAV %.2f 倍，低於 1 倍%s：發新股買幣會稀釋股東，這輪最大的單一買家只能靠發債和優先股。' % (x['b'], ('，連續 %d 天' % x['run']['days']) if x.get('run') else ''),
+                            'Strategy\'s basic mNAV is %.2fx, below 1x%s: selling shares to buy bitcoin dilutes holders, so the cycle\'s biggest single buyer is left with debt and preferred stock.' % (x['b'], (' for %d days' % x['run']['days']) if x.get('run') else ''), 'basic mNAV 回到 1 倍以上', 'Basic mNAV back above 1x')
+    if x['b'] >= 2: return V('up', '溢價夠高、買幣划算', 'A premium that pays for buying', 'basic mNAV %.2f 倍：發新股買幣每股分到的幣變多，Strategy 有理由繼續大買。' % x['b'], 'Basic mNAV is %.2fx: new shares buy more bitcoin per share, so Strategy has every reason to keep buying.' % x['b'], 'basic mNAV 跌回 2 倍以下', 'Basic mNAV back below 2x')
+    return V('neu', '溢價不大', 'A modest premium', 'basic mNAV %.2f 倍：增發買幣還不會稀釋，但溢價不大。' % x['b'], 'Basic mNAV is %.2fx: buying with new shares does not dilute, but the premium is small.' % x['b'], '跌破 1 倍或升到 2 倍以上', 'Below 1x or above 2x')
+def dvix(L):   # 2026-12-13 DVOL ÷ VIX（macro_more.py）：最高五分之一之後 30 天較差 → 偏空；其他中性
+    x = F(L).get('dvix')
+    if not x: return None
+    t = x['grp'][-1]
+    if x['v'] >= x['q80']: return V('down', '幣圈自己慌', 'Crypto-specific fear', 'BTC 的預期波動是美股的 %.2f 倍，在歷史最高的五分之一；過去在這一區，之後 30 天上漲只有 %d%%、中位數 %s。多半集中在 2021 年和 2024 年初。' % (x['v'], t['up'], pc(t['med'])),
+                                     'BTC\'s expected volatility is %.2f times stocks\', in the top fifth; from there BTC was up only %d%% of the time 30 days later, median %s. Mostly 2021 and early 2024.' % (x['v'], t['up'], pc(t['med'])), '比值回到 %.2f 以下' % x['q80'], 'The ratio back below %.2f' % x['q80'])
+    return V('neu', '跟著美股一起不安', 'Uneasy along with stocks', 'BTC 的預期波動是美股的 %.2f 倍，在歷史中間（第 %d 百分位）；只有最高的五分之一之後表現明顯較差。' % (x['v'], x['pct']),
+             'BTC\'s expected volatility is %.2f times stocks\', mid-range (%dth percentile); only the top fifth was followed by clearly weaker returns.' % (x['v'], x['pct']), '比值升到 %.2f 以上' % x['q80'], 'The ratio above %.2f' % x['q80'])
+def crd(L):   # 2026-12-13 信用利差（macro_more.py）：快速走闊之後 30 天 BTC 反而較好（13 次、最差 −44%）→ 走闊期間偏多；其他中性
+    x = F(L).get('crd')
+    if not x or not x.get('s30'): return None
+    s = x['s30']
+    if x['on'] and better(s, s['base']) == 'up': return V('up', '利差快速走闊之後', 'After fast credit widening', 'BAA 利差 20 天擴大 %.1f 個百分點以上；過去這樣之後 30 天 BTC 上漲 %d%%、中位數 %s（任何一天 %d%%、%s）%s。恐慌多半已經在價格裡，但樣本少。' % (x['th'], s['up'], pc(s['med']), s['base']['up'], pc(s['base']['med']), NW(s)),
+                                                         'The BAA spread widened %.1f+ points in 20 sessions; after past cases BTC was up %d%% of the time 30 days later, median %s (any day %d%%, %s)%s. Fear was usually priced in already, but the sample is small.' % (x['th'], s['up'], pc(s['med']), s['base']['up'], pc(s['base']['med']), NW(s, False)), '走闊超過 30 天沒有再擴大', 'No further widening for 30 days')
+    h = x.get('hy') or {}
+    return V('neu', '信用利差還窄', 'Credit spreads are tight', 'BAA 利差 %.2f，在近十年第 %d 百分位%s；傳統市場還沒有出現逼人賣資產的信用壓力。' % (x['v'], x['pct10'], ('，高收益債利差 20 天 %+.2f' % h['c4']).replace('-', '−') if h.get('c4') is not None else ''),
+             'The BAA spread is %.2f, the %dth percentile of the past decade%s; no credit stress is forcing asset sales yet.' % (x['v'], x['pct10'], (', high yield %+.2f over 20 sessions' % h['c4']) if h.get('c4') is not None else ''), 'BAA 利差 20 天擴大 %.1f 個百分點以上' % x['th'], 'The BAA spread widening %.1f+ points in 20 sessions' % x['th'])
+
 # ══ 2026-12-07 參考圖第一批五張（refs5_data.py）══
 def qexp(L):   # 搬到新地址和賣出分不出來：一律中性
     x = O(L).get('qexp')
