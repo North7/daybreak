@@ -135,6 +135,26 @@ def main():
         if page == 0: pinned |= _pinned_from(d)
         cur = ((d.get('cursor') or {}).get('bottom'))
         if not res or not cur or max(t.get('created_timestamp') or 0 for t in res) < o0: break
+    # 2026-12-13：fxtwitter 時間線 12/12 晚起時好時壞，讀不到就整批原創（含置頂長文）底下的留言都漏掉，
+    # 10:30、11:30 兩輪長文底下 5 則留言等了 2–3 小時（使用者：「很久沒回覆了」）。
+    # 讀得到時把 7 天內原創＋置頂的 id 存起來；讀不到時用上次存的，逐則用 status 端點補回來。
+    oc = os.path.expanduser('~/.cache/daybreak-originals.json')
+    if olds and not olds_fail:
+        try:
+            os.makedirs(os.path.dirname(oc), exist_ok=True)
+            keep = [t['id'] for t in olds if (t.get('created_timestamp') or 0) >= o0]
+            json.dump({'saved': now, 'ids': keep, 'pinned': sorted(pinned)}, open(oc, 'w'))
+        except Exception as e: print('存原創清單失敗', e, file=sys.stderr)
+    elif olds_fail:
+        try:
+            c = json.load(open(oc)); got = {t['id'] for t in olds}
+            pinned |= set(c.get('pinned') or [])
+            for i in c.get('ids') or []:
+                if i in got: continue
+                t = status(i)
+                if t: olds.append(t)
+            olds_fail += f'；已改用 {time.strftime("%m/%d %H:%M", time.localtime(c.get("saved") or now))} 存的原創清單（{len(c.get("ids") or [])} 則＋置頂），之後新發的原創還是要看通知頁'
+        except Exception as e: print('讀存檔的原創清單失敗', e, file=sys.stderr)
     if pinned: print('置頂：', ', '.join(sorted(pinned)), file=sys.stderr)
     for i in list(dict.fromkeys(EVERGREEN + sorted(pinned))):
         t = status(i)
