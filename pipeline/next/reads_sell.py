@@ -331,12 +331,16 @@ MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'N
 def miners(L):
     m = L['onchain']['mining']; h = L['onchain']['hash_ribbons']; px = L['price']['bar']['c']; be = m['breakeven']; mt = m['block_time_s'] / 60
     K = [('17J@0.05', '17 J/TH'), ('20J@0.06', '20 J/TH'), ('25J@0.07', '25 J/TH')]; under = [n for k, n in K if be.get(k) and px < be[k]]
+    mm = m.get('models') or []; mu = [m_ for m_ in mm if px < m_['be']]; md_ = next((m_ for m_ in mm if m_['name'] == 'S21'), mm[0] if mm else None)   # 2026-12-13 型號
     sz = '算力這週 %s（%s EH/s）；下次難度調整預計 %s。' % (pc(m['wk_chg_pct']), n0(m['hash7']), pc(m['diff_next_pct'])); se = 'Hashrate %s this week (%s EH/s); the next difficulty adjustment is set for %s.' % (pc(m['wk_chg_pct']), n0(m['hash7']), pc(m['diff_next_pct']))
     return sz, se, [
         it('算力', 'Hashrate', '%s EH/s' % n0(m['hash7']), '%s EH/s' % n0(m['hash7']), 'down' if m['wk_chg_pct'] <= -5 else 'neu', '一週前 %s EH/s；30 日均 %s，比 60 日均%s %.1f%%。' % (n0(m['hash7_prev']), n0(m['hash30']), '高' if h['ratio'] >= 1 else '低', abs(h['ratio'] - 1) * 100),
            '%s EH/s a week ago; the 30-day average is %s, %.1f%% %s the 60-day.' % (n0(m['hash7_prev']), n0(m['hash30']), abs(h['ratio'] - 1) * 100, 'above' if h['ratio'] >= 1 else 'below')),
-        it('電費兩平價', 'Power break-even', usd(be['20J@0.06']), usd(be['20J@0.06']), 'neu', '20 J/TH 礦機；%s。' % ('收盤低於 %s 的兩平價' % '、'.join(under) if under else '收盤高於三種礦機的兩平價'),
-           'For 20 J/TH rigs; %s.' % ('the close is under break-even for %s' % ', '.join(under) if under else 'the close is above break-even for all three rig types')),
+        (it('關機價', 'Shutdown prices', usd(md_['be']), usd(md_['be']), 'neu', '電價 $0.05 時：%s。' % ('收盤低於 %s 的關機價' % '、'.join(m_['name'] for m_ in mu) if mu else '收盤高於五代礦機的關機價'),
+            'At $0.05 power: %s.' % ('the close is below the shutdown price of %s' % ', '.join(m_['name'] for m_ in mu) if mu else 'the close is above the shutdown price of all five generations'))
+         if mm else
+         it('電費兩平價', 'Power break-even', usd(be['20J@0.06']), usd(be['20J@0.06']), 'neu', '20 J/TH 礦機；%s。' % ('收盤低於 %s 的兩平價' % '、'.join(under) if under else '收盤高於三種礦機的兩平價'),
+           'For 20 J/TH rigs; %s.' % ('the close is under break-even for %s' % ', '.join(under) if under else 'the close is above break-even for all three rig types'))),
         it('下次難度調整', 'Next difficulty adjustment', pc(m['diff_next_pct']), pc(m['diff_next_pct']), 'neu', '平均 %.1f 分鐘出一塊（目標 10），%s 預計。' % (mt, md(m['retarget'])), 'Blocks every %.1f minutes on average (target 10), due %s.' % (mt, mde(m['retarget'])))]
 
 CARDS = dict(rlossr=rlossr, oldpl=oldpl, pullback=pullback, sx=sx, profit=profit, sopr=sopr, pnlr=pnlr, sthsig=sthsig, conf=conf, npl=npl, agepl=agepl, rpl=rpl, rloss=rloss, ssr=ssr, sec=sec, mom=mom, lthrl=lthrl, lthpk=lthpk, lthvs=lthvs, miners=miners)

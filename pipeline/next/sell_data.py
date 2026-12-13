@@ -172,7 +172,12 @@ def build(L, N, E, dn, X):
             if mi.get('btc_day') is not None: nz_ += '每天新挖約 %s 顆' % format(int(round(mi['btc_day'])), ','); ne_ += ' About %s BTC mined a day' % format(int(round(mi['btc_day'])), ',')
             if mi.get('btc_day') is not None and mi.get('fee_share_pct') is not None: nz_ += '，手續費佔收入 %.1f%%。' % mi['fee_share_pct']; ne_ += ', with fees at %.1f%% of revenue.' % mi['fee_share_pct']
             rows.append(row('Hashprice', 'Hashprice', '$%.2f' % mi['hashprice'], ve='$%.2f' % mi['hashprice'], nz=nz_, ne=ne_))
-        for k, be in (mi.get('breakeven') or {}).items():
+        if mi.get('models'):   # 2026-12-13 關機價改用型號標（chart-ideas.md 第 4 則），電價都用 $0.05
+            for m_ in mi['models']:
+                under = close is not None and close < m_['be']
+                rows.append(row('關機價：%s（%.1f J/TH）' % (m_['name'], m_['j']), 'Shutdown price: %s (%.1f J/TH)' % (m_['name'], m_['j']), m_['be'], f='usd0', **(dict(col='dn') if under else {}),
+                                nz='電價 $0.05：收盤低於這個價，這一代機器付不起電費。' if under else '電價 $0.05：收盤高於這個價，這一代機器付完電費還有賺。', ne='At $0.05 power: the close is below it, so this generation cannot cover power.' if under else 'At $0.05 power: the close is above it, so this generation still covers power.'))
+        for k, be in ({} if mi.get('models') else (mi.get('breakeven') or {})).items():
             j, _, e = k.partition('J@'); under = close is not None and close < be
             rows.append(row('電費損益兩平價：%s J/TH 礦機、電價 $%s' % (j, e), 'Power breakeven: %s J/TH machines at $%s per kWh' % (j, e), be, f='usd0',
                             nz='收盤低於這個價：這類礦機在虧電費。' if under else '收盤高於這個價：這類礦機付完電費還有賺。', ne='Close is below it: these machines lose money on power.' if under else 'Close is above it: these machines still earn after power.', **(dict(col='c5') if under else {})))
@@ -231,6 +236,31 @@ def build(L, N, E, dn, X):
             '1 年以上的老幣每天移動 %s 顆（%d 分位），5 年以上的 %s 顆（%d 分位）。' % (n0(y1['a30']), y1['pct'], n0(y5['a30']), y5['pct']),
             'Coins over 1 year old are moving at %s BTC a day (%s percentile), coins over 5 years at %s (%s percentile).' % (n0(y1['a30']), _ord(y1['pct']), n0(y5['a30']), _ord(y5['pct'])))
     # ── 2026-11-17 生產成本（pipeline/pcost.py；使用者看過社群的「生產成本」回測後說「做」）：價格和估計的每顆生產成本，跌破的期間鋪底、減半畫虛線 ──
+    # ── 2026-12-13 hashprice 歷史（pipeline/bv_ideas.py；chart-ideas.md 第 10 則）。顏色：hashprice c5、熊底的最低 c4、歷史最低 dn ──
+    hpx = (o.get('bvi') or {}).get('hashp')
+    if hpx and len(hpx.get('rows') or []) > 500:
+        from say_data import own as _own3
+        dc = hpx['dec']; l22 = hpx['lows'][-1]; usd2 = lambda v: '$%.2f' % v
+        mk_ = [dict(d=dn(w['d']), v=w['v'], col='c4', up=1, zh='%s 熊底 %s' % (w['y'], usd2(w['v'])), en='%s bear low %s' % (w['y'], usd2(w['v']))) for w in hpx['lows']] \
+              + [dict(d=dn(hpx['atl'][0]), v=hpx['atl'][1], col='dn', up=0, zh='歷史最低 %s' % usd2(hpx['atl'][1]), en='Record low %s' % usd2(hpx['atl'][1]))]
+        rec = hpx['atl'][0] >= hpx['date'][:4] + '-01-01' and abs(hpx['v'] - hpx['atl'][1]) / hpx['atl'][1] < .05
+        items = [('現在', 'Now', usd2(hpx['v']), usd2(hpx['v']), 'neu', '每 1 PH/s 算力一天收入 %s（含手續費，手續費佔 %.1f%%）；30 天前 %s、一年前 %s。歷史最低 %s（%s）%s。' % (usd2(hpx['v']), hpx['fee'], usd2(hpx['v30']), usd2(hpx['v365']), usd2(hpx['atl'][1]), sl(hpx['atl'][0]), '，現在就在最低附近' if rec else ''),
+                  'Each PH/s of hashrate earns %s a day (fees included, %.1f%% of it); %s 30 days ago and %s a year ago. The record low is %s (%s)%s.' % (usd2(hpx['v']), hpx['fee'], usd2(hpx['v30']), usd2(hpx['v365']), usd2(hpx['atl'][1]), hpx['atl'][0], ', and it is near that now' if rec else '')),
+                 ('為什麼比 2022 慘', 'Why worse than 2022', '×%.2f' % dc['hp'], '×%.2f' % dc['hp'], 'neu',
+                  '和 %s 熊底（%s）比：價格是當時的 %.2f 倍，但每天新挖的幣只剩 %.2f 倍（2024 年減半），全網算力是 %.2f 倍；%.2f × %.2f ÷ %.2f ≈ %.2f，所以 hashprice 只有當時的 %d%%。' % (sl(l22['d']), usd2(l22['v']), dc['px'], dc['iss'], dc['hr'], dc['px'], dc['iss'], dc['hr'], dc['hp'], round(dc['hp'] * 100)),
+                  'Against the %s bear low (%s): price is %.2f times higher, but coins mined a day are %.2f times as many (the 2024 halving) and hashrate is %.2f times larger; %.2f × %.2f ÷ %.2f ≈ %.2f, so hashprice is %d%% of then.' % (l22['d'], usd2(l22['v']), dc['px'], dc['iss'], dc['hr'], dc['px'], dc['iss'], dc['hr'], dc['hp'], round(dc['hp'] * 100)))]
+        hz_ = 'hashprice %s%s：價格是 2022 年熊底的 %.1f 倍，但算力漲了 %.1f 倍、每天新挖的幣少一半，礦工每單位算力的收入只有當時的 %d%%。' % (usd2(hpx['v']), '，在歷史最低附近' if rec else '', dc['px'], dc['hr'], round(dc['hp'] * 100))
+        he_ = 'Hashprice is %s%s: price is %.1f times the 2022 bear low, but hashrate is %.1f times larger and daily issuance halved, so revenue per unit of hashrate is %d%% of then.' % (usd2(hpx['v']), ', near its record low' if rec else '', dc['px'], dc['hr'], round(dc['hp'] * 100))
+        X['hashp'] = dict(k='hashp', zh='Hashprice：每單位算力的收入', en='Hashprice: revenue per unit of hashrate', hz='每 PH/s 一天的收入（美元）', he='Daily revenue per PH/s (USD)', f='usd2', log=1, rows=hpx['rows'], p=1, rng=0,
+          ser=[ser(2, zh='Hashprice', en='Hashprice', col='c5', w=1.7), ser(3, hide=1, zh='算力（EH/s，7 日平均）', en='Hashrate (EH/s, 7-day)', f='n1')], marks=mk_,
+          leg=[['c4', '2018、2022 熊底期間的最低', 'Lowest in the 2018 and 2022 bears', 'ring'], ['dn', '歷史最低', 'Record low', 'ring']],
+          src='Bitview · ' + md(hpx['date']), srce='Bitview · ' + hpx['date'], say=_own3(items, hz_, he_),
+          dz='這是什麼：每 1 PH/s 的算力一天能賺多少美元（區塊獎勵加手續費，7 天平均），礦工圈叫 hashprice。它同時受價格、每天新挖的幣（每四年減半）和全網算力（競爭者多少）影響。'
+             '怎麼看：縱軸是對數。圈出 2018、2022 熊市期間的最低和歷史最低。hashprice 越低，越多舊礦機付不起電費、得關機或賣幣。'
+             '要保留的地方：每次減半 hashprice 就往下一階，和過去比要記得這一點；低不代表價格到底，礦工壓力另看「Hash Ribbons」和「生產成本」。',
+          de='What it is: how many dollars one PH/s of hashrate earns a day (block reward plus fees, 7-day average), known among miners as hashprice. It moves with price, with the coins mined each day (halved every four years) and with network hashrate (how much competition there is). '
+             'How to read it: the scale is logarithmic. Circles mark the lows of the 2018 and 2022 bears and the record low. The lower it goes, the more older machines cannot cover power and must switch off or sell. '
+             'Caveats: every halving drops hashprice a step, so keep that in mind against the past; a low hashprice is not a price bottom; for miner stress see "Hash Ribbons" and "Production cost".')
     pk = o.get('pcost')
     if pk and len(pk.get('rows') or []) > 500:
         from say_data import own as _own2
@@ -280,5 +310,5 @@ def build(L, N, E, dn, X):
         grp('who', '誰套牢', 'Who is underwater', '最近買進的人有多少還在賺', 'How many recent buyers are still in profit', ['profit']),
         grp('pnl', '賣的人賺還是賠', 'Are sellers in profit or at a loss', '賣出的人是獲利了結還是認賠，是哪一群人在賣', 'Whether sellers are taking profit or cutting losses, and which holders are selling', [k_ for k_ in ['sopr', 'pnlr', 'spl', 'sthsig', 'conf', 'npl', 'agepl', 'lthvs', 'oldc', 'qexp', 'soprf'] if k_ != 'oldc' or 'oldc' in X]),
         grp('exh', '衰竭', 'Exhaustion', '賣壓在加大還是快耗盡', 'Is selling building up or running dry', ['rpl', 'rloss', 'svol', 'ssr', 'sec', 'mom', 'lthrl', 'lthpk']),
-        grp('miners', '礦工', 'Miners', '礦工有沒有被迫關機、賣幣', 'Are miners being forced to switch off and sell', [k_ for k_ in ['miners', 'pcost'] if k_ in X]),
+        grp('miners', '礦工', 'Miners', '礦工有沒有被迫關機、賣幣', 'Are miners being forced to switch off and sell', [k_ for k_ in ['miners', 'hashp', 'pcost'] if k_ in X]),
     ]

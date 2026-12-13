@@ -410,6 +410,8 @@ try:
                        hashprice=round(hp, 2), breakeven={f'{j}J@{e}': round(j * 24 * e / hp * c) for j, e in ((17, .05), (20, .06), (25, .07))},
                        diff_next_pct=round(df['difficultyChange'], 2), diff_progress=round(df['progressPercent'], 2), blocks_left=df['remainingBlocks'],
                        block_time_s=round(df['timeAvg'] / 1000, 1), retarget=ymd(df['estimatedRetargetDate'] / 1000))
+    # 2026-12-13 回覆 session 轉來的點子（chart-ideas.md 第 4 則）：關機價改用型號標，電價都用 $0.05（礦機規格效率 J/TH；和 J/TH 那三檔並存，舊的讀數照用）
+    R['mining']['models'] = [dict(name=n_, j=j_, be=round(j_ * 24 * .05 / hp * c)) for n_, j_ in (('S19j Pro', 29.5), ('S19 XP', 21.5), ('S21', 17.5), ('S21 Pro', 15.0), ('S23 Hydro', 9.5))]
 except Exception as e: errors.append(f'mining {e}')
 
 
@@ -1006,6 +1008,10 @@ except Exception as e: errors.append(f'pcost {e}')
 try:
     import bv_spent; R.update(bv_spent.build(LAST, pxc=globals().get('PXC')))
 except Exception as e: errors.append(f'bv_spent {e}')
+# 2026-12-13 回覆 session 轉來的點子：hashprice 歷史、鏈上用量、未實現虧損美元、量子曝險拆分（bv_ideas.py，Bitview 約 7 次）
+try:
+    import bv_ideas; R['bvi'] = bv_ideas.build(LAST, pxc=globals().get('PXC'))
+except Exception as e: errors.append(f'bv_ideas {e}')
 try:
     import basis3m; R['basis3m'] = basis3m.build(LAST, globals().get('PXC') or {})
 except Exception as e: errors.append(f'basis3m {e}')

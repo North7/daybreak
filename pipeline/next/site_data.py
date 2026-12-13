@@ -178,9 +178,11 @@ def build(L, N, E, dn):
         if len(out) > 1: out[1][2] = 'c5'
         return out
     hl = pick(uv['band'], uv['width'], uv.get('price') or close)
-    X['urpd'] = dict(k='urpd', zh='UTXO 已實現價格分布（URPD）', en='UTXO Realized Price Distribution (URPD)', hz='現價這一格佔流通量', he='Share of supply in the current bucket',
+    _sip = ((L.get('onchain') or {}).get('top_radar') or {}).get('supply-in-profit-pct') or {}   # 2026-12-13 分享圖的大數字改成「成本在現價之上（帳面虧損）的幣」（chart-ideas.md 第 13 則：現價那一格的 % 讀者看不懂）
+    _uhs = dict(hz='成本在現價之上的幣（帳面虧損）', he='Supply with a cost above today\'s price (at a loss)', hs=dict(v=round(100 - _sip['value'], 1), f='p1')) if _sip.get('value') is not None else dict(hz='現價這一格佔流通量', he='Share of supply in the current bucket', hs=dict(v=u['cur_pct'], f='p2'))
+    X['urpd'] = dict(k='urpd', zh='UTXO 已實現價格分布（URPD）', en='UTXO Realized Price Distribution (URPD)', hz=_uhs['hz'], he=_uhs['he'],
       dist=dict(kind='one', step=uv['width'], rows=uv['band'], hl=hl, base='color-mix(in srgb, var(--c3) 45%, var(--k2))', unit='btc', leg=[['c4', '現價附近最厚的一段', 'Thickest stretch near price'], ['c5', '另一側最薄的一段', 'Thinnest stretch on the other side'], ['color-mix(in srgb, var(--c3) 45%, var(--k2))', '其餘（每 $2,000 一格）', 'The rest ($2,000 buckets)']]),
-      hs=dict(v=u['cur_pct'], f='p2'), dz='每一格是最後一次在那個價位移動的幣。厚的地方是很多人的成本，價格到那裡容易停；薄的地方沒什麼人的成本，價格容易快速穿過。', de='Each bucket holds the coins that last moved at that price. Thick zones are where many holders\' costs sit and price tends to stall; thin zones have few and price tends to move through quickly.')
+      hs=_uhs['hs'], dz='每一格是最後一次在那個價位移動的幣。厚的地方是很多人的成本，價格到那裡容易停；薄的地方沒什麼人的成本，價格容易快速穿過。', de='Each bucket holds the coins that last moved at that price. Thick zones are where many holders\' costs sit and price tends to stall; thin zones have few and price tends to move through quickly.')
     ut = (L.get('chips') or {}).get('urpd_terr')
     if ut and ut.get('g') and len(ut['g']) >= 26:   # 籌碼地形（2026-11-16 使用者要求，規則見 page.html ㉛）：同一張卡多一個檢視，原本的圖是第一個、打開時還是它
         X['urpd']['modes'] = [dict(mz='分布', me='Distribution'), dict(mz='地形', me='Terrain')]
