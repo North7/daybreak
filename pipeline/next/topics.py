@@ -25,7 +25,7 @@ HUBS = [
          ke='Bitcoin cycle analysis, BTC cycle, four-year cycle, halving cycle, bull and bear market, cycle top indicators, cycle bottom indicators',
          iz='比特幣大約每四年走完一輪牛熊，時間和減半大致對得上，但每一輪的長短和漲跌幅都不一樣。這一頁把 Daybreak 跟週期有關的圖放在一起：現在是哪個階段、估值離歷來的底和頂多遠、頂部和底部指標各自怎麼說。每張圖每天用前一天的收盤更新，都寫出偏多、偏空或中性和理由。',
          ie='Bitcoin has moved through a bull and bear market roughly every four years, loosely in step with the halving, though each cycle has run a different length and size. This page gathers the Daybreak charts that track the cycle: which stage Bitcoin is in, how far valuation sits from past bottoms and tops, and what the top and bottom indicators say. Every chart updates daily from the previous close and is marked bullish, bearish or neutral with a reason.',
-         secs=[('階段與熱度', 'Stage and heat', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'path', 'cyccmp', 'mvrvh', 'mrsi', 'simd', 'dd', 'long', 'mon', 'capeff']),
+         secs=[('階段與熱度', 'Stage and heat', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma', 'path', 'cyccmp', 'mvrvh', 'mrsi', 'simd', 'dd', 'yrs', 'long', 'mon', 'capeff']),
                ('估值：離歷來的底和頂多遠', 'Valuation: distance from past bottoms and tops', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p20', 'psx', 'cvdd', 'lthloss', 'npl365', 'agex']),
                ('頂部指標', 'Top indicators', ['p6', 'p6v', 'radar', 'radarv', 'pi']),
                ('底部訊號', 'Bottom signals', ['tm', 'tmh', 'sx', 'vddm', 'hashr'])],

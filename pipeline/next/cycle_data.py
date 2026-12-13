@@ -834,6 +834,86 @@ def build(L, N, E, dn, X):
         else:
             hz2, he2 = '月線 RSI %.1f，還沒到歷次熊底的範圍（%s）。' % (mr['rsi'], lr), 'Monthly RSI is %.1f, not yet in the range of past bear lows (%s).' % (mr['rsi'], lr.replace('–', ' to '))
         X['mrsi']['say'] = own(items, hz2, he2)
+    # ── 2026-12-13 回覆 session 轉來的點子（chart-ideas.md 第 5＋19、12、25 則），使用者：「開始做」（pipeline/wk_viz.py）──
+    from say_data import own as _own
+    _P = lambda v: ('%+.1f%%' % v).replace('-', '−'); _P0 = lambda v: ('%+d%%' % round(v)).replace('-', '−'); _U = lambda v: '$' + format(int(round(v)), ',')
+    _Y = lambda s_: s_.replace('-', '/'); _M = lambda s_: '%d/%d' % (int(s_[5:7]), int(s_[8:10]))
+    wk = p.get('wkst')
+    if wk and len(wk.get('rows') or []) > 200:   # 週 K 連漲連跌。顏色：收紅 up、收黑 dn（t='sign'）；連跌 6 週以上那幾段 dn 圈
+        r_ = wk['run']; dw_ = r_ < 0; n_ = abs(r_); E_ = wk['eps']; done_ = [e for e in E_ if e.get('f12') is not None]
+        cur_z = '連%s %d 週' % ('跌' if dw_ else '漲', n_) if n_ else '持平'; cur_e = '%d %s week%s in a row' % (n_, 'down' if dw_ else 'up', '' if n_ == 1 else 's')
+        brk_z = ('這週日收盤在 %s 以上就斷掉連跌；%s 收盤 %s，%s。' % (_U(wk['brk']), _M(wk['date']), _U(wk['now']), '在線上 %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else '還在線下 %s' % _P(wk['wk_chg'])))
+        brk_e = ('A weekly close above %s ends the losing streak; the %s close was %s, %s.' % (_U(wk['brk']), wk['date'], _U(wk['now']), 'above it by %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else 'still %s below' % _P(wk['wk_chg'])))
+        if not dw_: brk_z, brk_e = '這週收在 %s 以下就斷掉連漲。' % _U(wk['brk']), 'A weekly close below %s ends the winning streak.' % _U(wk['brk'])
+        tb_z = '；'.join('%s–%s 連跌 %d 週（%s），%s 斷：之後 4 週 %s、12 週 %s，12 週內最深 %s' % (_Y(e['a'])[:7], _Y(e['z'])[:7], e['n'], _P0(e['dd']), _Y(e['brk']), _P0(e['f4']), _P0(e['f12']), _P0(e['lo12'])) for e in done_)
+        tb_e = '; '.join('%s to %s, %d weeks down (%s), broke %s: %s after 4 weeks, %s after 12, deepest %s within 12' % (e['a'][:7], e['z'][:7], e['n'], _P0(e['dd']), e['brk'], _P0(e['f4']), _P0(e['f12']), _P0(e['lo12'])) for e in done_)
+        items = [('現在', 'Now', cur_z, cur_e, 'neu', '%s 那週收盤 %s，%s（%s 起）。%s' % (_M(wk['week']), _U(wk['brk']), cur_z, _Y(E_[-1]['a']) if dw_ and E_ and E_[-1]['brk'] is None else '—', brk_z),
+                  'The week to %s closed at %s: %s. %s' % (wk['week'], _U(wk['brk']), cur_e, brk_e)),
+                 ('最長紀錄', 'Longest on record', '%d 週' % wk['longest'], '%d weeks' % wk['longest'], 'neu',
+                  '2011 年起連跌最長 %d 週，出現 %d 次%s。' % (wk['longest'], wk['n_long'], '（包括這一次）' if dw_ and n_ == wk['longest'] else ''), 'The longest run since 2011 is %d weeks, seen %d times%s.' % (wk['longest'], wk['n_long'], ' (including this one)' if dw_ and n_ == wk['longest'] else '')),
+                 ('斷掉之後', 'After the streak broke', '%d／%d 更低' % (wk['lower12'], wk['n12']), '%d of %d lower' % (wk['lower12'], wk['n12']), 'neu',
+                  '連跌 %d 週以上的 %d 段，斷掉那週之後：%s。%d 次裡 %d 次 12 週後比斷掉那週更低，斷連跌不等於見底。' % (wk['min'], len(done_), tb_z, wk['n12'], wk['lower12']),
+                  'The %d streaks of %d+ weeks, after the week that broke them: %s. In %d of %d, price was lower 12 weeks later; breaking the streak is not the same as a bottom.' % (len(done_), wk['min'], tb_e, wk['lower12'], wk['n12']))]
+        hz_ = ('週 K %s，%s。過去連跌 %d 週以上的 %d 段，斷掉之後 12 週有 %d 段更低。' % (cur_z, brk_z.rstrip('。'), wk['min'], wk['n12'], wk['lower12'])) if dw_ and n_ >= 3 else '週 K %s。過去連跌 %d 週以上的 %d 段，斷掉之後 12 週有 %d 段更低。' % (cur_z, wk['min'], wk['n12'], wk['lower12'])
+        he_ = ('Weekly candles: %s; %s. Of %d past streaks of %d+ weeks, %d were lower 12 weeks after breaking.' % (cur_e, brk_e.rstrip('.'), wk['n12'], wk['min'], wk['lower12'])) if dw_ and n_ >= 3 else 'Weekly candles: %s. Of %d past streaks of %d+ weeks, %d were lower 12 weeks after breaking.' % (cur_e, wk['n12'], wk['min'], wk['lower12'])
+        X['wkst'] = dict(k='wkst', zh='週 K 連漲連跌', en='Weekly winning and losing streaks', hz='連漲（+）／連跌（−）幾週', he='Weeks up (+) or down (−) in a row', f='n0', rows=wk['rows'], p=1, rng=1100,
+          ser=[ser(2, zh='連漲連跌週數', en='Streak, weeks', t='sign', base=0, hi='up', lo='dn', w=1.4)], refs=[dict(v=0, col='k2', solid=1), dict(v=-wk['min'], col='dn', zh='連跌 %d 週' % wk['min'], en='%d weeks down' % wk['min'])],
+          marks=[dict(d=dn(e['z']), v=-e['n'], col='dn', up=0, zh='%s %d 週' % (_Y(e['a'])[:7], e['n']), en='%s %dw' % (e['a'][:7], e['n'])) for e in E_],
+          leg=[['dn', '連跌 %d 週以上的段落（最後一週）' % wk['min'], 'Losing streaks of %d+ weeks (last week)' % wk['min'], 'ring']],
+          src='Kraken · CoinMetrics', srce='Kraken · CoinMetrics', say=_own(items, hz_, he_),
+          dz='這是什麼：每週日（UTC）的收盤和上一週比，收高算一週收紅、收低算收黑，連續幾週同一個方向就往上或往下累加。連跌的週數可以看成賣方的耐力。'
+             '怎麼看：下格往下越深代表連跌越久，紅線是 %d 週；紅圈是 2011 年起連跌 %d 週以上的每一段。這一週還沒收時，最後一點是最新一天的價格，週數還沒算進去。'
+             '要保留的地方：週日收盤是日曆切法，換一個時區或交易所、斷不斷的價位會差幾百美元；連跌 %d 週以上只有 %d 段，只作讀值。' % (wk['min'], wk['min'], wk['min'], len(E_)),
+          de='What it is: each Sunday close (UTC) against the week before; a higher close is an up week, a lower one a down week, and runs in the same direction add up. The length of a losing streak is a rough gauge of how long sellers keep at it. '
+             'How to read it: the lower panel dips further the longer the losing run; the red line marks %d weeks and red circles each streak of %d+ weeks since 2011. While the week is still open, the last point is the latest price and the count has not moved yet. '
+             'Caveats: the Sunday close is a calendar cut; another time zone or exchange moves the break level by a few hundred dollars. Only %d streaks of %d+ weeks, so a reading only.' % (wk['min'], wk['min'], len(E_), wk['min']))
+    wm = p.get('wma')
+    if wm and len(wm.get('rows') or []) > 200:   # 週線 50／200 均線距離。顏色：50 週在上 up、在下 dn（t='sign'）；交叉 c5 圈
+        cx = wm['cx']; dth = [c for c in cx if c['kind'] == 'death']; gld = [c for c in cx if c['kind'] == 'gold']
+        cxz = '；'.join('%s %s（收 %s）：之後 13 週 %s、一年 %s' % (_Y(c['d']), '死叉' if c['kind'] == 'death' else '金叉', _U(c['px']), _P0(c['f13']) if c['f13'] is not None else '—', _P0(c['f52']) if c['f52'] is not None else '—') for c in cx)
+        cxe = '; '.join('%s %s (close %s): %s after 13 weeks, %s after a year' % (c['d'], 'death cross' if c['kind'] == 'death' else 'golden cross', _U(c['px']), _P0(c['f13']) if c['f13'] is not None else '—', _P0(c['f52']) if c['f52'] is not None else '—') for c in cx)
+        wkz = ('照 %s 週收 %s 不動，大約再 %d 週%s。' % (_M(wm['date']), _U(wm['px']), wm['wk'], '死叉' if wm['above'] else '金叉')) if wm['wk'] else ''
+        wke = ('If every week closed at %s (the %s close), they would cross in about %d weeks.' % (_U(wm['px']), wm['date'], wm['wk'])) if wm['wk'] else ''
+        items = [('現在', 'Now', _P(wm['gap']), _P(wm['gap']), 'neu', '50 週均線 %s、200 週均線 %s，50 週%s %s（4 週前 %s）。%s' % (_U(wm['ma50']), _U(wm['ma200']), '還在上面' if wm['above'] else '在下面', _P(wm['gap']), _P(wm['gap4']), wkz),
+                  'The 50-week average is %s and the 200-week %s; the 50-week sits %s (4 weeks ago %s). %s' % (_U(wm['ma50']), _U(wm['ma200']), _P(wm['gap']), _P(wm['gap4']), wke)),
+                 ('歷次交叉', 'Past crosses', '%d 次' % len(cx), '%d' % len(cx), 'neu',
+                  '%s 年有 200 週均線以來只交叉過 %d 次：%s。2023 年那次死叉離熊底已經三個月，是落後的訊號。' % (wm['since'][:4], len(cx), cxz) if cx else '%s 年起沒有交叉過。' % wm['since'][:4],
+                  'Since the 200-week average exists (%s) they crossed only %d times: %s. The 2023 death cross came three months after the bear low: a lagging signal.' % (wm['since'][:4], len(cx), cxe) if cx else 'No crosses since %s.' % wm['since'][:4])]
+        hz_ = '50 週均線只比 200 週高 %s，%s 2014 年以來只交叉過 %d 次，上一次死叉（2023/2）是在熊底之後，均線交叉是落後的。' % (_P(wm['gap']), wkz, len(cx))
+        he_ = 'The 50-week average is only %s above the 200-week. %s They have crossed only %d times since 2014; the last death cross (Feb 2023) came after the bear low, so crosses lag.' % (_P(wm['gap']), wke, len(cx))
+        X['wma'] = dict(k='wma', zh='週線 50／200 均線', en='Weekly 50 and 200 moving averages', hz='50 週比 200 週高幾 %', he='50-week vs 200-week average', f='pct1', rows=wm['rows'], p=1, rng=0,
+          ser=[ser(4, zh='50 週 ÷ 200 週 − 1', en='50-week ÷ 200-week − 1', t='sign', base=0, hi='up', lo='dn', w=1.6), ser(2, hide=1, zh='50 週均線', en='50-week average', f='usd0'), ser(3, hide=1, zh='200 週均線', en='200-week average', f='usd0')],
+          refs=[dict(v=0, col='k2', solid=1, zh='交叉', en='Cross')],
+          marks=[dict(d=dn(c['d']), v=0, col='c5', up=1 if c['kind'] == 'gold' else 0, zh='%s %s' % (_Y(c['d'])[:7], '死叉' if c['kind'] == 'death' else '金叉'), en='%s %s' % (c['d'][:7], 'death' if c['kind'] == 'death' else 'golden')) for c in cx],
+          src='Kraken · CoinMetrics', srce='Kraken · CoinMetrics', say=_own(items, hz_, he_),
+          dz='這是什麼：週收盤的 50 週和 200 週簡單平均（約一年和四年）。50 週掉到 200 週下面叫「死叉」，常被拿來喊週期轉空或喊底。'
+             '怎麼看：下格是 50 週比 200 週高多少 %%，綠色在上、紅色在下，碰到 0 就是交叉；黃圈是歷次交叉。「再幾週交叉」是假設之後每週都收在最新週收盤算的。'
+             '要保留的地方：200 週要四年資料，%s 年才開始有，之後只交叉過 %d 次；兩條都是很慢的平均，交叉時大多已經走完一大段，只作讀值。' % (wm['since'][:4], len(cx)),
+          de='What it is: the 50-week and 200-week simple averages of weekly closes (about one and four years). The 50-week dropping under the 200-week is called a "death cross" and gets quoted as both a cycle turn and a bottom call. '
+             'How to read it: the lower panel is how far the 50-week sits above the 200-week, green above and red below; zero is a cross. Yellow circles mark past crosses. "Weeks to a cross" assumes every week closes at the latest weekly close. '
+             'Caveats: the 200-week needs four years of data, so it starts in %s, and there have only been %d crosses since; both are slow averages, so by the time they cross most of the move is done. A reading only.' % (wm['since'][:4], len(cx)))
+    ys = p.get('yrs')
+    if ys and len(ys.get('years') or []) >= 10:   # 逐年表。清單：數字＝年漲跌（正綠負紅）、長條＝年內最深回撤
+        Y_ = ys['years']; cur = Y_[-1]; n2 = [y for y in Y_ if y['n'] == 2 and not y['open']]; neg = [y for y in Y_ if y['ret'] < 0 and not y['open']]
+        HZ = ['減半那年', '減半後第 1 年', '減半後第 2 年', '減半後第 3 年']; HE = ['Halving year', '1st year after', '2nd year after', '3rd year after']
+        yrow = lambda y: row('%d%s' % (y['y'], '（進行中）' if y['open'] else ''), '%d%s' % (y['y'], ' (so far)' if y['open'] else ''), _P0(y['ret']), ve=_P0(y['ret']), col='up' if y['ret'] >= 0 else 'dn', bar=min(abs(y['dd']), 100), bc='k2', mk=abs(med_dd),
+                             nz='%s；年內最深 %s（%s → %s）' % (HZ[y['n']] if y['n'] is not None else '第一次減半之前', _P0(y['dd']), _M(y['hi']), _M(y['lo'])), ne='%s; deepest fall %s (%s to %s)' % (HE[y['n']] if y['n'] is not None else 'Before the first halving', _P0(y['dd']), y['hi'][5:], y['lo'][5:]))
+        med_dd = sorted(y['dd'] for y in Y_ if not y['open'])[len([y for y in Y_ if not y['open']]) // 2]
+        n3 = [y for y in Y_ if y['n'] == 3 and not y['open']]
+        hz_ = '今年到 %s %s、年內最深 %s，是減半後第 %d 年。過去減半後第 2 年（%s）全部收跌，第 3 年（%s）全部收漲；只有三輪，是日曆切法。' % (_M(ys['date']), _P0(cur['ret']), _P0(cur['dd']), cur['n'], '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in n2), '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in n3))
+        he_ = 'This year to %s: %s, deepest fall %s; it is the %s year after a halving. Past 2nd years (%s) all closed down, 3rd years (%s) all up; only three cycles, and a calendar cut.' % (ys['date'][5:], _P0(cur['ret']), _P0(cur['dd']), '2nd' if cur['n'] == 2 else '%dth' % cur['n'], ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in n2), ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in n3))
+        X['yrs'] = dict(k='yrs', zh='逐年漲跌和年內回撤', en='Year by year: return and deepest fall', hz='今年到現在（減半後第 %d 年）' % cur['n'], he='This year so far (year %d after the halving)' % cur['n'], hs=dict(v=cur['ret'], f='pct1'),
+          list=dict(rows=[yrow(y) for y in reversed(Y_)]),
+          say=_own([('收跌的年', 'Down years', '%d 年' % len(neg), '%d' % len(neg), 'neu', '%s；全都是減半後第 2 年。' % '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) if all(y['n'] == 2 for y in neg) else '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) + '。',
+                     '%s; all in the 2nd year after a halving.' % ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) if all(y['n'] == 2 for y in neg) else ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) + '.'),
+                    ('年內回撤', 'Deepest fall within the year', '中位數 %s' % _P0(med_dd), 'Median %s' % _P0(med_dd), 'neu', '就算是收漲的年，年內也常跌掉三成以上：%s。' % '、'.join('%d %s' % (y['y'], _P0(y['dd'])) for y in Y_ if y['ret'] > 0 and y['dd'] <= -30 and not y['open']),
+                     'Even up years often fell 30%%+ along the way: %s.' % ', '.join('%d %s' % (y['y'], _P0(y['dd'])) for y in Y_ if y['ret'] > 0 and y['dd'] <= -30 and not y['open']))], hz_, he_),
+          dz='這是什麼：每一年 BTC 漲跌多少（上一年最後一天收盤到今年最後一天），和那一年從最高收盤往下最深跌過多少，旁邊標減半後第幾年（減半那年算第 0 年）。'
+             '怎麼看：數字是年漲跌，綠漲紅跌；灰色長條是年內最深跌了多少，越長越深，細線是所有完整年份的中位數。今年還沒過完，數字會變。'
+             '要保留的地方：一年切一刀是人為的，跨年的大跌會被切成兩段；減半只有四次、完整的只有三輪，「第 2 年收跌」可能只是巧合，只作讀值。',
+          de='What it is: how much BTC rose or fell each year (last close of the year before to the last close of the year), how far it fell from that year\'s highest close at its worst, and which year after a halving it was (the halving year counts as 0). '
+             'How to read it: the number is the yearly return, green up and red down; the grey bar is the deepest fall within the year, longer meaning deeper, and the thin mark is the median of all full years. This year is not over, so its numbers can still change. '
+             'Caveats: cutting at calendar years is arbitrary, so a fall that spans New Year is split in two; there have been four halvings and only three full cycles, so "the 2nd year closes down" may be coincidence. A reading only.')
     mo = p['monthly']
     X['mon'] = dict(k='mon', zh='月度報酬', en='Monthly returns', hz='今年到現在', he='Year to date', hs=dict(v=mo['ytd'], f='pct1'), grid=dict(rows=mo['rows'], stats=mo['stats'], ystat=mo.get('ystat'), month=mo.get('month')),
       dz='這是什麼：每個月月底和上個月月底比漲跌了多少，%d 年起每一年排成一列，用來看某些月份是不是特別容易漲或跌（季節性）。'
@@ -843,11 +923,11 @@ def build(L, N, E, dn, X):
          'How to read it: each cell is a month, green up and red down, darker for bigger moves; the outlined cell is this month, up to the latest close. The bottom two rows are each month\'s median (half the years did better, half worse) and the share of years it rose (green at 50%% or more). '
          'Caveats: each month has only a dozen or so samples, and one or two extreme years can flip the result; seasonality describes the past and cannot tell you which way this month or the next will go.' % mo['since'])
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
-    G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc']),
+    G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
-         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'mrsi', 'dd', 'capeff', 'path', 'long', 'mon'])]
+         grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'mrsi', 'dd', 'capeff', 'path', 'long', 'mon', 'yrs'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
     hvs = [dn(h) for h in cy['halvings']] + [dn(cy['next_halving_est'])]
     dial = dict(stage=k, heat=dw['heat'], weeks=dw['stage_weeks'], stages=[[s[0], s[1], s[2], s[3], s[4]] for s in SG], comp=comp, y1=(s1.get('y1') or {}), nweeks=s1.get('weeks'), th=th, hv=hvs,

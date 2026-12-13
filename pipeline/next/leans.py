@@ -410,6 +410,24 @@ def mrsi(L):   # 2026-12-11 月線 RSI（stage_viz.mrsi_viz）：比歷次熊底
     mi = lambda s_: int(s_[:4]) * 12 + int(s_[5:7])
     if dv and mi(m['month']) - mi(dv[-1]['m']) <= 3 and m['rsi'] >= 60: return V('down', '剛出現頂背離', 'A fresh bearish divergence', '月收盤創新高，月線 RSI 卻比上一個高點低：漲勢在變弱。樣本少，只作讀值。', 'A record monthly close with a lower RSI than the last high: the rally is fading. Few cases; a reading only.', '月線 RSI 創新高', 'A new high in monthly RSI')
     return V('neu', '不在兩端', 'Not at either extreme', '月線 RSI %.1f，不在歷次熊底的範圍，也沒有新的頂背離。' % m['rsi'], 'Monthly RSI is %.1f, neither in the range of past bear lows nor showing a new divergence.' % m['rsi'], '跌到 45 以下，或出現頂背離', 'A drop below 45, or a bearish divergence')
+def wkst(L):   # 2026-12-13 週 K 連漲連跌（wk_viz.py）：斷連跌之後 12 週一半以上更低，連跌本身也不指方向 → 中性
+    w = (L.get('price') or {}).get('wkst')
+    if not w: return None
+    r = w['run']
+    return V('neu', '連跌 %d 週' % -r if r < 0 else '連漲 %d 週' % r if r > 0 else '週線持平', '%d weeks down' % -r if r < 0 else '%d weeks up' % r if r > 0 else 'Flat week',
+             '過去連跌 %d 週以上的 %d 段，斷掉之後 12 週有 %d 段更低；連跌多久、斷不斷都不能拿來判斷見底。' % (w['min'], w['n12'], w['lower12']),
+             'Of %d past streaks of %d+ weeks, %d were lower 12 weeks after breaking; neither the length nor the break says a bottom is in.' % (w['n12'], w['min'], w['lower12']))
+def wma(L):   # 2026-12-13 週線 50／200 均線（wk_viz.py）：2014 年起只交叉兩次、都落後 → 中性
+    w = (L.get('price') or {}).get('wma')
+    if not w: return None
+    return V('neu', '均線交叉是落後的', 'Crosses lag', '50 週比 200 週%s %s；2014 年起只交叉過 %d 次，上一次死叉在熊底之後三個月，不能提前看。' % ('高' if w['above'] else '低', pc(abs(w['gap'])), len(w['cx'])),
+             'The 50-week sits %s the 200-week; only %d crosses since 2014, and the last death cross came three months after the bear low, so it cannot be read ahead.' % (pc(w['gap']), len(w['cx'])), '', '')
+def yrs(L):   # 2026-12-13 逐年表（wk_viz.py）：日曆切法、三輪 → 中性
+    y = (L.get('price') or {}).get('yrs')
+    if not y: return None
+    c = y['years'][-1]
+    return V('neu', '日曆切法，只作對照', 'A calendar cut, for comparison', '今年 %s，減半後第 %d 年；過去第 2 年都收跌、第 3 年都收漲，但只有三輪。' % (pc(c['ret'], 0), c['n']),
+             'This year is %s, the %s year after a halving; past 2nd years all closed down and 3rd years up, but there are only three cycles.' % (pc(c['ret'], 0), '2nd' if c['n'] == 2 else '%dth' % c['n']))
 def mvrvh(L):   # 2026-12-04 減半後 MVRV 四輪對齊（mvrv_halv.py）：只有三輪、時間表套不上就不指方向
     m = C(L).get('mvrv_halv')
     if not m: return None

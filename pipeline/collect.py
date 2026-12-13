@@ -1180,6 +1180,12 @@ try: R['monthly'] = stage_viz.monthly_viz(globals().get('PXC') or {}, LAST)
 except Exception as e: errors.append(f'monthly {e}')
 try: R['mrsi'] = stage_viz.mrsi_viz(globals().get('PXC') or {}, LAST)   # 2026-12-11 月線 RSI 卡
 except Exception as e: errors.append(f'mrsi {e}')
+try:   # 2026-12-13 回覆 session 轉來的點子：週 K 連漲連跌、週線 50／200 均線、逐年表（wk_viz.py，只用 PXC）
+    import wk_viz
+    for k_, f_ in (('wkst', wk_viz.streak), ('wma', wk_viz.wma), ('yrs', wk_viz.years)):
+        try: R[k_] = f_(globals().get('PXC') or {}, LAST)
+        except Exception as e: errors.append(f'{k_} {e}')
+except Exception as e: errors.append(f'wk_viz {e}')
 try:
     import opt_flow
     try: _dfc = opt_flow.update_trades(now, backfill_days=3, max_pages=300)   # 快取不見時只補 3 天（完整回補一年要在本機跑）
