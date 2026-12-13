@@ -273,7 +273,7 @@ Page: https://daybreak.aronlab.dev/en/charts/psx/
 
 Neutral: Price has closed below CVDD, the long-run floor, by 6.9%: in 4 bear lows since 2014 no close went below it, so this is the first time and the chart has no precedent.
 
-What it shows: What it is: CVDD (cumulative value-days destroyed) takes each day's coins moved, times how long they sat, times that day's price, sums it from 2009, then divides by Bitcoin's age in days and a constant of 6 million. The result is a line that almost only rises (+15% over the past year); in the four bear lows since 2014 the closest close was still 4.1%–20.2% above it and it has never closed below, which is why it is used as a long-run floor under bear bottoms. Reading it: the first view shows price (log scale) and CVDD, with a dashed line 25% above it and circles marking the closest day in each past bear and in this cycle, with how far above it was. The second view is price divided by CVDD: 1× is touching the floor. Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only.
+What it shows: What it is: CVDD (cumulative value-days destroyed) takes each day's coins moved, times how long they sat, times that day's price, sums it from 2009, then divides by Bitcoin's age in days and a constant of 6 million. The result is a line that almost only rises (+15% over the past year); in the four bear lows since 2014 the closest close was still 4.1%–20.2% above it and it has never closed below, which is why it is used as a long-run floor under bear bottoms. Reading it: the first view shows price (log scale) and CVDD, with a dashed line 25% above it and circles marking the closest day in each past bear and in this cycle, with how far above it was. The second view is price divided by CVDD: 1× is touching the floor. Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only. Versions: this is the original formula, within 1% of Glassnode and CoinGlass. The popular TradingView "CVDD" script is actually realised cap ÷ 22 million, with no coin-days destroyed in it, so it runs at about 91% of the realised price (supply ÷ 22 million); its "blue line" is that × 1.2. Posts quoting the two read in opposite directions.
 
 Source: Bitview · 12/12
 
@@ -886,9 +886,9 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 Bearish: Net outflow of $4,323M over the last 20 sessions (through 12/11). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 24.
 
-What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
+What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only. The "Share of volume" view divides the 30-session net flow by the dollar volume traded over the same sessions: how much of the trading stayed behind as net buying (positive) or net selling (negative). ETF trading has grown a lot, so the ratio compares fairer across years. It moves almost in step with the flow sum (correlation 0.94) and tracks the past month or so of price; since 2024 a fast rebound from below zero has happened only 4 times, followed by 3 rises and 1 fall, so it is not a signal. Volume is each fund's Yahoo share volume times the day's average price.
 
-Source: CoinMarketCap · 12/11
+Source: CoinMarketCap · 12/11 · Yahoo
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -899,6 +899,12 @@ Bearish: The close is 36.9% below Strategy's average cost
 What it shows: The public companies that hold the most bitcoin. The bar is each company's share of all public-company holdings; the line underneath is its average purchase cost (total cost divided by coins held; some companies do not disclose it). Strategy's average cost is also drawn on the cost-basis chart on the Levels page. The source gives current figures only, no history. A reading only.
 
 Page: https://daybreak.aronlab.dev/en/charts/treasury/
+
+### Strategy's mNAV
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/mnav/
 
 ### CME institutional positioning
 
@@ -1261,6 +1267,24 @@ Bearish: The market prices a hike at 76%
 What it shows: The Polymarket market on what the Fed will decide at its next meeting. The price of each outcome is the probability the market gives it; here they are grouped into three lines: a hike, no change, a cut. One chart covers one meeting: after the decision it switches to the next meeting and the lines start again. Risk assets usually move when rate expectations shift, which is why this sits under Macro. A reading only.
 
 Page: https://daybreak.aronlab.dev/en/charts/fedmkt/
+
+### Credit spreads
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/crd/
+
+### The yen and BTC
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/jpy/
+
+### BTC fear against stock fear
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/dvix/
 
 ### Rates, the dollar and correlations
 
