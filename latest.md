@@ -1088,6 +1088,12 @@ ETF 週五的流出放大到前一個交易日的六倍；交易所裡用市價�
 
 單頁：https://daybreak.aronlab.dev/charts/ssro/
 
+### 鏈上用量：筆數、手續費、轉帳量（On-chain use: transactions, fees and volume）
+
+
+
+單頁：https://daybreak.aronlab.dev/charts/txu/
+
 ### 大戶 30 日淨變化（Big holders, 30-day net change）
 
 偏空：大戶還在出貨，主要是中型大戶那一層，這週仍在賣；長期持有者也從 8/4 起連續淨減，幣一路從老手流向短期持有者，大戶 30 天轉為增加才算止住。

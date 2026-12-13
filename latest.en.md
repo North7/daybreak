@@ -1088,6 +1088,12 @@ Source: CoinMetrics · DefiLlama · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
+### On-chain use: transactions, fees and volume
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/txu/
+
 ### Big holders, 30-day net change
 
 Bearish: whales are still distributing, led by the mid-size tier and still selling this week; long-term holders have trimmed since 8/4, so coins keep flowing to short-term hands until the 30-day turns up.
