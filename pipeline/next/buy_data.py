@@ -67,6 +67,44 @@ def build(L, N, E, dn, X):
           dz='美國現貨 ETF 每個交易日淨流入或流出的金額（百萬美元）。全色的柱子是最近這段連續同方向的日子，和在這之前金額最大的一天，兩處都有文字標出金額；其餘的日子調淡。最新一天如果是暫定值，顏色也會比較淡。',
           de='Net money into or out of US spot ETFs each trading day ($M). Full-colour bars are the latest run of same-direction days and the largest day before it, both labelled with their amounts; other days are dimmed. A provisional latest day is drawn lighter too.')
 
+    def c_mnav():   # 2026-12-13 Strategy 的 mNAV（pipeline/mstr_nav.py；chart-ideas.md 第 9、17 則）。顏色：basic c5、官方 c3、1 倍線 k2；低於 1 的期間 dn 底色
+        from say_data import own
+        x = f.get('mnav')
+        if not has(x, 'rows', 500): return NA('mnav', 'Strategy 的 mNAV', 'Strategy\'s mNAV', 'Strategy 的股價和持幣資料（flows.mnav）', 'Strategy\'s share price and holdings (flows.mnav)')
+        rn = x['runs']; prv = max((r for r in rn if r is not x.get('run') and r['a'] < (x['run'] or {}).get('a', '9999')), key=lambda r: r['days'], default=None)
+        fmt = lambda v: '%.2f 倍' % v; fme = lambda v: '%.2fx' % v
+        if x['below'] and x['run']:
+            now_z = 'basic mNAV %.2f（%s）：股市只用持幣價值的 %d%% 在估它，從 %s 起連續 %d 天低於 1 倍%s。' % (x['b'], md(x['date']), round(x['b'] * 100), ymd(x['run']['a']), x['run']['days'], ('，比 %s 那段的 %d 天長' % (ymd(prv['a'])[:7], prv['days'])) if prv and x['run']['days'] > prv['days'] else '')
+            now_e = 'Basic mNAV is %.2f (%s): the market values the company at %d%% of its bitcoin, below 1x for %d days in a row since %s%s.' % (x['b'], x['date'], round(x['b'] * 100), x['run']['days'], x['run']['a'], (', longer than the %d days from %s' % (prv['days'], prv['a'][:7])) if prv and x['run']['days'] > prv['days'] else '')
+        else:
+            now_z = 'basic mNAV %.2f（%s）：股市用持幣價值的 %.2f 倍在估它。' % (x['b'], md(x['date']), x['b']); now_e = 'Basic mNAV is %.2f (%s): the market values the company at %.2f times its bitcoin.' % (x['b'], x['date'], x['b'])
+        items = [('basic', 'Basic', fmt(x['b']), fme(x['b']), 'down' if x['b'] < 1 else 'neu', now_z + ' 一個月前 %.2f。持有 %s 顆。' % (x['b30'], format(x['h'], ',')), now_e + ' A month ago it was %.2f. It holds %s BTC.' % (x['b30'], format(x['h'], ',')))]
+        if x.get('o'):
+            items.append(('官方版本', 'Official version', fmt(x['o']), fme(x['o']), 'neu',
+              'Strategy 自己公布的 mNAV 是 %.2f 倍：它用企業價值（市值加上債務和優先股、減現金）去除，所以比 basic 高。網路上說「mNAV 0.6 幾」的是 basic，說「還在 1 倍附近」的多半是官方這個。' % x['o'],
+              'Strategy\'s own published mNAV is %.2fx: it divides enterprise value (market cap plus debt and preferred stock, minus cash), so it sits above the basic figure. People quoting "mNAV in the 0.6s" mean basic; "still around 1x" usually means this one.' % x['o']))
+        items.append(('和過去比', 'Against the past', fmt(x['pk'][1]), fme(x['pk'][1]), 'neu',
+          '這一輪最高 %.2f 倍（%s），上一輪最高 %.2f 倍（%s）；最低 %.2f 倍（%s，2022 年熊市）。低於 1 倍超過 20 天的期間：%s。' % (x['pk'][1], ymd(x['pk'][0]), x['pk1'][1], ymd(x['pk1'][0]), x['lo'][1], ymd(x['lo'][0]), '、'.join('%s–%s（%d 天）' % (ymd(r['a'])[:7], ymd(r['b'])[:7], r['days']) for r in rn)),
+          'This cycle peaked at %.2fx (%s), the last at %.2fx (%s); the low was %.2fx (%s, the 2022 bear). Stretches below 1x lasting 20+ days: %s.' % (x['pk'][1], x['pk'][0], x['pk1'][1], x['pk1'][0], x['lo'][1], x['lo'][0], ', '.join('%s to %s (%d days)' % (r['a'][:7], r['b'][:7], r['days']) for r in rn))))
+        hz2 = ('Strategy 的股票只值它那包幣的 %d%%，連續 %d 天低於 1 倍，是有紀錄以來最長；低於 1 倍時增發新股買幣會稀釋股東，這輪最大買家的買盤在變小。' % (round(x['b'] * 100), x['run']['days']) if x['run'] and prv and x['run']['days'] > prv['days'] else
+               'Strategy 的股票只值它那包幣的 %d%%；低於 1 倍時增發新股買幣會稀釋股東，最大買家的買盤在變小。' % round(x['b'] * 100)) if x['below'] else 'Strategy 的股票是它那包幣的 %.2f 倍，增發新股買幣還划算。' % x['b']
+        he2 = ('Strategy\'s stock is worth only %d%% of its bitcoin, below 1x for %d days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.' % (round(x['b'] * 100), x['run']['days']) if x['run'] and prv and x['run']['days'] > prv['days'] else
+               'Strategy\'s stock is worth only %d%% of its bitcoin; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer has less firepower.' % round(x['b'] * 100)) if x['below'] else 'Strategy\'s stock trades at %.2f times its bitcoin, so selling shares to buy more still pays.' % x['b']
+        sp = [dict(a=dn(r['a']), b=dn(r['b']), col='dn', op=.14) for r in rn]
+        return dict(k='mnav', zh='Strategy 的 mNAV：股價對持幣價值', en='Strategy\'s mNAV: share price against its bitcoin', hz='basic mNAV（倍）', he='Basic mNAV (times)', f='n2', rows=x['rows'], p=1, rng=1100,
+          ser=[ser(2, zh='basic：市值 ÷ 持幣市值', en='Basic: market cap ÷ bitcoin value', col='c5', w=1.7), ser(3, zh='官方（企業價值版）', en='Official (enterprise value)', col='c3', w=1.2)],
+          refs=[dict(v=1, col='k2', solid=1, zh='1 倍', en='1x')], spans=sp,
+          marks=[dict(d=dn(x['pk'][0]), v=x['pk'][1], col='c5', up=1, zh='%s %.2f' % (ymd(x['pk'][0])[:7], x['pk'][1]), en='%s %.2f' % (x['pk'][0][:7], x['pk'][1])),
+                 dict(d=dn(x['lo'][0]), v=x['lo'][1], col='dn', up=0, zh='%s %.2f' % (ymd(x['lo'][0])[:7], x['lo'][1]), en='%s %.2f' % (x['lo'][0][:7], x['lo'][1]))],
+          leg=[['dn', '塗色：basic 低於 1 倍超過 20 天的期間', 'Shaded: basic below 1x for 20+ days', 'box']],
+          src='Strategy · ' + md(x['date']), srce='Strategy · ' + x['date'], say=own(items, hz2, he2),
+          dz='這是什麼：Strategy（MSTR）是這一輪買最多 BTC 的上市公司。mNAV 是它的股票總市值除以它持有的 BTC 市值：高於 1 倍，它可以發新股換錢買幣、每股分到的幣反而變多；低於 1 倍，發新股買幣會稀釋股東，這條路就變窄。'
+             '怎麼看：黃線是 basic（只用股票市值），青線是 Strategy 自己公布的版本（用企業價值，含債務和優先股，2024 年底起才有）。紅色塗色是 basic 連續低於 1 倍超過 20 天的期間。上格是 BTC 價格。'
+             '要保留的地方：資料來自 Strategy 網站自己用的介面，美股交易日才有；2022 年 2 月以前的股數用 SEC 季報封面。Strategy 也會發債和優先股買幣，所以 mNAV 低不代表它一定停止買。',
+          de='What it is: Strategy (MSTR) is the listed company that bought the most bitcoin this cycle. mNAV is its stock market value divided by the market value of the bitcoin it holds: above 1x it can sell new shares to buy bitcoin and each share ends up with more coins; below 1x, doing so dilutes holders and that route narrows. '
+             'How to read it: the yellow line is basic (stock market value only); the teal line is Strategy\'s own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. '
+             'Caveats: the data comes from the interface Strategy\'s own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.')
+
     def c_cot():   # 顏色：drawCot（槓桿基金 s1→c3、資產管理機構 s3→c4）
         x = f.get('cot')
         if not has(x): return NA('cot', 'CME 機構持倉', 'CME institutional positioning', 'CFTC 每週持倉報告（flows.cot）', 'the weekly CFTC positioning report (flows.cot)')
@@ -1116,6 +1154,115 @@ def build(L, N, E, dn, X):
           dz='BTC 和那斯達克、美元指數的 30 日相關係數，加上 10 年期美債的實質利率和名目殖利率。相關係數高於 0.5 代表同漲同跌；實質利率越高，持有不生息資產的機會成本越高。現有網站沒有這幾項的走勢圖，這裡只放讀數。',
           de='The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.', **hs)
 
+    # ── 2026-12-13 回覆 session 轉來的點子（chart-ideas.md 第 23、22、6 則），使用者：「開始做」（pipeline/macro_more.py）──
+    def c_jpy():   # 日圓和 BTC。顏色：美元兌日圓 c3；日銀升息 c5；日圓急升 dn（2024/8 那種套息平倉的擔心）
+        from say_data import own
+        x = f.get('jpy')
+        if not has(x, 'rows', 500): return NA('jpy', '日圓和 BTC', 'The yen and BTC', '美元兌日圓匯率（flows.jpy）', 'the USD/JPY rate (flows.jpy)')
+        rows = thin(x['rows'], 3, 2); rv = {r[0]: r[2] for r in x['rows']}
+        near = lambda d: next((r for r in x['rows'] if r[0] >= dn(d)), x['rows'][-1])
+        hk = x['hikes']; s7, s30 = x['s7'], x['s30']; pz = lambda v: mi('%+.1f%%' % v)
+        dn7 = [h for h in hk if h['b7'] is not None and h['b7'] < 0]; big = min((h for h in hk if h['b7'] is not None), key=lambda h: h['b7'])
+        hz_ = '；'.join('%s %s：BTC 一週 %s、日圓 5 天 %s' % (ymd(h['d']), ('升到 ' + h['zh']) if '%' in h['zh'] else h['zh'], pz(h['b7']), pz(h['yen5'])) for h in hk if h['b7'] is not None and h['yen5'] is not None)
+        he_ = '; '.join('%s %s: BTC %s over a week, yen %s over 5 days' % (h['d'], ('to ' + h['en']) if '%' in h['en'] else h['en'].lower(), pz(h['b7']), pz(h['yen5'])) for h in hk if h['b7'] is not None and h['yen5'] is not None)
+        spike = x['y5'] >= x['th']
+        now_z = '美元兌日圓 %.2f（%s），日圓 5 個交易日 %s%s。一年裡日圓最弱在 %s（%.2f）、最強在 %s（%.2f）。近 30 天 BTC 和日圓每日漲跌的相關是 %s。' % (
+            x['v'], md(x['date']), pz(x['y5']), '，算急升' if spike else '', ymd(x['hi'][0]), x['hi'][1], ymd(x['lo'][0]), x['lo'][1], ('%+.2f' % x['corr30']).replace('-', '−') if x['corr30'] is not None else '—')
+        now_e = 'USD/JPY is %.2f (%s); the yen is %s over five sessions%s. Over the year the yen was weakest on %s (%.2f) and strongest on %s (%.2f). The 30-day correlation of daily BTC and yen moves is %s.' % (
+            x['v'], x['date'], pz(x['y5']), ', a spike' if spike else '', x['hi'][0], x['hi'][1], x['lo'][0], x['lo'][1], ('%+.2f' % x['corr30']) if x['corr30'] is not None else '—')
+        items = [('現在', 'Now', '%.2f' % x['v'], '%.2f' % x['v'], 'neu', now_z, now_e),
+                 ('日銀升息之後', 'After BoJ hikes', '%d 次' % len(hk), '%d' % len(hk), 'neu',
+                  '%s。%d 次裡 %d 次一週後 BTC 比較低，只有 %s 那次日圓同時急升、BTC 一週 %s（套息交易平倉）。' % (hz_, len(hk), len(dn7), ymd(big['d'])[:7], pz(big['b7'])),
+                  '%s. BTC was lower a week later after %d of %d; only %s came with a yen spike and a %s BTC week (the carry-trade unwind).' % (he_, len(dn7), len(hk), big['d'][:7], pz(big['b7'])))]
+        if s30:
+            items.append(('日圓急升之後', 'After yen spikes', '%d 次' % s30['n'], '%d' % s30['n'], 'neu',
+              '2014 年起日圓 5 個交易日升 %.0f%% 以上 %d 次（相隔 30 天只記第一天）：之後 7 天 BTC 上漲 %d%%（任何一天 %d%%），30 天上漲 %d%%、中位數 %s、最差 %s（任何一天 %d%%、%s）。和任何一天差不多，最差那幾次是 2020/3 這種全面恐慌。' % (
+                  x['th'], s30['n'], s7['up'], s7['base']['up'], s30['up'], pz(s30['med']), pz(s30['worst']), s30['base']['up'], pz(s30['base']['med'])),
+              'Since 2014 the yen rose %.0f%%+ in five sessions %d times (one per 30 days): BTC was up %d%% of the time a week later (any day %d%%) and %d%% after 30 days, median %s, worst %s (any day %d%%, %s). About the same as any day; the worst cases were broad panics like March 2020.' % (
+                  x['th'], s30['n'], s7['up'], s7['base']['up'], s30['up'], pz(s30['med']), pz(s30['worst']), s30['base']['up'], pz(s30['base']['med']))))
+        hz2 = '日圓 5 天 %s%s。過去 %d 次日銀升息，只有 %s 那次日圓急升、BTC 一週 %s；日圓急升之後 30 天，BTC 和任何一天差不多。' % (pz(x['y5']), '，正在急升' if spike else '，沒有急升', len(hk), ymd(big['d'])[:7], pz(big['b7']))
+        he2 = 'The yen is %s over five sessions%s. Of %d BoJ hikes, only %s came with a yen spike and a %s BTC week; 30 days after yen spikes, BTC did about as well as on any day.' % (pz(x['y5']), ', spiking' if spike else ', no spike', len(hk), big['d'][:7], pz(big['b7']))
+        return dict(k='jpy', zh='日圓和 BTC', en='The yen and BTC', hz='美元兌日圓（往下＝日圓變強）', he='USD/JPY (down = a stronger yen)', f='n2', rows=rows, p=1, rng=730,
+          ser=[ser(2, zh='美元兌日圓', en='USD/JPY', col='c3', w=1.6), ser(3, hide=1, zh='日圓 5 天漲跌', en='Yen, 5-day change', f='pct1')],
+          marks=[dict(d=near(h['d'])[0], v=near(h['d'])[2], col='c5', up=1, zh='日銀 %s' % h['zh'], en='BoJ %s' % h['en']) for h in hk]
+                + [dict(d=near(d)[0], v=near(d)[2], col='dn', up=0) for d in x['ev'] if d >= '2024-01-01'],
+          leg=[['c5', '日銀升息（決議日）', 'BoJ rate hikes (decision day)', 'ring'], ['dn', '日圓 5 天升 %.0f%% 以上' % x['th'], 'Yen up %.0f%%+ in five sessions' % x['th'], 'ring']],
+          src='歐洲央行參考匯率 · ' + md(x['date']), srce='ECB reference rates · ' + x['date'], say=own(items, hz2, he2),
+          dz='這是什麼：一美元換幾日圓（歐洲央行每個工作日的參考匯率），上格是 BTC 價格。數字往下代表日圓變強。日本利率很低，很多人借日圓去買別的資產（套息交易）；日圓急升或日本升息時，這些部位可能被迫平倉，連帶賣掉 BTC 這類風險資產，2024 年 8 月就是這樣。'
+             '怎麼看：黃圈是日本央行升息的決議日，紅圈是日圓 5 個交易日升 %.0f%% 以上的日子。要看的是日圓有沒有在短時間急升，不是匯率本身的高低。'
+             '要保留的地方：升息只有六次，只有 2024 年 7 月那次帶出大跌；日圓急升之後 BTC 的表現和任何一天差不多，只作讀值。' % x['th'],
+          de='What it is: how many yen one dollar buys (the ECB\'s reference rate each working day), with BTC in the top pane. A falling line means a stronger yen. Japanese rates are low, so many investors borrow yen to buy other assets (the carry trade); a sharp yen rally or a BoJ hike can force those positions shut, dragging risk assets like BTC with them, as in August 2024. '
+             'How to read it: yellow circles are BoJ hike decisions; red circles are days the yen rose %.0f%% or more in five sessions. What matters is a sudden yen rally, not the level itself. '
+             'Caveats: only six hikes, and only July 2024 led to a crash; after yen spikes BTC did about as well as on any day. A reading only.' % x['th'])
+
+    def c_dvix():   # DVOL ÷ VIX。顏色：比值 c5；中位數 k2；最高五分之一 dn
+        from say_data import own
+        x = f.get('dvix')
+        if not has(x, 'rows', 500): return NA('dvix', 'BTC 和美股的恐慌比', 'BTC fear against stock fear', 'DVOL 和 VIX（flows.dvix）', 'DVOL and the VIX (flows.dvix)')
+        g = x['grp']; top = g[-1]; pz = lambda v: mi('%+.1f%%' % v)
+        rk = lambda q: next(k for k, t in enumerate(g) if t['hi'] is None or q < t['hi'])
+        k_ = rk(x['v'])
+        GZ = ['最低', '第二', '中間', '第四', '最高']; GE = ['lowest', 'second', 'middle', 'fourth', 'highest']
+        gtxt = '；'.join('%s（%s 倍%s）上漲 %d%%、中位數 %s' % (GZ[i], '%.2f' % t['lo'], ('–%.2f' % t['hi']) if t['hi'] else ' 以上', t['up'], pz(t['med'])) for i, t in enumerate(g))
+        gtxe = '; '.join('%s (%.2f%s) up %d%%, median %s' % (GE[i], t['lo'], ('–%.2f' % t['hi']) if t['hi'] else '+', t['up'], pz(t['med'])) for i, t in enumerate(g))
+        now_z = 'DVOL %.1f ÷ VIX %.2f ＝ %.2f 倍（%s）：BTC 選擇權預期的波動是美股的 %.1f 倍。%s 年起排第 %d 百分位，近一年第 %d 百分位，落在%s那一等分。' % (x['dvol'], x['vix'], x['v'], md(x['date']), x['v'], x['since'][:4], x['pct'], x['pct1y'], GZ[k_])
+        now_e = 'DVOL %.1f ÷ VIX %.2f = %.2fx (%s): options price BTC to move %.1f times as much as US stocks. That is the %dth percentile since %s and the %dth over the past year, in the %s fifth.' % (x['dvol'], x['vix'], x['v'], x['date'], x['v'], x['pct'], x['since'][:4], x['pct1y'], GE[k_])
+        items = [('現在', 'Now', '%.2f 倍' % x['v'], '%.2fx' % x['v'], 'neu', now_z, now_e),
+                 ('分五等分看之後 30 天', 'Next 30 days by fifth', '%d%%' % top['up'], '%d%%' % top['up'], 'neu',
+                  '把 %s 年起每一天依比值排序切成五等分，之後 30 天 BTC：%s。只有最高那一等分明顯差，最差 %s；那一段多半在 2021 年和 2024 年初，BTC 自己過熱的時候。' % (x['since'][:4], gtxt, pz(top['worst'])),
+                  'Every day since %s sorted by the ratio and cut into fifths, BTC over the next 30 days: %s. Only the top fifth stands out as worse, worst %s; it falls mostly in 2021 and early 2024, when BTC itself ran hot.' % (x['since'][:4], gtxe, pz(top['worst']))),
+                 ('最高和最低', 'Extremes', '%.2f–%.2f' % (x['min'][1], x['max'][1]), '%.2f–%.2f' % (x['min'][1], x['max'][1]), 'neu',
+                  '最高 %.2f 倍在 %s（BTC 剛從高點崩跌、美股平靜）；最低 %.2f 倍在 %s（美股因關稅恐慌，VIX 衝高）。' % (x['max'][1], ymd(x['max'][0]), x['min'][1], ymd(x['min'][0])),
+                  'The high of %.2fx was on %s (BTC crashing off its top while stocks were calm); the low of %.2fx on %s (a tariff panic in stocks sent the VIX up).' % (x['max'][1], x['max'][0], x['min'][1], x['min'][0]))]
+        hz2 = 'BTC 的預期波動是美股的 %.2f 倍，在歷史中間（第 %d 百分位）：現在的不安有一大半是跟著美股，不是幣圈自己的。' % (x['v'], x['pct']) if k_ < 4 else 'BTC 的預期波動是美股的 %.2f 倍，在歷史最高的五分之一：幣圈自己的不安遠大於美股；過去在這一區，之後 30 天上漲只有 %d%%。' % (x['v'], top['up'])
+        he2 = 'BTC\'s expected volatility is %.2f times the stock market\'s, mid-range (%dth percentile): much of today\'s unease is shared with stocks, not crypto\'s own.' % (x['v'], x['pct']) if k_ < 4 else 'BTC\'s expected volatility is %.2f times the stock market\'s, in the top fifth: crypto\'s own unease far exceeds stocks\'; from this zone BTC was higher 30 days later only %d%% of the time.' % (x['v'], top['up'])
+        return dict(k='dvix', zh='BTC 和美股的恐慌比', en='BTC fear against stock fear', hz='DVOL ÷ VIX（倍）', he='DVOL ÷ VIX (times)', f='n2', rows=x['rows'], p=1, rng=0,
+          ser=[ser(2, zh='DVOL ÷ VIX', en='DVOL ÷ VIX', col='c5', w=1.5), ser(3, hide=1, zh='DVOL', en='DVOL', f='n1'), ser(4, hide=1, zh='VIX', en='VIX', f='n1')],
+          refs=[dict(v=x['med'], col='k2', zh='中位數 %.2f' % x['med'], en='Median %.2f' % x['med']), dict(v=x['q80'], col='dn', zh='最高五分之一 %.2f' % x['q80'], en='Top fifth %.2f' % x['q80'])],
+          zones=[dict(lo=x['q80'], hi=None, col='dn', zh='最高五分之一：之後 30 天上漲 %d%%' % top['up'], en='Top fifth: up %d%% of the time 30 days later' % top['up'], nz='最高五分之一那條線', ne='the top-fifth line')],
+          src='Deribit · FRED VIXCLS · ' + md(x['date']), srce='Deribit · FRED VIXCLS · ' + x['date'], say=own(items, hz2, he2),
+          dz='這是什麼：DVOL 是用 BTC 選擇權價格算出的未來 30 天預期波動（年化），VIX 是美股標普 500 的同一種數字，常被叫做恐慌指數。兩個相除，看 BTC 的不安是美股的幾倍。'
+             '怎麼看：比值往上，代表幣圈自己比美股慌；往下（例如美股大跌、VIX 衝高時）代表大家一起慌，BTC 的不安主要是跟著美股。虛線是 %s 年起的中位數，紅色區是最高的五分之一。'
+             '要保留的地方：DVOL 從 2021 年 3 月才有，只有一輪多；VIX 只有美股交易日。最高五分之一之後表現較差，但多半集中在兩段時間，只作參考。' % x['since'][:4],
+          de='What it is: DVOL is the 30-day expected volatility (annualised) implied by BTC options; the VIX is the same measure for the S&P 500, often called the fear gauge. Dividing one by the other shows how many times more uneasy BTC is than stocks. '
+             'How to read it: a rising ratio means crypto is more nervous than stocks on its own account; a falling one (say, when stocks crash and the VIX jumps) means everyone is nervous together and BTC\'s unease mostly follows stocks. The dashed line is the median since %s; the red zone is the top fifth. '
+             'Caveats: DVOL only starts in March 2021, little more than one cycle; the VIX only has US trading days. The top fifth did worse afterwards, but mostly in two stretches; for reference only.' % x['since'][:4])
+
+    def c_crd():   # 信用利差。顏色：BAA 利差 c3、高收益債利差 c5；快速走闊 dn 圈
+        from say_data import own
+        x = f.get('crd')
+        if not has(x, 'rows', 500): return NA('crd', '信用利差', 'Credit spreads', '公司債利差（flows.crd）', 'corporate credit spreads (flows.crd)')
+        s30, s90, h = x['s30'], x['s90'], x['hy']; pz = lambda v: mi('%+.1f%%' % v); pp = lambda v: mi('%+.2f' % v)
+        rows = thin(x['rows'], 2, 2); bv = {r[0]: r[2] for r in x['rows']}
+        now_z = 'BAA 公司債利差 %.2f 個百分點（%s），20 個交易日 %s；在近十年第 %d 百分位（%.2f–%.2f），很窄，代表傳統市場借錢給公司還不覺得危險。' % (x['v'], md(x['date']), pp(x['c4']), x['pct10'], x['lo10'], x['hi10'])
+        now_e = 'The BAA corporate spread is %.2f points (%s), %s over 20 sessions; the %dth percentile of the past decade (%.2f–%.2f), tight, meaning lenders are not yet worried about companies.' % (x['v'], x['date'], pp(x['c4']), x['pct10'], x['lo10'], x['hi10'])
+        items = [('BAA 利差', 'BAA spread', '%.2f' % x['v'], '%.2f' % x['v'], 'neu', now_z, now_e)]
+        if h:
+            items.append(('高收益債利差', 'High-yield spread', '%.2f' % h['v'], '%.2f' % h['v'], 'neu',
+              '%.2f 個百分點，20 個交易日 %s。%s 起最低 %.2f（%s）、最高 %.2f（%s，關稅恐慌）。高收益債比 BAA 敏感，FRED 只給近三年，不拿來回測。' % (h['v'], pp(h['c4']), ymd(h['since'])[:7], h['lo'][1], ymd(h['lo'][0]), h['hi'][1], ymd(h['hi'][0])),
+              '%.2f points, %s over 20 sessions. Since %s the low was %.2f (%s) and the high %.2f (%s, the tariff panic). High yield reacts faster than BAA, but FRED only serves three years, so it is not backtested.' % (h['v'], pp(h['c4']), h['since'][:7], h['lo'][1], h['lo'][0], h['hi'][1], h['hi'][0])))
+        if s30:
+            items.append(('快速走闊之後', 'After fast widening', '%d 次' % s30['n'], '%d' % s30['n'], 'neu',
+              '2014 年起 BAA 利差 20 個交易日擴大 %.1f 個百分點以上 %d 次（相隔 30 天只記第一天）：之後 30 天 BTC 上漲 %d%%、中位數 %s、最差 %s；90 天上漲 %d%%、中位數 %s（任何一天 30 天 %d%%、%s）。和一般說法相反，走闊多半發生在恐慌已經在價格裡的時候；但 2020/3、2022/5 兩次之後又跌了 25%%，樣本少。' % (
+                  x['th'], s30['n'], s30['up'], pz(s30['med']), pz(s30['worst']), s90['up'], pz(s90['med']), s30['base']['up'], pz(s30['base']['med'])),
+              'Since 2014 the BAA spread widened %.1f points or more in 20 sessions %d times (one per 30 days): BTC was up %d%% of the time 30 days later, median %s, worst %s; after 90 days up %d%%, median %s (any day over 30 days: %d%%, %s). Contrary to the usual story, widening mostly came once fear was already priced in; but after March 2020 and May 2022 BTC fell another 25%%, and the sample is small.' % (
+                  x['th'], s30['n'], s30['up'], pz(s30['med']), pz(s30['worst']), s90['up'], pz(s90['med']), s30['base']['up'], pz(s30['base']['med']))))
+        hyz = '高收益債利差 20 天 %s，在走闊' % pp(h['c4']) if h and h['c4'] >= .3 else ''
+        hye = 'the high-yield spread is %s over 20 sessions, widening' % pp(h['c4']) if h and h['c4'] >= .3 else ''
+        if x['on']: hz2 = 'BAA 利差 20 天內擴大 %.1f 個百分點以上；過去這樣之後 30 天，BTC 上漲 %d%%（任何一天 %d%%），但最差 %s。' % (x['th'], s30['up'], s30['base']['up'], pz(s30['worst'])); he2 = 'The BAA spread has widened %.1f+ points within 20 sessions; after past cases BTC was up %d%% of the time 30 days later (any day %d%%), worst %s.' % (x['th'], s30['up'], s30['base']['up'], pz(s30['worst']))
+        else: hz2 = 'BAA 利差 %.2f、還很窄%s；傳統市場的信用壓力還沒到要被迫賣資產的程度。' % (x['v'], ('，但' + hyz) if hyz else ''); he2 = 'The BAA spread is %.2f and still tight%s; credit stress in traditional markets is not yet forcing asset sales.' % (x['v'], (', though ' + hye) if hye else '')
+        return dict(k='crd', zh='信用利差', en='Credit spreads', hz='利差（百分點）', he='Spread (percentage points)', f='n2', rows=rows, p=1, rng=1100,
+          ser=[ser(2, zh='BAA 公司債 − 10 年期公債', en='BAA corporates − 10-year Treasury', col='c3', w=1.6), ser(3, zh='高收益債利差', en='High-yield spread', col='c5', w=1.3)],
+          marks=[dict(d=dn(e['d']), v=e['v'], col='dn', up=1, zh=ymd(e['d'])[:7], en=e['d'][:7]) for e in x['ev'][-8:]],
+          leg=[['dn', 'BAA 利差 20 天擴大 %.1f 以上' % x['th'], 'BAA spread up %.1f+ in 20 sessions' % x['th'], 'ring']],
+          src='FRED BAA10Y · BAMLH0A0HYM2 · ' + md(x['date']), srce='FRED BAA10Y · BAMLH0A0HYM2 · ' + x['date'], say=own(items, hz2, he2),
+          dz='這是什麼：公司借錢要比美國政府多付多少利息。青線是穆迪 BAA 評級公司債減 10 年期公債（1986 年起），黃線是高收益債（垃圾債）利差，FRED 只給近三年。利差走闊＝借錢給公司的人開始擔心違約，傳統市場的風險胃口在退。'
+             '怎麼看：看方向和速度，不是高低本身。紅圈是 BAA 利差 20 個交易日擴大 %.1f 個百分點以上的日子；上格是 BTC 價格，對照當時 BTC 怎麼走。'
+             '要保留的地方：2014 年起只有 %d 次快速走闊，其中 2022 年就佔四次；回測結果和「利差走闊對 BTC 不好」的說法相反，但最差的幾次很深，只作讀值。' % (x['th'], (s30 or {}).get('n', 0)),
+          de='What it is: how much more companies pay to borrow than the US government. The teal line is Moody\'s BAA corporate yield minus the 10-year Treasury (from 1986); the yellow line is the high-yield (junk) spread, which FRED only serves for three years. A widening spread means lenders are starting to fear defaults and risk appetite is fading. '
+             'How to read it: watch direction and speed, not the level. Red circles mark days the BAA spread widened %.1f points or more in 20 sessions; the top pane shows BTC for comparison. '
+             'Caveats: only %d fast widenings since 2014, four of them in 2022; the backtest runs against the usual "wider spreads hurt BTC" story, but the worst cases were deep. A reading only.' % (x['th'], (s30 or {}).get('n', 0)))
+
     def reuse(k, zh, en):   # 已經在鏈上那一頁做好的圖，直接拿來用
         return X[k] if k in X else NA(k, zh, en, '「%s」這張圖（鏈上那一頁還沒做出來）' % zh, 'the "%s" chart (not built by the on-chain page)' % en)
 
@@ -1124,12 +1271,12 @@ def build(L, N, E, dn, X):
         return dict(zh=zh, en=en, sz=sz, se=se, charts=charts)
 
     return [
-        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_cot(), c_etfb()]),
+        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_mnav(), c_cot(), c_etfb()]),
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
         grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
-        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_macro()]),
+        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_macro()]),
     ]

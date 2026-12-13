@@ -492,10 +492,12 @@ def build(L, N, E, dn, X):
           src='Bitview · %d/%d' % (int(bvd[5:7]), int(bvd[8:10])), srce='Bitview · ' + bvd[5:].replace('-', '/'),
           dz='這是什麼：CVDD（累計價值幣天銷毀）把每天被移動的幣，乘上「放了幾天」和當天價格，從 2009 年累加起來，再除以比特幣存在的天數和一個常數（600 萬）。算出來是一條幾乎只往上走的線（過去一年 %s），2014 年以來四次熊底，收盤最接近時都還高出它 %s，沒有跌破過，所以被當成熊底的長期地板。'
              '怎麼看：第一個檢視是價格（對數刻度）和 CVDD，虛線是高出 25%% 的位置，圓圈標出歷次熊底和這一輪離它最近的一天、高出多少。第二個檢視是價格除以 CVDD，1 倍就是碰到地板。'
-             '要保留的地方：600 萬這個常數是原作者事後調出來、讓過去的低點剛好碰到線，所以「沒跌破過」有一部分是調出來的；而且只有四輪。用收盤價，算最低價會更近一點。只作讀值。' % (SGc(cq['grow']), rg),
+             '要保留的地方：600 萬這個常數是原作者事後調出來、讓過去的低點剛好碰到線，所以「沒跌破過」有一部分是調出來的；而且只有四輪。用收盤價，算最低價會更近一點。只作讀值。'
+             '各家版本：這裡是原作者的公式，和 Glassnode、CoinGlass 的數字差不到 1%%。TradingView 上常見的「CVDD」腳本其實是已實現市值 ÷ 2,200 萬，沒有用到幣天銷毀，數值大約是已實現價格的 91%%（流通量 ÷ 2,200 萬），它的「藍線」是那條 × 1.2；網路上兩種數字讀法會相反。' % (SGc(cq['grow']), rg),
           de='What it is: CVDD (cumulative value-days destroyed) takes each day\'s coins moved, times how long they sat, times that day\'s price, sums it from 2009, then divides by Bitcoin\'s age in days and a constant of 6 million. The result is a line that almost only rises (%s over the past year); in the four bear lows since 2014 the closest close was still %s above it and it has never closed below, which is why it is used as a long-run floor under bear bottoms. '
              'Reading it: the first view shows price (log scale) and CVDD, with a dashed line 25%% above it and circles marking the closest day in each past bear and in this cycle, with how far above it was. The second view is price divided by CVDD: 1× is touching the floor. '
-             'Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only.' % (SGc(cq['grow']), rg))
+             'Caveats: the 6 million constant was tuned after the fact so past lows touch the line, so "never broken" is partly by design, and there are only four cycles. Closing prices; intraday lows come a little closer. A reading only. '
+             'Versions: this is the original formula, within 1%% of Glassnode and CoinGlass. The popular TradingView "CVDD" script is actually realised cap ÷ 22 million, with no coin-days destroyed in it, so it runs at about 91%% of the realised price (supply ÷ 22 million); its "blue line" is that × 1.2. Posts quoting the two read in opposite directions.' % (SGc(cq['grow']), rg))
         cfew = sum(1 for w in cl if w['prem'] < cq['prem']); pend = [e['d'] for e in cq['eps'] if e['y1'] is None]; all_ = nup == len(done)
         if cq['prem'] < 0:
             csz = '價格跌破 CVDD 這條長期地板，收盤低了 %s：2014 年以來 %d 次熊底收盤都沒跌破過，這是第一次，圖上沒有前例可以對照。' % (P1(-cq['prem']), len(cl))
