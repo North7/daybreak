@@ -200,6 +200,10 @@
   {
    "date": "2026-12-11",
    "id": "flows/exflow"
+  },
+  {
+   "date": "2026-12-12",
+   "id": "onchain/rloss"
   }
  ]
 }

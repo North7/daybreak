@@ -1,16 +1,16 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "captions": true,
  "picks": [
   {
-   "id": "flows/exflow",
-   "chart": "data/picks/flows-exflow.png",
-   "chart_en": "data/picks/flows-exflow-en.png",
+   "id": "onchain/rloss",
+   "chart": "data/picks/onchain-rloss.png",
+   "chart_en": "data/picks/onchain-rloss-en.png",
    "name": {
-    "zh": "交易所淨流量",
-    "en": "Exchange net flows"
+    "zh": "已實現虧損：峰值背離",
+    "en": "Realized loss: peak divergence"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=exflow"
+   "link": "https://daybreak.aronlab.dev/app/?k=rloss"
   }
  ]
 }
