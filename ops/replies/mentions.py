@@ -78,7 +78,8 @@ def main():
         try:
             d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?{q}')
         except Exception as e:     # 2026-12-06：第 2 頁起 404 會讓整支掛掉；翻不下去就停，後面靠 replies.json 補
-            if not ours: raise
+            # 2026-12-13：profile 端點 12/11 起整個 404，第 1 頁就讀不到；不再整支掛掉，靠 replies.json 補我們的回覆，原創底下改看通知頁
+            print(f'（我們的時間線讀不到：{e}；原創底下的留言請對照 https://x.com/notifications/mentions）', file=sys.stderr); break
             print(f'（翻頁停在第 {_ + 1} 頁：{e}）', file=sys.stderr); break
         res = [t for t in d.get('results') or [] if (t.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower()]
         ours += res
