@@ -136,6 +136,45 @@ def build(L, N, E, dn):
              'Counting from the first day of each cross, price was higher a year later in %d of %d, median %s (any day: %d%%, median %s), so the cross did no better.%s' % (sum(x > 0 for x in r1), len(r1), p0(r1m), b1['up'], p0(b1['med']),
                  ''.join(' The %s stretch stayed below for %d days and was still %s a year later.' % (e['start'][:7], e['days'], p0(e['r365'])) for e in neg)))],
             sz, se)
+        # 2026-12-14 使用者看了 Glassnode「減半前 500 天內都跌破已實現價格、之後都站回去」後說「加這個視圖」：每一段跌破的第一天、離下一次減半幾天、
+        #   之後一年內又跌多少、最低在第幾天、多久站回（段落照這張卡的定義：60 天內再跌破算同一段，最後一天跌破的隔天算站回）。views5.py 接在「美元金額」後面
+        import datetime as _dtr
+        HV_ = ['2012-11-28', '2016-07-09', '2020-05-11', '2024-04-20', '2028-04-15']   # 2028 是估計（pcost.NEXT_HALV、stage_viz 同一個日子）
+        dd_ = lambda a, b: (_dtr.date.fromisoformat(b) - _dtr.date.fromisoformat(a)).days
+        def _eprow(e):
+            h = min(x for x in HV_ if x >= e['start']); th = dd_(e['start'], h); est = h == HV_[-1]
+            if e['open']:
+                return dict(zh='%s 跌破（這一次）' % ymz(e['start']), en='%s break (this one)' % e['start'][:7], v=p0(e['dd']), ve=p0(e['dd']), col='ac',
+                            nz='離減半%s %d 天 · 第 %d 天，還沒站回 · 到目前最低在 %s' % ('約' if est else '', th, dd_(e['start'], rl['date']) + 1, mdz(e['low_date'])),
+                            ne='%s%d days before the halving · day %d, not reclaimed yet · lowest so far on %s' % ('about ' if est else '', th, dd_(e['start'], rl['date']) + 1, mde_(e['low_date'])))
+            bk = dd_(e['start'], e['end']) + 1; sh = e['days'] < 30
+            return dict(zh='%s 跌破' % ymz(e['start']), en='%s break' % e['start'][:7], v=p0(e['dd']) if e['dd'] else '0%', ve=p0(e['dd']) if e['dd'] else '0%', col='k2' if sh else 'dn',
+                        nz='離減半 %d 天 · %s · %d 天後站回（%s）· 一年後 %s' % (th, '當天就是最低' if e['low_in'] == 0 else '最低在 %d 天後（%s）' % (e['low_in'], ymz(e['low_date'])), bk, ymz(e['end']), p0(e['r365'])),
+                        ne='%d days before the halving · %s · reclaimed after %d days (%s) · %s a year later' % (th, 'the low was that day' if e['low_in'] == 0 else 'low %d days later (%s)' % (e['low_in'], e['low_date'][:7]), bk, e['end'][:7], p0(e['r365'])))
+        big = [e for e in rl['eps'] if not e['open'] and e['days'] >= 30]
+        if big:
+            bks = [dd_(e['start'], e['end']) + 1 for e in big]; ths = [dd_(e['start'], min(x for x in HV_ if x >= e['start'])) for e in big]
+            nowz = ('這一次從 %s 開始，離下一次減半約 %d 天，第 %d 天，到目前最多再跌 %s。' % (mdz(op['start']), dd_(op['start'], HV_[-1]), dd_(op['start'], rl['date']) + 1, a0(op['dd']))) if op else '現在沒有在已實現價格下面。'
+            nowe = ('This one began on %s, about %d days before the next halving; day %d, at most %s lower so far.' % (mde_(op['start']), dd_(op['start'], HV_[-1]), dd_(op['start'], rl['date']) + 1, a0(op['dd']))) if op else 'Price is not below the realized price now.'
+            c_rupl['_eps'] = dict(mz='每次跌破之後', me='After each break', **(dict(hz='這一次跌破已實現價格的第幾天', he='Days since this break below the realized price', hs=dict(v=dd_(op['start'], rl['date']) + 1, f='n0')) if op else dict(hz='跌破已實現價格之後', he='After falling below the realized price')),
+              list=dict(rows=[_eprow(e) for e in rl['eps']][::-1]),
+              say=own([
+                ('這一次', 'This time', ('第 %d 天' % (dd_(op['start'], rl['date']) + 1)) if op else '沒有', ('Day %d' % (dd_(op['start'], rl['date']) + 1)) if op else 'None', 'neu', nowz, nowe),
+                ('過去 %d 次' % len(big), 'Past %d' % len(big), '再跌 %s–%s' % (a0(max(e['dd'] for e in big)), a0(min(e['dd'] for e in big))), 'Another %s–%s' % (a0(max(e['dd'] for e in big)), a0(min(e['dd'] for e in big))), 'neu',
+                 '；'.join('%s 跌破，離減半 %d 天，再跌 %s，%d 天後站回' % (ymz(e['start']), t, a0(e['dd']), b) for e, t, b in zip(big, ths, bks)) + '。都站回去了，但要 %d–%d 天。' % (min(bks), max(bks)),
+                 '; '.join('%s break, %d days before the halving, another %s down, reclaimed after %d days' % (e['start'][:7], t, a0(e['dd']), b) for e, t, b in zip(big, ths, bks)) + '. All were reclaimed, but it took %d–%d days.' % (min(bks), max(bks))),
+                ('離減半', 'Before the halving', '%d–%d 天' % (min(ths), max(ths)), '%d–%d days' % (min(ths), max(ths)), 'neu',
+                 '過去幾次第一天跌破，離下一次減半 %d–%d 天；「減半前 500 天內都跌破過」成立，但多數是更早就跌破、500 天的框只框到後半段。2020/03 疫情那次只待 %d 天，不算一輪。' % (min(ths), max(ths), next((e['days'] for e in rl['eps'] if e['start'][:7] == '2020-03'), 6)),
+                 'Past first breaks came %d–%d days before the next halving; "below at some point in the 500 days before each halving" holds, but most breaks started earlier and the 500-day box only catches their later part. The March 2020 Covid dip lasted %d days and does not count as a cycle.' % (min(ths), max(ths), next((e['days'] for e in rl['eps'] if e['start'][:7] == '2020-03'), 6)))],
+                '跌破已實現價格之後，過去 %d 次都站回去了，但先再跌 %s–%s、要 %d–%d 天；這次是第 %d 天。' % (len(big), a0(max(e['dd'] for e in big)), a0(min(e['dd'] for e in big)), min(bks), max(bks), dd_(op['start'], rl['date']) + 1) if op else
+                '過去 %d 次跌破已實現價格，都站回去了，但先再跌 %s–%s、要 %d–%d 天。' % (len(big), a0(max(e['dd'] for e in big)), a0(min(e['dd'] for e in big)), min(bks), max(bks)),
+                'After falling below the realized price, all %d past times were reclaimed, but only after another %s–%s drop and %d–%d days%s.' % (len(big), a0(max(e['dd'] for e in big)), a0(min(e['dd'] for e in big)), min(bks), max(bks), '; this is day %d' % (dd_(op['start'], rl['date']) + 1) if op else '')),
+              dz='這是什麼：每一次價格跌破已實現價格（全體平均成本，也就是 MVRV 跌破 1、紅線跑到綠線上面）的那一段，一列一段，最新的在上面。'
+                 '怎麼看：大字是從跌破那天收盤算起，一年內最多又跌多少；小字是那天離下一次減半幾天、最低點在幾天後、幾天後站回（60 天內再跌破算同一段，最後一次跌破的隔天算站回）、一年後漲跌。'
+                 '要保留的地方：2011 年以來只有 5 段（2020/03 只待 6 天），都在週期底部附近，但跌破那天不是最低點；Glassnode 說的「減半前 500 天內都跌破過」在這份資料也成立，不過多數是更早就跌破了。下一次減半的日子是估計的。只作讀值。',
+              de='What it is: every stretch when price fell below the realized price (the average cost of all holders: MVRV below 1, red above green), one row each, newest first. '
+                 'How to read it: the large figure is the most price fell further within a year, from the close on the day of the break; the small print gives how many days before the next halving it began, when the low came, how many days until it was reclaimed (a new break within 60 days counts as the same stretch; the day after the last break counts as reclaimed), and the change a year later. '
+                 'Caveats: only 5 stretches since 2011 (March 2020 lasted 6 days), all near cycle bottoms, but the break was never the low. Glassnode\'s "below at some point in the 500 days before each halving" holds in this data too, though most breaks began earlier. The next halving date is an estimate. A reading only.')
     cs = ch['conc_stats']; co = ch['cohort']; pr = co['price']
     from conc_bt import bt as conc_bt   # 2026-11-26 使用者「加」（Murphy：集中度最好回落到 6% 以下）：7 日平均線、6% 線、高檔之後第一次降到 6% 以下的回測
     ch_ = ch['conc_hist']; cb = conc_bt(ch_); import datetime as _dt; cmd = lambda n: (lambda t: '%d/%d' % (t.month, t.day))(_dt.date(1970, 1, 1) + _dt.timedelta(int(n)))
