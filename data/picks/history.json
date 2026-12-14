@@ -204,6 +204,10 @@
   {
    "date": "2026-12-12",
    "id": "onchain/rloss"
+  },
+  {
+   "date": "2026-12-13",
+   "id": "onchain/sthsig"
   }
  ]
 }

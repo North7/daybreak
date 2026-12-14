@@ -1,16 +1,16 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/rloss",
-   "chart": "data/picks/onchain-rloss.png",
-   "chart_en": "data/picks/onchain-rloss-en.png",
+   "id": "onchain/sthsig",
+   "chart": "data/picks/onchain-sthsig.png",
+   "chart_en": "data/picks/onchain-sthsig-en.png",
    "name": {
-    "zh": "已實現虧損：峰值背離",
-    "en": "Realized loss: peak divergence"
+    "zh": "短期持有者已實現獲利／虧損尖峰",
+    "en": "Short-Term Holder Realized Profit/Loss Spikes"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=rloss"
+   "link": "https://daybreak.aronlab.dev/app/?k=sthsig"
   }
  ]
 }
