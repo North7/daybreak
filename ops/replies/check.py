@@ -354,6 +354,15 @@ TEACH = re.compile(r'最好(?:標|寫|加|補|附|註明|說|講|查)[^，。\n]
 REPLY_ONLY = re.compile(r'說明')   # 回覆才擋（長文 Murphy 式可以用，一篇最多兩處），voice.md 第四輪 2026-11-11
 
 
+# 網站卡片寫明的限制（2026-12-14 產品 session #400）：這幾種講法數字或推論是錯的
+SITE_CAVEAT = [
+    (re.compile(r'投降.{0,20}(一成|10 ?%)|(多|高)(一成|10 ?%).{0,12}投降'), '投降的定義是認賠峰值比前一個多 25% 以上，不是一成／10%'),
+    (re.compile(r'實物.{0,14}\d+(\.\d+)? ?%|\d+(\.\d+)? ?%.{0,10}實物'), '網站拆不出 ETF 實物申購的比例，不要寫「多少 % 是實物」'),
+    (re.compile(r'流動性.{0,12}(轉正|轉增|回升|擴張).{0,20}(會漲|要漲|就漲|利多|跟著漲)'), '全球央行資產和 BTC 近三年相關是 −0.76，不能說流動性轉正 BTC 會漲'),
+    (re.compile(r'(底部清單|[68八] ?[／/] ?8|八項).{0,30}亮.{0,2}盞|亮.{0,2}盞.{0,30}(底部清單|[68八] ?[／/] ?8|八項)'), '底部清單是我們自己挑的八項，不是 Glassnode 那九項，不要和「亮幾盞」混在一起講'),
+]
+
+
 def text_errors(tag, t, lang, lim=280):
     """一段要發出去的文字：字數、語言、簡體字、框架用詞、機械開頭。"""
     err = []
@@ -370,6 +379,7 @@ def text_errors(tag, t, lang, lim=280):
     if FINDING_ID.search(t): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t).group(0)}」：改成「11/16 第一則發現」／"finding 1 of Nov 16"，或直接寫結論（網站 #235，2026-11-19）')
     if lang == 'zh' and CANDLE.search(t): err.append(f'{tag} 「{CANDLE.search(t).group(0)}」：K 線漲是綠色，寫綠 K 或直接寫收漲（2026-12-14 使用者）')
     if lang == 'zh' and CHENG.search(t): err.append(f'{tag} 「{CHENG.search(t).group(0)}」改成百分數（2026-11-17 使用者：幾成都換成百分數）')
+    err += [f'{tag} {why}（「{rx.search(t).group(0)}」，site-new.md 2026-12-14）' for rx, why in SITE_CAVEAT if rx.search(t)]
     if BRAND.search(t): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
     if ROBOT.search(t): err.append(f'{tag} 太機械（「{ROBOT.search(t).group(0)}」）：先回應對方、用「我」，見 README「要有人味」')
     if AI_WORDS.search(t): err.append(f'{tag} AI 腔（「{AI_WORDS.search(t).group(0)}」）：見 voice.md「真人說話，不要 AI 腔」')
