@@ -50,6 +50,7 @@ jobs:
         continue-on-error: true
         run: python3 pipeline/picks.py render --fonts ~/fonts
       - name: Rebuild the new homepage with today's notes
+        id: nb
         # 2026-11-11 首頁換成新版：頭條、各頁導言來自 notes，日報推送後要重建 data/next.js；失敗不擋分享圖提交
         continue-on-error: true
         run: python3 pipeline/next/build.py
@@ -79,3 +80,9 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           github-token: ${{ github.token }}
           indexnow: "true"
+      - name: 建站失敗就標紅
+        # 2026-12-14：建站當掉時上面那一步標失敗但 continue-on-error 讓整個工作仍顯示成功，12/13 網站因此停在舊資料沒人發現。資料照常提交、部署，最後這一步把工作標紅
+        if: always() && steps.nb.outcome == 'failure'
+        run: |
+          echo "::error title=建站失敗::pipeline/next/build.py 當掉，網站沒有更新（仍是上一版）。看「Rebuild the new homepage with today's notes」那一步的錯誤訊息。"
+          exit 1

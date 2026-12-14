@@ -61,6 +61,7 @@ jobs:
         if: steps.chk.outputs.skip != 'true'
         run: python3 pipeline/build.py pipeline/today.json
       - name: Build the site (app/index.html + data/next.js, then the landing page index.html)
+        id: nb
         # 2026-11-11 首頁換成新版：用剛更新的資料重建（讀數由 pipeline/next/reads.py 產生；2026-11-17 起不再開舊版抽讀值）。失敗不擋資料提交
         if: steps.chk.outputs.skip != 'true'
         continue-on-error: true
@@ -112,3 +113,9 @@ jobs:
             fi
           fi
           if [ -n "$why" ]; then echo "重截：$why"; gh workflow run chart-img.yml --repo "${{ github.repository }}" --ref main; else echo "小圖 $age 天前截的、沒有新圖，這次不截"; fi
+      - name: 建站失敗就標紅
+        # 2026-12-14：建站當掉時上面那一步標失敗但 continue-on-error 讓整個工作仍顯示成功，12/13 網站因此停在舊資料沒人發現。資料照常提交、部署，最後這一步把工作標紅
+        if: always() && steps.nb.outcome == 'failure'
+        run: |
+          echo "::error title=建站失敗::pipeline/next/build.py 當掉，網站沒有更新（仍是上一版）。看「Build the site」那一步的錯誤訊息。"
+          exit 1
