@@ -914,7 +914,7 @@ No new ETF numbers over the weekend; on exchanges, people selling spot at market
 
 Bearish: institutional demand hasn't returned. A few days of small inflows faded into 2 straight days of outflows; the last 20 trading days total −$4,323M, still net selling after basis trades.
 
-What it shows: Net money into or out of US spot ETFs each trading day ($M). Full-colour bars are the latest run of same-direction days and the largest day before it, both labelled with their amounts; other days are dimmed. A provisional latest day is drawn lighter too.
+What it shows: Net money into or out of US spot ETFs each trading day ($M). Full-colour bars are the latest run of same-direction days and the largest day before it, both labelled with their amounts; other days are dimmed. A provisional latest day is drawn lighter too. Caveat: inflow is not always new buying. In-kind creations swap bitcoin directly for ETF shares and still count as inflow, so they may just be existing coins changing wrappers; issuers do not report daily which creations were in kind.
 
 Source: CoinMarketCap (US spot ETFs, no MSBT) · USD millions · faded = provisional or incomplete
 
@@ -1349,6 +1349,18 @@ What it shows: What it is: DVOL is the 30-day expected volatility (annualised) i
 Source: Deribit · FRED VIXCLS · 2026-12-10
 
 Page: https://daybreak.aronlab.dev/en/charts/dvix/
+
+### Global central bank balance sheets
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/gliq/
+
+### MOVE: Treasury volatility
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/move/
 
 ### Rates, the dollar and correlations
 

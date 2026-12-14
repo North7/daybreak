@@ -914,7 +914,7 @@ BTC 收盤 $47,570 (-0.1%)
 
 偏空：機構買盤還沒回頭：前幾天的小幅流入沒撐住，又連 2 天淨流出；近 20 個交易日合計淨流出 $4,323M，扣掉基差交易也還在賣。
 
-這張圖：美國現貨 ETF 每個交易日淨流入或流出的金額（百萬美元）。全色的柱子是最近這段連續同方向的日子，和在這之前金額最大的一天，兩處都有文字標出金額；其餘的日子調淡。最新一天如果是暫定值，顏色也會比較淡。
+這張圖：美國現貨 ETF 每個交易日淨流入或流出的金額（百萬美元）。全色的柱子是最近這段連續同方向的日子，和在這之前金額最大的一天，兩處都有文字標出金額；其餘的日子調淡。最新一天如果是暫定值，顏色也會比較淡。要保留的地方：流入不一定都是新買盤。實物申購是直接拿比特幣換 ETF 份額，帳上一樣記成流入，可能只是舊幣換個地方放；發行商沒有每天公布哪些是實物申購。
 
 資料來源：CoinMarketCap（美國現貨 ETF，沒有 MSBT）· 百萬美元 · 淡色＝暫定或尚未完整
 
@@ -1349,6 +1349,18 @@ BTC 收盤 $47,570 (-0.1%)
 資料來源：Deribit · FRED VIXCLS · 12/10
 
 單頁：https://daybreak.aronlab.dev/charts/dvix/
+
+### 全球央行資產負債（Global central bank balance sheets）
+
+
+
+單頁：https://daybreak.aronlab.dev/charts/gliq/
+
+### MOVE 美債波動（MOVE: Treasury volatility）
+
+
+
+單頁：https://daybreak.aronlab.dev/charts/move/
 
 ### 利率、美元與相關性（Rates, the dollar and correlations）
 
