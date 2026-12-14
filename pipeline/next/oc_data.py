@@ -421,6 +421,38 @@ def build(L, N, E, dn):
           de='The 7-day average of daily realized loss divided by realized profit over the past year, in basis points per day. Using a year of profit as the base puts different eras on one scale: above the dashed line (the 95th percentile of history up to that day) the losses are as large as only past lows have seen; those days are the red dots on the price above, bigger the further above the line. %s. '
              'It crossed %d times since 2014: higher 60 days later %d times, median %s; higher 180 days later %d times, median %s, though the median drawdown along the way was %s, and in bear markets (2018/02, 2019/09, 2022/05, 2022/06) price still fell 18%% to 39%% afterwards. Bitview data, not entity-adjusted. A reading, not a signal.' % (
               now_e, cp_['n'], r6['up'], sg(r6['med']), r18['up'], sg(r18['med']), sg(d18['med']))))
+    cpa = rl.get('cap_paths')
+    if cpa:   # 2026-12-14 讀者兩次追問「另外 14 次的完整走勢」（回覆 session 轉）：每一次投降之後 90 天的價格路徑疊在一起，事件日＝0
+        fin = [e for e in cpa if e['r30'] is not None]; opn = [e for e in cpa if e['r30'] is None]; nup = sum(e['r30'] > 0 for e in fin)
+        wst = min(fin, key=lambda e: e['r30']); ymd_ = lambda d: d[:7].replace('-', '/'); sgp = lambda v: ('%+.1f%%' % v).replace('-', '−')
+        def qt(t, q):
+            v = sorted(r[1] for e in fin for r in e['path'] if r[0] == t)
+            if len(v) < len(fin) * .8: return None
+            k = (len(v) - 1) * q; a = int(k); return round(v[a] + (v[min(a + 1, len(v) - 1)] - v[a]) * (k - a), 1)
+        T_ = [t for t in range(0, 91, 2) if qt(t, .5) is not None]
+        RX = lambda v: round(1 + v / 100, 4); RR = lambda rows: [[r[0], RX(r[1])] for r in rows]   # 畫成倍數（對數軸），刻度標成漲跌 %（FM rpc）
+        md_ = [[t, qt(t, .5)] for t in T_]; fan = [[t, RX(qt(t, .25)), RX(qt(t, .75))] for t in T_]
+        sers = [dict(zh=e['date'], en=e['date'], col='up' if e['r30'] > 0 else 'dn', faint=1, nor=1, rows=RR(e['path'])) for e in fin] + \
+               [dict(zh='中位數', en='Median', col='ink', w=2.4, op=1, rows=RR(md_)),
+                dict(zh='最差 %s' % ymd_(wst['date']), en='Worst %s' % ymd_(wst['date']), col='dn', w=1.6, op=.9, dash='4 3', rows=RR(wst['path']))] + \
+               [dict(zh='%s（還沒走完）' % e['date'][5:].replace('-', '/'), en='%s (open)' % e['date'][5:].replace('-', '/'), col='c3', w=2.4, op=1, rows=RR(e['path'])) for e in opn]
+        md30 = next((r[1] for r in md_ if r[0] == 30), None)
+        lo_ = [e for e in fin if e['r30'] <= 0]; big = [e for e in lo_ if e['r30'] <= -10]; lo90 = sum(1 for e in lo_ if e['r90'] is not None and e['r90'] < 0)
+        lmed = sorted(e['r30'] for e in lo_)[len(lo_) // 2] if lo_ else 0
+        bz = '、'.join('%s %s' % (ymd_(e['date']), sgp(e['r30'])) for e in big); be = ', '.join('%s %s' % (ymd_(e['date']), sgp(e['r30'])) for e in big)
+        c_rloss['modes'].append(dict(mz='投降之後', me='After capitulation', hz='過去投降之後 30 天較高', he='Higher 30 days after past capitulations', hs=dict(v=round(nup / len(fin) * 100), f='p0'), src='Bitview · {d}',
+          xy=dict(xk='days', f='rpc', log=1, z0=['投降', 'Capitulation', 'capitulation'], series=sers, fans=[dict(rows=fan, col='k2', op=.16)], ref=dict(v=1, zh='投降那天的價格', en='Price on the day'),
+                  marks=[dict(x=30, y=RX(wst['r30']), col='dn', zh='%s %s' % (ymd_(wst['date']), sgp(wst['r30'])), en='%s %s' % (ymd_(wst['date']), sgp(wst['r30'])))],
+                  leg=[['up', '淡線：30 天後較高（%d 次）' % nup, 'Faint: higher at day 30 (%d)' % nup, 'line'], ['dn', '淡線：30 天後較低（%d 次）' % (len(fin) - nup), 'Faint: lower at day 30 (%d)' % (len(fin) - nup), 'line'],
+                       ['ink', '中位數', 'Median', 'line'], ['k2', '中間一半的範圍', 'Middle half', 'box'], ['c3', '最近幾次（還沒走完）', 'Recent (still open)', 'line']]),
+          dz='這是什麼：2013 年以來每一次「投降」之後 90 天的價格，全部對齊在投降那天（第 0 天，價格當作 0%%）。投降＝價格比前一個低點更低，認賠峰值又比前一個多 25%% 以上。'
+             '怎麼看：綠色淡線是 30 天後比較高的 %d 次，紅色淡線是比較低的 %d 次；粗線是中位數（30 天 %s），灰色帶是中間一半落在哪裡；虛線是最差那次（%s，30 天 %s、90 天 %s）。藍線是最近還沒走完的。縱軸是對數刻度，2013 年那幾次漲了好幾倍，不壓扁其他線。'
+             '要保留的地方：30 天後較低的 %d 次多半只小跌（中位數 %s），跌超過 10%% 的有 %d 次（%s）；這 %d 次裡 %d 次到 90 天還是更低。這張只看投降之後價格怎麼走，不判斷這次會像哪一種。' % (
+              nup, len(fin) - nup, sgp(md30) if md30 is not None else '—', ymd_(wst['date']), sgp(wst['r30']), sgp(wst['r90']) if wst['r90'] is not None else '—', len(lo_), sgp(lmed), len(big), bz, len(lo_), lo90),
+          de='What it is: price over the 90 days after every capitulation since 2013, all lined up on the day itself (day 0, price set to 0%%). A capitulation is a lower price low with a loss peak at least 25%% bigger than the previous one. '
+             'How to read it: green faint lines are the %d cases higher 30 days later, red the %d lower; the thick line is the median (%s at day 30) and the grey band the middle half; the dashed line is the worst case (%s, %s at 30 days, %s at 90). Blue lines are recent cases still playing out. The y-axis is logarithmic so the multi-fold 2013 cases do not flatten the rest. '
+             'Caveats: most of the %d lower cases dipped only slightly (median %s); %d fell more than 10%% (%s), and %d of the %d were still lower at day 90. This shows the paths; it does not say which kind this one will be.' % (
+              nup, len(fin) - nup, sgp(md30) if md30 is not None else '—', ymd_(wst['date']), sgp(wst['r30']), sgp(wst['r90']) if wst['r90'] is not None else '—', len(lo_), sgp(lmed), len(big), be, lo90, len(lo_))))
     ss = o['ssr']; pc = lambda v: None if v is None else round(v * 100, 4)
     c_ssr = dict(k='ssr', zh='賣方風險比', en='Sell-Side Risk Ratio', f='p2', rows=[[r[0], r[1], pc(r[2]), pc(r[3]), pc(r[4]), pc(r[5])] for r in ss['rows']], p=1, log=1, hero=3,
       ser=[ser(5, zh='近 4 年最低 10%', en='4y bottom 10%', col='c4', dash='4 3', w=1), ser(4, zh='長期持有者', en='Long-term holders', col='c3', w=1, op=.65), ser(3, zh='短期持有者', en='Short-term holders', col='ac', w=1, op=.65), ser(2, zh='全網', en='Network', col='c5', w=1.8)],

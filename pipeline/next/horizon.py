@@ -11,14 +11,14 @@ HR = {}
 for _h, _ks in (
     ('s', 'fh basis oih oieth lsa bfx hlw lqv vol ivt orng oi prem pcr fng wiki '
           'svd cvdsz tk pr-us pr-neg pr-perp kp pr-asia usdt-usd exflow etf '
-          'sthgap liq book bookimb gex strike k20 legs urpdchg sthsig pnlr conf fedmkt jpy dvix'),
+          'sthgap liq book bookimb gex strike k20 legs urpdchg sthsig pnlr conf fedmkt jpy dvix move'),
     ('m', 'etf20 etfb cot stab ssro ad dmd rcliq whale whalet whstrip whcorr lthnet lsrchg sthd exch capflow grad supliq dorm '
           'sopr soprf rpl rloss npl lthrl lthpk lthvs agepl ssr sec mom oldc pullback sx profit '
-          'regime regc stage wkst r2y crd mnav hashp txu macro stk netliq miners hashr agecost cohort levels urpd conc tiercost etfcost dd '
+          'regime regc stage wkst r2y crd mnav hashp txu gliq macro stk netliq miners hashr agecost cohort levels urpd conc tiercost etfcost dd '
           'stkc ndd staby rlossr volspk oldpl '
           'qexp spl svol basis3m oiq'),   # 2026-12-07 拆出來的卡（layout.py）
     ('l', 'dawn dawnc avgd avgdc hnupl rup rupl aviv rrisk pl p6 p6v p20 radar radarv pi tm tmh lthloss npl365 psx cvdd vddm mvrvh mvrvb '
-          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd capeff mrsi wma yrs'),   # capeff 2026-12-08 補（每輪資金效率：比的是整輪）
+          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd capeff mrsi wma yrs blist'),   # capeff 2026-12-08 補（每輪資金效率：比的是整輪）
 ):
     for _k in _ks.split(): HR[_k] = _h
 

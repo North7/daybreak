@@ -64,8 +64,8 @@ def build(L, N, E, dn, X):
           marks=([dict(d=rows[ex][0], v=e[ex]['musd'], col='up' if e[ex]['musd'] >= 0 else 'dn', up=1 if e[ex]['musd'] >= 0 else 0, zh=md(e[ex]['d']) + ' ' + usdm(e[ex]['musd']) + ('，這段期間最大的單日流入' if e[ex]['musd'] >= 0 else '，這段期間最大的單日流出'), en=md(e[ex]['d']) + ' ' + usdm(e[ex]['musd']) + (', largest daily inflow in the window' if e[ex]['musd'] >= 0 else ', largest daily outflow in the window'))] if ex is not None else []) +
                 ([dict(d=rows[-1][0], v=tipv, col=col, up=1 if sg else 0, zh='近 %d 天連續%s %s%s' % (days, '流入' if sg else '流出', usdm(runv), '（含暫定）' if part else ''), en='%d days of %s, %s%s' % (days, 'inflow' if sg else 'outflow', usdm(runv), ' (incl. provisional)' if part else ''))] if days > 1 else []),
           leg=[[col, '全色：最近連續同方向的一段，和之前最大的單日；其餘的日子調淡，暫定值也較淡', 'Full colour: the latest same-direction run and the largest earlier day; other days are dimmed, as is a provisional value', 'box']],
-          dz='美國現貨 ETF 每個交易日淨流入或流出的金額（百萬美元）。全色的柱子是最近這段連續同方向的日子，和在這之前金額最大的一天，兩處都有文字標出金額；其餘的日子調淡。最新一天如果是暫定值，顏色也會比較淡。',
-          de='Net money into or out of US spot ETFs each trading day ($M). Full-colour bars are the latest run of same-direction days and the largest day before it, both labelled with their amounts; other days are dimmed. A provisional latest day is drawn lighter too.')
+          dz='美國現貨 ETF 每個交易日淨流入或流出的金額（百萬美元）。全色的柱子是最近這段連續同方向的日子，和在這之前金額最大的一天，兩處都有文字標出金額；其餘的日子調淡。最新一天如果是暫定值，顏色也會比較淡。要保留的地方：流入不一定都是新買盤。實物申購是直接拿比特幣換 ETF 份額，帳上一樣記成流入，可能只是舊幣換個地方放；發行商沒有每天公布哪些是實物申購。',
+          de='Net money into or out of US spot ETFs each trading day ($M). Full-colour bars are the latest run of same-direction days and the largest day before it, both labelled with their amounts; other days are dimmed. A provisional latest day is drawn lighter too. Caveat: inflow is not always new buying. In-kind creations swap bitcoin directly for ETF shares and still count as inflow, so they may just be existing coins changing wrappers; issuers do not report daily which creations were in kind.')
 
     def c_mnav():   # 2026-12-13 Strategy 的 mNAV（pipeline/mstr_nav.py；chart-ideas.md 第 9、17 則）。顏色：basic c5、官方 c3、1 倍線 k2；低於 1 的期間 dn 底色
         from say_data import own
@@ -1297,6 +1297,64 @@ def build(L, N, E, dn, X):
              'How to read it: watch direction and speed, not the level. Red circles mark days the BAA spread widened %.1f points or more in 20 sessions; the top pane shows BTC for comparison. '
              'Caveats: only %d fast widenings since 2014, four of them in 2022; the backtest runs against the usual "wider spreads hurt BTC" story, but the worst cases were deep. A reading only.' % (x['th'], (s30 or {}).get('n', 0)))
 
+    def c_gliq():   # 2026-12-14 chart-ideas：全球央行資產負債（macro_more.gliq）。顏色：合計 ink、年增率 c3；Fed c3、ECB c4、日銀 c5、人行 ac
+        from say_data import own
+        x = f.get('gliq')
+        if not has(x, 'rows', 200): return NA('gliq', '全球央行資產負債', 'Global central bank balance sheets', '四家央行資產負債（flows.gliq）', 'four central bank balance sheets (flows.gliq)')
+        pz = lambda v: mi('%+.1f%%' % v) if v is not None else '—'; P_ = x['parts']; Y_ = x['yoy_parts']; A_ = x['asof']
+        NM = [('us', 'Fed', 'Fed', 'c3'), ('eu', '歐洲央行', 'ECB', 'c4'), ('jp', '日銀', 'BoJ', 'c5'), ('cn', '人行', 'PBoC', 'ac')]
+        pos, neg = x['pos']['r90'], x['neg']['r90']
+        items = [('合計', 'Total', '%.1f 兆美元' % x['tot'], '$%.1fT' % x['tot'], 'neu',
+                  '四家合計 %.1f 兆美元，一年 %s；最高是 %s 的 %.1f 兆。' % (x['tot'], pz(x['yoy']), ymd(x['hi'][0])[:7], x['hi'][1]),
+                  'The four together hold $%.1fT, %s over a year; the peak was $%.1fT in %s.' % (x['tot'], pz(x['yoy']), x['hi'][1], x['hi'][0][:7])),
+                 ('各家一年', 'Each over a year', ' '.join('%s %s' % (z, pz(Y_[k])) for k, z, _, _ in NM), ' '.join('%s %s' % (e, pz(Y_[k])) for k, _, e, _ in NM), 'neu',
+                  '換成美元後：%s。日銀和人行是月資料，最新分別到 %s、%s；匯率變動也算在裡面。' % ('、'.join('%s %.1f 兆（%s）' % (z, P_[k], pz(Y_[k])) for k, z, _, _ in NM), ymd(A_['jp'])[:7], ymd(A_['cn'])[:7]),
+                  'In dollars: %s. The BoJ and PBoC report monthly, latest %s and %s; currency moves are included.' % (', '.join('%s $%.1fT (%s)' % (e, P_[k], pz(Y_[k])) for k, _, e, _ in NM), A_['jp'][:7], A_['cn'][:7])),
+                 ('和 BTC 的關係', 'Link to BTC', '相關 %s' % mi('%.2f' % x['corr']), 'r %s' % mi('%.2f' % x['corr']), 'neu',
+                  '2014 年起，合計的年增率和 BTC 一年漲跌相關 %s，近三年 %s（反著走）。年增率為正的日子，BTC 之後 90 天上漲 %d%%、中位數 %s；為負的日子 %d%%、%s，沒有比較好。' % (mi('%.2f' % x['corr']), mi('%.2f' % x['corr3']), pos['up'], pz(pos['med']), neg['up'], pz(neg['med'])),
+                  'Since 2014 the total\'s yearly growth and BTC\'s yearly change correlate at %s, and at %s over the last three years (moving opposite). When growth was positive BTC rose over the next 90 days %d%% of the time, median %s; when negative %d%%, %s: no better.' % (mi('%.2f' % x['corr']), mi('%.2f' % x['corr3']), pos['up'], pz(pos['med']), neg['up'], pz(neg['med'])))]
+        hz2 = '四家央行資產負債合計 %.1f 兆美元，一年 %s；這個數字和 BTC 的關係不穩，近三年甚至反著走，只作背景。' % (x['tot'], pz(x['yoy']))
+        he2 = 'The four central banks hold $%.1fT together, %s over a year; its link to BTC is unstable and has even run the other way over the last three years, so treat it as background.' % (x['tot'], pz(x['yoy']))
+        DZ = ('這是什麼：美國聯準會、歐洲央行、日本央行、中國人民銀行四家的總資產，換成美元加起來。央行買債、放款，資產負債表變大，市場上的錢通常變多，所以常被拿來當「全球流動性」。'
+              '怎麼看：預設看合計的一年增減（年增率），上格是 BTC；另外兩個檢視看合計金額和四家各自。每週五取各家最新的一筆，用當天匯率換成美元。'
+              '要保留的地方：日銀和人行是月資料，人行要晚約三個月；美元強弱也會讓合計變動，不全是央行在放水或收水；抵押品乘數、影子貨幣沒有公開的日資料，沒有算進來。2014 年起年增率和 BTC 的關係不穩，只作讀值。')
+        DE = ('What it is: the total assets of the Federal Reserve, the ECB, the Bank of Japan and the People\'s Bank of China, converted to dollars and added up. When central banks buy bonds or lend, their balance sheets grow and there is usually more money in markets, so this is often used as "global liquidity". '
+              'How to read it: the default view is the total\'s change over a year, with BTC above; the other two views show the total in dollars and each bank. Each Friday takes every bank\'s latest figure at that day\'s exchange rate. '
+              'Caveats: the BoJ and PBoC report monthly, the PBoC about three months late; the dollar\'s moves change the total too, so not every move is central banks easing or tightening; collateral multipliers and shadow money have no public daily data and are left out. Since 2014 the link to BTC has been unstable; a reading only.')
+        return dict(k='gliq', zh='全球央行資產負債（美歐日中）', en='Global central bank balance sheets (US, EU, Japan, China)', hz='四家合計的一年增減', he='The four combined, change over a year', f='pct1', rows=x['rows'], p=1, rng=0,
+          ser=[ser(3, zh='合計年增率', en='Total, year on year', col='c3', w=1.6)], refs=[dict(v=0, col='k2', solid=1)],
+          src='FRED · BIS · ' + md(x['date']), srce='FRED · BIS · ' + x['date'], say=own(items, hz2, he2), dz=DZ, de=DE,
+          modes=[dict(mz='年增率', me='Year on year'),
+                 dict(mz='合計金額', me='Total', hz='四家合計（兆美元）', he='Four combined ($ trillion)', f='n1', ser=[ser(2, zh='合計（兆美元）', en='Total ($T)', col='ink', w=1.6)], refs=[]),
+                 dict(mz='四家各自', me='Each bank', hz='各家總資產（兆美元）', he='Each bank\'s assets ($ trillion)', f='n1', refs=[],
+                      ser=[ser(4 + i, zh=z, en=e, col=c, w=1.4) for i, (k, z, e, c) in enumerate(NM)])])
+
+    def c_move():   # 2026-12-14 chart-ideas：MOVE（美債波動，macro_more.move）。顏色：MOVE c4；120 線 dn
+        from say_data import own
+        x = f.get('move')
+        if not has(x, 'rows', 500): return NA('move', 'MOVE 美債波動', 'MOVE: Treasury volatility', 'MOVE 指數（flows.move）', 'the MOVE index (flows.move)')
+        pz = lambda v: mi('%+.1f%%' % v); s30, s90 = x['s30'], x['s90']; q = x['q5']
+        items = [('現在', 'Now', '%.1f' % x['v'], '%.1f' % x['v'], 'neu', '%s 收 %.1f，在近十年第 %d 百分位（%.0f–%.0f）；最高是 %s 的 %.0f（矽谷銀行倒閉）。' % (md(x['date']), x['v'], x['pct10'], x['lo10'], x['hi10'], ymd(x['max'][0])[:7], x['max'][1]),
+                  '%.1f on %s, the %dth percentile of the past decade (%.0f–%.0f); the high was %.0f in %s (the SVB collapse).' % (x['v'], x['date'], x['pct10'], x['lo10'], x['hi10'], x['max'][1], x['max'][0][:7]))]
+        if s30: items.append(('突破 %d 之後' % x['hi'], 'After crossing %d' % x['hi'], '%d 次' % s30['n'], '%d' % s30['n'], 'neu',
+                  '2014 年起突破 %d %d 次（相隔 30 天只記第一天）：BTC 之後 30 天上漲 %d%%、中位數 %s、最差 %s（任何一天 %d%%、%s）；90 天上漲 %d%%。' % (x['hi'], s30['n'], s30['up'], pz(s30['med']), pz(s30['worst']), s30['base']['up'], pz(s30['base']['med']), s90['up']),
+                  'Since 2014 it crossed %d %d times (one per 30 days): BTC was up %d%% of the time 30 days later, median %s, worst %s (any day %d%%, %s); after 90 days up %d%%.' % (x['hi'], s30['n'], s30['up'], pz(s30['med']), pz(s30['worst']), s30['base']['up'], pz(s30['base']['med']), s90['up'])))
+        items.append(('分五等分', 'By fifths', '%d%%–%d%%' % (min(a['up'] for a in q), max(a['up'] for a in q)), '%d%%–%d%%' % (min(a['up'] for a in q), max(a['up'] for a in q)), 'neu',
+                  '依 MOVE 高低分五等分，BTC 之後 30 天上漲的比例在 %d%% 到 %d%% 之間，最高那一等分 %d%%：高低和之後漲跌沒有固定關係。' % (min(a['up'] for a in q), max(a['up'] for a in q), q[-1]['up']),
+                  'Split into fifths by MOVE level, BTC rose over the next 30 days between %d%% and %d%% of the time, %d%% in the top fifth: the level says little about what follows.' % (min(a['up'] for a in q), max(a['up'] for a in q), q[-1]['up'])))
+        hz2 = 'MOVE %.1f，近十年第 %d 百分位：美債市場%s。過去 MOVE 高低和 BTC 之後怎麼走沒有固定關係，只作背景。' % (x['v'], x['pct10'], '很緊張' if x['v'] >= x['hi'] else '偏緊張' if x['pct10'] >= 70 else '不算緊張')
+        he2 = 'MOVE is %.1f, the %dth percentile of the past decade: Treasury markets are %s. Past MOVE levels said little about BTC afterwards; background only.' % (x['v'], x['pct10'], 'stressed' if x['v'] >= x['hi'] else 'somewhat tense' if x['pct10'] >= 70 else 'not especially tense')
+        return dict(k='move', zh='MOVE：美債波動', en='MOVE: Treasury volatility', hz='MOVE 指數', he='MOVE index', f='n1', rows=thin(x['rows'], 2, 2), p=1, rng=1100,
+          ser=[ser(2, zh='MOVE', en='MOVE', col='c4', w=1.5)], refs=[dict(v=x['hi'], col='dn', zh='%d：高壓' % x['hi'], en='%d: stress' % x['hi'])],
+          marks=[dict(d=dn(e['d']), v=e['v'], col='dn', up=1) for e in x['ev'][-8:]], leg=[['dn', '突破 %d（相隔 30 天只記第一天）' % x['hi'], 'Crossing %d (one per 30 days)' % x['hi'], 'ring']],
+          src='ICE BofA MOVE（Yahoo）· ' + md(x['date']), srce='ICE BofA MOVE (Yahoo) · ' + x['date'], say=own(items, hz2, he2),
+          dz='這是什麼：美國公債的「恐慌指數」，用一個月期公債選擇權算出來的隱含波動，就像美股的 VIX。數字越高，代表債市預期利率會大幅波動，借錢和拿債券抵押都變得不穩，宏觀帳號常拿它看全球資金緊不緊。'
+             '怎麼看：上格是 BTC，下格是 MOVE，紅線是 %d，紅圈是突破 %d 的日子。'
+             '要保留的地方：2014 年起依 MOVE 高低分組，BTC 之後 30 天的表現差不多；突破 %d 的次數集中在 2022–2023 年升息那段。只作讀值。' % (x['hi'], x['hi'], x['hi']),
+          de='What it is: the "fear gauge" for US Treasuries, the implied volatility from one-month Treasury options, like the VIX for stocks. The higher it is, the bigger the rate swings bond markets expect, which makes borrowing and posting bonds as collateral less stable; macro accounts use it to judge how tight global money is. '
+             'How to read it: BTC above, MOVE below; the red line is %d and red circles mark crossings above it. '
+             'Caveats: since 2014, grouping by MOVE level shows similar BTC returns over the next 30 days, and crossings of %d cluster in the 2022–2023 hiking cycle. A reading only.' % (x['hi'], x['hi']))
+
     def reuse(k, zh, en):   # 已經在鏈上那一頁做好的圖，直接拿來用
         return X[k] if k in X else NA(k, zh, en, '「%s」這張圖（鏈上那一頁還沒做出來）' % zh, 'the "%s" chart (not built by the on-chain page)' % en)
 
@@ -1312,5 +1370,5 @@ def build(L, N, E, dn, X):
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
-        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_macro()]),
+        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_gliq(), c_move(), c_macro()]),
     ]

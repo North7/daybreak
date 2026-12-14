@@ -548,7 +548,7 @@ def rloss(L):
     r = O(L)['rloss']; c = (r.get('chain') or [{}])[-1]; k = c.get('kind')
     if k == 'break': return V('down', '背離被打破', 'Divergence broken', '價格更低、認賠反而更多：賣壓還在加重。', 'A lower price with bigger losses: pressure is still building.', '下一個峰值認賠變少', 'Smaller losses at the next peak')
     if k == 'div': return V('up', '認賠背離', 'Loss divergence', '價格更低、認賠卻更少：賣方在衰竭。', 'A lower price with smaller losses: sellers are tiring.', '背離被打破', 'The divergence breaking')
-    if k == 'cap': return V(better(r['back']['cap']['r30'], r['base30']), '投降', 'Capitulation', '認賠比前一個峰值多 10%% 以上；過去投降之後 30 天中位數 %s。' % pc(r['back']['cap']['r30']['med']), 'Losses 10%%+ above the prior peak; past capitulations had a 30-day median of %s.' % pc(r['back']['cap']['r30']['med']))
+    if k == 'cap': return V(better(r['back']['cap']['r30'], r['base30']), '投降', 'Capitulation', '認賠比前一個峰值多 25%% 以上；過去投降之後 30 天中位數 %s。' % pc(r['back']['cap']['r30']['med']), 'Losses 25%%+ above the prior peak; past capitulations had a 30-day median of %s.' % pc(r['back']['cap']['r30']['med']))
     return V('neu', '峰值差不多', 'Similar peaks', '最近兩個認賠峰值差不多。', 'The last two loss peaks are similar.')
 def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：有自己的門檻和回測
     c = O(L)['rloss'].get('cap')
@@ -840,6 +840,28 @@ def mnav(L):   # 2026-12-13 Strategy 的 mNAV（mstr_nav.py）：沒有回測，
                             'Strategy\'s basic mNAV is %.2fx, below 1x%s: selling shares to buy bitcoin dilutes holders, so the cycle\'s biggest single buyer is left with debt and preferred stock.' % (x['b'], (' for %d days' % x['run']['days']) if x.get('run') else ''), 'basic mNAV 回到 1 倍以上', 'Basic mNAV back above 1x')
     if x['b'] >= 2: return V('up', '溢價夠高、買幣划算', 'A premium that pays for buying', 'basic mNAV %.2f 倍：發新股買幣每股分到的幣變多，Strategy 有理由繼續大買。' % x['b'], 'Basic mNAV is %.2fx: new shares buy more bitcoin per share, so Strategy has every reason to keep buying.' % x['b'], 'basic mNAV 跌回 2 倍以下', 'Basic mNAV back below 2x')
     return V('neu', '溢價不大', 'A modest premium', 'basic mNAV %.2f 倍：增發買幣還不會稀釋，但溢價不大。' % x['b'], 'Basic mNAV is %.2fx: buying with new shares does not dilute, but the premium is small.' % x['b'], '跌破 1 倍或升到 2 倍以上', 'Below 1x or above 2x')
+def blist(L):   # 2026-12-14 底部清單（btm_list.py）：同一天到很多項都在週期低點前後，但之後還跌 7%–25% → 中性，只作讀值
+    x = O(L).get('blist')
+    if not x or not x.get('items'): return None
+    ep = [e for e in x['eps'] if e['done']]; dd = ('，但過去同一天到這麼多項之後，一年內還跌過 %.0f%%–%.0f%%' % (min(-e['dd'] for e in ep), max(-e['dd'] for e in ep))) if ep else ''
+    dde = ('; but after past days with this many, price still fell %.0f%%–%.0f%% within a year' % (min(-e['dd'] for e in ep), max(-e['dd'] for e in ep))) if ep else ''
+    near = x['n'] >= min(x['at_n'].values())
+    if not near: dd, dde = '', ''
+    av = x['at_n'].values()
+    return V('neu', '到了 %d / %d 項' % (x['n'], x['of']), '%d of %d met' % (x['n'], x['of']), '八項底部讀數到了 %d 項，過去三次週期低點前後是 %s 項%s；只作讀值，不是買點。' % (x['n'], '、'.join(str(v) for v in av), dd),
+             '%d of eight bottom readings are met, against %s around the past three cycle lows%s. A reading, not a buy signal.' % (x['n'], ', '.join(str(v) for v in av), dde))
+def gliq(L):   # 2026-12-14 全球央行資產負債（macro_more.gliq）：年增率正負之後 BTC 90 天差不多、近三年相關是負的 → 中性
+    x = F(L).get('gliq')
+    if not x: return None
+    p, n = x['pos']['r90'], x['neg']['r90']
+    return V('neu', '關係不穩', 'An unstable link', '四家合計一年 %s；年增率為正和為負時，BTC 之後 90 天上漲 %d%% 和 %d%%，近三年和 BTC 反著走（相關 %s），只作背景。' % (('%+.1f%%' % x['yoy']).replace('-', '−'), p['up'], n['up'], ('%.2f' % x['corr3']).replace('-', '−')),
+             'The four combined are %s over a year; with growth positive vs negative, BTC rose over the next 90 days %d%% vs %d%% of the time, and it has run opposite to BTC for three years (r %s). Background only.' % (('%+.1f%%' % x['yoy']).replace('-', '−'), p['up'], n['up'], ('%.2f' % x['corr3']).replace('-', '−')))
+def move(L):   # 2026-12-14 MOVE（macro_more.move）：分五等分之後 30 天差不多 → 中性
+    x = F(L).get('move')
+    if not x: return None
+    q = x['q5']
+    return V('neu', '債市%s' % ('緊張' if x['v'] >= x['hi'] else '平穩'), 'Bonds %s' % ('stressed' if x['v'] >= x['hi'] else 'calm'), 'MOVE %.1f（近十年第 %d 百分位）；依高低分五等分，BTC 之後 30 天上漲比例都在 %d%%–%d%%，沒有固定關係。' % (x['v'], x['pct10'], min(a['up'] for a in q), max(a['up'] for a in q)),
+             'MOVE is %.1f (the %dth percentile of the past decade); by fifths of its level, BTC rose over the next 30 days %d%%–%d%% of the time, no steady link.' % (x['v'], x['pct10'], min(a['up'] for a in q), max(a['up'] for a in q)))
 def hashp(L):   # 2026-12-13 hashprice 歷史（bv_ideas.py）：每次減半往下一階、和價格沒有固定先後 → 中性；礦工壓力看 hashr、pcost
     x = (O(L).get('bvi') or {}).get('hashp')
     if not x: return None
