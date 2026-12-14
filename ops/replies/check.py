@@ -15,6 +15,7 @@ from x_len import weight   # noqa: E402
 CJK = re.compile(r'[㐀-鿿]')
 SIMP = set('这们说为来对时国会个过还没发么从动场实现价币机构资线买卖盘关头应该开间觉进处净链亿万点涨')
 CHENG = re.compile(r'[一二三四五六七八九十兩幾]成(?![功立為長熟本員交績型不])')   # 2026-11-17 使用者：「以後幾成這種表達方式都換成百分數表達方式」
+CANDLE = re.compile(r'紅 ?K|收紅|長紅|翻紅')   # 2026-12-14 使用者：「k線漲是綠色」（寫綠 K 或直接寫收漲）
 FINDING_ID = re.compile(r'(?<![\d-])20\d\d-\d\d-\d\d-\d{1,2}(?![\d-])')   # 2026-11-19 網站 #235：發現不寫原始代號（2026-11-16-1），寫「11/16 第一則發現」或直接寫結論
 BAN = re.compile(r'出場|階梯|避險|賣出線|減碼|加碼|分批賣|分批買|留現金|買進後|exit (plan|ladder|framework)|sell (signal|trigger)|take profit', re.I)
 # 2026-11-12 使用者：品牌名中英文都只寫 Daybreak，中文也不寫「破曉」（譯名保留，但對外儘量用英文）。hashtag、網址不受影響（不會出現這兩字）
@@ -174,6 +175,7 @@ def check_longposts():
             if not it.get('posted') and FINDING_ID.search(t + (it.get('title') or '')): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t + (it.get("title") or "")).group(0)}」：改成「11/16 第一則發現」或直接寫結論（網站 #235，2026-11-19）')
             if not it.get('posted') and BRAND.search(t + (it.get('title') or '')): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
             if lang == 'zh' and not it.get('posted') and '網站' in t + (it.get('title') or ''): err.append(f'{tag} 「網站」改寫「Daybreak 上」（2026-11-15 使用者：文章裡的「網站裡」都改為「Daybreak 上」）')
+            if lang == 'zh' and not it.get('posted') and CANDLE.search(t + (it.get('title') or '')): err.append(f'{tag} 「{CANDLE.search(t + (it.get("title") or "")).group(0)}」：K 線漲是綠色，寫綠 K 或直接寫收漲（2026-12-14 使用者）')
             if lang == 'zh' and not it.get('posted') and CHENG.search(t + (it.get('title') or '')): err.append(f'{tag} 「{CHENG.search(t + (it.get("title") or "")).group(0)}」改成百分數（2026-11-17 使用者：幾成都換成百分數）')
             if lang == 'zh' and not it.get('posted'):   # 2026-11-18 使用者：「長文控制在1000字以內」。算法跟發文小幫手顯示的一樣：標題＋空一行＋全文，空白、標點、hashtag 都算（11/18 晚上：原本只算正文不算空白，920 字的稿子小幫手顯示 1,131，使用者：「昨天我說了，長文內容控制在1000字以內」）
                 tt = (it.get('title') or '').strip(); full = t if re.sub(r'\s', '', t).startswith(re.sub(r'\s', '', tt)) else tt + '\n\n' + t
@@ -366,6 +368,7 @@ def text_errors(tag, t, lang, lim=280):
     if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
     if TEACH.search(t): err.append(f'{tag} 「{TEACH.search(t).group(0)}」：像在改作業或給對方打分數，講完自己的讀數就停，不教對方怎麼寫、不評他哪句站不站得住（2026-12-08 Gemini 審 12/07）')
     if FINDING_ID.search(t): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t).group(0)}」：改成「11/16 第一則發現」／"finding 1 of Nov 16"，或直接寫結論（網站 #235，2026-11-19）')
+    if lang == 'zh' and CANDLE.search(t): err.append(f'{tag} 「{CANDLE.search(t).group(0)}」：K 線漲是綠色，寫綠 K 或直接寫收漲（2026-12-14 使用者）')
     if lang == 'zh' and CHENG.search(t): err.append(f'{tag} 「{CHENG.search(t).group(0)}」改成百分數（2026-11-17 使用者：幾成都換成百分數）')
     if BRAND.search(t): err.append(f'{tag} 品牌名寫 Daybreak，不寫「破曉」（2026-11-12 使用者）')
     if ROBOT.search(t): err.append(f'{tag} 太機械（「{ROBOT.search(t).group(0)}」）：先回應對方、用「我」，見 README「要有人味」')
