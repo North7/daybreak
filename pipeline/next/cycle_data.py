@@ -842,8 +842,11 @@ def build(L, N, E, dn, X):
     if wk and len(wk.get('rows') or []) > 200:   # 週 K 連漲連跌。顏色：收紅 up、收黑 dn（t='sign'）；連跌 6 週以上那幾段 dn 圈
         r_ = wk['run']; dw_ = r_ < 0; n_ = abs(r_); E_ = wk['eps']; done_ = [e for e in E_ if e.get('f12') is not None]
         cur_z = '連%s %d 週' % ('跌' if dw_ else '漲', n_) if n_ else '持平'; cur_e = '%d %s week%s in a row' % (n_, 'down' if dw_ else 'up', '' if n_ == 1 else 's')
-        brk_z = ('這週日收盤在 %s 以上就斷掉連跌；%s 收盤 %s，%s。' % (_U(wk['brk']), _M(wk['date']), _U(wk['now']), '在線上 %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else '還在線下 %s' % _P(wk['wk_chg'])))
-        brk_e = ('A weekly close above %s ends the losing streak; the %s close was %s, %s.' % (_U(wk['brk']), wk['date'], _U(wk['now']), 'above it by %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else 'still %s below' % _P(wk['wk_chg'])))
+        if wk.get('wk_chg') is None:   # 2026-12-14 修：週日剛收完那天 wk_chg 是 None（wk_viz：還沒有進行中的週），12/13 那天建站當掉
+            brk_z, brk_e = '下週日收盤在 %s 以上就斷掉連跌。' % _U(wk['brk']), 'A weekly close above %s next Sunday ends the losing streak.' % _U(wk['brk'])
+        else:
+            brk_z = ('這週日收盤在 %s 以上就斷掉連跌；%s 收盤 %s，%s。' % (_U(wk['brk']), _M(wk['date']), _U(wk['now']), '在線上 %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else '還在線下 %s' % _P(wk['wk_chg'])))
+            brk_e = ('A weekly close above %s ends the losing streak; the %s close was %s, %s.' % (_U(wk['brk']), wk['date'], _U(wk['now']), 'above it by %s' % _P(wk['wk_chg']) if wk['wk_chg'] >= 0 else 'still %s below' % _P(wk['wk_chg'])))
         if not dw_: brk_z, brk_e = '這週收在 %s 以下就斷掉連漲。' % _U(wk['brk']), 'A weekly close below %s ends the winning streak.' % _U(wk['brk'])
         tb_z = '；'.join('%s–%s 連跌 %d 週（%s），%s 斷：之後 4 週 %s、12 週 %s，12 週內最深 %s' % (_Y(e['a'])[:7], _Y(e['z'])[:7], e['n'], _P0(e['dd']), _Y(e['brk']), _P0(e['f4']), _P0(e['f12']), _P0(e['lo12'])) for e in done_)
         tb_e = '; '.join('%s to %s, %d weeks down (%s), broke %s: %s after 4 weeks, %s after 12, deepest %s within 12' % (e['a'][:7], e['z'][:7], e['n'], _P0(e['dd']), e['brk'], _P0(e['f4']), _P0(e['f12']), _P0(e['lo12'])) for e in done_)
