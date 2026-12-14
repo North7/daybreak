@@ -65,6 +65,7 @@ jobs:
           git add data/share.png data/share-en.png data/x_post.json 2>/dev/null || true   # 2026-12-02 share_card.py 會覆寫貼文的「位置」兩行
           git add -A data/picks 2>/dev/null || true
           git add data/calls.jsonl 2>/dev/null || true
+          git add data/card_born.json 2>/dev/null || true   # 2026-12-14 每張卡第一次上線的日期（新卡標記），新卡合併後這次建站才記
           git add data/leans.json 2>/dev/null || true   # 2026-12-12 Codex 檢視 01：判讀寫好後這次建置才記方向（daily 那次在等判讀、跳過），沒提交的話隔天會拿更早的一天當「昨天」
           git add -A -- data/next.js 'data/next-*.js' data/sigcards.json data/intro.js index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md 2>/dev/null || true
           git diff --cached --quiet && echo "no changes" && exit 0

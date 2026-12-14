@@ -253,9 +253,28 @@ def _minus(o):
         if '百分位' in o or 'percentile' in o: o = o.replace('第 0 百分位', '最低').replace('第 100 百分位', '最高').replace('the 0th percentile', 'the lowest').replace('the 100th percentile', 'the highest')
         if '-' in o and '://' not in o: o = _NEG.sub(lambda m: m.group(1) + '−', o)
     return o
+# 2026-12-14 使用者：「最近一週加的新卡加一個標記，可以看出是新卡，可以在找圖裡也加」。
+#   data/card_born.json 記每張卡第一次出現在網站上的日期（UTC），之後的建站碰到沒記過的卡就記今天；7 天內的卡帶 nw＝那一天，頁面畫「新」（page.html ㊺ 5）。
+#   資料暫時拿不到（na）的卡不算上線；檔案不見時全部當舊卡記下，不會整站一起變新
+NEW_DAYS = 7
+_bp = os.path.join(REPO, 'data', 'card_born.json')
+try: BORN = json.load(open(_bp, encoding='utf-8'))
+except Exception as e: print('card_born missing, all cards counted as old:', e); BORN = None
+_today = dt.datetime.utcnow().date(); _seed = BORN is None; BORN = BORN or {}; _nw = []
+for ch in D['site']['chapters']:
+    for g in ch.get('groups') or []:
+        for c in g.get('charts', []):
+            k = c.get('k')
+            if not k or c.get('na') or c.get('stub'): continue
+            if k not in BORN: BORN[k] = '2000-01-01' if _seed else _today.isoformat(); print('new card first seen:', k, BORN[k])
+            try: age = (_today - dt.date.fromisoformat(BORN[k])).days
+            except Exception: continue
+            if 0 <= age < NEW_DAYS: c['nw'] = BORN[k]; _nw.append(k)
+json.dump(BORN, open(_bp, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, indent=0)
+print('new cards (%d days):' % NEW_DAYS, len(_nw), ' '.join(_nw))
 D = _minus(D)
 LZ_MIN = 20000   # 卡片資料超過這個大小（位元組）的頁才拆出去
-STUB = ('k', 'zh', 'en', 'nofx', 'na', 'go', 'sim', 'wide')   # 留在 next.js 的欄位：next_shot 的目錄、頁面切換前用不到其他欄位
+STUB = ('k', 'zh', 'en', 'nofx', 'na', 'go', 'sim', 'wide', 'nw')   # 留在 next.js 的欄位：next_shot 的目錄、頁面切換前用不到其他欄位
 keep = set()
 for ch in D['site']['chapters']:
     gs = ch.get('groups') or []; gj = json.dumps(gs, ensure_ascii=False, separators=(',', ':'))
