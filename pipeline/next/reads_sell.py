@@ -165,7 +165,7 @@ def rloss(L):
                       '%s %s → %s %s，價格 %s → %s。' % (md(c['a']), yi(c['ua'], False), md(c['b']), yi(c['ub'], False), kusd(c['pa']), kusd(c['pb'])), '%s %s → %s %s, price %s → %s.' % (mde(c['a']), bn(c['ua'], False), mde(c['b']), bn(c['ub'], False), kusd(c['pa']), kusd(c['pb']))))
     out.append(it('二次背離之後', 'After a second divergence', '%d / %d' % (cb['r30']['up'], cb['r30']['n']), '%d / %d' % (cb['r30']['up'], cb['r30']['n']), 'neu',
                   '30 天後 %s（任一天 %d%%）；%d 次在 30 天內被打破。' % (st(cb['r30']), r['base30']['up'], cb['broken30']), '30 days on: %s (any day: %d%%); %d were broken within 30 days.' % (st(cb['r30'], False), r['base30']['up'], cb['broken30'])))
-    out.append(it('投降之後', 'After capitulation', '%d / %d' % (cp['up'], cp['n']), '%d / %d' % (cp['up'], cp['n']), 'neu', '認賠比前一個峰值多 1 成以上，30 天後 %s。' % st(cp), 'Losses 10%%+ above the prior peak; 30 days on: %s.' % st(cp, False)))
+    out.append(it('投降之後', 'After capitulation', '%d / %d' % (cp['up'], cp['n']), '%d / %d' % (cp['up'], cp['n']), 'neu', '認賠比前一個峰值多 25%% 以上，30 天後 %s。' % st(cp), 'Losses 25%%+ above the prior peak; 30 days on: %s.' % st(cp, False)))
     return sz, se, out
 
 def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：已實現虧損 ÷ 一年已實現獲利

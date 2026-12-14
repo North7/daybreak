@@ -1012,6 +1012,13 @@ except Exception as e: errors.append(f'bv_spent {e}')
 try:
     import bv_ideas; R['bvi'] = bv_ideas.build(LAST, pxc=globals().get('PXC'))
 except Exception as e: errors.append(f'bv_ideas {e}')
+# 2026-12-14 chart-ideas：底部清單（btm_list.py）。八項熊市底部讀數，用 Bitview（BV）＋ alternative.me；Bitview 多抓一條區塊補貼算 Puell
+try:
+    import btm_list
+    if BV:
+        R['blist'] = btm_list.build(BV, LAST, globals().get('PXC'))
+        for _e in R['blist'].pop('errs', []): errors.append(f'btm_list {_e}')
+except Exception as e: errors.append(f'btm_list {e}')
 try:
     import basis3m; R['basis3m'] = basis3m.build(LAST, globals().get('PXC') or {})
 except Exception as e: errors.append(f'basis3m {e}')
@@ -1793,7 +1800,8 @@ try:
     for k_, f_ in (('jpy', lambda: _mm2.jpy(_mm2.jpy_fetch(get, LAST), _pxm, LAST)),
                    ('dvix', lambda: _mm2.dvix(globals()['_dvs'], _mm2.fred(get, 'VIXCLS'), _pxm, LAST)),
                    ('crd', lambda: _mm2.crd(_mm2.fred(get, 'BAA10Y'), _mm2.fred(get, 'BAMLH0A0HYM2'), _pxm, LAST)),
-                   ('mnav', lambda: __import__('mstr_nav').build(__import__('mstr_nav').fetch(), _pxm, LAST))):   # Strategy 的 mNAV（mstr_nav.py）
+                   ('mnav', lambda: __import__('mstr_nav').build(__import__('mstr_nav').fetch(), _pxm, LAST)),   # Strategy 的 mNAV（mstr_nav.py）
+                   ('gliq', lambda: _mm2.gliq(_mm2.gliq_fetch(get), _pxm, LAST)), ('move', lambda: _mm2.move(_mm2.move_fetch(), _pxm, LAST))):   # 2026-12-14 全球央行資產負債、MOVE
         try: R[k_] = f_()
         except Exception as e: errors.append(f'{k_} {e}')
 except Exception as e: errors.append(f'macro_more {e}')

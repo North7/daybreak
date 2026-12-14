@@ -925,11 +925,44 @@ def build(L, N, E, dn, X):
       de='What it is: how much each month rose or fell from the previous month-end, one row per year since %d, to see whether some months tend to rise or fall (seasonality). '
          'How to read it: each cell is a month, green up and red down, darker for bigger moves; the outlined cell is this month, up to the latest close. The bottom two rows are each month\'s median (half the years did better, half worse) and the share of years it rose (green at 50%% or more). '
          'Caveats: each month has only a dozen or so samples, and one or two extreme years can flip the result; seasonality describes the past and cannot tell you which way this month or the next will go.' % mo['since'])
+    bl = o.get('blist')
+    if bl and bl.get('items') and bl.get('rows'):   # 2026-12-14 chart-ideas（中文圈轉 Glassnode「九大底部指標亮五盞」）：底部清單，和頂部雷達對稱（pipeline/btm_list.py）
+        from say_data import own as _ownb
+        YN = lambda v: '—' if v is None else '到' if v else '沒到'; YE = lambda v: '—' if v is None else 'met' if v else 'not met'
+        fv = lambda f, v: ('%.2f' % v) if f in ('x2', 'n2') else ('%.1f%%' % v) if f == 'p1' else ('%.3f' % v).replace('-', '−') if f == 'n3' else ('%.1f' % v) if f == 'n1' else '%d' % round(v)
+        md_ = lambda d: '%d/%d' % (int(d[5:7]), int(d[8:10])); ym_ = lambda d: d[:7].replace('-', '/')
+        brow = lambda x: row(x['zh'], x['en'], x['v'], f=x['f'], col='up' if x['on'] else 'k2',
+                             nz='門檻 %s · %s · 2015 %s、2018 %s、2022 %s' % (x['tz'], ('%s 起到了' % md_(x['since'])) if x['on'] and x['since'] else '還沒到', YN(x['at']['2015']), YN(x['at']['2018']), YN(x['at']['2022'])),
+                             ne='Line %s · %s · 2015 %s, 2018 %s, 2022 %s' % (x['te'], ('met since %s' % md_(x['since'])) if x['on'] and x['since'] else 'not met', YE(x['at']['2015']), YE(x['at']['2018']), YE(x['at']['2022'])))
+        off = [x for x in bl['items'] if not x['on']]; ep = [e for e in bl['eps'] if e['done']]
+        epz = '、'.join(ym_(e['start']) + ('–' + ym_(e['end']) if ym_(e['end']) != ym_(e['start']) else '') for e in ep); epe = ', '.join(ym_(e['start']) + ('–' + ym_(e['end']) if ym_(e['end']) != ym_(e['start']) else '') for e in ep)
+        ddz = '%.1f%%–%.1f%%' % (min(-e['dd'] for e in ep), max(-e['dd'] for e in ep)) if ep else ''
+        an = bl['at_n']; NOF = bl['of']
+        hz_ = '八項底部讀數到了 %d 項%s。過去三次週期低點前後 30 天內，分別到過 %d、%d、%d 項。' % (bl['n'], ('，還沒到的是' + '、'.join(x['zh'].split('（')[0] for x in off)) if off else '，全部到了', an['2015'], an['2018'], an['2022'])
+        he_ = '%d of eight bottom readings are met%s. Around the last three cycle lows (within 30 days), %d, %d and %d were met.' % (bl['n'], ('; still not met: ' + ', '.join(x['en'].split(' (')[0] for x in off)) if off else ', all of them', an['2015'], an['2018'], an['2022'])
+        items_ = [('現在', 'Now', '%d / %d 項' % (bl['n'], NOF), '%d / %d' % (bl['n'], NOF), 'neu',
+                   ('還沒到：' + '、'.join('%s（%s）' % (x['zh'].split('（')[0], fv(x['f'], x['v'])) for x in off) + '。') if off else '八項都到了。',
+                   ('Not met: ' + ', '.join('%s (%s)' % (x['en'].split(' (')[0], fv(x['f'], x['v'])) for x in off) + '.') if off else 'All eight are met.'),
+                  ('過去三次低點', 'Past three lows', '%d、%d、%d 項' % (an['2015'], an['2018'], an['2022']), '%d, %d, %d' % (an['2015'], an['2018'], an['2022']), 'neu',
+                   '2015、2018、2022 年低點前後 30 天內到過的項數；2015 年還沒有恐懼貪婪指數，只算七項。', 'Readings met within 30 days of the 2015, 2018 and 2022 lows; Fear & Greed did not exist in 2015, so that one counts seven.')]
+        if ep: items_.append(('同一天到 %d 項以上' % bl['n'], '%d+ on one day' % bl['n'], '%d 段' % len(ep), '%d spells' % len(ep), 'neu',
+                   '%s，都在週期低點前後；但從第一天算，之後一年內還跌過 %s。' % (epz, ddz), '%s, all around cycle lows; but from the first day, price still fell %s within the next year.' % (epe, ddz)))
+        X['blist'] = dict(k='blist', zh='底部清單：八項熊市底部讀數', en='Bottom checklist: eight bear-market bottom readings', f='n0', rows=bl['rows'], p=1, rng=0,
+          ser=[ser(2, zh='同一天到了幾項', en='Readings met that day', col='up', fill=1, w=1.1)], refs=[dict(v=bl['n'], col='k2', zh='現在 %d 項' % bl['n'], en='Now %d' % bl['n'])], src='Bitview · alternative.me · {d}', srce='Bitview · alternative.me · {d}',
+          modes=[dict(mz='清單', me='Checklist', hz='八項裡現在到了幾項', he='How many of the eight are met', hs=dict(v=bl['n'], f='n0'), list=dict(rows=[brow(x) for x in bl['items']])),
+                 dict(mz='每天到了幾項', me='How many each day', hz='同一天到了幾項（2014/11 起）', he='Readings met on each day (since Nov 2014)')],
+          say=_ownb(items_, hz_, he_),
+          dz='這是什麼：八項常被拿來判斷熊市底部的讀數，放在同一張表：價格低於 200 週均線、價格低於全網平均成本（MVRV 低於 1）、賺錢的幣不到一半、短期持有者平均套 20%% 以上、長期持有者帳面轉賠、週線 RSI 低於 30、礦工收入低於一年平均的一半（Puell）、極度恐懼。門檻都是常用的整數，不是看著過去低點調的。'
+             '怎麼看：「清單」每一列是一項，綠色是現在到了，灰色是還沒；小字寫門檻、從哪天起到的，和 2015、2018、2022 三次週期低點前後 30 天內有沒有到過。「每天到了幾項」是 2014 年 11 月起每一天同時到了幾項，上面是價格。'
+             '要保留的地方：同一天到很多項的時候都在週期低點前後，但不是最低那天，第一天之後價格還跌過 %s；八項有好幾項都是「價格低於某種成本」，彼此不獨立；只有三輪，只作讀值，不是買點。' % (ddz or '—'),
+          de='What it is: eight readings commonly used to call bear-market bottoms, in one table: price below the 200-week average, price below the network\'s average cost (MVRV below 1), under half of supply in profit, short-term holders 20%%+ underwater on average, long-term holders at a paper loss, weekly RSI under 30, miner revenue under half its one-year average (Puell), and extreme fear. The lines are common round numbers, not tuned to past lows. '
+             'How to read it: in Checklist each row is one reading, green if met now and grey if not; the small print gives the line, since when it has been met, and whether it was met within 30 days of the 2015, 2018 and 2022 cycle lows. How many each day shows, from November 2014, how many were met on each day, with price above. '
+             'Caveats: many met on one day has always come around cycle lows, but not on the lowest day: price still fell %s after the first such day. Several of the eight are all "price below some cost basis", so they are not independent. Only three cycles; a reading, not a buy signal.' % (ddz or '—'))
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
     G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
-         grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
+         grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['blist', 'lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
          grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'mrsi', 'dd', 'capeff', 'path', 'long', 'mon', 'yrs'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
     hvs = [dn(h) for h in cy['halvings']] + [dn(cy['next_halving_est'])]
