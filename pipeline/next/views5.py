@@ -7,7 +7,7 @@
   floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
-  rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）
+  rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）；每次跌破之後（oc_data 的 _eps，2026-12-14 加）
   qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）
 沒做的：月度報酬（格子卡，不能加圖）；算力價格歷史 2026-12-13 另開卡 hashp（sell_data）；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
 from say_data import own
@@ -275,6 +275,9 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
           dz='所有還沒賣、成本比現價高的幣，帳面一共虧了多少美元（Bitview），拆成長期持有者（持有 155 天以上）和短期持有者。大家轉貼的「浮虧幾千億」就是這個數字。市值變大了，絕對金額會跟著變大，跟過去比請看第一個視圖的「佔市值」。',
           de='How many dollars all unsold coins with a cost above today\'s price are down on paper (Bitview), split into long-term holders (155+ days) and short-term holders. This is the "hundreds of billions underwater" figure people share. As market cap grows the dollar amount grows with it, so compare with the past using the first view, the share of market cap.'))
         done.append('rupl')
+    c = X.get('rupl'); ep_ = c.pop('_eps', None) if c else None
+    if ep_:   # 2026-12-14 每次跌破已實現價格之後（oc_data 算好），接在「美元金額」後面
+        _modes(c, '佔市值', 'Share of market cap').append(ep_); done.append('rupl eps')
     q, c = bvi.get('qsplit'), X.get('qexp')
     if q and c and c.get('modes') and len(q.get('rows') or []) > 300:   # qexp：結構性／操作性。顏色：結構性 c5、操作性 c3
         W = lambda v: '%.0f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')
