@@ -180,8 +180,8 @@ def check_longposts():
             if lang == 'zh' and not it.get('posted'):   # 2026-11-18 使用者：「長文控制在1000字以內」。算法跟發文小幫手顯示的一樣：標題＋空一行＋全文，空白、標點、hashtag 都算（11/18 晚上：原本只算正文不算空白，920 字的稿子小幫手顯示 1,131，使用者：「昨天我說了，長文內容控制在1000字以內」）
                 tt = (it.get('title') or '').strip(); full = t if re.sub(r'\s', '', t).startswith(re.sub(r'\s', '', tt)) else tt + '\n\n' + t
                 n = len(full)
-                lim = it.get('max_len') or 1000   # 2026-11-27 使用者：上下篇「字數可以放寬」；只在使用者點頭的那篇加 max_len
-                if n > lim: err.append(f'{tag} 全文 {n} 字（含標題、空白、hashtag，和小幫手顯示的一樣），超過 {lim} 字。先刪重複的數字、講第二遍的話和圖上看得到的細節')
+                lim = it.get('max_len')   # 2026-12-14 使用者：「沒有把話說全…會讓人看不懂…那就不要限制字數」→ 預設不再擋 1000 字；只有個別篇寫了 max_len 才擋
+                if lim and n > lim: err.append(f'{tag} 全文 {n} 字（含標題、空白、hashtag，和小幫手顯示的一樣），超過 {lim} 字。先刪重複的數字、講第二遍的話和圖上看得到的細節')
                 # 2026-12-05 使用者：「長文裡提到之前自己寫的內容，最好都附帶引用link」→ 在「純看數據，不是買賣建議。」和 hashtag 之間加「日期＋哪篇：https://x.com/aronlabX/status/…」，max_len 放寬到含連結的長度（正文本身還是 1000 內）
                 SELF = re.search(r'\d{1,2}/\d{1,2}\s*(?:我(?:也)?寫|我列|那篇)|我(?:之前|上次|前幾天|昨天|今早)?寫過|那天我列|今早那篇|上一篇', t)
                 if SELF and not re.search(r'x\.com/(?:aronlabX|songpu717)/status/', t, re.I): notes.append(f'{tag} 提到之前自己寫的（「{SELF.group(0)}」）卻沒附連結：在「不是買賣建議」和 hashtag 之間加一行「日期＋哪篇：https://x.com/aronlabX/status/…」（2026-12-05 使用者）')
