@@ -566,31 +566,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$9M: −$13M above price and +$4M below.
+Neutral: Total gamma within 45 days is −$8M: −$12M above price and +$4M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-15 05:24 UTC
+Source: Deribit · 12-15 06:15 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $42.4K–$44.4K (−3.0%) and above $51.2K–$52.0K (+15.3%).
+Bearish: The brightest band below is $42.4K–$44.3K (−2.5%) and above $51.2K–$52.0K (+16.1%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/15 05:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/15 06:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $820M of bids and $380M of asks, a ratio of 2.16: thicker support below.
+Bullish: Within ±15%: $823M of bids and $374M of asks, a ratio of 2.20: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-15 05:26 UTC
+Source: 13 exchanges · ±15% · snapshot 12-15 06:17 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -950,7 +950,7 @@ Page: https://daybreak.aronlab.dev/en/charts/treasury/
 
 ### Strategy's mNAV: share price against its bitcoin
 
-Bearish: Strategy's stock is worth only 68% of its bitcoin, below 1x for 398 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
+Bearish: Strategy's stock is worth only 69% of its bitcoin, below 1x for 398 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
 
 What it shows: What it is: Strategy (MSTR) is the listed company that bought the most bitcoin this cycle. mNAV is its stock market value divided by the market value of the bitcoin it holds: above 1x it can sell new shares to buy bitcoin and each share ends up with more coins; below 1x, doing so dilutes holders and that route narrows. How to read it: the yellow line is basic (stock market value only); the teal line is Strategy's own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. Caveats: the data comes from the interface Strategy's own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.
 
@@ -1004,7 +1004,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.38%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.39%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (43 days so far).
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −2.9% to 3.0% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −3.4% to 3.0% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −2.9–3.0%, which is very low: little demand to be long; perpetual funding is −14.7% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.4–3.0%, which is very low: little demand to be long; perpetual funding is −18.2% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1527,9 +1527,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.4K and $54.4K, with a 61% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $35.1K and $54.1K, with a 62% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $35.4K to $54.4K; at the 2027/09/24 expiry the median is $44.1K, with a 61% chance of settling below the realized price $50.8K and 22% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $35.1K to $54.1K; at the 2027/09/24 expiry the median is $44K, with a 62% chance of settling below the realized price $50.8K and 22% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1573,11 +1573,11 @@ Page: https://daybreak.aronlab.dev/en/charts/fng/
 
 ### Retail attention: Wikipedia page views
 
-Neutral: Wikipedia views are 1.20 times the one-year median (about 4,043 a day).
+Neutral: Wikipedia views are 1.27 times the one-year median (about 4,293 a day).
 
-What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-06.
+What it shows: Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell. It has reached 2.5× only 4 times since 2016-07.
 
-Source: Wikimedia · English · 12/14
+Source: Wikimedia · English · 12/13
 
 Page: https://daybreak.aronlab.dev/en/charts/wiki/
 
