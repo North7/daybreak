@@ -39,7 +39,7 @@ MOD = {'overview': ('總覽', 'Overview'), 'cycle': ('週期', 'Cycle'), 'market
 LEAN_CLS = {'up': 'up', 'down': 'dn', 'neu': 'nu', 'warn': 'nu', 'bull': 'up', 'bear': 'dn', 'neutral': 'nu'}
 LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40a14 14 0 0 1 28 0" fill="none" stroke="#FF4F1F" stroke-width="5"/><path d="M6 40h52" stroke="currentColor" stroke-width="5"/></svg>'
 
-CSS = """:root{color-scheme:dark;--bg:#060607;--ink:#EDEDE8;--ink2:#B4B0A7;--ink3:#7E7A72;--line:#232327;--sheet:#0E0E10;--up:#2FD08A;--dn:#FF4A2E;--nu:#8F8F8A;--brand:#FF4F1F;
+CSS = """:root{color-scheme:dark;--bg:#131312;--ink:#EDEDE8;--ink2:#B4B0A7;--ink3:#7E7A72;--line:#232327;--sheet:#1B1B1A;--up:#2FD08A;--dn:#FF4A2E;--nu:#8F8F8A;--brand:#FF4F1F;
 --gx:clamp(22px,4vw,56px);--f-sans:"Geist","Noto Sans TC",system-ui,sans-serif;--f-head:"Inter Tight","Noto Sans TC",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace}
 @media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#F2F0EA;--ink:#17171A;--ink2:#4D4A44;--ink3:#837F77;--line:#DCD8CE;--sheet:#E9E6DD;--up:#0F9A63;--dn:#E2401F;--nu:#8A867E}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -59,7 +59,7 @@ h2{font:650 19px/1.4 var(--f-head);margin:0 0 10px}
 .pill{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--f-sans);padding:7px 12px 7px 10px;border-radius:999px;border:1px solid currentColor}
 .pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .pill.up{color:var(--up)}.pill.dn{color:var(--dn)}.pill.nu{color:var(--nu)}
-.fig{display:block;margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#060607;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.fig:hover{transform:translateY(-2px)}.fig img{display:block;width:100%;height:auto}
+.fig{display:block;margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1B1B1A;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.fig:hover{transform:translateY(-2px)}.fig img{display:block;width:100%;height:auto}
 .read{font:500 clamp(18px,2.6vw,21px)/1.65 var(--f-sans);margin:0 0 22px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 14px/1 var(--f-sans);padding:13px 18px;border-radius:999px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .cta:hover{transform:translateY(-2px)}.cta:active{transform:scale(.96)}
@@ -139,7 +139,7 @@ def shell(en, path_zh, path_en, title, desc, body, graph, og=None, path_hans=Non
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s'
             '<meta property="og:type" content="article"><meta property="og:site_name" content="Daybreak"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">'
-            '<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#060607" media="(prefers-color-scheme: dark)">'
+            '<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">'
             '<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="%s" href="%s%s">%s<style>%s</style>%s</head><body>'
             '<header><a class="lg" href="%sapp/%s">%sDAYBREAK</a><nav class="lang" aria-label="%s">%s</nav></header><main>%s</main>'
             '<footer>%s</footer></body></html>') % (
