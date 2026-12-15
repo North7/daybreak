@@ -500,7 +500,7 @@ Bearish: The close is 41.7% below the ETF buyers' average cost of $78,374.
 
 What it shows: The average cost of US spot ETF buyers (excluding GBTC): each day's net flow divided by that day's close gives the BTC bought or sold, accumulated with the average-cost method (outflows leave at the average cost at the time). GBTC held about 620K BTC before it converted to an ETF; that cost was not bought through flows, so it is left out. ETF flows are published a day late, so the cost line stops at the previous trading day. This is an estimate, not a figure the ETFs publish, and it is not support. A reading only.
 
-Source: CoinMarketCap · 12/11
+Source: CoinMarketCap · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/etfcost/
 
@@ -566,31 +566,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$8M: −$12M above price and +$4M below.
+Neutral: Total gamma within 45 days is −$7M: −$12M above price and +$5M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-15 06:15 UTC
+Source: Deribit · 12-15 07:20 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bearish: The brightest band below is $42.4K–$44.3K (−2.5%) and above $51.2K–$52.0K (+16.1%).
+Bearish: The brightest band below is $42.2K–$43.6K (−1.8%) and above $51.2K–$52.0K (+18.1%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/15 06:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/15 07:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $823M of bids and $374M of asks, a ratio of 2.20: thicker support below.
+Bullish: Within ±15%: $786M of bids and $388M of asks, a ratio of 2.03: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-15 06:17 UTC
+Source: 13 exchanges · ±15% · snapshot 12-15 07:22 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -932,11 +932,11 @@ Page: https://daybreak.aronlab.dev/en/charts/etf/
 
 ### Spot ETF 20-session net flow
 
-Bearish: Net outflow of $4,323M over the last 20 sessions (through 12/11). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 24.
+Bearish: Net outflow of $4,421M over the last 20 sessions (through 12/14). It fell below −$1,500M on 11/9, which starts an outflow stretch; this is session 25.
 
 What it shows: Daily net flow of the US spot ETFs, summed over the last 20 sessions (about a month). Single days jump around; the sum shows whether money is coming in or leaving over a stretch. A sum below −$1,500M counts as an outflow stretch; circles mark the deepest day of each past one. Data starts with the ETF launch in January 2024 and comes from CoinMarketCap's per-fund figures (US spot ETFs only). There have been only a few stretches; a reading only.
 
-Source: CoinMarketCap · 12/11
+Source: CoinMarketCap · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/etf20/
 
@@ -1004,7 +1004,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.39%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.27%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (43 days so far).
 
@@ -1112,7 +1112,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $280.8B, down $5.4B (−1.90%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $280.8B, down $5.4B (−1.89%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −3.4% to 3.0% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −4.0% to 2.9% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −3.4–3.0%, which is very low: little demand to be long; perpetual funding is −18.2% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −4.0–2.9%, which is very low: little demand to be long; perpetual funding is −20.8% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1527,9 +1527,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.1K and $54.1K, with a 62% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $34.8K and $54.4K, with a 62% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $35.1K to $54.1K; at the 2027/09/24 expiry the median is $44K, with a 62% chance of settling below the realized price $50.8K and 22% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $34.8K to $54.4K; at the 2027/09/24 expiry the median is $43.9K, with a 62% chance of settling below the realized price $50.8K and 22% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
