@@ -1,4 +1,4 @@
-{"fetched_utc": "2026-12-14T00:07:04+00:00", "source": "https://charts.checkonchain.com/btconchain/unrealised/topheavy_supplyinloss_lth/topheavy_supplyinloss_lth_light.html", "rows": [
+{"fetched_utc": "2026-12-15T00:07:00+00:00", "source": "https://charts.checkonchain.com/btconchain/unrealised/topheavy_supplyinloss_lth/topheavy_supplyinloss_lth_light.html", "rows": [
 ["2010-08-16", 0.0, 0.06],
 ["2010-08-17", 0.0, 0.07],
 ["2010-08-18", 0.0, 0.07],
@@ -5962,5 +5962,6 @@
 ["2026-12-10", 0.493, 47143.38],
 ["2026-12-11", 0.4936, 46755.47],
 ["2026-12-12", 0.487, 47493.17],
-["2026-12-13", 0.4859, 47827.14]
+["2026-12-13", 0.486, 47784.14],
+["2026-12-14", 0.4903, 46217.36]
 ]}
