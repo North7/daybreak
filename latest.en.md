@@ -153,7 +153,7 @@ Page: https://daybreak.aronlab.dev/en/charts/aviv/
 
 ### MVRV Pricing Bands
 
-Bullish: The close is 1% below −1 SD ($45,634), day 4 of this stretch, the cheapest zone in this scheme. After each of the past 5 stretches price was higher a year later, but after the first break it still fell as much as another 24% within a year.
+Bullish: The close got back above −1 SD ($45,631) on Dec 7 after 3 days below, now +0.2% above (peak +9.2% on Dec 9). Of the past 5 stretches, the 3 that truly bounced (5%+ above) all fell back below, 6 to 143 days later; yet all 5 stretches were higher a year after the first break, median +114%.
 
 What it shows: What it is: realized price is the average cost of all holders, and MVRV = price ÷ realized price. This chart turns MVRV's average and standard deviation since 2010 back into prices: "Mean" is the price at which MVRV would sit at its historical average, and the −0.5 SD and −1 SD lines are half and one standard deviation below it, with the upper bands likewise. The average and deviation use only the history up to each day, so they accumulate; early MVRV readings were very high, so the lines have drifted toward realized price, and −1 SD is now MVRV 0.90, 10% below the average cost. How to read it: the thick teal line is −1 SD, and a close below it is the cheapest zone in this scheme; circles mark each stretch below it since 2014, labelled with the total days spent there (a new break within 60 days counts as the same stretch). "MVRV ratio" shows the same lines as multiples. Caveats: the numbers come straight from CheckOnChain's MVRV Pricing Bands, so they match what others quote; there have been only 5 stretches below since 2012, and in 2012 −1 SD sat above MVRV 1, a different level from today. A reading only.
 
@@ -271,7 +271,7 @@ Page: https://daybreak.aronlab.dev/en/charts/blist/
 
 ### Long-Term Holder Supply in Loss (%)
 
-Bullish: 49.0% of long-term holders' coins are underwater, about where past bear bottoms were: on this chart that is bottom territory, though the share is still pressed against this cycle's peak, so the bottom may still be forming.
+Bullish: 49.1% of long-term holders' coins are underwater, about where past bear bottoms were: on this chart that is bottom territory, though the share is still pressed against this cycle's peak, so the bottom may still be forming.
 
 What it shows: What it is: long-term holders are those whose coins have sat unmoved for 155+ days, usually the group least easily shaken out. This chart is the share of their coins now worth less than they paid (at a paper loss). At bear-market bottoms even this group is mostly underwater, and the share spikes. Reading it: the red band is where past bear bottoms peaked since 2019 (42–48%), red dots mark each cycle's peak, and the dashed line is this cycle's peak so far. After leaving past bottoms the share never went back above that cycle's peak; a move above the dashed line would break the pattern. Caveats: not price alone: people who bought high a few months ago become long-term holders after 155 days, lifting the share even when price stalls; only 3–4 cycles, and a pattern seen in hindsight.
 
@@ -570,7 +570,7 @@ Neutral: Total gamma within 45 days is −$9M: −$13M above price and +$4M belo
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-15 04:58 UTC
+Source: Deribit · 12-15 05:24 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -586,11 +586,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $775M of bids and $391M of asks, a ratio of 1.98: thicker support below.
+Bullish: Within ±15%: $820M of bids and $380M of asks, a ratio of 2.16: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-15 05:03 UTC
+Source: 13 exchanges · ±15% · snapshot 12-15 05:26 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -675,7 +675,7 @@ Page: https://daybreak.aronlab.dev/en/charts/sopr/
 
 ### Short-Term Holder Realized Profit and Loss
 
-Bearish: Short-term holders realized 0.12 times as much profit as loss (0.12 a week ago), mostly because loss-taking rose.
+Bearish: Short-term holders realized 0.12 times as much profit as loss (0.12 a week ago), mostly because profit-taking rose.
 
 What it shows: Profit and loss realized by short-term holders each day (BTC, log scale). Orange above green means more loss-taking.
 
@@ -835,7 +835,7 @@ Page: https://daybreak.aronlab.dev/en/charts/ssr/
 
 ### Seller Exhaustion Constant
 
-Neutral: The seller exhaustion constant is 0.349 (the 36th percentile), not below 0.13.
+Neutral: The seller exhaustion constant is 0.341 (the 34th percentile), not below 0.13.
 
 What it shows: Supply in profit times 30-day volatility. When both are low, sellers are running out of force. Circles mark past lows inside the extreme zone.
 
@@ -1004,7 +1004,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.36%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.38%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (43 days so far).
 
@@ -1112,7 +1112,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $280.8B, down $5.4B (−1.89%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $280.8B, down $5.4B (−1.90%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from −2.3% to 3.1% across expiries, higher further out; the level is low, with the front month at a discount.
+Bullish: Annualized basis runs from −2.9% to 3.0% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −2.3–3.1%, which is very low: little demand to be long; perpetual funding is −13.8% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −2.9–3.0%, which is very low: little demand to be long; perpetual funding is −14.7% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1527,9 +1527,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.5K and $54.4K, with a 61% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $35.4K and $54.4K, with a 61% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $35.5K to $54.4K; at the 2027/09/24 expiry the median is $44.4K, with a 61% chance of settling below the realized price $50.8K and 23% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 101 days out) the 25–75 range is $35.4K to $54.4K; at the 2027/09/24 expiry the median is $44.1K, with a 61% chance of settling below the realized price $50.8K and 22% of settling above the STH cost $61.9K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
