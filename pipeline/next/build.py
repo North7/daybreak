@@ -215,6 +215,35 @@ def _flip_card():
     g['charts'].insert(0, card); g['sz'], g['se'] = '哪幾張圖換了看法、幾個關鍵讀數變了多少', 'Which charts changed side, and how key readings moved'
     return len(rows)
 print('flip card', _flip_card() if _LF else 'skipped (held)')
+def _pano():
+    """2026-12-15 ㊿-6 市場全景（Codex 研究日刊提案）：全站每張有「我們的看法」的圖一格，照六頁排成六列，顏色是偏向，
+    今天翻轉的加圓點。放在「今天」頁「六個問題各一句」後面一段；研究庫（lab）、沒有看法的、照抄的不算（和每頁的偏向張數同一套）。
+    點一格看那張的看法、理由和改變條件，再跳到那張圖（.rl-j → sgGo）。格子只帶判讀用的幾個欄位，不帶圖的資料，今天頁不用多載其他頁。"""
+    rows = []; _rx = _re.compile(r'^(.*?[。！？；]|.*?[.!?;](\s|$))')
+    s1 = lambda t: ((lambda m: m.group(1).strip() if m else t)(_rx.match(t or '')).rstrip('；;') if t else '')   # 理由只留第一句，今天頁少載一點
+    for ch in SITE['chapters']:
+        if ch['id'] == 'today': continue
+        cells = []
+        for g in ch.get('groups') or []:
+            if g.get('lab'): continue
+            for c in g.get('charts') or []:
+                y = c.get('say') or {}; v = next((q for q in y.get('items') or [] if q.get('view')), None)
+                if not v or y.get('copy') or c.get('na') or v.get('tone') not in ('up', 'down', 'neu'): continue
+                sg = 1 if any(not q.get('on') for q in c.get('sig') or []) else 0
+                cells.append([c['k'], c['zh'], c.get('en') or c['zh'], v['tone'], v.get('hr') or '', v.get('lv') or 0, v.get('pt') or '', sg,
+                              (v.get('vz') or '').rstrip('。'), (v.get('ve') or '').rstrip('.'), s1(v.get('dz')), s1(v.get('de')), (v.get('cz') or ''), (v.get('ce') or '')])
+        if cells: rows.append(dict(id=ch['id'], zh=ch['zh'], en=ch.get('en') or ch['zh'], cells=cells))
+    if not rows: return 0
+    n = sum(len(r['cells']) for r in rows); cnt = lambda t: sum(1 for r in rows for q in r['cells'] if q[3] == t); nf = sum(1 for r in rows for q in r['cells'] if q[6])
+    card = dict(k='t_pano', zh='市場全景：%d 張圖今天各自的看法' % n, en='Market overview: today\'s view on each of %d charts' % n, nofx=1, wide=1, pano=dict(rows=rows),
+                dz='一格一張圖，照六頁排成六列，顏色是那張圖「我們的看法」。%s點一格看理由和什麼會讓它改變，再點圖名跳過去。張數是看法的分布，不是漲跌的機率；研究庫的圖不算。' % ('有圓點的 %d 格是今天換了方向的。' % nf if nf else ''),
+                de='One cell per chart, one row per page, coloured by that chart\'s "Our view". %sSelect a cell for the reason and what would change it, then the name to jump there. The counts are a spread of views, not odds of a move; research-shelf charts are left out.' % ('The %d dotted cells changed side today. ' % nf if nf else ''))
+    td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
+    if not td: return 0
+    gi = next((i for i, g in enumerate(td['groups']) if g.get('zh') == '六個問題各一句'), None)
+    td['groups'].insert(gi + 1 if gi is not None else len(td['groups']), dict(zh='市場全景', en='Market overview', sz='每張圖今天各自偏哪邊，一眼看完', se='Where every chart leans today, at a glance', charts=[card]))
+    return n
+print('pano', _pano())
 def _sigs():
     """2026-11-18 訊號清單（page.html ㉟ 6）：右下角的訊號提示點開是今天全部的訊號，其他頁的卡片資料是之後才載入的，所以清單先放在 next.js"""
     out = []

@@ -1947,6 +1947,41 @@ html:not(.share) #oc-hd { --cqcap: 1000px; }
   html:not(.share) .oc-hd .bp-big.hc .bp-ch { height: 210px; margin-top: 16px; }
   html:not(.share) .oc-hd .bp-big.hc svg { top: 0; bottom: 0; height: 100%; }
 }
+
+/* ㊿-6 市場全景（2026-12-15）：一格一張圖、一列一頁；顏色是偏向，圓點是今天翻轉；篩選只把其他格子變淡 */
+.pano { margin-top: 14px; }
+.pano-f { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+#oc .pano-f button { display: inline-flex; align-items: center; gap: 0; min-height: 32px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 999px; background: none; font: 500 13px "Inter Tight", "Noto Sans TC", sans-serif; color: var(--k2); cursor: pointer; }
+#oc .pano-f button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pano-f u { margin-left: .4em; text-decoration: none; opacity: .7; font-variant-numeric: tabular-nums; }
+.pano-w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 28px; align-items: start; }
+.pano-r { display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.pano-h { font-size: 14px; color: var(--ink); line-height: 22px; } .pano-h b { display: block; font: 500 10.5px var(--f-mono); color: var(--k2); letter-spacing: .06em; line-height: 1.2; }
+.pano-n { font: 500 11px/22px var(--f-mono); color: var(--k2); text-align: right; }
+.pano-c { display: flex; flex-wrap: wrap; gap: 4px; }
+#oc .pano-x, .pano-sw { position: relative; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; transition: opacity var(--d-ui, .35s), transform var(--d-press, .15s), box-shadow var(--d-press, .15s); }
+.pano-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; cursor: default; }
+#oc .pano .t-up { background: var(--up); } #oc .pano .t-down { background: var(--dn); } #oc .pano .t-neu { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.pano-x.f::after, .pano-sw.f::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36%; height: 36%; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bg); }
+.pano-x:hover { transform: scale(1.12); } .pano-x:active { transform: scale(.9); }
+.pano-x.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.pano-x:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.pano-x.dim { opacity: .14; }
+.pano-d { position: sticky; top: 90px; padding: 18px 20px; border-radius: var(--r-c, 10px); background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); min-height: 180px; }
+.pano-e { margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--k2); }
+.pano-lg { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 12.5px; color: var(--k2); }
+.pano-m { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; color: var(--k2); } .pano-m b { font-weight: 600; font-size: 13.5px; } .pano-m s { opacity: .65; }
+#oc .pano-t { min-height: 0; border-radius: 0; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; text-align: left; font: 600 17px/1.4 "Inter Tight", "Noto Sans TC", sans-serif; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); text-underline-offset: 4px; }
+.pano-v { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.pano-why { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--k2); }
+.pano-cg { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); font-size: 13px; line-height: 1.7; color: var(--ink); } .pano-cg b { display: block; font-weight: 500; font-size: 11.5px; color: var(--k2); margin-bottom: 2px; }
+@media (max-width: 760px) {
+  .pano-w { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pano-r { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 8px; }
+  .pano-d { position: static; }
+  #oc .pano-x { width: 26px; height: 26px; min-width: 0; min-height: 0; } .pano-c { gap: 5px; }
+  @media (pointer: coarse) { #oc .pano-x::before { content: ""; position: absolute; inset: -3px; } }
+}
 </style>
 <style>
 /* 正式頁的基本設定（提案頁原本由外框提供）；底色由程式跟著日夜寫在 body 上 */
@@ -2141,7 +2176,7 @@ function initOC() {
   const TF = { lin: v => v, log: v => Math.log10(Math.max(v, 1e-9)), sqrt: v => Math.sign(v) * Math.sqrt(Math.abs(v)), slog: v => Math.sign(v) * Math.log10(1 + Math.abs(v) / 10) };
   const RAMP = n => n === 4 ? 'var(--k2)' : `color-mix(in srgb, var(--${n < 4 ? 'dn' : 'up'}) ${Math.abs(n - 4) * 25}%, var(--k2))`;
   const MX = c => c.modes && !c.xy && !c.list ? (m => m && (m.xy || m.list) ? m : null)(c.modes[c._m || 0]) : null;   /* ㊶ 目前的檢視是 xy 圖或清單 */
-  const isT = c => !c.dist && !c.na && !c.list && !c.xy && !c.grid && !c.strip && !c.sim && !c.qa && !MX(c), sval = c => MX(c) ? (MX(c).hs ? fm(MX(c).hs.f, MX(c).hs.v) : '') : c.na ? T('沒有資料', 'No data') : !c.hs ? '' : c.hs.f === 'txt' ? T(c.hs.v, c.hs.ve) : fm(c.hs.f, c.hs.v);
+  const isT = c => !c.dist && !c.na && !c.list && !c.xy && !c.grid && !c.strip && !c.sim && !c.qa && !c.pano && !MX(c), sval = c => MX(c) ? (MX(c).hs ? fm(MX(c).hs.f, MX(c).hs.v) : '') : c.na ? T('沒有資料', 'No data') : !c.hs ? '' : c.hs.f === 'txt' ? T(c.hs.v, c.hs.ve) : fm(c.hs.f, c.hs.v);
   const PRG = [[.86, 1.16, '近', 'Near'], [.62, 1.72, '中', 'Mid'], [.6, 2.95, '全', 'Wide']], pgOf = c => c._pg != null ? c._pg : c.dist.pg != null ? c.dist.pg : 1;
 
   /* ㉕ Coinbase 溢價「拆開看」（2026-11-12，使用者要求照運營那篇文章的邏輯改圖）：一般看到的溢價＝USDT 對美元的折溢價＋扣掉後剩下的兩地價差。
@@ -3019,6 +3054,21 @@ function initOC() {
       const fxb = t.querySelector('.fx-b'); if (fxb) t.insertBefore(b, fxb); else t.appendChild(b); }
   }
 
+  /* ㊿-6 市場全景（2026-12-15，Codex 研究日刊提案）：全站每張有看法的圖一格，照六頁排六列。
+     顏色＝偏向（偏多綠、偏空紅、中性灰，和全站偏向同一套）；圓點＝今天換了方向。新異動不在這裡標（強調色外框和偏空紅撞色，異動另有右下角的面板）。
+     上面一排篩選只把不符合的格子變淡，不搬動位置（格子的位置本身就是資訊）。點一格右邊（手機在下面）出現那張的看法、理由、改變條件和跳過去的圖名。 */
+  const panoHtml = (c, key) => { const R = c.pano.rows, all = R.reduce((a, r) => a.concat(r.cells), []), cnt = t => all.filter(q => q[3] === t).length, nf = all.filter(q => q[6]).length;
+    const chips = [['', T('全部', 'All'), all.length], ['down', T(TN.down[0], TN.down[1]), cnt('down')], ['neu', T(TN.neu[0], TN.neu[1]), cnt('neu')], ['up', T(TN.up[0], TN.up[1]), cnt('up')]].concat(nf ? [['f', T('今天翻轉', 'Flipped today'), nf]] : []);
+    return `<div class="pano" data-key="${key}"><div class="pano-f" role="group" aria-label="${T('篩選', 'Filter')}">${chips.map(q => `<button type="button" data-pf="${q[0]}" aria-pressed="${!q[0]}">${q[0] && q[0] !== 'f' ? `<i class="pano-sw t-${q[0]}" aria-hidden="true"></i>` : q[0] === 'f' ? '<i class="pano-sw t-neu f" aria-hidden="true"></i>' : ''}${esc(q[1])}<u>${q[2]}</u></button>`).join('')}</div>
+      <div class="pano-w"><div class="pano-g">${R.map((r, ri) => `<div class="pano-r"><span class="pano-h"><b>${p2(CH.findIndex(x => x.id === r.id))}</b>${esc(T(r.zh, r.en))}</span><div class="pano-c">${r.cells.map((q, qi) => `<button type="button" class="pano-x t-${q[3]}${q[6] ? ' f' : ''}" data-r="${ri}" data-i="${qi}" aria-label="${esc(T(q[1], q[2]) + '：' + T(TN[q[3]][0], TN[q[3]][1]))}"></button>`).join('')}</div><span class="pano-n">${r.cells.length}</span></div>`).join('')}</div>
+      <div class="pano-d" aria-live="polite"><p class="pano-e">${T('點一格，看那張圖今天的看法、理由和什麼會讓它改變。', 'Select a cell to see that chart\'s view today, the reason and what would change it.')}</p><p class="pano-lg"><span><i class="pano-sw t-neu f"></i>${T('有圓點：今天換了方向', 'Dotted: changed side today')}</span></p></div></div></div>`; };
+  function panoBind(ol, c, key) { const R = c.pano.rows, box = ol.querySelector('.pano'), d = box.querySelector('.pano-d'); let cur = null;
+    const show = b => { if (cur) { cur.classList.remove('on'); cur.setAttribute('aria-pressed', 'false'); } cur = b; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); const r = R[+b.dataset.r], q = r.cells[+b.dataset.i], tn = TN[q[3]], pt = q[6] && TN[q[6]];
+      d.innerHTML = `<p class="pano-m"><span>${esc(T(r.zh, r.en))}</span>${q[4] ? HRC(q[4]) : ''}<b style="color:var(--${tn[2]})">${pt ? `<s>${esc(T(pt[0], pt[1]))}</s> → ` : ''}${esc(T(tn[0], tn[1]))}</b></p><button type="button" class="rl-j pano-t" data-sgp="${esc(r.id)}" data-sgk="${esc(q[0])}">${esc(T(q[1], q[2]))}${IC('go')}</button>${q[8] ? `<p class="pano-v">${esc(T(q[8], q[9]))}</p>` : ''}${q[10] ? `<p class="pano-why">${esc(T(q[10], q[11]))}</p>` : ''}${q[12] ? `<p class="pano-cg"><b>${T('什麼會讓它改變', 'What would change it')}</b>${esc(T(q[12], q[13]))}</p>` : ''}`; };
+    box.querySelectorAll('.pano-x').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => show(b); });
+    box.querySelectorAll('[data-pf]').forEach(f => { f.onclick = () => { const v = f.dataset.pf; box.querySelectorAll('[data-pf]').forEach(o => o.setAttribute('aria-pressed', String(o === f))); box.classList.toggle('flt', !!v);
+      box.querySelectorAll('.pano-x').forEach(b => { const q = R[+b.dataset.r].cells[+b.dataset.i]; b.classList.toggle('dim', !!v && (v === 'f' ? !q[6] : q[3] !== v)); }); }; });
+    const f0 = box.querySelector('.pano-x.f'); if (f0) show(f0); }
   function fill(ol, c, key, flat) {
     if (c.modes && !c.xy) { const m0 = c.modes[c._m || 0]; if (m0 && (m0.xy || m0.list)) c = Object.assign({}, c, m0); }   /* ㊶ 2026-11-26：時間序列卡的某個檢視可以是 xy 圖（例：lthrl 的退潮對齊）或清單（例：stk 的「BTC 跟著跌多少」），換到那個檢視就照那種卡畫 */
     ol.classList.toggle('m-mo', MORPH === key); ol._pin = ol._iso = null;   /* ㉟ 4 換範圍時這次重畫不重播進場動畫，圖自己變形過去 */
@@ -3039,12 +3089,13 @@ function initOC() {
     let L = null;
     if (c.na) ol.innerHTML = head + `<div class="ol-na"><b>${ICS('nodata')}${T('資料沒來', 'No data')}</b><p>${esc(T(c.na.zh, c.na.en))}</p></div>`;
     else if (c.sim) simCard(ol, c, key, head);
-    else if (c.list || c.grid || c.xy || c.strip || c.qa) { ol.innerHTML = head + (c.hs ? big : c.hz ? `<span class="ol-k">${esc(T(c.hz, c.he))}</span>` : c.qa ? sayH : '') + `${howH}` + (c.list ? listHtml(c) : c.grid ? gridHtml(c) : c.strip ? stripHtml(c) : c.qa ? '' : `${d3on ? `<div class="ol-lg">${d3lg}</div>` : c.xy && c.xy.leg ? `<div class="ol-lg">${c.xy.leg.map(q => `<span><i class="${q[3] || 'line'}" style="--c:${CV(q[0])};--c2:${CV(q[0])}"></i>${esc(T(q[1], q[2]))}</span>`).join('')}</div>` : ''}<p class="ol-pr" id="oc-pr${key}"></p><div class="ol-c${d3on ? ' d3' : ''}" id="oc-c${key}"></div>`); tidy(ol, sayH, sigH); if (c.xy && d3on) d3Put(); else if (c.xy) xyChart($('#oc-c' + key), c, key); if (c.hs) { const v = split(sval(c)); odo($('#oc-b' + key), v[0]); $('#oc-u' + key).textContent = v[1]; $('#oc-d' + key).textContent = D.date.replace(/-/g, '/') + T('　最新', '  latest'); } }
+    else if (c.list || c.grid || c.xy || c.strip || c.qa || c.pano) { ol.innerHTML = head + (c.hs ? big : c.hz ? `<span class="ol-k">${esc(T(c.hz, c.he))}</span>` : c.qa ? sayH : '') + `${howH}` + (c.pano ? panoHtml(c, key) : c.list ? listHtml(c) : c.grid ? gridHtml(c) : c.strip ? stripHtml(c) : c.qa ? '' : `${d3on ? `<div class="ol-lg">${d3lg}</div>` : c.xy && c.xy.leg ? `<div class="ol-lg">${c.xy.leg.map(q => `<span><i class="${q[3] || 'line'}" style="--c:${CV(q[0])};--c2:${CV(q[0])}"></i>${esc(T(q[1], q[2]))}</span>`).join('')}</div>` : ''}<p class="ol-pr" id="oc-pr${key}"></p><div class="ol-c${d3on ? ' d3' : ''}" id="oc-c${key}"></div>`); tidy(ol, sayH, sigH); if (c.xy && d3on) d3Put(); else if (c.xy) xyChart($('#oc-c' + key), c, key); if (c.hs) { const v = split(sval(c)); odo($('#oc-b' + key), v[0]); $('#oc-u' + key).textContent = v[1]; $('#oc-d' + key).textContent = D.date.replace(/-/g, '/') + T('　最新', '  latest'); } }
     else if (c.dist) { const hlg = c.dist.heat ? `<span>${T('少', 'Less')}<i class="vir"></i>${T('多', 'More')}</span><span>${T('推算的待清算量：收盤下方是多單、上方是空單', 'Estimated BTC awaiting liquidation: longs below the close, shorts above')}</span><span><i class="box" style="--c:var(--up);--c2:var(--dn)"></i>${c._lq && c._lqx ? T('每日 K 線', 'Daily candles') : T('每小時 K 線', 'Hourly candles')}</span><span>${T('右欄：現在各價位的量', 'Right panel: amount at each price now')}</span>${(G9 => `<span><i style="--c:var(--up);--c2:var(--up)"></i>${T('空單累計（收盤往上到 ', 'Shorts, cumulative (close up to ') + PXL(G9.pHi) + T('）', ') ') + fm('btc0', Math.round(G9.totS))}</span><span><i style="--c:var(--dn);--c2:var(--dn)"></i>${T('多單累計（收盤往下到 ', 'Longs, cumulative (close down to ') + PXL(G9.pLo) + T('）', ') ') + fm('btc0', Math.round(G9.totL))}</span>`)(lqGeo(c._lq && c._lqx ? c._lqx : c.dist.heat))}` : c.dist.leg.concat(d3on ? D3.legend(c) : []).map(q => `<span><i class="box" style="--c:${CV(q[0])};--c2:${CV(q[0])}"></i>${esc(T(q[1], q[2]))}</span>`).join('');
       ol.innerHTML = head + big + `${howH}<div class="ol-lg">${hlg}</div><p class="ol-pr" id="oc-pr${key}"></p><div class="ol-c${c.dist.heat ? ' lqh' : ''}${d3on ? ' d3' : ''}" id="oc-c${key}"></div>`; tidy(ol, sayH, sigH);
       if (d3on) d3Put();
       else L = c.dist.heat ? liqHeat($('#oc-c' + key), c, key) : distChart($('#oc-c' + key), c, key); const v = split(sval(c)); odo($('#oc-b' + key), v[0]); $('#oc-u' + key).textContent = v[1]; $('#oc-d' + key).textContent = D.date.replace(/-/g, '/') + T('　最新', '  latest'); }
     else { ol.dataset.kind = 't'; ol.innerHTML = `<div class="ol-a">${head}${big}${howH}</div><div class="ol-b"><div class="ol-lg">${LG.map(e => e.html).join('')}</div><div class="ol-c" id="oc-c${key}"></div></div>`; tidy(ol, sayH, sigH); L = leadChart($('#oc-c' + key), c, key, t0); }
+    if (c.pano && !c.na) panoBind(ol, c, key);
     { const art = ol.closest('.fc'); if (art) art.style.setProperty('--tc', tcv || 'var(--k2)'); }
     if (!c.na && !c.go) ol.insertAdjacentHTML('beforeend', `<p class="ol-brand"><b>Daybreak</b><span>daybreak.aronlab.dev</span><span>${src ? esc(T('資料：', 'Data: ') + src) + ' · ' : ''}${T('截至 ', 'As of ')}${D.date.replace(/-/g, '/')}</span></p>`);   /* 分享模式才顯示（⑮） */
     ol.dataset.ck = c.k; if (d3on) ol.dataset.d3 = '1'; else delete ol.dataset.d3;
