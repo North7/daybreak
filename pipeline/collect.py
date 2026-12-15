@@ -1852,12 +1852,32 @@ except Exception as e: errors.append(f'ndx_dd {e}')
 R.pop('_sig5', None); R.pop('_sig1', None)
 R['bd_rotation'] = R_bd
 R['errors'] = errors
-# 2026-12-15 挖礦和算力帶還是抓不到（12/15 重跑一次 mempool.space 回錯誤，build 在 hashr 卡當掉）：沿用上一版 latest.json 的讀數，標 stale，不讓整站停在舊版
+# 2026-12-15 挖礦和算力帶還是抓不到（12/15 重跑一次 mempool.space 回錯誤，build 在 hashr 卡當掉）：沿用上一版 latest.json 的讀數，標 stale，不讓整站停在舊版。
+# 同日使用者「整體看看產品有什麼問題」→「全都做」：推廣到所有資料來源。這支程式裡 R['x'] = … 的每個 x，今天沒抓到（沒設或是 None）、
+# 上一版 latest.json 某一區有同名的讀數，就沿用它並標 stale（stale_since＝第一次沿用的那天）。連續沿用超過 7 天就不再沿用，讓那張卡照沒有資料處理，
+# 避免某個本來就隔幾天才有的欄位被一直帶著走。沿用了哪些寫進 errors，網站頁尾的資料狀態看得到。
 try:
-    _pv = (json.load(open('../data/latest.json', encoding='utf-8')).get('onchain') or {})
-    for _k in ('mining', 'hash_ribbons'):
-        if not R.get(_k) and _pv.get(_k): R[_k] = dict(_pv[_k], stale=True); errors.append(f'{_k}: 用上一版的讀數（{_pv[_k].get("date") or (_pv[_k].get("window") or ["?"])[-1]}）')
-except Exception as e: errors.append(f'mining fallback {e}')
+    import re as _re
+    _RK = set(_re.findall(r"\bR\['([a-zA-Z0-9_]+)'\]\s*=", open(__file__, encoding='utf-8').read()))
+    _PL = json.load(open('../data/latest.json', encoding='utf-8'))
+    _PV = {}
+    for _sec, _sv in _PL.items():
+        # 價格區（K 線、均線、波動）是今天收盤算的，沿用昨天會把舊價格當今天：不沿用；options／powerlaw 在 build.py 會重組，形狀不同
+        if _sec not in ('meta', 'price') and isinstance(_sv, dict):
+            for _kk, _vv in _sv.items(): _PV.setdefault(_kk, _vv)
+    _today = str(R.get('bar_date') or LAST)
+    for _k in sorted(_RK):
+        _old = _PV.get(_k)
+        if _k in ('errors', 'options', 'powerlaw') or (_k in R and R[_k] is not None) or not isinstance(_old, dict) or not _old: continue
+        _since = _old.get('stale_since') or _today
+        try:
+            import datetime as _dtm
+            if (_dtm.date.fromisoformat(_today[:10]) - _dtm.date.fromisoformat(_since[:10])).days > 7:
+                errors.append(f'{_k}: 已沿用超過 7 天（從 {_since}），不再沿用'); continue
+        except Exception: pass
+        R[_k] = dict(_old, stale=True, stale_since=_since)
+        errors.append(f'{_k}: 今天沒抓到，用上一版的讀數（{_old.get("date") or _since}）')
+except Exception as e: errors.append(f'fallback {e}')
 with open('today.json', 'w') as _fo: json.dump(R, _fo, ensure_ascii=False, indent=1)   # 2026-11-25 用 with 確實關檔（原本靠垃圾回收關，計時的取樣執行緒抓著 frame 時檔案沒寫完整）
 print(json.dumps({k_: R[k_] for k_ in ('bar_date', 'bar', 'mayer', 'baserate') if k_ in R}, ensure_ascii=False))
 print('t5_baserate', R.get('t5_baserate')); print('errors', errors)

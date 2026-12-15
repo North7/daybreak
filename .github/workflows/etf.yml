@@ -28,8 +28,7 @@ jobs:
           git add data/etf.json data/latest.json
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "etf: $(python3 -c "import json;print(json.load(open('data/etf.json')).get('last_complete'))")"
-          git pull --rebase --autostash
-          git push
+          bash .github/ci_push.sh   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: 部署到 Cloudflare（有推新提交才部署）
         # 2026-11-25 直接接在這個工作後面（.github/actions/deploy-cf），不另開部署工作
