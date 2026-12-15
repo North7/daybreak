@@ -1802,6 +1802,50 @@ html.share .oc-srcs { display: none; }
 html.share .oc-fx .ol { height: 100%; max-height: 100%; overflow: hidden; }   /* 固定比例的框裡：圖吃掉剩下的高度，頁尾一定在框內 */
 html.share .oc-fx .ol .ol-c, html.share .oc-fx .ol[data-kind="t"] .ol-c { flex: 1 1 0; height: auto; min-height: 150px; }
 html.share .oc .shim, html.share .oc .pulse, html.share .oc-fx .shim, html.share .oc-fx .pulse { display: none !important; }
+
+/* ㊿ 2026-12-15 清爽方案 A：頁面上的卡（#oc-secs）最多四層，標籤不用框，次要的收進 ⋯；全螢幕（#oc-fx）和分享截圖照舊 */
+#oc-secs .fc { padding: 22px 24px 18px; }
+#oc-secs .fc .ol { gap: 14px; }
+#oc-secs .ld-chg { display: none; }
+#oc-secs .ol-lb { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin: 0 0 -8px; font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .05em; color: var(--k2); }
+#oc-secs .ol-lb > * + *::before { content: "·"; margin: 0 7px; color: var(--k2); font-weight: 400; }
+#oc-secs .ol-lb .sy-tag { margin: 0; padding: 0; background: none; font: inherit; font-weight: 700; color: var(--sc); vertical-align: 0; }
+#oc-secs .ol-lb .sy-tag.fl.pre { background: none; }
+#oc-secs .ol-lb .hrc { padding: 0; border: 0; font: inherit; color: var(--k2); letter-spacing: inherit; }
+#oc-secs .lb-sg { display: inline-flex; align-items: center; gap: 6px; color: var(--ac); font-weight: 700; } #oc-secs .lb-sg i { width: 7px; height: 7px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 0 var(--ac); animation: lbPing 2.4s ease-out 3; }
+@keyframes lbPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+#oc-secs .ol-t .ol-e { font-size: 11px; color: var(--k2); }
+#oc-secs .sy-v { font-weight: 500; }
+#oc-secs .ol-num { gap: 2px; }
+#oc-secs .ol:not(.xo):not(.nx) :is(.ol-src, .src-b, .ol-sig, .ol-st, .ol-pair, .sy-c, .sy-m, .ol-ctl > .md[aria-label], .ol-ctl > .more, .ol-lg, .ol-pr, .ol-f, .ol-big small) { display: none !important; }
+#oc-secs .ol.xo :is(.ol-st, .ol-pair, .sy-c, .sy-m, .ol-ctl, .ol-lg, .ol-f, .ol-sig) { animation: m-rise-s .45s var(--spring, cubic-bezier(.16, 1, .3, 1)) backwards; }
+.ol-xb { display: none; }
+#oc-secs .ol-xb { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: none; width: 34px; height: 34px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--k2); cursor: pointer; transition: background .2s, color .2s, transform .3s var(--spring, cubic-bezier(.16, 1, .3, 1)); }
+#oc-secs .ol-xb i { width: 3.5px; height: 3.5px; border-radius: 50%; background: currentColor; transition: transform .35s var(--spring, cubic-bezier(.16, 1, .3, 1)); }
+#oc-secs .ol-xb:hover, #oc-secs .ol-xb[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+#oc-secs .ol-xb:active { transform: scale(.86); }
+#oc-secs .ol-xb[aria-expanded="true"] i:nth-child(1) { transform: translateX(6.5px); } #oc-secs .ol-xb[aria-expanded="true"] i:nth-child(3) { transform: translateX(-6.5px); }
+#oc-secs .ol-xb + .fx-b { margin-left: 0; }
+#oc-secs .ol-ctl .md button { border-color: transparent; }
+/* 清單列：上面一行小字（偏向·週期），下面圖名，再下面一行說明 */
+.fr-m { grid-column: 1; grid-row: 1; display: flex; align-items: center; min-width: 0; font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .05em; color: var(--k2); }
+.fr-m:empty { display: none; }
+.fr-m .fr-l { order: 1; margin-right: 0; } .fr-m .hrc { order: 2; padding: 0; border: 0; font: inherit; color: var(--k2); } .fr-m .hrc::before { content: "·"; margin: 0 6px; }
+.fr { grid-template-rows: auto auto auto; row-gap: 2px; padding-top: 12px; padding-bottom: 12px; }
+.fr:has(.fr-m:empty) { grid-template-rows: auto auto; }
+.fr-n { grid-row: 2; } .fr:has(.fr-m:empty) .fr-n { grid-row: 1; }
+.fr-v, .fr-s { grid-row: 1 / span 2; align-self: center; } .fr > .fr-go { grid-row: 1 / span 3; }
+.fr-t { grid-row: 3; -webkit-line-clamp: 1; color: var(--k2); } .fr:has(.fr-m:empty) .fr-t { grid-row: 2; }
+@media (min-width: 701px) {
+  .fg.rw .fr { grid-template-rows: auto auto auto 1fr; }
+  .fg.rw .fr-m { grid-column: 1; grid-row: 1; } .fg.rw .fr-n { grid-row: 2; } .fg.rw .fr-v { grid-row: 3; } .fg.rw .fr-t { grid-row: 4; -webkit-line-clamp: 2; }
+  .fg.rw .fr-s, .fg.rw .fr > .fr-go { grid-row: 1 / 5; }
+  .fg.rw .fr:has(.fr-m:empty) .fr-n { grid-row: 1; } .fg.rw .fr:has(.fr-m:empty) .fr-v { grid-row: 2; } .fg.rw .fr:has(.fr-m:empty) .fr-t { grid-row: 3; }
+}
+/* 段頭：各張的偏向統計收起來，只留「N 張的看法」 */
+#oc-secs .fs-d > summary { border-color: transparent; padding-left: 0; color: var(--k2); }
+#oc-secs .fs-d:not([open]) > summary .fs-tl { display: none; }
+.fs-tn { white-space: nowrap; } .fs-d[open] .fs-tn { display: none; }
 </style>
 <style>
 /* 正式頁的基本設定（提案頁原本由外框提供）；底色由程式跟著日夜寫在 body 上 */
@@ -2834,7 +2878,7 @@ function initOC() {
     const tl = V.some(x => hk(x)) ? HRK.concat(['']).filter(h => V.some(x => hk(x) === h)).map(h => `<span class="fs-hr">${HRC(h)}${tg(V.filter(x => hk(x) === h))}</span>`).join('') : tg(V);   /* 2026-12-06 統計按短線／中線／長線分開 */
     const row = x => { const t2 = TN[x[1].tone] || TN.neu; return `<button type="button" class="fs-r" data-jump="${x[0].k}"><span class="sy-t" style="color:var(--${t2[2]})">${T(t2[0], t2[1])}${lvm(x[1])}</span><span class="fs-rb"><small>${esc(T(x[0].zh, x[0].en))}</small>${x[1].head ? `<b>${esc(x[1].head)}</b>` : ''}<span class="fs-rp">${esc(x[1].body)}</span></span></button>`; };
     const nn = V.length, bar = `<span class="fs-bar" role="img" aria-label="${esc(tg(V))}"><i class="u" style="width:${(n.up / nn * 100).toFixed(1)}%"></i><i class="d" style="width:${(n.down / nn * 100).toFixed(1)}%"></i></span>`;   /* ㊽ 票數條：綠偏多、紅偏空、灰中性 */
-    return `<div class="fs-a" style="--sc:var(--${tn[2]})"><span class="sy-t">${T('這一段的答案', 'Answer')} · ${T(tn[0], tn[1])}${bar}</span><b>${esc(txt)}</b></div><details class="fs-d"><summary${ib('每張圖的結論', 'What each chart says')}>${IC('chev')}<span class="fs-tl">${tl}</span></summary><p class="fs-q">${T('這一段要回答的問題：', 'The question here: ')}${esc(q0)}${T('　以下是每張圖各自的結論，點一列就跳到那張圖。', ' Below is what each chart says; select a row to jump to it.')}</p><div class="fs-l">${V.some(x => hk(x)) ? HRK.concat(['']).map(h => { const a = V.filter(x => hk(x) === h); return a.length ? `<p class="fs-g">${h ? HRC(h) + `<span>${T(HRN[h][3], HRN[h][4])}</span>` : `<span>${T('其他', 'Other')}</span>`}<u>${a.length}</u></p>` + a.map(row).join('') : ''; }).join('') : V.map(row).join('')}</div></details>`;
+    return `<div class="fs-a" style="--sc:var(--${tn[2]})"><span class="sy-t">${T('這一段的答案', 'Answer')} · ${T(tn[0], tn[1])}${bar}</span><b>${esc(txt)}</b></div><details class="fs-d"><summary${ib('每張圖的結論', 'What each chart says')}>${IC('chev')}<span class="fs-tn">${T(V.length + ' 張的看法', V.length + ' charts')}</span><span class="fs-tl">${tl}</span></summary><p class="fs-q">${T('這一段要回答的問題：', 'The question here: ')}${esc(q0)}${T('　以下是每張圖各自的結論，點一列就跳到那張圖。', ' Below is what each chart says; select a row to jump to it.')}</p><div class="fs-l">${V.some(x => hk(x)) ? HRK.concat(['']).map(h => { const a = V.filter(x => hk(x) === h); return a.length ? `<p class="fs-g">${h ? HRC(h) + `<span>${T(HRN[h][3], HRN[h][4])}</span>` : `<span>${T('其他', 'Other')}</span>`}<u>${a.length}</u></p>` + a.map(row).join('') : ''; }).join('') : V.map(row).join('')}</div></details>`;
   }
   function sxl(s, c) {
     if (!isT(c)) return ''; const q = hero(s), rows = s.rows, col = q.c, f = q.f || s.f, z = atv(rows, col, null), v = z[col]; if (typeof v !== 'number' || z[0] - rows[0][0] < 120) return '';
@@ -2846,7 +2890,7 @@ function initOC() {
   const SEEN = new Set(), seenK = x => x.classList.contains('fs-h') ? 'h:' + ((x.closest('.fs') || {}).id || '') : 'c:' + (x.dataset.k || '');
   const IO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { const root = document.getElementById('oc'); if (root) root.classList.add('io'); es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); SEEN.add(seenK(e.target)); IO.unobserve(e.target); } }); }, { rootMargin: '0px 0px 8% 0px' }) : null;   /* 2026-12-07：從「進畫面 6% 才開始」改成「離畫面底 8% 就開始」，快速往下滑時不會先看到一片空白再淡入 */
   /* 把一張卡片的內容排成固定的四層：圖名 → 數字＋結論 → 控制＋圖 → 補充 */
-  function tidy(ol, sayH, sigH) {
+  function tidy0(ol, sayH, sigH) {
     const q = sel => ol.querySelector(sel), t = q('.ol-t'); if (!t) return;
     if (sigH) t.insertAdjacentHTML('afterend', sigH);
     const ctl = q('.ol-ctl'), lb = q('.ol-b'); if (ctl && lb) lb.insertBefore(ctl, lb.firstChild);
@@ -2856,7 +2900,22 @@ function initOC() {
     if (say) hl.appendChild(say); else if (sayH) hl.insertAdjacentHTML('beforeend', sayH);
     if (!hl.children.length) hl.remove(); else if (hl.children.length === 1) hl.classList.add('solo');
     const sx = q('.ol-sx'), how = q('.ol-how'); if (sx || how) { const f = document.createElement('div'); f.className = 'ol-f'; [sx, how].forEach(e2 => { if (e2) f.appendChild(e2); }); ol.appendChild(f); }
+  }  /* ㊿ 2026-12-15 清爽方案 A（使用者看了三版效果圖「照建議用 A」）：頁面上的卡最多四層＝小字標籤行（異動點·偏向·週期）→ 標題 → 大數字＋一句 → 圖。
+     日期、來源、狀態行、並排數字、會改變看法、證據、範圍／排法／角度切換、圖例、底部統計和說明，都收進標題列的「⋯」（點了在原地長出來，全螢幕照舊全部攤開）。
+     標籤不用框：偏向是方向色的字、週期是灰字、中間一個點；異動是一顆強調色圓點加字。只在頁面上（#oc-secs）做，全螢幕、分享截圖不動 */
+  function tidy(ol, sayH, sigH) { tidy0(ol, sayH, sigH); if (!SHARE && ol.closest('#oc-secs')) cleanA(ol); }
+  function cleanA(ol) {
+    const q = sel => ol.querySelector(sel), t = q('.ol-t'); if (!t || ol.querySelector(':scope > .ol-lb, .ol-a > .ol-lb')) return;
+    const lb = document.createElement('p'); lb.className = 'ol-lb'; const sg = q('.ol-sig'), tag = q('.sy-v .sy-tag'), hr = q('.sy-v .hrc');
+    if (sg && !sg.classList.contains('on')) lb.insertAdjacentHTML('beforeend', `<span class="lb-sg"><i></i>${T('異動', 'Signal')}</span>`);
+    if (tag) { const h = tag.closest('[style*="--sc"]'), sc = h ? h.style.getPropertyValue('--sc') : ''; if (sc) tag.style.setProperty('--sc', sc); lb.appendChild(tag); } if (hr) lb.appendChild(hr);
+    const fk = (ol.closest('.fc') || {}).dataset || {}; if (/^(q|t|x)_/.test(fk.k || '')) { ol.classList.add('nx'); if (lb.children.length) t.parentNode.insertBefore(lb, t); return; }   /* 今天頁的概覽卡和清單卡本來就短，不加 ⋯、不收東西 */
+    if (lb.children.length) t.parentNode.insertBefore(lb, t);
+    const hide = '.ol-src, .src-b, .ol-sig, .ol-st, .ol-pair, .sy-c, .sy-m, .ol-ctl > .md[aria-label], .ol-ctl > .more, .ol-lg, .ol-pr:not(:empty), .ol-f, .ol-big small';
+    if (ol.querySelector(hide) && !t.querySelector('.ol-xb')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ol-xb'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', T('日期、來源、證據和圖的設定', 'Date, source, evidence and chart settings')); b.innerHTML = '<i></i><i></i><i></i>';
+      const fxb = t.querySelector('.fx-b'); if (fxb) t.insertBefore(b, fxb); else t.appendChild(b); }
   }
+
   function fill(ol, c, key, flat) {
     if (c.modes && !c.xy) { const m0 = c.modes[c._m || 0]; if (m0 && (m0.xy || m0.list)) c = Object.assign({}, c, m0); }   /* ㊶ 2026-11-26：時間序列卡的某個檢視可以是 xy 圖（例：lthrl 的退潮對齊）或清單（例：stk 的「BTC 跟著跌多少」），換到那個檢視就照那種卡畫 */
     ol.classList.toggle('m-mo', MORPH === key); ol._pin = ol._iso = null;   /* ㉟ 4 換範圍時這次重畫不重播進場動畫，圖自己變形過去 */
@@ -2914,7 +2973,7 @@ function initOC() {
     box.classList.add('rw');
     /* ㊽-2（2026-12-08 使用者：「右側每個區塊下面都有大面積空白，每行右側圖又太小」）：電腦上清單列排在主卡右邊、平分主卡的高度，每列左邊文字、右邊一張放大的小圖；
        超過 7 列時右邊放 6 列，其餘排在主卡下面兩欄（.frl2），右欄才不會比主卡長一大截。手機照舊一列一列（.frl2 接在後面看起來是同一串）。小圖跟著列的大小重畫（ResizeObserver）。 */
-    const KB = rest.length > 7 ? 6 : rest.length, rowH = ([c, i], j) => { const sg = sgOn(c); return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span>${NWC(c)}</b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; };
+    const KB = rest.length > 7 ? 6 : rest.length, rowH = ([c, i], j) => { const sg = sgOn(c); return `<button type="button" class="fr${sg ? ' sg' : ''}" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n">${sg ? '<span class="ag-sig" aria-hidden="true"><i></i></span>' : ''}<span>${esc(T(c.zh, c.en))}</span>${NWC(c)}</b><span class="fr-m">${rowLean(c)}</span><span class="fr-t">${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`; };
     box.innerHTML = `<article class="fc ld${ph ? ' ph' : ''}${c0.wide ? ' w' : ''}" data-k="${esc(c0.k)}" style="--i:0">${chgOf(c0) ? `<span class="ld-chg">${li ? T('今天有變，排到前面', 'Changed today, moved up') : T('今天有變', 'Changed today')}</span>` : ''}<div class="ol" id="oc-ol${k}_${li}"></div></article><div class="frl" data-k="_rows${k}" style="--i:1;--n:${KB}">` +
       rest.slice(0, KB).map(rowH).join('') + '</div>' + (rest.length > KB ? `<div class="frl frl2" data-k="_rows${k}b" style="--i:2">${rest.slice(KB).map((x, j) => rowH(x, j)).join('')}</div>` : '');
     if (IO) box.querySelectorAll('.fc, .frl').forEach(el => { if (SEEN.has(seenK(el))) el.classList.add('in'); else IO.observe(el); });
@@ -2937,7 +2996,7 @@ function initOC() {
   function renderLab(k) {
     const g = G[k - 1], box = $('#oc-g' + k), t0 = tE - 365, all = g.charts.map((c, i) => [c, i]);
     box.classList.add('rw', 'lab');
-    const rowH = ([c, i], j) => `<button type="button" class="fr" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n"><span>${esc(T(c.zh, c.en))}</span>${NWC(c)}</b><span class="fr-t">${rowLean(c)}${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`;
+    const rowH = ([c, i], j) => `<button type="button" class="fr" data-fx="${k}_${i}" data-k="${esc(c.k)}" style="--j:${j}" aria-label="${esc(T(c.zh, c.en) + T('：打開這張圖', ': open this chart'))}"><span class="fr-a"><b class="fr-n"><span>${esc(T(c.zh, c.en))}</span>${NWC(c)}</b><span class="fr-m">${rowLean(c)}</span><span class="fr-t">${esc(rowLine(c))}</span></span><span class="fr-v" id="oc-v${k}-r${i}">${esc(rowVal(c))}</span><span class="fr-s" id="oc-s${k}-r${i}"></span><span class="fr-go" aria-hidden="true">${IC('go')}</span></button>`;
     box.innerHTML = `<button type="button" class="lab-t" aria-expanded="false" aria-controls="oc-lab${k}"><span class="lab-n">${T('研究庫', 'Research shelf')} <b>${all.length}</b> ${T('張', 'charts')}</span><span class="lab-s">${esc(T(g.sz, g.se))}</span><span class="lab-x">${T('展開', 'Show')}</span></button><div class="frl frl2 lab-l" id="oc-lab${k}" data-k="_lab${k}" hidden>${all.map(rowH).join('')}</div>`;
     SEC[k] = [];
     const t = box.querySelector('.lab-t'), l = box.querySelector('.lab-l');
@@ -3555,6 +3614,7 @@ function initOC() {
     if ((b = t.closest('[data-chid]'))) { const ix = CH.findIndex(x => x.id === b.dataset.chid); if (ix >= 0 && !CH[ix].todo) { goCh(ix); hd.scrollIntoView({ behavior: 'instant', block: 'start' }); } return; }
     if ((b = t.closest('[data-src]'))) { toast(b.dataset.src, 1); return; }   /* ㉑ 4：手機點來源圖示 */
     if ((b = t.closest('.sy-d'))) { b.closest('.ol-say').classList.toggle('open'); return; }
+    if ((b = t.closest('#oc-secs .ol-xb'))) { const o = b.closest('.ol'), on = o.classList.toggle('xo'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on && o._L && o._L.redraw) try { o._L.redraw(); } catch (e) {} return; }   /* ㊿ ⋯ 在原地長出收起來的東西 */
     if ((b = t.closest('#oc-secs .rl.tdx .rl-more'))) { b.closest('.rl').classList.add('all'); b.remove(); return; }   /* 2026-12-15 今天頁：另外 N 條 */
     if ((b = t.closest('#oc-secs .rl.tdx .rl-r.dx')) && !t.closest('a, button')) { const o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }   /* 2026-12-15 今天頁：點一條展開說明 */
     if (fx && t.closest('#oc-fx') && !$('#oc-fx').dataset.drag && !t.closest('button, a, summary, details, input, .ol-c, .or, .ol-lg span[data-s]')) { closeFx(); return; }   /* ㉟ 3 點圖例是單看一條，不是關掉放大檢視（2026-11-18 使用者：「一點卡片就被縮小關閉了」） */
