@@ -221,18 +221,18 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .sh:focus-visible { border-color: color-mix(in srgb, var(--ink) 60%, transparent); }
 .lv.flat .sh.front { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; cursor: default; border-color: transparent; }
 
-.sh .big { font-family: var(--fn, inherit); font-weight: var(--fw, 400); font-stretch: var(--fst, 100%); font-size: 10.4cqw; line-height: 1; letter-spacing: var(--fls, -.05em); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh .big { font-family: var(--fn, inherit); font-weight: var(--fw, 400); font-stretch: var(--fst, 100%); font-size: min(10.4cqw, calc(10.4 * var(--cqcap, 100cqw) / 100)); line-height: 1; letter-spacing: var(--fls, -.05em); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.sh .s { font-size: max(12px, 1.5cqw); line-height: 1.65; color: color-mix(in srgb, var(--ink) 68%, var(--sheet)); max-width: 26em; }
-.sh .ro { margin-top: auto; font: 500 max(10px, 1.15cqw) var(--f-mono); color: var(--k2); }
+.sh .s { font-size: max(12px, min(1.5cqw, calc(1.5 * var(--cqcap, 100cqw) / 100))); line-height: 1.65; color: color-mix(in srgb, var(--ink) 68%, var(--sheet)); max-width: 26em; }
+.sh .ro { margin-top: auto; font: 500 max(10px, min(1.15cqw, calc(1.15 * var(--cqcap, 100cqw) / 100))) var(--f-mono); color: var(--k2); }
 
 .sh-m svg, .ms svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .mini { background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1.8cqw; align-items: center; padding: .7cqw; border-radius: 10px; min-width: 0; transition: background .15s; }
 .mini:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .mini:focus-visible { outline: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); }
-.mk { font: 500 max(9.5px, 1.05cqw) var(--f-mono); letter-spacing: .08em; color: var(--k2); white-space: nowrap; }
-.mv { grid-row: 2; font-family: var(--fn, inherit); font-stretch: var(--fst, 100%); font-weight: var(--fw, 400); font-size: max(14px, 2.3cqw); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mk { font: 500 max(9.5px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .08em; color: var(--k2); white-space: nowrap; }
+.mv { grid-row: 2; font-family: var(--fn, inherit); font-stretch: var(--fst, 100%); font-weight: var(--fw, 400); font-size: max(14px, min(2.3cqw, calc(2.3 * var(--cqcap, 100cqw) / 100))); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ms { grid-row: 1 / span 2; grid-column: 2; height: max(30px, 4.6cqw); min-width: 0; }
 .lv .shim { fill: none; stroke: var(--shim); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 55 945; stroke-dashoffset: 1000; animation: lvshim 6.5s linear infinite; }
 .lv .pulse { fill: none; stroke: var(--ac); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: lvpulse 3s ease-out infinite; }
@@ -243,7 +243,7 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 @keyframes lvbeat { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
 @container (max-width: 520px) {
   
-  .sh .big { font-size: 15cqw; } .sh .s { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .sh .ro { margin-top: 0; }
+  .sh .big { font-size: min(15cqw, calc(15 * var(--cqcap, 100cqw) / 100)); } .sh .s { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .sh .ro { margin-top: 0; }
   .ms { display: none; } .mini { grid-template-columns: minmax(0, 1fr); } 
 }
 
@@ -294,23 +294,23 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .os:focus-visible { border-color: color-mix(in srgb, var(--ink) 60%, transparent); }
 .os-in { position: absolute; inset: 0; padding: 2cqw 2.6cqw 2cqw; display: flex; flex-direction: column; gap: 1.4cqw; animation: lvdrift 10s ease-in-out infinite; animation-delay: var(--dl, 0s); }
 .os-h { display: flex; align-items: baseline; gap: 1.4cqw; white-space: nowrap; min-width: 0; }
-.os-h .k { font: 500 max(10px, .95cqw) var(--f-mono); letter-spacing: .12em; color: var(--k2); }
-.os-h h3 { font: 600 max(15px, 1.75cqw)/1.3 "Inter Tight", "Noto Sans TC", sans-serif; margin: 0; }
-.os-h .sub { font-size: max(12px, 1.1cqw); color: var(--k2); overflow: hidden; text-overflow: ellipsis; }
+.os-h .k { font: 500 max(10px, min(.95cqw, calc(.95 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .12em; color: var(--k2); }
+.os-h h3 { font: 600 max(15px, min(1.75cqw, calc(1.75 * var(--cqcap, 100cqw) / 100)))/1.3 "Inter Tight", "Noto Sans TC", sans-serif; margin: 0; }
+.os-h .sub { font-size: max(12px, min(1.1cqw, calc(1.1 * var(--cqcap, 100cqw) / 100))); color: var(--k2); overflow: hidden; text-overflow: ellipsis; }
 .os-b { flex: 1; min-height: 0; }
 /* 一個問題：左邊主圖，右邊佐證 */
 .og { height: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.2cqw; }
 .ol { display: flex; flex-direction: column; gap: .9cqw; min-width: 0; min-height: 0; transition: opacity .15s; }
 .ol.sw { opacity: 0; }
-.ol-n { font: 500 max(10.5px, 1cqw) var(--f-mono); letter-spacing: .1em; color: var(--k2); }
-.ol-big { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: var(--fw, 500); font-size: 7.2cqw; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ol-n { font: 500 max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .1em; color: var(--k2); }
+.ol-big { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: var(--fw, 500); font-size: min(7.2cqw, calc(7.2 * var(--cqcap, 100cqw) / 100)); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .oc .odo .oc { height: auto; background: none; transition: none; font-family: inherit; color: inherit; }
 .odo .oc { white-space: pre; }
 .odo .odr { display: inline-flex; align-items: flex-end; -webkit-user-select: none; user-select: none; }
 .odo .odv { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .ol-u { font-size: .3em; font-weight: 500; letter-spacing: .02em; margin-left: .45em; color: var(--k2); }
-.ol-big small { display: block; margin-top: .7cqw; font: 500 max(10.5px, 1cqw) var(--f-mono); letter-spacing: .04em; color: var(--k2); }
-.ol-d { font-size: max(12px, 1.2cqw); line-height: 1.65; color: color-mix(in srgb, var(--ink) 68%, var(--sheet)); max-width: 34em; }
+.ol-big small { display: block; margin-top: .7cqw; font: 500 max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .04em; color: var(--k2); }
+.ol-d { font-size: max(12px, min(1.2cqw, calc(1.2 * var(--cqcap, 100cqw) / 100))); line-height: 1.65; color: color-mix(in srgb, var(--ink) 68%, var(--sheet)); max-width: 34em; }
 .ol-c { flex: 1; min-height: 0; position: relative; }
 .ol-c svg, .or-s svg, .ov-s svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ol-c text { font: 500 10.5px var(--f-mono); fill: var(--k2); }
@@ -319,21 +319,21 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .or-r:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .or-r[aria-pressed="true"] { border-left-color: var(--ac); background: color-mix(in srgb, var(--ink) 4%, transparent); cursor: default; }
 .or-r:focus-visible { outline: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); outline-offset: -1px; }
-.or-n { font-size: max(11.5px, 1.08cqw); color: color-mix(in srgb, var(--ink) 80%, var(--sheet)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.or-v { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: 500; font-size: max(14px, 1.9cqw); font-variant-numeric: tabular-nums; white-space: nowrap; grid-row: 1 / span 2; grid-column: 2; text-align: right; }
+.or-n { font-size: max(11.5px, min(1.08cqw, calc(1.08 * var(--cqcap, 100cqw) / 100))); color: color-mix(in srgb, var(--ink) 80%, var(--sheet)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or-v { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: 500; font-size: max(14px, min(1.9cqw, calc(1.9 * var(--cqcap, 100cqw) / 100))); font-variant-numeric: tabular-nums; white-space: nowrap; grid-row: 1 / span 2; grid-column: 2; text-align: right; }
 .or-s { min-height: 0; height: 100%; max-height: 3.6cqw; }
 /* 總覽 */
 .ov { height: 100%; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3.6cqw; }
 .ov-l { display: flex; flex-direction: column; gap: 1.1cqw; min-width: 0; }
-.ov-lead { font: 500 max(15px, 1.95cqw)/1.5 "Inter Tight", "Noto Sans TC", sans-serif; text-wrap: balance; max-width: 22em; }
+.ov-lead { font: 500 max(15px, min(1.95cqw, calc(1.95 * var(--cqcap, 100cqw) / 100)))/1.5 "Inter Tight", "Noto Sans TC", sans-serif; text-wrap: balance; max-width: 22em; }
 
 .ov-c { border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 1.3cqw 1.5cqw 1.1cqw; display: flex; flex-direction: column; gap: .5cqw; min-width: 0; min-height: 0; transition: border-color .35s, background .35s; }
 .ov-c:hover { border-color: color-mix(in srgb, var(--ink) 34%, transparent); background: color-mix(in srgb, var(--ink) 3%, transparent); }
 .ov-c:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
-.ov-c .k { font: 500 max(9.5px, .9cqw) var(--f-mono); letter-spacing: .1em; color: var(--k2); }
-.ov-c .t { font: 600 max(13px, 1.4cqw)/1.35 "Inter Tight", "Noto Sans TC", sans-serif; }
-.ov-c .m { font-size: max(11px, 1cqw); color: var(--k2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ov-c .v { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: 500; font-size: max(18px, 2.7cqw); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ov-c .k { font: 500 max(9.5px, min(.9cqw, calc(.9 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .1em; color: var(--k2); }
+.ov-c .t { font: 600 max(13px, min(1.4cqw, calc(1.4 * var(--cqcap, 100cqw) / 100)))/1.35 "Inter Tight", "Noto Sans TC", sans-serif; }
+.ov-c .m { font-size: max(11px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))); color: var(--k2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-c .v { font-family: var(--fn, "Inter Tight"), "Noto Sans TC", sans-serif; font-stretch: var(--fst, 100%); font-weight: 500; font-size: max(18px, min(2.7cqw, calc(2.7 * var(--cqcap, 100cqw) / 100))); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .ov-s { flex: 1; min-height: 0; }
 .oc .shim { fill: none; stroke: var(--shim); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 55 945; stroke-dashoffset: 1000; animation: lvshim 6.5s linear infinite; }
 .oc .pulse { fill: none; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: lvpulse 3s ease-out infinite; }
@@ -364,7 +364,7 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .md button[aria-pressed="true"], .rg button[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
 .os:not(.front) .rg { visibility: hidden; }
 .rg i { width: 1px; height: 12px; background: color-mix(in srgb, var(--ink) 18%, transparent); margin: 0 6px; align-self: center; }
-.ol-lg { display: flex; flex-wrap: wrap; gap: .35cqw 1.5cqw; font: 500 max(10.5px, 1cqw)/1.35 "Inter Tight", "Noto Sans TC", sans-serif; color: var(--k2); }
+.ol-lg { display: flex; flex-wrap: wrap; gap: .35cqw 1.5cqw; font: 500 max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100)))/1.35 "Inter Tight", "Noto Sans TC", sans-serif; color: var(--k2); }
 .ol-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ol-lg i { flex: none; width: 13px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--c) 50%, var(--c2) 50%); }
 .ol-lg i.box { width: 8px; height: 8px; border-radius: 4px; opacity: .85; }
@@ -375,7 +375,7 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .ol-lg b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 2px; }
 @container (max-width: 560px) {
   .og, .ov { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .ol-big { font-size: 13cqw; } .ol-d, .os-h .sub, .or-s, .ov-s, .ov-pt { display: none; } .ol-lg { gap: 2px 10px; }
+  .ol-big { font-size: min(13cqw, calc(13 * var(--cqcap, 100cqw) / 100)); } .ol-d, .os-h .sub, .or-s, .ov-s, .ov-pt { display: none; } .ol-lg { gap: 2px 10px; }
   .rg [data-ly], .rg i { display: none; } .rg button { padding: 3px 7px; }
   .or-r { grid-template-rows: auto; padding: 7px 8px 7px 10px; } .or-v { grid-row: 1; } .os-in { padding: 14px 14px 12px; gap: 10px; }
   .ov-c { padding: 10px 12px; }
@@ -441,9 +441,9 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .oc-ch button:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
 .oc-st { transition: opacity .15s; } .oc-st.sw { opacity: 0; }
 .ol-na { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1cqw; border: 1px dashed color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 10px; padding: 3cqw; }
-.ol-na b { font: 500 max(11px, 1cqw) var(--f-mono); letter-spacing: .1em; color: var(--ac); }
-.ol-na p { font-size: max(13px, 1.3cqw); line-height: 1.7; color: color-mix(in srgb, var(--ink) 72%, var(--sheet)); max-width: 30em; }
-.ol-pr { font-size: max(11.5px, 1.08cqw); line-height: 1.5; color: var(--k2); min-height: 1.5em; display: flex; flex-wrap: wrap; align-items: center; }
+.ol-na b { font: 500 max(11px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .1em; color: var(--ac); }
+.ol-na p { font-size: max(13px, min(1.3cqw, calc(1.3 * var(--cqcap, 100cqw) / 100))); line-height: 1.7; color: color-mix(in srgb, var(--ink) 72%, var(--sheet)); max-width: 30em; }
+.ol-pr { font-size: max(11.5px, min(1.08cqw, calc(1.08 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--k2); min-height: 1.5em; display: flex; flex-wrap: wrap; align-items: center; }
 .ol-pr b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; margin-right: .8em; }
 .ol-pr i { width: 1px; height: 11px; background: color-mix(in srgb, var(--ink) 22%, transparent); margin: 0 .9em; }
 .ov.mp { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.6cqw; }
@@ -457,10 +457,10 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .ov-ls { display: flex; flex-direction: column; margin-top: auto; }
 .ov-c.ov-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; column-gap: 1.2cqw; align-items: baseline; padding: .5cqw .4cqw; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 0; background: none; min-height: 0; text-align: left; }
 .ov-c.ov-r:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
-.ov-r .k { grid-column: 1; } .ov-r .t { grid-column: 2; } .ov-r .v { grid-column: 3; grid-row: 1; font-size: max(14px, 1.5cqw); }
-.ov.mp .ov-lead { font-size: max(14.5px, 1.65cqw); }
+.ov-r .k { grid-column: 1; } .ov-r .t { grid-column: 2; } .ov-r .v { grid-column: 3; grid-row: 1; font-size: max(14px, min(1.5cqw, calc(1.5 * var(--cqcap, 100cqw) / 100))); }
+.ov.mp .ov-lead { font-size: max(14.5px, min(1.65cqw, calc(1.65 * var(--cqcap, 100cqw) / 100))); }
 .ov-r .m, .ov-r .ov-s { display: none; }
-.ov-part { font: 500 max(11px, 1.05cqw) var(--f-mono); letter-spacing: .04em; color: var(--ac); }
+.ov-part { font: 500 max(11px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .04em; color: var(--ac); }
 @container (max-width: 560px) { .ov.mp { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .ov.mp .ov-ls, .ov.mp .ov-lead { display: none; } .ol-pr { display: none; } }
 @media (max-width: 860px) {
   .oc-l { gap: 0; } .oc-ch { position: absolute; left: 0; right: 0; top: 40px; overflow-x: auto; scrollbar-width: none; }
@@ -487,7 +487,7 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .fc { container-type: inline-size; min-width: 0; background: var(--sheet); border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 30px 60px -44px var(--shadow); transition: background-color .6s, border-color .35s, opacity .35s; }
 .fc:hover { border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
 .fc .ol { gap: 8px; height: 100%; }
-.fc .ol-big { font-size: clamp(30px, 7.2cqw, 44px); }
+.fc .ol-big { font-size: clamp(30px, min(7.2cqw, calc(7.2 * var(--cqcap, 100cqw) / 100)), 44px); }
 .fc .ol-d { display: block; font-size: 13px; line-height: 1.65; max-width: none; }
 .fc .ol-lg { font-size: 11.5px; gap: 3px 14px; }
 .fc .ol-pr { display: flex; font-size: 11.5px; }
@@ -500,7 +500,7 @@ ol.steps li b { color: var(--ink); font-weight: 600; }
 .d3-tip b { color: var(--ink); font-weight: 500; font-size: 12px; }
 .d3-sc { display: flex; align-items: center; gap: 10px; font: 500 10.5px var(--f-mono); color: var(--k2); margin-top: 8px; } .d3-sc input { flex: 1; min-width: 0; accent-color: var(--ac); } .d3-sc output { color: var(--ink); min-width: 13ch; text-align: right; white-space: nowrap; }
 html.share .d3-hint, html.share .d3-sc input, html.share .d3-sc span { display: none; } html.share .d3-sc output { text-align: left; min-width: 0; font-size: 12.5px; } html.share .d3-n { font-size: 12.5px; }
-.d3-n { margin: 6px 0 0; font-size: max(11px, 1cqw); line-height: 1.5; color: var(--k2); }
+.d3-n { margin: 6px 0 0; font-size: max(11px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--k2); }
 .fc .ol-na { min-height: 240px; }
 .ol-t .md + .md { margin-left: 4px; }
 .fx-b { margin-left: auto; flex: none; font: 500 10.5px var(--f-mono); letter-spacing: .05em; color: var(--k2); background: none; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 999px; padding: 3px 10px; cursor: pointer; transition: color .15s, border-color .15s; }
@@ -522,17 +522,17 @@ html.share .d3-hint, html.share .d3-sc input, html.share .d3-sc span { display: 
   .oc-fx .os { width: 96vw; height: 92vh; }
 }
 /* 圖名是標題，不是小字 */
-h4.ol-n { margin: 0; font: 600 max(16px, 1.55cqw)/1.3 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: 0; color: var(--ink); min-width: 0; }
+h4.ol-n { margin: 0; font: 600 max(16px, min(1.55cqw, calc(1.55 * var(--cqcap, 100cqw) / 100)))/1.3 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: 0; color: var(--ink); min-width: 0; }
 .fc h4.ol-n { font-size: 17px; }
 .ol-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .ol-ctl .md { flex-wrap: wrap; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .ol-ctl .md + .md { margin-left: 0; padding-left: 10px; border-left: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.ol-k { font: 500 max(10.5px, 1cqw) var(--f-mono); letter-spacing: .08em; color: var(--k2); margin-top: 4px; }
+.ol-k { font: 500 max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .08em; color: var(--k2); margin-top: 4px; }
 .fc .ol-k { font-size: 11px; }
 .fc .ol-lg { font-size: 12px; }
 .ol-lg span { white-space: normal; max-width: 100%; min-width: 0; } .ol-lg b { white-space: nowrap; }
 @media (max-width: 860px) { .fc h4.ol-n { font-size: 16.5px; } }
-.ol-st { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; font-size: max(12.5px, 1.2cqw); line-height: 1.5; color: var(--k2); }
+.ol-st { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; font-size: max(12.5px, min(1.2cqw, calc(1.2 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--k2); }
 .ol-st i { flex: none; width: 7px; height: 7px; border-radius: 50%; margin-right: -6px; }
 .ol-st b { font-weight: 600; color: var(--ink); }
 .ol-st span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
@@ -551,12 +551,12 @@ h4.ol-n { margin: 0; font: 600 max(16px, 1.55cqw)/1.3 "Inter Tight", "Noto Sans 
 /* ══ 第十一輪：讀數清單、月度格子、週期儀 ══ */
 .rl { display: flex; flex-direction: column; }
 .rl-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
-.rl-n { font-size: max(13.5px, 1.25cqw); color: var(--ink); }
-.rl-v { font: 500 max(15px, 1.45cqw) "Inter Tight", "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rl-n { font-size: max(13.5px, min(1.25cqw, calc(1.25 * var(--cqcap, 100cqw) / 100))); color: var(--ink); }
+.rl-v { font: 500 max(15px, min(1.45cqw, calc(1.45 * var(--cqcap, 100cqw) / 100))) "Inter Tight", "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
 .rl-b { grid-column: 1 / -1; position: relative; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .rl-b i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 .rl-b u { position: absolute; top: -3px; bottom: -3px; width: 1.5px; margin-left: -1.5px; background: var(--ink); opacity: .6; }
-.rl-d { grid-column: 1 / -1; font-size: max(12px, 1.05cqw); line-height: 1.5; color: var(--k2); }
+.rl-d { grid-column: 1 / -1; font-size: max(12px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--k2); }
 .fc .rl-n { font-size: 14px; } .fc .rl-v { font-size: 15.5px; } .fc .rl-d { font-size: 12px; }
 .mg { overflow-x: auto; }
 .mg table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font: 500 10.5px var(--f-mono); font-variant-numeric: tabular-nums; }
@@ -569,15 +569,15 @@ h4.ol-n { margin: 0; font: 600 max(16px, 1.55cqw)/1.3 "Inter Tight", "Noto Sans 
 .dl-r text { font: 500 10.5px var(--f-mono); fill: var(--k2); }
 .dl-r text.mk { font: 500 10px "Inter Tight", "Noto Sans TC", sans-serif; }
 .dl-r text.big { font: 600 15px "Inter Tight", "Noto Sans TC", sans-serif; }
-.dl-rd { justify-content: center; min-height: 1.5em; font-size: max(11.5px, 1.02cqw); }
-.dl-lg { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: max(11.5px, 1.02cqw); color: var(--k2); }
+.dl-rd { justify-content: center; min-height: 1.5em; font-size: max(11.5px, min(1.02cqw, calc(1.02 * var(--cqcap, 100cqw) / 100))); }
+.dl-lg { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: max(11.5px, min(1.02cqw, calc(1.02 * var(--cqcap, 100cqw) / 100))); color: var(--k2); }
 .dl-lg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--ink); }
 .dl-lg i { width: 7px; height: 7px; border-radius: 50%; }
-.dl-lg em { font: 500 max(10.5px, .95cqw) var(--f-mono); font-style: normal; color: var(--k2); }
-.dl-lg small { flex-basis: 100%; text-align: center; font-size: max(10.5px, .92cqw); color: var(--k2); }
+.dl-lg em { font: 500 max(10.5px, min(.95cqw, calc(.95 * var(--cqcap, 100cqw) / 100))) var(--f-mono); font-style: normal; color: var(--k2); }
+.dl-lg small { flex-basis: 100%; text-align: center; font-size: max(10.5px, min(.92cqw, calc(.92 * var(--cqcap, 100cqw) / 100))); color: var(--k2); }
 .dl-c { min-width: 0; max-height: 100%; overflow: hidden; align-self: center; }
-.dl-h { font: 500 max(10.5px, .95cqw) var(--f-mono); letter-spacing: .04em; color: var(--k2); padding-bottom: 6px; }
-.dl-c .rl-r { padding: 6px 0; } .dl-c .rl-d { display: none; } .dl-c .rl-n { font-size: max(12.5px, 1.12cqw); } .dl-c .rl-v { font-size: max(13.5px, 1.25cqw); }
+.dl-h { font: 500 max(10.5px, min(.95cqw, calc(.95 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .04em; color: var(--k2); padding-bottom: 6px; }
+.dl-c .rl-r { padding: 6px 0; } .dl-c .rl-d { display: none; } .dl-c .rl-n { font-size: max(12.5px, min(1.12cqw, calc(1.12 * var(--cqcap, 100cqw) / 100))); } .dl-c .rl-v { font-size: max(13.5px, min(1.25cqw, calc(1.25 * var(--cqcap, 100cqw) / 100))); }
 @container (max-width: 560px) { .dl { grid-template-columns: minmax(0, 1fr); } .dl-c { display: none; } }
 /* ══ 第十二輪：今天。晨報的頭部、文字型的卡片 ══ */
 .fc.w { grid-column: 1 / -1; }
@@ -619,8 +619,8 @@ h4.ol-n { margin: 0; font: 600 max(16px, 1.55cqw)/1.3 "Inter Tight", "Noto Sans 
 .ov.br { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4cqw; align-items: center; }
 .ov.br .ov-l { gap: 1.6cqw; justify-content: center; }
 
-.br-h { margin: 0; font: 600 max(22px, 3.5cqw)/1.28 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.005em; text-wrap: balance; color: var(--ink); }
-.br-s { font-size: max(14px, 1.55cqw); line-height: 1.75; color: color-mix(in srgb, var(--ink) 74%, var(--sheet)); max-width: 36em; }
+.br-h { margin: 0; font: 600 max(22px, min(3.5cqw, calc(3.5 * var(--cqcap, 100cqw) / 100)))/1.28 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.005em; text-wrap: balance; color: var(--ink); }
+.br-s { font-size: max(14px, min(1.55cqw, calc(1.55 * var(--cqcap, 100cqw) / 100))); line-height: 1.75; color: color-mix(in srgb, var(--ink) 74%, var(--sheet)); max-width: 36em; }
 
 @container (max-width: 560px) { .ov.br { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; } .br-h { font-size: 22px; } .br-s { font-size: 13.5px; line-height: 1.65; }   }
 /* ══ 第十三輪：出場。跑道和模擬器 ══ */
@@ -915,45 +915,45 @@ html.share .sy-v > .hrc { display: none !important; }
 /* ══ 今天頁的頭部：一張海報。最粗的大標題、撐滿寬度的巨大收盤價（上面壓近 20 天的價格線）、三個用色的大數字 ══ */
 .ov.br { display: flex; flex-direction: column; gap: min(1.1cqw, 1.6cqh); align-items: stretch; }
 .ov.br .ov-l { gap: min(1.1cqw, 1.6cqh); justify-content: flex-start; }
-.bp-top { display: flex; align-items: center; gap: 1.4cqw; font: 500 max(10px, 1.05cqw) var(--f-mono); letter-spacing: .1em; color: var(--k2); white-space: nowrap; }
+.bp-top { display: flex; align-items: center; gap: 1.4cqw; font: 500 max(10px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .1em; color: var(--k2); white-space: nowrap; }
 .bp-top i { flex: 1; height: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
-.bp-tag { background: var(--ac); color: var(--bg); font: 800 max(11px, 1.2cqw)/1 "Noto Sans TC", sans-serif; letter-spacing: .14em; padding: .5cqw 1cqw; }
-.br-h { margin: 0; font: 900 clamp(22px, min(5.6cqw, 6.4cqh), 84px)/1.1 "Archivo", "Noto Sans TC", sans-serif; font-stretch: 92%; letter-spacing: -.012em; text-wrap: balance; color: var(--ink); }
-.ov.br .br-h.lg { font-size: clamp(20px, min(4.6cqw, 5.4cqh), 70px); }
-.ov.br .br-h.xl { font-size: clamp(18px, min(3.8cqw, 4.6cqh), 58px); }
-.bp-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em 2cqw; padding-top: 1cqw; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font: 500 max(10px, 1.05cqw) var(--f-mono); letter-spacing: .08em; color: var(--k2); }
+.bp-tag { background: var(--ac); color: var(--bg); font: 800 max(11px, min(1.2cqw, calc(1.2 * var(--cqcap, 100cqw) / 100)))/1 "Noto Sans TC", sans-serif; letter-spacing: .14em; padding: .5cqw 1cqw; }
+.br-h { margin: 0; font: 900 clamp(22px, min(min(5.6cqw, calc(5.6 * var(--cqcap, 100cqw) / 100)), 6.4cqh), 84px)/1.1 "Archivo", "Noto Sans TC", sans-serif; font-stretch: 92%; letter-spacing: -.012em; text-wrap: balance; color: var(--ink); }
+.ov.br .br-h.lg { font-size: clamp(20px, min(min(4.6cqw, calc(4.6 * var(--cqcap, 100cqw) / 100)), 5.4cqh), 70px); }
+.ov.br .br-h.xl { font-size: clamp(18px, min(min(3.8cqw, calc(3.8 * var(--cqcap, 100cqw) / 100)), 4.6cqh), 58px); }
+.bp-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em 2cqw; padding-top: 1cqw; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font: 500 max(10px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .08em; color: var(--k2); }
 .bp-bar > span { white-space: nowrap; }   /* 2026-12-12 Codex 檢視：英文 375px 日漲跌被截成「+0.」；兩段各自不斷行，放不下就整段換到下一行 */
 .bp-big:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; }
 .bp-bar b { color: var(--ink); font-weight: 500; }
 .bp-big { position: relative; cursor: ew-resize; touch-action: pan-y; }
-.bp-n { position: relative; z-index: 1; display: inline-block; font: 900 min(25cqw, 24cqh)/.84 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; letter-spacing: -.005em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); -webkit-text-stroke: .06em var(--bg); paint-order: stroke fill; }
+.bp-n { position: relative; z-index: 1; display: inline-block; font: 900 min(min(25cqw, calc(25 * var(--cqcap, 100cqw) / 100)), 24cqh)/.84 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; letter-spacing: -.005em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); -webkit-text-stroke: .06em var(--bg); paint-order: stroke fill; }
 /* 2026-12-07：價格線從大數字「後面」穿過，數字外圈一道底色描邊把線斷開，不再畫在字上（手機上橘線穿過 46,386） */
 .bp-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .bp-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--ac); pointer-events: none; }
-.bp-hint { margin: 0; text-align: right; font: 500 max(10px, .95cqw) var(--f-mono); letter-spacing: .06em; color: var(--k2); }
+.bp-hint { margin: 0; text-align: right; font: 500 max(10px, min(.95cqw, calc(.95 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .06em; color: var(--k2); }
 .bp-bot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3cqw; padding-top: 1.3cqw; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
 .bp-chips { display: flex; flex-wrap: wrap; gap: .8cqw; margin-bottom: .9cqw; }
-.bp-chip { display: inline-flex; align-items: center; gap: .7cqw; font: 800 max(11px, 1.15cqw)/1 "Noto Sans TC", sans-serif; padding: .55cqw 1.1cqw; border: 1.5px solid var(--ink); }
+.bp-chip { display: inline-flex; align-items: center; gap: .7cqw; font: 800 max(11px, min(1.15cqw, calc(1.15 * var(--cqcap, 100cqw) / 100)))/1 "Noto Sans TC", sans-serif; padding: .55cqw 1.1cqw; border: 1.5px solid var(--ink); }
 .bp-chip.on { background: var(--ac); border-color: var(--ac); color: var(--bg); }
 .bp-chip i { width: .55cqw; height: .55cqw; min-width: 5px; min-height: 5px; background: currentColor; }
-.ov.br .br-s { margin: 0; font-size: max(12.5px, min(1.5cqw, 2.3cqh)); line-height: 1.7; color: color-mix(in srgb, var(--ink) 80%, var(--sheet)); max-width: none; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ov.br .br-s { margin: 0; font-size: max(12.5px, min(min(1.5cqw, calc(1.5 * var(--cqcap, 100cqw) / 100)), 2.3cqh)); line-height: 1.7; color: color-mix(in srgb, var(--ink) 80%, var(--sheet)); max-width: none; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .bp-kp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bp-k { display: flex; flex-direction: column; gap: .5cqw; min-width: 0; padding: 0 0 0 1.5cqw; border-left: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.bp-k span { font-size: max(11px, 1.15cqw); color: var(--k2); }
-.bp-k b { font: 900 clamp(22px, min(4.6cqw, 8.2cqh), 76px)/.95 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bp-k em { font: 500 max(11px, 1.15cqw) var(--f-mono); font-style: normal; color: var(--ink); }
+.bp-k span { font-size: max(11px, min(1.15cqw, calc(1.15 * var(--cqcap, 100cqw) / 100))); color: var(--k2); }
+.bp-k b { font: 900 clamp(22px, min(min(4.6cqw, calc(4.6 * var(--cqcap, 100cqw) / 100)), 8.2cqh), 76px)/.95 "Archivo", "Inter Tight", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-k em { font: 500 max(11px, min(1.15cqw, calc(1.15 * var(--cqcap, 100cqw) / 100))) var(--f-mono); font-style: normal; color: var(--ink); }
 /* 2026-12-07：三格＝今天的轉折價位（notes.watch，有上有下），照價位高到低排，距離照方向上色（上方綠、下方紅）。
    原本固定放出場價位（離現價 +52% 到 +170%），往上的距離用強調色，和綠漲紅跌不一致，也和頭條、轉折點寫的價位對不上 */
-.bp-k small { font-size: max(10.5px, 1cqw); line-height: 1.5; color: var(--k2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-@container (max-width: 560px) { .bp-bot { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bp-n { font-size: 27cqw; } .br-h { font-size: 7.4cqw; } .bp-top span:nth-of-type(1) { display: none; } .bp-k { padding-left: 10px; } .bp-k b { font-size: 8.4cqw; } .bp-hint { display: none; } }
+.bp-k small { font-size: max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--k2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@container (max-width: 560px) { .bp-bot { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bp-n { font-size: min(27cqw, calc(27 * var(--cqcap, 100cqw) / 100)); } .br-h { font-size: min(7.4cqw, calc(7.4 * var(--cqcap, 100cqw) / 100)); } .bp-top span:nth-of-type(1) { display: none; } .bp-k { padding-left: 10px; } .bp-k b { font-size: min(8.4cqw, calc(8.4 * var(--cqcap, 100cqw) / 100)); } .bp-hint { display: none; } }
 /* 六頁共用的海報版型 */
 .os-b.pp { display: flex; flex-direction: column; gap: min(1.3cqw, 2cqh); }
 .os-b.pp > .ov { flex: 1 1 0; min-height: 0; height: auto; }
 .pp-h { display: flex; flex-direction: column; gap: min(1cqw, 1.5cqh); padding-bottom: min(1.1cqw, 1.7cqh); border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.pp-hl { font-size: clamp(19px, min(3.9cqw, 5.3cqh), 60px); line-height: 1.14; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.pp-hl.lg { font-size: clamp(17px, min(3.2cqw, 4.4cqh), 50px); }
-.pp-hl.xl { font-size: clamp(16px, min(2.6cqw, 3.6cqh), 42px); }
-.oc-hd .os.front .os-b.pp .ol-big { font-size: min(13.5cqw, 18cqh); line-height: .88; white-space: nowrap; }
+.pp-hl { font-size: clamp(19px, min(min(3.9cqw, calc(3.9 * var(--cqcap, 100cqw) / 100)), 5.3cqh), 60px); line-height: 1.14; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pp-hl.lg { font-size: clamp(17px, min(min(3.2cqw, calc(3.2 * var(--cqcap, 100cqw) / 100)), 4.4cqh), 50px); }
+.pp-hl.xl { font-size: clamp(16px, min(min(2.6cqw, calc(2.6 * var(--cqcap, 100cqw) / 100)), 3.6cqh), 42px); }
+.oc-hd .os.front .os-b.pp .ol-big { font-size: min(min(13.5cqw, calc(13.5 * var(--cqcap, 100cqw) / 100)), 18cqh); line-height: .88; white-space: nowrap; }
 .oc-hd .os.front .os-b.pp .ol-big small { margin-top: min(.7cqw, 1cqh); }
 .oc-hd .os.front .os-b.pp .ol-u { font-family: "Inter Tight", "Noto Sans TC", sans-serif; font-stretch: 100%; font-weight: 600; }
 /* 頭部的卡片同時是寬和高的容器：裡面的字級可以跟著兩邊取小的 */
@@ -1015,9 +1015,9 @@ html.share .sy-v > .hrc { display: none !important; }
   .oc-hd .os:not(.front) { cursor: pointer; }
   .oc-hd .os:not(.front):hover { border-color: color-mix(in srgb, var(--ink) 38%, transparent); }
   .oc-hd .os:not(.front) .os-pw { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 3cqw; row-gap: .9cqw; align-content: start; }
-  .pw-k { grid-column: 1; font: 500 max(10.5px, 1cqw) var(--f-mono); letter-spacing: .06em; color: var(--k2); }
-  .pw-n { grid-column: 1; font: 600 clamp(34px, 7cqw, 96px)/1 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pw-l { grid-column: 1; margin: 0; font-size: max(13px, 1.45cqw); line-height: 1.5; color: var(--soft); max-width: 24em; }
+  .pw-k { grid-column: 1; font: 500 max(10.5px, min(1cqw, calc(1 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .06em; color: var(--k2); }
+  .pw-n { grid-column: 1; font: 600 clamp(34px, min(7cqw, calc(7 * var(--cqcap, 100cqw) / 100)), 96px)/1 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pw-l { grid-column: 1; margin: 0; font-size: max(13px, min(1.45cqw, calc(1.45 * var(--cqcap, 100cqw) / 100))); line-height: 1.5; color: var(--soft); max-width: 24em; }
   .pw-c { grid-column: 2; grid-row: 1 / -1; min-height: 0; }
   .pw-c svg { display: block; width: 100%; height: 100%; }
 }
@@ -1261,15 +1261,15 @@ html.share .sy-v > .hrc { display: none !important; }
 .oc-hd.tb .os:not(.front) .os-h h3 { font-size: calc(14px * var(--tbk, 4)); font-weight: 800; line-height: 1.15; }
 .oc-hd.tb .os:not(.front) .os-pw { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: calc(3px * var(--tbk, 4)); }
 .oc-hd.tb .os:not(.front) .pw-k, .oc-hd.tb .os:not(.front) .pw-l, .oc-hd.tb .os:not(.front) .pw-c { display: none; }
-.oc-hd.tb .os:not(.front) .pw-n { font: 700 21cqw/1.05 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
+.oc-hd.tb .os:not(.front) .pw-n { font: 700 min(21cqw, calc(21 * var(--cqcap, 100cqw) / 100))/1.05 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
 @media (max-width: 699px) { .oc-hd { height: 826px; } .oc-hd .os { top: 172px; } }
-@media (min-width: 700px) and (max-width: 1239px) { .oc-hd { height: calc(clamp(660px, 62vw, 880px) + 60px); } .oc-hd .os { top: 152px; height: calc(100% - 174px); } .oc-hd.tb .os:not(.front) .pw-n { font-size: 19cqw; } }
+@media (min-width: 700px) and (max-width: 1239px) { .oc-hd { height: calc(clamp(660px, 62vw, 880px) + 60px); } .oc-hd .os { top: 152px; height: calc(100% - 174px); } .oc-hd.tb .os:not(.front) .pw-n { font-size: min(19cqw, calc(19 * var(--cqcap, 100cqw) / 100)); } }
 @media (min-width: 1240px) {
   .oc-hd.tb .os:not(.front) { touch-action: none; }
   .oc-hd.tb .os:not(.front) .os-in { padding: calc(14px * var(--tbk, 4)) calc(16px * var(--tbk, 4)) calc(13px * var(--tbk, 4)); }
   .oc-hd.tb .os:not(.front) .os-h h3 { font-size: calc(17px * var(--tbk, 4)); }
   .oc-hd.tb .os:not(.front) .pw-k { display: block; font: 600 calc(10.5px * var(--tbk, 4))/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: 0; }
-  .oc-hd.tb .os:not(.front) .pw-n { font-size: 16cqw; }
+  .oc-hd.tb .os:not(.front) .pw-n { font-size: min(16cqw, calc(16 * var(--cqcap, 100cqw) / 100)); }
   .oc-hd.tb .os:not(.front) .pw-c { display: block; flex: 1; min-height: 0; }
   .oc-hd.tb .os.nochart:not(.front) .pw-c { display: none; }
   .oc-hd.tb .os.nochart:not(.front) .pw-l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: calc(5px * var(--tbk, 4)) 0 0; max-width: none; font-size: calc(11.5px * var(--tbk, 4)); line-height: 1.4; }
@@ -1547,21 +1547,21 @@ html.share .fl-was { display: none !important; }
 .oc-hd.hda .os.front::before, .oc-hd.hda .os.front::after { content: none; }
 .oc-hd.hda .os.front .os-in { padding: 0; gap: min(1.5cqw, 2.4cqh); animation: none; }
 .oc-hd.hda .os.front .os-h { flex-wrap: wrap; align-items: baseline; gap: .3cqw 1.1cqw; white-space: normal; }
-.oc-hd.hda .os.front .os-h .k { font: 500 max(11px, .95cqw) var(--f-mono); letter-spacing: .12em; color: var(--k2); }
-.oc-hd.hda .os.front .os-h h3 { font: 600 max(12px, 1.05cqw)/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .08em; color: var(--k2); }
-.oc-hd.hda .os.front .os-h .sub { display: block; flex-basis: 100%; margin-top: min(.5cqw, .8cqh); font: 900 clamp(30px, min(4.6cqw, 7.2cqh), 66px)/1.06 "Noto Sans TC", "Inter Tight", sans-serif; letter-spacing: -.01em; color: var(--ink); overflow: visible; text-overflow: clip; text-wrap: balance; }
+.oc-hd.hda .os.front .os-h .k { font: 500 max(11px, min(.95cqw, calc(.95 * var(--cqcap, 100cqw) / 100))) var(--f-mono); letter-spacing: .12em; color: var(--k2); }
+.oc-hd.hda .os.front .os-h h3 { font: 600 max(12px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100)))/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .08em; color: var(--k2); }
+.oc-hd.hda .os.front .os-h .sub { display: block; flex-basis: 100%; margin-top: min(.5cqw, .8cqh); font: 900 clamp(30px, min(min(4.6cqw, calc(4.6 * var(--cqcap, 100cqw) / 100)), 7.2cqh), 66px)/1.06 "Noto Sans TC", "Inter Tight", sans-serif; letter-spacing: -.01em; color: var(--ink); overflow: visible; text-overflow: clip; text-wrap: balance; }
 .oc-hd.hda .os.front .bp-top > span:first-of-type { display: none; }
 .oc-hd.hda .os.front .pp-h { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
-.oc-hd.hda .os.front .pp-hl { font: 700 clamp(18px, min(2.3cqw, 3.6cqh), 34px)/1.4 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: 0; max-width: 62em; -webkit-line-clamp: 3; }
+.oc-hd.hda .os.front .pp-hl { font: 700 clamp(18px, min(min(2.3cqw, calc(2.3 * var(--cqcap, 100cqw) / 100)), 3.6cqh), 34px)/1.4 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: 0; max-width: 62em; -webkit-line-clamp: 3; }
 /* ㊱ 4（同一天，使用者：「又被遮擋，另外內部儘量避免出現內部滾動條」）：固定高度在寬螢幕上裝不下（買盤的流向圖、週期的圓盤底下被切，賣壓右欄要捲）。
      改成高度跟著內容走：左欄、清單用自己的高度；會撐滿格子的圖（週期、價位、買盤、槓桿、出場）不算進高度（contain: size），
      由左欄和最小高度決定這一排多高，圖再填滿。欄內不捲動。 */
 .oc-hd.hda .os.front .os-in { position: relative; inset: auto; }
 .oc-hd.hda .os.front .os-b, .oc-hd.hda .os.front .os-b.pp > .ov { flex: none; height: auto; }
 .oc-hd.hda .os.front .dl-c { max-height: none; overflow: visible; }
-.oc-hd.hda .os.front .os-b.pp .ol-big { font-size: min(12.5cqw, 150px); }
+.oc-hd.hda .os.front .os-b.pp .ol-big { font-size: min(min(12.5cqw, calc(12.5 * var(--cqcap, 100cqw) / 100)), 150px); }
 @media (min-width: 701px) { .oc-hd.hda .os.front .ov-m:has(> .dl, > .ov-map, > .dl-r) { contain: size; min-height: clamp(440px, 32vw, 600px); } }
-.oc-hd.hda[data-pg="today"] .os.front .os-h .sub { font-size: clamp(22px, min(2.8cqw, 4.4cqh), 40px); }   /* 「今天」自己的判讀標題就是主角，問題小一號 */
+.oc-hd.hda[data-pg="today"] .os.front .os-h .sub { font-size: clamp(22px, min(min(2.8cqw, calc(2.8 * var(--cqcap, 100cqw) / 100)), 4.4cqh), 40px); }   /* 「今天」自己的判讀標題就是主角，問題小一號 */
 .oc-hd.hda .os.front .ov-m { border-left: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); padding-left: 2.4cqw; }
 @media (prefers-reduced-motion: no-preference) {
   .oc-hd.hda.hin .os.front .os-h > *, .oc-hd.hda.hin .os.front .pp-h > * { animation: hda-up .62s cubic-bezier(.16, 1, .3, 1) backwards; }
@@ -1578,8 +1578,8 @@ html.share .fl-was { display: none !important; }
   .oc-hd.hda .os.front .ov-ls { margin-top: 14px; }
   .oc-hd.hda .os.front .ov-m > .dl-r { height: auto; }
   .oc-hd.hda .os.front .ov-m:has(.ov-map) { height: 440px; }   /* 價位的階梯圖原本受卡片高度限制，平鋪後不要拉得太長 */
-  .oc-hd.hda .os.front .os-h .sub { font-size: clamp(26px, 8.2cqw, 34px); }
-  .oc-hd.hda .os.front .pp-hl { font-size: clamp(16px, 4.6cqw, 19px); }
+  .oc-hd.hda .os.front .os-h .sub { font-size: clamp(26px, min(8.2cqw, calc(8.2 * var(--cqcap, 100cqw) / 100)), 34px); }
+  .oc-hd.hda .os.front .pp-hl { font-size: clamp(16px, min(4.6cqw, calc(4.6 * var(--cqcap, 100cqw) / 100)), 19px); }
   .oc-hd.hda .os.front .ov-m { border-left: 0; padding-left: 0; }
 }
 /* ㊳ 頁首不截斷（2026-11-19，使用者：「這裡顯示不全？」，首頁那段短線／長線總結第 4 行後面被截成「…」）。
@@ -1887,12 +1887,12 @@ html:not(.share) #oc-f { display: none !important; }
 html:not(.share) .oc-hd.hda .os.front .os-in { gap: 0; }
 html:not(.share) .oc-hd.hda .os.front .os-h { margin-bottom: 14px; }
 html:not(.share) .oc-hd.hda .os.front .os-h .sub,
-html:not(.share) .oc-hd.hda[data-pg="today"] .os.front .os-h .sub { display: inline; flex-basis: auto; margin: 0; font: 600 max(12px, 1.05cqw)/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .08em; color: var(--k2); }
+html:not(.share) .oc-hd.hda[data-pg="today"] .os.front .os-h .sub { display: inline; flex-basis: auto; margin: 0; font: 600 max(12px, min(1.05cqw, calc(1.05 * var(--cqcap, 100cqw) / 100)))/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .08em; color: var(--k2); }
 html:not(.share) .oc-hd.hda .os.front .os-h .sub::before { content: "·"; margin: 0 .6em 0 .1em; color: color-mix(in srgb, var(--ink) 30%, transparent); }
 html:not(.share) .oc-hd.hda .os.front .bp-top { margin-bottom: 10px; }
 html:not(.share) .oc-hd.hda .os.front .bp-tag { background: none; color: var(--ac); padding: 0; font-weight: 600; letter-spacing: .1em; }
 html:not(.share) .oc-hd.hda .os.front .bp-top > i { opacity: .5; }
-html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(22px, min(3.6cqw, 5.4cqh), 48px); font-weight: 800; line-height: 1.3; }
+html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(22px, min(min(3.6cqw, calc(3.6 * var(--cqcap, 100cqw) / 100)), 5.4cqh), 48px); font-weight: 800; line-height: 1.3; }
 html:not(.share) .oc-hd.hda .os.front .pp-h { padding-bottom: 22px; margin-bottom: 26px; }
 html:not(.share) .oc-hd.hda .os.front .ol-big small { display: none; }
 html:not(.share) .oc-hd.hda .os.front .ov-l .ol-n { margin-bottom: 6px; }
@@ -1903,11 +1903,27 @@ html:not(.share) .oc-hd .bp-s { margin-top: 8px; }
 html:not(.share) .oc-hd .bp-kp { margin-top: 28px; }
 html:not(.share) .oc-hd .br-s .bs + .bs { margin-top: .8em; }
 @media (max-width: 700px) {
-  html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(21px, 6.2cqw, 25px); }
+  html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(21px, min(6.2cqw, calc(6.2 * var(--cqcap, 100cqw) / 100)), 25px); }
   html:not(.share) .oc-hd.hda .os.front .ov-m { margin-top: 26px; }
   html:not(.share) .oc-hd .bp-big { margin-bottom: 34px; }
   html:not(.share) .oc-hd .bp-big svg { top: auto; bottom: -30px; height: 26px; }
   html:not(.share) .oc-hd .bp-big .bp-dot { display: none; }
+}
+
+/* ㊿-4 頁首字級上限（2026-12-15，使用者：「每頁頭版字體會隨著寬度變大而變大，電腦很寬的時候字非常大，看起來很有壓迫感」）。
+     頁首的字用容器寬度（cqw）算，螢幕越寬字越大，1920px 時摘要 26px、價格 240px。規則：
+     ① 所有字級裡的 cqw 都包成 min(Ncqw, N × --cqcap ÷ 100)。--cqcap 只在頁首設 1000px，等於頁首寬過 1000px 之後字就不再長大；
+        卡片、全螢幕、分享截圖沒有設 --cqcap，照舊。
+     ② 主角再各設上限：答案和今日頭條 40px、價格 168px、指標大數字 120px、三個價位 46px。 */
+html:not(.share) #oc-hd { --cqcap: 1000px; }
+@media (min-width: 701px) {
+  html:not(.share) .oc-hd.hda .os.front .pp-hl, html:not(.share) .oc-hd .ov.br .br-h { font-size: clamp(22px, 2.9vw, 40px); }
+  html:not(.share) .oc-hd .bp-n { font-size: min(14vw, 168px); }
+  html:not(.share) .oc-hd.hda .os.front .os-b.pp .ol-big { font-size: min(9vw, 120px); }
+  html:not(.share) .oc-hd .bp-k b { font-size: clamp(28px, 3.2vw, 46px); }
+}
+@media (max-width: 700px) {
+  html:not(.share) .oc-hd.hda .os.front .pp-hl, html:not(.share) .oc-hd .ov.br .br-h { font-size: clamp(20px, 5.8vw, 24px); }
 }
 </style>
 <style>
