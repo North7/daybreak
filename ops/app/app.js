@@ -1,4 +1,4 @@
-/* 破曉運營台（2026-11-08 重做）：發文與回覆合成一個工具、兩個分頁，所有卡片同一套結構。
+/* Daybreak 運營台（2026-11-08 重做；12/15 前叫「破曉運營台」）：發文與回覆合成一個工具、兩個分頁，所有卡片同一套結構。
    今天發文：日報（data/x_post.json）、推薦圖表（data/picks.json＋data/picks/index.json）、快訊（data/flash.json）、長貼文（data/longposts.json），照建議時間排。
    回覆：data/replies.json；原文點開時才即時讀 api.fxtwitter.com。
    卡片：標頭（時間／類型／標題／狀態）→ 點開：說明 → 中文／English 或 回覆／引用 切換 → 文字＋字數 → 配圖 → 動作（主要「發到 X」，其次複製文字、存圖）→ 標記已發。
@@ -111,7 +111,7 @@
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === TAB); });
     document.querySelectorAll('.view').forEach(function (v) { v.hidden = v.id !== 'v-' + TAB; });
     history.replaceState(null, '', '#' + TAB);
-    document.title = TAB === 'replies' ? '回覆 · 破曉運營台' : '今天發文 · 破曉運營台';
+    document.title = TAB === 'replies' ? '回覆 · Daybreak 運營台' : '今天發文 · Daybreak 運營台';
   }
 
   // ---------- 共用的卡片內容 ----------
@@ -224,6 +224,8 @@
       var k = 'long:' + x.id; if (x.posted) POSTED[k] = x.posted;
       if ((DONE[k] || x.posted || SKIP[k] || '9') < TODAY) return;
       var ims = (x.images || []).map(img), L = { key: k, type: 'long', when: new Date(x.time), title: x.title || '', note: x.note, langs: {} };
+      // 2026-12-15：12/07 起長文沒寫 posted，X 同步又只看 36 小時，一週前的長文天天排在最上面「該發了」。超過 36 小時的另收一組
+      L.old = Date.now() - L.when.getTime() > 36 * 3600e3;
       ['zh', 'en'].forEach(function (lang) {
         if (!x[lang]) return;
         // 2026-11-09 使用者：長文是直接貼成一則貼文，複製要帶標題。標題語言跟這一版相同、內文開頭又沒有標題時，加在最前面（英文長文的標題前綴「(EN) 」拿掉）
@@ -239,7 +241,7 @@
 
   function postCard(p) {
     var dn = isDone(p.key), sk = isSkip(p.key), langs = Object.keys(p.langs), first = langs[0], now = Date.now();
-    var day = tpe(p.when), st = dn ? '<span class="state ok">已發</span>' : sk ? '<span class="state">不發</span>' : waitOn(p.key) ? '<span class="state wait">等新圖</span>' : p.when.getTime() <= now ? '<span class="state due">該發了</span>' : '<span class="state">稍後</span>';
+    var day = tpe(p.when), st = dn ? '<span class="state ok">已發</span>' : sk ? '<span class="state">不發</span>' : p.old ? '<span class="state">沒標記</span>' : waitOn(p.key) ? '<span class="state wait">等新圖</span>' : p.when.getTime() <= now ? '<span class="state due">該發了</span>' : '<span class="state">稍後</span>';
     var tl = day === TODAY ? hm(p.when) : (day < TODAY ? '之前 ' : '') + md(day) + ' ' + hm(p.when);
     var h = '<button class="card-h stack" data-act="toggle"><span class="row1"><span class="time">' + tl + '</span><span class="chip ' + TYPE[p.type][1] + '">' + TYPE[p.type][0] + '</span>' +
       '<span class="sp"></span>' + st + '<span class="chev">›</span></span><span class="title">' + esc(p.title) + (p.sub ? '<small>' + esc(p.sub) + '</small>' : '') + '</span></button>';
@@ -264,14 +266,16 @@
   function renderPosts() {
     var el = document.getElementById('v-today');
     var byT = function (a, b) { return a.when - b.when; };
-    var todo = POSTS.filter(function (p) { return !isDone(p.key) && !isSkip(p.key); }).sort(byT);
+    var old = POSTS.filter(function (p) { return p.old && !isDone(p.key) && !isSkip(p.key); }).sort(byT);
+    var todo = POSTS.filter(function (p) { return !p.old && !isDone(p.key) && !isSkip(p.key); }).sort(byT);
     var done = POSTS.filter(function (p) { return isDone(p.key); }).sort(byT), skipped = POSTS.filter(function (p) { return isSkip(p.key); }).sort(byT);
     var due = todo.filter(function (p) { return p.when.getTime() <= Date.now() && !waitOn(p.key); }).length;   // 等新圖的不算「該發了」
     document.getElementById('b-today').textContent = todo.length; document.getElementById('b-today').classList.toggle('zero', !todo.length);
     el.innerHTML = '<div class="summary"><span>待發 <b>' + todo.length + '</b></span>' + (due ? '<span class="warn">該發了 ' + due + '</span>' : '') + '<span>已發 <b>' + done.length + '</b></span>' + (skipped.length ? '<span>不發 <b>' + skipped.length + '</b></span>' : '') + '<span>' + md(TODAY) + ' 台北</span>' + syncNote() + '</div>' + waitBanner() +
       (todo.length ? todo.map(postCard).join('') : '<p class="empty">今天的都處理完了</p>') +
       (done.length ? '<div class="group-h">已完成</div>' + done.map(postCard).join('') : '') +
-      (skipped.length ? '<details class="group"><summary>不發 ' + skipped.length + ' 則</summary>' + skipped.map(postCard).join('') + '</details>' : '');
+      (skipped.length ? '<details class="group"><summary>不發 ' + skipped.length + ' 則</summary>' + skipped.map(postCard).join('') + '</details>' : '') +
+      (old.length ? '<details class="group"><summary>更早的長文 ' + old.length + ' 篇（超過 36 小時，X 對不到；發過的點開按「標記已發」）</summary>' + old.map(postCard).join('') + '</details>' : '');
   }
 
   // ---------- 回覆 ----------
@@ -430,6 +434,7 @@
   function syncText() {
     if (SYNC.st === 'busy' && !SYNC.at) return '<span class="dim">X 同步中…</span>';
     if (SYNC.st === 'fail') return '<span class="warn">X 同步失敗，先用手動標記</span>';
+    if (SYNC.st === 'part') return '<span class="warn">X 只同步到一部分（' + hm(SYNC.at) + '），沒打勾的發過就手動標</span>';
     return SYNC.at ? '<span class="dim">X 已同步 ' + hm(SYNC.at) + '</span>' : '';
   }
   function renderSyncNote() { Array.prototype.forEach.call(document.querySelectorAll('.syncnote'), function (e) { e.innerHTML = syncText(); }); }
@@ -456,7 +461,7 @@
     function page(cur) {
       var u = 'https://api.fxtwitter.com/2/profile/aronlabX/statuses?with_replies=true' + (cur ? '&cursor=' + encodeURIComponent(cur) : '');
       function get(tries) {   // fxtwitter 偶爾回 404，隔一下再試，最多 3 次
-        return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).catch(function (e) { if (tries <= 1) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return get(tries - 1); }); });
+        return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).catch(function (e) { if (tries <= 1) throw e; return new Promise(function (ok) { setTimeout(ok, 2500); }).then(function () { return get(tries - 1); }); });
       }
       return get(3).then(function (d) {
         var res = (d.results || []).filter(function (t) { return t.author && String(t.author.screen_name).toLowerCase() === 'aronlabx'; }), newest = 0;
@@ -474,7 +479,10 @@
         if (res.length && next && old < 2 && n < 10) return page(next);
       });
     }
-    page(null).then(function () {
+    // 2026-12-15：fxtwitter 第二頁常回 500，以前整次作廢、第一頁讀到的也丟掉（畫面變成「已回 0、待回 293」）。
+    // 改成：至少讀到一頁就照樣併進去，狀態標「只同步到一部分」；一頁都沒讀到才算失敗。
+    var part = false;
+    page(null).catch(function (e) { if (!n) throw e; part = true; }).then(function () {
       var keep = now - 48 * 3600e3;
       Object.keys(rep).forEach(function (k) { XC.rep[k] = rep[k]; });
       Object.keys(quo).forEach(function (k) { XC.quo[k] = quo[k]; });
@@ -485,7 +493,7 @@
       XC.at = now;
       try { localStorage.setItem(XK, JSON.stringify(XC)); } catch (e) {}
       var hit = applyX();
-      SYNC.st = 'ok'; SYNC.at = now;
+      SYNC.st = part ? 'part' : 'ok'; SYNC.at = now;
       if (hit) rerender(); else renderSyncNote();
     }).catch(function () { SYNC.st = 'fail'; rerender(); }).then(function () { SYNC.busy = false; });
   }
