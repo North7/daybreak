@@ -7,7 +7,7 @@
 算力 7 日均＝最後 7 個完整日、hashprice＝144 塊獎勵×收盤÷PH/s、P8 分桶凍結邊界 p67=1.063（至 2026-10-20）。
 """
 import run_timing   # 2026-11-25 計時：結束時印出各區段、各網站、主動等待各花多少秒（pipeline/run_timing.py），只記時間不改結果
-import json, math, statistics as st, datetime as dt, subprocess, sys, re, argparse
+import json, math, statistics as st, datetime as dt, subprocess, sys, re, argparse, time
 from statistics import NormalDist
 N = NormalDist().cdf
 ap = argparse.ArgumentParser()
@@ -398,11 +398,17 @@ except Exception as e: errors.append(f'lth_sth_cost_ratio {e}')
 
 # ---------- C. 挖礦 ----------
 try:
-    hr = get('https://mempool.space/api/v1/mining/hashrate/1y')
+    def _getm(url, key):   # 2026-12-15 mempool.space 偶爾回錯誤字串（同一次執行 exch_moves 也在大量查它），算力和出塊獎勵各重試 3 次
+        for k_ in range(3):
+            x_ = get(url)
+            if isinstance(x_, dict) and key in x_: return x_
+            time.sleep(8)
+        raise ValueError('%s: %s' % (url, str(x_)[:80]))
+    hr = _getm('https://mempool.space/api/v1/mining/hashrate/1y', 'hashrates')
     # 2026-12-04：mempool 標在 D 的算力是用 D−1 那天的出塊算的（和 D−1 出塊數相關 0.92、和 D 只有 0.39），日期往前一天；00:05 時標今天的那筆已經有了
     hs = [((dt.date.fromisoformat(ymd(x['timestamp'])) - dt.timedelta(days=1)).isoformat(), x['avgHashrate'] / 1e18) for x in hr['hashrates']]; hs = [x for x in hs if x[0] <= LAST]
     m7 = sum(v for _, v in hs[-7:]) / 7; p7 = sum(v for _, v in hs[-14:-7]) / 7
-    rw = get('https://mempool.space/api/v1/mining/reward-stats/144'); btcd = int(rw['totalReward']) / 1e8
+    rw = _getm('https://mempool.space/api/v1/mining/reward-stats/144', 'totalReward'); btcd = int(rw['totalReward']) / 1e8
     hp = btcd * c / (m7 * 1000)
     df = get('https://mempool.space/api/v1/difficulty-adjustment')
     R['mining'] = dict(hash7=round(m7, 1), hash7_prev=round(p7, 1), wk_chg_pct=round((m7 / p7 - 1) * 100, 2), window=[hs[-7][0], hs[-1][0]],
@@ -1846,6 +1852,12 @@ except Exception as e: errors.append(f'ndx_dd {e}')
 R.pop('_sig5', None); R.pop('_sig1', None)
 R['bd_rotation'] = R_bd
 R['errors'] = errors
+# 2026-12-15 挖礦和算力帶還是抓不到（12/15 重跑一次 mempool.space 回錯誤，build 在 hashr 卡當掉）：沿用上一版 latest.json 的讀數，標 stale，不讓整站停在舊版
+try:
+    _pv = (json.load(open('../data/latest.json', encoding='utf-8')).get('onchain') or {})
+    for _k in ('mining', 'hash_ribbons'):
+        if not R.get(_k) and _pv.get(_k): R[_k] = dict(_pv[_k], stale=True); errors.append(f'{_k}: 用上一版的讀數（{_pv[_k].get("date") or (_pv[_k].get("window") or ["?"])[-1]}）')
+except Exception as e: errors.append(f'mining fallback {e}')
 with open('today.json', 'w') as _fo: json.dump(R, _fo, ensure_ascii=False, indent=1)   # 2026-11-25 用 with 確實關檔（原本靠垃圾回收關，計時的取樣執行緒抓著 frame 時檔案沒寫完整）
 print(json.dumps({k_: R[k_] for k_ in ('bar_date', 'bar', 'mayer', 'baserate') if k_ in R}, ensure_ascii=False))
 print('t5_baserate', R.get('t5_baserate')); print('errors', errors)
