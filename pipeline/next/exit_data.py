@@ -6,13 +6,18 @@ def build(L, N, E, dn, X):
     row = lambda zh, en, v, **k: dict(zh=zh, en=en, v=v, **k)
     usd = lambda v: '$' + format(int(round(v)), ','); pc = lambda v: ('%+.1f%%' % ((v / close - 1) * 100)).replace('-', '−')
     p6 = st['p6']; mx = max(p6.values()); hit = len(st.get('steps_hit') or []); run = st['below_sma200_run']
+    # 2026-12-15 原本寫死「收盤在線的上方」並拿掉正負號，收盤跌到線下面時方向寫反（Codex 審稿抓到）；改成依實際位置寫，比例都以收盤為分母，和摘要一致
+    g2 = pc(st['sma200']).replace('−', '').replace('+', ''); up2 = st['sma200'] >= close
+    if not up2: s2z, s2e = '收盤在線的上方，線比收盤低 %s。要連 5 天收在下面才減 20%%，現在連續 %d 天。' % (g2, run), 'The close is above the line, which sits %s below it. It takes 5 straight closes below to cut 20%%; the count is %d.' % (g2, run)
+    elif run >= 5: s2z, s2e = '線在收盤上方 %s，收盤已連續 %d 天在線下方，過了 5 天的避險門檻（減 20%%）。' % (g2, run), 'The line is %s above the close; the close has been below it for %d straight days, past the 5-day hedge mark (cut 20%%).' % (g2, run)
+    else: s2z, s2e = '線在收盤上方 %s，收盤連續 %d 天在線下方，滿 5 天減 20%%。' % (g2, run), 'The line is %s above the close; the close has been below it for %d straight days. Five days cuts 20%%.' % (g2, run)
     rows = [
-      row('200 日避險線', '200-day hedge line', st['sma200'], f='usd0', bar=run / 5.0 * 100, mk=100, col='c4', nz='收盤在線的上方 %s。要連 5 天收在下面才減 20%%，現在連續 %d 天。' % (pc(st['sma200']).replace('−', '').replace('+', ''), run), ne='The close is %s above the line. It takes 5 straight closes below to cut 20%%; the count is %d.' % (pc(st['sma200']).replace('−', '').replace('+', ''), run)),
+      row('200 日避險線', '200-day hedge line', st['sma200'], f='usd0', bar=run / 5.0 * 100, mk=100, col='c4', nz=s2z, ne=s2e),
       row('MVRV ÷ 前一輪高點', 'MVRV ÷ prior-cycle peak', st['p20_ratio'], f='n3', bar=st['p20_ratio'] / .75 * 100, mk=100, col='c5', nz='到 0.75 是第一個鏈上賣點，換成價格大約是 %s，還差 %s。要連 5 天。' % (usd(st['k075_price']), pc(st['k075_price'])), ne='0.75 is the first on-chain sell, about %s in price terms, %s away. It needs 5 straight days.' % (usd(st['k075_price']), pc(st['k075_price']))),
       row('價格階梯的下一階', 'Next step on the price ladder', st['next_step'], f='usd0', bar=close / st['next_step'] * 100, mk=100, col='ac', nz='還差 %s。收盤碰到就賣 %g%%，已經賣了 %d 階。' % (pc(st['next_step']), per, hit), ne='%s away. A close at that level sells %g%%; %d steps sold so far.' % (pc(st['next_step']), per, hit)),
       row('頂部三指標裡最高的百分位', 'Highest percentile of the top three', mx, f='n0', bar=mx, mk=80, col='ac' if mx >= 80 else 'c5', nz='任兩項到 80 標為頂部區。只作讀值，不連動賣出。', ne='Any two at 80 mark the top zone. A reading only; no selling attached.'),
       row('時間停損', 'Time stop', '2029/10', ve='Oct 2029', nz=fw['time_stop'], ne=fw['time_stop_en'])]
-    X['x_now'] = dict(k='x_now', zh='現在離每條規則多遠', en='Distance to each rule right now', nofx=1, hz='最近的一條是 200 日避險線，在收盤下方', he='The nearest is the 200-day hedge line, below the close', hs=dict(v=(st['sma200'] / close - 1) * 100, f='pct1'), list=dict(rows=rows),
+    X['x_now'] = dict(k='x_now', zh='現在離每條規則多遠', en='Distance to each rule right now', nofx=1, hz='最近的一條是 200 日避險線，在收盤' + ('上方' if up2 else '下方'), he='The nearest is the 200-day hedge line, ' + ('above' if up2 else 'below') + ' the close', hs=dict(v=(st['sma200'] / close - 1) * 100, f='pct1'), list=dict(rows=rows),
       dz='每條規則現在的位置。橫條是離觸發多近，直線是觸發點。%s。' % fw['unit'], de='Where each rule stands now. The bar shows how close it is to firing; the tick is the trigger. %s.' % fw['unit_en'])
     X['x_sim'] = dict(k='x_sim', zh='出場模擬器', en='Exit simulator', nofx=1, sim=dict(ladder=lad, per=per, lo=60000, hi=240000, close=round(close)),
       dz='拖動價格，看價格階梯會賣掉多少。階梯一共 %d 階，每階 %g%%，從 %s 到 %s。鏈上觸發和避險是另外算的，不在這裡。' % (len(lad), per, usd(lad[0]), usd(lad[-1])), de='Drag the price to see how much the price ladder would sell. There are %d steps of %g%% each, from %s to %s. On-chain triggers and the hedge are separate and not included here.' % (len(lad), per, usd(lad[0]), usd(lad[-1])))
