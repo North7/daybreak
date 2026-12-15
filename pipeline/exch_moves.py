@@ -8,7 +8,7 @@ CoinMetrics 社群版還沒把新地址歸給 Binance，12/06 記成流出 369,3
 做法：把公告的地址當成交易所的一部分。每天「公告地址的餘額變化」加回資料源的淨流量：
   修正後的淨流量 = 資料源的淨流量 + 公告地址當天的餘額變化
 搬進新地址（資料源記成流出）會被抵掉；之後從新地址搬回熱錢包（資料源會記成流入）也會被抵掉；新地址之間互轉不影響。
-只收「交易所官方帳號公告、地址可以在鏈上對到」的搬移（SETS），不做自動偵測：真的大量提幣也是單日尖峰，自動扣會把真事件扣掉。
+只收「交易所官方帳號公告、地址可以在鏈上對到」的搬移（SETS；2026-12-15 起也收鏈上直接連到公告地址或交易所冷錢包的新地址，見 binance-2026-12b），不做自動偵測：真的大量提幣也是單日尖峰，自動扣會把真事件扣掉。
 
 資料源之後如果把新地址歸回去（追溯修正），同一筆就不能再扣一次：拿搬最多的那一天當檢查，
 資料源那天的流出（或流入）已經小於搬移量的 9 成，就整組停用（狀態 restated）。
@@ -29,6 +29,14 @@ SETS = [
                 'bc1qjvwl8s36vpd22m7sxjfg7pencmfatspst4tpe5', 'bc1q70wy90qqr4vh5js7mkull8t27uagvdhxvmaejh', 'bc1qhauqjz4wae4tr4f52pjze5fwsfvq44lm4ajr8y',
                 'bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc', 'bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph', 'bc1qufj6y9n2l7r738n53gydte9j65qar6ja06m33m',
                 'bc1qvymnhqx5r0w26yklqurxwkf2p34sagtlnnpnkr']),
+    # 2026-12-15 使用者：「好，扣掉」。12/11 11:32（區塊 979677）Binance 的老冷錢包 3M219KR5…（連同幾個 Binance 的 3 開頭地址）四筆共轉出 185,902 顆到下面兩個新地址，
+    #   CoinMetrics 記成流出 −187,208（12/11）。地址沒有公告，但鏈上對得到：bc1qa3zz79… 只從 Binance 的冷錢包收幣，12/12 把 2 萬顆轉進上面那組公告地址之一（bc1qufj6y…，
+    #   tx f8b323f3…），其餘轉給 bc1q5kvqgze3…（現在 10 萬顆）和幾個 CoinMetrics 已認得的地址（所以 12/12 記成流入 +87,274，加回之後約 +1,400）。
+    #   規則因此放寬一點：公告的地址，或鏈上直接和公告地址／交易所冷錢包互轉、對得到的新地址，才放進 SETS；只有第三方說法的（Upbit）照舊放 PEND
+    dict(id='binance-2026-12b', who='Binance', since='2026-12-11',
+         zh='Binance 12/11 第二批換冷錢包', en="Binance's second cold-wallet batch on Dec 11",
+         url='https://mempool.space/tx/f8b323f31a10b8023ea392eb489716bcbcdd9d7c039aa45299373a237a3f5142',
+         addrs=['bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r', 'bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd']),
 ]
 # 2026-12-12 Codex 檢視 03：交易所沒公布地址、只有第三方追到的搬移（「待核對」）。SETS 的做法要官方公布、鏈上對得到的地址，這裡的不能扣，
 #   也不拿兩個來源相近的數字直接相減（交易所淨流出 206,131 和 Upbit 200,940 是不同口徑）。只做兩件事：
