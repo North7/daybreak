@@ -545,10 +545,19 @@ def rpl(L):
     if r['last7'] < 1: return V('down', '短期轉弱', 'Weakening near term', '90 天還在 1 以上，但最近 7 天認賠多於獲利。', 'Still above 1 over 90 days, but losses led over the last 7.', '每日比值回到 1 以上', 'Daily readings back above 1')
     return V('up', '獲利多於認賠', 'Profits outweigh losses', '90 天和最近 7 天都在 1 以上。', 'Above 1 over both 90 days and the last 7.', '7 天跌回 1 以下', 'The 7-day falling below 1')
 def rloss(L):
-    r = O(L)['rloss']; c = (r.get('chain') or [{}])[-1]; k = c.get('kind')
+    # 2026-12-15 使用者問「這個為什麼翻多」：12/11 冒出一個還沒確認的峰值，看法在 12/11–12/13 變中性，12/14 那個峰值消失又變回偏多，市場沒有新資訊。
+    #   改成：1 只用已確認（conf）的峰值判斷，暫定的只在卡上顯示；2 投降只看之後 30 天（回測的範圍），滿 30 天回中性；
+    #   3 最後一個確認的是「退了」（認賠比前一個少、價格沒更低）不再寫成「峰值差不多」。強度（lean_str）只給偏多偏空，回中性就不分級
+    import datetime as dt
+    r = O(L)['rloss']; ch = [c for c in r.get('chain') or [] if c.get('conf')]; c = ch[-1] if ch else {}; k = c.get('kind')
     if k == 'break': return V('down', '背離被打破', 'Divergence broken', '價格更低、認賠反而更多：賣壓還在加重。', 'A lower price with bigger losses: pressure is still building.', '下一個峰值認賠變少', 'Smaller losses at the next peak')
     if k == 'div': return V('up', '認賠背離', 'Loss divergence', '價格更低、認賠卻更少：賣方在衰竭。', 'A lower price with smaller losses: sellers are tiring.', '背離被打破', 'The divergence breaking')
-    if k == 'cap': return V(better(r['back']['cap']['r30'], r['base30']), '投降', 'Capitulation', '認賠比前一個峰值多 25%% 以上；過去投降之後 30 天中位數 %s。' % pc(r['back']['cap']['r30']['med']), 'Losses 25%%+ above the prior peak; past capitulations had a 30-day median of %s.' % pc(r['back']['cap']['r30']['med']))
+    if k == 'cap':
+        age = (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date.fromisoformat(c['b'])).days; cb = c['b'][5:].replace('-', '/')
+        if age > 30: return V('neu', '投降已過 30 天', 'Capitulation over 30 days ago', '%s 的投降已經過了 %d 天，回測只看投降後 30 天，之後這張不提供方向。' % (cb, age), 'The %s capitulation was %d days ago; the backtest covers only the 30 days after, so this chart gives no direction now.' % (c['b'], age), '出現新的認賠峰值', 'A new loss peak')
+        q = r['back']['cap']['r30']
+        return V(better(q, r['base30']), '投降', 'Capitulation', '%s 認賠比前一個峰值多 25%% 以上（第 %d 天）；過去投降之後 30 天中位數 %s%s，任一天 %s。' % (cb, age, pc(q['med']), NW(q), pc(r['base30']['med'])), 'On %s losses ran 25%%+ above the prior peak (day %d); after past capitulations the 30-day median was %s%s, versus %s for any day.' % (c['b'], age, pc(q['med']), NW(q, False), pc(r['base30']['med'])), '投降滿 30 天，或出現新的認賠峰值', '30 days after the capitulation, or a new loss peak')
+    if k == 'reset': return V('neu', '認賠退了', 'Losses receded', '最近一個峰值認賠比前一個少，但價格沒有更低，不算背離。', 'The latest peak saw smaller losses than the one before, but price was not lower, so it is not a divergence.', '價格更低時認賠的大小', 'Loss size at a lower price')
     return V('neu', '峰值差不多', 'Similar peaks', '最近兩個認賠峰值差不多。', 'The last two loss peaks are similar.')
 def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：有自己的門檻和回測
     c = O(L)['rloss'].get('cap')
