@@ -75,26 +75,6 @@ Source: Six inputs · since 2013 · weekly · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/regc/
 
-### Weekly winning and losing streaks
-
-Neutral: Weekly candles: 1 up week in a row. Of 4 past streaks of 6+ weeks, 3 were lower 12 weeks after breaking.
-
-What it shows: What it is: each Sunday close (UTC) against the week before; a higher close is an up week, a lower one a down week, and runs in the same direction add up. The length of a losing streak is a rough gauge of how long sellers keep at it. How to read it: the lower panel dips further the longer the losing run; the red line marks 6 weeks and red circles each streak of 6+ weeks since 2011. While the week is still open, the last point is the latest price and the count has not moved yet. Caveats: the Sunday close is a calendar cut; another time zone or exchange moves the break level by a few hundred dollars. Only 5 streaks of 6+ weeks, so a reading only.
-
-Source: Kraken · CoinMetrics
-
-Page: https://daybreak.aronlab.dev/en/charts/wkst/
-
-### Weekly 50 and 200 moving averages
-
-Neutral: The 50-week average is only +5.2% above the 200-week. If every week closed at $47,570 (the 2026-12-13 close), they would cross in about 4 weeks. They have crossed only 2 times since 2014; the last death cross (Feb 2023) came after the bear low, so crosses lag.
-
-What it shows: What it is: the 50-week and 200-week simple averages of weekly closes (about one and four years). The 50-week dropping under the 200-week is called a "death cross" and gets quoted as both a cycle turn and a bottom call. How to read it: the lower panel is how far the 50-week sits above the 200-week, green above and red below; zero is a cross. Yellow circles mark past crosses. "Weeks to a cross" assumes every week closes at the latest weekly close. Caveats: the 200-week needs four years of data, so it starts in 2014, and there have only been 2 crosses since; both are slow averages, so by the time they cross most of the move is done. A reading only.
-
-Source: Kraken · CoinMetrics
-
-Page: https://daybreak.aronlab.dev/en/charts/wma/
-
 ### Distance from cost bases and averages
 
 Bullish: Cheap, but not yet the bottom: 7 of nine cost and average lines rank in their cheapest 10%, and long-term holders are slightly underwater; yet after the first such drop, price once fell another 46.6% within a year.
@@ -319,16 +299,6 @@ Source: Bitview · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/vddm/
 
-### Realized Price by Coin Age: the Cross
-
-Neutral: Coins bought 6–12 months ago cost $78.4K, 22.8% below those bought 12–18 months ago ($101.6K); the lines crossed down in Jul 2026, and price is −29% since.
-
-What it shows: What it is: the average cost of coins bought (last moved) 6–12 months ago and 12–18 months ago. Reading it: the newer group's cost falling below the older group's (red dots, a cross down) means new buyers paid less, which has come near past bear-market bottoms; crossing back above (green dots, a cross up) has roughly marked the start of the main bull leg. Caveats: both lines are what people paid six to eighteen months ago, so they lag price a long way and price has usually moved by the time they cross; only 4 cycles, plus a brief post-pandemic cross in 2020.
-
-Source: Bitview · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/agex/
-
 ### Versus past cycles: after the top
 
 Neutral: depth and timing match where past cycles bottomed, but the 12/5 new low pushes this cycle's bottom later; valuation hasn't reached past floors while monthly RSI is weaker than any past bear low.
@@ -349,16 +319,6 @@ Source: CoinMetrics · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/mvrvh/
 
-### Similar Days in History
-
-Neutral: The readings most like today's were in Dec 2018. Of the 5 closest matches, 5 were higher a year later, but after Nov 2019 price first fell another 30% within the year; back-tested, this method called direction no better than always guessing up, so it is a history comparison only.
-
-What it shows: What it is: today's readings on 10 on-chain and cycle indicators (valuation, long- and short-term holder profit and loss, realized profit and loss, old-coin movement, miners, sell pressure, liquidity) are each turned into a percentile against their own history since 2013, and history is searched for the days whose percentiles sit closest to today's. Hits within 60 days count as one episode, only days more than a year back qualify, and the 5 closest are listed. How to read it: each line is price over the year after one match, all starting at 0% (the close on the match day); the thick white line is the closest match, and a red line marks an episode that first fell 15% or more within the year. Above 0% means higher than that day, below means lower. Caveats: there are only 5 episodes. Back-tested (each day using only data available then, taking the five closest matches and a majority vote on up or down), the method got the one-year direction right 68% of the time since 2016, about the same as the 69% from always guessing up; at 90 days it was 44% against 59%, which is worse. It shows how similar moments played out; it does not forecast direction.
-
-Source: Daybreak · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/simd/
-
 ### Monthly RSI: how weak this cycle has got
 
 Neutral: Monthly RSI is 37.9, below all three past bear lows (40.5 to 44.6) and the lowest since 2012. This cycle also had the first back-to-back bearish divergences; no past bear low reached 30, so there is no precedent below here.
@@ -377,16 +337,6 @@ What it shows: What it is: how far the close sits below the highest close before
 
 Page: https://daybreak.aronlab.dev/en/charts/dd/
 
-### Capital efficiency by cycle
-
-Neutral: This cycle made a new low close on Dec 5, 2026, so there is no bounce yet to set against past cycles. The bigger Bitcoin gets, the smaller each cycle's run: this chart is context only.
-
-What it shows: What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. Caveats: only four cycles; bottom and top dates follow this site's cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.
-
-Source: CoinMetrics · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/capeff/
-
 ### Long-term paths: four scenarios
 
 Bullish: Price has dropped below the lowest of the four paths: weaker than our model expected in the near term; in the long run all four still head for a higher top than last cycle, median about $172,000.
@@ -396,6 +346,56 @@ What it shows: What it is: this site's own long-run path model, drawing four pos
 Source: Re-estimated at each month-end · next 2026-12-31
 
 Page: https://daybreak.aronlab.dev/en/charts/path/
+
+### Similar Days in History
+
+Neutral: The readings most like today's were in Dec 2018. Of the 5 closest matches, 5 were higher a year later, but after Nov 2019 price first fell another 30% within the year; back-tested, this method called direction no better than always guessing up, so it is a history comparison only.
+
+What it shows: What it is: today's readings on 10 on-chain and cycle indicators (valuation, long- and short-term holder profit and loss, realized profit and loss, old-coin movement, miners, sell pressure, liquidity) are each turned into a percentile against their own history since 2013, and history is searched for the days whose percentiles sit closest to today's. Hits within 60 days count as one episode, only days more than a year back qualify, and the 5 closest are listed. How to read it: each line is price over the year after one match, all starting at 0% (the close on the match day); the thick white line is the closest match, and a red line marks an episode that first fell 15% or more within the year. Above 0% means higher than that day, below means lower. Caveats: there are only 5 episodes. Back-tested (each day using only data available then, taking the five closest matches and a majority vote on up or down), the method got the one-year direction right 68% of the time since 2016, about the same as the 69% from always guessing up; at 90 days it was 44% against 59%, which is worse. It shows how similar moments played out; it does not forecast direction.
+
+Source: Daybreak · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/simd/
+
+### Weekly winning and losing streaks
+
+Neutral: Weekly candles: 1 up week in a row. Of 4 past streaks of 6+ weeks, 3 were lower 12 weeks after breaking.
+
+What it shows: What it is: each Sunday close (UTC) against the week before; a higher close is an up week, a lower one a down week, and runs in the same direction add up. The length of a losing streak is a rough gauge of how long sellers keep at it. How to read it: the lower panel dips further the longer the losing run; the red line marks 6 weeks and red circles each streak of 6+ weeks since 2011. While the week is still open, the last point is the latest price and the count has not moved yet. Caveats: the Sunday close is a calendar cut; another time zone or exchange moves the break level by a few hundred dollars. Only 5 streaks of 6+ weeks, so a reading only.
+
+Source: Kraken · CoinMetrics
+
+Page: https://daybreak.aronlab.dev/en/charts/wkst/
+
+### Realized Price by Coin Age: the Cross
+
+Neutral: Coins bought 6–12 months ago cost $78.4K, 22.8% below those bought 12–18 months ago ($101.6K); the lines crossed down in Jul 2026, and price is −29% since.
+
+What it shows: What it is: the average cost of coins bought (last moved) 6–12 months ago and 12–18 months ago. Reading it: the newer group's cost falling below the older group's (red dots, a cross down) means new buyers paid less, which has come near past bear-market bottoms; crossing back above (green dots, a cross up) has roughly marked the start of the main bull leg. Caveats: both lines are what people paid six to eighteen months ago, so they lag price a long way and price has usually moved by the time they cross; only 4 cycles, plus a brief post-pandemic cross in 2020.
+
+Source: Bitview · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/agex/
+
+### Weekly 50 and 200 moving averages
+
+Neutral: The 50-week average is only +5.2% above the 200-week. If every week closed at $47,570 (the 2026-12-13 close), they would cross in about 4 weeks. They have crossed only 2 times since 2014; the last death cross (Feb 2023) came after the bear low, so crosses lag.
+
+What it shows: What it is: the 50-week and 200-week simple averages of weekly closes (about one and four years). The 50-week dropping under the 200-week is called a "death cross" and gets quoted as both a cycle turn and a bottom call. How to read it: the lower panel is how far the 50-week sits above the 200-week, green above and red below; zero is a cross. Yellow circles mark past crosses. "Weeks to a cross" assumes every week closes at the latest weekly close. Caveats: the 200-week needs four years of data, so it starts in 2014, and there have only been 2 crosses since; both are slow averages, so by the time they cross most of the move is done. A reading only.
+
+Source: Kraken · CoinMetrics
+
+Page: https://daybreak.aronlab.dev/en/charts/wma/
+
+### Capital efficiency by cycle
+
+Neutral: This cycle made a new low close on Dec 5, 2026, so there is no bounce yet to set against past cycles. The bigger Bitcoin gets, the smaller each cycle's run: this chart is context only.
+
+What it shows: What it is: for each cycle from bear-market bottom to bull-market top, how much money came in and how many times the price rose. Money in is the increase in realized cap: every coin valued at the price it last moved, which can be read as the money actually put into the market. How to read it: one row per cycle, the last row being this cycle so far (the big number is how many times price has risen from its lowest close so far, which moves with each new low). The cyan bar is money in and the gold bar the price multiple, on a log scale so numbers hundreds of times apart fit side by side. The bigger the market, the less the same money moves it, so the cyan bars grow and the gold bars shrink cycle after cycle. Caveats: only four cycles; bottom and top dates follow this site's cycle split; exchange wallet reshuffles and lost coins both affect realized cap, so read it for orders of magnitude.
+
+Source: CoinMetrics · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/capeff/
 
 ### Long-term price
 
@@ -594,16 +594,6 @@ Source: 13 exchanges · ±15% · snapshot 12-15 08:43 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
-### Order book balance: more bids below than asks above?
-
-Neutral: Within 15% of price, spot bids exceed asks by +47%; +29% on average over the last 7 days.
-
-What it shows: What it is: one order-book snapshot a day at 00:05 UTC; within a band around price, (bids − asks) ÷ (bids + asks). Positive means more orders waiting to buy below than to sell above; negative the reverse. How to read it: the thick green line counts only four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex) within ±15%, the main line; the thin line adds three perpetual venues (Deribit, Kraken, Hyperliquid); the dashed line is ±5% near price. The circle marks the most bid-heavy day. The price line turns green on days when spot bids lead by 30% or more (bids about 1.86 times asks), after Glassnode's deep order-book bid-lean chart; 16 of 70 days so far, including today. Caveats: orders can be pulled at any time, and the further from price the cheaper they are to place and pull, so "bids below" is not "support that holds"; one snapshot a day misses intraday moves. Data starts on 2026-10-06 with 70 days, too short to say whether today is unusual, and there is no backtest; Glassnode's chart marks its top 5% since 2020, while our 30% is a fixed line, not the same yardstick. A reading only.
-
-Source: Coinbase · Bitstamp · Gemini · Bitfinex · Deribit · Kraken · Hyperliquid · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/bookimb/
-
 ### The current leg
 
 Neutral: the rebound from the low peaked at +17.2% and gave back most of it in one day; technically still an up-leg, but barely, and a close at $42,866 turns it back into a down-leg.
@@ -623,6 +613,16 @@ What it shows: The last 20 daily candles, with the price where most volume trade
 Source: Kraken daily · UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/k20/
+
+### Order book balance: more bids below than asks above?
+
+Neutral: Within 15% of price, spot bids exceed asks by +47%; +29% on average over the last 7 days.
+
+What it shows: What it is: one order-book snapshot a day at 00:05 UTC; within a band around price, (bids − asks) ÷ (bids + asks). Positive means more orders waiting to buy below than to sell above; negative the reverse. How to read it: the thick green line counts only four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex) within ±15%, the main line; the thin line adds three perpetual venues (Deribit, Kraken, Hyperliquid); the dashed line is ±5% near price. The circle marks the most bid-heavy day. The price line turns green on days when spot bids lead by 30% or more (bids about 1.86 times asks), after Glassnode's deep order-book bid-lean chart; 16 of 70 days so far, including today. Caveats: orders can be pulled at any time, and the further from price the cheaper they are to place and pull, so "bids below" is not "support that holds"; one snapshot a day misses intraday moves. Data starts on 2026-10-06 with 70 days, too short to say whether today is unusual, and there is no backtest; Glassnode's chart marks its top 5% since 2020, while our 30% is a fixed line, not the same yardstick. A reading only.
+
+Source: Coinbase · Bitstamp · Gemini · Bitfinex · Deribit · Kraken · Hyperliquid · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/bookimb/
 
 ## Selling: Has the selling been worked through
 
@@ -733,16 +733,6 @@ Source: Bitview · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/agepl/
 
-### Old-coin realized profit, daily
-
-Neutral: On Dec 14 coins held 2+ years realized $182M of profit, $142M of it from 5+ years.
-
-What it shows: How much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. No 30-day sum and no shares: just the dollar amount old coins sold (or moved) that day. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only. Data note: Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 moved 697.2K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
-
-Source: Bitview · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/oldpl/
-
 ### STH vs LTH Realized Loss
 
 Neutral: This cycle the long-term holder loss high so far is 79% of the short-term one; long-term holders make up 46% of realized losses.
@@ -762,16 +752,6 @@ What it shows: How many coins that had sat unmoved for over 1 year, and over 5 y
 Source: Bitview · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/oldc/
-
-### Supply with Exposed Public Keys (quantum exposure)
-
-Neutral: Exposed-key coins fell by 523.8K BTC in 7 days and P2PK coins by 1,450 BTC; mostly moves to new addresses. Moving is not selling, so no direction.
-
-What it shows: What it is: coins held in addresses whose public key is already visible on-chain. Normally an address shows only a hash of the public key; once it has spent (or uses formats such as P2PK or Taproot), the key stays on-chain. If quantum computers could derive private keys from public keys, these coins would be exposed first, and in early December 2026 that fear was one of the reasons given for a sell-off. How to read it: the blue line is the total and the orange line the P2PK part (enlarged on its own in the third view) (the Satoshi-era format, mostly 2009–2010 mining rewards that have never moved). A falling line means coins are moving to fresh addresses (no longer exposed) or being sold; circles mark the largest one-day drops. Caveats: this is address-level data, so an exchange or custodian reorganizing wallets can move it by hundreds of thousands of BTC in a day (300K BTC on 2026-12-06, almost all from one address holding over 100K BTC). A move cannot tell a new address from a sale, so the chart shows whether coins are moving, not direction. A reading only. Data note: most of the recent drop comes from Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 (697.2K BTC): the old addresses had been reused, so their public keys were exposed, and the new ones are not yet. Exposure really fell, so it is left in the data.
-
-Source: Bitview · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/qexp/
 
 ### SOPR: network, long-term, short-term
 
@@ -911,6 +891,26 @@ Source: Bitview · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/hashr/
 
+### Old-coin realized profit, daily
+
+Neutral: On Dec 14 coins held 2+ years realized $182M of profit, $142M of it from 5+ years.
+
+What it shows: How much profit coins held 2+ years realized each day (in $ millions), with the 5+ year part in front in the darker colour and rings on the five largest days of the past year and the largest of the past 30 days. No 30-day sum and no shares: just the dollar amount old coins sold (or moved) that day. An occasional day of several billion is usually a wallet move, not a sale (the $9.6B on 2024-05-28 matches the day Mt. Gox moved its coins), which is why the axis uses a square-root scale. It sorts by coin age, not wallet size, so it cannot tell whether the seller is a whale. A reading only. Data note: Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 moved 697.2K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
+
+Source: Bitview · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/oldpl/
+
+### Supply with Exposed Public Keys (quantum exposure)
+
+Neutral: Exposed-key coins fell by 523.8K BTC in 7 days and P2PK coins by 1,450 BTC; mostly moves to new addresses. Moving is not selling, so no direction.
+
+What it shows: What it is: coins held in addresses whose public key is already visible on-chain. Normally an address shows only a hash of the public key; once it has spent (or uses formats such as P2PK or Taproot), the key stays on-chain. If quantum computers could derive private keys from public keys, these coins would be exposed first, and in early December 2026 that fear was one of the reasons given for a sell-off. How to read it: the blue line is the total and the orange line the P2PK part (enlarged on its own in the third view) (the Satoshi-era format, mostly 2009–2010 mining rewards that have never moved). A falling line means coins are moving to fresh addresses (no longer exposed) or being sold; circles mark the largest one-day drops. Caveats: this is address-level data, so an exchange or custodian reorganizing wallets can move it by hundreds of thousands of BTC in a day (300K BTC on 2026-12-06, almost all from one address holding over 100K BTC). A move cannot tell a new address from a sale, so the chart shows whether coins are moving, not direction. A reading only. Data note: most of the recent drop comes from Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 (697.2K BTC): the old addresses had been reused, so their public keys were exposed, and the new ones are not yet. Exposure really fell, so it is left in the data.
+
+Source: Bitview · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/qexp/
+
 ## Demand: Who is buying and where the money comes from
 
 Monday's ETF number is not out yet; the largest corporate buyer again bought only 500 BTC this week and put 84% of what it raised into buying back its own preferred stock.
@@ -987,12 +987,6 @@ What it shows: How much more Coinbase's USD price costs than Binance's USDT pric
 Source: Coinbase · OKX OTC · OKX perps
 
 Page: https://daybreak.aronlab.dev/en/charts/pr-us/
-
-### Coinbase premium negative runs: what is left net of USDT
-
-Neutral: Each row is a period when the unadjusted daily premium stayed below 0 for 19 days or more, newest first. Bar length is the average unadjusted premium over the period (longer = more negative): the blue-violet part is what USDT trading below $1 accounts for, the red part is the negative that remains after netting it out, and no red means the remainder was zero or positive. The number on the right is the average net of USDT, in red when below −0.01%. The line underneath gives the unadjusted average, the USDT part, and where price started and ended. Data starts in 2022-11. Few cases; a reading only.
-
-Page: https://daybreak.aronlab.dev/en/charts/pr-neg/
 
 ### USDT and USDC vs the dollar
 
@@ -1120,36 +1114,6 @@ Source: DefiLlama · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/stab/
 
-### Stablecoin supply vs the T-bill yield
-
-Neutral: Stablecoins are −6.1% over 90 days and the 3-month T-bill yield is +29 bp; since 2022 the two have moved the same way on about 78% of days.
-
-What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −6.1% over 90 days and the yield is +29 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
-
-Source: DefiLlama · FRED DTB3 · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/staby/
-
-### Stablecoin Supply Ratio (SSR) Oscillator
-
-Neutral: The SSR Oscillator is −2.23, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
-
-What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 58% of the time, about the same as any day (57%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
-
-Source: CoinMetrics · DefiLlama · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/ssro/
-
-### On-chain use: transactions, fees and volume
-
-Neutral: Transactions are at the 94th percentile since 2012, but the fee per transaction is only $0.25 (33th percentile): the chain is busy, yet few are paying up, so "record transactions = strong demand" needs a discount.
-
-What it shows: What it is: how many transactions the Bitcoin chain carries each day, the average fee paid per transaction and the total value moved (all 7-day averages). "Record transactions while price sits at a low" is often called a bullish divergence; this puts the count next to willingness to pay. How to read it: start with the count, then switch to "Fee per transaction" (log scale); many transactions each paying little mostly means cheap small ones. The "Transfer volume" view: the grey line is everything, the teal line removes announced exchange wallet moves (yellow circles). Caveats: the data is address-level (Bitview), not entity-adjusted; transfer volume includes exchanges and custodians reorganising, and only announced moves can be removed. A reading only.
-
-Source: Bitview · 2026-12-14
-
-Page: https://daybreak.aronlab.dev/en/charts/txu/
-
 ### Big holders, 30-day net change
 
 Bearish: coins keep leaving whales and long-term holders; the 100–1K BTC tier cut 147K BTC in 30 days and long-term holders have been net sellers since 8/4; a positive 30-day whale total would mark a stop.
@@ -1169,16 +1133,6 @@ What it shows: Each tier's 30-day net change; the bar is that figure's percentil
 Source: Bitview · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/whalet/
-
-### Address tiers: buying strength or dips?
-
-Neutral: 52-week correlation: 100–1K BTC +0.52, 10K+ −0.48, under 100 BTC −0.08. Mid-size holders add and trim with price; the largest tier moves the other way.
-
-What it shows: What it is: each address tier's weekly change in holdings (tiers by how many coins a wallet holds), correlated with the same week's price change. Positive means the tier adds in up weeks and trims in down weeks, buying strength; negative means it adds in down weeks, buying dips. How to read it: the main chart is the rolling 52-week correlation for three groups: under 100 BTC combined (thin), 100–1K BTC (orange) and 10K+ BTC (dashed), with 0 as the line across. Two more views: "By year" gives every tier's correlation each year, and "Up vs down weeks" shows how much each tier added or trimmed, with ETFs in the last row. Caveats: these are same-week correlations, not forecasts; there is no backtest of what price does after a sign flip, and a correlation around 0.3 over 52 weeks explains only a little. Addresses are not people: the 10K+ tier is mostly exchanges and custodians, and wallet reshuffles move coins between tiers. A reading only.
-
-Source: Bitview · 12/13
-
-Page: https://daybreak.aronlab.dev/en/charts/whcorr/
 
 ### 7-day balance change by wallet tier
 
@@ -1276,16 +1230,6 @@ Source: FRED · Kraken · 12/11
 
 Page: https://daybreak.aronlab.dev/en/charts/stk/
 
-### Nasdaq drawdowns and how far BTC follows
-
-Neutral: The Nasdaq's deepest fall this year is 18.1%, deeper than the 54-year median (14.9%); a 10% drop for BTC within four months is common anyway (60% from any day), rising to 86% when the Nasdaq fell 10% or more over the same stretch.
-
-What it shows: Two views: how far the Nasdaq fell from each year's high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.
-
-Source: FRED NASDAQCOM · Kraken · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/ndd/
-
 ### BTC vs the Nasdaq 100: rising less, falling more
 
 Bearish: Over the last 60 US sessions BTC kept 32% of the Nasdaq 100's up days and took 131% of its down days: rising less and falling more, since Nov 18.
@@ -1303,24 +1247,6 @@ Neutral: US dollar net liquidity broadly moves with BTC but does not lead it; it
 What it shows: A common claim is that high-beta assets cannot rise while liquidity tightens. The first view is the 1-year change in US dollar net liquidity (the Fed balance sheet minus the Treasury account and reverse repos); the second checks whether it moved with BTC in each cycle and whether it leads.
 
 Page: https://daybreak.aronlab.dev/en/charts/netliq/
-
-### Business cycle (PMI) vs BTC
-
-Neutral: Business confidence does not lead BTC: BTC turned first in 6 of 7 turns, and this cycle BTC fell while confidence rose.
-
-What it shows: A common claim is that the four-year cycle rides the PMI business cycle. The first view lines up turns in US business confidence (in step with the ISM manufacturing PMI) against BTC cycle tops and bottoms; the second checks whether the two moved together in each cycle.
-
-Page: https://daybreak.aronlab.dev/en/charts/pmi/
-
-### 2-year yield minus the Fed rate
-
-Neutral: The 2-year yield is 4.72% against a Fed target ceiling of 4.25%, 47 basis points above (through 12/14). The bond market is pricing further hikes. Versus 20 sessions ago: 41 basis points narrower.
-
-What it shows: The 2-year Treasury yield reflects where the market expects the Fed's rate to average over the next two years. Here it is shown minus the current target ceiling: above 0 (red) means bonds price hikes, below 0 (green) means they price cuts. The top pane is the BTC price. Data: the Treasury's daily yield and the target range published by the New York Fed, from 2021-06. A background reading only.
-
-Source: US Treasury · New York Fed · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/r2y/
 
 ### Prediction market: next Fed decision
 
@@ -1340,16 +1266,6 @@ Source: FRED BAA10Y · BAMLH0A0HYM2 · 2026-12-11
 
 Page: https://daybreak.aronlab.dev/en/charts/crd/
 
-### The yen and BTC
-
-Neutral: The yen is −0.9% over five sessions, no spike. Of 6 BoJ hikes, only 2024-07 came with a yen spike and a −14.8% BTC week; 30 days after yen spikes, BTC did about as well as on any day.
-
-What it shows: What it is: how many yen one dollar buys (the ECB's reference rate each working day), with BTC in the top pane. A falling line means a stronger yen. Japanese rates are low, so many investors borrow yen to buy other assets (the carry trade); a sharp yen rally or a BoJ hike can force those positions shut, dragging risk assets like BTC with them, as in August 2024. How to read it: yellow circles are BoJ hike decisions; red circles are days the yen rose 3% or more in five sessions. What matters is a sudden yen rally, not the level itself. Caveats: only six hikes, and only July 2024 led to a crash; after yen spikes BTC did about as well as on any day. A reading only.
-
-Source: ECB reference rates · 2026-12-14
-
-Page: https://daybreak.aronlab.dev/en/charts/jpy/
-
 ### BTC fear against stock fear
 
 Neutral: BTC's expected volatility is 3.00 times the stock market's, mid-range (52th percentile): much of today's unease is shared with stocks, not crypto's own.
@@ -1360,15 +1276,23 @@ Source: Deribit · FRED VIXCLS · 2026-12-11
 
 Page: https://daybreak.aronlab.dev/en/charts/dvix/
 
-### Global central bank balance sheets (US, EU, Japan, China)
+### Rates, the dollar and correlations
 
-Neutral: The four central banks hold $24.6T together, −0.9% over a year; its link to BTC is unstable and has even run the other way over the last three years, so treat it as background.
+Bearish: BTC moves closely with the Nasdaq (30-day correlation 0.51); the dollar is not the main driver now.
 
-What it shows: What it is: the total assets of the Federal Reserve, the ECB, the Bank of Japan and the People's Bank of China, converted to dollars and added up. When central banks buy bonds or lend, their balance sheets grow and there is usually more money in markets, so this is often used as "global liquidity". How to read it: the default view is the total's change over a year, with BTC above; the other two views show the total in dollars and each bank. Each Friday takes every bank's latest figure at that day's exchange rate. Caveats: the BoJ and PBoC report monthly, the PBoC about three months late; the dollar's moves change the total too, so not every move is central banks easing or tightening; collateral multipliers and shadow money have no public daily data and are left out. Since 2014 the link to BTC has been unstable; a reading only.
+What it shows: The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.
 
-Source: FRED · BIS · 2026-12-14
+Page: https://daybreak.aronlab.dev/en/charts/macro/
 
-Page: https://daybreak.aronlab.dev/en/charts/gliq/
+### Stablecoin Supply Ratio (SSR) Oscillator
+
+Neutral: The SSR Oscillator is −2.23, in the blue zone (cheaper than the past 200 days): stablecoins are larger relative to BTC, but blue-zone days have historically done about as well as any other day.
+
+What it shows: What it is: SSR (Stablecoin Supply Ratio) = BTC market cap ÷ total USD stablecoin market cap. A low SSR means more stablecoins on the sidelines relative to BTC, with more buying power; a high SSR the reverse. The oscillator places SSR within its own 200-day Bollinger band (200, 2): (today's SSR − 200-day mean) ÷ 200-day standard deviation, so ±2 are the band edges. How to read it: below 0 (blue) is cheaper than the past 200 days, above 0 (red) dearer; the price line above takes the same colours. It is a medium-term relative position, not a cycle-bottom signal. Caveats: backtest since 2019-11: turning from red to blue 10 times, 7 rose 90 days later with a median of +14%, but 3 fell 19–42%; blue-zone days overall rose 58% of the time, about the same as any day (57%); readings below −1 or −2 did no better. Short horizons are no different: the rank correlation with returns over the next 7, 14 and 30 days is only 0.01–0.03, and readings above +2 did best over 30 days (SSR rises because price is rising, so that is momentum, not cheapness). Stablecoins are all USD stablecoins from DefiLlama, a different list from Glassnode's, so values will not match exactly. A reading only.
+
+Source: CoinMetrics · DefiLlama · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/ssro/
 
 ### MOVE: Treasury volatility
 
@@ -1380,13 +1304,89 @@ Source: ICE BofA MOVE (Yahoo) · 2026-12-14
 
 Page: https://daybreak.aronlab.dev/en/charts/move/
 
-### Rates, the dollar and correlations
+### The yen and BTC
 
-Bearish: BTC moves closely with the Nasdaq (30-day correlation 0.51); the dollar is not the main driver now.
+Neutral: The yen is −0.9% over five sessions, no spike. Of 6 BoJ hikes, only 2024-07 came with a yen spike and a −14.8% BTC week; 30 days after yen spikes, BTC did about as well as on any day.
 
-What it shows: The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.
+What it shows: What it is: how many yen one dollar buys (the ECB's reference rate each working day), with BTC in the top pane. A falling line means a stronger yen. Japanese rates are low, so many investors borrow yen to buy other assets (the carry trade); a sharp yen rally or a BoJ hike can force those positions shut, dragging risk assets like BTC with them, as in August 2024. How to read it: yellow circles are BoJ hike decisions; red circles are days the yen rose 3% or more in five sessions. What matters is a sudden yen rally, not the level itself. Caveats: only six hikes, and only July 2024 led to a crash; after yen spikes BTC did about as well as on any day. A reading only.
 
-Page: https://daybreak.aronlab.dev/en/charts/macro/
+Source: ECB reference rates · 2026-12-14
+
+Page: https://daybreak.aronlab.dev/en/charts/jpy/
+
+### Global central bank balance sheets (US, EU, Japan, China)
+
+Neutral: The four central banks hold $24.6T together, −0.9% over a year; its link to BTC is unstable and has even run the other way over the last three years, so treat it as background.
+
+What it shows: What it is: the total assets of the Federal Reserve, the ECB, the Bank of Japan and the People's Bank of China, converted to dollars and added up. When central banks buy bonds or lend, their balance sheets grow and there is usually more money in markets, so this is often used as "global liquidity". How to read it: the default view is the total's change over a year, with BTC above; the other two views show the total in dollars and each bank. Each Friday takes every bank's latest figure at that day's exchange rate. Caveats: the BoJ and PBoC report monthly, the PBoC about three months late; the dollar's moves change the total too, so not every move is central banks easing or tightening; collateral multipliers and shadow money have no public daily data and are left out. Since 2014 the link to BTC has been unstable; a reading only.
+
+Source: FRED · BIS · 2026-12-14
+
+Page: https://daybreak.aronlab.dev/en/charts/gliq/
+
+### Nasdaq drawdowns and how far BTC follows
+
+Neutral: The Nasdaq's deepest fall this year is 18.1%, deeper than the 54-year median (14.9%); a 10% drop for BTC within four months is common anyway (60% from any day), rising to 86% when the Nasdaq fell 10% or more over the same stretch.
+
+What it shows: Two views: how far the Nasdaq fell from each year's high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.
+
+Source: FRED NASDAQCOM · Kraken · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/ndd/
+
+### Business cycle (PMI) vs BTC
+
+Neutral: Business confidence does not lead BTC: BTC turned first in 6 of 7 turns, and this cycle BTC fell while confidence rose.
+
+What it shows: A common claim is that the four-year cycle rides the PMI business cycle. The first view lines up turns in US business confidence (in step with the ISM manufacturing PMI) against BTC cycle tops and bottoms; the second checks whether the two moved together in each cycle.
+
+Page: https://daybreak.aronlab.dev/en/charts/pmi/
+
+### Stablecoin supply vs the T-bill yield
+
+Neutral: Stablecoins are −6.1% over 90 days and the 3-month T-bill yield is +29 bp; since 2022 the two have moved the same way on about 78% of days.
+
+What it shows: Stablecoins pay their holders nothing while issuers earn the yield on the bills behind them, so when yields climb some holders swap stablecoins for bills or money market funds. This chart sets the 90-day change in stablecoins against the 90-day change in the 3-month T-bill yield (inverted, scale on the left). Since 2022 the two have moved the same way on about 78% of days, with a correlation of 0.61 on non-overlapping 90-day points: yields are one driver, crypto demand is another. Now stablecoins are −6.1% over 90 days and the yield is +29 basis points. Data: stablecoins from DefiLlama, yields from FRED (DTB3). A reading only.
+
+Source: DefiLlama · FRED DTB3 · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/staby/
+
+### Address tiers: buying strength or dips?
+
+Neutral: 52-week correlation: 100–1K BTC +0.52, 10K+ −0.48, under 100 BTC −0.08. Mid-size holders add and trim with price; the largest tier moves the other way.
+
+What it shows: What it is: each address tier's weekly change in holdings (tiers by how many coins a wallet holds), correlated with the same week's price change. Positive means the tier adds in up weeks and trims in down weeks, buying strength; negative means it adds in down weeks, buying dips. How to read it: the main chart is the rolling 52-week correlation for three groups: under 100 BTC combined (thin), 100–1K BTC (orange) and 10K+ BTC (dashed), with 0 as the line across. Two more views: "By year" gives every tier's correlation each year, and "Up vs down weeks" shows how much each tier added or trimmed, with ETFs in the last row. Caveats: these are same-week correlations, not forecasts; there is no backtest of what price does after a sign flip, and a correlation around 0.3 over 52 weeks explains only a little. Addresses are not people: the 10K+ tier is mostly exchanges and custodians, and wallet reshuffles move coins between tiers. A reading only.
+
+Source: Bitview · 12/13
+
+Page: https://daybreak.aronlab.dev/en/charts/whcorr/
+
+### Coinbase premium negative runs: what is left net of USDT
+
+Neutral: Each row is a period when the unadjusted daily premium stayed below 0 for 19 days or more, newest first. Bar length is the average unadjusted premium over the period (longer = more negative): the blue-violet part is what USDT trading below $1 accounts for, the red part is the negative that remains after netting it out, and no red means the remainder was zero or positive. The number on the right is the average net of USDT, in red when below −0.01%. The line underneath gives the unadjusted average, the USDT part, and where price started and ended. Data starts in 2022-11. Few cases; a reading only.
+
+Page: https://daybreak.aronlab.dev/en/charts/pr-neg/
+
+### 2-year yield minus the Fed rate
+
+Neutral: The 2-year yield is 4.72% against a Fed target ceiling of 4.25%, 47 basis points above (through 12/14). The bond market is pricing further hikes. Versus 20 sessions ago: 41 basis points narrower.
+
+What it shows: The 2-year Treasury yield reflects where the market expects the Fed's rate to average over the next two years. Here it is shown minus the current target ceiling: above 0 (red) means bonds price hikes, below 0 (green) means they price cuts. The top pane is the BTC price. Data: the Treasury's daily yield and the target range published by the New York Fed, from 2021-06. A background reading only.
+
+Source: US Treasury · New York Fed · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/r2y/
+
+### On-chain use: transactions, fees and volume
+
+Neutral: Transactions are at the 94th percentile since 2012, but the fee per transaction is only $0.25 (33th percentile): the chain is busy, yet few are paying up, so "record transactions = strong demand" needs a discount.
+
+What it shows: What it is: how many transactions the Bitcoin chain carries each day, the average fee paid per transaction and the total value moved (all 7-day averages). "Record transactions while price sits at a low" is often called a bullish divergence; this puts the count next to willingness to pay. How to read it: start with the count, then switch to "Fee per transaction" (log scale); many transactions each paying little mostly means cheap small ones. The "Transfer volume" view: the grey line is everything, the teal line removes announced exchange wallet moves (yellow circles). Caveats: the data is address-level (Bitview), not entity-adjusted; transfer volume includes exchanges and custodians reorganising, and only announced moves can be removed. A reading only.
+
+Source: Bitview · 2026-12-14
+
+Page: https://daybreak.aronlab.dev/en/charts/txu/
 
 ## Leverage: How crowded leverage and sentiment are
 
@@ -1417,16 +1417,6 @@ Source: annualized % · excludes expiries within 7 days
 
 Page: https://daybreak.aronlab.dev/en/charts/basis/
 
-### 3-Month Annualized Basis vs the 2-Year Treasury
-
-Neutral: The 3-month annualized basis is 2.9%, 0.5 points below the 2-year Treasury: the carry trade pays less than Treasuries and institutional appetite for long BTC is low.
-
-What it shows: What it is: how much more a quarterly future costs than spot, expressed as an annual return at a constant 3-month maturity. Buying spot and selling the future earns that spread at expiry (the basis trade, part of what drives ETF inflows). Against the 2-year Treasury: when the basis is lower, the trade pays less than Treasuries and institutional appetite for long BTC is low. In August 2026 Glassnode noted the basis had been below the 2-year yield for 157 days, with only the August 2022 to January 2023 stretch longer on record, ending at the cycle low. How to read it: the blue line is the basis (7-day average) and the orange dashed line the 2-year Treasury yield; red shading marks stretches of 60+ days below the yield. Unlike the futures basis curve card, which shows today's expiries only, this is the history of the 3-month point. Caveats: Binance USDT-margined quarterlies only, so it differs slightly from CME and other venues; in 2021–2023 there was often only one quarterly contract, and the one nearest 90 days is used. Daily futures files are published the next day, so the latest reading is usually a day behind. The basis reached 59% in 2021; the axis is cut at 20%. Only two long below-yield stretches to compare. A reading only.
-
-Source: Binance · U.S. Treasury · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/basis3m/
-
 ### Total open interest
 
 Bearish: Open interest is about 346.9K BTC, +2.4% over 30 days (price −28.7%): new positions against the move, leverage building.
@@ -1447,14 +1437,6 @@ Source: Coinalyze · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/oiq/
 
-### Leverage: ETH or BTC
-
-Neutral: ETH is 38.2% of the two, up 4.5 points in 30 days
-
-What it shows: Across the same 7 venues and the same set of perpetual contracts: ETH open interest divided by BTC plus ETH open interest, all in dollars. A rising share means new leverage is leaning towards ETH, which usually goes with more appetite for risk; a falling share means leverage is retreating from ETH relative to BTC. Price alone moves the share: if ETH rises more than BTC the share goes up even with no new positions. Contracts were listed over time; data starts in 2022-11. A reading only.
-
-Page: https://daybreak.aronlab.dev/en/charts/oieth/
-
 ### Long/short account ratio
 
 Neutral: 72.0% of Binance accounts are long (the 90th percentile since 2021).
@@ -1464,26 +1446,6 @@ What it shows: The share of accounts holding longs among all accounts with a BTC
 Source: Coinalyze · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/lsa/
-
-### Bitfinex margin longs
-
-Neutral: Longs +2.6% in 30 days, price −28.7%
-
-What it shows: Total margin longs in BTC/USD on Bitfinex (BTC bought with borrowed dollars), taken as the last reading of each UTC day. These longs have long been held by a small number of large accounts, so they are watched for whether big players are borrowing to buy: longs rising while price falls means dip buying; longs falling while price rises means profit-taking. Shorts are always small, so the long/short ratio is not used. One exchange only, and a change in longs can be one leg of an arbitrage or hedge, so a reading only. Data starts in 2022-10.
-
-Source: Bitfinex · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/bfx/
-
-### Hyperliquid big accounts
-
-Neutral: Net short 233 BTC, up 63 BTC from the day before
-
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-14: longs 12,437 BTC (125 accounts), shorts 12,670 BTC (154 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 41 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
-
-Source: Hyperliquid · 12/14
-
-Page: https://daybreak.aronlab.dev/en/charts/hlw/
 
 ### Daily long and short liquidations
 
@@ -1570,6 +1532,44 @@ What it shows: A sentiment score built from volatility, volume, social activity 
 Source: alternative.me · since 2018 · CoinMarketCap · 12/14
 
 Page: https://daybreak.aronlab.dev/en/charts/fng/
+
+### 3-Month Annualized Basis vs the 2-Year Treasury
+
+Neutral: The 3-month annualized basis is 2.9%, 0.5 points below the 2-year Treasury: the carry trade pays less than Treasuries and institutional appetite for long BTC is low.
+
+What it shows: What it is: how much more a quarterly future costs than spot, expressed as an annual return at a constant 3-month maturity. Buying spot and selling the future earns that spread at expiry (the basis trade, part of what drives ETF inflows). Against the 2-year Treasury: when the basis is lower, the trade pays less than Treasuries and institutional appetite for long BTC is low. In August 2026 Glassnode noted the basis had been below the 2-year yield for 157 days, with only the August 2022 to January 2023 stretch longer on record, ending at the cycle low. How to read it: the blue line is the basis (7-day average) and the orange dashed line the 2-year Treasury yield; red shading marks stretches of 60+ days below the yield. Unlike the futures basis curve card, which shows today's expiries only, this is the history of the 3-month point. Caveats: Binance USDT-margined quarterlies only, so it differs slightly from CME and other venues; in 2021–2023 there was often only one quarterly contract, and the one nearest 90 days is used. Daily futures files are published the next day, so the latest reading is usually a day behind. The basis reached 59% in 2021; the axis is cut at 20%. Only two long below-yield stretches to compare. A reading only.
+
+Source: Binance · U.S. Treasury · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/basis3m/
+
+### Bitfinex margin longs
+
+Neutral: Longs +2.6% in 30 days, price −28.7%
+
+What it shows: Total margin longs in BTC/USD on Bitfinex (BTC bought with borrowed dollars), taken as the last reading of each UTC day. These longs have long been held by a small number of large accounts, so they are watched for whether big players are borrowing to buy: longs rising while price falls means dip buying; longs falling while price rises means profit-taking. Shorts are always small, so the long/short ratio is not used. One exchange only, and a change in longs can be one leg of an arbitrage or hedge, so a reading only. Data starts in 2022-10.
+
+Source: Bitfinex · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/bfx/
+
+### Leverage: ETH or BTC
+
+Neutral: ETH is 38.2% of the two, up 4.5 points in 30 days
+
+What it shows: Across the same 7 venues and the same set of perpetual contracts: ETH open interest divided by BTC plus ETH open interest, all in dollars. A rising share means new leverage is leaning towards ETH, which usually goes with more appetite for risk; a falling share means leverage is retreating from ETH relative to BTC. Price alone moves the share: if ETH rises more than BTC the share goes up even with no new positions. Contracts were listed over time; data starts in 2022-11. A reading only.
+
+Page: https://daybreak.aronlab.dev/en/charts/oieth/
+
+### Hyperliquid big accounts
+
+Neutral: Net short 233 BTC, up 63 BTC from the day before
+
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.1M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-14: longs 12,437 BTC (125 accounts), shorts 12,670 BTC (154 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 41 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+
+Source: Hyperliquid · 12/14
+
+Page: https://daybreak.aronlab.dev/en/charts/hlw/
 
 ### Retail attention: Wikipedia page views
 
