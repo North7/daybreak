@@ -241,7 +241,7 @@ def _pano():
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
     if not td: return 0
     gi = next((i for i, g in enumerate(td['groups']) if g.get('zh') == '六個問題各一句'), None)
-    td['groups'].insert(gi + 1 if gi is not None else len(td['groups']), dict(zh='市場全景', en='Market overview', sz='每張圖今天各自偏哪邊，一眼看完', se='Where every chart leans today, at a glance', charts=[card]))
+    td['groups'].insert(gi if gi is not None else len(td['groups']), dict(zh='市場全景', en='Market overview', sz='每張圖今天各自偏哪邊，一眼看完', se='Where every chart leans today, at a glance', charts=[card]))
     return n
 print('pano', _pano())
 def _sigs():
