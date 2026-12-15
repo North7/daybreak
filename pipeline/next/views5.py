@@ -278,6 +278,44 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
     c = X.get('rupl'); ep_ = c.pop('_eps', None) if c else None
     if ep_:   # 2026-12-14 每次跌破已實現價格之後（oc_data 算好），接在「美元金額」後面
         _modes(c, '佔市值', 'Share of market cap').append(ep_); done.append('rupl eps')
+
+    # ── sx：照賣壓進出 vs 一直持有（stage_viz._sx_trend，2026-12-15 加；Murphy 12/15 公開帖 BRS 趨勢策略的對照）──
+    c = X.get('sx'); T = ((L.get('chips') or {}).get('stress') or {}).get('trend')
+    if c and T and T.get('rows') and not c.get('na'):
+        XM = lambda v: ('%.1f 倍' % v) if v < 100 else ('%d 倍' % round(v)); XE = lambda v: ('%.1fx' % v) if v < 100 else ('%dx' % round(v))
+        PC = lambda v: ('%+d%%' % v).replace('-', '−'); MD = lambda v: ('%d%%' % round(v)).replace('-', '−')
+        DZ = lambda d: '%d/%d/%d' % (int(d[:4]), int(d[5:7]), int(d[8:10]))
+        h, sp, mb, ro, g = T['hold'], T['spi'], T['mab'], T['roll'], T['grid']
+        bear = [q for q in T['ph'] if q['hold'] < 0]; bull = [q for q in T['ph'] if q['hold'] > 0]
+        phz = '；'.join('%s：持有 %s、照賣壓 %s、均線 %s' % (q['zh'], PC(q['hold']), PC(q['spi']), PC(q['ma'])) for q in T['ph'])
+        phe = '; '.join('%s: hold %s, pressure rule %s, moving average %s' % (q['en'], PC(q['hold']), PC(q['spi']), PC(q['ma'])) for q in T['ph'])
+        st0 = DZ(T['start']); out = not sp['pos'] and not mb['pos']
+        _modes(c, '賣壓累積', 'Sell Pressure Index').append(dict(
+            mz='照賣壓進出', me='Trading the index', hz='照賣壓進出的淨值（%s 投入 1）' % st0, he='Value of trading the index (1 invested on %s)' % T['start'],
+            hs=dict(v=sp['x'], f='x2'), one=1, f='x2', log=1, rng=0, p=1, hero=2, rows=T['rows'], dom=None, spans=[], marks=[], zones=[], leg=[],
+            ser=[ser(2, zh='一直持有', en='Buy and hold', col='k2', w=1.3), ser(4, zh='50 日均線進出', en='50-day moving average rule', col='c4', w=1.4), ser(3, zh='照賣壓進出', en='Pressure rule', col='dn', w=1.9)],
+            refs=[dict(v=1, col='k2', zh='本金', en='Starting value')],
+            dz='回測：賣壓累積連兩天低於 %d 就持有、連兩天 %d 以上就空手；對照組是收盤連兩天在 %d 日均線上就持有、在下就空手。訊號隔天收盤成交，每次進出扣 %.2f%%（手續費加滑點）。從 %s 起算（Murphy 公開回測 BRS 策略的起點，離 2017 年頂三週），對數座標。規則事先定好、沒有挑最好的一組；只是回測，不是進出建議。' % (T['th'], T['th'], T['ma'], T['fee'], st0),
+            de='Back-test: hold while the Sell Pressure Index has been below %d for two days, step aside after two days at %d or above; the comparison holds while the close has been above the %d-day moving average for two days. Trades fill at the next day\'s close, %.2f%% per trade for fees and slippage. Starts %s (the start of Murphy\'s public BRS strategy test, three weeks after the 2017 top), log scale. The rules were fixed in advance, not picked as the best set. A back-test only, not trading advice.' % (T['th'], T['th'], T['ma'], T['fee'], T['start']),
+            say=own([
+                ('照賣壓進出', 'Pressure rule', XM(sp['x']), XE(sp['x']), 'neu', '最大回撤 %s。一直持有是 %s、最大回撤 %s。' % (MD(sp['mdd']), XM(h['x']), MD(h['mdd'])),
+                 'Maximum drawdown %s. Buy and hold: %s, maximum drawdown %s.' % (MD(sp['mdd']), XE(h['x']), MD(h['mdd']))),
+                ('50 日均線對照', '50-day average rule', XM(mb['x']), XE(mb['x']), 'neu', '最大回撤 %s。%s：好處主要來自跟著趨勢走，不是賣壓這個指標本身。' % (MD(mb['mdd']), '比照賣壓進出還好' if mb['x'] > sp['x'] else '和照賣壓進出差不多'),
+                 'Maximum drawdown %s. %s: the gain comes mostly from following the trend, not from the index itself.' % (MD(mb['mdd']), 'Better than the pressure rule' if mb['x'] > sp['x'] else 'Close to the pressure rule')),
+                ('熊市少賠、牛市跑輸', 'Lose less in bears, lag in bulls', '%d/%d 熊市少賠' % (sum(q['spi'] > q['hold'] for q in bear), len(bear)), '%d of %d bears' % (sum(q['spi'] > q['hold'] for q in bear), len(bear)), 'neu',
+                 phz + '。', phe + '.'),
+                ('換個起點', 'Other start dates', '%d/%d 段' % (ro['s_win'], ro['n']), '%d of %d' % (ro['s_win'], ro['n']), 'neu',
+                 '%s 年起每個月初起算、各抱 %d 年，共 %d 段：照賣壓進出的終值贏過一直持有 %d 段，50 日均線 %d 段；最大回撤比持有小的%s。從 %s 起算剛好是持有最難看的起點。' % (ro['first'][:4], ro['yrs'], ro['n'], ro['s_win'], ro['m_win'], ('，兩種都是每一段' if ro['s_dd'] == ro['m_dd'] == ro['n'] else '分別是 %d 段和 %d 段' % (ro['s_dd'], ro['m_dd'])), st0),
+                 'Starting on the first of every month from %s and holding %d years, %d windows: the pressure rule ended above buy and hold in %d, the 50-day average in %d; %s. Starting on %s happens to be the worst start for holding.' % (ro['first'][:4], ro['yrs'], ro['n'], ro['s_win'], ro['m_win'], ('both had a smaller maximum drawdown in every window' if ro['s_dd'] == ro['m_dd'] == ro['n'] else 'smaller maximum drawdown in %d and %d' % (ro['s_dd'], ro['m_dd'])), T['start'])),
+                ('規則換一下', 'Other settings', '%s–%s' % (XM(g[0]).replace(' 倍', ''), XM(g[1])), '%s–%s' % (XE(g[0]).rstrip('x'), XE(g[1])), 'neu',
+                 '門檻換成 0、25、50、75，確認天數換成 0、1、3 天，從 %s 起是 %s 到 %s：結果對規則很敏感，挑最好的一組會高估。' % (st0, XM(g[0]), XM(g[1])),
+                 'With thresholds of 0, 25, 50 or 75 and 0, 1 or 3 confirmation days, the result from %s ranges from %s to %s: it is sensitive to the rule, and picking the best set overstates it.' % (T['start'], XE(g[0]), XE(g[1]))),
+                ('兩條規則現在', 'Both rules now', '空手' if out else '持有' if sp['pos'] and mb['pos'] else '一個持有', 'Out' if out else 'In' if sp['pos'] and mb['pos'] else 'Split', 'neu',
+                 '照賣壓進出%s、50 日均線%s。這是回測規則的狀態，不是建議。' % ('持有' if sp['pos'] else '空手', '持有' if mb['pos'] else '空手'),
+                 'Pressure rule %s, 50-day average rule %s. This is the state of the back-test rules, not advice.' % ('in' if sp['pos'] else 'out', 'in' if mb['pos'] else 'out'))],
+                '照賣壓進出，熊市少賠很多、牛市跑輸；最簡單的 50 日均線也做得到，換個起點多半還更好。',
+                'Trading the index loses far less in bear markets and lags in bull markets; a plain 50-day moving average does the same, and from most start dates does better.')))
+        done.append('sx trend')
     q, c = bvi.get('qsplit'), X.get('qexp')
     if q and c and c.get('modes') and len(q.get('rows') or []) > 300:   # qexp：結構性／操作性。顏色：結構性 c5、操作性 c3
         W = lambda v: '%.0f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')

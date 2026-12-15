@@ -940,6 +940,63 @@ SX_FN, SX_FM, SX_FUP, SX_FDN, SX_FP, SX_FW = 5, 30, 12, 14, 0.7, 0.5   # 賣壓�
 SX_RUP = 37.5
 
 
+# 2026-12-15 使用者：「加這個視圖」（Murphy 12/15 公開帖：BRS 趨勢策略 2018-01-06 起本金 84 倍、直接持有 2.7 倍）。
+#   用賣壓累積照同樣的想法做一個「照賣壓進出」的淨值，旁邊放最簡單的 50 日均線當對照，看好處是不是只是跟趨勢：
+#   賣壓連兩天低於 25 就持有、連兩天 25 以上就空手；收盤連兩天在 50 日均線上就持有、連兩天在下就空手。訊號那天的下一天收盤成交，每次進出扣 0.15%（手續費 0.10%＋滑點 0.05%）。
+#   規則事先定、不挑最好的：門檻 0／25／50／75 × 確認 0／1／3 天，從 2018-01-06 起的倍數差到 4 倍（SXT_GRID 照實列出範圍）。
+#   起點會左右結論：2018-01-06 離 2017 年頂三週，是持有最難看的起點，所以另外算 2012 起每個月初各抱 4 年的勝負（SXT_ROLL）
+SXT_FROM, SXT_TH, SXT_CF, SXT_MA, SXT_FEE, SXT_ROLL = '2018-01-06', 25, 1, 50, 0.0015, 4
+SXT_PH = (('2018 熊市', '2018 bear', '2018-01-06', '2018-12-15'), ('2019–21 牛市', '2019–21 bull', '2018-12-15', '2021-11-10'), ('2021–22 熊市', '2021–22 bear', '2021-11-10', '2022-11-21'),
+          ('2022–25 牛市', '2022–25 bull', '2022-11-21', '2025-10-06'), ('2025 年 10 月起', 'Since Oct 2025', '2025-10-06', None))
+
+
+def _sx_trend(D, P, R, dn, step=3):
+    n = len(D); ma = [None] * n; sm = 0.0
+    for i in range(n):
+        sm += P[i] - (P[i - SXT_MA] if i >= SXT_MA else 0)
+        if i >= SXT_MA - 1: ma[i] = sm / SXT_MA
+    sig_s = lambda th: (lambda i: None if R[i] is None else R[i] < th)
+    sig_m = lambda i: None if ma[i] is None else P[i] > ma[i]
+    def run(sig, a, b, cf):
+        pos, want, cnt, eq, E, tr = False, None, 0, 1.0, [1.0], 0
+        for i in range(a + 1, b + 1):
+            if pos: eq *= P[i] / P[i - 1]
+            s = sig(i - 1)
+            if s is not None:
+                cnt = cnt + 1 if s == want else 1; want = s
+                if want != pos and cnt > cf: pos = want; eq *= 1 - SXT_FEE; tr += 1
+            E.append(eq)
+        return E, pos, tr
+    def st(E):
+        pk, mdd = E[0], 0.0
+        for v in E: pk = max(pk, v); mdd = min(mdd, v / pk - 1)
+        r = [E[i] / E[i - 1] - 1 for i in range(1, len(E))]; m = sum(r) / len(r); sd = (sum((x - m) ** 2 for x in r) / len(r)) ** 0.5
+        return dict(x=round(E[-1], 2), mdd=round(mdd * 100, 1), sh=round(m / sd * 365 ** 0.5, 2) if sd else None)
+    try: a = next(i for i, d in enumerate(D) if d >= SXT_FROM)
+    except StopIteration: return None
+    b = n - 1
+    if b - a < 365: return None
+    hold = lambda i: True
+    Eh, _, _ = run(hold, a, b, 0); Es, ps, ts = run(sig_s(SXT_TH), a, b, SXT_CF); Em, pm, tm = run(sig_m, a, b, SXT_CF)
+    rows = [[dn(D[a + j]), round(P[a + j]), round(Eh[j], 3), round(Es[j], 3), round(Em[j], 3)] for j in range(b - a + 1) if j % step == 0 or j == b - a]
+    grid = [run(sig_s(th), a, b, cf)[0][-1] for th in (0.5, 25, 50, 75) for cf in (0, 1, 3)]
+    ix = lambda d: next((i for i, x in enumerate(D) if x >= d), None)
+    ph = []
+    for zh, en, d0, d1 in SXT_PH:
+        i, j = ix(d0), ix(d1) if d1 else b
+        if i is None or j is None or j <= i: continue
+        f = lambda sig, cf: round((run(sig, i, j, cf)[0][-1] - 1) * 100)
+        ph.append(dict(zh=zh, en=en, a=D[i], b=D[j], hold=f(hold, 0), spi=f(sig_s(SXT_TH), SXT_CF), ma=f(sig_m, SXT_CF)))
+    W = SXT_ROLL * 365; ro = dict(n=0, s_win=0, m_win=0, s_dd=0, m_dd=0, s_sh=0, m_sh=0)
+    for i in [k for k, d in enumerate(D) if d[8:] == '01' and d >= '2012-06-01' and k + W <= b]:
+        h = st(run(hold, i, i + W, 0)[0]); s_ = st(run(sig_s(SXT_TH), i, i + W, SXT_CF)[0]); m_ = st(run(sig_m, i, i + W, SXT_CF)[0])
+        ro['n'] += 1; ro['s_win'] += s_['x'] > h['x']; ro['m_win'] += m_['x'] > h['x']; ro['s_dd'] += s_['mdd'] > h['mdd']; ro['m_dd'] += m_['mdd'] > h['mdd']
+        ro['s_sh'] += (s_['sh'] or 0) > (h['sh'] or 0); ro['m_sh'] += (m_['sh'] or 0) > (h['sh'] or 0)
+    ro.update(first=next(d for d in D if d[8:] == '01' and d >= '2012-06-01'), yrs=SXT_ROLL)
+    return dict(start=D[a], th=SXT_TH, cf=SXT_CF, ma=SXT_MA, fee=SXT_FEE * 100, rows=rows, hold=st(Eh), spi=dict(st(Es), pos=ps, tr=ts), mab=dict(st(Em), pos=pm, tr=tm),
+                grid=[round(min(grid), 1), round(max(grid), 1)], ph=ph, roll=ro)
+
+
 def stress_viz(bv, px, last, step=3, keep=1095):
     P_ = lambda d: px.get(d) or (bv.get('px') or {}).get(d)
     D = [d for d in sorted(set(px) | set(bv.get('px') or {})) if '2011-06-01' <= d <= last and P_(d)]
@@ -1018,7 +1075,7 @@ def stress_viz(bv, px, last, step=3, keep=1095):
                 rise_from=D[z0] if z0 else None, at100=at100, max30=round(max(R[k - 29: k + 1])),
                 ev=ev, f30=stat(bot, 30), f90=stat(bot, 90), base30=base(30), base90=base(90),
                 ex=dict(n=len(done), win=sum(e['ret'] > 0 for e in done), med=med([e['ret'] for e in done]), days=med([e['days'] for e in done]), dip=med([e['dip'] for e in done])),
-                era=era, top=dict(n=len(top), f90=stat(top, 90), last=D[top[-1]] if top else None), since=SX_FROM, rupf=rupf,
+                era=era, top=dict(n=len(top), f90=stat(top, 90), last=D[top[-1]] if top else None), since=SX_FROM, rupf=rupf, trend=_sx_trend(D, P, R, dn),
                 prm=dict(n=SX_N, k=SX_K, rn=SX_RN, rk=SX_RK, th=SX_TH, up=SX_UP, dn=SX_DN, fn=SX_FN, fm=SX_FM, fup=SX_FUP, fdn=SX_FDN, fp=SX_FP, fw=SX_FW), rows=rows,
                 note='本站自製，只用每日收盤：動能品質＝Φ(0.7 × 近 21 天報酬 t 值)；賣壓累積＝兩條線各佔一半（0–100）：慢線在短線動能（跨度 10 天的指數加權）低於 0.45 時累加、高於時以同樣速度遞減；快線用「當天報酬 ÷ 近 30 天波動」的 5 天平均加減，大跌當天就反應；到 100 要兩條都到；2026-11-11 起改成這個平均版，歷史讀數重算；只作讀值、不是買賣訊號')
 
