@@ -315,7 +315,31 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
                  'Pressure rule %s, 50-day average rule %s. This is the state of the back-test rules, not advice.' % ('in' if sp['pos'] else 'out', 'in' if mb['pos'] else 'out'))],
                 '照賣壓進出，熊市少賠很多、牛市跑輸；最簡單的 50 日均線也做得到，換個起點多半還更好。',
                 'Trading the index loses far less in bear markets and lags in bull markets; a plain 50-day moving average does the same, and from most start dates does better.')))
-        done.append('sx trend')
+        # 2026-12-15 使用者：「把賣壓累積的分數也畫出一條線，然後在線上標出 25 的點」：上格價格、塗出照賣壓持有的期間，下格賣壓線和 25 的進出門檻；最近一年的買賣點標在賣壓線上
+        if T.get('held') and len(T['rows'][0]) > 5:
+            RV = {r[0]: r[5] for r in T['rows']}; d9 = T['rows'][-1][0]; KU = lambda v: '$%.1fK' % (v / 1000)
+            def at(d):   # 那天（或之前最近一筆）的賣壓，標點放在線上
+                return RV.get(d, next((RV[x] for x in sorted(RV, reverse=True) if x <= d), T['th']))
+            mk = []
+            for h_ in T['held']:
+                if h_[0] >= d9 - 365: mk.append(dict(d=h_[0], v=at(h_[0]), col='up', up=1, zh='買 ' + KU(h_[2]), en='In ' + KU(h_[2])))
+                if h_[3] is not None and h_[1] >= d9 - 365: mk.append(dict(d=h_[1], v=at(h_[1]), col='dn', up=1, zh='賣 ' + KU(h_[3]), en='Out ' + KU(h_[3])))
+            nowin = T['held'][-1][3] is None; rn = T['rows'][-1][5]
+            _modes(c, '賣壓累積', 'Sell Pressure Index').append(dict(
+                mz='進出時點', me='When it trades', hz='賣壓累積（進出門檻 %d）' % T['th'], he='Sell Pressure Index (threshold %d)' % T['th'],
+                hs=dict(v=rn, f='n0'), f='n0', p=1, hero=0, rng=365, dom=[0, 100], rows=T['rows'], zones=[], leg=[['up', '照賣壓持有的期間', 'Held under the pressure rule', 'box'], ['up', '買進（最近一年）', 'Bought (past year)', 'ring'], ['dn', '賣出（最近一年）', 'Sold (past year)', 'ring']],
+                ser=[ser(5, zh='賣壓累積', en='Sell Pressure Index', col='dn', w=1.8)],
+                refs=[dict(v=T['th'], col='dn', zh='進出門檻 %d' % T['th'], en='Threshold %d' % T['th'])],
+                spans=[dict(a=h_[0], b=h_[1], col='up', op=.13) for h_ in T['held']],
+                marks=mk,
+                dz='「照賣壓進出」這個回測什麼時候持有：賣壓累積（下格）連續兩天收盤低於 %d，第三天收盤買進；連續兩天在 %d 以上，第三天收盤賣出。綠底是持有的期間，最近一年的買賣點標在賣壓線上。和第一個視圖是同一條賣壓線；那邊 30 的虛線是動能品質 0.3，不是這裡的門檻。只是回測，不是進出建議。' % (T['th'], T['th']),
+                de='When the "Trading the index" back-test holds: after two closes in a row with the Sell Pressure Index (lower panel) below %d it buys at the third close; after two closes at %d or above it sells at the third close. Green shading marks the holding periods; the past year\'s trades are marked on the pressure line. It is the same pressure line as the first view; the dashed line at 30 there is momentum quality 0.3, not this threshold. A back-test only, not trading advice.' % (T['th'], T['th']),
+                say=own([('賣壓現在', 'Pressure now', '%d' % round(rn), '%d' % round(rn), 'neu',
+                          ('低於 %d，照這條規則是持有。' if nowin else '在 %d 以上，照這條規則是空手（回測規則的狀態，不是建議）。') % T['th'],
+                          ('Below %d, so the rule is holding.' if nowin else 'At %d or above, so the rule is out (the back-test rule\'s state, not advice).') % T['th']),
+                         ('進出次數', 'Trades', '%d 次' % T['spi']['tr'], '%d' % T['spi']['tr'], 'neu', '從 %s 起買賣合計；每次扣 %.2f%%。' % (DZ(T['start']), T['fee']), 'Buys and sells since %s; %.2f%% per trade.' % (T['start'], T['fee']))],
+                        '賣壓連兩天低於 %d 就買、連兩天 %d 以上就賣；綠底是持有的期間。' % (T['th'], T['th']), 'Buy after two days below %d, sell after two days at %d or above; green shading marks the holding periods.' % (T['th'], T['th']))))
+            done.append('sx trend points')
     q, c = bvi.get('qsplit'), X.get('qexp')
     if q and c and c.get('modes') and len(q.get('rows') or []) > 300:   # qexp：結構性／操作性。顏色：結構性 c5、操作性 c3
         W = lambda v: '%.0f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')

@@ -957,14 +957,16 @@ def _sx_trend(D, P, R, dn, step=3):
         if i >= SXT_MA - 1: ma[i] = sm / SXT_MA
     sig_s = lambda th: (lambda i: None if R[i] is None else R[i] < th)
     sig_m = lambda i: None if ma[i] is None else P[i] > ma[i]
-    def run(sig, a, b, cf):
+    def run(sig, a, b, cf, sw=None):
         pos, want, cnt, eq, E, tr = False, None, 0, 1.0, [1.0], 0
         for i in range(a + 1, b + 1):
             if pos: eq *= P[i] / P[i - 1]
             s = sig(i - 1)
             if s is not None:
                 cnt = cnt + 1 if s == want else 1; want = s
-                if want != pos and cnt > cf: pos = want; eq *= 1 - SXT_FEE; tr += 1
+                if want != pos and cnt > cf:
+                    pos = want; eq *= 1 - SXT_FEE; tr += 1
+                    if sw is not None: sw.append((i, pos))   # 第 i 天收盤成交
             E.append(eq)
         return E, pos, tr
     def st(E):
@@ -977,8 +979,14 @@ def _sx_trend(D, P, R, dn, step=3):
     b = n - 1
     if b - a < 365: return None
     hold = lambda i: True
-    Eh, _, _ = run(hold, a, b, 0); Es, ps, ts = run(sig_s(SXT_TH), a, b, SXT_CF); Em, pm, tm = run(sig_m, a, b, SXT_CF)
-    rows = [[dn(D[a + j]), round(P[a + j]), round(Eh[j], 3), round(Es[j], 3), round(Em[j], 3)] for j in range(b - a + 1) if j % step == 0 or j == b - a]
+    sw = []; Eh, _, _ = run(hold, a, b, 0); Es, ps, ts = run(sig_s(SXT_TH), a, b, SXT_CF, sw); Em, pm, tm = run(sig_m, a, b, SXT_CF)
+    # 2026-12-15 使用者：「把賣壓累積的分數也畫出一條線，在線上標出 25」：rows 第 5 欄是當天賣壓；最近 400 天逐日、更早每 step 天一筆（規則 ㊾）
+    rows = [[dn(D[a + j]), round(P[a + j]), round(Eh[j], 3), round(Es[j], 3), round(Em[j], 3), round(R[a + j], 1)] for j in range(b - a + 1) if j % step == 0 or j >= b - a - 400]
+    held, t0 = [], None   # 照賣壓持有的期間 [買進那天, 賣出那天（還在持有＝最後一天）]，買賣價和那天的賣壓
+    for i, on in sw:
+        if on: t0 = i
+        elif t0 is not None: held.append([dn(D[t0]), dn(D[i]), round(P[t0]), round(P[i])]); t0 = None
+    if t0 is not None: held.append([dn(D[t0]), dn(D[b]), round(P[t0]), None])
     grid = [run(sig_s(th), a, b, cf)[0][-1] for th in (0.5, 25, 50, 75) for cf in (0, 1, 3)]
     ix = lambda d: next((i for i, x in enumerate(D) if x >= d), None)
     ph = []
@@ -993,7 +1001,7 @@ def _sx_trend(D, P, R, dn, step=3):
         ro['n'] += 1; ro['s_win'] += s_['x'] > h['x']; ro['m_win'] += m_['x'] > h['x']; ro['s_dd'] += s_['mdd'] > h['mdd']; ro['m_dd'] += m_['mdd'] > h['mdd']
         ro['s_sh'] += (s_['sh'] or 0) > (h['sh'] or 0); ro['m_sh'] += (m_['sh'] or 0) > (h['sh'] or 0)
     ro.update(first=next(d for d in D if d[8:] == '01' and d >= '2012-06-01'), yrs=SXT_ROLL)
-    return dict(start=D[a], th=SXT_TH, cf=SXT_CF, ma=SXT_MA, fee=SXT_FEE * 100, rows=rows, hold=st(Eh), spi=dict(st(Es), pos=ps, tr=ts), mab=dict(st(Em), pos=pm, tr=tm),
+    return dict(start=D[a], th=SXT_TH, cf=SXT_CF, ma=SXT_MA, fee=SXT_FEE * 100, rows=rows, held=held, hold=st(Eh), spi=dict(st(Es), pos=ps, tr=ts), mab=dict(st(Em), pos=pm, tr=tm),
                 grid=[round(min(grid), 1), round(max(grid), 1)], ph=ph, roll=ro)
 
 
