@@ -1876,6 +1876,39 @@ html.share .oc .shim, html.share .oc .pulse, html.share .oc-fx .shim, html.share
   .ag-pin::after { content: ""; position: absolute; inset: -11px; }
 }
 @media (prefers-reduced-motion: reduce) { #oc-secs .fc:hover { transform: none; } }
+
+/* ㊿-3 頁首減擠（2026-12-15，使用者：「每一頁的頂部板塊感覺現在有點擁擠」，三個方案選「B 答案當主角」）。規則：
+     ① 頁首分三段：問題和答案 → 主角數字 → 主圖。段和段之間留 22–28px，段內維持緊湊。
+     ② 問題縮進最上面那行小字（「01 週期 · 現在在週期的哪裡」），答案改成大字。少一層大標題，一眼先看到結論。
+     ③ 紅色實心標籤改成一行紅字（「這一頁的答案」「今日判讀」）；今天頁第二顆紅標籤（重複頭條）拿掉；日期只在答案那一行出現一次。
+     ④ 頂部畫布的網點也拿掉（同 ㊿-2 背景不再有紋路）。手機上的價格走勢線移到 45,700 底下，不壓字。
+     分享截圖（html.share）不受影響。 */
+html:not(.share) #oc-f { display: none !important; }
+html:not(.share) .oc-hd.hda .os.front .os-in { gap: 0; }
+html:not(.share) .oc-hd.hda .os.front .os-h { margin-bottom: 14px; }
+html:not(.share) .oc-hd.hda .os.front .os-h .sub,
+html:not(.share) .oc-hd.hda[data-pg="today"] .os.front .os-h .sub { display: inline; flex-basis: auto; margin: 0; font: 600 max(12px, 1.05cqw)/1.2 "Inter Tight", "Noto Sans TC", sans-serif; letter-spacing: .08em; color: var(--k2); }
+html:not(.share) .oc-hd.hda .os.front .os-h .sub::before { content: "·"; margin: 0 .6em 0 .1em; color: color-mix(in srgb, var(--ink) 30%, transparent); }
+html:not(.share) .oc-hd.hda .os.front .bp-top { margin-bottom: 10px; }
+html:not(.share) .oc-hd.hda .os.front .bp-tag { background: none; color: var(--ac); padding: 0; font-weight: 600; letter-spacing: .1em; }
+html:not(.share) .oc-hd.hda .os.front .bp-top > i { opacity: .5; }
+html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(22px, min(3.6cqw, 5.4cqh), 48px); font-weight: 800; line-height: 1.3; }
+html:not(.share) .oc-hd.hda .os.front .pp-h { padding-bottom: 22px; margin-bottom: 26px; }
+html:not(.share) .oc-hd.hda .os.front .ol-big small { display: none; }
+html:not(.share) .oc-hd.hda .os.front .ov-l .ol-n { margin-bottom: 6px; }
+html:not(.share) .oc-hd.hda .os.front .ol-st { margin-top: 14px; }
+html:not(.share) .oc-hd .bp-chips { display: none; }
+html:not(.share) .oc-hd .bp-bar { margin-top: 22px; }
+html:not(.share) .oc-hd .bp-s { margin-top: 8px; }
+html:not(.share) .oc-hd .bp-kp { margin-top: 28px; }
+html:not(.share) .oc-hd .br-s .bs + .bs { margin-top: .8em; }
+@media (max-width: 700px) {
+  html:not(.share) .oc-hd.hda .os.front .pp-hl { font-size: clamp(21px, 6.2cqw, 25px); }
+  html:not(.share) .oc-hd.hda .os.front .ov-m { margin-top: 26px; }
+  html:not(.share) .oc-hd .bp-big { margin-bottom: 34px; }
+  html:not(.share) .oc-hd .bp-big svg { top: auto; bottom: -30px; height: 26px; }
+  html:not(.share) .oc-hd .bp-big .bp-dot { display: none; }
+}
 </style>
 <style>
 /* 正式頁的基本設定（提案頁原本由外框提供）；底色由程式跟著日夜寫在 body 上 */
