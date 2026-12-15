@@ -1065,6 +1065,23 @@ def stress_viz(bv, px, last, step=3, keep=1095):
                         ex=dict(n=len(Ed), win=sum(e['ret'] > 0 for e in Ed), med=med([e['ret'] for e in Ed]), dip=med([e['dip'] for e in Ed])))
         rupf = dict(th=SX_RUP, lo=grp(True), hi=grp(False), base90=base(90), base365=base(365),
                     value=RU.get(D[n - 1]), now=None if R[n - 1] < 99.5 or RU.get(D[n - 1]) is None else 'lo' if RU[D[n - 1]] <= SX_RUP else 'hi')
+        # 2026-12-15 使用者：「把相對未實現獲利放入賣壓的圖裡一起看」→「加這個視圖」：逐日 [日, 價, 賣壓, 相對未實現獲利 %]（最近 400 天逐日、更早每 step 天）；
+        #   sp＝賣壓在 100 的期間，依當天相對未實現獲利分成低檔（≤37.5%）和高檔兩組（連續同組的日子併一段，隔 3 天內算連續）；
+        #   pend＝低檔那組的底部組合還沒滿一年的：那天的價格和到今天的漲跌（一年後全部上漲只算滿一年的，這幾次要照實列）
+        ix_ = [i for i in range(i0, n) if RU.get(D[i]) is not None]
+        rrows = [[dn(D[i]), round(P[i]), round(R[i]), round(RU[D[i]], 1)] for i in ix_ if (n - 1 - i) % step == 0 or i >= n - 400 or i == ix_[-1]]
+        sp, cur = [], None
+        for i in ix_:
+            if R[i] < 99.5: continue
+            g = 'lo' if RU[D[i]] <= SX_RUP else 'hi'
+            if cur and cur[2] == g and i - cur[3] <= 3: cur[1] = dn(D[i]); cur[3] = i
+            else:
+                if cur: sp.append(cur[:3])
+                cur = [dn(D[i]), dn(D[i]), g, i]
+        if cur: sp.append(cur[:3])
+        pend = [dict(date=e['date'], rup=e['rup'], price=e['price'], chg=round((P[n - 1] / e['price'] - 1) * 100, 1)) for e in ev
+                if e.get('rup') is not None and e['rup'] <= SX_RUP and fwd(D.index(e['date']), 365) is None]
+        rupf['rv'] = dict(rows=rrows, sp=sp, pend=pend, rdate=D[ix_[-1]])
     era = []
     for lo, hi in (('2012', '2017'), ('2018', '2022'), ('2023', last[:4])):
         x = [e for e in done if lo <= e['date'][:4] <= hi]
