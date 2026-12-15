@@ -108,7 +108,12 @@ def _exm_note():
     搬移後 155 天（Bitview 自己把這批幣算回長期持有者）之後不再寫。量子曝險那張是真的變化、沒有拿掉，只說明原因。"""
     e = L['onchain'].get('exchange') or {}; b = e.get('exchange_moves_bv'); m = e.get('exchange_moves') or {}
     if not b or L['meta']['bar_date'] >= b['back']: return 0
-    wz = '、'.join(q['zh'] for q in m.get('sets') or []) or '交易所公告換冷錢包'; we = ', '.join(q['en'] for q in m.get('sets') or []) or 'an announced exchange cold-wallet migration'
+    try:   # 2026-12-15 名稱照 Bitview 這邊真的修過的幾組（含資料源已自己修正、流量不再扣的那組），不只流量還在扣的
+        sys.path.insert(0, os.path.join(HERE, '..')); import exch_moves as _em0; SN = {x['id']: x for x in _em0.SETS}
+        ids = list(dict.fromkeys(q['id'] for q in b.get('moves') or [] if q.get('id') in SN))
+    except Exception: SN, ids = {}, []
+    wz = '、'.join(SN[i]['zh'] for i in ids) or '、'.join(q['zh'] for q in m.get('sets') or []) or '交易所公告換冷錢包'
+    we = ', '.join(SN[i]['en'] for i in ids) or ', '.join(q['en'] for q in m.get('sets') or []) or 'an announced exchange cold-wallet migration'
     qz = ('%.1f' % (b['btc'] / 1e4)).rstrip('0').rstrip('.') + ' 萬顆'; qe = ('%.1f' % (b['btc'] / 1e3)).rstrip('0').rstrip('.') + 'K BTC'
     fz = ' 資料說明：%s，把 %s舊幣搬到新地址。這只是換地址、不是買賣，已經從這張圖的資料裡拿掉。' % (wz, qz)
     fe = ' Data note: %s moved %s of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart\'s data.' % (we, qe)
