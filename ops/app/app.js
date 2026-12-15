@@ -293,7 +293,7 @@
     TEXT[k + '|reply'] = t; TEXT[k + '|quote'] = q; CARDS[k] = x;
     if (im) want(k + '|reply', [im], [nm]);   // 打開卡片或按存圖時才抓
     var tags = (x.kind === 'followup' ? (x.thread === 'ours' ? '<span class="tag follow">我的文章</span>' : '<span class="tag follow">接話</span>') : (x.followers || 0) >= 30000 ? '<span class="tag hot">大帳號</span>' : '') + (x.mode === 'quote' ? '<span class="tag hot">建議引用</span>' : '') +
-      (x.status === 'optional' ? '<span class="tag">可選</span>' : '') + '<span class="tag">' + esc(x.angle || '') + '</span>' + '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';
+      (x.status === 'optional' ? '<span class="tag">可選</span>' : '') + '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';   // 2026-12-15：角度越寫越長，塞在標籤膠囊裡會斷成兩行，改放進卡片裡回覆上方
     var h = '<button class="card-h" data-act="toggle"><span class="who"><span class="ord">' + x.n + '</span><span class="name">@' + esc(x.author) + '</span>' +
       '<span class="fans">' + fans(x.followers) + ' · ' + ago(x.posted) + '</span>' + tags + '<span class="line2">' + esc(x.summary || '') + '</span></span>' +
       (dn ? '<span class="state ok">已回</span>' : sk ? '<span class="state">不回</span>' : '') + '<span class="chev">›</span></button>';
@@ -308,7 +308,7 @@
       var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
         : m === 'reply' ? '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?in_reply_to=' + x.id + '&text=' + encodeURIComponent(tx)) + '" target="_blank" rel="noopener">在 X 回覆</a>'
         : '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?text=' + encodeURIComponent(tx) + '&url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">引用發文</a>';
-      return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + cnt + textBlock(tx, x.long) +
+      return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + (x.angle ? '<p class="angle">' + esc(x.angle) + '</p>' : '') + cnt + textBlock(tx, x.long) +
         (im ? '<div class="imgs small"><img src="' + im + '" alt="" loading="lazy"></div>' : '') +
         '<div class="acts">' + prim + '<button class="btn" data-act="copy" data-k="' + kk + '">複製文字</button>' + imgActs(k + '|reply', im ? [im] : [], [nm]) + '</div></div>';
     }).join('');

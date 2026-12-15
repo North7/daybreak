@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>破曉運營台</title>
-<!-- 破曉運營台（2026-11-08 重做）：發文與回覆共用 ops/app/app.css、app.js。ops/post/ 預設打開「今天發文」，ops/replies/ 預設「回覆」；#today／#replies 可直接切。
+<title>Daybreak 運營台</title>
+<!-- Daybreak 運營台（2026-11-08 重做；12/15 前叫「破曉運營台」）：發文與回覆共用 ops/app/app.css、app.js。ops/post/ 預設打開「今天發文」，ops/replies/ 預設「回覆」；#today／#replies 可直接切。
      這個檔案是兩頁的範本：改了要同步 ops/post/index.html 和 ops/replies/index.html（只差 body 的 data-tab）。 -->
 <!-- GitHub Pages 會讓瀏覽器快取 10 分鐘（max-age=600）：CSS、JS 帶時間參數，每次都抓最新版（2026-11-08） -->
 <script>window.__DBV = Date.now(); document.write('<link rel="stylesheet" href="../app/app.css?v=' + window.__DBV + '">');</script>
 </head>
 <body data-tab="__TAB__">
 <header class="top"><div class="top-in">
-  <div class="brand"><h1>破曉運營台</h1><span class="meta" id="meta">讀取中…</span><button class="icon-btn" data-act="help" aria-label="怎麼用">?</button></div>
+  <div class="brand"><h1>Daybreak <i>運營台</i></h1><span class="meta" id="meta">讀取中…</span><button class="icon-btn" data-act="help" aria-label="怎麼用">?</button></div>
   <nav class="tabs">
     <button class="tab" data-act="tab" data-tab="today">今天發文<span class="badge zero" id="b-today">–</span></button>
     <button class="tab" data-act="tab" data-tab="replies">回覆<span class="badge zero" id="b-replies">–</span></button>

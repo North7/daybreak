@@ -123,6 +123,7 @@ main { max-width:760px; margin:0 auto; padding:14px var(--pad) calc(80px + env(s
 .orig.fold { max-height:10.5em; overflow:hidden; }
 .orig .m { display:block; color:var(--ink3); font-size:12px; margin-top:6px; white-space:normal; }
 .orig-link { font-size:13px; color:var(--ink3); }
+.angle { margin:14px 0 -4px; font-size:13px; line-height:1.5; color:var(--ink2); padding-left:10px; border-left:2px solid var(--line); }
 
 details.more { margin-top:10px; font-size:13px; color:var(--ink3); }
 details.more summary { cursor:pointer; }
