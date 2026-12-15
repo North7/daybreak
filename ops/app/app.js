@@ -391,6 +391,7 @@
     var act = b.dataset.act, card = b.closest('.card');
     if (act === 'tab') { setTab(b.dataset.tab); return; }
     if (act === 'help') { document.getElementById('help').showModal(); return; }
+    if (act === 'sync') { syncX(true); return; }
     if (act === 'filter') { RFILTER = b.dataset.v; renderReplies(); openFirst('v-replies'); return; }
     if (act === 'toggle') { openCard(card, !card.classList.contains('open')); return; }
     if (act === 'lang') {
@@ -431,7 +432,13 @@
   try { var xc = JSON.parse(localStorage.getItem(XK) || 'null'); if (xc && xc.rep) XC = xc; } catch (e) {}
   var SYNC = { st: XC.at ? 'ok' : '', at: XC.at || 0, busy: false };
   function syncNote() { return '<span class="syncnote">' + syncText() + '</span>'; }
+  // 2026-12-15 使用者：「可以增加手動觸發同步嗎」：同步狀態旁邊一顆「同步」，按了把最近 36 小時整段重讀一次（自動的只補讀上次之後的）
+  var SYNC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>';
   function syncText() {
+    return syncState() + '<button class="sync-btn' + (SYNC.busy ? ' busy' : '') + '" data-act="sync"' + (SYNC.busy ? ' disabled' : '') + ' aria-label="立刻同步 X">' + SYNC_ICON + (SYNC.busy ? '同步中' : '同步') + '</button>';
+  }
+  function syncState() {
+    if (SYNC.busy && SYNC.manual) return '';
     if (SYNC.st === 'busy' && !SYNC.at) return '<span class="dim">X 同步中…</span>';
     if (SYNC.st === 'fail') return '<span class="warn">X 同步失敗，先用手動標記</span>';
     if (SYNC.st === 'part') return '<span class="warn">X 只同步到一部分（' + hm(SYNC.at) + '），沒打勾的發過就手動標</span>';
@@ -454,9 +461,10 @@
     (POSTS || []).forEach(function (p) { Object.keys(p.langs).forEach(function (l) { set(p.key, byText(p.langs[l].text)); }); });
     return hit;
   }
-  function syncX() {
-    if (SYNC.busy) return; SYNC.busy = true; SYNC.st = SYNC.at ? 'ok' : 'busy';
-    var now = Date.now(), t0 = now - 36 * 3600e3, tStop = XC.at ? Math.max(t0, XC.at - 2 * 3600e3) : t0;
+  function syncX(manual) {
+    if (SYNC.busy) { if (manual) toast('正在同步，等一下'); return; }
+    SYNC.busy = true; SYNC.manual = !!manual; SYNC.st = SYNC.at ? 'ok' : 'busy'; renderSyncNote();
+    var now = Date.now(), t0 = now - 36 * 3600e3, tStop = manual || !XC.at ? t0 : Math.max(t0, XC.at - 2 * 3600e3);   // 手動：整段 36 小時重讀
     var rep = {}, quo = {}, txt = [], seen = {}, old = 0, n = 0;
     function page(cur) {
       var u = 'https://api.fxtwitter.com/2/profile/aronlabX/statuses?with_replies=true' + (cur ? '&cursor=' + encodeURIComponent(cur) : '');
@@ -493,9 +501,10 @@
       XC.at = now;
       try { localStorage.setItem(XK, JSON.stringify(XC)); } catch (e) {}
       var hit = applyX();
-      SYNC.st = part ? 'part' : 'ok'; SYNC.at = now;
+      SYNC.st = part ? 'part' : 'ok'; SYNC.at = now; SYNC.busy = false;
       if (hit) rerender(); else renderSyncNote();
-    }).catch(function () { SYNC.st = 'fail'; rerender(); }).then(function () { SYNC.busy = false; });
+      if (manual) toast((part ? '只讀到一部分，' : '同步好了，') + (hit ? '新打勾 ' + hit + ' 則' : '沒有新的已發'));
+    }).catch(function () { SYNC.st = 'fail'; SYNC.busy = false; rerender(); if (manual) toast('X 讀不到，等一下再按一次'); }).then(function () { SYNC.busy = false; SYNC.manual = false; renderSyncNote(); });
   }
   function rerender() {   // 重畫但保留正在看的那張卡；它剛好變成已發／已回，就打開下一則
     var open = Array.prototype.map.call(document.querySelectorAll('.card.open'), function (c) { return c.dataset.key; });
