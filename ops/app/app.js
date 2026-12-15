@@ -425,7 +425,7 @@
 
   // ---------- X 上已發（每台裝置都一樣） ----------
   // 讀 @aronlabX 最近 36 小時的貼文和回覆：回覆對「回的是哪一則」（引用對「引用了哪一則」），發文對開頭 30 字。
-  // fxtwitter 每頁不照時間排（見 ops/replies/mentions.py），連續兩頁都比 36 小時舊才停，最多 10 頁。
+  // fxtwitter 每頁不照時間排（見 ops/replies/mentions.py），連續兩頁都比 36 小時舊才停，最多 30 頁。
   // 2026-11-09 使用者：每次打開都要等它讀完才收起已發的。讀到的結果存在這台裝置（daybreak.onx.v1：{at, rep, quo, txt}，48 小時內的），
   // 打開頁面先用存的對一次、馬上收起來；背景只往回讀到上次同步前 2 小時，有新的再併進去、重畫。
   var XK = 'daybreak.onx.v1', XC = { at: 0, rep: {}, quo: {}, txt: [] };
@@ -438,7 +438,7 @@
     return syncState() + '<button class="sync-btn' + (SYNC.busy ? ' busy' : '') + '" data-act="sync"' + (SYNC.busy ? ' disabled' : '') + ' aria-label="立刻同步 X">' + SYNC_ICON + (SYNC.busy ? '同步中' : '同步') + '</button>';
   }
   function syncState() {
-    if (SYNC.busy && SYNC.manual) return '';
+    if (SYNC.busy && SYNC.manual) return SYNC.pg ? '<span class="dim">讀到第 ' + SYNC.pg + ' 頁</span>' : '';
     if (SYNC.st === 'busy' && !SYNC.at) return '<span class="dim">X 同步中…</span>';
     if (SYNC.st === 'fail') return '<span class="warn">X 同步失敗，先用手動標記</span>';
     if (SYNC.st === 'part') return '<span class="warn">X 只同步到一部分（' + hm(SYNC.at) + '），沒打勾的發過就手動標</span>';
@@ -463,7 +463,7 @@
   }
   function syncX(manual) {
     if (SYNC.busy) { if (manual) toast('正在同步，等一下'); return; }
-    SYNC.busy = true; SYNC.manual = !!manual; SYNC.st = SYNC.at ? 'ok' : 'busy'; renderSyncNote();
+    SYNC.busy = true; SYNC.manual = !!manual; SYNC.pg = 0; SYNC.st = SYNC.at ? 'ok' : 'busy'; renderSyncNote();
     var now = Date.now(), t0 = now - 36 * 3600e3, tStop = manual || !XC.at ? t0 : Math.max(t0, XC.at - 2 * 3600e3);   // 手動：整段 36 小時重讀
     var rep = {}, quo = {}, txt = [], seen = {}, old = 0, n = 0;
     function page(cur) {
@@ -481,10 +481,13 @@
           if (t.quote && t.quote.id) quo[t.quote.id] = ts;
           var s = norm(t.text); if (s.length >= 8) txt.push([s, ts]);
         });
-        // fxtwitter 每頁不照時間排（見 ops/replies/mentions.py），連續兩頁都比 tStop 舊才停，最多 10 頁
+        // fxtwitter 每頁不照時間排（見 ops/replies/mentions.py），連續兩頁都比 tStop 舊才停。
+        // 2026-12-16 使用者：12/15 下午的回覆都發了卻沒打勾。那天發了 800 多則，每頁約 40 則，舊的上限 10 頁只讀到當天下午 4 點；
+        // 36 小時要讀到 20 頁上下，上限改 30 頁（自動同步只補讀上次之後的，通常 1、2 頁就停）
         old = res.length && newest < tStop ? old + 1 : 0; n++;
+        if (SYNC.manual) { SYNC.pg = n; renderSyncNote(); }
         var next = d.cursor && d.cursor.bottom;
-        if (res.length && next && old < 2 && n < 10) return page(next);
+        if (res.length && next && old < 2 && n < 30) return page(next);
       });
     }
     // 2026-12-15：fxtwitter 第二頁常回 500，以前整次作廢、第一頁讀到的也丟掉（畫面變成「已回 0、待回 293」）。
