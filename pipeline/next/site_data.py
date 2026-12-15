@@ -306,6 +306,7 @@ def build(L, N, E, dn):
     CYG, CYD = cycle_data.build(L, N, E, dn, X)
     TDG, TDB = today_data.build(L, N, E, dn, pm)
     TDB['px20'] = [[tE - (n20 - 1 - i_), r_[4]] for i_, r_ in enumerate(r20)]   # 頭部那個大數字上面壓的價格線
+    TDB['ub'] = dict(w=uv['width'], date=uv['date'], rows=uv['band'])   # 2026-12-15 ㊿-5 頁首主圖右側的籌碼分布（URPD，每 $2,000 一格）
     EXG, EXR = exit_data.build(L, N, E, dn, X)
     refs5_data.build(L, dn, X)   # 2026-12-07 參考圖第一批五張（qexp spl svol basis3m oiq）
     SLG = sell_data.build(L, N, E, dn, X)
