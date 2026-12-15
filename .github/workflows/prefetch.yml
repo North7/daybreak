@@ -40,5 +40,4 @@ jobs:
           git add pipeline/bd_cache
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "cache: bitcoin-data rotation $(date -u +%F)"
-          git pull --rebase --autostash
-          git push
+          bash .github/ci_push.sh   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）

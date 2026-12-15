@@ -80,8 +80,7 @@ jobs:
           git add data pipeline/state_min.json pipeline/coc_cache pipeline/cohort_cache index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "data: $(python3 -c "import json;print(json.load(open('data/latest.json'))['meta']['bar_date'])")"
-          git pull --rebase --autostash
-          git push
+          bash .github/ci_push.sh "python3 pipeline/next/build.py"   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: 部署到 Cloudflare（有推新提交才部署）
         # 2026-11-25 直接接在這個工作後面（.github/actions/deploy-cf），不另開部署工作
@@ -118,4 +117,5 @@ jobs:
         if: always() && steps.nb.outcome == 'failure'
         run: |
           echo "::error title=建站失敗::pipeline/next/build.py 當掉，網站沒有更新（仍是上一版）。看「Build the site」那一步的錯誤訊息。"
+          exit 1   # 2026-12-15 補上：只印 ::error 不會讓工作變紅（share.yml 那邊有，這裡漏了）
           exit 1
