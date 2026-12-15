@@ -208,6 +208,10 @@
   {
    "date": "2026-12-13",
    "id": "onchain/sthsig"
+  },
+  {
+   "date": "2026-12-14",
+   "id": "deriv/vol"
   }
  ]
 }

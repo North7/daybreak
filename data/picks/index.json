@@ -1,16 +1,16 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/sthsig",
-   "chart": "data/picks/onchain-sthsig.png",
-   "chart_en": "data/picks/onchain-sthsig-en.png",
+   "id": "deriv/vol",
+   "chart": "data/picks/deriv-vol.png",
+   "chart_en": "data/picks/deriv-vol-en.png",
    "name": {
-    "zh": "短期持有者已實現獲利／虧損尖峰",
-    "en": "Short-Term Holder Realized Profit/Loss Spikes"
+    "zh": "隱含波動 vs 實際波動",
+    "en": "Implied vs realized volatility"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=sthsig"
+   "link": "https://daybreak.aronlab.dev/app/?k=vol"
   }
  ]
 }
