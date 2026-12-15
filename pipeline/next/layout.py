@@ -46,6 +46,19 @@ MOVES = [
     ('hashr', 'sell', '礦工', 'pcost'),        # Hash Ribbons：礦工有沒有在投降，和礦工那段同一個問題
 ]
 
+# 2026-12-15 研究庫（使用者看了精簡方案「照建議做」）：回測沒有比任一天好、只當背景、和別張重複、資料太短還沒回測的卡，
+# 從原本的段搬到該頁最後一段「研究庫」（group 帶 lab=1）。page.html 把這段收成一列、點了才展開；頁面和日報的偏向張數不算這段（build._qa_tally、brief.py）。
+# 資料照每天更新、網址照舊、找圖搜得到。以後的新卡照 README.md「加卡門檻和研究庫」，不符合的直接加進這裡。
+LAB = {
+    'cycle': ['simd', 'wkst', 'agex', 'wma', 'capeff', 'long', 'mon', 'yrs'],
+    'lv': ['bookimb'],
+    'sell': ['oldpl', 'qexp'],
+    'buy': ['ssro', 'move', 'jpy', 'gliq', 'ndd', 'pmi', 'staby', 'whcorr', 'pr-neg', 'r2y', 'txu'],
+    'lev': ['basis3m', 'bfx', 'oieth', 'hlw', 'wiki'],
+}
+LAB_G = dict(zh='研究庫', en='Research shelf', sz='回測不指方向、只當背景，或資料還太短的圖：照常每天更新，不算進這一頁的偏向張數',
+             se='Charts whose backtests show no edge, that are background only, or whose data is still too short: updated daily, not counted in this page\'s lean tally', lab=1)
+
 FLAT = ('mz', 'me', 'o')   # 攤平時不要的欄位
 KEEP = ('k', 'zh', 'en', 'modes', 'dz', 'de', 'say', 'src', 'srce', 'hz', 'he', 'hs', '_m')   # 留在原卡、不帶到新卡的欄位
 
@@ -94,4 +107,16 @@ def apply(chapters):
         g['charts'].pop(i)
         j = next((x + 1 for x, q in enumerate(tg['charts']) if q.get('k') == after), len(tg['charts'])) if after else len(tg['charts'])
         tg['charts'].insert(j, c); moved.append(k)
-    return dict(split=done, moved=moved, missing=miss)
+    lab = []
+    for cid, ks in LAB.items():
+        ch = next((x for x in chapters if x.get('id') == cid), None)
+        if not ch: continue
+        got = []
+        for k in ks:
+            f = _find([ch], k)
+            if not f: miss.append('lab:' + k); continue
+            _, g, i, c = f
+            g['charts'].pop(i); got.append(c)
+        ch['groups'] = [g for g in ch['groups'] if g.get('charts')]
+        if got: ch['groups'].append(dict(LAB_G, charts=got)); lab += [c['k'] for c in got]
+    return dict(split=done, moved=moved, lab=lab, missing=miss)

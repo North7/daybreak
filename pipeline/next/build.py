@@ -152,6 +152,7 @@ def _qa_tally():
             if 'qa' not in c: continue
             n = {}
             for g2 in (CH.get(c.get('go')) or {}).get('groups') or []:
+                if g2.get('lab'): continue   # 2026-12-15 研究庫那段不算進偏向張數（layout.LAB）
                 for c2 in g2.get('charts') or []:
                     y = c2.get('say') or {}
                     if y.get('copy'): continue

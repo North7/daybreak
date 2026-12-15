@@ -46,6 +46,7 @@ try:
     _dd = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     def _walk(o, pg):
         if isinstance(o, dict):
+            if o.get('lab'): return   # 2026-12-15 研究庫那段（layout.LAB）不算進日報的偏向張數
             y = o.get('say') if isinstance(o.get('say'), dict) else None
             if o.get('k') and y is not None:
                 v = next((q for q in y.get('items') or [] if q.get('view')), None)
