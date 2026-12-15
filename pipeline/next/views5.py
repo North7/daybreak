@@ -340,6 +340,40 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
                          ('進出次數', 'Trades', '%d 次' % T['spi']['tr'], '%d' % T['spi']['tr'], 'neu', '從 %s 起買賣合計；每次扣 %.2f%%。' % (DZ(T['start']), T['fee']), 'Buys and sells since %s; %.2f%% per trade.' % (T['start'], T['fee']))],
                         '賣壓連兩天低於 %d 就買、連兩天 %d 以上就賣；綠底是持有的期間。' % (T['th'], T['th']), 'Buy after two days below %d, sell after two days at %d or above; green shading marks the holding periods.' % (T['th'], T['th']))))
             done.append('sx trend points')
+
+    # ── sx：配估值看（stage_viz rupf.rv，2026-12-15 加；使用者：「把相對未實現獲利放入賣壓的圖裡一起看」）──
+    c = X.get('sx'); F = ((L.get('chips') or {}).get('stress') or {}).get('rupf') or {}; V = F.get('rv')
+    if c and V and V.get('rows') and F.get('lo') and F.get('hi') and not c.get('na'):
+        th = F['th']; lo, hi = F['lo'], F['hi']; b9, b3 = F.get('base90') or {}, F.get('base365') or {}
+        ru = V['rows'][-1][3]; rn = V['rows'][-1][2]; pd_ = V.get('pend') or []
+        YMZ = lambda d: '%d/%d' % (int(d[:4]), int(d[5:7])); KU = lambda v: '$%.1fK' % (v / 1000); PC = lambda v: ('%+.0f%%' % v).replace('-', '−')
+        nowz = ('賣壓在 100，相對未實現獲利 %.1f%%，%s。' % (ru, '在 %g%% 以下，屬於離地板近的那組' % th if ru <= th else '還在 %g%% 以上，屬於估值偏高的那組' % th)) if rn >= 99.5 else '賣壓 %d，還沒到 100；相對未實現獲利 %.1f%%。' % (rn, ru)
+        nowe = ('Pressure is at 100 and relative unrealized profit is %.1f%%: %s.' % (ru, 'at or below %g%%, the near-the-floor group' % th if ru <= th else 'above %g%%, the higher-valuation group' % th)) if rn >= 99.5 else 'Pressure is %d, not yet 100; relative unrealized profit is %.1f%%.' % (rn, ru)
+        pz = '；'.join('%s 那次（%.1f%%，%s）到現在 %s' % (YMZ(q['date']), q['rup'], KU(q['price']), PC(q['chg'])) for q in pd_)
+        pe = '; '.join('%s (%.1f%%, %s): %s so far' % (q['date'][:7], q['rup'], KU(q['price']), PC(q['chg'])) for q in pd_)
+        items = [('賣壓 100、估值低', 'Pressure 100, low valuation', '%d%% 一年後漲' % lo['d365']['up'], '%d%% up in a year' % lo['d365']['up'], 'neu',
+                  '相對未實現獲利 %g%% 以下、賣壓在 100 的 %d 天：90 天後 %d%% 上漲，一年後 %d%% 上漲、中位數 %s（滿一年的 %d 天）。' % (th, lo['days'], lo['d90']['up'], lo['d365']['up'], PC(lo['d365']['med']), lo['d365']['n']),
+                  'The %d days with pressure at 100 and relative unrealized profit at or below %g%%: %d%% higher 90 days later, %d%% a year later, median %s (the %d days with a full year).' % (lo['days'], th, lo['d90']['up'], lo['d365']['up'], PC(lo['d365']['med']), lo['d365']['n'])),
+                 ('賣壓 100、估值高', 'Pressure 100, high valuation', '%d%% 一年後漲' % hi['d365']['up'], '%d%% up in a year' % hi['d365']['up'], 'neu',
+                  '%g%% 以上、賣壓在 100 的 %d 天：90 天後 %d%% 上漲，一年後只有 %d%%、中位數 %s。多半是熊市剛開始。任一天是 90 天 %d%%、一年 %d%% 上漲。' % (th, hi['days'], hi['d90']['up'], hi['d365']['up'], PC(hi['d365']['med']), b9.get('up', 0), b3.get('up', 0)),
+                  'The %d days at 100 with it above %g%%: %d%% higher after 90 days, only %d%% after a year, median %s; mostly early bear markets. Any day: %d%% at 90 days, %d%% at a year.' % (hi['days'], th, hi['d90']['up'], hi['d365']['up'], PC(hi['d365']['med']), b9.get('up', 0), b3.get('up', 0))),
+                 ('現在', 'Now', '%.1f%%' % ru, '%.1f%%' % ru, 'neu', nowz, nowe)]
+        if pd_:
+            items.append(('還沒滿一年的', 'Not yet a year old', '%d 次' % len(pd_), '%d' % len(pd_), 'warn' if any(q['chg'] < 0 for q in pd_) else 'neu',
+                          '「一年後 %d%% 上漲」只算已經滿一年的。這一輪估值低檔的底部組合還沒滿一年：%s。到期時如果還在低點，這個比例會破。' % (lo['d365']['up'], pz),
+                          'The "%d%% higher a year later" counts only cases with a full year. This cycle\'s low-valuation bottom combinations are not a year old yet: %s. If price is still low when the year is up, that share breaks.' % (lo['d365']['up'], pe)))
+        _modes(c, '賣壓累積', 'Sell Pressure Index').append(dict(
+            mz='配估值看', me='With valuation', hz='相對未實現獲利（賣壓到 100 時看它）', he='Relative unrealized profit (read it when pressure hits 100)',
+            hs=dict(v=ru, f='n1'), f='n1', p=1, hero=1, rng=1095, dom=[0, 100], rows=V['rows'], zones=[], marks=[],
+            ser=[ser(2, zh='賣壓累積', en='Sell Pressure Index', col='dn', w=1.5, op=.85), ser(3, zh='相對未實現獲利（%）', en='Relative unrealized profit (%)', col='c5', w=1.9)],
+            refs=[dict(v=th, col='c5', zh='離地板近 %g%%' % th, en='Near the floor, %g%%' % th)],
+            spans=[dict(a=q[0], b=q[1] + 1, col='up' if q[2] == 'lo' else 'dn', op=.18 if q[2] == 'lo' else .09) for q in V['sp']],
+            leg=[['up', '賣壓 100、估值低（%g%% 以下）' % th, 'Pressure 100, low valuation (%g%% or below)' % th, 'box'], ['dn', '賣壓 100、估值還高' , 'Pressure 100, valuation still high', 'box']],
+            dz='同樣是賣壓到 100，離底部近不近要看估值。相對未實現獲利＝所有幣的未實現獲利 ÷ 市值（Bitview）：越低代表市場整體越接近成本、越接近週期地板。綠底是賣壓 100 且它在 %g%% 以下的日子，紅底是賣壓 100 但估值還高的日子（多半是熊市剛開始）。%g%% 是事先定的近地板區上緣，不是挑過的最佳值。只作讀值，不是買賣訊號。' % (th, th),
+            de='Pressure at 100 means different things depending on valuation. Relative unrealized profit = unrealized profit of all coins ÷ market cap (Bitview): the lower it is, the closer the market is to its cost and to the cycle floor. Green shading marks days with pressure at 100 and this at or below %g%%; red marks pressure at 100 with valuation still high (mostly early bear markets). %g%% is the upper edge of the near-floor zone set in advance, not a tuned best value. A reading only, not a trading signal.' % (th, th),
+            say=own(items, '賣壓到 100 時，估值低（%g%% 以下）的一年後 %d%% 上漲，估值高的只有 %d%%；現在是%s。' % (th, lo['d365']['up'], hi['d365']['up'], '低的那組' if (rn >= 99.5 and ru <= th) else '高的那組' if rn >= 99.5 else '賣壓還沒到 100'),
+                    'With pressure at 100, %d%% of low-valuation days were higher a year later versus %d%% of high-valuation days; now: %s.' % (lo['d365']['up'], hi['d365']['up'], 'the low group' if (rn >= 99.5 and ru <= th) else 'the high group' if rn >= 99.5 else 'pressure not yet at 100'))))
+        done.append('sx rup')
     q, c = bvi.get('qsplit'), X.get('qexp')
     if q and c and c.get('modes') and len(q.get('rows') or []) > 300:   # qexp：結構性／操作性。顏色：結構性 c5、操作性 c3
         W = lambda v: '%.0f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')
