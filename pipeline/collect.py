@@ -842,6 +842,11 @@ if WHALES:
             except Exception as e: _ef = None; errors.append(f'whale_corr etf: {e}')
             R['whales']['corr'] = whale_corr.build(BV, LAST, globals().get('PXC'), _ef)
         except Exception as e: errors.append(f'whale_corr: {e}')
+        try:   # 2026-12-16 長文 session 轉使用者的問題「散戶買、大戶賣不是頂部才有嗎」：各層地址在歷次頂、底前後（whale_cyc.py，給 whale 卡加三個檢視）
+            import whale_cyc
+            _mw = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
+            R['whales']['cyc'] = whale_cyc.build(BV, LAST, _mw['cycle_tops'], _mw['cycle_bottoms'], globals().get('PXC'))
+        except Exception as e: errors.append(f'whale_cyc: {e}')
     except Exception as e: errors.append(f'whales: {e}')
 # G2. bitcoin-data 頂部雷達（放在既有 14 個端點之後；免費層文件寫每小時 10 次、每日 15 次，超額時只有這幾格記 null）
 RAD = {'lth-mvrv-zscore': 'lthMvrvZscore', 'supply-in-profit-pct': 'supplyInProfitPct',
