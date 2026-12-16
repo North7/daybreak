@@ -1114,7 +1114,7 @@ ETF 週一又流出 2.83 億美元，連三個交易日淨流出；美國現貨�
 
 單頁：https://daybreak.aronlab.dev/charts/stab/
 
-### 大戶 30 日淨變化（Big holders, 30-day net change）
+### 各層地址 30 日淨變化（Holdings change by address tier, 30 days）
 
 偏空：大戶這個月在減持，長期持有者也從 8/4 起連 134 天淨減，幣一路流向短期持有者；大戶 30 天轉回增加，才代表有人在低位接。
 

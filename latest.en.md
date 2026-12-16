@@ -1114,7 +1114,7 @@ Source: DefiLlama · 12/15
 
 Page: https://daybreak.aronlab.dev/en/charts/stab/
 
-### Big holders, 30-day net change
+### Holdings change by address tier, 30 days
 
 Bearish: large holders cut positions this month and long-term holders have been net sellers for 134 days since Aug 4, pushing coins to short-term hands; whales turning net buyers would change that.
 
