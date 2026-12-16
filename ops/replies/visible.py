@@ -3,7 +3,7 @@
 
 為什麼：X 開源演算法（xai-org/x-algorithm，12/03 版）會給回覆打 AI 腔（llm_slop）、太快回覆（fast_reply_spam）
 這類標籤。被標的回覆 30 天內不給非粉絲看；整個帳號被判 AI 腔的話，7 天內所有帖子都不推給非粉絲。
-接話不會被查（對方 @ 了我們，或對方是在回我們），主動回大帳號、Grok 名單、固定名單的才會。
+接話不會被查，主動回大帳號、Grok 名單、固定名單的才會。接話的判斷 12/15 版放寬成往上查 8 層加根帖，見 invited_how()。
 
 做法：fxtwitter 用沒登入的訪客身分讀，看到的就是非粉絲看到的。
 1. /2/profile/aronlabX/statuses?with_replies=true：我們最近的回覆（fxtwitter 只回最新約 20 則，所以每輪自動任務都跑）。
@@ -18,6 +18,7 @@
 用法（在倉庫根目錄）：
   python3 ops/replies/visible.py            # 最近的回覆逐則列出，最後一行是總結
   python3 ops/replies/visible.py --quiet    # 只列不在的
+  python3 ops/replies/visible.py --relabel  # 用現在的接話判斷重標 visible.jsonl 裡還沒有 via 欄位的舊紀錄（原本的標在 kind_v1）
 只讀不寫。"""
 import argparse, json, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -64,11 +65,97 @@ def check(me, pages):
         return 'error', str(e)[:80]
 
 
-def invited(me, parent):
-    """接話：上一則 @ 了我們，或上一則是在回我們。X 的 spam 標籤會跳過這種。"""
-    if not parent: return False
-    if re.search(rf'@(?:{HANDLE}|songpu717)\b', parent.get('text') or '', re.I): return True   # 改名前的留言還寫著舊帳號
-    return parent_author(parent).lower() == HANDLE.lower()
+ME_ID = '1249977443944779776'   # @aronlabX 的使用者 id（改名前的 @songpu717 也是這個 id）
+ME_NAMES = (HANDLE.lower(), 'songpu717')
+MAX_HOPS = 8   # 2026-12-16：X 12/15 版 invited-core 的 DEFAULT_MAX_CHAIN_HOPS
+_cache = {}
+
+
+def status(i):
+    if i not in _cache:
+        try: _cache[i] = fetch(f'https://api.fxtwitter.com/2/status/{i}').get('status')
+        except Exception: _cache[i] = None
+    return _cache[i]
+
+
+def is_me(name): return (name or '').lower() in ME_NAMES
+
+
+def author(p): return (p.get('author') or {}).get('screen_name') or ''
+
+
+def typed_mention(p):
+    """帖子正文 @ 了我們。回覆開頭自動帶的 @ 不算（X 的 filter_visible_mentions 只看 display_text_range 起點之後）。"""
+    rt = p.get('raw_text') or {}
+    if not isinstance(rt, dict) or 'facets' not in rt:
+        return bool(re.search(rf'@(?:{HANDLE}|songpu717)\b', p.get('text') or '', re.I))
+    lo = (rt.get('display_text_range') or [0])[0]
+    return any(f.get('type') == 'mention' and (f.get('indices') or [0])[0] >= lo
+               and (f.get('id') == ME_ID or is_me(f.get('original'))) for f in rt.get('facets') or [])
+
+
+def reason(p, is_root, root_mine):
+    """照 x-algorithm evaluate_ancestor_post：這一層是不是把我們拉進來的。"""
+    if is_me(author(p)): return 'thread_owner' if is_root else None   # 串中間我們自己的帖不算，根帖算
+    if typed_mention(p): return 'mention'
+    if is_me(parent_author(p)): return 'replied_to'
+    if is_me(author(p.get('quote') or {})): return 'quoted'
+    if root_mine: return 'thread_owner'
+    return None
+
+
+def invited_how(me, parent):
+    """接話判斷，回傳 (理由, 第幾層)；不是接話回 (None, 0)。
+
+    2026-12-16 改：X 12/15 版（xai-org/x-algorithm 716b683，abuse-enforcement-service/invited-core 的
+    evaluate_invited_chain）不只看上一則，往上最多查 8 層、再跳到根帖。任何一層 @ 了我們（正文裡打的）、
+    在回我們、引用我們，或整串的根帖是我們發的，就算接話，不會被標 fast_reply_spam、llm_slop。
+    上一則是我們自己發的就直接不算（自回防護）；串中間其他層是我們發的跳過、繼續往上。
+    舊版只看上一則有沒有 @ 我們、是不是在回我們，連 12/05 就有的「引用我們」「根帖是我們的」都漏掉。"""
+    if not parent or is_me(author(parent)): return None, 0
+    chain, p = [parent], parent
+    while parent_of(p) and len(chain) < 40:   # 往上走到根，才知道根帖是誰發的
+        p = status(parent_of(p))
+        if not p: break
+        chain.append(p)
+    root = chain[-1] if not parent_of(chain[-1]) else None
+    root_mine = bool(root) and is_me(author(root))
+    for hop, anc in enumerate(chain[:MAX_HOPS + 1], 1):
+        r = reason(anc, anc is root, root_mine)
+        if r: return r, hop
+    if root is not None and len(chain) > MAX_HOPS + 1:
+        r = reason(root, True, root_mine)
+        if r: return r, len(chain)
+    return None, 0
+
+
+def invited(me, parent): return invited_how(me, parent)[0] is not None
+
+
+def relabel():
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import opsprivate
+    lp = opsprivate.path('log', 'visible.jsonl')
+    rows = [json.loads(l) for l in open(lp, encoding='utf-8')]
+    todo = [r for r in rows if 'via' not in r]
+
+    def one(r):
+        me = status(r['id'])
+        if not me or not parent_of(me): return r, None
+        return r, invited_how(me, status(parent_of(me)))
+    with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, todo))
+    flip = 0
+    for r, got in res:
+        if got is None: continue   # 讀不到（刪了或 fxtwitter 掛了）就保留原標
+        via, hop = got
+        new = 'invited' if via else 'cold'
+        if new != r['kind']: r['kind_v1'], flip = r['kind'], flip + 1
+        r.update(kind=new, via=via, hop=hop)
+    with open(lp, 'w', encoding='utf-8') as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in rows)
+    miss = sum(1 for _, g in res if g is None)
+    print(f'重標 {len(todo)} 則：改了 {flip} 則，讀不到 {miss} 則保留原標')
 
 
 def main():
@@ -76,7 +163,9 @@ def main():
     ap.add_argument('--pages', type=int, default=6, help='每串最多翻幾頁')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--log', action='store_true', help='每則結果記到私人倉庫 ops/log/visible.jsonl（用回覆 id 去重）')
+    ap.add_argument('--relabel', action='store_true', help='只重標 visible.jsonl 舊紀錄的 kind，不抽查')
     a = ap.parse_args()
+    if a.relabel: return relabel()
 
     d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?with_replies=true&count=40')
     mine = [t for t in d.get('results') or []
@@ -86,15 +175,14 @@ def main():
         print('讀不到我們最近的回覆（fxtwitter 可能暫時壞了）'); sys.exit(1)
 
     def one(t):
-        try: par = fetch(f'https://api.fxtwitter.com/2/status/{parent_of(t)}').get('status')
-        except Exception: par = None
+        par = status(parent_of(t))
         st, why = check(t, a.pages)
-        return t, par, st, why
+        return t, par, st, why, invited_how(t, par)
     with ThreadPoolExecutor(6) as ex: rows = list(ex.map(one, mine))
 
     bad = 0
-    for t, par, st, why in rows:
-        kind = '接話' if invited(t, par) else '主動'
+    for t, par, st, why, (via, hop) in rows:
+        kind = f'接話（{via}，第 {hop} 層）' if via else '主動'
         if st == 'missing' and kind == '主動': bad += 1
         if a.quiet and st == 'visible': continue
         mark = {'visible': '看得到', 'missing': '不在！', 'not_reached': '沒翻到', 'error': '讀取失敗'}[st]
@@ -109,14 +197,14 @@ def main():
         try:
             for line in open(lp, encoding='utf-8'): seen[json.loads(line)['id']] = line
         except FileNotFoundError: pass
-        for t, par, st, why in rows:
+        for t, par, st, why, (via, hop) in rows:
             if st == 'error': continue
             seen[t['id']] = json.dumps({'id': t['id'], 'at': t.get('created_timestamp'), 'to': parent_author(t),
-                                        'kind': 'invited' if invited(t, par) else 'cold', 'state': st,
+                                        'kind': 'invited' if via else 'cold', 'via': via, 'hop': hop, 'state': st,
                                         'checked': int(time.time()), 'views': t.get('views')}, ensure_ascii=False) + '\n'
         with open(lp, 'w', encoding='utf-8') as f: f.writelines(sorted(seen.values(), key=lambda l: json.loads(l)['at'] or 0))
     print(f'總結：抽 {len(rows)} 則，看得到 {n_vis} 則；主動回覆整串讀完卻不在的 {bad} 則'
-          + (f'（{bad / max(1, sum(1 for r in rows if not invited(r[0], r[1]))):.0%}；和 visible.jsonl 前幾天比，明顯變多就回報使用者）' if bad else ''))
+          + (f'（{bad / max(1, sum(1 for r in rows if not r[4][0])):.0%}；和 visible.jsonl 前幾天比，明顯變多就回報使用者）' if bad else ''))
 
 
 if __name__ == '__main__':
