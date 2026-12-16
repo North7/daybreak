@@ -4,7 +4,7 @@
 用法：python make_audio.py <工作資料夾> [語音名稱] [旁白 JSON]
 Gemini 配音：TTS_ENGINE=gemini、語音名稱給 Gemini 的聲音（例如 Charon），金鑰讀 ~/.gemini_key（GEMINI_API_KEY=…，不進 git）。
   整份稿子一次送（免費方案一個模型一天 10 次），照停頓切回每場景；同一份稿子、聲音、模型會用工作資料夾裡的快取，不再叫 API。
-  TTS_MODEL 換模型（預設 gemini-3.8-flash-tts），TTS_TEMPO 調速（例如 1.08，不變音高）。"""
+  TTS_MODEL 換模型（預設 gemini-3.8-flash-tts），TTS_TEMPO 調速（例如 1.08，不變音高），TTS_CHUNK=3 每三段送一次（稿子長時用），或 TTS_CHUNKS=3,3,2,1 指定每組段數。"""
 import json, os, subprocess, sys, wave
 import numpy as np
 
@@ -49,12 +49,14 @@ NOTES = ("### DIRECTOR'S NOTES\n"
 NOTES = globals().get('NOTES_OVERRIDE', NOTES)
 
 
+USED = []   # 這次用到的配音原檔，寫進 chunks.json 給 tx_check.py 轉寫檢查（2026-12-17）
 def gemini_all(lines):
     """整份稿子一次合成，回傳每段的波形（SR）。"""
     import base64, hashlib, re, time, urllib.error, urllib.request, imageio_ffmpeg
     model = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')
     prompt = NOTES + '\n\n'.join(lines)
     raw = os.path.join(OUT, 'gemini_' + hashlib.sha1(f'{model}|{VOICE}|{prompt}'.encode()).hexdigest()[:10] + '.wav')
+    USED.append(os.path.basename(raw)[7:17])
     if not os.path.exists(raw):
         key = [l.split('=', 1)[1].strip() for l in open(os.path.expanduser('~/.gemini_key')) if l.startswith('GEMINI_API_KEY=')][0]
         body = {'contents': [{'parts': [{'text': prompt}]}],
@@ -83,19 +85,30 @@ def gemini_all(lines):
     with wave.open(p) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     # 10ms 一格的音量，找出停頓；用每段字數推估的位置挑最合理的 N-1 個停頓當切點
+    MINGAP = int(os.environ.get('TTS_MINGAP', '15'))   # 幾格（10ms）以上的靜音才算停頓
     hop = SR // 100; rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, 'same')[::hop])
     on = rms > max(0.006, rms.max() * 0.03); idx = np.flatnonzero(on); a0, a1 = idx[0], idx[-1]
+    if len(lines) == 1:   # 單段：不用切；12/05 單段時 Gemini 會先自己說一句「好，開始囉」再停一下，開頭 1.5 秒內有 0.6 秒以上的停頓就從停頓後算
+        k = a0
+        while k < a0 + 150:
+            if on[k]: k += 1; continue
+            j = k
+            while j < a1 and not on[j]: j += 1
+            if j - k >= 60: print(f'  去掉開頭 {(j - a0) / 100:.2f}s（停頓前的多餘話）'); a0 = j; break
+            k = j
+        return [x[max(0, a0 * hop - 200): (a1 + 1) * hop + 2000]]
     gaps, k = [], a0
     while k < a1:
         if not on[k]:
             j = k
             while j < a1 and not on[j]: j += 1
-            if j - k >= 15: gaps.append((k, j))
+            if j - k >= MINGAP: gaps.append((k, j))
             k = j
         k += 1
     n = len(lines); cum = np.cumsum([len(l) for l in lines])[:-1] / sum(len(l) for l in lines)
     exp = a0 + cum * (a1 - a0)
-    score = lambda g, b: (g[1] - g[0]) / 100 - 0.15 * abs((g[0] + g[1]) / 2 - exp[b]) / 100
+    DW = float(os.environ.get('TTS_DISTW', '0.15'))   # 切點離字數推估位置的扣分；段內停頓多、切錯段時調高
+    score = lambda g, b: (g[1] - g[0]) / 100 - DW * abs((g[0] + g[1]) / 2 - exp[b]) / 100
     best = {}
     for b in range(n - 1):   # DP：第 b 個切點用第 c 個停頓
         for c, g in enumerate(gaps):
@@ -110,7 +123,16 @@ def gemini_all(lines):
 
 
 # ---------- 配音與場景時間 ----------
-vo = gemini_all(LINES) if ENGINE == 'gemini' else [tts(i, s) for i, s in enumerate(LINES)]
+CHUNK = int(os.environ.get('TTS_CHUNK', '0'))   # 稿子長時 Gemini 會自己編話（12/05 兩次），每 N 段送一次；每段各自快取
+SIZES = [int(v) for v in os.environ['TTS_CHUNKS'].split(',')] if os.environ.get('TTS_CHUNKS') else []   # 例如 3,3,2,1：每組幾段（片尾單獨一組就不會切錯）
+if ENGINE == 'gemini' and (CHUNK or SIZES):
+    SIZES = SIZES or [CHUNK] * ((len(LINES) + CHUNK - 1) // CHUNK)
+    assert sum(SIZES) == len(LINES), (SIZES, len(LINES))
+    edges = np.concatenate([[0], np.cumsum(SIZES)]).astype(int)
+    vo = [v for a, b in zip(edges[:-1], edges[1:]) for v in gemini_all(LINES[a:b])]
+else:
+    vo = gemini_all(LINES) if ENGINE == 'gemini' else [tts(i, s) for i, s in enumerate(LINES)]
+if USED: json.dump(USED, open(os.path.join(OUT, 'chunks.json'), 'w'))
 durs = [round(max(b, LEAD + len(v) / SR + TAIL), 2) for b, v in zip(BASE, vo)]
 starts = np.concatenate([[0], np.cumsum(durs)[:-1]])
 TOTAL = float(sum(durs)); N = int(TOTAL * SR) + SR

@@ -25,7 +25,7 @@ on:
   push:
     branches: [main]
     paths-ignore: ["data/notes.json", "data/notes.en.json", "data/picks.json", "pipeline/next/**", ".github/run-daily", "pipeline/bd_cache/**",
-                   "data/replies.json", "data/replies/**", "data/longposts.json", "data/longposts/**", "data/img_seen.json", "ops/**/*.py", "ops/**/*.md"]
+                   "data/replies.json", "data/replies/**", "data/longposts.json", "data/longposts/**", "data/img_seen.json", "data/daily_video.json", "ops/**/*.py", "ops/**/*.md"]
   workflow_dispatch:
     inputs:
       indexnow:

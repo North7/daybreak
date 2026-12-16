@@ -29,8 +29,10 @@
   function media(u) { return mime(u) === 'video/mp4' ? '<video src="' + u + '" muted loop playsinline autoplay controls preload="metadata"></video>' : '<img src="' + u + '" alt="" loading="lazy">'; }
   // 2026-11-25 回覆、長文、快訊的資料和配圖改從 /ops-live/ 即時讀 GitHub 上的最新版（functions/ops-live/[[path]].js）：
   // 這些推送不再整站部署（省 Actions 分鐘數）。只在線上網站這樣讀；本機預覽、讀失敗都退回部署的那份
-  var LIVE = /(^|\.)aronlab\.dev$/.test(location.hostname), LIVE_RE = /^data\/(replies|longposts|flash)(\.json$|\/[\w.\-]+\.(png|jpe?g|gif|webp|mp4)$)/;
+  var LIVE = /(^|\.)aronlab\.dev$/.test(location.hostname), LIVE_RE = /^data\/(replies|longposts|flash|daily_video)(\.json$|\/[\w.\-]+\.(png|jpe?g|gif|webp|mp4)$)/;
   function live(u) { return LIVE && LIVE_RE.test(u) ? 'ops-live/' + u : u; }
+  // 2026-12-17 日報配當天的短片：影片在 GitHub Release daily-video，線上從 /ops-live/video/ 讀（同網域才能放進分享選單）
+  function vid(name) { return (LIVE ? ROOT + 'ops-live/video/' : 'https://github.com/North7/daybreak/releases/download/daily-video/') + name + '?t=' + T; }
   function img(path) { return ROOT + live(String(path).replace(/^https:\/\/(north7\.github\.io\/daybreak|daybreak\.aronlab\.dev)\//, ''))   /* 2026-11-12：網站搬到 daybreak.aronlab.dev，新舊網址都轉成站內路徑 */ + '?t=' + T; }
   function getJSON(u) {
     function get(x) { return fetch(ROOT + x + '?t=' + T).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
@@ -153,16 +155,17 @@
   // 分享圖本身沒有日期：同一個 share 提交一定會一起寫 data/picks/index.json（picks.py）和 data/intro.js（首頁重建），
   // 兩個的日期有一個追上 x_post.json 就算圖到了（兩步都設 continue-on-error，所以看兩個）。推薦圖表看 index.json 有沒有追上 picks.json。
   // 圖沒到：圖上蓋提示、發文和存圖的按鈕先停用，每 45 秒重抓一次，到了自動換上。真的卡住可以按「我看過圖是新的」放行這一張。
-  var WAIT = { daily: false, pick: false, have: '', poll: 0, at: 0 }, FORCE = {};
+  var WAIT = { daily: false, pick: false, video: false, have: '', poll: 0, at: 0 }, FORCE = {};
   function introOf(js) {
     if (!js) return null;
     var d = /"date":"(\d{4}-\d\d-\d\d)"/.exec(js), n = /"issue":(\d+)/.exec(js);
     return d ? { date: d[1], issue: n ? +n[1] : 0 } : null;
   }
-  function judge(xp, pj, ix, intro) {
+  function judge(xp, pj, ix, intro, dv) {
     var got = [ix && ix.date, intro && intro.date].filter(Boolean).sort().pop() || '';   // 現在線上的圖是哪一天的
     WAIT.have = got;
-    WAIT.daily = !!(xp && got && got < xp.date);   // 兩個都讀不到就不知道，不擋
+    WAIT.video = !!(xp && !(dv && dv.date === xp.date && dv.video));   // 日報的短片還沒好（2026-12-17）
+    WAIT.daily = !!(xp && got && got < xp.date) && WAIT.video;   // 兩個都讀不到就不知道，不擋；影片好了就用影片，不等分享圖
     WAIT.pick = !!(pj && pj.picks && pj.picks.length && ix && ix.date < pj.date);
   }
   function waitOn(k) { return !FORCE[k.split('|')[0]] && (k.indexOf('daily:') === 0 ? WAIT.daily : k.indexOf('pick:') === 0 ? WAIT.pick : false); }
@@ -183,14 +186,19 @@
       '<span>文字已經是新的一期，網站約 08:35 才把圖畫好；每 45 秒自動重抓，換上新圖後這條會消失。' + (late() ? '已經比平常晚很多，可能卡住了。' : '') + '</span></div></div>';
   }
 
-  function buildPosts(xp, fl, lp, pj, ix, intro) {
+  function buildPosts(xp, fl, lp, pj, ix, intro, dv) {
     var out = [];
-    judge(xp, pj, ix, intro);
+    judge(xp, pj, ix, intro, dv);
     if (xp) {   // 日報：每天早上日報出來就發
-      var d = { key: 'daily:' + xp.date, type: 'daily', when: at(TODAY, '08:30'), title: 'No.' + String(xp.edition || 0).padStart(3, '0') + ' 日報', sub: md(xp.date) + ' 收盤', langs: {} };
+      // 2026-12-17 使用者：「以後每天的日報文，要配影片，而不是圖」。影片 session 做好當天短片會寫 data/daily_video.json；
+      // 日期對上就中文配影片，還沒好先放分享圖（備用），每 45 秒重抓，影片到了自動換上。英文版照舊配英文分享圖。
+      var hasV = !WAIT.video;
+      var d = { key: 'daily:' + xp.date, type: 'daily', when: at(TODAY, hasV ? '08:30' : '09:15'), title: 'No.' + String(xp.edition || 0).padStart(3, '0') + ' 日報', sub: md(xp.date) + ' 收盤' + (hasV ? ' · 配影片' : ''),
+        note: hasV ? '' : '今天的影片還在做（日報出來後約 40 分鐘），好了會自動換上；下面的分享圖只是備用。', langs: {} };
       [['zh', xp.image_zh], ['en', xp.image_en]].forEach(function (L) {
         if (!xp[L[0]]) return; var sp = splitLink(xp[L[0]]);
-        d.langs[L[0]] = { text: sp[0], link: sp[1], imgs: L[1] ? [img(L[1])] : [], names: ['daybreak-' + xp.date + '-' + L[0] + '.png'], lim: 25000, long: true };
+        var v = hasV && L[0] === 'zh';
+        d.langs[L[0]] = { text: sp[0], link: sp[1], imgs: v ? [vid(dv.video)] : L[1] ? [img(L[1])] : [], names: [v ? dv.video : 'daybreak-' + xp.date + '-' + L[0] + '.png'], lim: 25000, long: true };
       });
       out.push(d);
     }
@@ -526,9 +534,9 @@
   window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (h && h !== TAB) setTab(h); });
   var soft = function (p) { return p.catch(function () { return null; }); };
   function loadToday() {
-    return Promise.all([soft(getJSON('data/x_post.json')), soft(getJSON('data/flash.json')), soft(getJSON('data/longposts.json')), soft(getJSON('data/picks.json')), soft(getJSON('data/picks/index.json')), soft(getText('data/intro.js'))]).then(function (r) {
+    return Promise.all([soft(getJSON('data/x_post.json')), soft(getJSON('data/flash.json')), soft(getJSON('data/longposts.json')), soft(getJSON('data/picks.json')), soft(getJSON('data/picks/index.json')), soft(getText('data/intro.js')), soft(getJSON('data/daily_video.json'))]).then(function (r) {
       if (r[0]) document.getElementById('meta').textContent = 'No.' + String(r[0].edition || 0).padStart(3, '0') + ' · ' + md(r[0].date) + ' 收盤';
-      POSTS = buildPosts(r[0], r[1], r[2], r[3], r[4], introOf(r[5])); applyX();   // 先用存在這台裝置的 X 紀錄收起已發的
+      POSTS = buildPosts(r[0], r[1], r[2], r[3], r[4], introOf(r[5]), r[6]); applyX();   // 先用存在這台裝置的 X 紀錄收起已發的
       WAIT.at = Date.now(); waitPoll();
     });
   }
@@ -539,18 +547,19 @@
     open.forEach(function (k) { var c = document.querySelector('#v-today .card[data-key="' + CSS.escape(k) + '"]'); if (c && !c.classList.contains('done')) { openCard(c, true); still++; } });
     if (open.length && !still) openFirst('v-today');
   }
-  function waiting() { return WAIT.daily || WAIT.pick; }
+  function waiting() { return WAIT.daily || WAIT.pick || (WAIT.video && POSTS.some(function (p) { return p.type === 'daily' && !isDone(p.key) && !isSkip(p.key); })); }
   function waitPoll() {   // 圖還沒更新就每 45 秒重抓一次（網址換新的時間參數，避開快取）；到了就停
     clearTimeout(WAIT.poll); if (!waiting()) return;
     WAIT.poll = setTimeout(function () { if (document.hidden) { waitPoll(); return; } recheck(); }, 45e3);
   }
   function recheck() {
-    var was = waiting(), sig = function () { return [WAIT.daily, WAIT.pick, WAIT.have, late(), POSTS.map(function (p) { return p.key; }).join()].join('|'); }, s0 = sig();
+    var was = waiting(), wasV = WAIT.video, sig = function () { return [WAIT.daily, WAIT.pick, WAIT.video, WAIT.have, late(), POSTS.map(function (p) { return p.key; }).join()].join('|'); }, s0 = sig();
     T = Date.now();
     return loadToday().then(function () {
       if (sig() !== s0) rerenderToday();   // 沒變就只更新「上次重抓」的時間，不重畫（不然展開的全文會被收回去）
       else Array.prototype.forEach.call(document.querySelectorAll('.wait-ov .at'), function (e) { e.textContent = ' · 上次 ' + hm(WAIT.at); });
-      if (was && !waiting()) toast('新圖到了，已經換上，可以發了');
+      if (wasV && !WAIT.video) toast('今天的影片好了，已經換上，可以發了');
+      else if (was && !waiting()) toast('新圖到了，已經換上，可以發了');
     });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && waiting() && Date.now() - WAIT.at > 15e3) recheck(); });   // 切回來馬上再看一次
