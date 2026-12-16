@@ -762,6 +762,7 @@ def build(L, N, E, dn, X):
         w1 = lambda v: mi('%+.1f 萬顆' % (v / 1e4)); k1 = lambda v: mi('%+.0fK BTC' % (v / 1e3)); wa = lambda v: '%.1f 萬' % (abs(v) / 1e4); ka = lambda v: '%.0fK' % (abs(v) / 1e3)
         yz = lambda s_: s_[:7].replace('-', '/')
         IT = lambda kz, ke, vz, ve, dz, de, hm='', hme='': dict(kz=kz, ke=ke, vz=vz, ve=ve, tone='neu', dz=dz, de=de, view=0, cz='', ce='', **(dict(hm=hm, hme=hme) if hm else {}))   # hm＝讀數那一列的粗體結論
+        YT30 = ['縱軸：每天往前 30 天的增減（萬顆），0 以上＝那 30 天在加', 'Y-axis: change over the prior 30 days (BTC); above 0 = adding']   # 2026-12-17 長文 session：兩種畫法要寫清楚縱軸，檢視名也跟著檢視走
         SAY = lambda sz, se, items: dict(sz=sz, se=se, items=items, hz=[], he=[], own=1)
         mk = [dict(d=dn(t), v=p, on='p', col='c5', up=1, zh='頂 ' + yz(t), en='Top ' + t[:7]) for t, p in x['tops']] + \
              [dict(d=dn(b), v=p, on='p', col='c4', up=0, zh=('低點（暫定）' if b == x['bottoms'][-1][0] and cu['bot'] == b else '底 ' + yz(b)),
@@ -776,7 +777,7 @@ def build(L, N, E, dn, X):
         f_now = x['full'][-1]; r_ = x['rank100']; lowr = r_ <= 5
         fz = '100–1K 顆這 30 天%s %s顆，%s；同一段 1K 以上三層合計 %s。' % ('減' if f_now[2] < 0 else '加', wa(f_now[2]), ('2012 年以來減得比這更多的日子%s' % ('只有 %.0f%%' % r_ if r_ >= 1 else '不到 1%')) if lowr and f_now[2] < 0 else '在 2012 年以來的第 %.0f 百分位' % r_, w1(x['g1k_now']))
         fe = 'The 100–1K BTC tier %s %s BTC over these 30 days, %s; over the same stretch the three tiers above 1K combined moved %s.' % ('shed' if f_now[2] < 0 else 'added', ka(f_now[2]), ('more than on all but %s%% of days since 2012' % ('%.0f' % r_ if r_ >= 1 else 'under 1')) if lowr and f_now[2] < 0 else 'at the %.0fth percentile since 2012' % r_, k1(x['g1k_now']))
-        full = dict(mz='全部歷史', me='All history', hz='100–1K 顆 30 天淨變化（2012 年起）', he='100–1K BTC, 30-day net change (since 2012)', f='btc', rows=x['full'], p=1, rng=0, hero=0, src='Bitview · {d}',
+        full = dict(mz='全部歷史', me='All history', zh='各層地址 30 日淨變化（2012 年起）', en='Address tiers, 30-day net change (since 2012)', yt=YT30, hz='100–1K 顆 30 天淨變化（2012 年起）', he='100–1K BTC, 30-day net change (since 2012)', f='btc', rows=x['full'], p=1, rng=0, hero=0, src='Bitview · {d}',
                     ser=[ser(2, zh='100–1K 顆', en='100–1K BTC', col='ac', w=1.7), ser(3, zh='1–10 顆', en='1–10 BTC', col='c3', w=1, op=.55), ser(4, zh='1K 以上合計', en='1K+ combined', col='k2', w=1, op=.6, dash='4 3')],
                     refs=[dict(v=0, col='k2', solid=1)], marks=mk1,
                     say=SAY(fz, fe, [IT('100–1K 顆 30 天', '100–1K BTC, 30 days', w1(f_now[2]), k1(f_now[2]), fz, fe, *(('2012 年以來 %d%% 的日子，100–1K 顆減得都沒這麼多' % int(100 - r_), 'On %d%% of days since 2012 the 100–1K tier shed less than this' % int(100 - r_)) if lowr and f_now[2] < 0 else ('',)))]),
@@ -805,7 +806,8 @@ def build(L, N, E, dn, X):
             ae += 'It added another %s in the bear (to %s, with price mostly $%.0fK–$%.0fK)' % (ka(pk), a['pkd'][5:], a['pk_lo'] / 1e3, a['pk_hi'] / 1e3)
             if gave: az += '，%s 之後吐回 %s顆，%s；頂前那 %s還在。' % (md(a['pkd']), wa(drop), '差不多就是熊市裡加的那段' if abs(end_) < .25 * pk else '吐掉熊市裡加的 %d%%' % round(-drop / pk * 100), wa(pre) + '顆'); ae += ', then gave back %s after %s, %s; the %s added before the top is still there.' % (ka(drop), a['pkd'][5:], 'roughly what it added in the bear' if abs(end_) < .25 * pk else '%d%% of the bear-market additions' % round(-drop / pk * 100), ka(pre))
             else: az += '。'; ae += '.'
-        algn = dict(mz='頂前後：100–1K 顆', me='Around tops: 100–1K BTC', hz='100–1K 顆，%s 之後吐回' % md(a['pkd']) if gave else '100–1K 顆，頂到今天', he='100–1K BTC, given back since %s' % a['pkd'][5:] if gave else '100–1K BTC, top to today',
+        algn = dict(mz='頂前後：100–1K 顆', me='Around tops: 100–1K BTC', zh='100–1K 顆：頂部前後的持幣變化', en='100–1K BTC holders around cycle tops',
+                    yt=['縱軸：從頂部當天起累計的增減（萬顆）；頂部左邊是頂前，0 以上＝比頂部那天多', 'Y-axis: cumulative change from the top day (BTC); left of the top is before it, above 0 = more than on the top day'], hz='100–1K 顆，%s 之後吐回' % md(a['pkd']) if gave else '100–1K 顆，頂到今天', he='100–1K BTC, given back since %s' % a['pkd'][5:] if gave else '100–1K BTC, top to today',
                     hs=dict(v=drop if gave else end_, f='btc'), src='Bitview · {d}', say=SAY(az, ae, [IT('頂前半年', 'Half-year before the top', w1(pre), k1(pre), az, ae, *(('熊市裡加的 %s吐回去了，頂前那 %s還在' % (wa(pk), wa(pre)), 'What it added in the bear is gone; the pre-top coins remain') if gave and abs(end_) < .25 * pk else ('',)))]),
                     xy=dict(xk='days', f='btc', z0=['頂', 'Top', 'top'], series=ser_a, ref=dict(v=0, col='k2', zh='頂部當天的持幣量', en='Holdings on the top day'),
                             vl=[dict(x=dN, col='k2', zh='今天 第 %d 天' % dN, en='Today, day %d' % dN)], marks=amk,
@@ -830,7 +832,7 @@ def build(L, N, E, dn, X):
                 sm['pos_lt1'], '，熊市期間也有 %d%%–%d%%' % rng_ if rng_ else '', len(LW), pos1, pos2)
             se_ = 'Since 2015, addresses holding under 1 BTC added over 30 days on %d%% of days%s; in the 30 days before %d bear and deep lows, under-1 addresses added %d times and 1–10 BTC addresses %d times. Small holders adding is the norm, so it cannot tell tops from bottoms on its own.' % (
                 sm['pos_lt1'], ', and on %d%%–%d%% of days in bear markets' % rng_ if rng_ else '', len(LW), pos1, pos2)
-            small = dict(mz='小戶：1 顆以下、1–10 顆', me='Small holders: under 1 and 1–10 BTC', hz='1 顆以下 30 天淨變化', he='Under 1 BTC, 30-day net change', f='btc', rows=sm['rows'], p=1, rng=0, hero=0, src='Bitview · {d}',
+            small = dict(mz='小戶：1 顆以下、1–10 顆', me='Small holders: under 1 and 1–10 BTC', zh='小戶 30 日淨變化', en='Small holders (under 10 BTC), 30-day net change', yt=YT30, hz='1 顆以下 30 天淨變化', he='Under 1 BTC, 30-day net change', f='btc', rows=sm['rows'], p=1, rng=0, hero=0, src='Bitview · {d}',
                          ser=[ser(2, zh='1 顆以下', en='Under 1 BTC', col='ac', w=1.9), ser(3, zh='1–10 顆', en='1–10 BTC', col='c3', w=1, op=.5)], refs=[dict(v=0, col='k2', solid=1)], marks=smk,
                          say=SAY(sz_, se_, [IT('1 顆以下在加的日子', 'Days under-1 addresses added', '%d%%' % sm['pos_lt1'], '%d%%' % sm['pos_lt1'], sz_, se_, '%d%% 的日子小戶都在加，熊底前也在加' % sm['pos_lt1'] if pos1 == len(LW) else '%d%% 的日子小戶都在加' % sm['pos_lt1'], 'Small holders add on %d%% of days, before bear lows too' % sm['pos_lt1'])] +
                                  [IT(LB(l_), LBe(l_), sn(l_['lt1']) + ' 顆', sn(l_['lt1']) + ' BTC', '那天之前 30 天：1 顆以下 %s 顆，1–10 顆 %s 顆。' % (sn(l_['lt1']), sn(l_['t1'])), 'In the 30 days before: under 1 BTC %s, 1–10 BTC %s.' % (sn(l_['lt1']), sn(l_['t1']))) for l_ in LW]),
@@ -851,7 +853,7 @@ def build(L, N, E, dn, X):
         b1x = max(CY, key=lambda c: c['t1']['pre'])
         lz = '這一輪頂前半年 100–1K 顆加了 %s顆，前幾輪是 %s 萬；頂前小地址（1–10 顆）加最多的是 %s 那一輪（%s）。' % (wa(cu['t100']['pre']), pvz, yz(b1x['top']), w1(b1x['t1']['pre']))
         le = 'Before this top the 100–1K BTC tier added %s; past cycles: %s. The cycle where small addresses (1–10 BTC) added most before the top was %s (%s).' % (ka(cu['t100']['pre']), ', '.join('%s %s' % (c['top'][:4], k1(c['t100']['pre'])) for c in pv), b1x['top'][:7], k1(b1x['t1']['pre']))
-        lst = dict(mz='歷次對照', me='Cycle by cycle', hz='這一輪頂前 180 天，100–1K 顆增加', he='100–1K BTC added in the 180 days before this top', hs=dict(v=cu['t100']['pre'], f='btc'), src='Bitview · {d}',
+        lst = dict(mz='歷次對照', me='Cycle by cycle', zh='各層地址：歷次牛頂前後', en='Address tiers around each bull top', hz='這一輪頂前 180 天，100–1K 顆增加', he='100–1K BTC added in the 180 days before this top', hs=dict(v=cu['t100']['pre'], f='btc'), src='Bitview · {d}',
                    list=dict(rows=[lrow(c) for c in reversed(CY)]), say=SAY(lz, le, [IT('這一輪頂前半年', 'This cycle, half-year before the top', w1(cu['t100']['pre']), k1(cu['t100']['pre']), lz, le, *(('這一輪頂前 100–1K 顆加了 %s顆，是歷輪最多' % wa(cu['t100']['pre']), 'The most the 100–1K tier has added before any top') if pv and cu['t100']['pre'] > max(c['t100']['pre'] for c in pv) else ('',)))]),
                    dz='這是什麼：每一輪牛頂前 180 天，各層地址淨增加多少，頂到熊底（這一輪是頂到今天）又變了多少，加上熊市裡 30 天減最多的一次。大字是 100–1K 顆頂前 180 天的增減，小字是其他數字。'
                       '要保留的地方：一個地址不等於一個人；1K 以上三層合在一起算，三層之間搬錢包會互相抵掉。只作讀值。',
