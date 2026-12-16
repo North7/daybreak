@@ -241,6 +241,8 @@ def check():
         if t: err += [e for e in text_errors(tag + ' 回覆', t, it.get('lang'), rlim) if not ('打分數' in e and R.get('date', '') < PRAISE_FROM) and not (R.get('date', '') < GEMINI_1208 and re.search(r'改作業|「(?:最高|最貴|最便宜)的', e))]   # 2026-11-30（Gemini 審稿抓到）：原本用 it.get('posted') 想跳過「已發出」的，但回覆的 posted 存的是對方發文時間、每則都有，AI 腔／英文常用名／百分數三條其實從沒對回覆生效過；replies.json 每天換新，直接全擋   # 11/20 的新擋只管規則訂了之後寫的；replies.json 沒有「已發出」的標記，用檔案日期分   # 已發出的不用改（規則是發出之後才加的，2026-11-09）
         if t and not it.get('long') and ONE_LINE.search(t): err.append(f'{tag} 回覆一行裡有兩句（「{ONE_LINE.search(t).group(0)}」）：每句話換一行，見 voice.md 2026-11-08')
         if HASH.search(t): err.append(f'{tag} 回覆不加 hashtag（引用文和快訊才加）')
+        # 2026-12-16 使用者問有沒有尷尬的：#197 寫了「用 AI 整理數據、在自媒體上講 BTC」，自己說用 AI，正好坐實別人罵的「AI 號」，也違反不透露個人資訊
+        if t and (R.get('date') or '') >= '2026-12-17' and re.search(r'(我|我們|自己)[^。]{0,20}(用|靠|拿|叫|請) ?(AI|ChatGPT|GPT|Claude|Gemini|Grok)|(用|靠|拿|叫) ?(AI|ChatGPT|GPT|Claude|Gemini|Grok) ?(整理|寫|做|跑|生成|幫我)', t): err.append(f'{tag} 寫了自己用 AI：別人已經在罵「AI 號」，這等於自己承認；也不講自己怎麼做內容（使用者，2026-12-16）')
         q = it.get('quote')
         if q:
             lim = 25000 if it.get('long') else 280   # 2026-11-08：Premium 可以引用發長文（"long": true），X 先顯示前 280 字左右，重點放前面
@@ -651,6 +653,23 @@ def tone_notes(items):
             seen.setdefault(tok, []).append(it['n'])
     rep = {k: v for k, v in seen.items() if len(v) > 4}
     if rep: out.append('同一個讀數超過 4 則：' + '、'.join(f'{k} {len(v)} 則 {v[:8]}' for k, v in sorted(rep.items(), key=lambda kv: -len(kv[1]))[:8]) + '，一天最多 4 則，之後換讀數或改閒聊角度（2026-11-29 使用者：「限制4次」，取代 11/27 的 3 次）')
+    # 2026-12-16 使用者問「有沒有尷尬的重複、沒營養的」：上面只數數字，換了說法的同一個讀數抓不到
+    # （12/16「拿不到半年的人在認賠」「上週剛追進來的那批」「剛套牢的人」同一件事寫了 10 次以上）。按意思分組數，一組一天也是最多 4 則。
+    # 組是照最近幾天最常用的說法列的，新的老梗出現就加一組
+    CONCEPTS = {
+        '剛進場那批在認賠': r'拿不到(半年|五個月|155 ?天)|(上週|12 月)(才|剛)?(追|進場|進來)|剛(套牢|轉虧|上車)的|剛進場那批',
+        '搬地址／露出公鑰': r'露出公鑰|換(新格式的)?地址|搬(錢包|家)|在搬',
+        '礦工電費兩平價': r'兩平價|回本電價|電費[^\n]{0,6}(打平|蓋不住|打不平)|挖一顆虧一顆',
+        '多空兩邊都被強平': r'(多單|空單)[^\n]{0,10}(差不多|一樣多)|兩(邊|頭)都(被掃|挨)',
+        '錢回到美元': r'美元指數|升破 ?106|回到美元|躲回美元|擠回美元',
+        '全市場平均成本': r'(全市場|全網)[^\n]{0,4}(平均)?(持有|持幣)?成本',
+        'BTC 跟跌不跟漲': r'(Nasdaq|美股)[^\n]{0,6}漲[^\n]{0,12}(三分之一|32%)|跟了 ?131%',
+        '多單清算帶 4.3 萬': r'清算帶',
+        'Strategy 買回優先股': r'(STRC|優先股)[^\n]{0,12}(發太多|買回|回購)',
+    }
+    cc = {k: [it['n'] for it in R if re.search(v, it['reply'])] for k, v in CONCEPTS.items()}
+    cc = {k: v for k, v in cc.items() if len(v) > 4}
+    if cc: out.append('同一個意思換了說法也算一個讀數，超過 4 則：' + '、'.join(f'{k} {len(v)} 則 {v[:10]}' for k, v in sorted(cc.items(), key=lambda kv: -len(kv[1]))) + '，第 5 則起換角度，不是換同義詞（RULES 3-8，2026-12-16）')
     mainland = {'松口': '鬆口', '放松': '放鬆', '彩票': '樂透／彩券', '视频': '影片', '质量': '品質',
                 '黑客': '駭客', '(?<!已)實現價格': '已實現價格', '(?<=\\d) ?家所': ' 家交易所', '加息': '升息', '抄(?:得|不)走': '學得走／抄不來'}   # 12/08 Gemini 審 12/07
     mw = [(it['n'], m.group(0), v) for it in R for w, v in mainland.items() for m in [re.search(w, it['reply'])] if m]
