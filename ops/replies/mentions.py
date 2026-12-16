@@ -215,11 +215,15 @@ def main():
             if p.get('_r0') == ro and any((x.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower() and parent_of(x) == r['id']
                                           for x in conv.get('replies') or []): continue
             # 往上追：同一串我們已經回過幾次
-            rounds, x, seen = 0, p, 0
+            rounds, x, seen, top = 0, p, 0, p
             while x and seen < 8:
+                top = x
                 if (x.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower(): rounds += 1
                 pid = parent_of(x); x = status(pid) if pid else None; seen += 1
-            root = x if x is not None else {}
+            # 2026-12-16：lbolbo123456 回「你这 ai 调一下」。串頭是他的長帖，最後一段寫「只看日線 EMA120、一年操作四五次、設提醒點 30 秒」，
+            # 這裡以前只存上一則的前 200 字、畫面也沒印，接話的人沒看到，回了「一根 K 要等一整天，等的時候手最癢」。串頭原帖改成全文存、全文印。
+            root = top if top is not p or not parent_of(p) else {}
+            if root and (root.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower(): root = {}   # 串是我們開的，「我們」那行就是
             par = status(parent_of(p)) if parent_of(p) else {}
             out.append({
                 'id': r['id'], 'url': f'https://x.com/{au.get("screen_name")}/status/{r["id"]}',
@@ -229,6 +233,7 @@ def main():
                 'likes': r.get('likes'), 'views': r.get('views'),
                 'our_id': p['id'], 'our_text': p.get('text'), 'our_rounds': rounds,
                 'above': {'author': (par.get('author') or {}).get('screen_name'), 'text': (par.get('text') or '')[:200]} if par else None,
+                'root': {'author': (root.get('author') or {}).get('screen_name'), 'id': root.get('id'), 'text': root.get('text') or ''} if root else None,
                 'is_original': not parent_of(p),
                 'side': side,
             })
@@ -241,6 +246,8 @@ def main():
                '原創底下' if o['is_original'] else f'我們已回 {o["our_rounds"]} 輪')
         print(f'#{i} @{o["author"]}（{o["followers"] or 0:,} 粉{"，藍勾" if o["verified"] else ""}）{o["posted"]}  {tag}  {o["url"]}')
         print('   他：' + (o['text'] or '').replace('\n', ' ')[:200])
+        if o.get('root'):   # 串頭是別人的帖：全文印出來，接話要對得上他原帖寫的事（RULES 第 3 節第 1 點）
+            print(f'   串頭 @{o["root"]["author"]}（全文，回之前讀完）：' + (o['root']['text'] or '').replace('\n', ' '))
         print('   我們：' + (o['our_text'] or '').replace('\n', ' ')[:120])
     # 2026-12-07：X 12/05 起，在「引用我們帖子的那則」底下回覆也不會被貼 spam 標籤（invited-core 的 quoted_user），
     # 那裡的留言要像我們原創底下一樣接（RULES 第 1 節）。fxtwitter 列不出引用清單（搜尋接口 503），
