@@ -7,6 +7,7 @@
   python3 ops/replies/scan.py --hours 12      最近 12 小時
   python3 ops/replies/scan.py --all           低於 7 分的也列出
   python3 ops/replies/scan.py --out <檔名.csv>  另存 CSV（fetch.py 可以直接讀）
+  python3 ops/replies/scan.py --second --hours 12  不掃固定名單，改掃「第二、第三次」候選（見 second_accounts()）
 
 讀自 api.fxtwitter.com 的個人頁貼文（第三方、公開、不需登入）；只有原創貼文和引用，沒有他們回覆別人的貼文。
 已經在 data/replies.json、或 ops/log/（私人倉庫）裡回覆過的貼文會略過。watchlist.json 也在私人倉庫（2026-11-08 起）。"""
@@ -57,6 +58,21 @@ def done_ids():
     return ids
 
 
+def second_accounts(days=4):
+    """2026-12-16 使用者（RULES 第 2 節「回同一個人第二、第三次」）：同一個帳號回過越多次越看得到
+    （以前回過 0 次 23%、1 次 30%、2 次 36%），看得到的 81% 回關。xsearch／榜單會把以前回過的排掉，所以另外列：
+    最近 days 天主動回過、至少一則非粉絲看得到（visible.jsonl state=visible）的帳號，固定名單和停掉的不算；
+    連著兩次以上被收、一次都沒看得到的不列。粉絲 1,000–1 萬的條件在掃描時看。"""
+    W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))
+    skip = {a['handle'].lower() for a in W['accounts']} | {h.lower() for h in (W.get('stopped') or {}).get('accounts', {})}
+    since, st = time.time() - days * 86400, {}
+    for line in open(opsprivate.path('log', 'visible.jsonl'), encoding='utf-8'):
+        v = json.loads(line)
+        if v.get('kind') != 'cold' or (v.get('at') or 0) < since or v.get('state') not in ('visible', 'missing'): continue
+        st.setdefault(v['to'].lower(), []).append(v['state'])
+    return [{'handle': h, 'type': 'blogger', 'seen': x} for h, x in st.items() if h not in skip and 'visible' in x]
+
+
 def topics(text):
     return [(k, chart) for k, (pat, chart) in TOPICS.items() if re.search(pat, text, re.I)]
 
@@ -81,8 +97,9 @@ def main():
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--out')
     ap.add_argument('--top', type=int, default=15, help='最多列幾則（0＝不限）')
+    ap.add_argument('--second', action='store_true', help='掃「第二、第三次」候選，不掃固定名單')
     o = ap.parse_args()
-    W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
+    W = second_accounts() if o.second else json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     skip, now, rows, miss = done_ids(), time.time(), [], []
     for acc in W:
         try:
@@ -106,7 +123,9 @@ def main():
             must = bool(acc.get('must'))
             if must: pass   # 必看帳號一條都不擋：語言、粉絲、廣告、主題、大帳號時效都不看，只要還沒寫過就列出來
             elif lang not in ('zh', 'en'): why.append(f'語言 {lang}')
-            if not must and (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
+            if o.second:
+                if not 1000 <= (a.get('followers') or 0) <= 10000: why.append('粉絲不在 1,000–1 萬')
+            elif not must and (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
             if not must and SPAM.search(text): why.append('像廣告或導流')
             tps = topics(text + ' ' + q)
             # 2026-12-01：Murphy 11/30 20:17 那則（ATS 轉深色）只寫「鲸鱼」「交易所的余额」，主題對不上被濾掉，三輪都沒抓到。
@@ -127,6 +146,7 @@ def main():
         if r['must'] or per.get(h, 0) < 2:
             kept.append(r); per[h] = per.get(h, 0) + 1
     ok = kept[:o.top] if o.top else kept
+    if o.second: print('第二、第三次候選（最近 4 天回過、至少一則看得到）：' + '、'.join(f"{a['handle']}（{'/'.join(a['seen'])}）" for a in W))
     print(f'掃描 {len(W)} 個帳號、最近 {o.hours:g} 小時：{len(rows)} 則原創，列出 {len(ok)} 則' + ('' if o.all else '（7 分以上＋必看，每個帳號最多 2 則）'))
     if miss: print('讀不到：' + '、'.join(miss))
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 語言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')

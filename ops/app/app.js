@@ -293,7 +293,9 @@
     TEXT[k + '|reply'] = t; TEXT[k + '|quote'] = q; CARDS[k] = x;
     if (im) want(k + '|reply', [im], [nm]);   // 打開卡片或按存圖時才抓
     var tags = (x.kind === 'followup' ? (x.thread === 'ours' ? '<span class="tag follow">我的文章</span>' : '<span class="tag follow">接話</span>') : (x.followers || 0) >= 30000 ? '<span class="tag hot">大帳號</span>' : '') + (x.mode === 'quote' ? '<span class="tag hot">建議引用</span>' : '') +
-      (x.status === 'optional' ? '<span class="tag">可選</span>' : '') + '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';   // 2026-12-15：角度越寫越長，塞在標籤膠囊裡會斷成兩行，改放進卡片裡回覆上方
+      (x.status === 'optional' ? '<span class="tag">可選</span>' : '') +
+      (x.kind !== 'followup' && (x.followers || 0) >= 10000 ? '<span class="tag">不用關注</span>' : '') +   // 2026-12-16 使用者（RULES 第 2 節）：1 萬粉以上被收的 64 人只回關 3 人，留言時不順便關注
+      '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';   // 2026-12-15：角度越寫越長，塞在標籤膠囊裡會斷成兩行，改放進卡片裡回覆上方
     var h = '<button class="card-h" data-act="toggle"><span class="who"><span class="ord">' + x.n + '</span><span class="name">@' + esc(x.author) + '</span>' +
       '<span class="fans">' + fans(x.followers) + ' · ' + ago(x.posted) + '</span>' + tags + '<span class="line2">' + esc(x.summary || '') + '</span></span>' +
       (dn ? '<span class="state ok">已回</span>' : sk ? '<span class="state">不回</span>' : '') + '<span class="chev">›</span></button>';
