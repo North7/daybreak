@@ -27,6 +27,12 @@
 7. 寫 `data/notes.json`（格式見下）。`edition` 為上一期 +1（若上一期的 `date` 已等於 `meta.bar_date`，代表是同一天重寫，`edition` 不變）；`date` 等於 `meta.bar_date`；`written_utc` 寫實際的 UTC 時間（用 `date -u` 取得，不要估）。寫完後另寫英文版 `data/notes.en.json`（見「英文版」）。
 8. 驗證：執行 `python3 pipeline/notes_lint.py`，檢查格式、各項數量、頭條與摘要長度、制式提醒句次數、事件表必備項目、英文版沒有中文字、「說重點」擋掉的固定說法與中文常用名、「去 AI 味」擋掉的泛指來源／填充詞／固定收尾句（2026-11-09）；有任何一項 ✗ 沒過就改到通過才提交。△ 是提醒（焦點後置、對比句、口頭禪、「所以」開頭、短句收尾、同一句收尾），不影響結束碼，看過再決定改不改。再用 python 掃描兩個檔，確認沒有違反隱私鐵則的內容。
 9. X 貼文草稿（只寫中文，2026-11-20 起）：寫 `data/x_post.json` = `{"date": bar_date, "edition", "zh", "image_zh": "https://daybreak.aronlab.dev/data/share.png", "image_en": "https://daybreak.aronlab.dev/data/share-en.png", "link": "https://daybreak.aronlab.dev/?utm_source=x"}`。分享圖由 GitHub Actions 在你推送後自動產生（`pipeline/share_card.py`，用 headline 與資料），你不用畫。
+   - **日報配影片（2026-12-17 起）**：使用者：「以後每天的日報文，要配影片，而不是圖」。
+     - 影片由運營的影片流程照這則 `zh` 做（`ops/video/DAILY.md`），放在 GitHub Release `daily-video`，狀態寫在 `data/daily_video.json`。
+     - 發文小幫手等影片的日期對上 `x_post.json` 才換成影片；影片還沒做好時，先用 `image_zh` 的分享圖。
+     - **你照常寫 `image_zh`／`image_en`，`x_post.json` 的格式不變。**
+     - `ops/video/daily_data.py` 靠段落結構拆段：第一行標題、短線／長線／轉折點三行、從「今天的變化：」開始的詳細解讀。要改這個結構（包括改這份說明裡的格式規則），先告訴影片 session 再改。
+     - 同一天重寫日報、而且 `zh` 內容大改時，寫完也要告訴影片 session，影片要重做。排程任務聯絡不到本機的 session，所以同一天重寫一律在本機做，寫完通知它。
    - **格式：日報三層（2026-12-02 起，取代 11/18 的格式）**。使用者：「現在每天日報的文字內容，感覺主次不明，文章結構不清楚。重新做內容排版」。原本開頭兩句是數字密集的異動、中間夾兩行位置、摘要排在最後，讀者看不出哪一句是結論，貼文、分享圖、首頁也各講各的。現在三處同一套層級（見「日報三層」一節）：
      ```
      <headline 一字不改>                       ← 第一層：結論（和分享圖大字同一句）
