@@ -174,13 +174,13 @@ def main():
     per, kept = {}, []                                           # 同一個帳號最多列 2 則（必看不限）
     for r in ok:
         h = r['acc']['handle']
-        if r['must'] or per.get(h, 0) < 2:
+        if r['must'] or per.get(h, 0) < (3 if r['acc'].get('buddy') else 2):   # 搭子一人一天 3 則（12/16 使用者）
             kept.append(r); per[h] = per.get(h, 0) + 1
     ok = kept[:o.top] if o.top else kept
     if o.second:
         print('搭子（最近 10 天至少 3 天在我們原創底下留言；粉絲數不限，note 開頭寫「搭子」）：' + ('、'.join(f"{a['handle']}（{a['buddy']} 天）" for a in W if a.get('buddy')) or '無'))
         print('第二、第三次候選（最近 4 天回過、至少一則看得到）：' + '、'.join(f"{a['handle']}（{'/'.join(a['seen'])}）" for a in W if a['seen']))
-    print(f'掃描 {len(W)} 個帳號、最近 {o.hours:g} 小時：{len(rows)} 則原創，列出 {len(ok)} 則' + ('' if o.all else '（7 分以上＋必看，每個帳號最多 2 則）'))
+    print(f'掃描 {len(W)} 個帳號、最近 {o.hours:g} 小時：{len(rows)} 則原創，列出 {len(ok)} 則' + ('' if o.all else '（7 分以上＋必看＋搭子，每個帳號最多 2 則、搭子 3 則）'))
     if miss: print('讀不到：' + '、'.join(miss))
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 語言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')
     print('|---|---|---|---|---|---|---|---|---|---|')
