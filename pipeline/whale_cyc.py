@@ -15,7 +15,7 @@ import datetime as dt
 
 _EP = dt.date(1970, 1, 1)
 dn = lambda s: (dt.date.fromisoformat(s) - _EP).days
-TIER = dict(t100=lambda r: r['b100'], t1=lambda r: r['b1'], g1k=lambda r: r['b1k'] + r['b10k'] + r['b100k'],
+TIER = dict(t100=lambda r: r['b100'], t1=lambda r: r['b1'], t10=lambda r: r['b10'], g1k=lambda r: r['b1k'] + r['b10k'] + r['b100k'],
             lt1=lambda r: r['sths'] + r['lths'] - r['b1'] - r['b10'] - r['b100'] - r['b1k'] - r['b10k'] - r['b100k'])   # 1 顆以下＝長短期持有者供給合計 − 1 顆以上各層（和 whalet 同一個算法）
 DEEP = ('2015-08', '2020-03', '2022-06')   # 熊底以外的深跌低點（那個月收盤最低那天）
 SMALL0 = '2015-01-01'
@@ -34,6 +34,9 @@ def build(BV, last, tops, bottoms, px=None):
     T = lambda d, t: TIER[t](R[d]) if d in R else None
     def ch(d, n, t):
         a = back(d, n); return None if a not in R else T(d, t) - T(a, t)
+    def pc(d, t):   # 30 天變化佔那一層 30 天前持幣的 %
+        a = back(d, 30); return None if a not in R or not T(a, t) else (T(d, t) - T(a, t)) / T(a, t) * 100
+    r3 = lambda v: None if v is None else round(v, 3)
     end = D[-1]; d400 = back(end, 400)
     # ① 全歷史 30 天淨變化：[日, 收盤, 100–1K, 1–10, 1K 以上合計]
     full = []
@@ -49,12 +52,12 @@ def build(BV, last, tops, bottoms, px=None):
         c3 = [R[d][k] - R[a][k] for k in ('b1k', 'b10k', 'b100k')]; sw = (sum(abs(x) for x in c3) - abs(sum(c3))) / 2
         if sw >= 5e4: sw_d.append((d, sw))
         x, y = R[d]['b100'] - R[a]['b100'], R[d]['b1k'] - R[a]['b1k']
-        if abs(x) >= 4e4 and x * y < 0 and abs(x + y) < .3 * abs(x): swap100.append(dict(d=d, v=round(x), o=round(y), v30=round(ch(d, 30, 't100') or 0)))
+        if abs(x) >= 4e4 and x * y < 0 and abs(x + y) < .3 * abs(x): swap100.append(dict(d=d, v=round(x), o=round(y), v30=round(ch(d, 30, 't100') or 0), v30p=r3(pc(d, 't100'))))
     grp = []
     for d, sw in sw_d:
         if grp and dn(d) - dn(grp[-1][-1][0]) <= 3: grp[-1].append((d, sw))
         else: grp.append([(d, sw)])
-    eps = [dict(a=g[0][0], b=g[-1][0], sw=round(sum(x for _, x in g)), v30=round(ch(g[-1][0], 30, 'g1k') or 0)) for g in grp if sum(x for _, x in g) >= 2e5]
+    eps = [dict(a=g[0][0], b=g[-1][0], sw=round(sum(x for _, x in g)), v30=round(ch(g[-1][0], 30, 'g1k') or 0), v30p=r3(pc(g[-1][0], 'g1k'))) for g in grp if sum(x for _, x in g) >= 2e5]
     n_swap = sum(1 for _, x in sw_d if x >= 1e5)
     # ③ 每一輪
     bots = sorted(b[0] for b in bottoms); cyc = []; now_cyc = True
@@ -96,8 +99,22 @@ def build(BV, last, tops, bottoms, px=None):
     sm = dict(rows=small, pos_lt1=share(S2, 'lt1'), pos_t1=share(S2, 't1'), since=S2[0], bears=bears,
               lows=[dict(d=d, kind=k, px=round(P(d)) if P(d) else None, lt1=round(ch(d, 30, 'lt1')), t1=round(ch(d, 30, 't1')), now=d == bots[-1] and now_cyc) for d, k in lows],
               now=dict(lt1=round(ch(end, 30, 'lt1')), t1=round(ch(end, 30, 't1'))))
+    # ⑤ 各層一張圖（2026-12-17 使用者：「30 天變化應該是一張圖吧？不同的群體只是不同的線而已」）：五層 30 天變化（顆、佔該層 %），
+    #   每層 2012 年起在加的日子佔多少、現在的百分位、每次熊底（已確認的，model.json）之前 30 天的值；網頁照開著的線自己組讀數
+    TK = ('lt1', 't1', 't10', 't100', 'g1k'); DD = [d for d in D if back(d, 30) in R]
+    tr = []
+    for d in DD:
+        if d < d400 and (dn(d) - dn(D[0])) % 7: continue
+        tr.append([dn(d), round(P(d)) if P(d) else None] + [round(ch(d, 30, t)) for t in TK] + [r3(pc(d, t)) for t in TK])
+    open_low = bots[-1] if bots and bots[-1] > max(x[0] for x in tops) else None   # 最後一個頂之後的底＝這一輪暫定的低點，不算
+    cb = [b for b in bots if DD[0] <= b <= end and b in R and b != open_low]
+    pr_ = lambda L_: round(sum(1 for v in L_ if v < L_[-1]) / len(L_) * 100, 1)
+    tst = {}
+    for t in TK:
+        cv = [ch(d, 30, t) for d in DD]; pv = [pc(d, t) for d in DD]
+        tst[t] = dict(pos=round(sum(1 for v in cv if v > 0) / len(cv) * 100), pr=pr_(cv), prp=pr_(pv), lows=[[b, round(ch(b, 30, t)), r3(pc(b, t))] for b in cb])
     fv = [ch(d, 30, 't100') for d in D]; fv = [v for v in fv if v is not None]; cur = fv[-1]
-    return dict(date=end, full=full, small=sm, rank100=round(sum(1 for v in fv if v < cur) / len(fv) * 100, 1), g1k_now=round(ch(end, 30, 'g1k') or 0), swap_eps=eps, n_swap=n_swap, swap100=swap100, cycles=cyc,
+    return dict(date=end, full=full, tiers=dict(rows=tr, st=tst, since=DD[0], lows=cb), small=sm, rank100=round(sum(1 for v in fv if v < cur) / len(fv) * 100, 1), g1k_now=round(ch(end, 30, 'g1k') or 0), swap_eps=eps, n_swap=n_swap, swap100=swap100, cycles=cyc,
                 tops=[[t, p] for t, p in tops], bottoms=[[b, p] for b, p in bottoms],
                 note='Bitview 依地址餘額分層；1K 以上合計抵掉三層之間的搬家；地址不等於人；只作讀值，沒有回測')
 
