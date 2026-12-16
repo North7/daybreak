@@ -15,13 +15,16 @@ import datetime as dt
 
 _EP = dt.date(1970, 1, 1)
 dn = lambda s: (dt.date.fromisoformat(s) - _EP).days
-TIER = dict(t100=lambda r: r['b100'], t1=lambda r: r['b1'], g1k=lambda r: r['b1k'] + r['b10k'] + r['b100k'])
+TIER = dict(t100=lambda r: r['b100'], t1=lambda r: r['b1'], g1k=lambda r: r['b1k'] + r['b10k'] + r['b100k'],
+            lt1=lambda r: r['sths'] + r['lths'] - r['b1'] - r['b10'] - r['b100'] - r['b1k'] - r['b10k'] - r['b100k'])   # 1 顆以下＝長短期持有者供給合計 − 1 顆以上各層（和 whalet 同一個算法）
+DEEP = ('2015-08', '2020-03', '2022-06')   # 熊底以外的深跌低點（那個月收盤最低那天）
+SMALL0 = '2015-01-01'
 PRE, POST, FULL0 = 180, 440, '2012-01-01'
 
 
 def build(BV, last, tops, bottoms, px=None):
     """BV＝bitview.cols(rows)；tops／bottoms＝model.json 的 cycle_tops／cycle_bottoms（[[日期, 價格], …]）；px＝全站統一收盤 {日期: 美元}。"""
-    K = ('b1', 'b100', 'b1k', 'b10k', 'b100k')
+    K = ('b1', 'b10', 'b100', 'b1k', 'b10k', 'b100k', 'sths', 'lths')
     if not BV or not all(BV.get(k) for k in K): return None
     P = lambda d: (px or {}).get(d) or (BV.get('px') or {}).get(d)
     D = [d for d in sorted(BV['b100']) if FULL0 <= d <= last and all(d in BV[k] for k in K)]
@@ -54,7 +57,7 @@ def build(BV, last, tops, bottoms, px=None):
     eps = [dict(a=g[0][0], b=g[-1][0], sw=round(sum(x for _, x in g)), v30=round(ch(g[-1][0], 30, 'g1k') or 0)) for g in grp if sum(x for _, x in g) >= 2e5]
     n_swap = sum(1 for _, x in sw_d if x >= 1e5)
     # ③ 每一輪
-    bots = sorted(b[0] for b in bottoms); cyc = []
+    bots = sorted(b[0] for b in bottoms); cyc = []; now_cyc = True
     for t, tp in sorted(tops):
         if t not in R or back(t, PRE) not in R: continue
         b = next((x for x in bots if x > t), None); now = t == max(x[0] for x in tops)   # 最後一個頂＝這一輪，底是暫定的（cycle_low.py 跟著最低收盤移動）
@@ -67,11 +70,34 @@ def build(BV, last, tops, bottoms, px=None):
                 k = dn(d) - dn(t)
                 if k < -PRE or k > POST: continue
                 if d > end: break
-                if k % 2 == 0 or d == end: rows.append([k, round(T(d, tk) - base)])
-            c[tk] = dict(pre=round(T(t, tk) - base), after=round(T(e, tk) - T(t, tk)), w30=None if wv is None else round(wv), w30d=wd, rows=rows,
-                         bot_k=dn(b) - dn(t) if b and b <= end and b in R else None, bot_v=round(T(b, tk) - base) if b and b <= end and b in R else None)
+                if k % 2 == 0 or d == end: rows.append([k, round(T(d, tk) - T(t, tk))])   # 2026-12-17 長文 session：起點改成頂部當天歸零（「從頂前 180 天起累計」讀者看不懂）
+            aft = [(T(d, tk) - T(t, tk), d) for d in seg]; pk = max(aft) if aft else (0, t)
+            pp = sorted(P(d) for d in seg if d <= pk[1] and P(d)); q_ = lambda f: round(pp[min(len(pp) - 1, int(len(pp) * f))] / 1000) * 1000 if pp else None
+            c[tk] = dict(pk=round(pk[0]), pkd=pk[1], pk_k=dn(pk[1]) - dn(t), pk_lo=q_(.1), pk_hi=q_(.9), pre=round(T(t, tk) - base), after=round(T(e, tk) - T(t, tk)), w30=None if wv is None else round(wv), w30d=wd, rows=rows,
+                         bot_k=dn(b) - dn(t) if b and b <= end and b in R else None, bot_v=round(T(b, tk) - T(t, tk)) if b and b <= end and b in R else None)
         cyc.append(c)
-    return dict(date=end, full=full, swap_eps=eps, n_swap=n_swap, swap100=swap100, cycles=cyc,
+    # ④ 小戶（2026-12-17 長文 session：「小戶在買是鏈上常態，熊底前也在買」）：1 顆以下、1–10 顆的 30 天淨變化，2015 起；熊底和深跌低點標值
+    small = []
+    for d in D:
+        if d < '2014-11-01' or d < d400 and (dn(d) - dn(D[0])) % 7: continue   # 畫從 2014/11 起，2015/01 熊底不會貼在左邊緣；佔比照樣從 2015 起算
+        a_, b_ = ch(d, 30, 'lt1'), ch(d, 30, 't1')
+        if a_ is not None: small.append([dn(d), round(P(d)) if P(d) else None, round(a_), round(b_)])
+    S2 = [d for d in D if d >= SMALL0 and ch(d, 30, 'lt1') is not None]
+    share = lambda L_, tk: round(sum(1 for d in L_ if ch(d, 30, tk) > 0) / len(L_) * 100) if L_ else None
+    lows = [(b, 'bear') for b, _ in bottoms if SMALL0 <= b <= end]
+    for mo in DEEP:
+        ds = [d for d in S2 if d.startswith(mo) and P(d)]
+        if ds: lows.append((min(ds, key=P), 'deep'))
+    lows = sorted((d, k) for d, k in lows if d in R)
+    bears = []
+    for (t, _), b in zip(sorted(tops), sorted(x[0] for x in bottoms)):
+        L_ = [d for d in S2 if t <= d <= min(b, end)]
+        if L_ and t >= SMALL0[:4] and t > S2[0]: bears.append(dict(top=t, bot=b, lt1=share(L_, 'lt1'), t1=share(L_, 't1')))   # 整段熊市都在 2015 之後才算
+    sm = dict(rows=small, pos_lt1=share(S2, 'lt1'), pos_t1=share(S2, 't1'), since=S2[0], bears=bears,
+              lows=[dict(d=d, kind=k, px=round(P(d)) if P(d) else None, lt1=round(ch(d, 30, 'lt1')), t1=round(ch(d, 30, 't1')), now=d == bots[-1] and now_cyc) for d, k in lows],
+              now=dict(lt1=round(ch(end, 30, 'lt1')), t1=round(ch(end, 30, 't1'))))
+    fv = [ch(d, 30, 't100') for d in D]; fv = [v for v in fv if v is not None]; cur = fv[-1]
+    return dict(date=end, full=full, small=sm, rank100=round(sum(1 for v in fv if v < cur) / len(fv) * 100, 1), g1k_now=round(ch(end, 30, 'g1k') or 0), swap_eps=eps, n_swap=n_swap, swap100=swap100, cycles=cyc,
                 tops=[[t, p] for t, p in tops], bottoms=[[b, p] for b, p in bottoms],
                 note='Bitview 依地址餘額分層；1K 以上合計抵掉三層之間的搬家；地址不等於人；只作讀值，沒有回測')
 
