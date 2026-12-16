@@ -757,6 +757,7 @@ def build(L, N, E, dn, X):
         #   頂前後只畫亮這一輪、起點改頂部當天歸零、線上直接標三段；1–10 顆的頂前後換成「小戶」（1 顆以下、1–10 顆，熊底和深跌低點標值）
         x = wh.get('cyc')
         if not x or not x.get('cycles') or len(x.get('full') or []) < 200: return {}
+        if 'rank100' not in x or 'pk' not in x['cycles'][-1]['t100']: return {}   # 2026-12-16 舊格式的 latest.json（#421 合併後、下一次收集前）會讓建站當掉：沒有新欄位就先不出這幾個檢視
         CY = x['cycles']; cu = CY[-1]; pv = CY[:-1]; dN = cu['day_now']
         w1 = lambda v: mi('%+.1f 萬顆' % (v / 1e4)); k1 = lambda v: mi('%+.0fK BTC' % (v / 1e3)); wa = lambda v: '%.1f 萬' % (abs(v) / 1e4); ka = lambda v: '%.0fK' % (abs(v) / 1e3)
         yz = lambda s_: s_[:7].replace('-', '/')
