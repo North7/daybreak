@@ -11,6 +11,7 @@ jobs.json: {"lang": "zh"|"en", "width": 1440, "height": 1000,
   clean  1＝藏掉按鈕（放大、區間、版面切換、說明）和「我們的看法」（.sy-view；2026-11-17 起是判讀句前的偏向膠囊 .sy-tag 和「會改變看法」），發文用；share 模式網站自己就會藏
   nosay  1＝連讀數（.sy-read）也藏，整塊結論都不留（正文自己講的時候用）
   rg     區間：365＝1 年、1095＝3 年、0＝全部；m＝第幾個模式（卡片上的切換鈕，從 0 起）；ly＝sp 上下兩格／ov 疊在一格
+  q      其他網址參數，原樣帶進分享網址：{"on": "lt1,t1", "u": 1}（各層 30 日開哪幾條線、單位）
   d3     立體檢視（只有 view=share／share45，圖：urpd、strike、ivt）：{"d3v": "ob", "yaw": -29, "pit": 32, "ex": 1, "wk": "2025-02-16", "sel": "96000,2025-02-16"}，
          每個鍵都可省；空 dict {} 就是預設的立體斜看。要錄成影片用 ops/post/d3_video.py
          11/16 #177 起還有 xr＝"50000,110000"（只畫這段價位／履約價）、yr＝"2024-11-01,2025-08-31"（只畫這段週／到期日）、fit＝1（照當下角度撐滿）、zoom＝1.4（倍率，超出會裁掉）。
@@ -67,6 +68,12 @@ CLEAN_JS = '''(function(sel, nosay){var r=document.querySelector(sel);
     return true;})'''
 
 
+def q_query(it):
+    """網站卡片的其他網址參數（2026-12-16，North7/daybreak#424 各層 30 日：on=lt1,t1、u=1 等）：it['q'] 是 dict，原樣帶進分享網址"""
+    from urllib.parse import quote
+    return ''.join(f'&{key}={quote(str(v), safe=",")}' for key, v in (it.get('q') or {}).items())
+
+
 def d3_query(it):
     """立體檢視（2026-11-16，North7/daybreak#175，urpd／strike／ivt）：it['d3'] 是 dict，有就加 m=d3 和鏡頭參數。
     d3v＝flat｜ob｜top；yaw、pit 度（斜看預設 yaw=-29、pit=32）；ex 攤開 0–1（0＝平面）；wk＝哪一週／哪個到期日；sel＝"價位,週"（urpd）或 "履約價,到期日"。
@@ -95,7 +102,7 @@ def shoot_share(ws, view, k, it, geo=None):
     ws.call('Emulation.setDeviceMetricsOverride', width=W, height=H, deviceScaleFactor=2, mobile=False)
     try:
         ws.js('window.__old = 1; true')
-        ws.call('Page.navigate', url=f'{S.SITE}?{"share=45" if r45 else "share"}&k={k}{d3_query(it)}&v={int(time.time() * 1000)}')
+        ws.call('Page.navigate', url=f'{S.SITE}?{"share=45" if r45 else "share"}&k={k}{d3_query(it)}{q_query(it)}&v={int(time.time() * 1000)}')
         S.wait(ws, '!window.__old'); S.wait(ws, S.LOADED)
         q = json.dumps(f'#oc-fx.on #oc-olF[data-ck="{k}"]')
         if not S.wait(ws, f'!!document.querySelector({q})', 30): return None, '分享模式沒打開這張圖（網址參數或 data-ck 掛點變了？）'
