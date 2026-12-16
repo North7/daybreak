@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 158 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 14, 2026 close, No.70.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 15, 2026 close, No.71.
 
 ## Latest reading
 
-Still bearish, last week's bounce gone in a day: the close fell below long-term holders' cost of $47,261, leaving 1.28M recently bought BTC in loss. — Short-term bearish: a retest of the low is likely; 15 of 42 short-term indicators lean bearish, and Monday's drop was leveraged longs forced out, with no spot buyers. Long-term bullish: likely in the bottom zone, with 38.9% of coins in profit and even six-month-plus holders underwater as a group, seen before only at bear lows. Turning point: back above $47,261 those holders are no longer at a loss; below $43,028 is a new low, and newly underwater buyers may start selling.
+A return to the $43,028 low is likely: buyers who just went underwater have started selling at a loss, $2.75B of it in one day. — Short-term bearish: more downside is likely, 15 of 35 short-term indicators bearish; Monday was leveraged longs forced out, Tuesday was spot holders selling by choice. Long-term bullish: likely near the bottom, 20 of 31 long-term indicators bullish and price below the market's average cost, seen before only at bear lows. Turning point: a close below $43,028 is a new low, with the most downside insurance next at $40,000; above $47,269, six-month-plus holders stop losing.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)

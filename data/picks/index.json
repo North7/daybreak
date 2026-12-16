@@ -1,16 +1,16 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "captions": true,
  "picks": [
   {
-   "id": "deriv/vol",
-   "chart": "data/picks/deriv-vol.png",
-   "chart_en": "data/picks/deriv-vol-en.png",
+   "id": "deriv/oih",
+   "chart": "data/picks/deriv-oih.png",
+   "chart_en": "data/picks/deriv-oih-en.png",
    "name": {
-    "zh": "隱含波動 vs 實際波動",
-    "en": "Implied vs realized volatility"
+    "zh": "全市場未平倉量",
+    "en": "Total open interest"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=vol"
+   "link": "https://daybreak.aronlab.dev/app/?k=oih"
   }
  ]
 }
