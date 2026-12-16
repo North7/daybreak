@@ -753,45 +753,32 @@ def build(L, N, E, dn, X):
     COH = {'lt1': ('散戶 <1 BTC', 'Shrimp <1 BTC'), '1_10': ('1–10 BTC', 'Crabs 1–10 BTC'), '10_100': ('10–100 BTC', 'Fish 10–100 BTC'), '100_1k': ('鯊魚 100–1K', 'Sharks 100–1K'), '1k_10k': ('鯨魚 1K–10K', 'Whales 1K–10K'), 'ge10k': ('≥10K', '≥10K')}
 
     def _whcyc():   # 2026-12-16 長文 session 轉使用者的問題「散戶買、大戶賣不是頂部才有嗎」：歷次牛頂、熊底前後各層在做什麼（pipeline/whale_cyc.py），做成 whale 卡的檢視（規則 ㊻）
+        # 2026-12-17 長文 session 轉使用者看了配圖「前兩張看不太懂，體現不出結論」：每個檢視有自己的一句結論（mode 的 say 蓋掉卡片那句）；
+        #   頂前後只畫亮這一輪、起點改頂部當天歸零、線上直接標三段；1–10 顆的頂前後換成「小戶」（1 顆以下、1–10 顆，熊底和深跌低點標值）
         x = wh.get('cyc')
         if not x or not x.get('cycles') or len(x.get('full') or []) < 200: return {}
-        CY = x['cycles']; cu = CY[-1]; pv = CY[:-1]; dN = cu['day_now']; CC = ['k2', 'c3', 'c4'][-len(pv):] if pv else []
-        w1 = lambda v: mi('%+.1f 萬顆' % (v / 1e4)); k1 = lambda v: mi('%+.0fK BTC' % (v / 1e3))
-        yz = lambda s_: s_[:7].replace('-', '/'); TP = {t: p for t, p in x['tops']}
+        CY = x['cycles']; cu = CY[-1]; pv = CY[:-1]; dN = cu['day_now']
+        w1 = lambda v: mi('%+.1f 萬顆' % (v / 1e4)); k1 = lambda v: mi('%+.0fK BTC' % (v / 1e3)); wa = lambda v: '%.1f 萬' % (abs(v) / 1e4); ka = lambda v: '%.0fK' % (abs(v) / 1e3)
+        yz = lambda s_: s_[:7].replace('-', '/')
+        IT = lambda kz, ke, vz, ve, dz, de, hm='', hme='': dict(kz=kz, ke=ke, vz=vz, ve=ve, tone='neu', dz=dz, de=de, view=0, cz='', ce='', **(dict(hm=hm, hme=hme) if hm else {}))   # hm＝讀數那一列的粗體結論
+        SAY = lambda sz, se, items: dict(sz=sz, se=se, items=items, hz=[], he=[], own=1)
         mk = [dict(d=dn(t), v=p, on='p', col='c5', up=1, zh='頂 ' + yz(t), en='Top ' + t[:7]) for t, p in x['tops']] + \
-             [dict(d=dn(b), v=p, on='p', col='c4', up=0, zh=('低點（暫定）' if b == x['bottoms'][-1][0] and cu['bot'] == b else '底 ') + ('' if b == x['bottoms'][-1][0] and cu['bot'] == b else yz(b)),
+             [dict(d=dn(b), v=p, on='p', col='c4', up=0, zh=('低點（暫定）' if b == x['bottoms'][-1][0] and cu['bot'] == b else '底 ' + yz(b)),
                    en=('Low (provisional)' if b == x['bottoms'][-1][0] and cu['bot'] == b else 'Bottom ' + b[:7])) for b, p in x['bottoms']]
         mk = [m for m in mk if m['d'] >= x['full'][0][0]]
-        mk += [dict(d=dn(e['b']), v=e['v30'], col='k2', up=1, zh='搬 %.0f 萬' % (e['sw'] / 1e4), en='%.0fK moved' % (e['sw'] / 1e3)) for e in x['swap_eps'] if e['b'] >= '2012-01-01']
-        mk += [dict(d=dn(e['d']), v=e['v30'], col='k2', up=0) for e in x['swap100']]
-        mz = lambda tk: [dict(zh=yz(c['top']) + ' 頂', en=c['top'][:7] + ' top', col=CC[i], w=1.4, op=.85, rows=c[tk]['rows']) for i, c in enumerate(pv)] + \
-                        [dict(zh=yz(cu['top']) + ' 頂 這一輪', en=cu['top'][:7] + ' top (now)', col='ac', w=2.6, op=1, rows=cu[tk]['rows'])]
-        bm = lambda tk: [dict(x=c[tk]['bot_k'], y=c[tk]['bot_v'], col=CC[i]) for i, c in enumerate(pv) if c[tk]['bot_k'] is not None]
-        lg = lambda tk: [[CC[i], '%s 頂：頂前 %s，頂到底 %s' % (yz(c['top']), w1(c[tk]['pre']), w1(c[tk]['after'])), '%s top: %s before, %s top to bottom' % (c['top'][:7], k1(c[tk]['pre']), k1(c[tk]['after'])), 'line'] for i, c in enumerate(pv)] + \
-                        [['ac', '這一輪：頂前 %s，頂到今天 %s' % (w1(cu[tk]['pre']), w1(cu[tk]['after'])), 'This cycle: %s before, %s since the top' % (k1(cu[tk]['pre']), k1(cu[tk]['after'])), 'line'], ['k2', '圓點：那一輪的熊底', 'Dot: that cycle\'s bear low', 'ring']]
-        def alg(tk, nz, ne):
-            return dict(mz='頂前後：%s' % nz, me='Around tops: %s' % ne, hz='%s，從頂前 180 天起累計' % nz, he='%s, cumulative from 180 days before the top' % ne, hs=dict(v=cu[tk]['rows'][-1][1], f='btc'), src='Bitview · {d}',
-                        xy=dict(xk='days', f='btc', z0=['頂', 'Top', 'top'], series=mz(tk), ref=dict(v=0, col='k2', zh='頂前 180 天的持幣量', en='Holdings 180 days before the top'),
-                                vl=[dict(x=dN, col='k2', zh='今天 第 %d 天' % dN, en='Today, day %d' % dN)], marks=bm(tk), leg=lg(tk)),
-                        dz='這是什麼：把每一輪牛頂對齊在第 0 天，從頂前 180 天開始累計 %s這一層的持幣增減。第 0 天的高度就是頂前半年這層淨增加多少；之後往下走是吐回，掉到 0 以下是頂前增加的全部吐完還再減少。'
-                           '怎麼看：粗的橘線是這一輪，現在是頂後第 %d 天（「今天」那條直線），線尾的數字是各輪在同一天的累計；圓點是那一輪的熊底。'
-                           '要保留的地方：只有四輪；一個地址不等於一個人，交易所和託管搬錢包也會讓線一天跳幾萬顆（「全部歷史」檢視的灰點）。只作讀值，沒有回測。' % (nz, dN),
-                        de='What it is: every bull-market top lined up on day 0, with the %s tier\'s holdings summed from 180 days before the top. The height on day 0 is how much the tier added in the half-year before the top; a fall after that is coins given back, and below 0 means everything added before the top is gone and more. '
-                           'How to read it: the thick orange line is this cycle, now %d days past its top (the "Today" line); line ends show each cycle\'s total on that same day. Dots mark each cycle\'s bear low. '
-                           'Caveats: only four cycles; an address is not a person, and exchanges or custodians moving wallets can jump the line by tens of thousands of coins in a day (grey dots in All history). A reading only, not backtested.' % (ne, dN))
-        def lrow(c):
-            a, b, g = c['t100'], c['t1'], c['g1k']; now = c['now']
-            return row('%s 頂（$%s）' % (yz(c['top']), format(round(c['top_px']), ',')), '%s top ($%s)' % (c['top'][:7], format(round(c['top_px']), ',')), w1(a['pre']), ve=k1(a['pre']), col='up' if a['pre'] > 0 else 'dn',
-                       nz='100–1K 顆頂前 180 天 %s，%s %s，熊市裡最差的 30 天 %s（%s）· 1–10 顆頂前 %s、之後 %s · 1K 以上合計頂前 %s、之後 %s' % (
-                           w1(a['pre']), '頂到今天' if now else '頂到底', w1(a['after']), w1(a['w30']), ymd(a['w30d']), w1(b['pre']), w1(b['after']), w1(g['pre']), w1(g['after'])),
-                       ne='100–1K BTC: %s in the 180 days before the top, %s %s, worst 30 days in the bear %s (%s) · 1–10 BTC: %s before, %s after · 1K+ combined: %s before, %s after' % (
-                           k1(a['pre']), 'top to today' if now else 'top to bottom', k1(a['after']), k1(a['w30']), a['w30d'], k1(b['pre']), k1(b['after']), k1(g['pre']), k1(g['after'])))
+        mk1 = mk + [dict(d=dn(e['b']), v=e['v30'], col='k2', up=1, zh='搬 %.0f 萬' % (e['sw'] / 1e4), en='%.0fK moved' % (e['sw'] / 1e3)) for e in x['swap_eps'] if e['b'] >= '2012-01-01'] + \
+              [dict(d=dn(e['d']), v=e['v30'], col='k2', up=0) for e in x['swap100']]
+        # ── 全部歷史 ──
         eps = [e for e in x['swap_eps'] if e['b'] >= '2012-01-01']; e18 = next((e for e in eps if e['a'][:4] == '2018'), None); el = eps[-1] if eps else None
         exz = '、'.join(s_ for s_ in [('%s 前後一週約 %.0f 萬顆' % (yz(e18['a']), e18['sw'] / 1e4)) if e18 else '', ('%s 一天約 %.0f 萬顆' % (ymd(el['a']), el['sw'] / 1e4)) if el and el is not e18 else ''] if s_)
         exe = ', '.join(s_ for s_ in [('about %.0fK BTC over a week around %s' % (e18['sw'] / 1e3, e18['a'][:7])) if e18 else '', ('about %.0fK in one day on %s' % (el['sw'] / 1e3, el['a'])) if el and el is not e18 else ''] if s_)
-        full = dict(mz='全部歷史', me='All history', hz='30 天淨變化（2012 年起）', he='30-day net change (since 2012)', f='btc', rows=x['full'], p=1, rng=0, hero=0, src='Bitview · {d}',
-                    ser=[ser(2, zh='100–1K 顆', en='100–1K BTC', col='ac', w=1.6), ser(3, zh='1–10 顆', en='1–10 BTC', col='c3', w=1.2), ser(4, zh='1K 以上合計', en='1K+ combined', col='k2', w=1.1, dash='4 3')],
-                    refs=[dict(v=0, col='k2', solid=1)], marks=mk,
+        f_now = x['full'][-1]; r_ = x['rank100']; lowr = r_ <= 5
+        fz = '100–1K 顆這 30 天%s %s顆，%s；同一段 1K 以上三層合計 %s。' % ('減' if f_now[2] < 0 else '加', wa(f_now[2]), ('2012 年以來減得比這更多的日子%s' % ('只有 %.0f%%' % r_ if r_ >= 1 else '不到 1%')) if lowr and f_now[2] < 0 else '在 2012 年以來的第 %.0f 百分位' % r_, w1(x['g1k_now']))
+        fe = 'The 100–1K BTC tier %s %s BTC over these 30 days, %s; over the same stretch the three tiers above 1K combined moved %s.' % ('shed' if f_now[2] < 0 else 'added', ka(f_now[2]), ('more than on all but %s%% of days since 2012' % ('%.0f' % r_ if r_ >= 1 else 'under 1')) if lowr and f_now[2] < 0 else 'at the %.0fth percentile since 2012' % r_, k1(x['g1k_now']))
+        full = dict(mz='全部歷史', me='All history', hz='100–1K 顆 30 天淨變化（2012 年起）', he='100–1K BTC, 30-day net change (since 2012)', f='btc', rows=x['full'], p=1, rng=0, hero=0, src='Bitview · {d}',
+                    ser=[ser(2, zh='100–1K 顆', en='100–1K BTC', col='ac', w=1.7), ser(3, zh='1–10 顆', en='1–10 BTC', col='c3', w=1, op=.55), ser(4, zh='1K 以上合計', en='1K+ combined', col='k2', w=1, op=.6, dash='4 3')],
+                    refs=[dict(v=0, col='k2', solid=1)], marks=mk1,
+                    say=SAY(fz, fe, [IT('100–1K 顆 30 天', '100–1K BTC, 30 days', w1(f_now[2]), k1(f_now[2]), fz, fe, *(('2012 年以來 %d%% 的日子，100–1K 顆減得都沒這麼多' % int(100 - r_), 'On %d%% of days since 2012 the 100–1K tier shed less than this' % int(100 - r_)) if lowr and f_now[2] < 0 else ('',)))]),
                     dz='這是什麼：同一份分層持幣，2012 年起每一層 30 天的淨增減，上面是價格，歷次牛頂（頂）和熊底（底）標在價格線上。100–1K 顆是橘線、1–10 顆是藍紫線，1K 顆以上三層合在一起是灰色虛線。'
                        '為什麼 1K 以上要合在一起：交易所和託管常在 1K–10K、10K–100K、100K 以上三層之間搬錢包（%s），分開看會一層大增、一層大減，合在一起才互相抵掉；圖上「搬 N 萬」是三層之間互換 20 萬顆以上的那幾段，2012 年起單日互換 10 萬顆以上的有 %d 天。'
                        '100–1K 線上的灰點是這層和 1K–10K 方向相反、金額差不多的單日互換（4 萬顆以上，%d 天），那幾天的跳動多半不是買賣。'
@@ -800,13 +787,76 @@ def build(L, N, E, dn, X):
                        'Why combine the 1K+ tiers: exchanges and custodians often move coins between the 1K–10K, 10K–100K and 100K+ tiers (%s), so taken apart one tier jumps and another drops; combined, the moves cancel. "N moved" marks stretches where 200K+ BTC swapped among those three tiers; since 2012, %d days saw 100K+ swapped. '
                        'Grey dots on the 100–1K line are days when that tier and 1K–10K moved by similar amounts in opposite directions (40K+ BTC, %d days); those jumps are mostly not buying or selling. '
                        'Caveats: an address is not a person; this tracks tier balances only, with no backtest of what price did after any tier added or cut.' % (exe, x['n_swap'], len(x['swap100'])))
+        # ── 頂前後：100–1K（只畫亮這一輪，頂部當天歸零，線上標三段）──
+        a = cu['t100']; pre, pk, pkk, end_ = a['pre'], a['pk'], a['pk_k'], a['after']; drop = end_ - pk
+        bear_add = pk > 2e4 and pkk > 30; gave = bear_add and pkk < dN - 7 and drop <= -.3 * pk
+        ser_a = [dict(zh=yz(c['top']) + ' 頂', en=c['top'][:7] + ' top', col='k2', faint=1, w=1, op=.45, rows=c['t100']['rows']) for c in pv] + \
+                [dict(zh='這一輪（%s 頂）' % yz(cu['top']), en='This cycle (%s top)' % cu['top'][:7], col='ac', w=3, op=1, rows=a['rows'])]
+        amk = [dict(x=0, y=0, col='ac', zh='頂前半年 %s' % w1(pre), en='%s in the half-year before' % k1(pre))]
+        if bear_add: amk.append(dict(x=pkk, y=pk, col='ac', zh='熊市裡再加 %s（到 %s）' % (w1(pk), md(a['pkd'])), en='%s more in the bear (to %s)' % (k1(pk), a['pkd'][5:])))
+        mid = next((r for r in a['rows'] if r[0] >= pkk + (dN - pkk) // 2), a['rows'][-1])   # 吐回的標籤放在高點到今天的中間，不壓到線尾的名字
+        if gave: amk.append(dict(x=mid[0], y=mid[1], col='dn', zh='%s 之後吐回 %s' % (md(a['pkd']), w1(drop)), en='%s since %s' % (k1(drop), a['pkd'][5:])))
+        pvz = '、'.join('%s %s' % (c['top'][:4], w1(c['t100']['pre']).replace(' 萬顆', '')) for c in pv)
+        az = '100–1K 顆在頂前半年加了 %s顆%s。' % (wa(pre), '，比前幾輪都多（%s 萬）' % pvz if pv and pre > max(c['t100']['pre'] for c in pv) else '')
+        ae = 'The 100–1K BTC tier added %s BTC in the half-year before the top%s. ' % (ka(pre), ', more than any past cycle' if pv and pre > max(c['t100']['pre'] for c in pv) else '')
+        if bear_add:
+            az += '熊市裡又加了 %s顆（到 %s，這段價格多在 %.1f–%.1f 萬美元）' % (wa(pk), md(a['pkd']), a['pk_lo'] / 1e4, a['pk_hi'] / 1e4)
+            ae += 'It added another %s in the bear (to %s, with price mostly $%.0fK–$%.0fK)' % (ka(pk), a['pkd'][5:], a['pk_lo'] / 1e3, a['pk_hi'] / 1e3)
+            if gave: az += '，%s 之後吐回 %s顆，%s；頂前那 %s還在。' % (md(a['pkd']), wa(drop), '差不多就是熊市裡加的那段' if abs(end_) < .25 * pk else '吐掉熊市裡加的 %d%%' % round(-drop / pk * 100), wa(pre) + '顆'); ae += ', then gave back %s after %s, %s; the %s added before the top is still there.' % (ka(drop), a['pkd'][5:], 'roughly what it added in the bear' if abs(end_) < .25 * pk else '%d%% of the bear-market additions' % round(-drop / pk * 100), ka(pre))
+            else: az += '。'; ae += '.'
+        algn = dict(mz='頂前後：100–1K 顆', me='Around tops: 100–1K BTC', hz='100–1K 顆，%s 之後吐回' % md(a['pkd']) if gave else '100–1K 顆，頂到今天', he='100–1K BTC, given back since %s' % a['pkd'][5:] if gave else '100–1K BTC, top to today',
+                    hs=dict(v=drop if gave else end_, f='btc'), src='Bitview · {d}', say=SAY(az, ae, [IT('頂前半年', 'Half-year before the top', w1(pre), k1(pre), az, ae, *(('熊市裡加的 %s吐回去了，頂前那 %s還在' % (wa(pk), wa(pre)), 'What it added in the bear is gone; the pre-top coins remain') if gave and abs(end_) < .25 * pk else ('',)))]),
+                    xy=dict(xk='days', f='btc', z0=['頂', 'Top', 'top'], series=ser_a, ref=dict(v=0, col='k2', zh='頂部當天的持幣量', en='Holdings on the top day'),
+                            vl=[dict(x=dN, col='k2', zh='今天 第 %d 天' % dN, en='Today, day %d' % dN)], marks=amk,
+                            leg=[['ac', '這一輪', 'This cycle', 'line'], ['k2', '細淡線：%s' % '、'.join(yz(c['top']) + ' 頂' for c in pv), 'Faint lines: ' + ', '.join(c['top'][:7] + ' top' for c in pv), 'line']]),
+                    dz='這是什麼：100–1K 顆這一層的持幣量，以每一輪牛頂當天為 0：頂部左邊從低往上走到 0，爬的高度就是頂前半年加了多少；頂部右邊在 0 上面是熊市裡又加，往下掉是吐回。'
+                       '怎麼看：亮的粗線是這一輪，線上直接標了三段（頂前半年、熊市裡再加、之後吐回）；細淡線是前幾輪，現在是頂後第 %d 天（「今天」那條直線）。'
+                       '要保留的地方：只有四輪；一個地址不等於一個人，交易所和託管搬錢包也會讓線一天跳幾萬顆（「全部歷史」檢視的灰點）。只作讀值，沒有回測。' % dN,
+                    de='What it is: the 100–1K BTC tier\'s holdings with each bull top set to 0. Left of the top the line climbs to 0, and the climb is what the tier added in the half-year before; right of the top, above 0 means it kept adding in the bear, and a drop means coins given back. '
+                       'How to read it: the bright thick line is this cycle, with its three stretches labelled on the line (before the top, added in the bear, given back); faint lines are past cycles. Today is day %d after the top (the "Today" line). '
+                       'Caveats: only four cycles; an address is not a person, and exchanges or custodians moving wallets can jump the line by tens of thousands of coins in a day (grey dots in All history). A reading only, not backtested.' % dN)
+        # ── 小戶：1 顆以下、1–10 顆 ──
+        sm = x.get('small') or {}
+        small = None
+        if sm.get('rows'):
+            LW = sm['lows']; bz = [b_ for b_ in sm['bears'] if b_['bot'] < cu['top']] + [b_ for b_ in sm['bears'] if b_['bot'] >= cu['top']]; rng_ = (min(b_['lt1'] for b_ in bz), max(b_['lt1'] for b_ in bz)) if bz else None
+            pos1 = sum(1 for l_ in LW if l_['lt1'] > 0); pos2 = sum(1 for l_ in LW if l_['t1'] > 0); neg2 = [l_ for l_ in LW if l_['t1'] <= 0]
+            LB = lambda l_: ('熊底 ' if l_['kind'] == 'bear' else '深跌 ') + yz(l_['d']) + ('（暫定）' if l_['now'] else '')
+            LBe = lambda l_: ('Bear low ' if l_['kind'] == 'bear' else 'Deep low ') + l_['d'][:7] + (' (provisional)' if l_['now'] else '')
+            smk = [dict(d=dn(l_['d']), v=l_['px'], on='p', col='c4', up=0, zh=LB(l_), en=LBe(l_)) for l_ in LW] + [dict(d=dn(t), v=p, on='p', col='c5', up=1, zh='頂 ' + yz(t), en='Top ' + t[:7]) for t, p in x['tops'] if t >= sm['since']] + \
+                  [dict(d=dn(l_['d']), v=l_['lt1'], col='ac', up=1, zh=sn(l_['lt1']), en=sn(l_['lt1'])) for l_ in LW] + [dict(d=dn(l_['d']), v=l_['t1'], col='c3', up=0) for l_ in LW]
+            sz_ = '2015 年起，1 顆以下的地址 30 天在加的日子佔 %d%%%s；%d 次熊底和深跌低點前 30 天，1 顆以下 %d 次在加、1–10 顆 %d 次。小戶在加碼是常態，單看它分不出頂和底。' % (
+                sm['pos_lt1'], '，熊市期間也有 %d%%–%d%%' % rng_ if rng_ else '', len(LW), pos1, pos2)
+            se_ = 'Since 2015, addresses holding under 1 BTC added over 30 days on %d%% of days%s; in the 30 days before %d bear and deep lows, under-1 addresses added %d times and 1–10 BTC addresses %d times. Small holders adding is the norm, so it cannot tell tops from bottoms on its own.' % (
+                sm['pos_lt1'], ', and on %d%%–%d%% of days in bear markets' % rng_ if rng_ else '', len(LW), pos1, pos2)
+            small = dict(mz='小戶：1 顆以下、1–10 顆', me='Small holders: under 1 and 1–10 BTC', hz='1 顆以下 30 天淨變化', he='Under 1 BTC, 30-day net change', f='btc', rows=sm['rows'], p=1, rng=0, hero=0, src='Bitview · {d}',
+                         ser=[ser(2, zh='1 顆以下', en='Under 1 BTC', col='ac', w=1.9), ser(3, zh='1–10 顆', en='1–10 BTC', col='c3', w=1, op=.5)], refs=[dict(v=0, col='k2', solid=1)], marks=smk,
+                         say=SAY(sz_, se_, [IT('1 顆以下在加的日子', 'Days under-1 addresses added', '%d%%' % sm['pos_lt1'], '%d%%' % sm['pos_lt1'], sz_, se_, '%d%% 的日子小戶都在加，熊底前也在加' % sm['pos_lt1'] if pos1 == len(LW) else '%d%% 的日子小戶都在加' % sm['pos_lt1'], 'Small holders add on %d%% of days, before bear lows too' % sm['pos_lt1'])] +
+                                 [IT(LB(l_), LBe(l_), sn(l_['lt1']) + ' 顆', sn(l_['lt1']) + ' BTC', '那天之前 30 天：1 顆以下 %s 顆，1–10 顆 %s 顆。' % (sn(l_['lt1']), sn(l_['t1'])), 'In the 30 days before: under 1 BTC %s, 1–10 BTC %s.' % (sn(l_['lt1']), sn(l_['t1']))) for l_ in LW]),
+                         dz='這是什麼：持有 1 顆以下、1–10 顆的地址，2015 年起每 30 天淨增加或減少了多少顆，上面是價格。歷次熊底和深跌低點（2015/08、2020/03、2022/06）標在價格線上，下面的數字是那天之前 30 天 1 顆以下這層的增減（藍紫圓點是 1–10 顆）。'
+                            '怎麼看：線在 0 上面就是在加。1 顆以下大部分時候都在 0 上面，熊底前也是；1–10 顆起伏比較大，%s。'
+                            '要保留的地方：1 顆以下＝全部供給扣掉 1 顆以上各層，交易所提幣給用戶也會算進來；一個地址不等於一個人。只作讀值，沒有回測。' % ('，'.join('%s 熊底前是 %s 顆' % (yz(l_['d']), sn(l_['t1'])) for l_ in neg2) or '幾次低點前也都在加'),
+                         de='What it is: how many coins addresses holding under 1 BTC and 1–10 BTC added or shed over each 30 days since 2015, with price above. Bear lows and deep lows (Aug 2015, Mar 2020, Jun 2022) are marked on the price line; the figures below are the under-1 tier\'s change in the 30 days before each (blue-violet dots are 1–10 BTC). '
+                            'How to read it: above 0 means adding. The under-1 tier sits above 0 most of the time, including before bear lows; 1–10 BTC swings more%s. '
+                            'Caveats: under 1 BTC is total supply minus every tier from 1 BTC up, so exchange withdrawals to users count too; an address is not a person. A reading only, not backtested.' % (''.join(', %s before the %s low' % (sn(l_['t1']), l_['d'][:7]) for l_ in neg2)))
+        # ── 歷次對照 ──
+        def lrow(c):
+            a_, b_, g_ = c['t100'], c['t1'], c['g1k']; now = c['now']
+            return row('%s 頂（$%s）' % (yz(c['top']), format(round(c['top_px']), ',')), '%s top ($%s)' % (c['top'][:7], format(round(c['top_px']), ',')), w1(a_['pre']), ve=k1(a_['pre']), col='up' if a_['pre'] > 0 else 'dn',
+                       nz='100–1K 顆頂前 180 天 %s，%s %s，熊市裡最差的 30 天 %s（%s）· 1–10 顆頂前 %s、之後 %s · 1K 以上合計頂前 %s、之後 %s' % (
+                           w1(a_['pre']), '頂到今天' if now else '頂到底', w1(a_['after']), w1(a_['w30']), ymd(a_['w30d']), w1(b_['pre']), w1(b_['after']), w1(g_['pre']), w1(g_['after'])),
+                       ne='100–1K BTC: %s in the 180 days before the top, %s %s, worst 30 days in the bear %s (%s) · 1–10 BTC: %s before, %s after · 1K+ combined: %s before, %s after' % (
+                           k1(a_['pre']), 'top to today' if now else 'top to bottom', k1(a_['after']), k1(a_['w30']), a_['w30d'], k1(b_['pre']), k1(b_['after']), k1(g_['pre']), k1(g_['after'])))
+        b1x = max(CY, key=lambda c: c['t1']['pre'])
+        lz = '這一輪頂前半年 100–1K 顆加了 %s顆，前幾輪是 %s 萬；頂前小地址（1–10 顆）加最多的是 %s 那一輪（%s）。' % (wa(cu['t100']['pre']), pvz, yz(b1x['top']), w1(b1x['t1']['pre']))
+        le = 'Before this top the 100–1K BTC tier added %s; past cycles: %s. The cycle where small addresses (1–10 BTC) added most before the top was %s (%s).' % (ka(cu['t100']['pre']), ', '.join('%s %s' % (c['top'][:4], k1(c['t100']['pre'])) for c in pv), b1x['top'][:7], k1(b1x['t1']['pre']))
         lst = dict(mz='歷次對照', me='Cycle by cycle', hz='這一輪頂前 180 天，100–1K 顆增加', he='100–1K BTC added in the 180 days before this top', hs=dict(v=cu['t100']['pre'], f='btc'), src='Bitview · {d}',
-                   list=dict(rows=[lrow(c) for c in reversed(CY)]),
+                   list=dict(rows=[lrow(c) for c in reversed(CY)]), say=SAY(lz, le, [IT('這一輪頂前半年', 'This cycle, half-year before the top', w1(cu['t100']['pre']), k1(cu['t100']['pre']), lz, le, *(('這一輪頂前 100–1K 顆加了 %s顆，是歷輪最多' % wa(cu['t100']['pre']), 'The most the 100–1K tier has added before any top') if pv and cu['t100']['pre'] > max(c['t100']['pre'] for c in pv) else ('',)))]),
                    dz='這是什麼：每一輪牛頂前 180 天，各層地址淨增加多少，頂到熊底（這一輪是頂到今天）又變了多少，加上熊市裡 30 天減最多的一次。大字是 100–1K 顆頂前 180 天的增減，小字是其他數字。'
                       '要保留的地方：一個地址不等於一個人；1K 以上三層合在一起算，三層之間搬錢包會互相抵掉。只作讀值。',
                    de='What it is: for each bull top, how much each address tier added in the 180 days before it, how much changed from the top to the bear low (to today for this cycle), and the worst 30 days in the bear. The large figure is the 100–1K BTC tier\'s change before the top; the small print has the rest. '
                       'Caveats: an address is not a person; the three tiers above 1K are combined so wallet moves among them cancel. A reading only.')
-        return dict(modes=[dict(mz='近一年', me='Last year'), full, alg('t100', '100–1K 顆', '100–1K BTC'), alg('t1', '1–10 顆', '1–10 BTC'), lst])
+        return dict(modes=[dict(mz='近一年', me='Last year'), full, algn] + ([small] if small else []) + [lst])
 
     def c_whale():   # 顏色：drawWhale（鯊魚 100–1K s4→c5、鯨魚 1K–10K s1→c3、≥10K s3→c4、零軸 ink-3→k2）
         if not has(wh): return NA('whale', '大戶 30 日淨變化', 'Big holders, 30-day net change', '依地址餘額分層的持幣量（onchain.whales）', 'holdings by address tier (onchain.whales)')
