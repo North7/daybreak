@@ -70,7 +70,38 @@ def second_accounts(days=4):
         v = json.loads(line)
         if v.get('kind') != 'cold' or (v.get('at') or 0) < since or v.get('state') not in ('visible', 'missing'): continue
         st.setdefault(v['to'].lower(), []).append(v['state'])
-    return [{'handle': h, 'type': 'blogger', 'seen': x} for h, x in st.items() if h not in skip and 'visible' in x]
+    out = [{'handle': h, 'type': 'blogger', 'seen': x} for h, x in st.items() if h not in skip and 'visible' in x]
+    have = {a['handle'] for a in out}
+    for h, n in buddy_accounts().items():   # 搭子：粉絲數不限，已經在上面的改標搭子
+        if h in skip: continue
+        if h in have: next(a for a in out if a['handle'] == h).update(buddy=n)
+        else: out.append({'handle': h, 'type': 'blogger', 'seen': [], 'buddy': n})
+    return out
+
+
+def buddy_accounts(days=10, min_days=3):
+    """2026-12-16 使用者：「對那些經常在我文章回覆我的帳戶，我也要主動在對方文章下回覆一下，培養固定回覆搭子」，試行。
+    最近 days 天裡，至少 min_days 天在我們原創底下留言（replies.json 的 followup、thread ours）的帳號。
+    replies.json 每天會被換掉，所以從 git 歷史裡取每天最後一版。回傳 {帳號: 留言天數}。"""
+    import subprocess
+    since = datetime.fromtimestamp(time.time() - days * 86400).strftime('%Y-%m-%d')
+    try:
+        log = subprocess.check_output(['git', '-C', ROOT, 'log', f'--since={since}', '--date=short', '--format=%H %cd', '--', 'data/replies.json'], text=True)
+    except Exception:
+        return {}
+    per, done = {}, set()
+    for line in log.split('\n'):
+        if not line.strip(): continue
+        h, d = line.split()
+        if d in done: continue
+        try: R = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', f'{h}:data/replies.json'], stderr=subprocess.DEVNULL))
+        except Exception: continue
+        if R.get('date') in done: continue
+        done.add(d); done.add(R.get('date'))
+        for it in R.get('items') or []:
+            if it.get('kind') == 'followup' and it.get('thread') == 'ours' and it.get('status') != 'skip':
+                per.setdefault((it.get('author') or '').lower(), set()).add(R.get('date'))
+    return {h: len(ds) for h, ds in per.items() if h and len(ds) >= min_days}
 
 
 def topics(text):
@@ -124,7 +155,7 @@ def main():
             if must: pass   # 必看帳號一條都不擋：語言、粉絲、廣告、主題、大帳號時效都不看，只要還沒寫過就列出來
             elif lang not in ('zh', 'en'): why.append(f'語言 {lang}')
             if o.second:
-                if not 1000 <= (a.get('followers') or 0) <= 10000: why.append('粉絲不在 1,000–1 萬')
+                if not acc.get('buddy') and not 1000 <= (a.get('followers') or 0) <= 10000: why.append('粉絲不在 1,000–1 萬')
             elif not must and (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
             if not must and SPAM.search(text): why.append('像廣告或導流')
             tps = topics(text + ' ' + q)
@@ -132,21 +163,23 @@ def main():
             # 必看（must）帳號不看主題、也不要求本文寫出比特幣（他常省略），只擋語言和廣告；其他帳號照舊
             if must: pass
             elif not BTC.search(text + ' ' + q): why.append('沒講比特幣')
-            elif not tps: why.append('沒有對得上的主題')
+            elif not tps and not acc.get('buddy'): why.append('沒有對得上的主題')   # 搭子只要在講 BTC 就列，回法照接話（12/16）
             if not must and (a.get('followers') or 0) > 500_000 and hrs > 1: why.append('大帳號超過 1 小時')
             sc, parts = score(acc, s, hrs, tps)
             rows.append({'must': bool(acc.get('must')) and not why, 'score': sc, 'parts': parts, 'why': why, 'acc': acc, 's': s,
                          'hrs': hrs, 'lang': lang, 'tps': tps,
                          'chart': next((c for _, c in tps if c), None)})
-    ok = [r for r in rows if not r['why'] and (r['must'] or r['score'] >= 7 or o.all)]
-    ok.sort(key=lambda r: (not r['must'], -r['score'], r['hrs']))
+    ok = [r for r in rows if not r['why'] and (r['must'] or r['acc'].get('buddy') or r['score'] >= 7 or o.all)]
+    ok.sort(key=lambda r: (not r['must'], not r['acc'].get('buddy'), -r['score'], r['hrs']))
     per, kept = {}, []                                           # 同一個帳號最多列 2 則（必看不限）
     for r in ok:
         h = r['acc']['handle']
         if r['must'] or per.get(h, 0) < 2:
             kept.append(r); per[h] = per.get(h, 0) + 1
     ok = kept[:o.top] if o.top else kept
-    if o.second: print('第二、第三次候選（最近 4 天回過、至少一則看得到）：' + '、'.join(f"{a['handle']}（{'/'.join(a['seen'])}）" for a in W))
+    if o.second:
+        print('搭子（最近 10 天至少 3 天在我們原創底下留言；粉絲數不限，note 開頭寫「搭子」）：' + ('、'.join(f"{a['handle']}（{a['buddy']} 天）" for a in W if a.get('buddy')) or '無'))
+        print('第二、第三次候選（最近 4 天回過、至少一則看得到）：' + '、'.join(f"{a['handle']}（{'/'.join(a['seen'])}）" for a in W if a['seen']))
     print(f'掃描 {len(W)} 個帳號、最近 {o.hours:g} 小時：{len(rows)} 則原創，列出 {len(ok)} 則' + ('' if o.all else '（7 分以上＋必看，每個帳號最多 2 則）'))
     if miss: print('讀不到：' + '、'.join(miss))
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 語言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')
@@ -154,7 +187,7 @@ def main():
     for n, r in enumerate(ok, 1):
         s, a = r['s'], r['s'].get('author') or {}
         tp = '、'.join(k for k, _ in r['tps']) or '-'
-        print(f'| {"★" if r["must"] else ""}{n} | @{a.get("screen_name")}（{a.get("followers"):,}） | {"是" if (a.get("verification") or {}).get("verified") else "否"} '
+        print(f'| {"★" if r["must"] else "搭" if r["acc"].get("buddy") else ""}{n} | @{a.get("screen_name")}（{a.get("followers"):,}） | {"是" if (a.get("verification") or {}).get("verified") else "否"} '
               f'| {r["hrs"]:.1f} | {r["lang"]} | {tp} → {r["chart"] or "-"} | {s.get("likes")}／{s.get("replies")}／{s.get("views")} '
               f'| {r["score"]} | {(s.get("text") or "")[:50].replace(chr(10), " ").replace("|", "／")} | {s.get("url")} |')
     reasons = {}
