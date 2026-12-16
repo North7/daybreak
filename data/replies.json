@@ -10,6 +10,486 @@
    "tone": null,
    "name": "",
    "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "airbtcbtc",
+   "followers": 3179,
+   "id": "2133040681782493199",
+   "posted": "Wed Dec 16 03:25:03 +0000 2026",
+   "summary": "分析數據：週一合約砸、週二現貨賣，性質變了，賣的是上週追進的人，成本區一破容易連環踩",
+   "angle": "接他的連環踩，補現價附近籌碼變薄",
+   "take": "中間這段變薄，價格走得快",
+   "sources": "notes.json modules market（收盤 ±5% 內籌碼佔供給 6.22%，前一天 9.33%；43,000 上下疊著前低和最近一堆成本）",
+   "reply": "連環踩這點看得到，現價上下這段的籌碼一天少了三分之一，中間一變薄，要到 43,000 一帶才又疊厚",
+   "note": "接話；原創底下（12/16 10:32 長文〈週二換現貨在賣〉）；通知頁補到（mentions.py 原創清單讀取 500）",
+   "n": 73,
+   "url": "https://x.com/airbtcbtc/status/2133040681782493199",
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "LDXS2022",
+   "followers": 7592,
+   "id": "2133030062970867802",
+   "posted": "Wed Dec 16 02:42:51 +0000 2026",
+   "summary": "問：合約先歇了？現貨接棒砸是真狠",
+   "angle": "正面答他：主動砸的歇了，倉位沒走",
+   "take": "合約手停了，籌碼還在桌上",
+   "sources": "notes.json findings 12/15-1、12/15-2（永續吃單淨賣 14,780→2,121 顆；未平倉一天 +2.1%，Coinalyze）",
+   "reply": "主動砸的是歇了，永續的淨賣一天從快 1.5 萬顆掉到 2 千出頭\n倉位倒是沒走，未平倉還在往上加，子彈都還留在桌上",
+   "note": "接話；原創底下（12/16 10:32 長文）；通知頁補到",
+   "n": 74,
+   "url": "https://x.com/LDXS2022/status/2133030062970867802",
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "0xGummyBear",
+   "followers": 4517,
+   "id": "2133029145219420520",
+   "posted": "Wed Dec 16 02:39:12 +0000 2026",
+   "summary": "感慨：感受到買盤支撐，不知道穩不穩",
+   "angle": "分清楚接的是掛單、缺的是主動買",
+   "take": "被動有人接，主動的還沒回來",
+   "sources": "notes.json modules flows（Coinbase 溢價 7 日平均近四年第 68 百分位；現貨吃單 7 天淨賣）",
+   "reply": "市價砸這麼重，Coinbase 也沒被砸到比海外便宜，下面掛的單還接得住\n缺的是主動買的人，這邊目前還是空的",
+   "note": "接話；原創底下（12/16 10:32 長文）；通知頁補到",
+   "n": 75,
+   "url": "https://x.com/0xGummyBear/status/2133029145219420520",
+   "order": 3
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "shiyi2025",
+   "followers": 1585,
+   "id": "2133044388658028663",
+   "posted": "Wed Dec 16 03:39:46 +0000 2026",
+   "summary": "觀點：整理長文重點，後面看認賠能不能自己退下去",
+   "angle": "不重講結論，補今晚同時要看的另一面",
+   "take": "退不退和有沒有人接是同一件事",
+   "sources": "notes.json events 12/16（週二 ETF 流量、零售銷售今晚公布）",
+   "reply": "昨天的 ETF 流量今晚也會出來，認賠退不退跟有沒有人接，是同一件事的兩面",
+   "note": "接話；原創底下（12/16 10:32 長文）；通知頁補到",
+   "n": 76,
+   "url": "https://x.com/shiyi2025/status/2133044388658028663",
+   "order": 4
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "serlo123",
+   "followers": 10325,
+   "id": "2133024948923113749",
+   "posted": "Wed Dec 16 02:22:32 +0000 2026",
+   "summary": "擔心：美國好像又開始賣了",
+   "angle": "順著講美國這頭真的在賣，指到今晚那筆",
+   "take": "美國現貨這週賣得最重",
+   "sources": "notes.json modules flows（Coinbase 7 天淨賣 7,899 顆；ETF 12/14 連三個交易日流出，週二數字未出）",
+   "reply": "Coinbase 一週淨賣快 8 千顆，美國這頭這週賣得最重\n昨天的 ETF 流量今晚才出來，前面已經連流出三天，第四天就看這一筆",
+   "note": "接話；原創底下（12/16 08:35 日報）",
+   "n": 77,
+   "url": "https://x.com/serlo123/status/2133024948923113749",
+   "order": 5
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "ours",
+   "status": "send",
+   "kind": "followup",
+   "author": "serlo123",
+   "followers": 10325,
+   "id": "2133033195201565035",
+   "posted": "Wed Dec 16 02:55:18 +0000 2026",
+   "summary": "感慨：行情夠難的",
+   "angle": "接情緒，不放數據",
+   "take": "兩天換兩批人來砸",
+   "sources": "無（感慨，不放數據）",
+   "reply": "兩天換兩批人輪流砸，連喘氣的空檔都沒留",
+   "note": "接話；原創底下（12/16 10:32 長文）；同一人在日報底下另一則已回，說法錯開",
+   "n": 78,
+   "url": "https://x.com/serlo123/status/2133033195201565035",
+   "order": 6
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": "https://x.com/aronlabX/status/2133027531704164843",
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "Murphychen888",
+   "followers": 81893,
+   "id": "2133034018182685051",
+   "posted": "Wed Dec 16 02:58:34 +0000 2026",
+   "summary": "分析數據：11/30–12/14 長期持有者日均減少 3.8 萬顆，按成本分 10 組，高成本組貢獻近三分之二＝恐慌出逃，2.5 萬以下兩組約 25% 偏抗量子遷移",
+   "angle": "不唱反調；往後接一天，補 12/15 長期持有者沒有再加速",
+   "take": "高成本那批的出逃到週二沒有再加速，多出來的是短期持有者",
+   "sources": "notes.json findings 2026-12-15-1／modules onchain（長期持有者單日已實現虧損 8.8 億美元，前一天 8.5 億，Bitview）",
+   "reply": "再往後接一天，長期持有者 12/15 賠著賣了 8.8 億美元，前一天 8.5 億，高成本那批沒有再加速\n多出來的認賠，幾乎都是上週剛追進的人在賠",
+   "note": "★ 必看帳號（Murphy）；★ 2 小時內，截止 12:58；scan.py；81,893 粉；發文 0.7 小時；quote_own 用今天 10:32 長文〈週二換現貨在賣〉（同一件事往後一天）",
+   "n": 79,
+   "url": "https://x.com/Murphychen888/status/2133034018182685051",
+   "order": 7
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "terryharmonic",
+   "followers": 32668,
+   "id": "2133042473203310800",
+   "posted": "Wed Dec 16 03:32:10 +0000 2026",
+   "summary": "觀點：歐洲、日本央行本週可能升息，日圓升才會逼套利平倉，2024 年 8 月 BTC 一天砸到 4.9 萬；美元不軟風險資產難反彈",
+   "angle": "補日圓這週實際動了多少，和急升之後的歷史最差",
+   "take": "日圓這週還沒急起來",
+   "sources": "latest.json flows.jpy（美元兌日圓 162.04、5 天 −0.9%；日圓 5 天急升 3% 以上 2014 年起 18 次，之後 7 天最差 −18.1%，歐洲央行參考匯率）",
+   "reply": "日圓這週還沒急起來，五天動不到 1%\n會拖到 BTC 的是 2024 年 8 月那種幾天內猛升，之後一週最差跌了 18%\n你看植田這次會在記者會上鬆口嗎？",
+   "note": "★ 2 小時內，截止 13:32；scan.py；32,668 粉；發文 0.1 小時；以前回過、visible.jsonl 看得到",
+   "n": 80,
+   "url": "https://x.com/terryharmonic/status/2133042473203310800",
+   "order": 8
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "Rocky_Bitcoin",
+   "followers": 143648,
+   "id": "2133034380012802491",
+   "posted": "Wed Dec 16 03:00:00 +0000 2026",
+   "summary": "觀點：100 顆以上大戶地址結束一個半月拋售開始大買、USDC 轉為淨流入交易所，可能大反彈",
+   "angle": "不唱反調；把地址數要打折的原因和穩定幣這頭的另一邊帳擺出來",
+   "take": "地址數被搬家灌水，穩定幣才剛回溫",
+   "sources": "latest.json onchain.qexp（交易所和託管換地址，一週少 55 萬顆）、notes.json events 2027-01-19（Coinbase 託管地址遷移）；notes.json modules flows（穩定幣 30 天少 56 億美元，最近 7 天回升 0.46%，DefiLlama）",
+   "reply": "100 顆以上的地址這陣子要打個折看，交易所和託管都在換新格式的地址，一搬家就像有人在買\n穩定幣倒是有點回溫，最近一週總量回升了一點，只是一個月算下來還少 56 億美元",
+   "note": "★ 2 小時內，截止 13:00；xsearch.py 搜尋找到；143,648 粉；發文 0.7 小時；沒回過的大帳號試一次",
+   "n": 81,
+   "url": "https://x.com/Rocky_Bitcoin/status/2133034380012802491",
+   "order": 9
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "rngzhwn199456",
+   "followers": 43224,
+   "id": "2133031313699643761",
+   "posted": "Wed Dec 16 02:47:49 +0000 2026",
+   "summary": "分析數據：日本央行 12/18 若意外升 50 個基點，日圓急升、套利平倉，對美股和 BTC 是血洗，推演 2024 年 8 月劇本",
+   "angle": "補日圓急升之後 BTC 一個月的歷史，重點放在最差那次",
+   "take": "風險在最差那次，不在平均",
+   "sources": "latest.json flows.jpy（日圓 5 天急升 3% 以上，2014 年起 18 次，30 天後 67% 上漲、中位數 +6.9%、最差 −44.3%，歐洲央行參考匯率）",
+   "reply": "以前日圓一週急升 3% 以上\nBTC 一個月後一半以上是漲的\n只是最差那次跌掉 44%，要防的是那一次",
+   "note": "★ 2 小時內，截止 12:47；xsearch.py 搜尋找到；43,224 粉；發文 0.9 小時；沒回過的大帳號試一次；日圓讀數今天第 2 則（terryharmonic 用 7 天、這則用 30 天）",
+   "n": 82,
+   "url": "https://x.com/rngzhwn199456/status/2133031313699643761",
+   "order": 10
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "sol_jingou",
+   "followers": 52422,
+   "id": "2133036272537219259",
+   "posted": "Wed Dec 16 03:07:31 +0000 2026",
+   "summary": "觀點：三個月來 BTC、黃金、日經、標普同步下跌，是流動性危機前兆",
+   "angle": "回應觀點，補一起跌的時候唯一往上的是美元",
+   "take": "錢沒消失，是擠回美元",
+   "sources": "notes.json news／changes（美元指數升破 106，2025 年 3 月以來第一次）",
+   "reply": "全部一起跌的時候，只有美元在往上走\n美元指數這週升破 106，2025 年 3 月以來第一次\n錢沒有消失，是全擠回美元裡去了",
+   "note": "★ 2 小時內，截止 13:07；xsearch.py 搜尋找到；52,422 粉；發文 0.6 小時；沒回過的大帳號試一次；美元指數讀數今天第 2 則",
+   "n": 83,
+   "url": "https://x.com/sol_jingou/status/2133036272537219259",
+   "order": 11
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "0xVeryBigOrange",
+   "followers": 95701,
+   "id": "2133027053779779601",
+   "posted": "Wed Dec 16 02:30:54 +0000 2026",
+   "summary": "觀點：2011 年老錢包挪了一千顆，前幾週醒的九成沒進交易所，多半是怕量子換地址，對 BTC 有信心",
+   "angle": "補這波換地址的規模，接他的判斷",
+   "take": "老錢包撞上搬家週",
+   "sources": "latest.json onchain.qexp（公鑰已公開的供給一週 −551,787 顆，2012 年以來最大一週，Bitview）",
+   "reply": "這週搬家的量大到誇張，露出公鑰的那類地址少掉 55 萬顆、十幾年來沒見過這麼多，老錢包剛好挑這週醒來，跟著換地址的可能性很高",
+   "note": "★ 2 小時內，截止 12:30；xsearch.py 搜尋找到；95,701 粉；發文 1.2 小時；沒回過的大帳號試一次；量子曝險讀數今天第 3 則",
+   "n": 84,
+   "url": "https://x.com/0xVeryBigOrange/status/2133027053779779601",
+   "order": 12
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "flyiiawei",
+   "followers": 37924,
+   "id": "2133029586070045028",
+   "posted": "Wed Dec 16 02:40:57 +0000 2026",
+   "summary": "擔心（新聞整理）：Trump Media、巨鯨、Metaplanet 都往交易所存幣，「不會是要砸盤吧」",
+   "angle": "接他第 3 條的擔心，拿成交那頭對照",
+   "take": "轉進去的量遠大於真的賣出來的",
+   "sources": "notes.json findings 12/15-1（交易所現貨吃單週二淨賣 3,747 顆，Coinalyze）；原文三筆轉帳 750＋6,245＋8,410 顆",
+   "reply": "三筆加起來快 1.5 萬顆，昨天整個市場用市價淨賣的現貨才 3,747 顆\n要等這些幣在成交裡冒出來，才算砸盤",
+   "note": "★ 2 小時內，截止 12:40；xsearch.py 搜尋找到；37,924 粉；發文 1.2 小時；沒回過的大帳號試一次；同主題的 HashNewsHK（新聞號）沒寫",
+   "n": 85,
+   "url": "https://x.com/flyiiawei/status/2133029586070045028",
+   "order": 13
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "web3xiaobai_0x",
+   "followers": 1485,
+   "id": "2133023143044497697",
+   "posted": "Wed Dec 16 02:15:21 +0000 2026",
+   "summary": "分析數據：ETF 上週流入 5.71 億、週一又流出 2.9 億，機構的錢是快進快出的交易倉",
+   "angle": "補 ETF 買家整體套多深，解釋為什麼一彈就走",
+   "take": "套這麼深，彈一下就有人想先下車",
+   "sources": "latest.json flows.etfcost（ETF 持有成本 78,374，現價 45,700，−41.7%，12/14）",
+   "reply": "ETF 買家整體的平均成本在 78,000 左右\n現價還低了 42%，套這麼深，彈一下就有人想先下車\n快進快出不全是交易倉，也有人是被套怕了",
+   "note": "xsearch.py 搜尋找到；1,485 粉；發文 1.5 小時",
+   "n": 86,
+   "url": "https://x.com/web3xiaobai_0x/status/2133023143044497697",
+   "order": 14
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "btc139",
+   "followers": 1272,
+   "id": "2133036202047762771",
+   "posted": "Wed Dec 16 03:07:15 +0000 2026",
+   "summary": "自嘲：MSTR 兩週跌 33%，塞勒牛市叫金融天才、熊市叫龐氏，幣圈評價智商看持倉盈虧",
+   "angle": "順著他的梗再推半格，不放數據",
+   "take": "招沒換，換的是 K 線顏色",
+   "sources": "無（玩笑，不放數據）",
+   "reply": "同一招從頭用到尾，牛市叫印鈔機，熊市叫抽水機，換的只有 K 線的顏色",
+   "note": "discover.py 自己找；在 @yff5188 留言區；1,272 粉；發文 0.4 小時（xsearch 也列到）",
+   "n": 87,
+   "url": "https://x.com/btc139/status/2133036202047762771",
+   "order": 15
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "kind": "new",
+   "author": "boxygogo",
+   "followers": 1172,
+   "id": "2133026643593527368",
+   "posted": "Wed Dec 16 02:29:16 +0000 2026",
+   "summary": "觀點：Nasdaq 一天暴跌 5.28%、全年漲幅清零，避險和風險資產一起跌，流動性緊縮",
+   "angle": "把跌幅數字補正，接他的流動性觀點",
+   "take": "慢慢磨掉的比一天崩更像錢在退",
+   "sources": "notes.json news 2026-12-15（Nasdaq 週二跌 0.87%，道瓊和 Nasdaq 今年以來轉為下跌，investingLive）",
+   "reply": "Nasdaq 昨天只跌了不到 1%，今年的漲幅是一點一點磨掉的，這種慢慢放血，比一天崩 5% 更像錢在退",
+   "note": "xsearch.py 搜尋找到；1,172 粉；發文 1.3 小時；原文 5.28% 對不上，語氣當補充",
+   "n": 88,
+   "url": "https://x.com/boxygogo/status/2133026643593527368",
+   "order": 16
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "send",
+   "kind": "followup",
+   "author": "Yxnh8023",
+   "followers": 6803,
+   "id": "2133042076271181923",
+   "posted": "Wed Dec 16 03:30:35 +0000 2026",
+   "summary": "自嘲：公司講降本增效，市場直接把本金降沒了",
+   "angle": "順著梗再推半格",
+   "take": "本金降了、成本價不降",
+   "sources": "無（玩笑，不放數據）",
+   "reply": "最不講理的是本金降了，成本價一動也不動，這種降本增效只降一半",
+   "note": "接話；我們已回 2 輪",
+   "n": 89,
+   "url": "https://x.com/Yxnh8023/status/2133042076271181923",
+   "order": 17
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "send",
+   "kind": "followup",
+   "author": "fanxinhyje",
+   "followers": 2628,
+   "id": "2133042254252253234",
+   "posted": "Wed Dec 16 03:31:18 +0000 2026",
+   "summary": "自嘲：盯著它好像就能幫它撐住，其實它不知道我在看",
+   "angle": "拿自己開涮，接他的梗",
+   "take": "它偏偏挑你離開那幾分鐘跌",
+   "sources": "無（玩笑，不放數據）",
+   "reply": "它不知道，但它很會挑時間，偏偏在我去倒杯水那幾分鐘跌下去，害我更相信自己盯著有用",
+   "note": "接話；我們已回 4 輪",
+   "n": 90,
+   "url": "https://x.com/fanxinhyje/status/2133042254252253234",
+   "order": 18
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "skip",
+   "kind": "followup",
+   "author": "thankUX0001",
+   "followers": 1690,
+   "id": "2133031817741730272",
+   "posted": "Wed Dec 16 02:49:49 +0000 2026",
+   "summary": "附和：繼續等，目前還沒轉",
+   "angle": "按讚就好",
+   "take": "",
+   "sources": "",
+   "reply": "",
+   "note": "接話；我們已回 2 輪；只是附和、沒新內容，按讚",
+   "n": 91,
+   "url": "https://x.com/thankUX0001/status/2133031817741730272",
+   "order": 19
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "skip",
+   "kind": "followup",
+   "author": "JBCCKDE",
+   "followers": 5651,
+   "id": "2133040229804290168",
+   "posted": "Wed Dec 16 03:23:15 +0000 2026",
+   "summary": "感嘆：太可怕了",
+   "angle": "按讚就好",
+   "take": "",
+   "sources": "",
+   "reply": "",
+   "note": "接話；我們已回 1 輪；純感嘆，按讚",
+   "n": 92,
+   "url": "https://x.com/JBCCKDE/status/2133040229804290168",
+   "order": 20
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
    "thread": null,
    "status": "send",
    "kind": "new",
@@ -25,7 +505,7 @@
    "note": "★ 2 小時內，截止 11:17；Grok inbox 1005 表一 #1；56,898 粉；發文 1.6 小時；沒回過的大帳號試一次",
    "n": 41,
    "url": "https://x.com/aa_AFeng/status/2133008610997522784",
-   "order": 1
+   "order": 21
   },
   {
    "lang": "zh",
@@ -49,7 +529,7 @@
    "note": "★ 2 小時內，截止 11:22；Grok inbox 1005 表一 #2；36,645 粉；發文 1.5 小時；沒回過的大帳號試一次",
    "n": 42,
    "url": "https://x.com/R5Z5G/status/2133009919456809165",
-   "order": 2
+   "order": 22
   },
   {
    "lang": "zh",
@@ -73,7 +553,7 @@
    "note": "★ 2 小時內，截止 11:23；Grok inbox 1005 表一 #3；152,199 粉；發文 1.5 小時；沒回過的大帳號試一次；帖尾有 Bitget 業配，帖子本身是鏈上數據",
    "n": 43,
    "url": "https://x.com/EmberCN/status/2133010080606101796",
-   "order": 3
+   "order": 23
   },
   {
    "lang": "zh",
@@ -97,7 +577,7 @@
    "note": "★ 2 小時內，截止 11:44；xsearch.py 搜尋找到；63,605 粉；發文 1.2 小時；沒回過的大帳號試一次；原文的倉位建議不接",
    "n": 44,
    "url": "https://x.com/Krystal_Eth/status/2133015461289718040",
-   "order": 4
+   "order": 24
   },
   {
    "lang": "zh",
@@ -121,7 +601,7 @@
    "note": "固定名單 scan.py --hours 3；26,646 粉；發文 2 小時，截止 10:58，過了就跳過；visible.jsonl 前兩次都看得到",
    "n": 45,
    "url": "https://x.com/yff5188/status/2133003884553761168",
-   "order": 5
+   "order": 25
   },
   {
    "lang": "zh",
@@ -145,7 +625,7 @@
    "note": "固定名單 scan.py --hours 3；6,803 粉；發文 0.6 小時；今天回過他另一則",
    "n": 46,
    "url": "https://x.com/Yxnh8023/status/2133019856010441130",
-   "order": 6
+   "order": 26
   },
   {
    "lang": "zh",
@@ -169,7 +649,7 @@
    "note": "固定名單 scan.py --hours 3；7,846 粉；發文 1 小時；今天回過他另一則",
    "n": 47,
    "url": "https://x.com/HHY0310/status/2133014246476984761",
-   "order": 7
+   "order": 27
   },
   {
    "lang": "zh",
@@ -193,7 +673,7 @@
    "note": "Grok inbox 1005 表一 #5；15,531 粉；發文 0.7 小時",
    "n": 48,
    "url": "https://x.com/sss_crypto/status/2133020233086767541",
-   "order": 8
+   "order": 28
   },
   {
    "lang": "zh",
@@ -217,7 +697,7 @@
    "note": "固定名單 scan.py --hours 3；7,440 粉；發文 1.6 小時；今天回過他另一則",
    "n": 49,
    "url": "https://x.com/btc_vee/status/2133005621230514298",
-   "order": 9
+   "order": 29
   },
   {
    "lang": "zh",
@@ -241,7 +721,7 @@
    "note": "固定名單 scan.py --hours 3；9,603 粉；發文 1 小時",
    "n": 50,
    "url": "https://x.com/present5599/status/2133014245621030944",
-   "order": 10
+   "order": 30
   },
   {
    "lang": "zh",
@@ -265,7 +745,7 @@
    "note": "Grok inbox 1005 表一 #4；2,975 粉；發文 0.9 小時；Grok 串（發文 @grok）",
    "n": 51,
    "url": "https://x.com/Cakebababtc/status/2133018945393463539",
-   "order": 11
+   "order": 31
   },
   {
    "lang": "zh",
@@ -289,7 +769,7 @@
    "note": "Grok inbox 1005 表一 #6；14,081 粉；發文 1.7 小時",
    "n": 52,
    "url": "https://x.com/solsniper330/status/2133007341687881879",
-   "order": 12
+   "order": 32
   },
   {
    "lang": "zh",
@@ -313,7 +793,7 @@
    "note": "Grok inbox 1005 表一 #7；839 粉；發文 4 小時",
    "n": 53,
    "url": "https://x.com/lilaobancrypto/status/2132971839261671483",
-   "order": 13
+   "order": 33
   },
   {
    "lang": "zh",
@@ -337,7 +817,7 @@
    "note": "Grok inbox 1005 表一 #8；3,341 粉；發文 1.5 小時；舊帳號（列過沒回過）",
    "n": 54,
    "url": "https://x.com/ChuanBit/status/2133011402784973047",
-   "order": 14
+   "order": 34
   },
   {
    "lang": "zh",
@@ -361,7 +841,7 @@
    "note": "Grok inbox 1005 表一 #9；6,663 粉；發文 1.6 小時；舊帳號（列過沒回過）",
    "n": 55,
    "url": "https://x.com/SUITapeLOOK/status/2133007561200689608",
-   "order": 15
+   "order": 35
   },
   {
    "lang": "zh",
@@ -385,7 +865,7 @@
    "note": "Grok inbox 1005 表一 #10；3,385 粉；發文 1.7 小時；中文媒體日報",
    "n": 56,
    "url": "https://x.com/KaMiaoRich/status/2133006872995057727",
-   "order": 16
+   "order": 36
   },
   {
    "lang": "zh",
@@ -409,7 +889,7 @@
    "note": "Grok inbox 1005 表一 #11；9,937 粉；發文 0.8 小時；舊帳號（列過沒回過）",
    "n": 57,
    "url": "https://x.com/lingchen2025/status/2133019534374342798",
-   "order": 17
+   "order": 37
   },
   {
    "lang": "zh",
@@ -433,7 +913,7 @@
    "note": "Grok inbox 1005 表一 #13；1,675 粉；發文 0.9 小時；Grok 串（發文 @grok）",
    "n": 58,
    "url": "https://x.com/xiao_liu7023/status/2133017604344176715",
-   "order": 18
+   "order": 38
   },
   {
    "lang": "zh",
@@ -457,7 +937,7 @@
    "note": "Grok inbox 1005 表一 #14；3,609 粉；發文 1.5 小時",
    "n": 59,
    "url": "https://x.com/kimfree838/status/2133011225416274293",
-   "order": 19
+   "order": 39
   },
   {
    "lang": "zh",
@@ -481,7 +961,7 @@
    "note": "Grok inbox 1005 表一 #15；636 粉；發文 1.5 小時",
    "n": 60,
    "url": "https://x.com/HiRayThinks/status/2133012178320130263",
-   "order": 20
+   "order": 40
   },
   {
    "lang": "zh",
@@ -505,7 +985,7 @@
    "note": "Grok inbox 1005 表一 #16；1,109 粉；發文 0.9 小時；他文中講自己的多單，不接部位",
    "n": 61,
    "url": "https://x.com/Trader_Duoyu/status/2133019004579311768",
-   "order": 21
+   "order": 41
   },
   {
    "lang": "zh",
@@ -529,7 +1009,7 @@
    "note": "Grok inbox 1005 表一 #17；3,481 粉；發文 1.5 小時",
    "n": 62,
    "url": "https://x.com/MrJett77/status/2133010582513328565",
-   "order": 22
+   "order": 42
   },
   {
    "lang": "zh",
@@ -553,7 +1033,7 @@
    "note": "Grok inbox 1005 表一 #19；2,718 粉；發文 1.2 小時",
    "n": 63,
    "url": "https://x.com/Tim845057843370/status/2133015249024618996",
-   "order": 23
+   "order": 43
   },
   {
    "lang": "zh",
@@ -577,7 +1057,7 @@
    "note": "xsearch.py 搜尋找到；12,340 粉；發文 0.6 小時",
    "n": 64,
    "url": "https://x.com/MrPingChecks/status/2133022757252407392",
-   "order": 24
+   "order": 44
   },
   {
    "lang": "zh",
@@ -601,7 +1081,7 @@
    "note": "xsearch.py 搜尋找到；9,281 粉；發文 1 小時；discover 也列到（在 big_hunter11、yff5188 留言區）",
    "n": 65,
    "url": "https://x.com/LaoliuNotBull/status/2133017631880073412",
-   "order": 25
+   "order": 45
   },
   {
    "lang": "zh",
@@ -625,7 +1105,7 @@
    "note": "xsearch.py 搜尋找到；10,140 粉；發文 0.5 小時",
    "n": 66,
    "url": "https://x.com/Beyond_Cycles/status/2133025191643259385",
-   "order": 26
+   "order": 46
   },
   {
    "lang": "zh",
@@ -649,7 +1129,7 @@
    "note": "接話；我們已回 1 輪",
    "n": 67,
    "url": "https://x.com/yonghao131419/status/2133013240896778684",
-   "order": 27
+   "order": 47
   },
   {
    "lang": "zh",
@@ -673,7 +1153,7 @@
    "note": "接話；我們已回 1 輪",
    "n": 68,
    "url": "https://x.com/0xManner/status/2133022524669886497",
-   "order": 28
+   "order": 48
   },
   {
    "lang": "zh",
@@ -697,7 +1177,7 @@
    "note": "接話；我們已回 1 輪",
    "n": 69,
    "url": "https://x.com/Yxnh8023/status/2133023414239875321",
-   "order": 29
+   "order": 49
   },
   {
    "lang": "zh",
@@ -721,7 +1201,7 @@
    "note": "接話；我們已回 4 輪",
    "n": 70,
    "url": "https://x.com/fanxinhyje/status/2133026715173876072",
-   "order": 30
+   "order": 50
   },
   {
    "lang": "zh",
@@ -745,7 +1225,7 @@
    "note": "接話；我們已回 2 輪；他是在附和我們上一則，寫不出新東西，按讚",
    "n": 71,
    "url": "https://x.com/u3mz0/status/2133014964696916023",
-   "order": 31
+   "order": 51
   },
   {
    "lang": "zh",
@@ -769,7 +1249,7 @@
    "note": "接話；純表情，按讚",
    "n": 72,
    "url": "https://x.com/haora43401/status/2133020633823121685",
-   "order": 32
+   "order": 52
   },
   {
    "lang": "zh",
@@ -793,7 +1273,7 @@
    "note": "★ 2 小時內，截止 11:09；Grok inbox 0905 表一 #2；37,650 粉；發文 0.8 小時；沒回過的大帳號試一次；他的數字是全幣種 24 小時，我們是 BTC 的 UTC 一天，口徑寫進回覆",
    "url": "https://x.com/hisevenih/status/2133006601254785451",
    "n": 18,
-   "order": 33
+   "order": 53
   },
   {
    "lang": "zh",
@@ -817,7 +1297,7 @@
    "note": "★ 2 小時內，截止 11:07；Grok inbox 0905 表一 #19；50,338 粉；發文 0.8 小時；熟帳號（今日熟 1/5），visible.jsonl 沒紀錄，試一次；不評誰對",
    "url": "https://x.com/ChainCatcher_/status/2133006077310726506",
    "n": 19,
-   "order": 34,
+   "order": 54,
    "known": true
   },
   {
@@ -842,7 +1322,7 @@
    "note": "scan.py 固定名單；4,927 粉；發文 1.2 小時；visible.jsonl 40 次都看得到；他寫的 4 萬 7、5 萬 1 跟 Daybreak 的長期持有者成本、已實現價格一致，不重講",
    "url": "https://x.com/huangmi12916508/status/2133000237094682766",
    "n": 20,
-   "order": 35
+   "order": 55
   },
   {
    "lang": "zh",
@@ -866,7 +1346,7 @@
    "note": "Grok inbox 0905 表一 #3；14,292 粉；發文 1.1 小時；不評 2 萬、不給方向",
    "url": "https://x.com/Nakambt/status/2133002102876332480",
    "n": 21,
-   "order": 36
+   "order": 56
   },
   {
    "lang": "zh",
@@ -890,7 +1370,7 @@
    "note": "Grok inbox 0905 表一 #4；9,637 粉；發文 1.7 小時；回測兩次都講、帶最差",
    "url": "https://x.com/Jesse_meta/status/2132992408686350473",
    "n": 22,
-   "order": 37
+   "order": 57
   },
   {
    "lang": "zh",
@@ -914,7 +1394,7 @@
    "note": "Grok inbox 0905 表一 #5；765 粉；發文 1.1 小時；可以不放數字",
    "url": "https://x.com/leecroise/status/2133002290974040494",
    "n": 23,
-   "order": 38
+   "order": 58
   },
   {
    "lang": "zh",
@@ -938,7 +1418,7 @@
    "note": "Grok inbox 0905 表一 #6；12,372 粉；發文 1.8 小時；不答該不該貪婪",
    "url": "https://x.com/zxy860215/status/2132990117749076253",
    "n": 24,
-   "order": 39
+   "order": 59
   },
   {
    "lang": "zh",
@@ -962,7 +1442,7 @@
    "note": "Grok inbox 0905 表一 #7；614 粉；發文 2.0 小時；吐槽不放數據",
    "url": "https://x.com/atykhos/status/2132987419272380847",
    "n": 25,
-   "order": 40
+   "order": 60
   },
   {
    "lang": "zh",
@@ -986,7 +1466,7 @@
    "note": "Grok inbox 0905 表一 #8；16,151 粉；發文 1.7 小時；簡介導流但帖子是一般 BTC 內容",
    "url": "https://x.com/RobinJa14978932/status/2132993002281074781",
    "n": 26,
-   "order": 41
+   "order": 61
   },
   {
    "lang": "zh",
@@ -1010,7 +1490,7 @@
    "note": "Grok inbox 0905 表一 #9；7,503 粉；發文 1.0 小時；簡介有返佣碼但帖子本身沒有；同讀數今天第 3 則",
    "url": "https://x.com/SYG102030/status/2133003982574633023",
    "n": 27,
-   "order": 42
+   "order": 62
   },
   {
    "lang": "zh",
@@ -1034,7 +1514,7 @@
    "note": "Grok inbox 0905 表一 #11；510 粉；發文 3.7 小時；同一個故事今天 #11 cryptoxxw 回過，這則換角度",
    "url": "https://x.com/jjywxb/status/2132962403776090346",
    "n": 28,
-   "order": 43
+   "order": 63
   },
   {
    "lang": "zh",
@@ -1058,7 +1538,7 @@
    "note": "Grok inbox 0905 表一 #12；3,957 粉；發文 5.5 小時",
    "url": "https://x.com/cndyhaha/status/2132935042292961618",
    "n": 29,
-   "order": 44
+   "order": 64
   },
   {
    "lang": "zh",
@@ -1082,7 +1562,7 @@
    "note": "Grok inbox 0905 表一 #13；5,634 粉；發文 7.3 小時",
    "url": "https://x.com/JBCCKDE/status/2132907816537235575",
    "n": 30,
-   "order": 45
+   "order": 65
   },
   {
    "lang": "zh",
@@ -1106,7 +1586,7 @@
    "note": "Grok inbox 0905 表一 #14；1,703 粉；發文 7.1 小時",
    "url": "https://x.com/eatIng3zeros/status/2132911465770459388",
    "n": 31,
-   "order": 46
+   "order": 66
   },
   {
    "lang": "zh",
@@ -1130,7 +1610,7 @@
    "note": "Grok inbox 0905 表一 #15；11,406 粉；發文 9.9 小時；不評爆不爆；mNAV 今天第 2 則",
    "url": "https://x.com/CryptoUnaa/status/2132867765396775325",
    "n": 32,
-   "order": 47
+   "order": 67
   },
   {
    "lang": "zh",
@@ -1154,7 +1634,7 @@
    "note": "Grok inbox 0905 表一 #16；2,815 粉；發文 1.2 小時；不同機型成本差很多，寫成補充",
    "url": "https://x.com/1010tools/status/2132999758465949874",
    "n": 33,
-   "order": 48
+   "order": 68
   },
   {
    "lang": "zh",
@@ -1178,7 +1658,7 @@
    "note": "Grok inbox 0905 表一 #17；1,773 粉；發文 1.7 小時；舊帳號；數字錯了照講、語氣補充；不答等還是動手",
    "url": "https://x.com/Vincent0769DG/status/2132992051566530637",
    "n": 34,
-   "order": 49
+   "order": 69
   },
   {
    "lang": "zh",
@@ -1202,7 +1682,7 @@
    "note": "Grok inbox 0905 表一 #18；2,365 粉；發文 7.2 小時；簡介空投但帖子是一般 BTC 內容",
    "url": "https://x.com/Baofu37/status/2132909808214843576",
    "n": 35,
-   "order": 50
+   "order": 70
   },
   {
    "lang": "zh",
@@ -1226,7 +1706,7 @@
    "note": "xsearch.py 搜尋找到；22,048 粉；發文 2.0 小時；不丹持倉 Daybreak 沒有，不核他的數字",
    "url": "https://x.com/wangyunWY0203/status/2132988913677685051",
    "n": 36,
-   "order": 51
+   "order": 71
   },
   {
    "lang": "zh",
@@ -1250,7 +1730,7 @@
    "note": "xsearch.py 搜尋找到；1,566 粉；發文 0.5 小時",
    "url": "https://x.com/0xManner/status/2133009808160940099",
    "n": 37,
-   "order": 52
+   "order": 72
   },
   {
    "lang": "zh",
@@ -1274,7 +1754,7 @@
    "note": "xsearch.py 搜尋找到；1,038 粉；發文 1.4 小時",
    "url": "https://x.com/onthetrailInv/status/2132996801888505985",
    "n": 38,
-   "order": 53
+   "order": 73
   },
   {
    "lang": "zh",
@@ -1298,7 +1778,7 @@
    "note": "discover.py 自己找；在 @yff5188 留言區；4,442 粉；發文 1.0 小時；不評 1 萬會不會到；平均成本這個讀數今天第 4 則（上限）",
    "url": "https://x.com/haora43401/status/2133002464513458414",
    "n": 40,
-   "order": 54
+   "order": 74
   },
   {
    "lang": "zh",
@@ -1322,7 +1802,7 @@
    "note": "接話；我們已回 3 輪",
    "url": "https://x.com/fanxinhyje/status/2133011487400878370",
    "n": 39,
-   "order": 55
+   "order": 75
   },
   {
    "lang": "zh",
@@ -1346,7 +1826,7 @@
    "note": "★ 2 小時內，截止 09:46；scan.py 固定名單；187k 粉；發文 0.8 小時；visible.jsonl 以前 1 次看得到 1 次被收；不配圖",
    "url": "https://x.com/hellosuoha/status/2132985561170563548",
    "n": 1,
-   "order": 56
+   "order": 76
   },
   {
    "lang": "zh",
@@ -1370,7 +1850,7 @@
    "note": "xsearch.py 搜尋找到；68.6k 粉；發文 0.4 小時；★ 2 小時內，截止 10:13；沒回過的大帳號試一次；不配圖",
    "url": "https://x.com/roger73005305/status/2132992391351271440",
    "n": 2,
-   "order": 57
+   "order": 77
   },
   {
    "lang": "zh",
@@ -1394,7 +1874,7 @@
    "note": "xsearch.py 搜尋找到；78.6k 粉；發文 1.0 小時；★ 2 小時內，截止 09:37；沒回過的大帳號試一次；不配圖",
    "url": "https://x.com/hazenlee/status/2132983491918995938",
    "n": 3,
-   "order": 58
+   "order": 78
   },
   {
    "lang": "zh",
@@ -1418,7 +1898,7 @@
    "note": "scan.py 固定名單；10.6k 粉；發文 1.5 小時；不配圖",
    "url": "https://x.com/yonghao131419/status/2132974870787207193",
    "n": 4,
-   "order": 59
+   "order": 79
   },
   {
    "lang": "zh",
@@ -1442,7 +1922,7 @@
    "note": "scan.py 固定名單；7.8k 粉；發文 0.8 小時；他問底在哪，給位置和歷史範圍、不給價格；不配圖",
    "url": "https://x.com/HHY0310/status/2132985053085139379",
    "n": 5,
-   "order": 60
+   "order": 80
   },
   {
    "lang": "zh",
@@ -1466,7 +1946,7 @@
    "note": "scan.py 固定名單；7.4k 粉；發文 1.5 小時；不配圖",
    "url": "https://x.com/btc_vee/status/2132976101656088976",
    "n": 6,
-   "order": 61
+   "order": 81
   },
   {
    "lang": "zh",
@@ -1490,7 +1970,7 @@
    "note": "scan.py 固定名單；3.2k 粉；發文 0.1 小時；只回前半的黃金對 BTC，不碰理財分層；不配圖",
    "url": "https://x.com/Xingge888668/status/2132996631025078572",
    "n": 7,
-   "order": 62
+   "order": 82
   },
   {
    "lang": "zh",
@@ -1514,7 +1994,7 @@
    "note": "scan.py 固定名單；6.8k 粉；發文 1.0 小時；吐槽帖，接情緒不貼數據；不配圖",
    "url": "https://x.com/Yxnh8023/status/2132983478803452402",
    "n": 8,
-   "order": 63
+   "order": 83
   },
   {
    "lang": "zh",
@@ -1538,7 +2018,7 @@
    "note": "xsearch.py 搜尋找到；3.7k 粉；發文 2.2 小時；不配圖",
    "url": "https://x.com/devin_1025/status/2132964417079771550",
    "n": 9,
-   "order": 64
+   "order": 84
   },
   {
    "lang": "zh",
@@ -1562,7 +2042,7 @@
    "note": "xsearch.py 搜尋找到；8.1k 粉；發文 0.6 小時；不配圖",
    "url": "https://x.com/junzhangbtc/status/2132989146784550919",
    "n": 10,
-   "order": 65
+   "order": 85
   },
   {
    "lang": "zh",
@@ -1586,7 +2066,7 @@
    "note": "xsearch.py 搜尋找到；1.9k 粉；發文 5.0 小時；他用「枚」就跟著用；不配圖",
    "url": "https://x.com/cryptoxxw/status/2132922651882692766",
    "n": 11,
-   "order": 66
+   "order": 86
   },
   {
    "lang": "zh",
@@ -1610,7 +2090,7 @@
    "note": "接話；我們已回 1 輪",
    "url": "https://x.com/thankUX0001/status/2132918810671972568",
    "n": 12,
-   "order": 67
+   "order": 87
   },
   {
    "lang": "zh",
@@ -1634,7 +2114,7 @@
    "note": "接話；我們已回 1 輪",
    "url": "https://x.com/u3mz0/status/2132984403341266993",
    "n": 13,
-   "order": 68
+   "order": 88
   },
   {
    "lang": "zh",
@@ -1658,7 +2138,7 @@
    "note": "接話；我們已回 2 輪",
    "url": "https://x.com/fanxinhyje/status/2132905972360499394",
    "n": 14,
-   "order": 69
+   "order": 89
   },
   {
    "lang": "zh",
@@ -1682,7 +2162,7 @@
    "note": "接話；我們已回 4 輪",
    "url": "https://x.com/gcc_web3/status/2132876368677687743",
    "n": 15,
-   "order": 70
+   "order": 90
   },
   {
    "lang": "zh",
@@ -1706,7 +2186,7 @@
    "note": "接話；我們已回 1 輪；固定名單帳號",
    "url": "https://x.com/Jingfeng8888/status/2132877551945343214",
    "n": 16,
-   "order": 71
+   "order": 91
   },
   {
    "lang": "zh",
@@ -1730,7 +2210,7 @@
    "note": "接話；他重述我們上一則講過的（草案 1 月底、還在討論），寫不出新東西，按讚就好",
    "url": "https://x.com/AgentSonnyTMGM/status/2132984306566131902",
    "n": 17,
-   "order": 72
+   "order": 92
   }
  ]
 }
