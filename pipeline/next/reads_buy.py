@@ -240,10 +240,22 @@ def _coh(L): return {c['key']: c for c in L['onchain']['whales']['cohorts']}
 def whale(L):
     C = _coh(L); a, b, c = C['100_1k'], C['1k_10k'], C['ge10k']; d30 = a['chg30'] + b['chg30']; d7 = a['chg7'] + b['chg7']
     st = ('這個月在減持' if d30 < 0 else '這個月在加碼') + (('，最近一週仍在賣' if d30 < 0 else '，但最近一週在賣') if d7 < 0 else ('，但最近一週在買' if d30 < 0 else '')); ste = ('trimming this month' if d30 < 0 else 'adding this month') + (', still selling this week' if d7 < 0 else ', buying this week')
-    return '大戶 30 天 %s、7 天 %s：%s。' % (wan(d30), wan(d7), st), 'Large holders (100–10K BTC addresses): %s over 30 days and %s over 7: %s.' % (kb(d30), kb(d7), ste), [
+    return '大戶 30 天 %s、7 天 %s：%s。' % (wan(d30), wan(d7), st), 'Large holders (100–10K BTC addresses): %s over 30 days and %s over 7: %s.' % (kb(d30), kb(d7), ste), (lambda q: q[:1] + _whcyc_it(L) + q[1:])([
         it('100–1K 顆', '100–1K BTC', wan(a['chg30']), kb(a['chg30']), 'neu', '30 天；7 天 %s。' % wan(a['chg7']), '30 days; %s over 7.' % kb(a['chg7'])),
         it('1K–10K 顆', '1K–10K BTC', wan(b['chg30']), kb(b['chg30']), 'neu', '30 天；7 天 %s。' % wan(b['chg7']), '30 days; %s over 7.' % kb(b['chg7'])),
-        it('1 萬顆以上', 'Over 10K BTC', wan(c['chg30']), kb(c['chg30']), 'neu', '30 天；多半是交易所和託管，看方向就好。', '30 days; mostly exchanges and custodians, so read the direction only.')]
+        it('1 萬顆以上', 'Over 10K BTC', wan(c['chg30']), kb(c['chg30']), 'neu', '30 天；多半是交易所和託管，看方向就好。', '30 days; mostly exchanges and custodians, so read the direction only.')])   # 2026-12-16 證據只顯示前 3 條：頂前買的那批放第 2 條，1 萬顆以上擠掉
+
+def _whcyc_it(L):   # 2026-12-16 長文 session 轉使用者的問題「散戶買、大戶賣不是頂部才有嗎」：這一輪頂前買的那批吐回多少（whale_cyc.py）
+    x = (L['onchain']['whales'].get('cyc') or {}).get('cycles')
+    if not x: return []
+    cu = x[-1]; a = cu['t100']; pv = [c for c in x[:-1]]; ymz = lambda s_: s_[:7].replace('-', '/')
+    best = max(pv, key=lambda c: c['t100']['pre']) if pv else None
+    return [it('頂前買的那批', 'Bought before the top', wan(a['after']), kb(a['after']), 'neu',
+               '100–1K 顆在 %s 頂前 180 天增加 %s，%s，頂到今天合計 %s；熊市裡最差的 30 天 %s（%s）。%s' % (
+                   ymz(cu['top']), wan(a['pre']), '比前幾輪都多' if best and a['pre'] > best['t100']['pre'] else '前幾輪最多是 %s 頂的 %s' % (ymz(best['top']), wan(best['t100']['pre'])) if best else '',
+                   wan(a['after']), wan(a['w30']), md(a['w30d']), '歷次對照在「頂前後」「歷次對照」檢視。'),
+               'The 100–1K BTC tier added %s in the 180 days before the %s top%s; from the top to today the net is %s, with the worst 30 days of the bear at %s (%s). Past cycles are in the Around tops and Cycle by cycle views.' % (
+                   kb(a['pre']), cu['top'][:7], ', more than any past cycle' if best and a['pre'] > best['t100']['pre'] else '', kb(a['after']), kb(a['w30']), mde(a['w30d'])))]
 
 def whalet(L):
     C = list(_coh(L).values()); up = [c for c in C if c['chg30'] > 0]; lo = min(C, key=lambda c: c['chg30']); hi = max(C, key=lambda c: c['chg30'])
