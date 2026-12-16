@@ -226,8 +226,10 @@ def check():
         if it.get('status') not in ('send', 'optional', 'skip'): err.append(f'{tag} status 只能是 send／optional／skip')
         if str(it.get('id')) not in str(it.get('url')): err.append(f'{tag} id 和網址對不上')
         # 2026-12-09 使用者：主動回覆每次都被 X 收起來的帳號停掉（watchlist.json stopped），接話照常
-        if (R.get('date') or '') >= STOPPED_FROM and it.get('kind') != 'followup' and it.get('status') != 'skip' and (it.get('author') or '').lower() in stopped_accounts():
-            err.append(f'{tag} @{it.get("author")} 已停掉主動回覆（每次都被 X 收起來，2026-12-09 使用者）：改成 status skip，或不寫；他在我們帖子底下留言才接話')
+        # 2026-12-16：理由寫「自 YYYY-MM-DD 起」的從那天才擋（haliluya8911 加進來時，當天回他的那則已經發了）
+        _st = stopped_accounts().get((it.get('author') or '').lower())
+        if _st is not None and (R.get('date') or '') >= max(STOPPED_FROM, _st) and it.get('kind') != 'followup' and it.get('status') != 'skip':
+            err.append(f'{tag} @{it.get("author")} 已停掉主動回覆（watchlist.json stopped）：改成 status skip，或不寫；他在我們帖子底下留言才接話')
         t = it.get('reply') or ''
         if it.get('status') == 'skip':
             if not it.get('note'): err.append(f'{tag} 跳過要寫原因（note）')
@@ -418,9 +420,9 @@ def stopped_accounts():
     try:
         import opsprivate
         W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))
-        return {h.lower() for h in (W.get('stopped') or {}).get('accounts', {})}
+        return {h.lower(): ((re.search(r'自 (\d{4}-\d{2}-\d{2}) 起', str(v)) or [None, ''])[1]) for h, v in (W.get('stopped') or {}).get('accounts', {}).items()}
     except Exception:
-        return set()
+        return {}
 
 
 def no_quota_accounts():
