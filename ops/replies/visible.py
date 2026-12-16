@@ -142,8 +142,9 @@ def relabel():
 
     def one(r):
         me = status(r['id'])
-        if not me or not parent_of(me): return r, None
-        return r, invited_how(me, status(parent_of(me)))
+        par = me and parent_of(me) and status(parent_of(me))
+        if not par: return r, None   # 讀不到上一則就不判斷（不當成主動）
+        return r, invited_how(me, par)
     with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, todo))
     flip = 0
     for r, got in res:
