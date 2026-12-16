@@ -1643,7 +1643,7 @@
    "name": "",
    "image": null,
    "thread": null,
-   "status": "send",
+   "status": "skip",
    "kind": "new",
    "author": "LifeInMaking02",
    "followers": 3118,
@@ -1654,7 +1654,7 @@
    "take": "三個合起來是我每天的工作",
    "sources": "notes.json 12/15 overview（今年累計 −49.4%）",
    "reply": "三個合起來剛好是我每天在做的事\n用 AI 整理數據、在自媒體上講 BTC\n身還沒翻，今年 BTC 先少了快一半，題材從來不缺",
-   "note": "Grok inbox 1705 表一 #8；3,118 粉；發文 2 小時；不給建議",
+   "note": "Grok inbox 1705 表一 #8；3,118 粉；發文 2 小時；不給建議；12/16 晚已發後由使用者刪除：回覆寫了自己「用 AI 整理數據」，改 skip，免得運營台當成待回再發一次",
    "url": "https://x.com/LifeInMaking02/status/2133105093767757985",
    "n": 197,
    "order": 69
