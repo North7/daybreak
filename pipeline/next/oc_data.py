@@ -379,6 +379,24 @@ def build(L, N, E, dn):
                        dz='全網 90 天合計的已實現獲利，除以 90 天合計的已實現虧損（Bitview）。用合計相除：單日比值可以到 20 倍，每日比值直接平均會被少數幾天拉高。橘底是歷次跌到 1 以下的期間。',
                        de='Network realized profit summed over 90 days, divided by realized loss summed over the same 90 days (Bitview). Sums are divided rather than daily ratios averaged: a single day can reach 20x, and an average of daily ratios gets pulled up by a few days. Orange bands mark past stays below 1.',
                        say=sy9)
+            E9 = w9.get('eps') or []; P9 = [e for e in E9 if e.get('low') and not e['open']]
+            if P9:   # 2026-12-18 使用者（Glassnode〈Past Bear Markets Spent Longer Selling at a Loss〉）：長段標上持續天數，證據多一條「每段低於 1 有多久」（oc_extra E9_GAP／E9_MIN）
+                inE = lambda x: any(e['start'] <= x['start'] and x['end'] <= e['end'] for e in E9)
+                v90['spans'] = ([dict(a=dn(e['start']), b=dn(e['end']), col='dn', op=.12, below=1) for e in w9['reds'] if not inE(e)] +
+                                [dict(a=dn(e['start']), b=dn(e['end']), col='dn', op=.12, below=1, zh='%d 天%s' % (e['days'], '・進行中' if e['open'] else ''), en='%d days%s' % (e['days'], ' so far' if e['open'] else '')) for e in E9])
+                ymz = lambda d_: '%s/%d' % (d_[:4], int(d_[5:7])); cur9 = E9[-1]
+                LS = [e for e in E9 if e['start'] >= P9[0]['start'] and not e['open']]
+                dy, af = [e['low_day'] for e in P9], [e['after'] for e in P9]
+                cz9_ = ('現在 %s 起又低於 1（%d 天）%s。' % (md_(cur9['start']), cur9['days'], '，這一輪目前的最低收盤 %s（%s）落在這段裡' % (md_(cur9['low']), '{:,}'.format(cur9['low_px'])) if cur9.get('low') else '')) if cur9['open'] else '現在在 1 以上。'
+                ce9_ = ('Below 1 again since %s (%d days)%s.' % (mde_(cur9['start']), cur9['days'], '; this cycle\'s lowest close so far (%s, %s) falls inside it' % (mde_(cur9['low']), '{:,}'.format(cur9['low_px'])) if cur9.get('low') else '')) if cur9['open'] else 'Above 1 now.'
+                sy9['items'].append(dict(kz='每段低於 1 有多久', ke='How long each spell below 1 lasted', vz='前 %d 輪 %d–%d 天' % (len(P9), min(e['days'] for e in P9), max(e['days'] for e in P9)), ve='%d–%d days in the last %d cycles' % (min(e['days'] for e in P9), max(e['days'] for e in P9), len(P9)), tone='neu',
+                    dz='90 天合計低於 1 的長段（中間回到 1 以上不到 30 天的併成一段）：%s。過去 %d 次週期價格低點都落在這種長段裡（第 %s 天），低點之後還低於 1 了 %d–%d 天：比值回到 1 以上是見底幾個月後的事，不能拿來抓低點。%s' % (
+                        '、'.join('%s 起 %d 天' % (ymz(e['start']), e['days']) for e in LS), len(P9), '、'.join(str(x) for x in dy), min(af), max(af), cz9_),
+                    de='Long spells of the 90-day sum below 1 (gaps of under 30 days above 1 merged): %s. All %d past cycle price lows fell inside such a spell (day %s), and the ratio stayed below 1 for another %d–%d days after the low: it gets back above 1 months after the bottom, so it cannot time the low. %s' % (
+                        ', '.join('%d days from %s' % (e['days'], e['start'][:7]) for e in LS), len(P9), ', '.join(str(x) for x in dy), min(af), max(af), ce9_),
+                    cz='', ce='', view=0, hm='', hme=''))
+                v90['dz'] += '標的天數是每段長段持續多久（中間回到 1 以上不到 30 天的併成一段）。'
+                v90['de'] += ' Labels give how long each long spell lasted (gaps of under 30 days above 1 merged).'
             for k_ in ('rows', 'p', 'dom', 'ser', 'refs', 'spans', 'marks', 'leg', 'dz', 'de', 'say'): c_rpl[k_] = ym[k_]
             lw = [x for x in y1.get('lows') or [] if x.get('px')]
             if lw:   # 2026-11-20 使用者（運營轉來）：「價格低點的垂直線也按照運營配圖那樣在圖上畫出來」：灰色虛線貫穿上下兩格，價格和比值上各一顆點，比值旁寫當天的值
@@ -390,6 +408,8 @@ def build(L, N, E, dn):
                 lleg = ['k2', '週期價格低點（收盤）', 'Cycle price lows (close)', 'dash']
                 c_rpl['marks'] = c_rpl['marks'] + lmk('y1'); c_rpl['vl'] = lvl; c_rpl['leg'] = c_rpl['leg'] + [lleg]
                 v90.update(marks=lmk('r90'), vl=lvl, leg=v90['leg'] + [lleg])
+                for m_ in v90.get('marks') or []:   # 價格低點的比值在 0.5 以上時標籤放下面，免得和長段天數擠在 1 的線上
+                    if m_.get('zh') and m_.get('v') and m_['v'] > .5: m_['up'] = 0
             wh = y1.get('w180')
             if wh and wh.get('zones'):   # 2026-11-20 使用者：「加到卡片上」：半年＋30 天同時很低（oc_extra.H_LO／H_S30）。三個檢視的證據都加一條，另外多一個「半年」檢視
                 zs = wh['zones']; dz_ = [z for z in zs if not z.get('open')] or zs
