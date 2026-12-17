@@ -750,6 +750,7 @@ def pullback_viz(bv, px, last, sec=None, rloss=None):
 #   平均法會被少數獲利特別大的日子拉高，這裡改用合計相除。各年齡組的已實現獲利（ap1–ap6）加起來就是全網已實現獲利，不多發請求。
 #   低於 1＝一整年認賠多於獲利。過去 2012、2015、2018–19、2022–23 四段都落在週期底部區；但比值的最低點落後價格的最低點，轉紅也不等於見底。只作讀值
 Y1_N, Y1_MIN = 365, 14
+E9_GAP, E9_MIN = 30, 90   # 2026-12-18 90 天合計低於 1 的長段：中間回到 1 以上不到 30 天的併成一段，90 天以上才算
 Y1_CONF, Y1_CONF_MAX = .10, .8   # 見底確認：比值從段內最低點回升 10%，而且那個最低點在 0.8 以下
 H_N, H_LO, H_S30 = 180, .6, .3   # 2026-11-20 使用者：「能結合一年的低點和90天的低點找出尋找價格低點的規律嗎？或者再加其他時間維度」→「加到卡片上」：
 #   半年合計 < 0.6 而且 30 天合計 < 0.3＝兩個窗口同時很低；2011 年起每輪只亮一段，都在週期價格低點前後。門檻是看過歷史才定的（換 0.5–0.6／0.25–0.30 結果差不多），只作讀值
@@ -817,6 +818,18 @@ def rpl365_viz(bv, px, last, block=4, bottoms=()):
         elif cur: r9.append(cur); cur = None
     if cur: r9.append(dict(cur, open=True))
     r9 = [x for x in r9 if dn(x['end']) - dn(x['start']) + 1 >= 5]
+    # 2026-12-18 使用者（Glassnode〈Past Bear Markets Spent Longer Selling at a Loss〉）：每段低於 1 持續多久、週期價格低點落在第幾天、低點後還低於 1 多久。
+    #   中間回到 1 以上不到 E9_GAP 天的併成一段；長段＝E9_MIN 天以上，或還沒結束的那段
+    eps9 = []
+    for x in r9:
+        if eps9 and dn(x['start']) - dn(eps9[-1]['end']) <= E9_GAP: eps9[-1].update(end=x['end'], open=x.get('open', False))
+        else: eps9.append(dict(start=x['start'], end=x['end'], open=x.get('open', False)))
+    eps9 = [e for e in eps9 if e['open'] or dn(e['end']) - dn(e['start']) + 1 >= E9_MIN]
+    bset = [b[0] for b in bottoms]
+    for e in eps9:
+        e['days'] = dn(e['end']) - dn(e['start']) + 1
+        b_ = [b for b in bset if e['start'] <= b <= e['end']]
+        if b_: e.update(low=b_[-1], low_px=round(P(b_[-1])), low_day=dn(b_[-1]) - dn(e['start']) + 1, after=None if e['open'] else dn(e['end']) - dn(b_[-1]))
     ab9 = m9[M9[-1]] >= 1; k9 = len(M9) - 1
     while k9 > 0 and (m9[M9[k9 - 1]] >= 1) == ab9: k9 -= 1
     rw9 = []
@@ -844,7 +857,7 @@ def rpl365_viz(bv, px, last, block=4, bottoms=()):
         rwh.append([dn(d_), hz_[d_][0], round(P(d_)), hz_[d_][1]])
     rwh.reverse()
     w180 = dict(value=hz_[MH[-1]][0], s30=hz_[MH[-1]][1], on=onz(MH[-1]), lo=H_LO, s30_lo=H_S30, zones=zs, rows=rwh)
-    w90 = dict(value=m9[M9[-1]], above=ab9, since=M9[k9], since_days=dn(M9[-1]) - dn(M9[k9]), v10=m9[M9[max(0, len(M9) - 11)]], reds=r9, rows=rw9)
+    w90 = dict(eps=eps9, value=m9[M9[-1]], above=ab9, since=M9[k9], since_days=dn(M9[-1]) - dn(M9[k9]), v10=m9[M9[max(0, len(M9) - 11)]], reds=r9, rows=rw9)
     # 2026-11-20 使用者（運營轉來）：圖上畫歷次週期的價格低點（data/model.json 的 cycle_bottoms，和網站其他地方同一套），讓人看到價格見底那天比值還沒到最低
     lows = [dict(d=b[0], px=round(P(b[0])), y1=round(m[b[0]], 3) if b[0] in m else None, r90=m9.get(b[0]), r180=(hz_.get(b[0]) or (None,))[0]) for b in bottoms if b[0] in ix and P(b[0])]
     return dict(date=d1, value=round(m[d1], 3), price=round(P(d1)), below=below, s7=s7, s30=s30, w90=w90, w180=w180, lows=lows, since=M[k], since_days=dn(d1) - dn(M[k]), since_price=round(P(M[k])),
