@@ -14,5 +14,7 @@ for i, f in enumerate(fs):
     req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={key}', json.dumps(body).encode(), {'Content-Type': 'application/json'})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=180)); txt = r['candidates'][0]['content']['parts'][0]['text']
-    except Exception as e: txt = f'FAILED {e}'
+    except Exception as e:   # 429 印出是每分鐘還是每天的額度
+        import re; m = e.read().decode() if hasattr(e, 'read') else ''
+        txt = f'FAILED {e} ' + ' '.join(re.findall(r'(per (?:day|minute)|PerDay\w*|PerMinute\w*|retry in [\d.hms]+)', m))
     print(f'== chunk {i} ({os.path.basename(f)})\n{txt}\n', flush=True)

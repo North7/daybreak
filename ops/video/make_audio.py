@@ -8,7 +8,7 @@ Gemini 配音：TTS_ENGINE=gemini、語音名稱給 Gemini 的聲音（例如 Ch
 import json, os, subprocess, sys, wave
 import numpy as np
 
-OUT = sys.argv[1]
+OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 SR = 44100
 VOICE = sys.argv[2] if len(sys.argv) > 2 else 'zh-TW-HsiaoChenNeural'
 RATE = os.environ.get('TTS_RATE', '+8%')   # 語速；SPI 那支用 +20%

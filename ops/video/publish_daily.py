@@ -25,7 +25,7 @@ cut = (D.date.fromisoformat(DATE) - D.timedelta(days=KEEP)).isoformat()
 for a in assets:
     n = a['name']
     if n.startswith('daybreak-') and n[9:19] < cut: sh('gh', 'release', 'delete-asset', TAG, n, '-y'); print('刪掉舊的', n)
-sh('git', 'pull', '-q', '--rebase', 'origin', 'main')
+sh('git', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main')
 out = {'date': DATE, 'edition': ED, 'video': NAME, 'seconds': secs, 'url': f'https://github.com/North7/daybreak/releases/download/{TAG}/{NAME}',
        'made_utc': D.datetime.now(D.timezone.utc).isoformat(timespec='seconds')}
 p = os.path.join(REPO, 'data', 'daily_video.json'); json.dump(out, open(p, 'w'), ensure_ascii=False, indent=1); open(p, 'a').write('\n')
@@ -33,6 +33,6 @@ sh('git', 'add', 'data/daily_video.json')
 sh('git', 'commit', '-q', '-m', f'video: {DATE} 日報短片（No.{ED:03d}，{secs:.0f} 秒）', '-m', 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
 for k in range(3):
     if sh('git', 'push', '-q', 'origin', 'main', check=False).returncode == 0: break
-    sh('git', 'pull', '-q', '--rebase', 'origin', 'main')
+    sh('git', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main')
 else: raise SystemExit('push 失敗')
 print('published', NAME, secs, 's')

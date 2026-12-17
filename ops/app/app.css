@@ -94,6 +94,7 @@ main { max-width:760px; margin:0 auto; padding:14px var(--pad) calc(80px + env(s
 .txt.fold { max-height:13.5em; overflow:hidden; position:relative; }
 .imgs img { width:100%; display:block; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
 .imgs.small img { max-width:420px; }
+.imgs video { display:block; width:100%; max-width:360px; height:auto; aspect-ratio:9/16; background:#000; border:1px solid var(--line); border-radius:8px; margin-top:10px; }   /* 直式短片：照卡片寬度縮小，不用原尺寸 1080×1920 */
 
 .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:15px; font-weight:700; padding:10px 14px; border-radius:11px;

@@ -159,7 +159,7 @@ def chrome(o, T, total):
     o.rect([0, 0, W * T / total, 8], RED)
     logo(o, M + 26, 118, 0.85)
     o.text((M + 76, 118), 'DAYBREAK', cjk(36, 900), INK, 1, 'lm')
-    o.text((W - M, 118), SP.get('chrome', f'No.{V["edition"]:03d} 日報 · {V["date"][5:].replace("-", "/")} 收盤'), cjk(28, 700), INK2, 1, 'rm')
+    o.text((W - M, 118), SP.get('chrome', f'{V["date"][5:].replace("-", "/")} 收盤 · 數據整理'), cjk(28, 700), INK2, 1, 'rm')   # 2026-12-17 使用者：畫面上不寫「長文」「日報」這類運營內部的詞
 
 def tile(o, t, s0, box, z, e, big, unit, c, note=None, edge=None):
     b = ph(t, s0, 0.4); x0, y0, x1, y1 = box; dy = (1 - b) * 30; hh = y1 - y0
@@ -226,12 +226,14 @@ def b_bars(o, t, box, B):
 
 def b_levels(o, t, box, B):
     x0, y0, x1, y1 = box; a = ph(t, B.get('at', 0.3), 0.4); panel(o, box, a); ttl(o, a, box, B.get('title'))
-    lv = B['levels']; cur = B.get('cur'); vs = [l['v'] for l in lv] + ([cur['v']] if cur else [])
+    lv = B['levels']; cur = B.get('cur'); vs = [l['v'] for l in lv] + [l['band'] for l in lv if l.get('band')] + ([cur['v']] if cur else [])   # 區間的另一端也要畫得到
     lo, hi = min(vs), max(vs); pad = (hi - lo) * 0.12 or hi * 0.02; lo -= pad; hi += pad
     py0, py1 = y0 + 100, y1 - 50; Y = lambda v: py1 - (v - lo) / (hi - lo) * (py1 - py0)
     for j, l in enumerate(sorted(lv, key=lambda l: -l['v'])):
         s0 = l.get('at', B.get('at', 0.3) + 0.6 + 0.9 * j); b = ph(t, s0, 0.4); y = Y(l['v']); p = ease((t - s0) / 0.8); c = C(l.get('color'), BLUE)
-        if l.get('band'): o.rect([x0 + 30, Y(l['band']), x1 - 30, y], c, 0.10 * b)
+        if l.get('band'):   # 區間：上下兩端排好再畫，另一端標價位
+            yb = Y(l['band']); o.rect([x0 + 30, min(y, yb), x1 - 30, max(y, yb)], c, 0.16 * b)
+            o.text((x0 + 40, yb + (40 if yb > y else -16)), fv(l['band']), num(34, 800), c, 0.8 * b)
         o.d.line([(x0 + 30, y), (x0 + 30 + (x1 - x0 - 60) * p, y)], fill=col(c, 0.95 * b), width=4)
         o.text((x0 + 40, y - 16), fv(l['v']), num(52, 900), c, b)
         o.text((x1 - 46, y - 18), l.get('label', ''), fitf(l.get('label', ''), cjk, 28, x1 - x0 - 320), c, b, 'rs')
@@ -291,7 +293,7 @@ def layout(o, t, blocks, y0, y1=BOT):
 def mk_scene(S):
     def cover(o, t):
         """第一格就是封面：字和圖在 t=0 全部畫好，動的只有亮光掃過和外框呼吸。"""
-        kicker(o, 9, TOP, S.get('kicker', f'No.{V["edition"]:03d} 日報'), C(S.get('kc'), RED))
+        kicker(o, 9, TOP, S.get('kicker', f'{V["date"][5:].replace("-", "/")} 收盤'), C(S.get('kc'), RED))
         y = 420
         for ln in S['title']:
             parts = [(g[0], cjk(g[2] if len(g) > 2 else 84, 900), C(g[1] if len(g) > 1 else None)) for g in ln]
@@ -331,7 +333,7 @@ def mk_scene(S):
         o.rect([M + 80, cy + 320, W - M - 80, cy + 412], RED, b, 18)
         o.text((W / 2, cy + 384), 'daybreak.aronlab.dev', mono(44, 700), '#FFFFFF', b, 'ms')
         o.text((W / 2, cy + 470), 'X @aronlabX', mono(36, 600), INK, ph(t, 1.0), 'ms', stroke=1)
-        src = '資料：' + '、'.join(S.get('sources', ['Kraken', 'Bitview', 'CoinMetrics', 'Coinalyze', 'Deribit']))
+        src = '資料：' + '、'.join(S.get('sources') or ['Kraken', 'Bitview', 'CoinMetrics', 'Coinalyze', 'Deribit'])
         o.text((W / 2, cy + 530), src, fitf(src, cjk, 20, W - 2 * M, 500), INK2, ph(t, 1.2), 'ms')
     return cover if S.get('cover') else outro if S.get('outro') else scene
 
