@@ -865,7 +865,7 @@
   },
   "status": "restated",
   "src": "mempool.space",
-  "checked": "2026-12-16 15:32",
+  "checked": "2026-12-17 00:07",
   "note": "days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列"
  },
  "binance-2026-12b": {
@@ -873,7 +873,8 @@
   "url": "https://mempool.space/tx/f8b323f31a10b8023ea392eb489716bcbcdd9d7c039aa45299373a237a3f5142",
   "days": {
    "2026-12-11": 185901.64,
-   "2026-12-12": -85901.64
+   "2026-12-12": -85901.64,
+   "2026-12-16": 0.0
   },
   "lots": {
    "2026-12-11": {
@@ -1163,7 +1164,7 @@
    }
   },
   "src": "mempool.space",
-  "checked": "2026-12-16 15:32",
+  "checked": "2026-12-17 00:07",
   "note": "days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列",
   "status": "applied"
  }
