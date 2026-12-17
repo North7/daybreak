@@ -40,7 +40,7 @@ TOPICS = {
 def fetch(url):
     for n in range(3):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25))
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12))   # 12/17：25 秒×3 次，卡幾個帳號就超過 10 分鐘
         except Exception:
             if n == 2: raise
             time.sleep(2)
@@ -130,8 +130,10 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--top', type=int, default=15, help='最多列幾則（0＝不限）')
     ap.add_argument('--second', action='store_true', help='掃「第二、第三次」候選，不掃固定名單')
+    ap.add_argument('--buddies', action='store_true', help='只掃搭子（約 15 個帳號，1 分鐘內；--second 要掃一百多個帳號）')
     o = ap.parse_args()
-    W = second_accounts() if o.second else json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
+    if o.buddies: o.second = True
+    W = [a for a in second_accounts() if a.get('buddy')] if o.buddies else second_accounts() if o.second else json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     skip, now, rows, miss = done_ids(), time.time(), [], []
     for acc in W:
         try:
