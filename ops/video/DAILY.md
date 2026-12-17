@@ -98,13 +98,14 @@ uv run --quiet --python 3.12 python ops/video/daily_data.py . ops/video/out/$D/d
 
 ```bash
 cd ops/video
-TTS_ENGINE=gemini TTS_TEMPO=1.3 TTS_CHUNKS=3,3,2 uv run --quiet --python 3.12 --with numpy --with imageio-ffmpeg python make_audio.py out/$D/audio Charon out/$D/lines.json
+TTS_MODEL=gemini-3.8-flash-lite-tts TTS_ENGINE=gemini TTS_TEMPO=1.4 uv run --quiet --python 3.12 --with numpy --with imageio-ffmpeg python make_audio.py out/$D/audio Charon out/$D/lines.json
 ```
 
-- **配音**：
-  - `TTS_CHUNKS` 是每組幾段，加起來要等於場數，例如 8 場用 3,3,2。
-  - gemini-3.8-flash-tts 一天只有 10 次。額度用完（429、per day）就整支改用 `TTS_MODEL=gemini-3.8-flash-lite-tts`，換別的資料夾重錄，不要兩個模型混在同一支。
-  - 額度是每個模型每天各自算（台北約 16:00 重置）。備用順序：gemini-3.8-flash-tts → gemini-3.8-flash-lite-tts（TEMPO 1.4）→ gemini-3.1-flash-tts-preview（TEMPO 1.3）。重錄一組也要整支同一個模型。
+- **配音**（2026-12-17 使用者：聲音要和 1 BTC 那支差不多，不要忽高忽低）：
+  - 用 1 BTC 那支的設定：gemini-3.8-flash-lite-tts、Charon、TEMPO 1.4，整支一次錄完，不設 `TTS_CHUNKS`。分次錄每段音高會跳（12/16 分四次：145→162→178→142 Hz），聽起來像換人。
+  - 錄完跑 `python voice_pitch.py out/$D/audio`：中位數約 130 Hz（1 BTC 是 132），每 12 秒一段的值在 110–160 之間起伏是正常語氣；整體偏高超過 10% 就重錄。
+  - 額度每個模型每天 10 次，台北約 16:00 重置。lite 用完才改 gemini-3.8-flash-tts（TEMPO 1.3），再不行才用 gemini-3.1-flash-tts-preview（偏高，跳得多）；用了備用模型要在通知裡講。
+  - 一次錄完如果模型自己多講話或漏句（轉寫對不上稿子），才退回分兩次錄（`TTS_CHUNKS=5,4` 這種），兩次的音高要量過再用。
 - **轉寫檢查**：至少用兩個模型轉寫，對照稿子。
 
   ```bash

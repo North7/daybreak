@@ -72,6 +72,7 @@ def gemini_all(lines):
                 if e.code == 429 and 'PerMinute' in m:
                     time.sleep(float((re.search(r'retry in ([\d.]+)s', m) or [0, 30])[1]) + 2); continue
                 sys.exit(f'Gemini {e.code}: ' + (re.search(r'"message": "([^"]*)', m) or [0, m[:300]])[1])
+        if 'content' not in r['candidates'][0]: sys.exit('Gemini 沒回聲音：' + json.dumps(r['candidates'][0], ensure_ascii=False)[:300])
         d = r['candidates'][0]['content']['parts'][0]['inlineData']
         pcm = base64.b64decode(d['data'])
         if pcm[:4] == b'RIFF': open(raw, 'wb').write(pcm)
