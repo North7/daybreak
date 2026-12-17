@@ -82,26 +82,27 @@ def second_accounts(days=4):
 def buddy_accounts(days=10, min_days=3):
     """2026-12-16 使用者：「對那些經常在我文章回覆我的帳戶，我也要主動在對方文章下回覆一下，培養固定回覆搭子」，試行。
     最近 days 天裡，至少 min_days 天在我們原創底下留言（replies.json 的 followup、thread ours）的帳號。
-    replies.json 每天會被換掉，所以從 git 歷史裡取每天最後一版。回傳 {帳號: 留言天數}。"""
+    replies.json 一天會被改很多次、隔天整份換掉，所以把最近 days 天每一版都讀一遍取聯集（12/17 改：只讀每天最後一版會漏，
+    airbtcbtc 三天都留言卻沒算到）。watchlist.json 的 buddies 是使用者點名加的，不管天數一律算。回傳 {帳號: 留言天數}。"""
     import subprocess
     since = datetime.fromtimestamp(time.time() - days * 86400).strftime('%Y-%m-%d')
     try:
-        log = subprocess.check_output(['git', '-C', ROOT, 'log', f'--since={since}', '--date=short', '--format=%H %cd', '--', 'data/replies.json'], text=True)
+        log = subprocess.check_output(['git', '-C', ROOT, 'log', f'--since={since}', '--format=%H', '--', 'data/replies.json'], text=True).split()
     except Exception:
-        return {}
-    per, done = {}, set()
-    for line in log.split('\n'):
-        if not line.strip(): continue
-        h, d = line.split()
-        if d in done: continue
+        log = []
+    per = {}
+    for h in log:
         try: R = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', f'{h}:data/replies.json'], stderr=subprocess.DEVNULL))
         except Exception: continue
-        if R.get('date') in done: continue
-        done.add(d); done.add(R.get('date'))
         for it in R.get('items') or []:
             if it.get('kind') == 'followup' and it.get('thread') == 'ours' and it.get('status') != 'skip':
                 per.setdefault((it.get('author') or '').lower(), set()).add(R.get('date'))
-    return {h: len(ds) for h, ds in per.items() if h and len(ds) >= min_days}
+    out = {h: len(ds) for h, ds in per.items() if h and len(ds) >= min_days}
+    try: W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))
+    except Exception: W = {}
+    for h in (W.get('buddies') or {}).get('accounts', {}):
+        out.setdefault(h.lower(), len(per.get(h.lower(), ())))
+    return out
 
 
 def topics(text):
