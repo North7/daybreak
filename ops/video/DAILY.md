@@ -104,13 +104,15 @@ TTS_ENGINE=gemini TTS_TEMPO=1.3 TTS_CHUNKS=3,3,2 uv run --quiet --python 3.12 --
 - **配音**：
   - `TTS_CHUNKS` 是每組幾段，加起來要等於場數，例如 8 場用 3,3,2。
   - gemini-3.8-flash-tts 一天只有 10 次。額度用完（429、per day）就整支改用 `TTS_MODEL=gemini-3.8-flash-lite-tts`，換別的資料夾重錄，不要兩個模型混在同一支。
+  - 額度是每個模型每天各自算（台北約 16:00 重置）。備用順序：gemini-3.8-flash-tts → gemini-3.8-flash-lite-tts（TEMPO 1.4）→ gemini-3.1-flash-tts-preview（TEMPO 1.3）。重錄一組也要整支同一個模型。
 - **轉寫檢查**：至少用兩個模型轉寫，對照稿子。
 
   ```bash
   uv run --quiet --python 3.12 --with imageio-ffmpeg python -I tx_check.py out/$D/audio /tmp gemini-3.8-flash
   ```
 
-  - 第二個模型從 gemini-3.7-flash、gemini-3.6-flash、gemini-3.5-flash 挑。
+  - 第二個模型從 gemini-3.7-flash、gemini-3.6-flash、gemini-3.5-flash、gemini-3.5-flash-lite 挑。429 會印出是每分鐘還是每天的額度；每天的用完就換下一個。
+  - 「淨賣」容易唸成「淨買」，改說「賣出」「賣掉」（12/17）。
   - 兩個模型都聽成一樣的錯（數字、買／賣、年份），就改說法重錄那一組。
 - **畫面檢查**：在每場最後 0.5 秒各取一格，拼成總覽圖逐張看。
 
