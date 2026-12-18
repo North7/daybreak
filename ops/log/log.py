@@ -8,6 +8,7 @@
   python3 ops/log/log.py comments [日期]                   讀每則底下的留言：誰回、是不是藍勾；回覆對象本人有回就填 back.replied
   python3 ops/log/log.py followers [日期]                  追蹤者快照：總數、藍勾數、比上次多了誰；回覆對象有回追就填 back.followed
   python3 ops/log/log.py add <日期> <類型> <網址或ID>...    手動加（回覆一定要用這個：個人頁讀不到回覆分頁）
+  python3 ops/log/replies_log.py [日期] [commit]          從那天的 replies.json 找實際發出的回覆一次加完（自動任務 23:30 那輪跑）
   python3 ops/log/log.py summary                          彙整所有紀錄
 
 類型：daily（日報貼文）、flash（快訊）、pick（推薦圖表）、quote（引用）、article（長文或長文的短貼文）、
