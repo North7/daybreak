@@ -1087,9 +1087,12 @@ try:
     try:
         if SER.get('lth-net-position-change-30d-btc'): R['lth_color'] = stage_viz.lth_color_viz(SER['lth-net-position-change-30d-btc'], PXC)
     except Exception as e: errors.append(f'lth_color {e}')
-    # 2026-11-03：週線多空分數（六項已有訊號合成；不另打 API，已實現獲利 ÷ 虧損沿用 B6 的 _rpl）
+    # 2026-11-03：週線多空分數（六項已有訊號合成；不另打 API）
+    #   2026-12-18：已實現獲利 ÷ 虧損改用 Bitview 90 天總和相除（stage_viz.bv_rpl90）；Bitview 缺資料才退回 B6 的 _rpl 每日比值平均
     try:
-        R['regime'] = stage_viz.regime_viz(cm, _rpl, LAST, px=PXC)
+        try: _r90 = stage_viz.bv_rpl90(BV)
+        except Exception as e: _r90 = None; errors.append(f'regime r90 {e}')
+        R['regime'] = stage_viz.regime_viz(cm, _rpl, LAST, px=PXC, r90=_r90 if _r90 and len(_r90) > 2000 else None)
     except Exception as e: errors.append(f'regime {e}')
     # 短期持有者認賠賣壓（STH-SOPR ＋ 價格；放進籌碼流向圖表資料，頁面在鏈上版）
     if SER.get('sth-sopr') and R.get('murphy_viz') is not None:

@@ -312,12 +312,26 @@ def rpl_viz(ser, last, block=4):
 #   200 日均線位置、12 個月動能、MVRV 對一年均值、已實現市值 30 日、交易所供給 90 日（減少為正）、已實現獲利 ÷ 虧損 90 天平均（log10）。
 #   每項先除以自己 2013 年起絕對值的中位數再取 tanh（典型大小約 ±0.76、極端趨近 ±1），六項平均後乘 6，範圍 −6 到 +6。
 #   多空翻轉＝連續 4 週在另一邊才算（第一週為翻轉日），避免在零軸附近來回跳。只作讀值
+# 2026-12-18 使用者決定（rpl-sum-ratio 回測後選「只改週線多空分數」）：已實現獲利 ÷ 虧損改用 Bitview 90 天總獲利 ÷ 總虧損（bv_rpl90）。
+#   CheckOnChain 每日比值取平均會被少數比值很大的日子拉高（12/17 讀 1.59，總和相除 0.44）；回測 17 次翻轉 6 次差一週、策略 275.7× 對 272.8×，晨昏指數不跟著改（會多出 2023 年一次假翻空）
 REG_KEYS = ('d200', 'mom12', 'mvrv1y', 'rc30', 'xs90', 'rpl')
 REG_FROM, REG_CONFIRM = '2013-01-01', 4
 
 
-def regime_viz(cm, rpl, last, step=7, px=None):
-    """cm：CoinMetrics [(date, 價格, MVRV, 市值, 流通量, 交易所供給)]；rpl：{date: 每日已實現獲利 ÷ 虧損 或 (比值, 價格)}。"""
+def bv_rpl90(bv, w=90):
+    """Bitview 90 天已實現獲利總和 ÷ 已實現虧損總和（獲利＝6 個持有時間組 ap1–ap6 加總，虧損＝rloss）。"""
+    G = [bv.get('ap%d' % i) or {} for i in range(1, 7)]; L = bv.get('rloss') or {}
+    D = sorted(d for d in L if all(d in g for g in G)); out, sp, sl = {}, 0.0, 0.0
+    for i, d in enumerate(D):
+        sp += sum(g[d] for g in G); sl += L[d]
+        if i >= w: sp -= sum(g[D[i - w]] for g in G); sl -= L[D[i - w]]
+        if i >= w - 1 and sl > 0 and sp > 0: out[d] = sp / sl
+    return out
+
+
+def regime_viz(cm, rpl, last, step=7, px=None, r90=None):
+    """cm：CoinMetrics [(date, 價格, MVRV, 市值, 流通量, 交易所供給)]；rpl：{date: 每日已實現獲利 ÷ 虧損 或 (比值, 價格)}。
+    r90：已算好的 90 天獲利 ÷ 虧損（collect.py 傳 Bitview 總和相除）；沒有才用 rpl 每日比值取平均。"""
     rows = [x for x in cm if x[0] <= last and x[2]]
     D = [x[0] for x in rows]; P = [x[1] for x in rows]; MV = [x[2] for x in rows]; RC = [x[3] / x[2] for x in rows]; EX = [x[5] for x in rows]
     n = len(D)
@@ -327,12 +341,13 @@ def regime_viz(cm, rpl, last, step=7, px=None):
     if k_ is not None and n - 1 - k_ <= 3: EX[k_ + 1:] = [EX[k_]] * (n - 1 - k_)
     cp, cm_ = [0.0], [0.0]
     for i in range(n): cp.append(cp[-1] + P[i]); cm_.append(cm_[-1] + MV[i])
-    rr = {d: (v[0] if isinstance(v, (list, tuple)) else v) for d, v in (rpl or {}).items()}
-    RD = sorted(rr); r90, s = {}, 0.0
-    for i, d in enumerate(RD):
-        s += rr[d]
-        if i >= 90: s -= rr[RD[i - 90]]
-        if i >= 89: r90[d] = s / 90
+    if not r90:
+        rr = {d: (v[0] if isinstance(v, (list, tuple)) else v) for d, v in (rpl or {}).items()}
+        RD = sorted(rr); r90, s = {}, 0.0
+        for i, d in enumerate(RD):
+            s += rr[d]
+            if i >= 90: s -= rr[RD[i - 90]]
+            if i >= 89: r90[d] = s / 90
     raw = {}
     for i in range(365, n):
         d = D[i]
@@ -368,7 +383,7 @@ def regime_viz(cm, rpl, last, step=7, px=None):
                 since=last_f['date'] if last_f else None, weeks=(dn(d1) - dn(last_f['date'])) // 7 if last_f else None, pending=pend,
                 comps=[dict(key=k, raw=round(raw[d1][k], 4) if raw[d1][k] is not None else None, val=round(math.tanh(raw[d1][k] / sc[k]), 2) if raw[d1][k] is not None else None) for k in REG_KEYS],
                 scales={k: round(sc[k], 4) for k in REG_KEYS}, flips=flips, rows=[[dn(d), round(v, 2), round(pi[d])] for d, v in S],
-                note='六項（200 日均線位置、12 個月動能、MVRV 對一年均值、已實現市值 30 日、交易所供給 90 日、已實現獲利 ÷ 虧損 90 天）各除以自己的歷史中位數取 tanh 後平均 ×6；連續 4 週在另一邊才算翻轉；只作讀值')
+                note='六項（200 日均線位置、12 個月動能、MVRV 對一年均值、已實現市值 30 日、交易所供給 90 日、已實現獲利 ÷ 虧損 90 天總和，Bitview）各除以自己的歷史中位數取 tanh 後平均 ×6；連續 4 週在另一邊才算翻轉；只作讀值')
 
 
 # 2026-11-03 使用者要求（CryptoQuant 的 Apparent Demand，@xwinfinance 的圖）：表觀需求（30 天合計）＝30 天新挖出的幣 − 30 天內 1 年以上未動供給的變化。
