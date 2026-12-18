@@ -1,6 +1,6 @@
 # Daybreak · Dec 17, 2026 close edition, No.73
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 157 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 158 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-17
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish: the bounce ran on shorts closing out; long-term in 
 
 BTC close $44,775 (+1.8%)
 
-157 charts. Today: 35 bullish, 51 bearish, 69 neutral, 2 reference charts without a lean.
+158 charts. Today: 35 bullish, 51 bearish, 70 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -560,37 +560,37 @@ Neutral: the Dec 25 expiry has two walls, the most puts at $40,000 and the most 
 
 What it shows: Open interest by strike for the main expiry: puts on the left, calls on the right. Strikes with large open interest often act as levels into expiry.
 
-Source: 12/25 · Max Pain 62K · all expiries: calls $12.6B / puts $10.1B
+Source: 12/25 · Max Pain 62K · all expiries: calls $12.7B / puts $10.1B
 
 Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$18M: −$4M above price and −$13M below.
+Neutral: Total gamma within 45 days is −$18M: −$5M above price and −$13M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-18 01:17 UTC
+Source: Deribit · 12-18 01:29 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $41.2K–$42.5K (−7.5%) and above $48.7K–$49.8K (+8.8%).
+Bullish: The brightest band below is $41.2K–$42.5K (−6.6%) and above $48.7K–$49.8K (+9.9%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 01:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 00:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $599M of bids and $340M of asks, a ratio of 1.76: thicker support below.
+Bullish: Within ±15%: $617M of bids and $383M of asks, a ratio of 1.61: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-18 01:20 UTC
+Source: 13 exchanges · ±15% · snapshot 12-18 01:32 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -835,7 +835,7 @@ Page: https://daybreak.aronlab.dev/en/charts/mom/
 
 ### Long-Term Holder Realized Loss
 
-Bullish: Long-term holders sold $16.2B at a loss over 7 days, 1.80% of market cap, the highest since 2015.
+Bullish: Long-term holders sold $16.2B at a loss over 7 days, 1.80% of market cap, the highest since 2015. Dec 12, Dec 16, Dec 17 look like wallet moves (a few large transactions); without large batches it is $5.1B, 0.56% of market cap.
 
 What it shows: What it is: long-term holders are those whose coins sat unmoved for 155+ days. This is what they sold at a loss over the last 7 days, as a share of bitcoin's market cap; higher means even the most patient holders are selling at a loss. How to read it: price on top, the share below; "Daily USD" shows dollar amounts per day, comparable with Glassnode charts. For what followed past peaks, see "LTH Realized Loss Peaks"; for who sells at a loss first and more, see "STH vs LTH Realized Loss". History (since 2015): of 7 first entries into the top 5% with a full year after, 7 were higher a year later, but 2 first fell another 48%–51% within six months. Days between the 60th and 95th percentile were higher 90 days later 56% of the time, close to 60% for any day. Caveats: Bitview does not merge wallets that belong to the same owner, so an exchange moving old coins counts as a loss; single-day spikes that look like such moves are excluded (the rule is in the Daily USD view). Data note: Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 moved 697.2K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
 
@@ -998,7 +998,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.41%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.36%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (46 days so far).
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from 0.0% to 3.4% across expiries, higher further out; the level is low.
+Bullish: Annualized basis runs from 0.1% to 3.4% across expiries, higher further out; the level is low.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 0.0–3.4%, which is very low: little demand to be long; perpetual funding is +0.3% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 0.1–3.4%, which is very low: little demand to be long; perpetual funding is +0.3% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1479,19 +1479,19 @@ Page: https://daybreak.aronlab.dev/en/charts/volspk/
 
 ### Implied volatility term structure
 
-Bearish: 7-day 66.4%, 90-day 63.1%: a +3.3-point gap (inverted: the front is dearer).
+Bearish: 7-day 66.3%, 90-day 63.0%: a +3.3-point gap (inverted: the front is dearer).
 
-What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 66.4% and 90 days 63.1%, near-dated is pricier: inverted.
+What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 66.3% and 90 days 63.0%, near-dated is pricier: inverted.
 
-Source: Deribit mark IV · at the money · snapshot 2026-12-18 01:17 UTC
+Source: Deribit mark IV · at the money · snapshot 2026-12-18 01:29 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.8K and $55K, with a 59% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $35.7K and $55.1K, with a 59% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.8K to $55K; at the 2027/09/24 expiry the median is $44.6K, with a 59% chance of settling below the realized price $49.9K and 27% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.7K to $55.1K; at the 2027/09/24 expiry the median is $44.7K, with a 59% chance of settling below the realized price $49.9K and 28% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1517,7 +1517,7 @@ Page: https://daybreak.aronlab.dev/en/charts/prem/
 
 ### Put/call ratio and risk reversal
 
-Bearish: 25-delta risk reversal −14.19: puts are dearer, so the market is buying downside protection; put/call ratio 0.80.
+Bearish: 25-delta risk reversal −14.05: puts are dearer, so the market is buying downside protection; put/call ratio 0.80.
 
 What it shows: Two readings of which way the options market leans. A put ÷ call ratio above 1 (the tick) means more hedging or bearish positions than bullish ones; the risk reversal compares equally distant calls and puts, and negative means puts cost more, so the market is buying downside protection. Both have been saved daily since 2026-11-08 (40 readings so far); a history chart needs more of them.
 
@@ -1555,15 +1555,17 @@ Page: https://daybreak.aronlab.dev/en/charts/bfx/
 
 ### Leverage: ETH or BTC
 
+Neutral: ETH is 40.1% of the two, up 5.1 points in 30 days
 
+What it shows: Across the same 7 venues and the same set of perpetual contracts: ETH open interest divided by BTC plus ETH open interest, all in dollars. A rising share means new leverage is leaning towards ETH, which usually goes with more appetite for risk; a falling share means leverage is retreating from ETH relative to BTC. Price alone moves the share: if ETH rises more than BTC the share goes up even with no new positions. Contracts were listed over time; data starts in 2022-11. A reading only.
 
 Page: https://daybreak.aronlab.dev/en/charts/oieth/
 
 ### Hyperliquid big accounts
 
-Neutral: Net short 557 BTC, up 1,354 BTC from the day before
+Neutral: Net short 563 BTC, up 1,348 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-17: longs 13,719 BTC (132 accounts), shorts 14,276 BTC (149 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 44 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-17: longs 13,724 BTC (132 accounts), shorts 14,287 BTC (149 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 44 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/17
 
