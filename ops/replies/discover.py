@@ -10,6 +10,13 @@
   python3 ops/replies/discover.py --seed-hours 24 --hours 8
   python3 ops/replies/discover.py --min 1000 --max 30000    只要 1,000–3 萬粉（RULES.md 第 1 節「新帳號」）
   python3 ops/replies/discover.py --out <檔名.csv>         另存 CSV（fetch.py 可以直接讀）
+  python3 ops/replies/discover.py --seed-from replies      種子改用今天 replies.json 裡我們主動回過的帖子（Grok、搜尋、大帳號…）的留言區
+  python3 ops/replies/discover.py --seed-from all          名單＋回過的帖子兩種種子一起
+  python3 ops/replies/discover.py --likers <檔>            不用種子，直接讀按讚我們帖子的人（檔裡一行一個帳號，或 JSON 陣列）
+
+2026-12-18 加 --seed-from、--likers：名單留言區的人幾乎都回過了（12/14 起一天只剩 1–3 個新人），
+新帳號一天從 152 個掉到 107 個；使用者要補新來源。按讚名單只有作者看得到，要用內建瀏覽器（已登入）打開
+https://x.com/aronlabX/status/<ID>/likes 跑 LIKES_JS（`--likes-js` 印出來）收帳號。
 
 「有沒有關注我們」讀 log.py 存的粉絲快取（~/.cache/daybreak-ops/followers-<帳號>.json），太舊會提醒先跑 log.py update。
 讀自 api.fxtwitter.com（第三方、公開、不需登入），一輪約 2–4 分鐘。"""
@@ -52,6 +59,10 @@ def followers():
     return set(map(str, d.get('ids') or [])), d.get('at')
 
 
+# 在 https://x.com/aronlabX/status/<ID>/likes 跑：往下捲、收按讚的人的帳號（只有作者看得到這頁）
+LIKES_JS = r"""(async()=>{const seen=new Set();for(let i=0;i<10;i++){document.querySelectorAll('[data-testid="UserCell"] a[href^="/"]').forEach(a=>{const h=a.getAttribute('href').split('/')[1];if(h&&!/^(i|home|explore|notifications|messages|search)$/.test(h))seen.add(h)});window.scrollBy(0,1500);await new Promise(r=>setTimeout(r,900))}return [...seen]})()"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed-hours', type=float, default=12, help='名單貼文取多久內的當種子')
@@ -63,7 +74,13 @@ def main():
     ap.add_argument('--top', type=int, default=20)
     ap.add_argument('--all', action='store_true', help='低於 7 分的也列')
     ap.add_argument('--out')
+    ap.add_argument('--seed-from', choices=('watchlist', 'replies', 'all'), default='watchlist',
+                    help='種子：固定名單的貼文／今天主動回過的帖子／兩種都要')
+    ap.add_argument('--likers', help='按讚我們的人（一行一個帳號或 JSON 陣列），給了就不讀種子')
+    ap.add_argument('--likes-js', action='store_true', help='印出在 /likes 頁收帳號的 JavaScript')
     o = ap.parse_args()
+    if o.likes_js:
+        print(LIKES_JS); return
 
     W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     wl = {a['handle'].lower() for a in W}
@@ -77,7 +94,7 @@ def main():
 
     # 1. 種子：名單最近有人留言的貼文，中文帳號優先、留言多的優先
     seeds = []
-    for acc in W:
+    for acc in (W if o.seed_from in ('watchlist', 'all') and not o.likers else []):
         try:
             d = fetch(f'https://api.fxtwitter.com/2/profile/{acc["handle"]}/statuses')
         except Exception:
@@ -90,6 +107,24 @@ def main():
             seeds.append((acc.get('lang') == 'zh' or zh(s), s.get('replies') or 0, s))
     seeds.sort(key=lambda x: (not x[0], -x[1]))
     seeds = [s for _, _, s in seeds[:o.seeds]]
+    if o.seed_from in ('replies', 'all') and not o.likers:
+        # 今天主動回過的帖子（不含接話）：Grok、搜尋、大帳號、固定名單都算，越新的越先
+        try:
+            items = json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8'))['items']
+        except Exception:
+            items = []
+        have = {s['id'] for s in seeds}
+        mine = []
+        for it in items:
+            if it.get('kind') == 'followup' or it.get('status') == 'skip' or not it.get('id') or it['id'] in have: continue
+            try:
+                t = datetime.strptime(it.get('posted') or '', '%a %b %d %H:%M:%S %z %Y').timestamp()
+            except Exception:
+                t = 0
+            if t and (now - t) / 3600 > max(o.seed_hours, 24): continue
+            mine.append((t, it)); have.add(it['id'])
+        mine.sort(key=lambda x: -x[0])
+        seeds += [{'id': it['id'], 'author': {'screen_name': it.get('author') or '?'}} for _, it in mine[:o.seeds]]
 
     # 2. 留言區裡的人
     people = {}
@@ -107,6 +142,17 @@ def main():
             if not (o.min <= f <= o.max) or not zh(r) or SPAM.search(r.get('text') or '') : continue
             p = people.setdefault(h, {'a': a, 'under': set(), 'n': 0})
             p['under'].add(s['author']['screen_name']); p['n'] += 1
+    if o.likers:
+        raw = open(o.likers, encoding='utf-8').read()
+        try:
+            hs = json.loads(raw)
+        except Exception:
+            hs = raw.split()
+        for h in hs:
+            h = str(h).strip().lstrip('@').strip('/').split('/')[0]
+            if not h or h.lower() in (HANDLE.lower(),) or h.lower() in wl or h.lower() in known: continue
+            p = people.setdefault(h.lower(), {'a': {'screen_name': h}, 'under': set(), 'n': 0, 'lazy': True})
+            p['under'].add('按讚我們'); p['n'] += 1
     order = sorted(people.values(), key=lambda p: (-len(p['under']), -p['n'], -(p['a'].get('followers') or 0)))[:o.people]
 
     # 3. 他們自己最近的原創貼文
@@ -119,6 +165,10 @@ def main():
             continue
         time.sleep(0.3)
         own = [s for s in d.get('results') or [] if (s.get('author') or {}).get('screen_name', '').lower() == h.lower() and not s.get('replying_to')]
+        if p.get('lazy'):                                       # 按讚名單只有帳號名，粉絲數、有沒有關注我們到這裡才知道
+            a = next((s.get('author') for s in d.get('results') or [] if (s.get('author') or {}).get('screen_name', '').lower() == h.lower()), None)
+            if not a or not (o.min <= (a.get('followers') or 0) <= o.max) or str(a.get('id')) in fol:
+                continue
         views = sorted(s.get('views') or 0 for s in own)
         med = views[len(views) // 2] if views else 0
         hit = False
@@ -147,7 +197,8 @@ def main():
         if not per.get(h):
             kept.append(r); per[h] = 1
     ok = kept[:o.top]
-    print(f'種子：名單 {len(seeds)} 則貼文的留言區 → {len(people)} 個沒關注我們、沒回過的中文帳號（{o.min:,}–{o.max:,} 粉）'
+    src = '按讚名單' if o.likers else {'watchlist': '名單', 'replies': '回過的帖子', 'all': '名單＋回過的帖子'}[o.seed_from]
+    print(f'種子：{src} {len(seeds)} 則貼文的留言區 → {len(people)} 個沒關注我們、沒回過的中文帳號（{o.min:,}–{o.max:,} 粉）'
           f'→ 讀了 {len(order)} 個，{quiet} 個最近 {o.hours:g} 小時沒發原創；列出 {len(ok)} 則')
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 平常瀏覽 | 在誰底下留言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')
     print('|---|---|---|---|---|---|---|---|---|---|---|')
