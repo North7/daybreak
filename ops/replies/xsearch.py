@@ -60,12 +60,74 @@ def xb_urls(hours):
     return out
 
 
-def urls(hours):
+def urls(hours, big=False):
     out = []
     for g in GROUPS:
-        q = f'{g} lang:zh -filter:replies -filter:retweets min_faves:2 within_time:{int(hours)}h -from:{HANDLE}'
-        out.append('https://x.com/search?' + urllib.parse.urlencode({'q': q, 'src': 'typed_query', 'f': 'live'}))
+        q = f'{g} lang:zh -filter:replies -filter:retweets min_faves:{30 if big else 2} within_time:{int(hours)}h -from:{HANDLE}'
+        # 大帳號模式用「熱門」分頁：讚多的帖排前面，大帳號才不會被一般帖淹掉
+        out.append('https://x.com/search?' + urllib.parse.urlencode({'q': q, 'src': 'typed_query', 'f': 'top' if big else 'live'}))
     return out
+
+
+def visible_counts():
+    """visible.jsonl：每個帳號主動回覆被收／看得到幾次（接話不算）。"""
+    c = {}
+    try:
+        for line in open(opsprivate.path('log', 'visible.jsonl'), encoding='utf-8'):
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r.get('kind') == 'invited' or r.get('state') not in ('visible', 'missing'): continue
+            v = c.setdefault((r.get('to') or '').lower(), [0, 0])
+            v[0 if r['state'] == 'visible' else 1] += 1
+    except Exception:
+        pass
+    return c
+
+
+def big_main(o, pairs, wl, stopped):
+    """--big：找固定名單以外、3 萬粉以上、常發 BTC 熱門帖的中文帳號，給人挑進固定名單（2026-12-18 使用者：「其它大帳號也可以找找」）。
+    不排「以前回過」「已經關注我們」，改成標出來：回過而且每次被收的照 RULES「大帳號」那點不再回。"""
+    vis, per, why_n, known = visible_counts(), {}, {}, known_handles()
+    for i, h in pairs.items():
+        hl = h.lower()
+        if hl == HANDLE.lower(): continue
+        if hl in wl: why_n['已在固定名單'] = why_n.get('已在固定名單', 0) + 1; continue
+        if hl in stopped: why_n['停掉的帳號'] = why_n.get('停掉的帳號', 0) + 1; continue
+        try:
+            s = fetch(f'https://api.fxtwitter.com/2/status/{i}')['status']
+        except Exception:
+            why_n['讀不到'] = why_n.get('讀不到', 0) + 1; continue
+        time.sleep(0.25)
+        a = s.get('author') or {}
+        if (a.get('screen_name') or '').lower() != hl or s.get('replying_to'): continue
+        text, q = s.get('text') or '', (s.get('quote') or {}).get('text') or ''
+        f = a.get('followers') or 0
+        if not (o.min <= f <= o.max): why_n['粉絲數不在範圍'] = why_n.get('粉絲數不在範圍', 0) + 1; continue
+        if not zh(s): why_n['不是中文'] = why_n.get('不是中文', 0) + 1; continue
+        if SPAM.search(text): why_n['像廣告或導流'] = why_n.get('像廣告或導流', 0) + 1; continue
+        if not BTC.search(text + ' ' + q): why_n['沒講比特幣'] = why_n.get('沒講比特幣', 0) + 1; continue
+        p = per.setdefault(hl, {'a': a, 'posts': []})
+        p['posts'].append(s)
+    rows = []
+    for hl, p in per.items():
+        best = max(p['posts'], key=lambda s: s.get('views') or 0)
+        v = vis.get(hl, [0, 0])
+        rows.append((len(p['posts']), p['a'].get('followers') or 0, hl, p, best, v))
+    rows.sort(key=lambda r: (-r[0], -r[1]))
+    print(f'搜尋結果 {len(pairs)} 則 → 固定名單以外的大帳號 {len(rows)} 個（{o.min:,}–{o.max:,} 粉）')
+    print('\n| # | 帳號（粉絲） | 藍勾 | 搜到幾則 BTC 帖 | 以前主動回覆 看得到／被收 | 最熱那則 讚／回覆／瀏覽 | 開頭 | 連結 |')
+    print('|---|---|---|---|---|---|---|---|')
+    for n, (k, f, hl, p, s, v) in enumerate(rows[:o.top], 1):
+        a = p['a']
+        tag = ('回過、沒抽查到' if hl in known else '沒回過') if v == [0, 0] else f'{v[0]}／{v[1]}' + ('（每次被收，別加）' if v[0] == 0 and v[1] >= 2 else '')
+        print(f'| {n} | @{a.get("screen_name")}（{f:,}） | {"是" if (a.get("verification") or {}).get("verified") else "否"} | {k} | {tag} '
+              f'| {s.get("likes")}／{s.get("replies")}／{s.get("views")} | {(s.get("text") or "")[:40].replace(chr(10), " ").replace("|", "／")} | {s.get("url")} |')
+    if why_n:
+        print('\n排除：' + '、'.join(f'{w} {n} 則' for w, n in sorted(why_n.items(), key=lambda x: -x[1])))
+    print('\n這是帳號名單、不是這輪要回的帖：挑真人、常發 BTC 數據或觀點的，加進 watchlist.json 的 accounts（scan.py 之後每輪會掃）。'
+          '沒回過的先試一次；回過、每次被收的照 RULES「停掉的帳號」不加。')
 
 
 def main():
@@ -77,12 +139,15 @@ def main():
     ap.add_argument('--max', type=int, default=300_000)
     ap.add_argument('--top', type=int, default=30)
     ap.add_argument('--all', action='store_true', help='低於 7 分的也列')
+    ap.add_argument('--big', action='store_true', help='找固定名單以外的大帳號（熱門分頁、讚 30 以上、預設 3 萬粉以上），列帳號給人挑進固定名單')
     ap.add_argument('--list', choices=['xbangdan'], help='改用 from: 搜名單裡的帳號（xbangdan＝X榜單財經 1千-1万漲粉榜）')
     o = ap.parse_args()
+    if o.big and o.min == 1000:
+        o.min, o.max = 30_000, 5_000_000
 
     if o.urls or not o.files:
         print('逐個用內建瀏覽器打開，頁面載入後跑下面的 JS，回傳的陣列都存進同一個檔：\n')
-        for u in (xb_urls(o.hours) if o.list else urls(min(o.hours, 6))):
+        for u in (xb_urls(o.hours) if o.list else urls(24, True) if o.big else urls(min(o.hours, 6))):
             print(u)
         print('\nJS：\n' + JS)
         return
@@ -95,6 +160,9 @@ def main():
     W = json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     wl = {a['handle'].lower() for a in W}
     mutual = {a['h'].lower() for a in xb_accounts() if a['mutual']} if o.list else set()
+    if o.big:
+        stopped = {h.lower() for h in (json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8')).get('stopped') or {}).get('accounts', {})}
+        return big_main(o, pairs, wl, stopped)
     fol, fol_at = followers()
     known, skip, now = known_handles(), scan.done_ids(), time.time()
     if fol_at:
