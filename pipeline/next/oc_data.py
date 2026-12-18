@@ -460,7 +460,7 @@ def build(L, N, E, dn):
         return out
     c_rloss = dict(k='rloss', zh='已實現虧損（每日）', en='Realized Loss (daily)', f='usdM', dz='每天賠錢賣出的金額。連線是價格和認賠金額的關係：價格更低、認賠卻更少，叫背離。', de='The dollar amount sold at a loss each day. Lines link price lows and loss peaks: a lower price with smaller losses is a divergence.',
       modes=[dict(mz='近 150 天', me='Last 150 days', rows=rl['rows'], p=1, ser=[ser(2, zh='每日已實現虧損（百萬美元）', en='Daily realized loss ($M)', t='bar', col='dn', flag=4)], links=links(rl['chain'], 'ua', 'ub'),
-                  leg=[['k2', '搬家日', 'Internal-transfer day', 'box'], ['c4', '背離', 'Divergence', 'line'], ['dn', '背離被打破', 'Divergence broken', 'dash'], ['c5', '已實現虧損放大', 'Loss grows', 'dash']]),
+                  leg=[['k2', '搬家日或疑似搬錢包日', 'Internal-transfer or likely wallet-move day', 'box'], ['c4', '背離', 'Divergence', 'line'], ['dn', '背離被打破', 'Divergence broken', 'dash'], ['c5', '已實現虧損放大', 'Loss grows', 'dash']]),
              dict(mz='全部歷史', me='Full history', rows=rl['hist'], p=1, tf='sqrt', f='bp', ser=[ser(2, zh='已實現虧損 ÷ 市值', en='Realized loss ÷ market cap', col='dn', fill=1, w=1.1)], links=links(rl['hlinks'], 'ra', 'rb'),
                   leg=[['c4', '背離', 'Divergence', 'line'], ['dn', '背離被打破', 'Divergence broken', 'dash'], ['c5', '已實現虧損放大', 'Loss grows', 'dash']])])
     cp_ = rl.get('cap')
@@ -697,9 +697,15 @@ def build(L, N, E, dn):
         nowz = '%s 這一天 %s，是 %s 年以來 %s 天裡%s。' % (dz_(d1_), yz_(dl_['usd_m']), y0, format(nn, ','), '最大的一天' if rk == 1 else '第 %d 大' % rk)
         nowe = '%s came to %s, %s of %s days since %s. ' % (de_(d1_), ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, format(nn, ','), y0)
         if dl_['raw_m'] > dl_['usd_m'] + 1: nowz = nowz[:-1] + '（原本 %s，被當成搬錢包排除）。' % yz_(dl_['raw_m']); nowe = nowe[:-2] + ' (originally %s, excluded as a likely wallet move). ' % ye_(dl_['raw_m'])
+        # 2026-12-18 使用者「照建議做」：疑似搬錢包日（move_days.py：公鑰已曝光供給單日大跌＋長期持有者虧損集中在大額批次）圈出來；數字不扣，最新一天是的話標題和讀數講清楚
+        MV_ = [m for m in (o.get('moves') or {}).get('days') or [] if m['date'] >= dl_['from_']]; mv1 = next((m for m in MV_ if m['date'] == d1_), None)
+        mk6 += [dict(d=dn(m['date']), v=m['lth_m'], col='k2', up=1, zh='%d/%d' % (int(m['date'][5:7]), int(m['date'][8:10])) if m['date'] >= '2026' else None, en='%d/%d' % (int(m['date'][5:7]), int(m['date'][8:10])) if m['date'] >= '2026' else None) for m in MV_]
+        if mv1:
+            nowz += '其中 %d%%（%s）集中在少數大額交易，同一天公鑰已曝光的供給少 %.1f 萬顆，像交易所或託管把幣搬到新地址；扣掉這些批次是 %s，不拿去和低點那天比。' % (mv1['share'], yz_(mv1['batch_m']), -mv1['qx'] / 1e4, yz_(mv1['lth_m'] - mv1['batch_m']))
+            nowe += '%d%% of it (%s) sat in a few large transactions while supply with exposed public keys fell by %s BTC the same day, which looks like an exchange or custodian moving coins to new addresses; without those batches it is %s, so do not compare it with the loss at a price low. ' % (mv1['share'], ye_(mv1['batch_m']), format(-mv1['qx'], ','), ye_(mv1['lth_m'] - mv1['batch_m']))
         m6 = dict(mz='單日金額', me='Daily USD', hz='長期持有者單日已實現虧損（美元）', he='Long-term holder realized loss per day (USD)', hs=dict(v=dl_['usd_m'], f='usdM'), src='Bitview · {d}',
           f='usdM', p=2, hero=0, tf='sqrt', rows=dl_['rows'], marks=mk6, ser=[ser(1, zh='單日已實現虧損', en='Daily realized loss', col='c3', w=1.1)],
-          leg=[['c5', '圓圈：排除掉的日子（原本 10 億美元以上）', 'Circles: excluded days (originally $1B+)', 'ring']],
+          leg=[['c5', '圓圈：排除掉的日子（原本 10 億美元以上）', 'Circles: excluded days (originally $1B+)', 'ring']] + ([['k2', '灰圈：疑似搬錢包日（數字沒扣）', 'Grey rings: likely wallet-move days (not removed)', 'ring']] if MV_ else []),
           dz='這是什麼：長期持有者（幣放了 155 天以上沒動）每一天賠錢賣出的金額，直接用美元、不除以市值，可以和 Glassnode 那類「長期持有者已實現虧損」的圖對照。%s 年起。' % y0 +
              '怎麼看：下格是單日金額（縱軸開根號，小的日子也看得到），上格是 BTC 價格。' + nowz +
              '為什麼和 Glassnode 不一樣：Bitview 一個一個錢包算，交易所或託管機構把老幣搬到自己另一個錢包，也會被算成長期持有者賠錢賣；Glassnode 會把同一個人的地址合併，這種搬家不算。' + RULE +
@@ -717,7 +723,8 @@ def build(L, N, E, dn):
             ('排除的日子', 'Excluded days', '%d 天' % len(SF), '%d days' % len(SF), 'neu',
              '%s 年起長期持有者佔當天 90%% 以上、又是前後一週 5 倍以上的尖峰（1 億美元以上的）有 %d 天，最大是 %s 的 %s；換成前後一週的中位數。' % (y0, len(SF), dz_(sfm['date']), yz_(sfm['raw_m'])) if sfm else '沒有排除的日子。',
              '%d spikes of $100M+ since %s where long-term holders were 90%%+ of the day and 5x+ the surrounding week; the largest was %s on %s. Each is replaced by the week\'s median.' % (len(SF), y0, ye_(sfm['raw_m']), de_(sfm['date'])) if sfm else 'No excluded days.')],
-          '單日 %s，%s 年起%s' % (yz_(dl_['usd_m']), y0, '最大' if rk == 1 else '第 %d 大' % rk), 'Daily %s, %s since %s' % (ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, y0))
+          ('單日 %s，%d%% 是少數大額交易（疑似搬錢包）' % (yz_(dl_['usd_m']), mv1['share'])) if mv1 else '單日 %s，%s 年起%s' % (yz_(dl_['usd_m']), y0, '最大' if rk == 1 else '第 %d 大' % rk),
+          ('Daily %s, %d%% in a few large transactions (likely wallet moves)' % (ye_(dl_['usd_m']), mv1['share'])) if mv1 else 'Daily %s, %s since %s' % (ye_(dl_['usd_m']), 'the largest' if rk == 1 else 'number %d' % rk, y0))
         c_lthrl['modes'] = [dict(mz='佔市值', me='Share of market cap'), m6]
     dp_ = lr.get('disp')
     if dp_ and dp_.get('rows') and c_lthrl.get('modes'):   # 2026-12-09 使用者「加分散版」（回測見 lth_blocks.py）：扣掉單一區塊的大額批次，只留很多人一起賠的部分；只作讀值、不改偏向

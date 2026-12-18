@@ -116,6 +116,7 @@ def npl(L):
 
 def agepl(L):
     a = L['onchain']['agepl']; G = a['groups']
+    MV = [m for m in (L['onchain'].get('moves') or {}).get('days') or [] if 0 <= (dt.date.fromisoformat(a['date']) - dt.date.fromisoformat(m['date'])).days < 30]
     tp = sorted(range(len(G)), key=lambda i: -a['prof'][i])[:2]; tl = sorted(range(len(G)), key=lambda i: -a['loss'][i])[:2]
     sz = '6 個月以上的人佔已實現獲利 %.0f%%、已實現虧損 %.0f%%；認賠多是近期進場的人。' % (a['lth_prof'], a['lth_loss']) if a['lth_loss'] < 50 else '6 個月以上的人佔已實現獲利 %.0f%%、已實現虧損 %.0f%%。' % (a['lth_prof'], a['lth_loss'])
     se = 'Holders of 6+ months account for %.0f%% of realized profit and %.0f%% of realized loss%s.' % (a['lth_prof'], a['lth_loss'], '; most loss-taking is by recent buyers' if a['lth_loss'] < 50 else '')
@@ -123,7 +124,10 @@ def agepl(L):
         it('誰在獲利了結', 'Who takes profit', '%s %.0f%%' % (AGN[G[tp[0]]][0], a['prof'][tp[0]]), '%s %.0f%%' % (AGN[G[tp[0]]][1], a['prof'][tp[0]]), 'neu',
            '30 天已實現獲利 %s，其次是 %s（%.0f%%）。' % (yi(a['prof_m'], False), AGN[G[tp[1]]][0], a['prof'][tp[1]]), '%s of realized profit over 30 days; next is %s (%.0f%%).' % (bn(a['prof_m'], False), AGN[G[tp[1]]][1], a['prof'][tp[1]])),
         it('誰在認賠', 'Who takes losses', '%s %.0f%%' % (AGN[G[tl[0]]][0], a['loss'][tl[0]]), '%s %.0f%%' % (AGN[G[tl[0]]][1], a['loss'][tl[0]]), 'neu',
-           '30 天已實現虧損 %s，其次是 %s（%.0f%%）。' % (yi(a['loss_m'], False), AGN[G[tl[1]]][0], a['loss'][tl[1]]), '%s of realized loss over 30 days; next is %s (%.0f%%).' % (bn(a['loss_m'], False), AGN[G[tl[1]]][1], a['loss'][tl[1]]))]
+           '30 天已實現虧損 %s，其次是 %s（%.0f%%）。' % (yi(a['loss_m'], False), AGN[G[tl[1]]][0], a['loss'][tl[1]]), '%s of realized loss over 30 days; next is %s (%.0f%%).' % (bn(a['loss_m'], False), AGN[G[tl[1]]][1], a['loss'][tl[1]]))] + ([
+        it('疑似搬錢包', 'Likely wallet moves', '%d 天' % len(MV), '%d days' % len(MV), 'neu',   # 2026-12-18 使用者「照建議做」（move_days.py）
+           '30 天裡 %s 是疑似搬錢包的日子：長期持有者的虧損合計 %s，其中 %s 集中在少數大額交易，會把 6 個月以上那幾組的已實現虧損佔比墊高；不能全部當成老手在認賠。' % ('、'.join(md(m['date']) for m in MV), yi(sum(m['lth_m'] for m in MV), False), yi(sum(m['batch_m'] for m in MV), False)),
+           '%s in the last 30 days look like wallet moves: long-term holder losses of %s, %s of it in a few large transactions, which inflates the 6-month-plus groups\' share of realized loss; not all of it is seasoned holders selling at a loss.' % (', '.join(mde(m['date']) for m in MV), bn(sum(m['lth_m'] for m in MV), False), bn(sum(m['batch_m'] for m in MV), False)))] if MV else [])
 
 def rpl(L):
     if (L['onchain'].get('rpl365') or {}).get('w90') and L['onchain']['rpl365'].get('s7'): return None   # 2026-11-20 一年是預設、90 天改合計相除：讀數在 oc_data 組（兩個檢視各一份）
@@ -166,6 +170,15 @@ def rloss(L):
     out.append(it('二次背離之後', 'After a second divergence', '%d / %d' % (cb['r30']['up'], cb['r30']['n']), '%d / %d' % (cb['r30']['up'], cb['r30']['n']), 'neu',
                   '30 天後 %s（任一天 %d%%）；%d 次在 30 天內被打破。' % (st(cb['r30']), r['base30']['up'], cb['broken30']), '30 days on: %s (any day: %d%%); %d were broken within 30 days.' % (st(cb['r30'], False), r['base30']['up'], cb['broken30'])))
     out.append(it('投降之後', 'After capitulation', '%d / %d' % (cp['up'], cp['n']), '%d / %d' % (cp['up'], cp['n']), 'neu', '認賠比前一個峰值多 25%% 以上，30 天後 %s。' % st(cp), 'Losses 25%%+ above the prior peak; 30 days on: %s.' % st(cp, False)))
+    mv = [m for m in r.get('moves') or [] if m.get('ex_m') is not None and (dt.date.fromisoformat(r['date']) - dt.date.fromisoformat(m['date'])).days < 7]
+    if mv:   # 2026-12-18 使用者「照建議做」：最近 7 天有疑似搬錢包日（move_days.py）就放第一行，給扣掉大額批次之後的數字；原始數字不改
+        m = mv[-1]; ds = '、'.join(md(x['date']) for x in mv); dse = ', '.join(mde(x['date']) for x in mv)
+        out.insert(0, it('疑似搬錢包', 'Likely wallet moves', '%s 扣掉後 %s' % (md(m['date']), yi(m['ex_m'], False)), '%s ex-moves %s' % (mde(m['date']), bn(m['ex_m'], False)), 'neu',
+                         '%s 已實現虧損 %s，其中長期持有者 %s 集中在少數大額交易，同一天公鑰已曝光的供給少 %.1f 萬顆，像交易所或託管把幣搬到新地址；扣掉這些批次是 %s。最近 7 天疑似搬錢包日：%s（灰色柱子）。這幾天的認賠不拿去和低點那天比。' % (
+                             md(m['date']), yi(m['rl_m'], False), yi(m['batch_m'], False), -m['qx'] / 1e4, yi(m['ex_m'], False), ds),
+                         'On %s realized loss was %s, of which %s from long-term holders sat in a few large transactions, while supply with exposed public keys fell by %s BTC the same day, which looks like an exchange or custodian moving coins to new addresses; without those batches it is %s. Likely wallet-move days in the last 7 days: %s (grey bars). Do not compare these days with the loss at a price low.' % (
+                             mde(m['date']), bn(m['rl_m'], False), bn(m['batch_m'], False), format(-m['qx'], ','), bn(m['ex_m'], False), dse)))
+        out = out[:3]
     return sz, se, out
 
 def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：已實現虧損 ÷ 一年已實現獲利
@@ -256,10 +269,17 @@ def lthrl(L):   # 2026-12-04 拆卡：這張只講「賠錢賣得多兇」（佔
         out.append(it('進入最高 5% 之後', 'After entering the top 5%', '%d / %d 一年後較高' % (len(up), len(T5)), '%d / %d higher a year on' % (len(up), len(T5)), 'neu',
                       '2015 年起第一次進入最高 5%% 的 %d 次：一年後 %d 次比當時高%s。' % (len(T5), len(up), '，但 %s 這 %d 次半年內先再跌 %d%%–%d%%' % ('、'.join(ym(e['date']) for e in dd), len(dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else ''),
                       'Of %d first entries into the top 5%% since 2015, %d were higher a year later%s.' % (len(T5), len(up), '; %s first fell another %d%%–%d%% within six months' % (', '.join(yme(e['date']) for e in dd), min(-e['dd180'] for e in dd), max(-e['dd180'] for e in dd)) if dd else '')))
+    MV = [m for m in (L['onchain'].get('moves') or {}).get('days') or [] if (dt.date.fromisoformat(x['date']) - dt.date.fromisoformat(m['date'])).days < 7]
+    dp = x.get('disp') or {}
+    if MV and dp.get('usd7_m') is not None:   # 2026-12-18 使用者「照建議做」：7 天裡有疑似搬錢包日（move_days.py），摘要補一句扣掉大額批次的讀法（分散版）
+        sz += '其中 %s 是疑似搬錢包的日子（%s），扣掉大額批次是 %s、佔市值 %.2f%%。' % ('、'.join(md(m['date']) for m in MV), '少數大額交易', yz(dp['usd7_m']), dp['rel'])
+        se += ' %s look like wallet moves (a few large transactions); without large batches it is %s, %.2f%% of market cap.' % (', '.join(mde(m['date']) for m in MV), ye(dp['usd7_m']), dp['rel'])
     if dl.get('usd_m') is not None:
-        rk = dl['rank']; y0 = dl['from_'][:4]
+        rk = dl['rank']; y0 = dl['from_'][:4]; m1 = next((m for m in MV if m['date'] == x['date']), None)
         out.append(it('最近一天', 'Latest day', yz(dl['usd_m']), ye(dl['usd_m']), 'neu',
+                      ('%s 年以來 %s 天裡%s，但 %d%% 集中在少數大額交易、同一天公鑰已曝光的供給少 %.1f 萬顆，疑似搬錢包；扣掉是 %s。' % (y0, format(dl['n'], ','), '最大的一天' if rk == 1 else '第 %d 大' % rk, m1['share'], -m1['qx'] / 1e4, yz(m1['lth_m'] - m1['batch_m']))) if m1 else
                       '%s 年以來 %s 天裡%s（排除疑似搬錢包的尖峰之後）。' % (y0, format(dl['n'], ','), '最大的一天' if rk == 1 else '第 %d 大' % rk),
+                      ('%s of %s days since %s, but %d%% sat in a few large transactions while exposed-key supply fell by %s BTC: likely wallet moves; without them it is %s.' % ('The largest' if rk == 1 else 'Number %d' % rk, format(dl['n'], ','), y0, m1['share'], format(-m1['qx'], ','), ye(m1['lth_m'] - m1['batch_m']))) if m1 else
                       '%s of %s days since %s (after excluding likely wallet moves).' % ('The largest' if rk == 1 else 'Number %d' % rk, format(dl['n'], ','), y0)))
     return sz, se, out
 
