@@ -177,7 +177,9 @@ def rloss(L):
                          '%s 已實現虧損 %s，其中長期持有者 %s 集中在少數大額交易，同一天公鑰已曝光的供給少 %.1f 萬顆，像交易所或託管把幣搬到新地址；扣掉這些批次是 %s。最近 7 天疑似搬錢包日：%s（灰色柱子）。這幾天的認賠不拿去和低點那天比。' % (
                              md(m['date']), yi(m['rl_m'], False), yi(m['batch_m'], False), -m['qx'] / 1e4, yi(m['ex_m'], False), ds),
                          'On %s realized loss was %s, of which %s from long-term holders sat in a few large transactions, while supply with exposed public keys fell by %s BTC the same day, which looks like an exchange or custodian moving coins to new addresses; without those batches it is %s. Likely wallet-move days in the last 7 days: %s (grey bars). Do not compare these days with the loss at a price low.' % (
-                             mde(m['date']), bn(m['rl_m'], False), bn(m['batch_m'], False), format(-m['qx'], ','), bn(m['ex_m'], False), dse)))
+                             mde(m['date']), bn(m['rl_m'], False), bn(m['batch_m'], False), format(-m['qx'], ','), bn(m['ex_m'], False), dse),
+                         sh=('註：灰色柱子是疑似搬錢包的日子（%s）；%s 扣掉少數大額交易後是 %s（原本 %s）。' % (ds, md(m['date']), yi(m['ex_m'], False), yi(m['rl_m'], False)),
+                             'Note: grey bars are likely wallet-move days (%s); without the few large transactions %s is %s (raw %s).' % (dse, mde(m['date']), bn(m['ex_m'], False), bn(m['rl_m'], False)))))
         out = out[:3]
     return sz, se, out
 

@@ -47,15 +47,16 @@ def sth_ex(S, c, ms):
     """把疑似搬錢包的幣從短期持有者拿掉：幣一搬就算成短期持有者、成本記成當天收盤。S＝短期持有者顆數，c＝成本"""
     n = sum(m['btc'] for m in ms); v = sum(m['btc'] * m['px'] for m in ms)
     return (S * c - v) / (S - n) if S > n else None
-def it(kz, ke, vz, ve, tone, dz, de, view=0, cz='', ce=''):
-    return dict(kz=kz, ke=ke, vz=vz, ve=ve, tone=tone, dz=dz, de=de, view=view, cz=cz, ce=ce)
+def it(kz, ke, vz, ve, tone, dz, de, view=0, cz='', ce='', sh=None):
+    """sh＝(中, 英)：分享截圖也要看到的一句短註（2026-12-18 長文：疑似搬錢包的提示截圖看不到），page.html 放在頁尾上方"""
+    return dict(kz=kz, ke=ke, vz=vz, ve=ve, tone=tone, dz=dz, de=de, view=view, cz=cz, ce=ce, sh=sh)
 def say(k, sz, se, items):
     """組成卡片的 say：和 say_data.own 同一個格式，多一個 own＝1"""
     from say_data import heads, wan as wz
     out = []
     for q in items[:3]:
         hm, hme = heads(wz(q['dz']), q['de'])
-        out.append(dict(kz=q['kz'], ke=q['ke'], vz=wz(q['vz']), ve=q['ve'], tone=q['tone'] if q['tone'] in ('up', 'down', 'warn') else 'neu', dz=wz(q['dz']), de=q['de'], cz=q['cz'], ce=q['ce'], view=q['view'], hm=hm, hme=hme))
+        out.append(dict(kz=q['kz'], ke=q['ke'], vz=wz(q['vz']), ve=q['ve'], tone=q['tone'] if q['tone'] in ('up', 'down', 'warn') else 'neu', dz=wz(q['dz']), de=q['de'], cz=q['cz'], ce=q['ce'], view=q['view'], hm=hm, hme=hme, **({'sh': [wz(q['sh'][0]), q['sh'][1]]} if q.get('sh') else {})))
     h = HOW.get(k) or ({'hz': HOWX[k][0], 'he': HOWX[k][1]} if k in HOWX else {})
     return dict(items=out, sz=wz(sz), se=se, hz=list(h.get('hz') or []), he=list(h.get('he') or []), own=1)
 
