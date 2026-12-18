@@ -1768,7 +1768,8 @@ details.ol-pair > p { margin: 6px 0 0; padding-left: 10px; border-left: 2px soli
 .sy-read, .sy-view { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sy-view { margin-top: 4px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
 .sy-view .sy-t { color: var(--vc, var(--k2)); }
-.ol-brand { display: none; }
+.ol-brand { display: none; } .ol-shn { display: none; }
+html.share .ol-shn { display: block; margin: 8px 0 0; font-size: 13.6px; line-height: 1.5; color: var(--k2); }
 html.share *, html.share *::before, html.share *::after { animation: none !important; transition: none !important; }
 html.share .oc.io .fc:not(.in) { opacity: 1 !important; }
 html.share .ol-ctl, html.share .fx-b, html.share .ol-how, html.share .sy-m, html.share .sy-view, html.share .ol-say.v2 .sy-c, html.share .sy-tag, html.share .ol-pr, html.share .ol-sig, html.share .more { display: none !important; }
@@ -3167,6 +3168,7 @@ function initOC() {
     else { ol.dataset.kind = 't'; ol.innerHTML = `<div class="ol-a">${head}${big}${howH}</div><div class="ol-b"><div class="ol-lg">${LG.map(e => e.html).join('')}</div>${s.yt ? `<p class="ol-yt">${esc(T(s.yt[0], s.yt[1]))}</p>` : ''}<div class="ol-c" id="oc-c${key}"></div></div>`; tidy(ol, sayH, sigH); L = leadChart($('#oc-c' + key), c, key, t0); }
     if (c.pano && !c.na) panoBind(ol, c, key);
     { const art = ol.closest('.fc'); if (art) art.style.setProperty('--tc', tcv || 'var(--k2)'); }
+    { const q = SHARE && !c.na && c.say && (c.say.items || []).find(x => x.sh); if (q) ol.insertAdjacentHTML('beforeend', `<p class="ol-shn">${esc(T(q.sh[0], q.sh[1]))}</p>`); }   /* 2026-12-18 讀數藏起來的分享截圖，也要看到疑似搬錢包這類短註（reads.it 的 sh） */
     if (!c.na && !c.go) ol.insertAdjacentHTML('beforeend', `<p class="ol-brand"><b>Daybreak</b><span>daybreak.aronlab.dev</span><span>${src ? esc(T('資料：', 'Data: ') + src) + ' · ' : ''}${T('截至 ', 'As of ')}${D.date.replace(/-/g, '/')}</span></p>`);   /* 分享模式才顯示（⑮） */
     ol.dataset.ck = c.k; if (d3on) ol.dataset.d3 = '1'; else delete ol.dataset.d3;
     return { c, s, L, t0, key, lg: LG.filter(e => e.get).map(e => ({ el: document.getElementById(e.id), get: e.get })), items: [] };
