@@ -131,6 +131,7 @@ for _sec, _k in (('onchain', 'qexp'), ('onchain', 'spl'), ('deriv', 'svol'), ('d
     out[_sec][_k] = td.get(_k)
     _o = (_ol.get(_sec) or {}).get(_k)
     if not out[_sec][_k] and _o and (dt.date.fromisoformat(td['bar_date']) - dt.date.fromisoformat(_o['date'])).days <= 4: out[_sec][_k] = dict(_o, stale=True)
+out['onchain']['moves'] = td.get('moves')   # 2026-12-18 疑似搬錢包日（move_days.py）：rloss、lthrl、agepl 的讀數和每日寫稿用
 if td.get('stress'): out['chips']['stress'] = td['stress']   # 2026-11-07 賣壓累積與動能品質（本站自製，取代 11/05 的短期壓力分數）
 if out['flows'].get('premium3') is not None: out['flows']['premium3']['usdt_hist'] = [[dn(x['date']), x['usdt_prem']] for x in idx if x.get('usdt_prem') is not None]
 # 2026-11-08 清算熱力圖的長期範圍（約 200 KB）另存 data/liq_long.json，網頁點「2 年」才載入；這次沒取到就沿用舊檔。latest.json 只記它的時間（網頁用來避開瀏覽器快取）
