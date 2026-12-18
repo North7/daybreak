@@ -730,6 +730,12 @@ def build(L, N, E, dn):
         T5d = [e for e in dp_.get('top5') or [] if e['full']]; u5 = sum(1 for e in T5d if e['r365'] > 0); w5 = [e for e in T5d if e['dd180'] <= -30]
         rkz = '2015 年以來最高' if cu_['rank'] == 1 else '2015 年以來第 %d 高' % cu_['rank']; rke = 'the highest since 2015' if cu_['rank'] == 1 else 'number %d since 2015' % cu_['rank']
         pbz = '、'.join('%s %s' % (ym_(q['date']), pc_(q['rel'])) for q in PB_); pbe = ', '.join('%s %s' % (yme_(q['date']), pc_(q['rel'])) for q in PB_)
+        # 2026-12-18 長文回報：cur 是近 30 天的高點（12/08 0.89%），rank 也是它的；現值（0.56%）不是同一天時，標題和讀數不能把 rank 接在現值後面
+        now_ = cu_['date'] == lr['date']; cdz = '%d/%02d' % (int(cu_['date'][5:7]), int(cu_['date'][8:10])); cde = '%s %d' % (MON_[int(cu_['date'][5:7]) - 1], int(cu_['date'][8:10]))
+        hdz = '扣掉批次 %s，%s' % (pc_(dp_['rel']), rkz) if now_ else '扣掉批次 %s，低於 %s 的高點 %s（%s）' % (pc_(dp_['rel']), cdz, pc_(cu_['rel']), rkz)
+        hde = 'Ex-batches %s, %s' % (pc_(dp_['rel']), rke) if now_ else 'Ex-batches %s, below the %s high of %s (%s)' % (pc_(dp_['rel']), cde, pc_(cu_['rel']), rke)
+        rdz = ('這是 %s；之前最高 %s。' % (rkz, pbz)) if now_ else ('近 30 天的高點是 %s 的 %s，%s；之前最高 %s。現在 2015 年以來的百分位 %.1f。' % (cdz, pc_(cu_['rel']), rkz, pbz, dp_['pct']))
+        rde = (' This is %s; the previous highs were %s.' % (rke, pbe)) if now_ else (' The 30-day high was %s on %s, %s; the previous highs were %s. Today sits at the %.1fth percentile since 2015.' % (pc_(cu_['rel']), cde, rke, pbe, dp_['pct']))
         nz = '最近 7 天扣掉大額批次後，長期持有者認賠 %s，佔市值 %s。原始是 %s（%s），其中 %s 集中在少數區塊。' % (yz_(dp_['usd7_m']), pc_(dp_['rel']), yz_(dp_['raw7_m']), pc_(lr['rel']), yz_(dp_['batch7_m']))
         ne = 'Over the last 7 days, excluding large batches, long-term holders sold %s at a loss, %s of market cap. The raw figure is %s (%s), of which %s sat in a handful of blocks.' % (ye_(dp_['usd7_m']), pc_(dp_['rel']), ye_(dp_['raw7_m']), pc_(lr['rel']), ye_(dp_['batch7_m']))
         btz = ('第一次進入最高 5%%（走完一年的）有 %d 次，%d 次一年後比當時高，%d 次半年內先再跌 30%% 以上；和原始的差不多，扣掉批次沒有比較準。' % (len(T5d), u5, len(w5))) if T5d else ''
@@ -745,12 +751,12 @@ def build(L, N, E, dn):
              'How to read it: the solid line excludes batches, the faint dashed line is raw (square-root axis so small moves stay visible). The wider the gap, the more the loss sat in a few large transactions, such as exchanges reorganising wallets in 2023 or a custodian moving coins bought in 2025 to new addresses on Dec 8, 2026. '
              'Caveats: a batch can be a wallet move or a large institution really selling (the 2022 Celsius and 3AC forced sales were also concentrated in a few blocks), and this cannot tell them apart, so it is another reading, not an exclusion. ' + bte + ' Reading only.')
         m7['say'] = own([
-            ('最近 7 天（扣掉批次）', 'Last 7 days (ex-batches)', pc_(dp_['rel']), pc_(dp_['rel']), 'neu', nz + '這是 %s；之前最高 %s。' % (rkz, pbz), ne + ' This is %s; the previous highs were %s.' % (rke, pbe)),
+            ('最近 7 天（扣掉批次）', 'Last 7 days (ex-batches)', pc_(dp_['rel']), pc_(dp_['rel']), 'neu', nz + rdz, ne + rde),
             ('扣掉的批次', 'Batches removed', yz_(dp_['batch7_m']), ye_(dp_['batch7_m']), 'neu',
              '最近 7 天有 %s 集中在少數區塊。批次可能是搬家，也可能是大機構真的在賣，分不出來。' % yz_(dp_['batch7_m']),
              '%s of the last 7 days sat in a few blocks. A batch can be a wallet move or a large institution selling; this cannot tell which.' % ye_(dp_['batch7_m'])),
             ('拿來預測', 'As a signal', '只作讀值', 'Reading only', 'neu', btz or '樣本不夠。', bte or 'Not enough samples.')],
-          '扣掉批次 %s，%s' % (pc_(dp_['rel']), rkz), 'Ex-batches %s, %s' % (pc_(dp_['rel']), rke))
+          hdz, hde)
         c_lthrl['modes'].append(m7)
     def card_(k, zh, en, V_):   # 第一個檢視當卡片本身，其餘是檢視
         if not V_: return None
