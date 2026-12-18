@@ -566,31 +566,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$18M: −$5M above price and −$13M below.
+Neutral: Total gamma within 45 days is −$18M: −$4M above price and −$13M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-18 00:40 UTC
+Source: Deribit · 12-18 00:55 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $41.2K–$42.5K (−6.6%) and above $48.7K–$49.8K (+9.9%).
+Bullish: The brightest band below is $41.2K–$42.5K (−7.5%) and above $48.7K–$49.8K (+8.8%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 00:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 01:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $636M of bids and $364M of asks, a ratio of 1.75: thicker support below.
+Bullish: Within ±15%: $636M of bids and $378M of asks, a ratio of 1.68: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-18 00:43 UTC
+Source: 13 exchanges · ±15% · snapshot 12-18 01:01 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -616,7 +616,7 @@ Page: https://daybreak.aronlab.dev/en/charts/k20/
 
 ### Order book balance: more bids below than asks above?
 
-Neutral: Within 15% of price, spot bids exceed asks by +47%; +43% on average over the last 7 days.
+Neutral: Within 15% of price, spot bids exceed asks by +45%; +43% on average over the last 7 days.
 
 What it shows: What it is: one order-book snapshot a day at 00:05 UTC; within a band around price, (bids − asks) ÷ (bids + asks). Positive means more orders waiting to buy below than to sell above; negative the reverse. How to read it: the thick green line counts only four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex) within ±15%, the main line; the thin line adds three perpetual venues (Deribit, Kraken, Hyperliquid); the dashed line is ±5% near price. The circle marks the most bid-heavy day. The price line turns green on days when spot bids lead by 30% or more (bids about 1.86 times asks), after Glassnode's deep order-book bid-lean chart; 19 of 73 days so far, including today. Caveats: orders can be pulled at any time, and the further from price the cheaper they are to place and pull, so "bids below" is not "support that holds"; one snapshot a day misses intraday moves. Data starts on 2026-10-06 with 73 days, too short to say whether today is unusual, and there is no backtest; Glassnode's chart marks its top 5% since 2020, while our 30% is a fixed line, not the same yardstick. A reading only.
 
@@ -998,7 +998,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.43%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.42%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (46 days so far).
 
@@ -1194,7 +1194,7 @@ Page: https://daybreak.aronlab.dev/en/charts/supliq/
 
 ### Spot taker buy − sell (OKX)
 
-Bearish: Taker buys minus sells over 7 days: −2,162 BTC.
+Bearish: Taker buys minus sells over 7 days: −2,147 BTC.
 
 What it shows: Market buys minus market sells of spot BTC on OKX. During a drop, taker selling that fades and turns to net buying means fewer people are dumping and someone has started to buy actively. OKX only; daily bars use UTC+8 days, and the hourly view covers the last 7 days with each bar placed at the end of its hour.
 
@@ -1479,19 +1479,19 @@ Page: https://daybreak.aronlab.dev/en/charts/volspk/
 
 ### Implied volatility term structure
 
-Bearish: 7-day 66.6%, 90-day 63.0%: a +3.6-point gap (inverted: the front is dearer).
+Bearish: 7-day 66.7%, 90-day 63.1%: a +3.6-point gap (inverted: the front is dearer).
 
-What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 66.6% and 90 days 63.0%, near-dated is pricier: inverted.
+What it shows: At-the-money implied volatility for each expiry, against days to expiry. Longer-dated above near-dated is the calm-market shape; near-dated above longer-dated is an inversion, meaning the market sees more risk in the next few days. Now 7 days is 66.7% and 90 days 63.1%, near-dated is pricier: inverted.
 
-Source: Deribit mark IV · at the money · snapshot 2026-12-18 00:40 UTC
+Source: Deribit mark IV · at the money · snapshot 2026-12-18 00:55 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.6K and $54.9K, with a 59% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $35.5K and $54.9K, with a 59% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.6K to $54.9K; at the 2027/09/24 expiry the median is $44.4K, with a 59% chance of settling below the realized price $49.9K and 27% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.5K to $54.9K; at the 2027/09/24 expiry the median is $44.4K, with a 59% chance of settling below the realized price $49.9K and 27% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
@@ -1517,7 +1517,7 @@ Page: https://daybreak.aronlab.dev/en/charts/prem/
 
 ### Put/call ratio and risk reversal
 
-Bearish: 25-delta risk reversal −14.13: puts are dearer, so the market is buying downside protection; put/call ratio 0.80.
+Bearish: 25-delta risk reversal −14.09: puts are dearer, so the market is buying downside protection; put/call ratio 0.80.
 
 What it shows: Two readings of which way the options market leans. A put ÷ call ratio above 1 (the tick) means more hedging or bearish positions than bullish ones; the risk reversal compares equally distant calls and puts, and negative means puts cost more, so the market is buying downside protection. Both have been saved daily since 2026-11-08 (40 readings so far); a history chart needs more of them.
 
@@ -1563,9 +1563,9 @@ Page: https://daybreak.aronlab.dev/en/charts/oieth/
 
 ### Hyperliquid big accounts
 
-Neutral: Net short 1,713 BTC, up 198 BTC from the day before
+Neutral: Net short 1,711 BTC, up 200 BTC from the day before
 
-What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-17: longs 12,622 BTC (131 accounts), shorts 14,335 BTC (150 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 44 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
+What it shows: BTC perpetual positions of the top 2,000 Hyperliquid accounts by equity (about $1.2M in equity and up), scanned once after each daily close and stored as totals only. 2026-12-17: longs 12,620 BTC (130 accounts), shorts 14,331 BTC (151 accounts). These are actual positions, not estimates. Big accounts include market makers and hedgers (long spot, short perps), so a standing net short is normal: read the change, not the level. History starts 2026-11-04 and covers only 44 days so far, because Hyperliquid does not expose past positions; other providers define "whales" differently, so their numbers will not match. "Profitable accounts" are those with a positive all-time profit on the leaderboard, recorded since 2026-11-18: on that day all accounts were net short 1,756 BTC, profitable ones 5,418 BTC, and excluding high-turnover, market-maker-like accounts only 318 BTC, so "smart money" figures depend heavily on the definition. One exchange only. A reading only.
 
 Source: Hyperliquid · 12/17
 
