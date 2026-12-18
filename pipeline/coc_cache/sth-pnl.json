@@ -1,5 +1,4 @@
-{"fetched_utc": "2026-12-18T03:05:42+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/realisedpnl_bycohort_2/realisedpnl_bycohort_2_light.html", "rows": [
-["2022-11-09", 4545.23, 15433.38],
+{"fetched_utc": "2026-12-18T05:51:11+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/realisedpnl_bycohort_2/realisedpnl_bycohort_2_light.html", "rows": [
 ["2022-11-10", 5548.8, 16703.61],
 ["2022-11-11", 5656.28, 19672.86],
 ["2022-11-12", 5214.6, 18879.4],
@@ -1498,5 +1497,6 @@
 ["2026-12-14", 4323.06, 35632.2],
 ["2026-12-15", 4175.12, 37480.23],
 ["2026-12-16", 3840.18, 43485.06],
-["2026-12-17", 4218.75, 49309.27]
+["2026-12-17", 4279.47, 50666.56],
+["2026-12-18", 4571.97, 55082.19]
 ]}
