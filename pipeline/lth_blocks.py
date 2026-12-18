@@ -46,6 +46,12 @@ def refresh(mcap):
     fh = _j(API % ('first_height', 'day1') + '?start=0')
     H = [((D0 + dt.timedelta(fh['start'] + k)).isoformat(), h) for k, h in enumerate(fh['data']) if h is not None]
     rng = [(H[i][0], H[i][1], H[i + 1][1]) for i in range(len(H) - 1) if H[i][0] >= FROM]   # 最後一天還沒過完、沒有下一天的起點，不算
+    # 2026-12-18：每日流程 00:1x UTC 跑時，Bitview 常常已經有昨天的日數字、但下一天的 first_height 還沒出來，昨天就被漏掉，
+    #   分散版因為最後一天對不上整段不畫（12/17 長期持有者單日 53.6 億、85% 是大額批次，首頁寫稿時剛好沒有分散版）。
+    #   最後一天在 UTC 已經過完時，終點改用 Bitview 逐區塊序列目前的最後一個區塊；之後幾次執行會重算最近 REDO 天，補齊漏掉的區塊
+    if H and H[-1][0] >= FROM and H[-1][0] < dt.datetime.now(dt.timezone.utc).date().isoformat():
+        tail = _j(API % ('lth_realized_loss', 'height') + '?start=%d' % H[-1][1]).get('data') or []
+        if len(tail) >= 100: rng.append((H[-1][0], H[-1][1], H[-1][1] + len(tail)))
     if not rng: raise RuntimeError('Bitview first_height 沒有資料')
     old = sorted(C); st = (dt.date.fromisoformat(old[-1]) - dt.timedelta(REDO)).isoformat() if old and old[0] <= FROM else FROM
     todo = [r for r in rng if r[0] >= st]
