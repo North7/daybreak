@@ -220,6 +220,10 @@
   {
    "date": "2026-12-16",
    "id": "cycle/cyccmp"
+  },
+  {
+   "date": "2026-12-17",
+   "id": "onchain/npl"
   }
  ]
 }
