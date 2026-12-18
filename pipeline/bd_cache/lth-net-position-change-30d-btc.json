@@ -1,5 +1,4 @@
-{"m": "lth-net-position-change-30d-btc", "fetched_utc": "2026-12-17T22:40:59+00:00", "rows": [
-{"d":"2022-12-17","lthNetPositionChange30dBtc":74732.40469827},
+{"m": "lth-net-position-change-30d-btc", "fetched_utc": "2026-12-18T22:40:37+00:00", "rows": [
 {"d":"2022-12-18","lthNetPositionChange30dBtc":26241.27361683},
 {"d":"2022-12-19","lthNetPositionChange30dBtc":14673.38635991},
 {"d":"2022-12-20","lthNetPositionChange30dBtc":56336.24115351},
@@ -1459,5 +1458,6 @@
 {"d":"2026-12-13","lthNetPositionChange30dBtc":-1375503.2063344},
 {"d":"2026-12-14","lthNetPositionChange30dBtc":-1402165.71789589},
 {"d":"2026-12-15","lthNetPositionChange30dBtc":-1415856.63517103},
-{"d":"2026-12-16","lthNetPositionChange30dBtc":-1501374.6718519}
+{"d":"2026-12-16","lthNetPositionChange30dBtc":-1501374.6718519},
+{"d":"2026-12-17","lthNetPositionChange30dBtc":-1651034.96891058}
 ]}
