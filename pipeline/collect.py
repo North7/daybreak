@@ -1127,7 +1127,9 @@ if BV:
     try:   # 2026-12-18 使用者「照建議做」：疑似搬錢包日＝公鑰已曝光供給單日大跌＋長期持有者虧損集中在大額批次（move_days.py）；只標出來，原始數列不改
         import move_days
         if (R.get('qexp') or {}).get('big1d') and locals().get('_lb'):
-            R['moves'] = dict(days=move_days.flags(R['qexp']['big1d'], _lb, BV.get('rloss'), {m['date']: m['lth_loss'] for m in (EXB or {}).get('moves') or []}), note=move_days.NOTE)
+            _kl, _kb = {}, {}
+            for m in (EXB or {}).get('moves') or []: _kl[m['date']] = _kl.get(m['date'], 0) + (m.get('lth_loss') or 0); _kb[m['date']] = _kb.get(m['date'], 0) + (m.get('btc') or 0)   # 同一天可能有兩批（12/12），要加總
+            R['moves'] = dict(days=move_days.flags(R['qexp']['big1d'], _lb, BV.get('rloss'), _kl, globals().get('PXC') or {}, _kb), note=move_days.NOTE)
     except Exception as e: errors.append(f'move_days {e}')
     # 2026-11-08 使用者要求：短期持有者供給 90 天變化（sthd）
     try: R['sthd'] = stage_viz.sthd_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_tops'])

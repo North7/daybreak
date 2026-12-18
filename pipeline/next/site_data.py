@@ -209,6 +209,15 @@ def build(L, N, E, dn):
               ('變厚最多', 'Thickened most', '+%s 萬顆' % wz(up[0][1]) if up else '—', '+%sK BTC' % ke(up[0][1]) if up else '—', 'neu',
                '%s 到 %s 這 %d 天，變厚最多的三格：%s。幣最後一次在鏈上移動的價位，就是它在這張圖上的位置；一格變厚，代表有幣在這個價位換了手或換了地址。' % (md(uc['prev']), md(uc['date']), uc['days'], lz),
                'From %s to %s (%d days), the three buckets that thickened most: %s. A coin sits at the price where it last moved on-chain; a bucket thickens when coins change hands or addresses at that price.' % (uc['prev'], uc['date'], uc['days'], le))]
+        from reads import mvs as _mvs, mde as _mde
+        _ms = _mvs(L, uc['date'], uc['days']); _mn = sum(m['btc'] for m in _ms); _ml = sum(m['btc'] for m in _ms if (m.get('cost') or 0) > uc['hi'])
+        if _ms:   # 2026-12-18 使用者「都是1」：疑似搬錢包的幣（move_days.py）原本成本在這 7 天最高價之上的，算在「賠錢移動」裡；第一行講清楚，數字不改
+            _cs = [m['cost'] for m in _ms if m.get('cost')]
+            it.insert(0, ('疑似搬錢包', 'Likely wallet moves', '約 %s 萬顆' % wz(_mn), '~%sK BTC' % ke(_mn), 'neu',
+               '%s 約 %s 萬顆疑似是搬錢包（少數大額交易、舊地址整包轉到新地址）%s，這批算在「賠錢移動」裡的約 %s 萬顆，移到新地址也算在當天價格那幾格。扣掉之後，賠錢移動約 %s 萬顆、賺錢移動 %s 萬顆。' % (
+                   '、'.join(md(m['date']) for m in _ms), wz(_mn), '，原本成本推算約 $%s–%s' % (format(round(min(_cs), -3), ','), format(round(max(_cs), -3), ',')) if _cs else '', wz(_ml), wz(max(0, lo_ - _ml)), wz(ga_)),
+               'About %sK BTC moved on %s in a few large transactions, old addresses sending whole batches to new ones%s. About %sK of it counts as moved at a loss, and the new addresses sit at that day\'s price. Without it, about %sK moved at a loss and %sK at a profit.' % (
+                   ke(_mn), ', '.join(_mde(m['date']) for m in _ms), ', with an estimated original cost of $%s–%s' % (format(round(min(_cs), -3), ','), format(round(max(_cs), -3), ',')) if _cs else '', ke(_ml), ke(max(0, lo_ - _ml)), ke(ga_))))
         if uc.get('thin') and uc.get('thick'):
             tn, tk = uc['thin'], uc['thick']
             it.append(('現價附近最薄', 'Thinnest near price', '%gK' % (tn['p'] / 1000), '%gK' % (tn['p'] / 1000), 'neu',
@@ -219,7 +228,7 @@ def build(L, N, E, dn):
           dist=dict(kind='sign', pg=0, step=uc['width'], rows=uc['rows'], unit='dbtc', now=1, la=['變薄', 'Thinner'], lb=['變厚', 'Thicker'],
                     zone=[uc['lo'], uc['hi'], '這 7 天的價格範圍', 'Price range of these 7 days'],
                     leg=[['up', '變厚：有幣在這個價位移動進來', 'Thicker: coins moved in at this price'], ['dn', '變薄：原本在這個價位的幣移走了', 'Thinner: coins that sat at this price moved away']]),
-          say=own(it, '%s 萬顆換了價位：賠錢移動 %s 萬、賺錢移動 %s 萬' % (wz(out_), wz(lo_), wz(ga_)), '%sK BTC changed price: %sK at a loss, %sK at a profit' % (ke(out_), ke(lo_), ke(ga_))),
+          say=own(it, '%s 萬顆換了價位：賠錢移動 %s 萬、賺錢移動 %s 萬%s' % (wz(out_), wz(lo_), wz(ga_), '（約 %s 萬疑似搬錢包）' % wz(_mn) if _ms else ''), '%sK BTC changed price: %sK at a loss, %sK at a profit%s' % (ke(out_), ke(lo_), ke(ga_), ' (about %sK likely wallet moves)' % ke(_mn) if _ms else '')),
           dz='籌碼分布（URPD）今天減 7 天前，每 $1,000 一格。往右的綠色是變厚，往左的紅色是變薄；灰底是這 7 天的價格範圍。幣一移動，原本的那一格變薄、移動當時價位的那一格變厚，所以變厚的格子都在灰底裡。看變薄的格子在哪，就知道這些幣原本的成本：在灰底上方的，是比現在貴的時候買的，移動時是賠的；在灰底下方的，移動時是賺的。鏈上移動不一定是買賣，交易所整理錢包、換地址也算；資料是逐筆 UTXO，沒有做實體歸併，和「籌碼分布」那張每 $2,000 一格的來源不同，數字會有小差異。只作讀值。',
           de='Today\'s supply distribution (URPD) minus the one from 7 days ago, in $1,000 buckets. Green bars to the right thickened, red bars to the left thinned; the grey band is the price range of these 7 days. When a coin moves, its old bucket thins and the bucket at the price of the move thickens, so the thickening sits inside the grey band. Where the thinning sits tells you what those coins cost: above the band they were bought higher and moved at a loss; below it they moved at a profit. On-chain moves are not all sales: exchange wallet reshuffles and address changes count too. The data is per UTXO with no entity adjustment and comes from a different source than the $2,000-bucket distribution chart, so figures differ slightly. A reading only.')
     X['cohort'] = dict(k='cohort', zh='長短期持有者供給', en='Long- vs short-term holder supply', hz='短期持有者平均成本', he='STH average cost',

@@ -35,6 +35,18 @@ def mde(d): return '%s %d' % (MON[int(d[5:7]) - 1], int(d[8:10]))
 def ymde(d): return '%s %d, %s' % (MON[int(d[5:7]) - 1], int(d[8:10]), d[:4])
 def yme(d): return '%s %s' % (MON[int(d[5:7]) - 1], d[:4])
 def ord_en(n): n = int(round(n)); return '%d%s' % (n, 'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+def mvs(L, d1, days):
+    """疑似搬錢包日（move_days.py）裡，d1 之前 days 天內（不含 d1 減 days 那天、含 d1）有收盤價和顆數的那幾天。2026-12-18 使用者「都是1」：籌碼、成本線的卡也標出來"""
+    import datetime as _dt
+    e = _dt.date.fromisoformat(d1); r = []
+    for m in ((L.get('onchain') or {}).get('moves') or {}).get('days') or []:
+        if m.get('px') and m.get('btc') and 0 <= (e - _dt.date.fromisoformat(m['date'])).days < days: r.append(m)
+    return r
+def dlist(ms, en=False): return (', ' if en else '、').join((mde if en else md)(m['date']) for m in ms)
+def sth_ex(S, c, ms):
+    """把疑似搬錢包的幣從短期持有者拿掉：幣一搬就算成短期持有者、成本記成當天收盤。S＝短期持有者顆數，c＝成本"""
+    n = sum(m['btc'] for m in ms); v = sum(m['btc'] * m['px'] for m in ms)
+    return (S * c - v) / (S - n) if S > n else None
 def it(kz, ke, vz, ve, tone, dz, de, view=0, cz='', ce=''):
     return dict(kz=kz, ke=ke, vz=vz, ve=ve, tone=tone, dz=dz, de=de, view=view, cz=cz, ce=ce)
 def say(k, sz, se, items):
