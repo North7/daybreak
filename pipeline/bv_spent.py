@@ -55,6 +55,8 @@ def build(last, S=None, pxc=None):
     # P2PK 一週減少的排名：比這次少得更多的上一次在哪天
     prev = [i for i in pk7 if pk7[i] <= cpk7 and i < N - 30]
     qexp['p2pk_prev'] = day(max(prev)) if prev else None
+    # 2026-12-18 單日少 5 萬顆以上的每一天（move_days.py 拿它配長期持有者虧損的大額批次，標疑似搬錢包日）
+    qexp['big1d'] = [[day(i), round(ex[i] - ex[i - 1])] for i in range(a12, N) if ex[i] and ex[i - 1] and ex[i] - ex[i - 1] <= -50000]
 
     # ── 2 花出去的幣：獲利 vs 虧損 ──
     P, L = S['transfer_volume_in_profit_sum_24h'], S['transfer_volume_in_loss_sum_24h']

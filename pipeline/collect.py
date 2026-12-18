@@ -1124,6 +1124,11 @@ if BV:
             except Exception: _lb = None
         R['lthrl'] = stage_viz.lthrl_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_bottoms'], _md['cycle_tops'], lblk=_lb)
     except Exception as e: errors.append(f'bitview lthrl {e}')
+    try:   # 2026-12-18 使用者「照建議做」：疑似搬錢包日＝公鑰已曝光供給單日大跌＋長期持有者虧損集中在大額批次（move_days.py）；只標出來，原始數列不改
+        import move_days
+        if (R.get('qexp') or {}).get('big1d') and locals().get('_lb'):
+            R['moves'] = dict(days=move_days.flags(R['qexp']['big1d'], _lb, BV.get('rloss'), {m['date']: m['lth_loss'] for m in (EXB or {}).get('moves') or []}), note=move_days.NOTE)
+    except Exception as e: errors.append(f'move_days {e}')
     # 2026-11-08 使用者要求：短期持有者供給 90 天變化（sthd）
     try: R['sthd'] = stage_viz.sthd_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_tops'])
     except Exception as e: errors.append(f'bitview sthd {e}')
@@ -1178,7 +1183,7 @@ if BV:
         _md2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
         _pxc, _trf = globals().get('PXC') or {}, (R.get('cohort') or {}).get('transfers') or []
         for _k, _fn in (('quant', lambda: oc_extra.quant_viz(BV, _pxc, LAST, _md2['cycle_bottoms'])), ('sthl', lambda: oc_extra.sthl_viz(BV, _pxc, LAST)),
-                        ('rup', lambda: oc_extra.rup_viz(BV, _pxc, LAST, _md2['cycle_tops'])), ('rupl', lambda: oc_extra.rupl_viz(BV, _pxc, LAST)), ('rloss', lambda: oc_extra.rloss_viz(BV, _pxc, LAST, _trf)),
+                        ('rup', lambda: oc_extra.rup_viz(BV, _pxc, LAST, _md2['cycle_tops'])), ('rupl', lambda: oc_extra.rupl_viz(BV, _pxc, LAST)), ('rloss', lambda: oc_extra.rloss_viz(BV, _pxc, LAST, _trf, moves=R.get('moves'))),
                         ('lsrchg', lambda: oc_extra.lsrchg_viz(BV, _pxc, LAST, _md2['cycle_bottoms'], _md2['cycle_tops'])),
                         ('dd', lambda: oc_extra.dd_viz(BV, _pxc, LAST, _md2['cycle_bottoms'], _md2['cycle_tops'])),   # 2026-11-13 離高點的回撤
                         ('avgd', lambda: oc_extra.avg_viz(BV, _pxc, LAST, _md2['cycle_tops'])),   # 2026-11-15 離成本線和均線多遠

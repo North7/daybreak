@@ -304,7 +304,7 @@ def _rl_cap(bv, D, P, L, skip, ix, step=4):
                 note='7 日平均的每日已實現虧損 ÷ 過去 365 天已實現獲利合計（萬分之／天）；門檻＝到當天為止的歷史第 95 百分位；Bitview，不是實體調整；只作讀值')
 
 
-def rloss_viz(bv, px, last, transfers=(), days=420, show=150):
+def rloss_viz(bv, px, last, transfers=(), days=420, show=150, moves=None):
     P = _P(bv, px); L = bv.get('rloss') or {}
     D = [d for d in sorted(L) if d <= last and P(d) and _supply(bv, d)]
     if len(D) < 1500: return None
@@ -345,7 +345,8 @@ def rloss_viz(bv, px, last, transfers=(), days=420, show=150):
         if not w or rel[d] < 2 * st.median(w): continue
         if rel[d] < max(rel[D[k]] for k in range(max(0, j - 5), min(len(D), j + 6))): continue
         peaks.append(dict(date=d, bp=round(rel[d], 2), usd_m=round(L[d] / 1e6), price=round(P(d))))
-    rows = [[dn(d), round(P(d)), round(L[d] / 1e6), round(rel[d], 2), 1 if d in skip else 0] for d in E[-show:]]   # 圖只畫近 150 天（峰值看得清楚）
+    mvd = {m['date'] for m in (moves or {}).get('days') or []}   # 2026-12-18 疑似搬錢包日（move_days.py）：第 5 欄記 2，圖上和搬家日一起標，但數字不扣
+    rows = [[dn(d), round(P(d)), round(L[d] / 1e6), round(rel[d], 2), 1 if d in skip else 2 if d in mvd else 0] for d in E[-show:]]   # 圖只畫近 150 天（峰值看得清楚）
     cur = next((p for p in reversed(pairs) if dn(d1) - dn(p['date']) <= 30), None)
     # 認賠峰值鏈（圖上的背離輔助線）：近 show 天全部畫出；2013 年起回測「背離連到第 2 次以上」之後的漲跌、以及 30 天內被打破的比例
     _, ch = _chain(D, P, rel, L, RL_FROM)
@@ -365,7 +366,7 @@ def rloss_viz(bv, px, last, transfers=(), days=420, show=150):
     return dict(date=d1, usd_m=round(L[d1] / 1e6), bp=round(rel[d1], 2), usd7_m=round(sum(L[D[k]] for k in range(len(D) - 7, len(D))) / 1e6),
                 lows=[x for x in lows if dn(d1) - dn(x['date']) <= days], pairs=pairs[-12:], cur=cur, back=back,
                 base30=_base(D, ix, P, 30, RL_FROM), base90=_base(D, ix, P, 90, RL_FROM), n_div=sum(p['kind'] == 'div' for p in pairs), n_cap=sum(p['kind'] == 'cap' for p in pairs), cap_paths=cap_paths,
-                peaks=peaks[-8:], chain=chain, chain_back=chain_back, hist=hist, hlinks=hlinks, skip=sorted(skip), rows=rows, src='Bitview', cap=_rl_cap(bv, D, P, L, skip, ix),
+                peaks=peaks[-8:], chain=chain, chain_back=chain_back, hist=hist, hlinks=hlinks, skip=sorted(skip), rows=rows, moves=[m for m in (moves or {}).get('days') or [] if m['date'] >= E[-show:][0]], src='Bitview', cap=_rl_cap(bv, D, P, L, skip, ix),
                 note='全網每日已實現虧損（Bitview，美元，逐筆 UTXO、不是實體調整）÷ 市值；擺動低點＝前後 7 天最低且比之前 30 天最高跌 ≥ 6%；搬家日不算；只作讀值')
 
 
