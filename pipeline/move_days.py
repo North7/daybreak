@@ -16,10 +16,12 @@ cohort_urpd.transfers 要遠離現價的格子大量流出（這批幣的成本�
 QX, SHARE, MIN = 100000, 0.6, 1e8
 
 
-def flags(big1d, lblk, rloss=None, known=None):
+def flags(big1d, lblk, rloss=None, known=None, px=None, kbtc=None):
     """big1d：[[日期, 公鑰已曝光供給單日變化（顆）]]（只要大跌的那幾天）；lblk：{日期: (長期持有者當天合計, 大額批次)}（美元）；
     rloss：{日期: 全網已實現虧損（美元）}，給了就算扣掉批次之後的全網數字。
-    known：{日期: 已經由 exch_moves.fix_bv 從 Bitview 數列扣掉的長期持有者虧損（美元）}：交易所公告的搬移已經扣過，先從逐區塊的合計和批次裡拿掉再判斷（12/06 Binance 就不會再標一次）。回傳 [dict(date, qx, lth_m, batch_m, share, rl_m, ex_m)]，照日期排"""
+    known：{日期: 已經由 exch_moves.fix_bv 從 Bitview 數列扣掉的長期持有者虧損（美元）}：交易所公告的搬移已經扣過，先從逐區塊的合計和批次裡拿掉再判斷（12/06 Binance 就不會再標一次）。px：{日期: 收盤}；kbtc：{日期: 交易所公告、已經扣掉的顆數}。
+    回傳 [dict(date, qx, lth_m, batch_m, share, rl_m, ex_m, px, btc, cost)]，照日期排；btc＝公鑰已曝光供給少掉的顆數扣掉已知搬移，cost＝推算的原本成本（收盤＋大額批次虧損 ÷ btc）。
+    2026-12-18 使用者「都是1」：籌碼分布、籌碼搬家、成本線、長短期持有者也標出來，要用 px／btc 推算扣掉之後的讀數"""
     out = []
     for d, q in big1d or []:
         if q > -QX or d not in (lblk or {}): continue
@@ -28,6 +30,8 @@ def flags(big1d, lblk, rloss=None, known=None):
         x = dict(date=d, qx=round(q), lth_m=round(t / 1e6), batch_m=round(b / 1e6), share=round(b / t * 100))
         r = (rloss or {}).get(d)
         if r: x.update(rl_m=round(r / 1e6), ex_m=round(max(0, r - b) / 1e6))
+        p = (px or {}).get(d); n = max(0, -q - ((kbtc or {}).get(d) or 0))
+        if p: x.update(px=round(p), btc=round(n), cost=round(p + b / n) if n >= 5e4 else None)
         out.append(x)
     return sorted(out, key=lambda x: x['date'])
 

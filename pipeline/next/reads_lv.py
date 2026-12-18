@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """價位頁的讀數（2026-11-17，取代舊版抽來的讀數；規則見 reads.py）。每個函式回傳 (一句結論中, 英, [最多三條事實])"""
-from reads import sg, pc, pu, n0, sn0, wan, kb, yi, bn, md, ymd, ym, ord_en, it, M, mde, ymde, yme
+from reads import sg, pc, pu, n0, sn0, wan, kb, yi, bn, md, ymd, ym, ord_en, it, M, mde, ymde, yme, mvs, dlist, sth_ex
 
 LVN = dict(act=('活躍投資人成本', 'active investor cost'), tmm=('真實市場均價', 'true market mean'), sma365=('365 日均線', '365-day MA'), w50=('50 週均線', '50-week MA'),
            sth=('短期持有者成本', 'short-term holder cost'), sma200=('200 日均線', '200-day MA'), rp=('實現價', 'realized price'), lth=('長期持有者成本', 'long-term holder cost'))
@@ -17,7 +17,17 @@ def levels(L):
     sz = '收盤在 %d 條線裡 %d 條的下方%s。' % (len(lv['levels']), len(ab), '，最近的是 %s（高 %.1f%%）' % (LVN[nr['key']][0], nr['dist_pct']) if nr else '')
     se = 'The close is below %d of %d lines%s.' % (len(ab), len(lv['levels']), '; the nearest is the %s (%.1f%% higher)' % (LVN[nr['key']][1], nr['dist_pct']) if nr else '')
     under = tm['dist_pct'] > 0
-    return sz, se, [
+    out = []
+    st = next((x for x in lv['levels'] if x['key'] == 'sth'), None); S = ((L.get('chips') or {}).get('cohort') or {}).get('tot', {}).get('sth'); ms = mvs(L, lv['date'], 155)
+    ex = sth_ex(S, st['value'], ms) if st and S and ms else None
+    if ex:   # 2026-12-18 使用者「都是1」：疑似搬錢包的幣一搬就算成短期持有者、成本記成當天價格，把短期持有者成本拉低；給扣掉之後的推算，線不改
+        n = sum(m['btc'] for m in ms)
+        out.append(it('疑似搬錢包', 'Likely wallet moves', '短期成本約 %s' % kusd(ex), 'STH cost ~%s' % kusd(ex), 'neu',
+                      '%s 共約 %s疑似是搬錢包（少數大額交易、舊地址整包轉到新地址）。幣一搬就算成短期持有者、成本記成搬動那天的價格（%s–%s），把短期持有者成本拉低；扣掉這些約 %s，圖上是 %s。只是推算，線照原始資料畫。' % (
+                          dlist(ms), wan(n, False), kusd(min(m['px'] for m in ms)), kusd(max(m['px'] for m in ms)), usd(round(ex, -1)), usd(st['value'])),
+                      'About %s moved on %s in a few large transactions, old addresses sending whole batches to new ones. Moved coins count as short-term holdings at that day\'s price (%s–%s), which pulls the short-term holder cost down; without them it is about %s, against %s on the chart. An estimate only; the lines use the raw data.' % (
+                          kb(n, False), dlist(ms, True), kusd(min(m['px'] for m in ms)), kusd(max(m['px'] for m in ms)), usd(round(ex, -1)), usd(st['value']))))
+    return sz, se, out + [
         it('真實市場均價', 'True market mean', usd(tm['value']), usd(tm['value']), 'down' if under else 'up', '收盤在它%s %.1f%%：活躍投資人整體%s；這條線歷來是多空分界。' % ('下方' if under else '上方', abs(px / tm['value'] - 1) * 100, '虧損' if under else '獲利'),
            'The close is %.1f%% %s it: active investors are %s as a group. It has long been the line between bull and bear.' % (abs(px / tm['value'] - 1) * 100, 'below' if under else 'above', 'underwater' if under else 'in profit')),
         it('上方', 'Above', '%d 條' % len(ab), '%d lines' % len(ab), 'neu', '、'.join('%s %s' % (LVN[x['key']][0], kusd(x['value'])) for x in sorted(ab, key=lambda x: x['dist_pct'])[:3]) + ('…' if len(ab) > 3 else '') + '。',
@@ -62,7 +72,14 @@ def urpd(L):
             'No bucket within 50%% below price holds 500K BTC or more, so supply support is thin%s.' % ('; the thickest is %s with %s' % (rng(*m['range']), kb(m['btc'], False)) if m else ''))
     ia = it('上方最近的大堆', 'Nearest pile above', rng(*a['range']), rng(*a['range']), 'neu', '%s：價格回到那裡時，那裡買的人剛好回本，常有解套賣壓。' % wan(a['btc'], False), '%s: buyers there break even if price returns, which often brings selling.' % kb(a['btc'], False)) if a else \
          it('上方最近的大堆', 'Nearest pile above', '沒有', 'None', 'neu', '現價以上沒有 50 萬顆以上的一格。', 'No bucket above price holds 500K BTC or more.')
-    return sz, se, [ia, ib,
+    ms = mvs(L, u['date'], 30); out = []
+    if ms:   # 2026-12-18 使用者「都是1」：疑似搬錢包的幣搬完算在搬動那天的價格，現價附近看起來變厚的有一部分是換地址
+        n = sum(m['btc'] for m in ms); lo_, hi_ = min(m['px'] for m in ms), max(m['px'] for m in ms); w_ = u.get('bucket_width') or 2000
+        a_, b_ = lo_ // w_ * w_, hi_ // w_ * w_ + w_
+        out.append(it('疑似搬錢包', 'Likely wallet moves', '約 %s' % wan(n, False), '~%s' % kb(n, False), 'neu',
+                      '%s 約 %s疑似是搬錢包（少數大額交易、舊地址整包轉到新地址），搬完就算在搬動那天的價格，落在 %s 這幾格；這一帶看起來變厚的籌碼有一部分是換地址，不是新買家。' % (dlist(ms), wan(n, False), rng(a_, b_)),
+                      'About %s moved on %s in a few large transactions, old addresses sending whole batches to new ones. They now sit at the price of the move, in the %s buckets, so part of the build-up there is a change of address, not new buyers.' % (kb(n, False), dlist(ms, True), rng(a_, b_))))
+    return sz, se, out + [ia, ib,
         it('現價到 $120K', 'Price to $120K', wan(u['btc_price_to_120k'], False), kb(u['btc_price_to_120k'], False), 'neu', '這一段價位的籌碼合計，佔供給約 %.0f%%。' % (u['btc_price_to_120k'] / sup * 100), 'All coins last moved between here and $120K, about %.0f%% of supply.' % (u['btc_price_to_120k'] / sup * 100))]
 
 def cohort(L):
@@ -75,6 +92,14 @@ def cohort(L):
            it('近 %d 天' % f['days'], 'Last %d days' % f['days'], wan(f['sth_spent'] + f['lth_spent'], False), kb(f['sth_spent'] + f['lth_spent'], False), 'neu',
               '推算：短期持有者動了 %s、長期 %s；新買進還沒動的 %s。' % (wan(f['sth_spent'], False), wan(f['lth_spent'], False), wan(f['new'], False)),
               'Estimated: short-term holders moved %s and long-term %s; %s bought since are still unmoved.' % (kb(f['sth_spent'], False), kb(f['lth_spent'], False), kb(f['new'], False)))]
+    ms = mvs(L, c.get('now_date') or c['date'], 155); ex = sth_ex(t['sth'], t['sth_cost'], ms) if ms else None
+    if ex:   # 2026-12-18 使用者「都是1」：同成本線那張，給扣掉疑似搬錢包之後的短期持有者成本
+        n = sum(m['btc'] for m in ms)
+        out.insert(0, it('疑似搬錢包', 'Likely wallet moves', '成本約 %s' % kusd(ex), 'Cost ~%s' % kusd(ex), 'neu',
+                         '%s 共約 %s疑似是搬錢包，搬完都算進短期持有者、成本是搬動那天的價格；扣掉之後短期持有者約 %s、平均成本約 %s，收盤%s %.1f%%。只是推算，圖照原始資料畫。' % (
+                             dlist(ms), wan(n, False), wan(t['sth'] - n, False), usd(round(ex, -1)), '低' if px < ex else '高', abs(px / ex - 1) * 100),
+                         'About %s moved on %s; all of it now counts as short-term holdings at the price of the move. Without it short-term holders hold about %s at an average cost of about %s, and the close is %.1f%% %s. An estimate only; the chart uses the raw data.' % (
+                             kb(n, False), dlist(ms, True), kb(t['sth'] - n, False), usd(round(ex, -1)), abs(px / ex - 1) * 100, 'below' if px < ex else 'above')))
     if v.get('ours'):
         out.append(it('驗證', 'Check', pc(v['diff_pct'], 2), pc(v['diff_pct'], 2), 'neu', '推算的短期持有者成本 %s，Bitview 公布 %s：拆分可信。' % (usd(v['ours']), usd(v['bd'])), 'Our estimated short-term cost is %s against Bitview\'s %s, so the split holds up.' % (usd(v['ours']), usd(v['bd']))))
     return sz, se, out

@@ -725,6 +725,11 @@ def etfcost(L):
            V('up', 'ETF 買家有獲利', 'ETF buyers are in profit', '收盤在 ETF 平均成本 %s 上方。' % usd(e['cost']), 'The close is above the ETF average cost of %s.' % usd(e['cost']), '跌破 %s' % usd(e['cost']), 'A close below %s' % usd(e['cost']))
 def urpdchg(L):
     u = L['chips']['urpd_chg']
+    from reads import mvs
+    ms = mvs(L, u['date'], u['days']); ml = sum(m['btc'] for m in ms if (m.get('cost') or 0) > u['hi'])
+    if ms and u['loss'] - ml > u['gain'] * 3:   # 2026-12-18 使用者「都是1」：扣掉疑似搬錢包之後還是賠錢移動多，才講認賠換手
+        return V('neu', '高位的人在認賠換手', 'High-cost holders are capitulating', '扣掉約 %.0f 萬顆疑似搬錢包之後，這 7 天移動的幣還是多半賠錢移動：高位籌碼換到低位，換完之後上方賣壓會變輕。' % (ml / 1e4), 'Even without about %dK BTC of likely wallet moves, most coins moved at a loss this week: high-cost supply is resetting lower, which lightens overhead selling once done.' % round(ml / 1e3))
+    if ms and u['loss'] > u['gain'] * 3: return V('neu', '多半是搬錢包', 'Mostly wallet moves', '這 7 天賠錢移動的幣多，但約 %.0f 萬顆是疑似搬錢包，扣掉之後和賺錢移動的差不多。' % (ml / 1e4), 'More coins moved at a loss this week, but about %dK BTC look like wallet moves; without them it is close to the profit side.' % round(ml / 1e3))
     if u['loss'] > u['gain'] * 3: return V('neu', '高位的人在認賠換手', 'High-cost holders are capitulating', '這 7 天移動的幣多是賠錢移動：高位籌碼換到低位，換完之後上方賣壓會變輕。', 'Most coins moved at a loss this week: high-cost supply is resetting lower, which lightens overhead selling once done.')
     return V('neu', '換手平常', 'Ordinary turnover', '賺錢和賠錢移動的差不多。', 'Coins moved at a profit and at a loss in similar amounts.')
 def pnlb(L):
