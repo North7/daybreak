@@ -9,7 +9,7 @@ fxtwitter 不能搜尋，所以分兩段：
   2. 篩選：
        python3 ops/replies/xsearch.py --hours 8 <存連結的檔>
      逐則用 fxtwitter 讀原文，留下：中文、原創、N 小時內、講比特幣、對得上 Daybreak 的主題、
-     作者 1,000–30 萬粉、沒關注我們、不在固定名單、以前沒回過、平常瀏覽 50 以上；
+     作者 500–30 萬粉（12/18 前是 1,000）、沒關注我們、不在固定名單、以前沒回過、平常瀏覽 50 以上；
      用 scan.py 同一套 12 分制排序，一個作者只列 1 則。輸出格式跟 discover.py 一樣。
 
 「有沒有關注我們」讀 log.py 的粉絲快取，太舊會提醒。
@@ -33,9 +33,12 @@ GROUPS = [
     '(比特币 OR BTC) (长期持有者 OR 短期持有者 OR MVRV OR 鲸鱼 OR 巨鲸 OR 交易所 OR 矿工 OR 期权)',
     '(比特币 OR BTC OR 大饼) (底部 OR 熊市 OR 牛市 OR 周期 OR 抄底 OR 割肉 OR 恐慌)',
     '(比特幣 OR BTC) (鏈上 OR 資金費率 OR ETF OR 爆倉 OR 籌碼 OR 聯準會 OR 熊市 OR 底部)',
+    # 12/18 加：小帳號多半寫一般行情，不用上面那些術語（使用者：新人太少，放寬搜尋）
+    '(比特币 OR BTC OR 大饼) (行情 OR 走势 OR 反弹 OR 支撑 OR 压力 OR 多单 OR 空单 OR 囤币 OR 定投 OR 仓位)',
+    '(比特幣 OR BTC OR 大餅) (行情 OR 走勢 OR 反彈 OR 支撐 OR 壓力 OR 多單 OR 空單 OR 囤幣 OR 定投 OR 倉位)',
 ]
 
-JS = r"""const seen=new Set();for(let i=0;i<8;i++){document.querySelectorAll('article').forEach(a=>{const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.getAttribute('href')).find(h=>/^\/[^/]+\/status\/\d+$/.test(h));if(l)seen.add(l)});window.scrollBy(0,2500);await new Promise(r=>setTimeout(r,1500));} JSON.stringify([...seen])"""
+JS = r"""const seen=new Set();for(let i=0;i<16;i++){document.querySelectorAll('article').forEach(a=>{const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.getAttribute('href')).find(h=>/^\/[^/]+\/status\/\d+$/.test(h));if(l)seen.add(l)});window.scrollBy(0,2500);await new Promise(r=>setTimeout(r,1500));} JSON.stringify([...seen])"""
 
 
 BTCQ = '(比特币 OR 比特幣 OR BTC OR 大饼 OR 大餅)'
@@ -135,14 +138,14 @@ def main():
     ap.add_argument('files', nargs='*', help='存了 "/帳號/status/ID" 連結的檔')
     ap.add_argument('--urls', action='store_true', help='印出搜尋網址和抓連結的 JS')
     ap.add_argument('--hours', type=float, default=8, help='貼文要多新')
-    ap.add_argument('--min', type=int, default=1000)
+    ap.add_argument('--min', type=int, default=500)       # 12/18 從 1,000 降到 RULES「新帳號」寫的 500
     ap.add_argument('--max', type=int, default=300_000)
     ap.add_argument('--top', type=int, default=30)
     ap.add_argument('--all', action='store_true', help='低於 7 分的也列')
     ap.add_argument('--big', action='store_true', help='找固定名單以外的大帳號（熱門分頁、讚 30 以上、預設 3 萬粉以上），列帳號給人挑進固定名單')
     ap.add_argument('--list', choices=['xbangdan'], help='改用 from: 搜名單裡的帳號（xbangdan＝X榜單財經 1千-1万漲粉榜）')
     o = ap.parse_args()
-    if o.big and o.min == 1000:
+    if o.big and o.min == 500:
         o.min, o.max = 30_000, 5_000_000
 
     if o.urls or not o.files:
