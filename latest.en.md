@@ -516,7 +516,7 @@ Page: https://daybreak.aronlab.dev/en/charts/urpd/
 
 ### Supply on the move: 7-day change by price
 
-Neutral: 1,384K BTC changed price: 1,192K at a loss, 62K at a profit
+Neutral: 1,384K BTC changed price: 1,192K at a loss, 62K at a profit (about 609K likely wallet moves)
 
 What it shows: Today's supply distribution (URPD) minus the one from 7 days ago, in $1,000 buckets. Green bars to the right thickened, red bars to the left thinned; the grey band is the price range of these 7 days. When a coin moves, its old bucket thins and the bucket at the price of the move thickens, so the thickening sits inside the grey band. Where the thinning sits tells you what those coins cost: above the band they were bought higher and moved at a loss; below it they moved at a profit. On-chain moves are not all sales: exchange wallet reshuffles and address changes count too. The data is per UTXO with no entity adjustment and comes from a different source than the $2,000-bucket distribution chart, so figures differ slightly. A reading only. Data note: Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 moved 697.2K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -526,7 +526,7 @@ Page: https://daybreak.aronlab.dev/en/charts/urpdchg/
 
 ### Long- vs short-term holder supply
 
-Bearish: Short-term holders hold 4.95M BTC at an average cost of $58,727; the close is 23.8% below.
+Bearish: Short-term holders hold 4.95M BTC at an average cost of $58,724; the close is 23.8% below.
 
 What it shows: The same distribution split by holding time, back to back: short-term holders on the left, long-term on the right. Short-term holder coins above price are underwater sellers; below price they form the first support. Data note: Binance cold-wallet migration announced Dec 6, Binance's second cold-wallet batch on Dec 11 moved 697.2K BTC of old coins to new addresses. That is a change of address, not a trade, and it has been taken out of this chart's data.
 
@@ -566,31 +566,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$18M: −$5M above price and −$13M below.
+Neutral: Total gamma within 45 days is −$17M: −$15M above price and −$2M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-18 01:29 UTC
+Source: Deribit · 12-18 03:05 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $41.2K–$42.5K (−6.6%) and above $48.7K–$49.8K (+9.9%).
+Bullish: The brightest band below is $41.2K–$42.5K (−6.0%) and above $48.7K–$49.8K (+10.6%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 00:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/18 03:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $617M of bids and $383M of asks, a ratio of 1.61: thicker support below.
+Bullish: Within ±15%: $642M of bids and $346M of asks, a ratio of 1.86: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-18 01:32 UTC
+Source: 13 exchanges · ±15% · snapshot 12-18 03:07 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -950,7 +950,7 @@ Page: https://daybreak.aronlab.dev/en/charts/treasury/
 
 ### Strategy's mNAV: share price against its bitcoin
 
-Bearish: Strategy's stock is worth only 67% of its bitcoin, below 1x for 401 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
+Bearish: Strategy's stock is worth only 68% of its bitcoin, below 1x for 401 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
 
 What it shows: What it is: Strategy (MSTR) is the listed company that bought the most bitcoin this cycle. mNAV is its stock market value divided by the market value of the bitcoin it holds: above 1x it can sell new shares to buy bitcoin and each share ends up with more coins; below 1x, doing so dilutes holders and that route narrows. How to read it: the yellow line is basic (stock market value only); the teal line is Strategy's own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. Caveats: the data comes from the interface Strategy's own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.
 
@@ -998,7 +998,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Neutral: The Asian OTC USDT premium is −0.36%, close to the exchange rate: buying and selling in Asia are balanced.
+Neutral: The Asian OTC USDT premium is −0.39%, close to the exchange rate: buying and selling in Asia are balanced.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (46 days so far).
 
@@ -1028,19 +1028,19 @@ Page: https://daybreak.aronlab.dev/en/charts/kp/
 
 ### Exchange Netflow
 
-Neutral: Coins are leaving exchanges: −228.7K BTC over 30 days, net outflows for 7 days.
+Neutral: Coins are leaving exchanges: −280.1K BTC over 30 days, net outflows for 8 days.
 
 What it shows: Coins flowing into exchanges minus coins flowing out, summed over 30 days. Negative (green) means coins are leaving exchanges; positive (orange-red) means coins are arriving. Shading marks periods when the 30-day sum was in the lowest tenth (strong outflow) or highest tenth (strong inflow) of the past four years. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
 
-Source: CoinMetrics · 12/16
+Source: CoinMetrics＋Bitview · 12/17
 
 Page: https://daybreak.aronlab.dev/en/charts/exflow/
 
 ### Exchange Balance
 
-Neutral: Exchange supply is 10.12%, −10.09% over 30 days (coins are leaving exchanges).
+Neutral: Exchange supply is 9.85%, −12.39% over 30 days (coins are leaving exchanges).
 
-What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size. CoinMetrics' raw balance is 2.43M BTC. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
+What it shows: Coins held at exchange addresses. A fall means coins are leaving and less spot is for sale; a rise means coins are arriving and potential selling grows. Before February 2026 this is CoinMetrics' balance; after that its balance stopped matching its own inflows and outflows (about 460k BTC higher by November, with single-day jumps of 40k BTC and no matching inflow), so the balance is carried forward from end-January using daily net flows, the same data as the Exchange Netflow card. Each provider tracks a different set of exchange wallets and the totals differ a lot, so read the direction, not the size. CoinMetrics' raw balance is 2.38M BTC. Data note: the figures include Upbit's internal transfer on Dec 10 of about 201K BTC (tracked by Galaxy Research 2026-12-11; the exchange published no addresses). It is a change of address, not a trade, and it is not taken out of the data yet, so read the spike around then with care.
 
 Page: https://daybreak.aronlab.dev/en/charts/exch/
 
@@ -1106,7 +1106,7 @@ Page: https://daybreak.aronlab.dev/en/charts/rlc/
 
 ### Total stablecoin supply
 
-Bearish: Stablecoin supply is $280.0B, down $5.4B (−1.89%) over 30 days: sideline dollars are shrinking.
+Bearish: Stablecoin supply is $279.9B, down $5.5B (−1.91%) over 30 days: sideline dollars are shrinking.
 
 What it shows: The 30-day change in all US-dollar stablecoins in circulation, as a percentage or in dollars. Stablecoins are the dollars waiting on the sidelines of crypto: a rise means more of them, a fall means they are shrinking. Circles mark the extreme of each run of growth or contraction. Total supply keeps growing, so the same dollar amount was a much bigger share a few years ago: compare across years in percent, and use dollars for how much has left right now.
 
@@ -1409,9 +1409,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from 0.1% to 3.4% across expiries, higher further out; the level is low.
+Bullish: Annualized basis runs from −0.7% to 3.4% across expiries, higher further out; the level is low, with the front month at a discount.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 0.1–3.4%, which is very low: little demand to be long; perpetual funding is +0.3% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at −0.7–3.4%, which is very low: little demand to be long; perpetual funding is +0.4% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1489,9 +1489,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $35.7K and $55.1K, with a 59% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $35.2K and $54.3K, with a 60% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.7K to $55.1K; at the 2027/09/24 expiry the median is $44.7K, with a 59% chance of settling below the realized price $49.9K and 28% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 98 days out) the 25–75 range is $35.2K to $54.3K; at the 2027/09/24 expiry the median is $43.9K, with a 60% chance of settling below the realized price $49.9K and 26% of settling above the STH cost $59K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
