@@ -16,9 +16,9 @@ for _h, _ks in (
           'sopr soprf rpl rloss npl lthrl lthpk lthvs agepl ssr sec mom oldc pullback sx profit '
           'regime regc stage wkst r2y crd mnav hashp txu gliq macro stk netliq miners hashr agecost cohort levels urpd conc tiercost etfcost dd '
           'stkc ndd staby rlossr volspk oldpl '
-          'qexp spl svol basis3m oiq'),   # 2026-12-07 拆出來的卡（layout.py）
+          'qexp spl svol basis3m oiq dxyev'),   # 2026-12-07 拆出來的卡（layout.py）
     ('l', 'dawn dawnc avgd avgdc hnupl rup rupl aviv rrisk pl p6 p6v p20 radar radarv pi tm tmh lthloss npl365 psx cvdd vddm mvrvh mvrvb '
-          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd capeff mrsi wma yrs blist'),   # capeff 2026-12-08 補（每輪資金效率：比的是整輪）
+          'cyccmp path long mon pcost quant floors pnlb rlc pmi treasury agex simd capeff mrsi wma yrs blist stkg'),   # capeff 2026-12-08 補（每輪資金效率：比的是整輪）
 ):
     for _k in _ks.split(): HR[_k] = _h
 

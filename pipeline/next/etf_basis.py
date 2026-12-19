@@ -8,7 +8,7 @@
 - 流出週：槓桿基金淨空減少（買回期貨）的部分，最多到流出量為止，當成基差平倉扣掉；剩下的是「扣掉基差後」的賣。
 - 流入週對稱處理：槓桿基金淨空增加的部分當成新開的基差交易扣掉。
 限制：槓桿基金的空單不全是基差交易（直接看空的人回補也算進去，扣得可能偏多）；基差也可能用其他期貨或交易所做；
-ETF 顆數是每天淨流量 ÷ 當天收盤推算的；COT 每週二持倉、週五公布，最新一兩週還沒有。只作讀值。"""
+ETF 顆數是每天淨流量 ÷ 當天收盤推算的；COT 2026-12-16 前每週二持倉、週五公布，之後一週兩次（週一、週三持倉）；最新幾天還沒有。只作讀值。"""
 import datetime as dt
 
 EP = dt.date(1970, 1, 1)
@@ -29,7 +29,8 @@ def weeks(L):
     C = sorted((r[0], r[2]) for r in cot if r[2] is not None)
     at = {}
     for t, v in C:   # CFTC 的持倉日偶爾因假日挪一兩天：落在週二前後 3 天內都算那一週
-        for k in range(-3, 4): at.setdefault(t + k, (t, v))
+        for k in range(-3, 4):   # 2026-12-16 起一週兩筆（週一、週三）：同一週取最接近週二的那筆（一樣近取較早的週一）
+            if t + k not in at or abs(k) < abs(at[t + k][0] - (t + k)): at[t + k] = (t, v)
     last = (f.get('etfcost') or {}).get('date'); lastn = (dt.date.fromisoformat(last) - EP).days if last else None
     out = []; prev = None
     for d, fl, _, n in wk:

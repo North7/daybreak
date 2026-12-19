@@ -14,7 +14,7 @@ def dyn(L):
         except Exception: pass
     fl, dv = L.get('flows') or {}, L.get('deriv') or {}
     put('stk', lambda: ('FRED · Kraken · %s' % _md(fl['btc_vs_stocks']['date']),) * 2)
-    put('cot', lambda: ('CFTC · 每週 · %s 持倉' % _md(fl['cot']['date']), 'CFTC · weekly · positions as of %s' % _md(fl['cot']['date'])))
+    put('cot', lambda: ('CFTC · 每週兩次 · %s 持倉' % _md(fl['cot']['date']), 'CFTC · twice weekly · positions as of %s' % _md(fl['cot']['date'])))
     put('ivt', lambda: ('Deribit 標記隱含波動 · 價平 · 快照 %s UTC' % dv['ivterm']['ts'], 'Deribit mark IV · at the money · snapshot %s UTC' % dv['ivterm']['ts']))
     put('liq', lambda: ('Coinalyze · %d 家交易所永續 · 快照 %s %s UTC' % (len(dv['liq_heat']['model']['exch']), _md(dv['liq_heat']['asof']), dv['liq_heat']['asof'][11:16]),
                         'Coinalyze · perpetuals on %d exchanges · snapshot %s %s UTC' % (len(dv['liq_heat']['model']['exch']), _md(dv['liq_heat']['asof']), dv['liq_heat']['asof'][11:16])))

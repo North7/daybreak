@@ -216,13 +216,15 @@ def oi_hist(last, to=None):
     """11 個 BTC 永續（見 coinalyze.SYM）每日收盤未平倉量（顆）；幣本位合約是美元，÷ Binance 永續收盤換成顆，另計占比。
     用原始單位（要求換成美元的日線只從 2022-09 開始）。合約陸續上線（Binance USDC 2024-01、Hyperliquid 2024），長期走勢含新合約的貢獻"""
     O = cz.daily('open-interest-history', cz.SYM, to); px = _px(to)
-    tot, coin, n = {}, {}, {}
+    tot, coin, n, ex = {}, {}, {}, {}
     for s, h in O.items():
+        nm = cz.NAME.get(s.rsplit('.', 1)[-1], s)
         for t, r in (h or {}).items():
             d = ymd(t)
             if d not in px: continue
             b = r['c'] / px[d] if s in cz.USD else r['c']; tot[d] = tot.get(d, 0) + b; n[d] = n.get(d, 0) + 1
             if s in cz.USD: coin[d] = coin.get(d, 0) + b
+            ex.setdefault(nm, {}); ex[nm][d] = ex[nm].get(d, 0) + b
     D = [d for d in sorted(tot) if d <= last]; d1 = D[-1]
     K = [d for d in D if d >= OH_FROM]
     ch = lambda k: round((tot[d1] / tot[D[-1 - k]] - 1) * 100, 1) if len(D) > k else None
@@ -234,6 +236,10 @@ def oi_hist(last, to=None):
                 chg7=ch(7), chg30=ch(30), chg90=ch(90), px30=pc(30), px90=pc(90), pct=_pct([tot[d] for d in K], tot[d1]),
                 hi=dict(date=hi, btc=round(tot[hi])), n=n[d1], rows=rows, from_=OH_FROM, src='Coinalyze', link=cz.LINK,
                 exch=cz.exch([s for s, h in O.items() if h]),
+                # 2026-12-19 chart-ideas（別人貼單一交易所的持倉截圖下結論）：各交易所今天的顆數和 7／30 天增減（顆）；當天或 7 天前缺資料的交易所不列
+                by_ex=sorted([dict(ex=e_, btc=round(v_[d1]), share=round(v_[d1] / tot[d1] * 100, 1), ch7=round(v_[d1] - v_[D[-8]]) if D[-8] in v_ else None,
+                                   ch30=round(v_[d1] - v_[D[-31]]) if len(D) > 30 and D[-31] in v_ else None) for e_, v_ in ex.items() if d1 in v_], key=lambda x: -x['btc']),
+                ch7_btc=round(tot[d1] - tot[D[-8]]) if len(D) > 7 else None,
                 note='顆；各合約每日收盤未平倉（幣本位的美元 ÷ Binance 永續收盤）；合約陸續上線，長期增加有一部分是新合約；只作讀值')
 
 

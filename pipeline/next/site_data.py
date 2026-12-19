@@ -326,6 +326,7 @@ def build(L, N, E, dn):
     LVG = lev_data.build(L, N, E, dn, X)
     BYG = buy_data.build(L, N, E, dn, X)
     import views5; views5.apply(L, dn, X)   # 2026-12-07 參考圖調查的視圖（cvdd agecost floors lqv tk）
+    import ideas1219; ideas1219.apply(L, dn, X)   # 2026-12-19 運營 chart-ideas 12/14–12/19 那批的視圖和讀數（flows.i19）
     def hrows(c):   # 一張圖的主要數列（大數字那一條）
         if not c: return [], None
         s_ = dict(c)

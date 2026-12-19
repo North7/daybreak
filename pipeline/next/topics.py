@@ -64,7 +64,7 @@ HUBS = [
          secs=[('機構與 ETF', 'Institutions and ETFs', ['etf', 'etf20', 'etfcost', 'etfb', 'treasury', 'cot']),
                ('資金與流動性', 'Money and liquidity', ['stab', 'staby', 'usdt-usd', 'rcliq', 'rlc', 'capflow', 'grad', 'ad', 'dmd']),
                ('各地的買盤', 'Where the buying comes from', ['pr-us', 'pr-neg', 'pr-asia', 'kp']),
-               ('宏觀：利率、美元、美股、流動性、景氣', 'Macro: rates, the dollar, stocks, liquidity, the business cycle', ['stk', 'stkc', 'ndd', 'netliq', 'pmi', 'r2y', 'crd', 'jpy', 'dvix', 'gliq', 'move', 'fedmkt', 'macro']),
+               ('宏觀：利率、美元、美股、流動性、景氣', 'Macro: rates, the dollar, stocks, liquidity, the business cycle', ['stk', 'stkc', 'stkg', 'ndd', 'netliq', 'pmi', 'r2y', 'crd', 'jpy', 'dvix', 'gliq', 'move', 'dxyev', 'fedmkt', 'macro']),
                ('情緒', 'Sentiment', ['fng', 'wiki'])],
          faq=[('現貨比特幣 ETF 最近是淨流入還是淨流出？', 'Are spot Bitcoin ETFs seeing net inflows or outflows lately?', ['etf20', 'etf']),
               ('利率和美元現在對比特幣是什麼影響？', 'How are rates and the dollar affecting Bitcoin now?', ['macro', 'r2y', 'fedmkt']),

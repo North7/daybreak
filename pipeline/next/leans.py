@@ -876,6 +876,24 @@ def move(L):   # 2026-12-14 MOVE（macro_more.move）：分五等分之後 30 �
     q = x['q5']
     return V('neu', '債市%s' % ('緊張' if x['v'] >= x['hi'] else '平穩'), 'Bonds %s' % ('stressed' if x['v'] >= x['hi'] else 'calm'), 'MOVE %.1f（近十年第 %d 百分位）；依高低分五等分，BTC 之後 30 天上漲比例都在 %d%%–%d%%，沒有固定關係。' % (x['v'], x['pct10'], min(a['up'] for a in q), max(a['up'] for a in q)),
              'MOVE is %.1f (the %dth percentile of the past decade); by fifths of its level, BTC rose over the next 30 days %d%%–%d%% of the time, no steady link.' % (x['v'], x['pct10'], min(a['up'] for a in q), max(a['up'] for a in q)))
+def stkg(L):   # 2026-12-19 以黃金計價的歷輪回撤（ideas_1219.gold_dd）：只有五輪、不推底 → 中性
+    x = (F(L).get('i19') or {}).get('gold_dd')
+    if not x or not x.get('cycles'): return None
+    now = next((y for y in x['cycles'] if y['now']), None); past = [y for y in x['cycles'] if not y['now']]
+    if not now: return None
+    return V('neu', '跌幅已接近過去', 'Near past depths', '以黃金計價這一輪最深跌了 %.0f%%，過去四輪最深 %s；一輪比一輪淺只有五輪，不拿來推底。' % (abs(now['dd']), '、'.join('%.0f%%' % abs(y['dd']) for y in past)),
+             'Priced in gold this cycle has fallen as much as %.0f%%; past cycles bottomed %s down. Five cycles is too few to call a bottom.' % (abs(now['dd']), ', '.join('%.0f%%' % abs(y['dd']) for y in past)))
+
+
+def dxyev(L):   # 2026-12-19 美元從 52 週高點回落 5%（ideas_1219.dxy_ev）：回落後 90 天還沒走完 → 偏多（8 次都較高，樣本少）；否則中性
+    import datetime as _dt
+    x = (F(L).get('i19') or {}).get('dxy_ev')
+    if not x or not x.get('events'): return None
+    s = x['s90']; e = x['events'][-1]; age = (_dt.date.fromisoformat(x['date']) - _dt.date.fromisoformat(e['d'])).days
+    if age <= 90: return V('up', '美元轉弱', 'Dollar weakening', '美元 %s 從 52 週高點回落 %d%%；過去 %d 次之後 90 天 BTC 都較高（中位數 %+.0f%%），但樣本只有 %d 次。' % (e['d'][5:].replace('-', '/'), x['drop'], s['n'], s['med'], s['n']),
+                           'The dollar fell %d%% from its 52-week high on %s; all %d past cases saw BTC higher 90 days later (median %+.0f%%), but there are only %d.' % (x['drop'], e['d'], s['n'], s['med'], s['n']))
+    return V('neu', '美元沒有轉弱', 'No dollar weakness', '美元指數離 52 週高點 %.1f%%，沒有回落 %d%% 的訊號；回落時過去 %d 次之後 90 天都較高。' % (abs(x['dd']), x['drop'], s['n']),
+             'The dollar is %.1f%% off its 52-week high, no %d%% fall; past falls (%d cases) were followed by higher BTC 90 days on.' % (abs(x['dd']), x['drop'], s['n']))
 def hashp(L):   # 2026-12-13 hashprice 歷史（bv_ideas.py）：每次減半往下一階、和價格沒有固定先後 → 中性；礦工壓力看 hashr、pcost
     x = (O(L).get('bvi') or {}).get('hashp')
     if not x: return None
