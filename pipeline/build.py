@@ -44,6 +44,7 @@ sm = json.load(open(sm_f)) if os.path.exists(sm_f) else {'series': [], '_convent
 #   轉換期：燈號一（投降出現過）✓ 且收盤在上升的 200 日均線之上（上升＝高於 30 天前）
 #   牛市：燈號一 ✓ 且收盤連 30 日在上升的 200 日均線之上（2026-10-09 使用者裁示：交易所供給 90 日 <0 由必要條件降為佐證燈號，見 stage_evidence）
 #   退回熊市：轉換期中連 5 日收在 200 日均線之下；牛市鎖定後需連 30 日在下降的 200 日均線之下（之後燈號一需重新出現）
+#   燈號一＝收盤創歷史新高之後，30 天淨已實現損益 ÷ 市值跌破之前 4 年第 3 百分位（投降線，2026-12-19 起自動判定，見 collect.py stage cap）
 def stage_p23(prev, ms):
     cur, cap = prev['stage'], prev.get('capitulation_seen', False)
     if not ms or ms.get('above_rising_run') is None: return dict(prev, stale=True)
@@ -55,7 +56,9 @@ def stage_p23(prev, ms):
         if cur == '轉換期' and br >= 5: new = '熊市'
         elif cur == '熊市' and cap and ar > 0: new = '轉換期'
         if new == '轉換期' and cap and ar >= 30: new = '牛市'
-    return {'stage': new, 'since': td['bar_date'] if new != cur else prev['since'], 'capitulation_seen': cap}
+    # 2026-12-19 燈號一重新出現：收盤創歷史新高之後出現過投降線（collect.py 的 cap_date）。沒有這段時翻熊之後 cap 永遠是 False
+    if new != '牛市' and ms.get('cap_date'): cap = True
+    return {'stage': new, 'since': td['bar_date'] if new != cur else prev['since'], 'capitulation_seen': cap, 'cap_date': ms.get('cap_date') if cap else None}
 ms = td.get('market_stage') or {}
 sm['market_stage_p23'] = st23 = stage_p23(sm.get('market_stage_p23') or {'stage': '轉換期', 'since': '2026-09-10', 'capitulation_seen': True}, ms)
 stage = dict({k: v for k, v in ms.items() if k != 'note'}, **st23, evidence=td.get('stage_evidence'), viz=td.get('stage_viz'),
