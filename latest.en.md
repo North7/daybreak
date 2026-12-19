@@ -1,6 +1,6 @@
 # Daybreak · Dec 18, 2026 close edition, No.74
 
-> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 157 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
+> Daybreak (daybreak.aronlab.dev) is a free Bitcoin data analysis website and daily Bitcoin market brief built by Aron. It updates every morning before 08:30 Taipei time, reading 158 original and public indicators across on-chain data, price structure, derivatives, fund flows and macro sentiment to answer six questions: Where we are in the cycle; Which cost bases and levels price is standing on; Has the selling been worked through; Who is buying and where the money comes from; How crowded leverage and sentiment are; So what do I do. Every chart takes a side (bullish, bearish or neutral) and says why. Code computes every number; AI only explains them, it does not calculate or decide. Daybreak makes no trade calls.
 
 Source: https://daybreak.aronlab.dev/app/?lang=en · by Aron · updated 2026-12-18
 
@@ -14,7 +14,7 @@ Overall: Short-term bearish with the stage back to bear; long-term in the bottom
 
 BTC close $45,700 (+2.1%)
 
-157 charts. Today: 32 bullish, 52 bearish, 70 neutral, 3 reference charts without a lean.
+158 charts. Today: 32 bullish, 52 bearish, 71 neutral, 3 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -47,7 +47,7 @@ Page: https://daybreak.aronlab.dev/en/charts/dawnc/
 
 ### Market stage
 
-Bearish: The market stage is bear (the close is 34% below the 200-day MA): no capitulation yet, and the long-run trend is down.
+Bearish: The market stage is bear (the close is 34% below the 200-day MA): a capitulation has happened; a close above a rising average would start the transition.
 
 What it shows: What it is: the simplest possible label for the market, using only price against the 200-day MA (the average close of the past 200 days, often used as the long-run trend line) and whether a capitulation (heavy loss-taking after a big fall) has happened. Three stages: bear → transition → bull. A capitulation plus a close above a still-rising 200-day MA starts the transition; 30 straight days of that makes it bull, and it locks. How to read it: the big text is the current stage; the first row is progress toward the next stage, and the six rows after it are other checks, green when met, shown for reference only. Caveats: the lock keeps a brief dip from flipping the label, at the cost of speed: after price breaks below the average, the card can still say bull for quite a while.
 
@@ -566,11 +566,11 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$24M: −$2M above price and −$21M below.
+Neutral: Total gamma within 45 days is −$24M: −$2M above price and −$22M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-19 15:06 UTC
+Source: Deribit · 12-19 15:21 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -586,11 +586,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Neutral: Within ±15%: $486M of bids and $416M of asks, a ratio of 1.17.
+Neutral: Within ±15%: $487M of bids and $420M of asks, a ratio of 1.16.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-19 15:09 UTC
+Source: 13 exchanges · ±15% · snapshot 12-19 15:24 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -1264,7 +1264,11 @@ Page: https://daybreak.aronlab.dev/en/charts/crd/
 
 ### BTC fear against stock fear
 
+Neutral: BTC's expected volatility is 3.34 times the stock market's, mid-range (65th percentile): much of today's unease is shared with stocks, not crypto's own.
 
+What it shows: What it is: DVOL is the 30-day expected volatility (annualised) implied by BTC options; the VIX is the same measure for the S&P 500, often called the fear gauge. Dividing one by the other shows how many times more uneasy BTC is than stocks. How to read it: a rising ratio means crypto is more nervous than stocks on its own account; a falling one (say, when stocks crash and the VIX jumps) means everyone is nervous together and BTC's unease mostly follows stocks. The dashed line is the median since 2021; the red zone is the top fifth. Caveats: DVOL only starts in March 2021, little more than one cycle; the VIX only has US trading days. The top fifth did worse afterwards, but mostly in two stretches; for reference only.
+
+Source: Deribit · FRED VIXCLS · 2026-12-17
 
 Page: https://daybreak.aronlab.dev/en/charts/dvix/
 
@@ -1495,9 +1499,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $37.9K and $56.7K, with a 56% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $37.8K and $56.9K, with a 56% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 97 days out) the 25–75 range is $37.9K to $56.7K; at the 2027/09/24 expiry the median is $46.3K, with a 56% chance of settling below the realized price $49.8K and 30% of settling above the STH cost $58.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 97 days out) the 25–75 range is $37.8K to $56.9K; at the 2027/09/24 expiry the median is $46.3K, with a 56% chance of settling below the realized price $49.8K and 30% of settling above the STH cost $58.7K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
