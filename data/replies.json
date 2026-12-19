@@ -114,6 +114,31 @@
    "status": "send",
    "known": null,
    "kind": "new",
+   "take": "D 這週最忙",
+   "author": "Aevumvoid",
+   "followers": 17350,
+   "id": "2134034272621392171",
+   "summary": "玩笑：五個玩加密的人做不成朋友，盤總、KOL、賭狗、BTC 原教旨、看不起全部的人",
+   "angle": "順他的梗推半格，挑 D（BTC 原教旨）接這週的量子新聞，不放數據",
+   "sources": "無數字",
+   "reply": "D 這週應該是五個人裡最忙的，白皮書背得滾瓜爛熟，量子新聞一出，還得連夜去查自己的幣是不是放在舊地址",
+   "note": "xsearch.py 搜尋找到；17,350 粉；發文 3.5 小時；第一次回",
+   "posted": "Fri Dec 18 21:13:13 +0000 2026",
+   "n": 13,
+   "url": "https://x.com/Aevumvoid/status/2134034272621392171",
+   "order": 5
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
    "take": "美國那頭賣得更重",
    "author": "yonghao131419",
    "followers": 10837,
@@ -121,12 +146,12 @@
    "summary": "分析數據：BTC ETF 連 6 天流出、ETH ETF 吸金，槓桿回來、費率轉正",
    "angle": "看法：美國現貨比 ETF 數字更冷，反彈的力氣是亞洲和合約給的；拿 Coinbase／Binance 對照撐它",
    "sources": "notes.json flows lead：Coinbase 一週的市價淨賣在 2021 年以來最重的 1% 裡，Binance 同一週是淨買",
-   "reply": "美國那頭其實比 ETF 的數字還冷，Coinbase 這一週的現貨市價淨賣，排進 2021 年以來最重的 1%\n同一週 Binance 是淨買，反彈的力氣多半從亞洲和合約那邊來",
+   "reply": "美國那頭其實比 ETF 的數字還冷\nCoinbase 這一週在現貨上一路市價賣，2021 年以來只有 1% 的週賣得比它重\n同一週 Binance 反而是淨買，這兩天的反彈是亞洲撐起來的",
    "note": "固定名單 scan.py；10,837 粉；發文 1.4 小時；visible.jsonl 22 筆 visible",
    "posted": "Fri Dec 18 23:06:56 +0000 2026",
    "n": 10,
    "url": "https://x.com/yonghao131419/status/2134062890642784370",
-   "order": 5
+   "order": 6
   },
   {
    "lang": "zh",
@@ -146,12 +171,12 @@
    "summary": "觀點：四次僵持都是等錢變便宜才動，這回錢還在變貴所以卡著",
    "angle": "接他的「開關」：這週 1 月升息的定價又往上跳一截，跟他說的方向一致、補他沒寫的最新一格",
    "sources": "notes.json flows[3]：Polymarket 1 月聯準會升息機率 83.6%，一週前 65.8%",
-   "reply": "開關這週又往反方向扳了一格\n1 月再升息的市場定價，一週前 66%，現在 84%\n前面四回等的都是利息往下，這回連往上都還沒停",
+   "reply": "開關這週又往反方向扳了一格，1 月再升息的市場定價，一週前 66%，現在 84%\n你列的那四回等的都是利息往下，這回連往上都還沒停，難怪誰都不急著接",
    "note": "固定名單 scan.py；5,020 粉；發文 0.1 小時",
    "posted": "Sat Dec 19 00:24:24 +0000 2026",
    "n": 11,
    "url": "https://x.com/huangmi12916508/status/2134082384245223720",
-   "order": 6
+   "order": 7
   },
   {
    "lang": "zh",
@@ -171,12 +196,64 @@
    "summary": "分析數據：公允價區間和 Ahr999 兩把尺，抛售量降到 6,900 枚",
    "angle": "補第三把尺：全市場平均成本，價格在它下面多少",
    "sources": "notes.json cycle[2]：MVRV 0.92，收盤比已實現價格 49,746 低 8.1%",
-   "reply": "還可以擺第三把，全市場平均持有成本在 49,700 附近，現在的價格在它下面 8% 左右",
+   "reply": "還可以擺第三把，全市場平均持有成本在 49,700 附近\n現在的價格在它底下 8% 左右，跟你那兩把尺指的是同一個方向",
    "note": "固定名單 scan.py；3,207 粉；發文 1.5 小時",
    "posted": "Fri Dec 18 23:00:02 +0000 2026",
    "n": 12,
    "url": "https://x.com/Xingge888668/status/2134061153517289726",
-   "order": 7
+   "order": 8
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "second": true,
+   "take": "常駐居民不只一戶",
+   "author": "gcc_web3",
+   "followers": 1900,
+   "id": "2134086505073385498",
+   "summary": "吐槽：恐懼指數連 16 天個位數，「這是常駐居民了」，問抄底還是等更低",
+   "angle": "接他「常駐居民」的梗，補另一戶住得更久的：新進場的人連 43 天在賠錢賣；不答抄不抄",
+   "sources": "無數字；STH-SOPR 連 43 天在 1 以下（notes.json onchain[2]）只當背景",
+   "reply": "常駐的不只恐懼指數這一戶，最近幾個月才進場的那批人也是天天在賠錢賣，早就住成老鄰居了😂",
+   "note": "搭子（10 天裡 4 天在我們原創底下留言）；1,900 粉；發文 0.1 小時",
+   "posted": "Sat Dec 19 00:40:46 +0000 2026",
+   "n": 14,
+   "url": "https://x.com/gcc_web3/status/2134086505073385498",
+   "order": 9
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "second": true,
+   "take": "拉到整天換了邊",
+   "author": "ShawnTangsc",
+   "followers": 3595,
+   "id": "2134032013439168783",
+   "summary": "分析數據：零點那拍 BTC 價跌倉增讀作新空、ETH 價漲倉增讀作新多，兩條腿對著幹；四點半 BTC 新空沒續上",
+   "angle": "照他自己的讀法拉到整天：BTC 收漲、未平倉也增，變成價漲倉增；接他「新空沒續上」那句",
+   "sources": "notes.json overview：收盤 +2.1%；deriv[0]：全市場未平倉多 1.1%、永續吃單淨買 6,227 顆（Coinalyze）",
+   "reply": "照你這套讀法拉到整天看，BTC 也翻成價漲倉增了\n收盤漲 2%，全市場未平倉多了 1%\n零點那批新空沒續上，後半天進來的是永續那邊主動買的單，兩條腿到收盤反而站到同一邊",
+   "note": "第二次接觸（上次 12/18 看得到）；3,595 粉；發文 3.5 小時",
+   "posted": "Fri Dec 18 21:04:15 +0000 2026",
+   "n": 15,
+   "url": "https://x.com/ShawnTangsc/status/2134032013439168783",
+   "order": 10
   },
   {
    "lang": "zh",
@@ -201,7 +278,7 @@
    "posted": "Fri Dec 18 16:14:17 +0000 2026",
    "n": 1,
    "url": "https://x.com/thankUX0001/status/2133959042339053923",
-   "order": 8
+   "order": 11
   },
   {
    "lang": "zh",
@@ -226,7 +303,7 @@
    "posted": "Fri Dec 18 16:16:20 +0000 2026",
    "n": 2,
    "url": "https://x.com/SentinelBTC214/status/2133959557080871291",
-   "order": 9
+   "order": 12
   },
   {
    "lang": "zh",
@@ -251,7 +328,7 @@
    "posted": "Fri Dec 18 16:24:06 +0000 2026",
    "n": 3,
    "url": "https://x.com/Zitanna1227/status/2133961513501413647",
-   "order": 10
+   "order": 13
   },
   {
    "lang": "zh",
@@ -276,7 +353,7 @@
    "posted": "Fri Dec 18 16:35:25 +0000 2026",
    "n": 5,
    "url": "https://x.com/chaohaha6/status/2133964359407960106",
-   "order": 11
+   "order": 14
   },
   {
    "lang": "zh",
@@ -301,7 +378,7 @@
    "posted": "Sat Dec 19 00:10:27 +0000 2026",
    "n": 7,
    "url": "https://x.com/Larry_Scholar/status/2134078875110199686",
-   "order": 12
+   "order": 15
   }
  ]
 }
