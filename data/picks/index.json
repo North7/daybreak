@@ -1,16 +1,16 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/npl",
-   "chart": "data/picks/onchain-npl.png",
-   "chart_en": "data/picks/onchain-npl-en.png",
+   "id": "onchain/cohort",
+   "chart": "data/picks/onchain-cohort.png",
+   "chart_en": "data/picks/onchain-cohort-en.png",
    "name": {
-    "zh": "每日淨已實現損益",
-    "en": "Daily Net Realized Profit/Loss"
+    "zh": "長短期持有者供給",
+    "en": "Short- and long-term holder supply"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=npl"
+   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
   }
  ]
 }
