@@ -154,7 +154,10 @@ def cot_viz(px, last):
     for d, oi, lev, am, ls in W:
         _, p = _near_price(px, D, d)
         rows.append([dn(d), round(p) if p else None, lev * COT_BTC, am * COT_BTC, oi * COT_BTC])
-    d1, oi1, lev1, am1, ls1 = W[-1]; w4 = W[-5] if len(W) > 4 else None; w52 = W[-53] if len(W) > 52 else None
+    d1, oi1, lev1, am1, ls1 = W[-1]
+    # 2026-12-16 起 CFTC 一週發兩次（週一、週三的持倉），不能再用「往前數 4 筆／52 筆」當 4 週／52 週前：改找 28／364 天前最近的那筆
+    _bk = lambda n: next((w for w in reversed(W) if (dt.date.fromisoformat(d1) - dt.date.fromisoformat(w[0])).days >= n), None)
+    w4 = _bk(28); w52 = _bk(364)
     L = [w[2] for w in W]; A = [w[3] for w in W]
     pct = lambda H, v: round(sum(h < v for h in H) / len(H) * 100, 1)
     return dict(date=d1, lev=lev1 * COT_BTC, am=am1 * COT_BTC, oi=oi1 * COT_BTC, lev_short_share=round(ls1 / oi1 * 100, 1),
@@ -162,7 +165,7 @@ def cot_viz(px, last):
                 lev_pct=pct(L, lev1), am_pct=pct(A, am1), lev_min=dict(date=W[L.index(min(L))][0], v=min(L) * COT_BTC), am_max=dict(date=W[A.index(max(A))][0], v=max(A) * COT_BTC),
                 since=W[0][0], weeks=len(W), rows=rows, src='CFTC', code=COT_CODE,
                 note='CFTC 金融期貨交易者持倉（Traders in Financial Futures，期貨部分），CME 比特幣期貨 133741；rows、lev、am、oi、lev4、am4 都已經換算成顆（每口 5 顆已經乘過），不要再乘 5；淨部位＝多單 − 空單；'
-                     '槓桿基金的空單多半是基差交易（買現貨或 ETF、放空期貨），不等於看空；週二持倉、週五公布；只作讀值')
+                     '槓桿基金的空單多半是基差交易（買現貨或 ETF、放空期貨），不等於看空；2026-12-16 前每週一次（週二持倉、週五公布），之後一週兩次（週一持倉週三公布、週三持倉週五公布）；只作讀值')
 
 
 # ---------- 選擇權看跌／看漲比（開始累積） ----------
@@ -176,10 +179,10 @@ def pcr_update(opt_result, last, rr25=None):
     except Exception: c = {'_about': 'Deribit BTC 選擇權每日快照（資料管線 00:06 UTC 左右取得，記在前一個收盤日）：看跌／看漲比（未平倉、24 小時成交，單位 BTC）與 30 天 25Δ 風險逆轉；2026-11-09 開始累積', 'days': {}}
     import snapday   # 2026-12-04：收盤後 3 小時以後的重跑不覆寫收盤日那筆（見 snapday.py）
     if not snapday.keep(last in c['days'], last): c['days'][last] = dict(oi_pcr=round(oi_p / oi_c, 3), vol_pcr=round(vo_p / vo_c, 3), oi_put=round(oi_p), oi_call=round(oi_c),
-                           rr25=(rr25 or {}).get('rr'))
+                           rr25=(rr25 or {}).get('rr'), fly=(rr25 or {}).get('fly'))
     os.makedirs(os.path.dirname(OPT_DAILY), exist_ok=True)
     json.dump(c, open(OPT_DAILY, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     days = sorted(c['days']); x = c['days'][last]
     return dict(date=last, oi_pcr=x['oi_pcr'], vol_pcr=x['vol_pcr'], oi_put=x['oi_put'], oi_call=x['oi_call'], rr25=x['rr25'], first=days[0], n=len(days),
-                rows=[[dn(d), c['days'][d]['oi_pcr'], c['days'][d]['vol_pcr'], c['days'][d].get('rr25')] for d in days], src='Deribit',
+                fly=x.get('fly'), rows=[[dn(d), c['days'][d]['oi_pcr'], c['days'][d]['vol_pcr'], c['days'][d].get('rr25'), c['days'][d].get('fly')] for d in days], src='Deribit',
                 note='Deribit BTC 選擇權全部到期：看跌未平倉 ÷ 看漲未平倉、24 小時成交同理；> 1＝買看跌（避險或看空）的部位比看漲多；每天累積一筆，只作讀值')

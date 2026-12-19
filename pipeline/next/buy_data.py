@@ -107,12 +107,12 @@ def build(L, N, E, dn, X):
 
     def c_cot():   # 顏色：drawCot（槓桿基金 s1→c3、資產管理機構 s3→c4）
         x = f.get('cot')
-        if not has(x): return NA('cot', 'CME 機構持倉', 'CME institutional positioning', 'CFTC 每週持倉報告（flows.cot）', 'the weekly CFTC positioning report (flows.cot)')
+        if not has(x): return NA('cot', 'CME 機構持倉', 'CME institutional positioning', 'CFTC 持倉報告（flows.cot）', 'the CFTC positioning report (flows.cot)')
         return dict(k='cot', zh='CME 機構持倉', en='CME institutional positioning', hz='槓桿基金淨部位（%s 的持倉）' % md(x['date']), he='Leveraged funds, net (positions as of %s)' % x['date'], f='btc0',
           rows=thin([r for r in x['rows'] if r[1]], 2, 2), p=1,
           ser=[ser(2, zh='槓桿基金淨部位', en='Leveraged funds, net', col='c3', w=1.5), ser(3, zh='資產管理機構淨部位', en='Asset managers, net', col='c4', w=1.5)], refs=[dict(v=0, col='k2', solid=1)],
-          dz='CME 比特幣期貨每週的淨部位（多單減空單，換算成顆）。槓桿基金的空單多半是買現貨或 ETF、放空期貨的套利，淨空變大不等於看空；資產管理機構較少做套利，淨多比較接近真的看多。持倉是週二的、週五才公布。',
-          de='Weekly net positions in CME bitcoin futures (longs minus shorts, in BTC). Much of the leveraged-fund short is arbitrage (long spot or ETFs, short futures), so a bigger net short is not a bearish bet; asset managers do less arbitrage, so their net long is closer to a real bullish position. Positions are as of Tuesday and published on Friday.')
+          dz='CME 比特幣期貨的淨部位（多單減空單，換算成顆）。槓桿基金的空單多半是買現貨或 ETF、放空期貨的套利，淨空變大不等於看空；資產管理機構較少做套利，淨多比較接近真的看多。2026-12-16 以前每週一筆（週二持倉、週五公布），之後一週兩筆（週一持倉週三公布、週三持倉週五公布），「4 週前」照日期往回找。',
+          de='Net positions in CME bitcoin futures (longs minus shorts, in BTC). Much of the leveraged-fund short is arbitrage (long spot or ETFs, short futures), so a bigger net short is not a bearish bet; asset managers do less arbitrage, so their net long is closer to a real bullish position. Until 2026-12-16 there was one report a week (Tuesday positions, published Friday); since then there are two (Monday positions published Wednesday, Wednesday positions published Friday), and "four weeks ago" is found by date.')
 
     def c_etfb():   # 2026-12-03 使用者：「產品能不能加一個排除基差交易平倉後的對價格有影響的賣壓圖」（etf_basis.py）。顏色：原始流量 k2 淡灰柱；扣掉後正綠負紅（照 c_etf）；累計：扣掉後 ac、原始 k2 細線
         import etf_basis as EB
@@ -1451,6 +1451,11 @@ def build(L, N, E, dn, X):
              'How to read it: BTC above, MOVE below; the red line is %d and red circles mark crossings above it. '
              'Caveats: since 2014, grouping by MOVE level shows similar BTC returns over the next 30 days, and crossings of %d cluster in the 2022–2023 hiking cycle. A reading only.' % (x['hi'], x['hi']))
 
+    def c_dxy():   # 2026-12-19 chart-ideas：美元從 52 週高點回落 5% 之後（ideas_1219.dxy_ev、ideas1219.dxy_card）
+        x = (f.get('i19') or {}).get('dxy_ev')
+        if not has(x, 'rows', 500): return NA('dxyev', '美元從高點回落之後', 'After the dollar falls from its high', '美元指數（flows.i19.dxy_ev）', 'the dollar index (flows.i19.dxy_ev)')
+        import ideas1219; return ideas1219.dxy_card(x, dn, thin)
+
     def reuse(k, zh, en):   # 已經在鏈上那一頁做好的圖，直接拿來用
         return X[k] if k in X else NA(k, zh, en, '「%s」這張圖（鏈上那一頁還沒做出來）' % zh, 'the "%s" chart (not built by the on-chain page)' % en)
 
@@ -1466,5 +1471,5 @@ def build(L, N, E, dn, X):
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
-        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_gliq(), c_move(), c_macro()]),
+        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_gliq(), c_move(), c_dxy(), c_macro()]),
     ]

@@ -22,6 +22,8 @@ SPLITS = [
     dict(src='stk', mz=['那斯達克歷年回撤', 'BTC 跟著跌多少'], k='ndd', zh='那斯達克回撤和 BTC 跟跌', en='Nasdaq drawdowns and how far BTC follows', nosay=1,
          dz='兩個視圖：那斯達克每一年從高點最深跌了多少；那斯達克再跌時，BTC 同一段時間通常跟著跌多少。只當背景，不指方向。',
          de='Two views: how far the Nasdaq fell from each year\'s high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.'),
+    # 2026-12-19 chart-ideas：以黃金計價的歷輪回撤換了讀數（BTC÷黃金），自己一張（ideas1219._stk 先加在 stk 上，這裡拆出來）
+    dict(src='stk', mz=['以黃金計價的回撤'], k='stkg', zh='以黃金計價的歷輪回撤', en='Bear-market drawdowns priced in gold'),
     # 穩定幣：對美債殖利率是另一組資料（殖利率），自己有相關係數的說法
     dict(src='stab', mz=['對美債殖利率'], k='staby', zh='穩定幣總供給 vs 美債殖利率', en='Stablecoin supply vs the T-bill yield'),
     # 已實現虧損：÷ 一年獲利換了分母，自己有門檻和回測
@@ -53,7 +55,7 @@ LAB = {
     'cycle': ['simd', 'wkst', 'agex', 'wma', 'capeff', 'long', 'mon', 'yrs'],
     'lv': ['bookimb'],
     'sell': ['oldpl', 'qexp'],
-    'buy': ['ssro', 'move', 'jpy', 'gliq', 'ndd', 'pmi', 'staby', 'whcorr', 'pr-neg', 'r2y', 'txu'],
+    'buy': ['ssro', 'move', 'jpy', 'gliq', 'ndd', 'pmi', 'staby', 'whcorr', 'pr-neg', 'r2y', 'txu', 'stkg'],
     'lev': ['basis3m', 'bfx', 'oieth', 'hlw', 'wiki'],
 }
 LAB_G = dict(zh='研究庫', en='Research shelf', sz='回測不指方向、只當背景，或資料還太短的圖：照常每天更新，不算進這一頁的偏向張數',

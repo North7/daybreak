@@ -262,13 +262,15 @@ try:
         R['rr25'] = dict(expiry='30d', method='30 天固定期限（' + s1_['r']['expiry'] + '／' + s2_['r']['expiry'] + ' 總變異數內插）', dte=30,
                          pair=[s1_['r']['expiry'], s2_['r']['expiry']], fwd=round(s1_['F'] + (s2_['F'] - s1_['F']) * wq), atm_iv=round(atm * 100, 2),
                          call_iv=round(civ * 100, 2), put_iv=round(piv * 100, 2), rr=round((civ - piv) * 100, 2),
-                         rr_near=round((s1_['c'] - s1_['p']) * 100, 2), rr_far=round((s2_['c'] - s2_['p']) * 100, 2))
+                         rr_near=round((s1_['c'] - s1_['p']) * 100, 2), rr_far=round((s2_['c'] - s2_['p']) * 100, 2),
+                         fly=round(((civ + piv) / 2 - atm) * 100, 2))   # 2026-12-19 25Δ 蝶式＝兩邊翅膀平均 − ATM（chart-ideas：怕跌還是怕兩邊都大動）
     else:
         cand = [r for r in rows if 20 <= r['dte'] <= 45]
         if cand:
             s1_ = smile(cand[0])
             R['rr25'] = dict(expiry=cand[0]['expiry'], method='單一到期（DTE 20–45）', dte=cand[0]['dte'], fwd=round(s1_['F']), atm_iv=round(s1_['a'] * 100, 2),
-                             call_iv=round(s1_['c'] * 100, 2), call_k=round(s1_['ck']), put_iv=round(s1_['p'] * 100, 2), put_k=round(s1_['pk']), rr=round((s1_['c'] - s1_['p']) * 100, 2))
+                             call_iv=round(s1_['c'] * 100, 2), call_k=round(s1_['ck']), put_iv=round(s1_['p'] * 100, 2), put_k=round(s1_['pk']), rr=round((s1_['c'] - s1_['p']) * 100, 2),
+                             fly=round(((s1_['c'] + s1_['p']) / 2 - s1_['a']) * 100, 2))
 except Exception as e: errors.append(f'options {e}')
 # 同源 RV30（Deribit 永續小時線自建 00:00 UTC 日界）
 hh = get(f'https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTC-PERPETUAL&start_timestamp={int((now.timestamp()-45*86400)*1000)}&end_timestamp={int(now.timestamp()*1000)}&resolution=60')
@@ -1826,6 +1828,21 @@ try:
         try: R[k_] = f_()
         except Exception as e: errors.append(f'{k_} {e}')
 except Exception as e: errors.append(f'macro_more {e}')
+# G9g-5. 2026-12-19 運營 chart-ideas.md 12/14–12/19 那批（使用者：「全部處理」，ideas_1219.py）。各自失敗只是少一個檢視
+try:
+    import ideas_1219 as _i19
+    _px19 = globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}
+    _md19 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))
+    _cv19 = ((R.get('bvx') or {}).get('cvdd') or {})
+    R['i19'] = {}
+    for k_, f_ in (('gold_dd', lambda: _i19.gold_dd(_px19, [['2011-06-08', 29.6]] + _md19['cycle_tops'])),
+                   ('dxy_ev', lambda: _i19.dxy_ev(_px19)), ('okx_ls', lambda: _i19.okx_ls(LAST, _px19)),
+                   ('sopr_z', lambda: _i19.sopr_z(BV, _px19)), ('reclaim', lambda: _i19.reclaim(_px19, _md19['cycle_tops'], _md19['cycle_bottoms'])),
+                   ('cvdd_ex', lambda: _i19.cvdd_ex(BV, _px19, (R.get('moves') or {}).get('days'), _cv19['v'], _cv19['now']['d'])),
+                   ('etf_x', lambda: _i19.etf_x(_px19, __import__('etf_src').fetch()[0], min(LAST, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'etf.json'))).get('last_complete') or LAST), ((R.get('mining') or {}).get('btc_day') or 450)))):
+        try: R['i19'][k_] = f_()
+        except Exception as e: errors.append(f'i19 {k_} {e}')
+except Exception as e: errors.append(f'ideas_1219 {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:
