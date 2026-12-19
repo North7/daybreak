@@ -962,9 +962,9 @@ Page: https://daybreak.aronlab.dev/en/charts/mnav/
 
 Bullish: Leveraged funds are net short 14.7K BTC and asset managers net long 14.7K BTC (positions as of Dec 16).
 
-What it shows: Weekly net positions in CME bitcoin futures (longs minus shorts, in BTC). Much of the leveraged-fund short is arbitrage (long spot or ETFs, short futures), so a bigger net short is not a bearish bet; asset managers do less arbitrage, so their net long is closer to a real bullish position. Positions are as of Tuesday and published on Friday.
+What it shows: Net positions in CME bitcoin futures (longs minus shorts, in BTC). Much of the leveraged-fund short is arbitrage (long spot or ETFs, short futures), so a bigger net short is not a bearish bet; asset managers do less arbitrage, so their net long is closer to a real bullish position. Until 2026-12-16 there was one report a week (Tuesday positions, published Friday); since then there are two (Monday positions published Wednesday, Wednesday positions published Friday), and "four weeks ago" is found by date.
 
-Source: CFTC · weekly · positions as of 12/16
+Source: CFTC · twice weekly · positions as of 12/16
 
 Page: https://daybreak.aronlab.dev/en/charts/cot/
 
@@ -1271,6 +1271,12 @@ What it shows: What it is: DVOL is the 30-day expected volatility (annualised) i
 Source: Deribit · FRED VIXCLS · 2026-12-17
 
 Page: https://daybreak.aronlab.dev/en/charts/dvix/
+
+### After the dollar falls from its high
+
+
+
+Page: https://daybreak.aronlab.dev/en/charts/dxyev/
 
 ### Rates, the dollar and correlations
 
