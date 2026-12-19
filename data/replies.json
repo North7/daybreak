@@ -7,6 +7,231 @@
    "lang": "zh",
    "style": "口語版",
    "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "author": "lingchixc",
+   "followers": 1333,
+   "id": "2134278363581993281",
+   "posted": "Sat Dec 19 13:23:09 +0000 2026",
+   "summary": "分析數據：每日快訊，BTC 支撐 45,000／43,500，反彈靠空單爆倉、ETF 流出收窄",
+   "take": "45,000 那格厚，往下到 43,500 幣少一半以上，中間是空的",
+   "angle": "接他自己標的兩個支撐位，講兩格之間厚薄差多少；不重講爆倉和 ETF",
+   "sources": "data/next.js 籌碼分布 points（44,000–46,000 短期持有者 100.5 萬顆、42,000–44,000 全部供給 42.4 萬顆，Bitview 12/17–12/18）",
+   "reply": "你標的 45,000 那格是現在腳下幣堆得最厚的一帶，再往下到 43,500 之間反而空，幣連這一格的一半都不到",
+   "note": "xsearch.py 搜尋找到；1,333 粉；發文 2.3 小時",
+   "url": "https://x.com/lingchixc/status/2134278363581993281",
+   "n": 227,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "author": "luomufany",
+   "followers": 2975,
+   "id": "2134301728971674035",
+   "posted": "Sat Dec 19 14:56:00 +0000 2026",
+   "summary": "感慨／觀點：反彈像遲來的安慰，擔心 AI 當道、BTC 成了「老登」資產，講不出新故事",
+   "take": "同一件 AI，孫宇晨講的是反過來的版本",
+   "angle": "回觀點本身，不放數字，不接他「暴富機率」那句",
+   "sources": "無數字（孫宇晨播客說法，見我們 12/19 原創）",
+   "reply": "好玩的是孫宇晨前幾天剛講了反過來的版本：以後做決定的是機器，機器讀得懂 BTC、讀不懂黃金\n同一個 AI，你看到的是它把新一代搶走，他看到的是下一批買家，兩邊總有一個想太多",
+   "note": "discover.py 自己找；在 @present5599 留言區（種子不一定是固定名單）；2,975 粉；發文 0.6 小時",
+   "url": "https://x.com/luomufany/status/2134301728971674035",
+   "n": 228,
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "author": "Yxnh8023",
+   "followers": 6916,
+   "id": "2134307934884745720",
+   "posted": "Sat Dec 19 15:20:39 +0000 2026",
+   "summary": "擔心＋分析：引 Murphy 籌碼集中度回升到 9.5%，怕 47,000 又是半山腰、抄底的籌碼變新賣壓",
+   "take": "集中度只說波動會不會放大、不說方向；抄底籌碼確實堆在 46,000 下面",
+   "angle": "先正面回他問的「是不是半山腰」，再承認他擔心的那批籌碼是真的；不評 Murphy",
+   "sources": "data/next.js conc 卡看法句（集中度只說價格離開這一帶時波動會不會放大，不說往哪邊）；籌碼分布 points（44,000–46,000 短期持有者 100.5 萬顆）",
+   "reply": "集中度抬頭說的是價格離開這一帶時會走得比較猛，往上往下它自己不分，單看它判斷不出是不是半山腰\n你擔心的抄底籌碼就堆在腳下這一帶，快 100 萬顆，大多是最近幾個月才進場的，往上每推一段，就有一批人等著回本走人",
+   "note": "固定名單（scan.py --hours 6）；6,916 粉；發文 0.2 小時；他同一小時另一則 ETF 帖不另回",
+   "url": "https://x.com/Yxnh8023/status/2134307934884745720",
+   "n": 229,
+   "order": 3
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "author": "Yage_ai",
+   "followers": 9498,
+   "id": "2134287636218929205",
+   "posted": "Sat Dec 19 14:00:00 +0000 2026",
+   "summary": "擔心：IBIT 做空佔流通份額約 4.2% 創紀錄、ETF 連著流出，看了手心出汗，覺得華爾街一邊賣一邊空",
+   "take": "空單不全是押跌，做市和賣選擇權的對沖也算在裡面；要看就看流量",
+   "angle": "第一句正面回他擔心的「華爾街在空」，不放數字",
+   "sources": "無數字",
+   "reply": "做空那 4% 不一定都是在押跌，做市的、賣選擇權的手上要對沖，帳面上一樣記成空單\n真要看華爾街在幹嘛，每天的申購贖回比空單誠實",
+   "note": "第二次接觸（上次 12/18 前看得到）；9,498 粉；發文 1.7 小時；scan.py --second 列出",
+   "url": "https://x.com/Yage_ai/status/2134287636218929205",
+   "n": 230,
+   "order": 4
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": null,
+   "status": "send",
+   "known": null,
+   "kind": "new",
+   "author": "zhang420520",
+   "followers": 5475,
+   "id": "2134309821914481066",
+   "posted": "Sat Dec 19 15:28:09 +0000 2026",
+   "summary": "玩笑／觀點：比特幣挖礦衛星專利，算帳離譜，以後爆倉的人藉口都升級成礦機在天上失聯",
+   "take": "天上散熱免費，礦機掛了重開機要先發一枚火箭",
+   "angle": "好笑：他的梗再推半格，不放數據",
+   "sources": "無數字",
+   "reply": "天上唯一划算的是散熱免費，礦機當機了想重開機，得先排隊等下一枚火箭😂",
+   "note": "第二次接觸；5,475 粉；發文 0.3 小時；scan.py --second 列出",
+   "url": "https://x.com/zhang420520/status/2134309821914481066",
+   "n": 231,
+   "order": 5
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "send",
+   "known": null,
+   "kind": "followup",
+   "author": "123block123",
+   "followers": 1636,
+   "id": "2134296341383938444",
+   "posted": "Sat Dec 19 14:34:35 +0000 2026",
+   "summary": "感慨：第九年倒、七成倉位疊在上面，第四條不是道理是學費",
+   "take": "倉位是被前八年的沒出事一點一點推上去的",
+   "angle": "接他「信任疊得越高」，補一個他沒講的：倉位怎麼疊上去的；不放數字",
+   "sources": "無數字",
+   "reply": "前八年每一年都替它背了一次書，倉位不是哪天一口氣放進去的，是被那八年的「沒出事」一點一點推上去的",
+   "note": "接話；他帖子底下回我們；1,636 粉",
+   "url": "https://x.com/123block123/status/2134296341383938444",
+   "n": 232,
+   "order": 6
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "send",
+   "known": null,
+   "kind": "followup",
+   "author": "RaineLoveSecret",
+   "followers": 6412,
+   "id": "2134308876753449393",
+   "posted": "Sat Dec 19 15:24:24 +0000 2026",
+   "summary": "玩笑：主打一個不肯割肉、安慰一下自己",
+   "take": "割肉要先認錯，改名字只要換個說法",
+   "angle": "順著他的自嘲再推半格",
+   "sources": "無數字",
+   "reply": "割肉得先認錯，改名字只要換個說法，成本差這麼多，難怪大家都選後面那個",
+   "note": "接話；他帖子底下回我們；6,412 粉",
+   "url": "https://x.com/RaineLoveSecret/status/2134308876753449393",
+   "n": 233,
+   "order": 7
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "send",
+   "known": null,
+   "kind": "followup",
+   "author": "nakamotobuccong",
+   "followers": 1995,
+   "id": "2134309457127711011",
+   "posted": "Sat Dec 19 15:26:42 +0000 2026",
+   "summary": "追問：「这样吗」，對我們說量子不是這幾週主因有點懷疑",
+   "take": "量子新聞天天有，價格掉最兇那幾天對上的是 ETF 連續流出",
+   "angle": "用時間對照回他的懷疑，不重講 Canton",
+   "sources": "data/next.js etf rows（12/10–12/17 連 6 個交易日淨流出，合計約 −11.4 億美元）",
+   "reply": "嗯，量子的新聞這幾週幾乎天天有，價格掉得最兇的那幾天，時間對上的是 ETF 連 6 個交易日往外流、加起來 11 億美元出頭那段",
+   "note": "接話；他帖子底下回我們；1,995 粉",
+   "url": "https://x.com/nakamotobuccong/status/2134309457127711011",
+   "n": 234,
+   "order": 8
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "thread": "chain",
+   "status": "skip",
+   "known": null,
+   "kind": "followup",
+   "author": "yabuliskiclub",
+   "followers": 2990,
+   "id": "2134299691877810584",
+   "posted": "Sat Dec 19 14:47:54 +0000 2026",
+   "summary": "同意：連續性比單日金額重要，週一再正一次故事就換了",
+   "take": "",
+   "angle": "按讚就好",
+   "sources": "",
+   "reply": "",
+   "note": "接話；搭子；他在附和我們上一則，再回就是重講，按讚",
+   "url": "https://x.com/yabuliskiclub/status/2134299691877810584",
+   "n": 235,
+   "order": 9
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
    "tone": "edge",
    "name": "",
    "image": null,
@@ -26,7 +251,7 @@
    "note": "原創底下（幣在搬家那篇）；12,550 粉；fxtwitter 漏抓、瀏覽器看到的",
    "url": "https://x.com/4am_bat/status/2134275437052440746",
    "n": 207,
-   "order": 1
+   "order": 10
   },
   {
    "lang": "zh",
@@ -51,7 +276,7 @@
    "note": "★ 2 小時內，截止 00:06；Grok inbox 2205 表一 #1；74,218 粉；發文 0.5 小時；沒回過的大帳號試一次（visible.jsonl 無紀錄）；不用順便關注；簡介導流只看帖子",
    "url": "https://x.com/BTC99M/status/2134289353748935056",
    "n": 208,
-   "order": 2
+   "order": 11
   },
   {
    "lang": "zh",
@@ -76,7 +301,7 @@
    "note": "Grok inbox 2205 表一 #2；1,537 粉；發文 2.3 小時",
    "url": "https://x.com/liciece/status/2134261212267323464",
    "n": 209,
-   "order": 3
+   "order": 12
   },
   {
    "lang": "zh",
@@ -101,7 +326,7 @@
    "note": "Grok inbox 2205 表一 #3；5,023 粉；發文 2.3 小時",
    "url": "https://x.com/Huangpuchaonan/status/2134260447872520219",
    "n": 210,
-   "order": 4
+   "order": 13
   },
   {
    "lang": "zh",
@@ -126,7 +351,7 @@
    "note": "Grok inbox 2205 表一 #4；9,072 粉；發文 0.3 小時",
    "url": "https://x.com/dafangbigfang/status/2134290031733043495",
    "n": 211,
-   "order": 5
+   "order": 14
   },
   {
    "lang": "zh",
@@ -151,7 +376,7 @@
    "note": "Grok inbox 2205 表一 #5；2,626 粉；發文 0.6 小時；簡介導流只看帖子",
    "url": "https://x.com/chanluntime/status/2134284892993364241",
    "n": 212,
-   "order": 6
+   "order": 15
   },
   {
    "lang": "zh",
@@ -176,7 +401,7 @@
    "note": "Grok inbox 2205 表一 #7；839 粉；發文 4.2 小時",
    "url": "https://x.com/TraderJunJun/status/2134232464168267859",
    "n": 213,
-   "order": 7
+   "order": 16
   },
   {
    "lang": "zh",
@@ -201,7 +426,7 @@
    "note": "Grok inbox 2205 表一 #10；14,002 粉；發文 0.6 小時；1–3 萬粉段，沒回過",
    "url": "https://x.com/Taoism168168/status/2134286488879960514",
    "n": 214,
-   "order": 8
+   "order": 17
   },
   {
    "lang": "zh",
@@ -226,7 +451,7 @@
    "note": "Grok inbox 2205 表一 #11；5,766 粉；發文 0.7 小時",
    "url": "https://x.com/yjyaiwwj/status/2134284513618620467",
    "n": 215,
-   "order": 9
+   "order": 18
   },
   {
    "lang": "zh",
@@ -251,7 +476,7 @@
    "note": "Grok inbox 2205 表一 #12；2,786 粉；發文 2.3 小時",
    "url": "https://x.com/emma717919/status/2134262036918047108",
    "n": 216,
-   "order": 10
+   "order": 19
   },
   {
    "lang": "zh",
@@ -276,7 +501,7 @@
    "note": "xsearch.py 搜尋找到；821 粉；發文 0.9 小時",
    "url": "https://x.com/justin_xie111/status/2134283931893604387",
    "n": 217,
-   "order": 11
+   "order": 20
   },
   {
    "lang": "zh",
@@ -301,7 +526,7 @@
    "note": "xsearch.py 搜尋找到；6,262 粉；發文 0.9 小時",
    "url": "https://x.com/bearkaka2/status/2134282731278475285",
    "n": 218,
-   "order": 12
+   "order": 21
   },
   {
    "lang": "zh",
@@ -326,7 +551,7 @@
    "note": "xsearch.py 搜尋找到；4,217 粉；發文 2.9 小時",
    "url": "https://x.com/zzyxbt/status/2134253146067403157",
    "n": 219,
-   "order": 13
+   "order": 22
   },
   {
    "lang": "zh",
@@ -351,7 +576,7 @@
    "note": "第二次接觸（上次 12/15 看得到）；1,306 粉；發文 4.8 小時",
    "url": "https://x.com/iris883520/status/2134223830071873881",
    "n": 220,
-   "order": 14
+   "order": 23
   },
   {
    "lang": "zh",
@@ -376,7 +601,7 @@
    "note": "固定名單 scan.py；7,864 粉；發文 0.8 小時；今天第 2 則",
    "url": "https://x.com/HHY0310/status/2134283860968079822",
    "n": 221,
-   "order": 15
+   "order": 24
   },
   {
    "lang": "zh",
@@ -401,7 +626,7 @@
    "note": "接話（他原帖底下我們回過 1 輪）；4,237 粉；搭子",
    "url": "https://x.com/laochen128/status/2134287427011567944",
    "n": 222,
-   "order": 16
+   "order": 25
   },
   {
    "lang": "zh",
@@ -426,7 +651,7 @@
    "note": "接話（他原帖底下我們回過 1 輪）；4,066 粉",
    "url": "https://x.com/CharlesShang66/status/2134290937941795156",
    "n": 223,
-   "order": 17
+   "order": 26
   },
   {
    "lang": "zh",
@@ -451,7 +676,7 @@
    "note": "接話（他原帖底下我們回過 1 輪）；7,058 粉",
    "url": "https://x.com/zhenyuanp7jj/status/2134291162857099633",
    "n": 224,
-   "order": 18
+   "order": 27
   },
   {
    "lang": "zh",
@@ -476,7 +701,7 @@
    "note": "接話；搭子；他在附和我們上一則，寫不出新東西，再回就是重講，按讚",
    "url": "https://x.com/laochen128/status/2134285705597825458",
    "n": 225,
-   "order": 19
+   "order": 28
   },
   {
    "lang": "zh",
@@ -501,7 +726,7 @@
    "note": "接話第 4 輪；5,649 粉；他在附和我們上一則，寫不出新東西，按讚",
    "url": "https://x.com/Crypto_t2024/status/2134285897973866992",
    "n": 226,
-   "order": 20
+   "order": 29
   },
   {
    "lang": "zh",
@@ -526,7 +751,7 @@
    "note": "接話；搭子；2,990 粉；他在自己帖子底下回我們上一則；週五流入我們 data 還沒進來，只用他的數字",
    "url": "https://x.com/yabuliskiclub/status/2134268082076238256",
    "n": 194,
-   "order": 21
+   "order": 30
   },
   {
    "lang": "zh",
@@ -551,7 +776,7 @@
    "note": "接話；同一個人兩分鐘內在兩串講同一件事，已在 2134268082076238256 那串回了，這串再回會重複（RULES 3-3），按讚",
    "url": "https://x.com/yabuliskiclub/status/2134268713205670316",
    "n": 195,
-   "order": 22
+   "order": 31
   },
   {
    "lang": "zh",
@@ -576,7 +801,7 @@
    "note": "接話；4,996 粉；他在自己帖子底下回我們第 2 輪",
    "url": "https://x.com/NameHOLD/status/2134268477674606885",
    "n": 196,
-   "order": 23
+   "order": 32
   },
   {
    "lang": "zh",
@@ -601,7 +826,7 @@
    "note": "xsearch.py 搜尋找到；11,446 粉；發文約 1 小時；1–3 萬粉段，沒回過（visible.jsonl 無紀錄）",
    "url": "https://x.com/hjr20271010/status/2134267359456264418",
    "n": 197,
-   "order": 24
+   "order": 33
   },
   {
    "lang": "zh",
@@ -626,7 +851,7 @@
    "note": "xsearch.py 搜尋找到；2,855 粉；發文約 4.3 小時；沒回過",
    "url": "https://x.com/BillMilnce/status/2134216765723066814",
    "n": 198,
-   "order": 25
+   "order": 34
   },
   {
    "lang": "zh",
@@ -651,7 +876,7 @@
    "note": "xsearch.py 搜尋找到；827 粉（非藍勾、真人）；發文約 1.4 小時；沒回過",
    "url": "https://x.com/jiatougaosheng/status/2134261049121775787",
    "n": 199,
-   "order": 26
+   "order": 35
   },
   {
    "lang": "zh",
@@ -676,7 +901,7 @@
    "note": "discover.py 自己找；在 @Yxnh8023 留言區（種子不一定是固定名單）；1,989 粉；發文 1.9 小時",
    "url": "https://x.com/nakamotobuccong/status/2134251357007942004",
    "n": 200,
-   "order": 27
+   "order": 36
   },
   {
    "lang": "zh",
@@ -701,7 +926,7 @@
    "note": "xsearch.py 搜尋找到；4,774 粉；發文約 1.9 小時；visible.jsonl 有 1 筆 missing（只一次，不算連兩次被收）",
    "url": "https://x.com/Qg3945995892/status/2134253910147887255",
    "n": 201,
-   "order": 28
+   "order": 37
   },
   {
    "lang": "zh",
@@ -726,7 +951,7 @@
    "note": "xsearch.py 搜尋找到；1,114 粉；發文約 3.1 小時；visible.jsonl 有 1 筆 missing（只一次）",
    "url": "https://x.com/w38831/status/2134235797184487651",
    "n": 202,
-   "order": 29
+   "order": 38
   },
   {
    "lang": "zh",
@@ -751,7 +976,7 @@
    "note": "xsearch.py 搜尋找到；24,505 粉；發文約 0.9 小時；1–3 萬粉段，visible.jsonl 有 1 筆 missing（只一次）",
    "url": "https://x.com/kentlinyy/status/2134269272901996785",
    "n": 203,
-   "order": 30
+   "order": 39
   },
   {
    "lang": "zh",
@@ -776,7 +1001,7 @@
    "note": "搭子（10 天裡多天在我們原創底下留言）；9,204 粉；發文 4.2 小時；今天第 3 則（搭子上限 3）；他問抄底哪個不接",
    "url": "https://x.com/zhoujinyuanfafa/status/2134219081335394611",
    "n": 204,
-   "order": 31
+   "order": 40
   },
   {
    "lang": "zh",
@@ -801,7 +1026,7 @@
    "note": "第二次接觸（上次 12/19 看得到）；7,059 粉；發文約 1.3 小時；今天第 2 則",
    "url": "https://x.com/zhenyuanp7jj/status/2134263721912615197",
    "n": 205,
-   "order": 32
+   "order": 41
   },
   {
    "lang": "zh",
@@ -826,7 +1051,7 @@
    "note": "第二次接觸（上次看得到）；4,064 粉；發文約 0.4 小時",
    "url": "https://x.com/CharlesShang66/status/2134277729629724883",
    "n": 206,
-   "order": 33
+   "order": 42
   },
   {
    "lang": "zh",
@@ -851,7 +1076,7 @@
    "reply": "吃流動性這點，最近連最會搬錢的那批人都沒理由進來\n期貨溢價已經比 2 年期美債還低 12 天，做基差套利還不如直接去買美債，以前順著這條路流進 ETF 的錢，現在等於斷了一截",
    "note": "接話；必看帳號；81,866 粉；他在自己帖子底下回我們上一則（#130）",
    "n": 171,
-   "order": 34
+   "order": 43
   },
   {
    "lang": "zh",
@@ -876,7 +1101,7 @@
    "reply": "同一齣上週剛演過，12/5 低點起拉了 17%，幾天又吐回大半\n這回爆的是空單，可 Binance 上做多的帳戶還占約 70%，要插針，兩邊都還有肉",
    "note": "★ 2 小時內，截止 21:56；Grok inbox 2005 表一 #2；100,846 粉；發文約 1 小時；沒回過的大帳號試一次（visible.jsonl 無紀錄）；簡介導流、帖子本身沒推廣；他的定投、囤餅計畫不接；不用順便關注",
    "n": 172,
-   "order": 35
+   "order": 44
   },
   {
    "lang": "zh",
@@ -901,7 +1126,7 @@
    "reply": "週五漲回來那天成交很冷，連近 20 天平均的三分之二都不到，慢得很實在\n快的那次就是 12/9，衝到 50,430 之後幾天吐回大半，這輪快跟穩還沒同時出現過",
    "note": "★ 2 小時內，截止 21:45；Grok inbox 2005 表一 #1；31,717 粉；發文約 1.2 小時；沒回過的大帳號試一次（visible.jsonl 無紀錄）；不用順便關注",
    "n": 173,
-   "order": 36
+   "order": 45
   },
   {
    "lang": "zh",
@@ -926,7 +1151,7 @@
    "reply": "你畫的 47,000 旁邊剛好有一條線，拿超過半年的那群人，平均成本在 46,700 附近\n盤中已經站上去，收盤還沒站過，站得住，他們才第一次不在賠錢\n磨到哪一步，我會看這條收不收得上去",
    "note": "Grok inbox 2005 表一 #12；3,754 粉；發文約 1 小時；他寫的 ETF 週五流入我們 data 還沒進來，不引用",
    "n": 174,
-   "order": 37
+   "order": 46
   },
   {
    "lang": "zh",
@@ -951,7 +1176,7 @@
    "reply": "你那根週 K 的區間裡，近期成交最密的價位在 45,750 附近，現在剛好在它上面一點\n平衡期價格常繞著量最厚的那格轉\n倒是好奇你說最長 3 個月的那次平衡，是哪一年的？",
    "note": "Grok inbox 2005 表一 #5；6,530 粉；發文約 1 小時",
    "n": 175,
-   "order": 38
+   "order": 47
   },
   {
    "lang": "zh",
@@ -976,7 +1201,7 @@
    "reply": "回撤放回歷史比一比，這輪最深 65.5%，前幾輪熊底都跌過 77%\n照以前的深度量，這輪還沒走到那一格，要不要走到，它不會先打招呼",
    "note": "Grok inbox 2005 表一 #8；1,113 粉；發文約 1.2 小時；他問留現金還是定投不答",
    "n": 176,
-   "order": 39
+   "order": 48
   },
   {
    "lang": "zh",
@@ -1001,7 +1226,7 @@
    "reply": "買的時候叫抄底，套住了叫定投，再久一點就改叫長期持有，名字換得比價格還快😂",
    "note": "Grok inbox 2005 表一 #6；6,405 粉；發文約 1.7 小時；圖看不到，不描述圖",
    "n": 178,
-   "order": 40
+   "order": 49
   },
   {
    "lang": "zh",
@@ -1026,7 +1251,7 @@
    "reply": "多單爆完兩分鐘就反手開空，這已經不是方向猜錯，是手停不下來\n整個市場也差不多，價格一個月跌了 27%，合約部位反而變多，槓桿一點都沒少",
    "note": "Grok inbox 2005 表一 #9；1,508 粉；發文約 0.8 小時；熟帳號（11/29 回過一次，visible 無紀錄），Grok 標新，算進熟帳號",
    "n": 180,
-   "order": 41
+   "order": 50
   },
   {
    "lang": "zh",
@@ -1051,7 +1276,7 @@
    "reply": "挖得到，但拿不走\n礦池發下來的工作裡，領獎勵的地址已經寫死是礦池的，礦機自己改成自己的地址，整個區塊頭就變了，原本算出來的答案直接作廢\n能做的只剩挖到了故意不交，礦池少一塊，自己也什麼都拿不到",
    "note": "Grok inbox 2005 表一 #15；3,537 粉；發文約 1.5 小時；他 @grok 的提問串",
    "n": 184,
-   "order": 42
+   "order": 51
   },
   {
    "lang": "zh",
@@ -1076,7 +1301,7 @@
    "reply": "我會先看批量，去向常常要好幾天才被標出來，批量當天就看得到\n你列的三件事裡最難判的是節奏，真要賣的人會挑價格，換錢包的人只照自己的排程走",
    "note": "Grok inbox 2005 表一 #16；1,174 粉；發文約 2 小時",
    "n": 185,
-   "order": 43
+   "order": 52
   },
   {
    "lang": "zh",
@@ -1101,7 +1326,7 @@
    "reply": "轉多要先過的兩道線，近的 12/9 高點 50,430 還沒碰到，遠的 200 日均線還在 69,000 附近",
    "note": "Grok inbox 2005 表一 #17；2,980 粉；發文約 1.2 小時",
    "n": 186,
-   "order": 44
+   "order": 53
   },
   {
    "lang": "zh",
@@ -1126,7 +1351,7 @@
    "reply": "撐了九年才倒的那種最傷，因為信任是一年一年疊上去的\n最後補的那條比置頂三條都貴，那是用一大半的倉位換來的",
    "note": "Grok inbox 2005 表一 #18；1,633 粉；發文約 0.9 小時",
    "n": 187,
-   "order": 45
+   "order": 54
   },
   {
    "lang": "zh",
@@ -1151,7 +1376,7 @@
    "reply": "美元收入看起來比 2022 熊底還高，可是這幾年算力漲太多，攤到每一份算力上，現在只剩 2022 熊底的 38%\n帳面上礦工比那時候有錢，每台機器其實比那時候還窮",
    "note": "Grok inbox 2005 表一 #19；625 粉（90 分鐘內有回覆的例外）；發文約 1.7 小時；熟帳號（11/30、12/01 回過，visible 無紀錄），Grok 標新",
    "n": 188,
-   "order": 46
+   "order": 55
   },
   {
    "lang": "zh",
@@ -1176,7 +1401,7 @@
    "reply": "礦機拿去燒洗澡水這招，現在連電費都抵不太回來，收盤已經低過幾款主流舊礦機的關機價\n難怪要換成 4090，至少 AI 這個故事還沒跌到關機價😂",
    "note": "Grok inbox 2005 表一 #3；22,658 粉；發文約 1.5 小時；1–3 萬粉這段沒回過的少找，Grok 列了照寫",
    "n": 189,
-   "order": 47
+   "order": 56
   },
   {
    "lang": "zh",
@@ -1201,7 +1426,7 @@
    "reply": "「說不清楚就不動」最難熬的是彈回來那幾天，群裡每天都有人在證明你錯了",
    "note": "xsearch.py 搜尋找到；5,656 粉；發文 2.2 小時",
    "n": 190,
-   "order": 48
+   "order": 57
   },
   {
    "lang": "zh",
@@ -1226,7 +1451,7 @@
    "reply": "老錢包動起來這陣子幾乎天天有，光是公鑰已經露在鏈上的那類幣，同一週就少了 91 萬顆\n量子那波吵完，很多人是把幣挪去新地址，是賣還是挪分不出來，拿這種新聞猜方向跟擲骰子差不多",
    "note": "xsearch.py 搜尋找到；1,986 粉；發文 2.4 小時",
    "n": 191,
-   "order": 49
+   "order": 58
   },
   {
    "lang": "zh",
@@ -1251,7 +1476,7 @@
    "reply": "CleanSpark 護在 45,000，3 月底到期的下跌保險整個市場押最多的在 40,000，礦企給自己設的底比大家高一截",
    "note": "搭子（10 天裡多天在我們原創底下留言）；17,549 粉；發文 1.9 小時；今天第 2 則（第 1 則是早上 #151）",
    "n": 192,
-   "order": 50
+   "order": 59
   },
   {
    "lang": "zh",
@@ -1276,7 +1501,7 @@
    "reply": "空單是爆了\nBinance 上還有約 70% 的帳戶站在做多那邊，槓桿還擠在多方\n站不站得穩，我會先看這個比例有沒有降下來",
    "note": "第二次接觸（上次看得到）；3,933 粉；發文 1.5 小時",
    "n": 193,
-   "order": 51
+   "order": 60
   },
   {
    "lang": "zh",
@@ -1301,7 +1526,7 @@
    "reply": "下週我真猜不到，連週五那天的數字都還沒出來，那天 Nasdaq 又漲了 1.4%，還是流出的話就連 7 天了\n12 月另外有一層雜訊，年底認列虧損的賣單會把流出墊高，買家回沒回來，1 月初的數字會比較乾淨",
    "note": "接話；6,624 粉；在我們 ETF 減速那則底下追問（串頭是他自己的 ETF 六連流出帖）",
    "n": 168,
-   "order": 52
+   "order": 61
   },
   {
    "lang": "zh",
@@ -1326,7 +1551,7 @@
    "reply": "2024 年 8 月那次真正砸下來的是日圓一週內暴漲，升息只是引信\n這次升完，美元兌日圓還站在 161 上面，5 天只動 0.2%，套息盤要被逼著平倉，通常會先看到日圓猛升那一下",
    "note": "xsearch.py 搜尋找到；607 粉；發文 1.2 小時；結尾的降槓桿三件事不接不評",
    "n": 169,
-   "order": 53
+   "order": 62
   },
   {
    "lang": "zh",
@@ -1351,7 +1576,7 @@
    "reply": "先看 ETF，46,500 週末薄盤推一把就上去了，美國那邊的錢回沒回來是推不出來的",
    "note": "搭子（10 天裡 3 天在我們原創底下留言）；2,993 粉；發文 2 小時",
    "n": 170,
-   "order": 54
+   "order": 63
   },
   {
    "lang": "zh",
@@ -1376,7 +1601,7 @@
    "reply": "先安靜下來的是波動，線要再等一陣子才會跟上",
    "note": "原創底下（CVDD 兩條線那篇）；14,047 粉；搭子",
    "n": 153,
-   "order": 55
+   "order": 64
   },
   {
    "lang": "zh",
@@ -1401,7 +1626,7 @@
    "reply": "一根大陽線改得了專家的嘴，改不了頭上那條 200 日均線\n它還在 6.9 萬、而且一直往下彎，開春那根要很長才搆得到",
    "note": "★ 2 小時內，截止 19:55；xsearch.py 搜尋找到；34,361 粉；發文約 1.3 小時；沒回過的大帳號試一次（visible.jsonl 無紀錄）；不用順便關注",
    "n": 154,
-   "order": 56
+   "order": 65
   },
   {
    "lang": "zh",
@@ -1426,7 +1651,7 @@
    "reply": "共識價位最怕的不一定是有人獵殺\n很多時候是同一批人把停損掛在同一格，價格一碰到，大家自己踩自己",
    "note": "xsearch.py 搜尋找到；2,869 粉；發文 0.5 小時",
    "n": 155,
-   "order": 57
+   "order": 66
   },
   {
    "lang": "zh",
@@ -1451,7 +1676,7 @@
    "reply": "高成本那批其實已經在水面下了，S19 XP 這種舊機推算的兩平價在 5.4 萬左右，現在價格還在它下面一截",
    "note": "xsearch.py 搜尋找到；3,262 粉；發文約 1.3 小時",
    "n": 156,
-   "order": 58
+   "order": 67
   },
   {
    "lang": "zh",
@@ -1476,7 +1701,7 @@
    "reply": "你說要盯的第一件，其實已經在發生了\n30 天平均算力掉到 60 天平均下面，到今天第 24 天\n哪天翻回上面，代表撐不住的那批差不多關完了",
    "note": "discover.py 自己找；在 @Bitcoin188 留言區（種子不一定是固定名單）；10,075 粉；發文 0.8 小時",
    "n": 157,
-   "order": 59
+   "order": 68
   },
   {
    "lang": "zh",
@@ -1501,7 +1726,7 @@
    "reply": "而且它賣股票這條路也越來越貴\n股票比手上的幣便宜了三分之一，這種折價已經 400 多天\n現在每多發一股，舊股東分到的幣反而變少",
    "note": "xsearch.py 搜尋找到；2,848 粉；發文約 3 小時",
    "n": 158,
-   "order": 60
+   "order": 69
   },
   {
    "lang": "zh",
@@ -1526,7 +1751,7 @@
    "reply": "用顆算的那邊我們看到同一件事，30 天未平倉多了 6%，同一段價格跌掉 27%\n週五那段反彈也是永續在買、現貨在賣，倉位又往上加了一點",
    "note": "固定名單 scan.py；5,016 粉；發文約 0.9 小時；今天第 3 則",
    "n": 159,
-   "order": 61
+   "order": 70
   },
   {
    "lang": "zh",
@@ -1551,7 +1776,7 @@
    "reply": "已實現價格跌穿之後，以前大的四次最後都站回去了，只是時間都拖得很長，中間最深的那次又往下多跌了 70%",
    "note": "固定名單 scan.py；27,241 粉；發文約 5.6 小時；今天第 2 則；visible.jsonl 都看得到；他的 3.9 萬推算不接",
    "n": 160,
-   "order": 62
+   "order": 71
   },
   {
    "lang": "zh",
@@ -1576,7 +1801,7 @@
    "reply": "空單被逼著買的那段還沒走完，推算的空單清算帶在 46,500 到 48,100，價格現在正好走在裡面",
    "note": "第二次接觸（上次 12/18 看得到）；7,149 粉；發文約 1 小時；他最後的價位推測不接",
    "n": 161,
-   "order": 63
+   "order": 72
   },
   {
    "lang": "zh",
@@ -1601,7 +1826,7 @@
    "reply": "誰手上還有幣要賣，鏈上看得到一部分\n最近才進場的那批人，賣出時平均還在賠\n這樣已經連 43 天，今天這根陽線也還沒把它拉回 1 上面",
    "note": "第二次接觸（上次 12/18 看得到）；3,528 粉；發文約 0.9 小時",
    "n": 162,
-   "order": 64
+   "order": 73
   },
   {
    "lang": "zh",
@@ -1626,7 +1851,7 @@
    "reply": "還裝得很專業，連成交量都一天比一天小聲",
    "note": "接話（他原帖底下我們回過 2 輪）；1,921 粉；搭子",
    "n": 163,
-   "order": 65
+   "order": 74
   },
   {
    "lang": "zh",
@@ -1651,7 +1876,7 @@
    "reply": "停沒停，我會看單日認賠有沒有退出偏高那一段\n現在是第 3 天，金額比前一天少了約 23%",
    "note": "接話（我們已回 2 輪）；5,651 粉",
    "n": 164,
-   "order": 66
+   "order": 75
   },
   {
    "lang": "zh",
@@ -1676,7 +1901,7 @@
    "reply": "靠槓桿堆出來的漲，來的時候不用排隊，走的時候也不打招呼",
    "note": "接話（我們已回 1 輪）；3,235 粉",
    "n": 165,
-   "order": 67
+   "order": 76
   },
   {
    "lang": "zh",
@@ -1701,7 +1926,7 @@
    "reply": "美國那邊現貨賣得很重，Coinbase 一週下來的市價淨賣，排得進 2021 年以來最重的 1%\nBinance 同一週是在買的\n週一接不接得上，主要看前者",
    "note": "接話（我們已回 1 輪）；2,916 粉",
    "n": 166,
-   "order": 68
+   "order": 77
   },
   {
    "lang": "zh",
@@ -1726,7 +1951,7 @@
    "reply": "下週的重頭戲在聖誕節那天的季度到期，佔全部未平倉 43%\n結算前後那片負 gamma 最容易把價格甩來甩去",
    "note": "接話（我們已回 1 輪）；4,505 粉",
    "n": 167,
-   "order": 69
+   "order": 78
   },
   {
    "lang": "zh",
@@ -1751,7 +1976,7 @@
    "posted": "Sat Dec 19 05:04:12 +0000 2026",
    "url": "https://x.com/FishLabs/status/2134152798765764823",
    "n": 151,
-   "order": 70
+   "order": 79
   },
   {
    "lang": "zh",
@@ -1776,7 +2001,7 @@
    "posted": "Sat Dec 19 09:17:17 +0000 2026",
    "url": "https://x.com/Lisheng99668/status/2134216488043040938",
    "n": 152,
-   "order": 71
+   "order": 80
   },
   {
    "lang": "zh",
@@ -1801,7 +2026,7 @@
    "posted": "Sat Dec 19 08:56:05 +0000 2026",
    "url": "https://x.com/NameHOLD/status/2134211152716652622",
    "n": 139,
-   "order": 72
+   "order": 81
   },
   {
    "lang": "zh",
@@ -1826,7 +2051,7 @@
    "posted": "Sat Dec 19 09:11:37 +0000 2026",
    "url": "https://x.com/2022gk2022/status/2134215061648605223",
    "n": 140,
-   "order": 73
+   "order": 82
   },
   {
    "lang": "zh",
@@ -1851,7 +2076,7 @@
    "posted": "Sat Dec 19 09:25:46 +0000 2026",
    "url": "https://x.com/HnhyLz/status/2134218622226612445",
    "n": 141,
-   "order": 74
+   "order": 83
   },
   {
    "lang": "zh",
@@ -1876,7 +2101,7 @@
    "posted": "Sat Dec 19 08:51:11 +0000 2026",
    "url": "https://x.com/CycleStudies/status/2134209920476324138",
    "n": 142,
-   "order": 75
+   "order": 84
   },
   {
    "lang": "zh",
@@ -1901,7 +2126,7 @@
    "posted": "Sat Dec 19 08:40:17 +0000 2026",
    "url": "https://x.com/TTZTTS/status/2134207176553988328",
    "n": 143,
-   "order": 76
+   "order": 85
   },
   {
    "lang": "zh",
@@ -1926,7 +2151,7 @@
    "posted": "Sat Dec 19 08:31:04 +0000 2026",
    "url": "https://x.com/KingBossHello/status/2134204859830423833",
    "n": 144,
-   "order": 77
+   "order": 86
   },
   {
    "lang": "zh",
@@ -1951,7 +2176,7 @@
    "posted": "Sat Dec 19 07:58:56 +0000 2026",
    "url": "https://x.com/Jinlitouz1/status/2134196771945664998",
    "n": 145,
-   "order": 78
+   "order": 87
   },
   {
    "lang": "zh",
@@ -1976,7 +2201,7 @@
    "posted": "Sat Dec 19 08:53:59 +0000 2026",
    "url": "https://x.com/xiaofeng01/status/2134210624070533378",
    "n": 146,
-   "order": 79
+   "order": 88
   },
   {
    "lang": "zh",
@@ -2001,7 +2226,7 @@
    "posted": "Sat Dec 19 09:01:44 +0000 2026",
    "url": "https://x.com/sunkaixuan1718/status/2134212576699633773",
    "n": 147,
-   "order": 80
+   "order": 89
   },
   {
    "lang": "zh",
@@ -2026,7 +2251,7 @@
    "posted": "Sat Dec 19 08:50:12 +0000 2026",
    "url": "https://x.com/GTR_678/status/2134209672911745373",
    "n": 148,
-   "order": 81
+   "order": 90
   },
   {
    "lang": "zh",
@@ -2051,7 +2276,7 @@
    "posted": "Sat Dec 19 09:04:00 +0000 2026",
    "url": "https://x.com/FivePS56/status/2134213145875145208",
    "n": 149,
-   "order": 82
+   "order": 91
   },
   {
    "lang": "zh",
@@ -2076,7 +2301,7 @@
    "posted": "Sat Dec 19 08:39:52 +0000 2026",
    "url": "https://x.com/WCixot/status/2134207073533513760",
    "n": 150,
-   "order": 83
+   "order": 92
   },
   {
    "lang": "zh",
@@ -2101,7 +2326,7 @@
    "posted": "Sat Dec 19 08:02:32 +0000 2026",
    "url": "https://x.com/lukepost/status/2134197677340692694",
    "n": 128,
-   "order": 84
+   "order": 93
   },
   {
    "lang": "zh",
@@ -2126,7 +2351,7 @@
    "posted": "Sat Dec 19 08:19:08 +0000 2026",
    "url": "https://x.com/0xEveld6/status/2134201854758429027",
    "n": 129,
-   "order": 85
+   "order": 94
   },
   {
    "lang": "zh",
@@ -2151,7 +2376,7 @@
    "posted": "Sat Dec 19 08:15:00 +0000 2026",
    "url": "https://x.com/Murphychen888/status/2134200814004478381",
    "n": 130,
-   "order": 86
+   "order": 95
   },
   {
    "lang": "zh",
@@ -2176,7 +2401,7 @@
    "posted": "Sat Dec 19 06:29:05 +0000 2026",
    "url": "https://x.com/Heyyy918/status/2134174160557613287",
    "n": 131,
-   "order": 87
+   "order": 96
   },
   {
    "lang": "zh",
@@ -2201,7 +2426,7 @@
    "posted": "Sat Dec 19 07:40:00 +0000 2026",
    "url": "https://x.com/present5599/status/2134192006020616273",
    "n": 132,
-   "order": 88
+   "order": 97
   },
   {
    "lang": "zh",
@@ -2226,7 +2451,7 @@
    "posted": "Sat Dec 19 07:22:03 +0000 2026",
    "url": "https://x.com/paulxue1979/status/2134187488612950440",
    "n": 133,
-   "order": 89
+   "order": 98
   },
   {
    "lang": "zh",
@@ -2251,7 +2476,7 @@
    "posted": "Sat Dec 19 07:56:26 +0000 2026",
    "url": "https://x.com/shadygogogo/status/2134196144410677431",
    "n": 134,
-   "order": 90
+   "order": 99
   },
   {
    "lang": "zh",
@@ -2276,7 +2501,7 @@
    "posted": "Sat Dec 19 07:09:44 +0000 2026",
    "url": "https://x.com/zhenyuanp7jj/status/2134184391526219776",
    "n": 135,
-   "order": 91
+   "order": 100
   },
   {
    "lang": "zh",
@@ -2301,7 +2526,7 @@
    "posted": "Sat Dec 19 07:52:36 +0000 2026",
    "url": "https://x.com/BTC1000008/status/2134195178818732490",
    "n": 136,
-   "order": 92
+   "order": 101
   },
   {
    "lang": "zh",
@@ -2326,7 +2551,7 @@
    "posted": "Sat Dec 19 08:02:54 +0000 2026",
    "url": "https://x.com/gcc_web3/status/2134197769657008533",
    "n": 137,
-   "order": 93
+   "order": 102
   },
   {
    "lang": "zh",
@@ -2351,7 +2576,7 @@
    "posted": "Sat Dec 19 07:38:21 +0000 2026",
    "url": "https://x.com/Winknb8888/status/2134191593460584797",
    "n": 138,
-   "order": 94
+   "order": 103
   },
   {
    "lang": "zh",
@@ -2376,7 +2601,7 @@
    "posted": "Sat Dec 19 06:57:33 +0000 2026",
    "url": "https://x.com/jkcming/status/2134181323367743956",
    "n": 110,
-   "order": 95
+   "order": 104
   },
   {
    "lang": "zh",
@@ -2401,7 +2626,7 @@
    "posted": "Sat Dec 19 07:21:04 +0000 2026",
    "url": "https://x.com/thevernaldawn/status/2134187243380310172",
    "n": 111,
-   "order": 96
+   "order": 105
   },
   {
    "lang": "zh",
@@ -2426,7 +2651,7 @@
    "posted": "Sat Dec 19 07:27:43 +0000 2026",
    "url": "https://x.com/yangwang1664258/status/2134188916882456838",
    "n": 112,
-   "order": 97
+   "order": 106
   },
   {
    "lang": "zh",
@@ -2451,7 +2676,7 @@
    "posted": "Sat Dec 19 07:03:38 +0000 2026",
    "url": "https://x.com/s285942/status/2134182853986627701",
    "n": 113,
-   "order": 98
+   "order": 107
   },
   {
    "lang": "zh",
@@ -2476,7 +2701,7 @@
    "posted": "Sat Dec 19 07:07:37 +0000 2026",
    "url": "https://x.com/2022gk2022/status/2134183859558416671",
    "n": 114,
-   "order": 99
+   "order": 108
   },
   {
    "lang": "zh",
@@ -2501,7 +2726,7 @@
    "posted": "Sat Dec 19 05:08:13 +0000 2026",
    "url": "https://x.com/web2026grok/status/2134153809614229936",
    "n": 115,
-   "order": 100
+   "order": 109
   },
   {
    "lang": "zh",
@@ -2526,7 +2751,7 @@
    "posted": "Fri Dec 18 18:51:42 +0000 2026",
    "url": "https://x.com/Tenten_Peng/status/2133998656139526291",
    "n": 116,
-   "order": 101
+   "order": 110
   },
   {
    "lang": "zh",
@@ -2551,7 +2776,7 @@
    "posted": "Sat Dec 19 07:11:51 +0000 2026",
    "url": "https://x.com/HnhyLz/status/2134184922059517959",
    "n": 117,
-   "order": 102
+   "order": 111
   },
   {
    "lang": "zh",
@@ -2576,7 +2801,7 @@
    "posted": "Fri Dec 18 18:50:02 +0000 2026",
    "url": "https://x.com/Z3277731560016/status/2133998239737376873",
    "n": 118,
-   "order": 103
+   "order": 112
   },
   {
    "lang": "zh",
@@ -2601,7 +2826,7 @@
    "posted": "Sat Dec 19 06:56:41 +0000 2026",
    "url": "https://x.com/0xGummyBear/status/2134181106971025918",
    "n": 119,
-   "order": 104
+   "order": 113
   },
   {
    "lang": "zh",
@@ -2626,7 +2851,7 @@
    "posted": "Sat Dec 19 06:38:00 +0000 2026",
    "url": "https://x.com/HHY0310/status/2134176403025531216",
    "n": 120,
-   "order": 105
+   "order": 114
   },
   {
    "lang": "zh",
@@ -2651,7 +2876,7 @@
    "posted": "Sat Dec 19 05:31:58 +0000 2026",
    "url": "https://x.com/Lucy_joy_ue/status/2134159785545351287",
    "n": 121,
-   "order": 106
+   "order": 115
   },
   {
    "lang": "zh",
@@ -2676,7 +2901,7 @@
    "posted": "Sat Dec 19 07:42:14 +0000 2026",
    "url": "https://x.com/niniSweet88/status/2134192567939924187",
    "n": 122,
-   "order": 107
+   "order": 116
   },
   {
    "lang": "zh",
@@ -2701,7 +2926,7 @@
    "posted": "Sat Dec 19 04:39:05 +0000 2026",
    "url": "https://x.com/Qgg1688/status/2134146477996011756",
    "n": 123,
-   "order": 108
+   "order": 117
   },
   {
    "lang": "zh",
@@ -2726,7 +2951,7 @@
    "posted": "Sat Dec 19 01:03:27 +0000 2026",
    "url": "https://x.com/0xCrazy8F3A/status/2134092212384489501",
    "n": 124,
-   "order": 109
+   "order": 118
   },
   {
    "lang": "zh",
@@ -2751,7 +2976,7 @@
    "posted": "Sat Dec 19 07:04:39 +0000 2026",
    "url": "https://x.com/gcc_web3/status/2134183110359081084",
    "n": 125,
-   "order": 110
+   "order": 119
   },
   {
    "lang": "zh",
@@ -2776,7 +3001,7 @@
    "posted": "Sat Dec 19 07:25:09 +0000 2026",
    "url": "https://x.com/blune66/status/2134188268380094699",
    "n": 126,
-   "order": 111
+   "order": 120
   },
   {
    "lang": "zh",
@@ -2801,7 +3026,7 @@
    "posted": "Sat Dec 19 07:28:00 +0000 2026",
    "url": "https://x.com/laochen128/status/2134188995001376924",
    "n": 127,
-   "order": 112
+   "order": 121
   },
   {
    "lang": "zh",
@@ -2826,7 +3051,7 @@
    "posted": "Sat Dec 19 06:52:00 +0000 2026",
    "url": "https://x.com/Winknb8888/status/2134179928291582127",
    "n": 109,
-   "order": 113
+   "order": 122
   },
   {
    "lang": "zh",
@@ -2851,7 +3076,7 @@
    "posted": "Sat Dec 19 06:04:49 +0000 2026",
    "url": "https://x.com/creascy1/status/2134168054204703034",
    "n": 98,
-   "order": 114
+   "order": 123
   },
   {
    "lang": "zh",
@@ -2876,7 +3101,7 @@
    "posted": "Sat Dec 19 06:08:57 +0000 2026",
    "url": "https://x.com/senyyono/status/2134169092802404443",
    "n": 99,
-   "order": 115
+   "order": 124
   },
   {
    "lang": "zh",
@@ -2906,7 +3131,7 @@
    "posted": "Sat Dec 19 06:19:09 +0000 2026",
    "url": "https://x.com/Murphychen888/status/2134171660395901291",
    "n": 100,
-   "order": 116
+   "order": 125
   },
   {
    "lang": "zh",
@@ -2931,7 +3156,7 @@
    "posted": "Sat Dec 19 05:45:30 +0000 2026",
    "url": "https://x.com/Qizai_eth/status/2134163192339402965",
    "n": 101,
-   "order": 117
+   "order": 126
   },
   {
    "lang": "zh",
@@ -2956,7 +3181,7 @@
    "posted": "Sat Dec 19 05:14:22 +0000 2026",
    "url": "https://x.com/SkySp_Web3/status/2134155359002771515",
    "n": 102,
-   "order": 118
+   "order": 127
   },
   {
    "lang": "zh",
@@ -2981,7 +3206,7 @@
    "posted": "Sat Dec 19 06:31:27 +0000 2026",
    "url": "https://x.com/yabuliskiclub/status/2134174756782190696",
    "n": 103,
-   "order": 119
+   "order": 128
   },
   {
    "lang": "zh",
@@ -3006,7 +3231,7 @@
    "posted": "Sat Dec 19 06:03:51 +0000 2026",
    "url": "https://x.com/huangmi12916508/status/2134167810997948718",
    "n": 104,
-   "order": 120
+   "order": 129
   },
   {
    "lang": "zh",
@@ -3031,7 +3256,7 @@
    "posted": "Sat Dec 19 06:04:37 +0000 2026",
    "url": "https://x.com/xmg215215/status/2134168000999674290",
    "n": 105,
-   "order": 121
+   "order": 130
   },
   {
    "lang": "zh",
@@ -3056,7 +3281,7 @@
    "posted": "Sat Dec 19 06:06:58 +0000 2026",
    "url": "https://x.com/Ned_us/status/2134168592921080011",
    "n": 106,
-   "order": 122
+   "order": 131
   },
   {
    "lang": "zh",
@@ -3081,7 +3306,7 @@
    "posted": "Sat Dec 19 06:14:04 +0000 2026",
    "url": "https://x.com/Yxnh8023/status/2134170381858845096",
    "n": 107,
-   "order": 123
+   "order": 132
   },
   {
    "lang": "zh",
@@ -3106,7 +3331,7 @@
    "posted": "Sat Dec 19 06:16:20 +0000 2026",
    "url": "https://x.com/present5599/status/2134170951730475425",
    "n": 108,
-   "order": 124
+   "order": 133
   },
   {
    "lang": "zh",
@@ -3131,7 +3356,7 @@
    "posted": "Sat Dec 19 04:37:55 +0000 2026",
    "url": "https://x.com/ShindadNB/status/2134146183325250031",
    "n": 80,
-   "order": 125
+   "order": 134
   },
   {
    "lang": "zh",
@@ -3156,7 +3381,7 @@
    "posted": "Sat Dec 19 04:59:52 +0000 2026",
    "url": "https://x.com/alevvakinn/status/2134151707282280499",
    "n": 81,
-   "order": 126
+   "order": 135
   },
   {
    "lang": "zh",
@@ -3181,7 +3406,7 @@
    "posted": "Sat Dec 19 05:02:37 +0000 2026",
    "url": "https://x.com/alevvakinn/status/2134152402274242779",
    "n": 82,
-   "order": 127
+   "order": 136
   },
   {
    "lang": "zh",
@@ -3206,7 +3431,7 @@
    "posted": "Sat Dec 19 04:46:05 +0000 2026",
    "url": "https://x.com/BTC1000008/status/2134148240392241212",
    "n": 83,
-   "order": 128
+   "order": 137
   },
   {
    "lang": "zh",
@@ -3231,7 +3456,7 @@
    "posted": "Sat Dec 19 04:58:02 +0000 2026",
    "url": "https://x.com/thevernaldawn/status/2134151248794566899",
    "n": 84,
-   "order": 129
+   "order": 138
   },
   {
    "lang": "zh",
@@ -3256,7 +3481,7 @@
    "posted": "Sat Dec 19 04:44:16 +0000 2026",
    "url": "https://x.com/zuopun777/status/2134147782357426641",
    "n": 85,
-   "order": 130
+   "order": 139
   },
   {
    "lang": "zh",
@@ -3281,7 +3506,7 @@
    "posted": "Sat Dec 19 05:03:27 +0000 2026",
    "url": "https://x.com/gcc_web3/status/2134152610353406413",
    "n": 86,
-   "order": 131
+   "order": 140
   },
   {
    "lang": "zh",
@@ -3306,7 +3531,7 @@
    "posted": "Sat Dec 19 05:22:11 +0000 2026",
    "url": "https://x.com/blune66/status/2134157322973073464",
    "n": 87,
-   "order": 132
+   "order": 141
   },
   {
    "lang": "zh",
@@ -3331,7 +3556,7 @@
    "posted": "Sat Dec 19 04:23:48 +0000 2026",
    "url": "https://x.com/arh9992/status/2134142630296715511",
    "n": 88,
-   "order": 133
+   "order": 142
   },
   {
    "lang": "zh",
@@ -3356,7 +3581,7 @@
    "posted": "Sat Dec 19 04:18:11 +0000 2026",
    "url": "https://x.com/Ripple791213/status/2134141216237167039",
    "n": 89,
-   "order": 134
+   "order": 143
   },
   {
    "lang": "zh",
@@ -3381,7 +3606,7 @@
    "posted": "Sat Dec 19 04:13:44 +0000 2026",
    "url": "https://x.com/yff5188/status/2134140098081870113",
    "n": 90,
-   "order": 135
+   "order": 144
   },
   {
    "lang": "zh",
@@ -3406,7 +3631,7 @@
    "posted": "Sat Dec 19 02:51:11 +0000 2026",
    "url": "https://x.com/Yxnh8023/status/2134119322197070091",
    "n": 91,
-   "order": 136
+   "order": 145
   },
   {
    "lang": "zh",
@@ -3431,7 +3656,7 @@
    "posted": "Sat Dec 19 02:40:00 +0000 2026",
    "url": "https://x.com/present5599/status/2134116508418621810",
    "n": 92,
-   "order": 137
+   "order": 146
   },
   {
    "lang": "zh",
@@ -3458,7 +3683,7 @@
    "mode": "quote",
    "quote": "Paul Xue 說接下來最理想的是在 CVDD 兩條線之間來回橫，波動慢慢降、兩條線慢慢走平\n波動那一半其實已經開始了，拿最近 7 天跟最近 30 天比，實際波動只剩一半出頭，暴跌那幾天的大震幅正在退\n剩下要等的是兩條線什麼時候不再往下拐\n#BTC #比特幣",
    "n": 93,
-   "order": 138
+   "order": 147
   },
   {
    "lang": "zh",
@@ -3483,7 +3708,7 @@
    "posted": "Sat Dec 19 05:34:41 +0000 2026",
    "url": "https://x.com/ysz124124/status/2134160469078262094",
    "n": 94,
-   "order": 139
+   "order": 148
   },
   {
    "lang": "zh",
@@ -3508,7 +3733,7 @@
    "posted": "Sat Dec 19 05:21:07 +0000 2026",
    "url": "https://x.com/laochen128/status/2134157054465958047",
    "n": 95,
-   "order": 140
+   "order": 149
   },
   {
    "lang": "zh",
@@ -3533,7 +3758,7 @@
    "posted": "Sat Dec 19 05:01:10 +0000 2026",
    "url": "https://x.com/yabuliskiclub/status/2134152033842450575",
    "n": 96,
-   "order": 141
+   "order": 150
   },
   {
    "lang": "zh",
@@ -3558,7 +3783,7 @@
    "posted": "Sat Dec 19 05:03:14 +0000 2026",
    "url": "https://x.com/alevvakinn/status/2134152556289126415",
    "n": 97,
-   "order": 142
+   "order": 151
   },
   {
    "lang": "zh",
@@ -3583,7 +3808,7 @@
    "posted": "Sat Dec 19 03:36:06 +0000 2026",
    "url": "https://x.com/xieguangcheng2/status/2134130626991374528",
    "n": 59,
-   "order": 143
+   "order": 152
   },
   {
    "lang": "zh",
@@ -3608,7 +3833,7 @@
    "posted": "Sat Dec 19 03:42:13 +0000 2026",
    "url": "https://x.com/kaisun55704098/status/2134132166917509185",
    "n": 60,
-   "order": 144
+   "order": 153
   },
   {
    "lang": "zh",
@@ -3633,7 +3858,7 @@
    "posted": "Sat Dec 19 03:56:12 +0000 2026",
    "url": "https://x.com/abcz88888/status/2134135687972786642",
    "n": 61,
-   "order": 145
+   "order": 154
   },
   {
    "lang": "zh",
@@ -3658,7 +3883,7 @@
    "posted": "Sat Dec 19 04:02:56 +0000 2026",
    "url": "https://x.com/zhoujinyuanfafa/status/2134137380668076369",
    "n": 62,
-   "order": 146
+   "order": 155
   },
   {
    "lang": "zh",
@@ -3683,7 +3908,7 @@
    "posted": "Sat Dec 19 03:51:00 +0000 2026",
    "url": "https://x.com/Murphychen888/status/2134134448153391385",
    "n": 67,
-   "order": 147
+   "order": 156
   },
   {
    "lang": "zh",
@@ -3708,7 +3933,7 @@
    "posted": "Sat Dec 19 03:59:00 +0000 2026",
    "url": "https://x.com/bojie_li/status/2134136392569733471",
    "n": 68,
-   "order": 148
+   "order": 157
   },
   {
    "lang": "zh",
@@ -3733,7 +3958,7 @@
    "posted": "Fri Dec 18 22:04:05 +0000 2026",
    "url": "https://x.com/huh62007/status/2134047071124484110",
    "n": 69,
-   "order": 149
+   "order": 158
   },
   {
    "lang": "zh",
@@ -3758,7 +3983,7 @@
    "posted": "Sat Dec 19 03:26:59 +0000 2026",
    "url": "https://x.com/Jesszzz69/status/2134128331339837457",
    "n": 70,
-   "order": 150
+   "order": 159
   },
   {
    "lang": "zh",
@@ -3783,7 +4008,7 @@
    "posted": "Sat Dec 19 03:59:17 +0000 2026",
    "url": "https://x.com/lln185745/status/2134136463021486308",
    "n": 71,
-   "order": 151
+   "order": 160
   },
   {
    "lang": "zh",
@@ -3808,7 +4033,7 @@
    "posted": "Sat Dec 19 03:24:51 +0000 2026",
    "url": "https://x.com/EthanYe91/status/2134127798167949401",
    "n": 72,
-   "order": 152
+   "order": 161
   },
   {
    "lang": "zh",
@@ -3833,7 +4058,7 @@
    "posted": "Sat Dec 19 03:23:06 +0000 2026",
    "url": "https://x.com/wuge3543/status/2134127354201211088",
    "n": 73,
-   "order": 153
+   "order": 162
   },
   {
    "lang": "zh",
@@ -3858,7 +4083,7 @@
    "posted": "Sat Dec 19 04:13:33 +0000 2026",
    "url": "https://x.com/ShaoliChenEarth/status/2134140052649435497",
    "n": 75,
-   "order": 154
+   "order": 163
   },
   {
    "lang": "zh",
@@ -3883,7 +4108,7 @@
    "posted": "Sat Dec 19 03:38:44 +0000 2026",
    "url": "https://x.com/8minbitcoin/status/2134131289418809547",
    "n": 76,
-   "order": 155
+   "order": 164
   },
   {
    "lang": "zh",
@@ -3908,7 +4133,7 @@
    "posted": "Sat Dec 19 03:49:21 +0000 2026",
    "url": "https://x.com/seekbase_earn/status/2134133960922017934",
    "n": 77,
-   "order": 156
+   "order": 165
   },
   {
    "lang": "zh",
@@ -3933,7 +4158,7 @@
    "note": "第二次接觸（上次 12/16 看得到 3 次、被收 1 次）；2,011 粉；發文約 0.8 小時；他寫的 12/18 ETF 數字我們還沒有，不引",
    "url": "https://x.com/StanXheX/status/2134136713647886477",
    "n": 78,
-   "order": 157
+   "order": 166
   },
   {
    "lang": "zh",
@@ -3958,7 +4183,7 @@
    "note": "搭子（10 天裡 4 天在我們原創底下留言）；1,909 粉；發文約 2.4 小時",
    "url": "https://x.com/gcc_web3/status/2134111864409792796",
    "n": 79,
-   "order": 158
+   "order": 167
   },
   {
    "lang": "zh",
@@ -3983,7 +4208,7 @@
    "posted": "Sat Dec 19 03:32:26 +0000 2026",
    "url": "https://x.com/ItsWillYang/status/2134129706790494641",
    "n": 74,
-   "order": 159
+   "order": 168
   },
   {
    "lang": "zh",
@@ -4008,7 +4233,7 @@
    "posted": "Sat Dec 19 03:41:16 +0000 2026",
    "url": "https://x.com/SentinelBTC214/status/2134131926026145925",
    "n": 63,
-   "order": 160
+   "order": 169
   },
   {
    "lang": "zh",
@@ -4033,7 +4258,7 @@
    "posted": "Sat Dec 19 03:50:16 +0000 2026",
    "url": "https://x.com/Ned_us/status/2134134193445581258",
    "n": 64,
-   "order": 161
+   "order": 170
   },
   {
    "lang": "zh",
@@ -4058,7 +4283,7 @@
    "posted": "Sat Dec 19 03:57:22 +0000 2026",
    "url": "https://x.com/Xingge888668/status/2134135977677410703",
    "n": 65,
-   "order": 162
+   "order": 171
   },
   {
    "lang": "zh",
@@ -4083,7 +4308,7 @@
    "posted": "Sat Dec 19 03:58:54 +0000 2026",
    "url": "https://x.com/xmg215215/status/2134136366447382732",
    "n": 66,
-   "order": 163
+   "order": 172
   },
   {
    "lang": "zh",
@@ -4108,7 +4333,7 @@
    "note": "原創底下（日報）；搭子；10,115 粉",
    "url": "https://x.com/creascy1/status/2134119759298142666",
    "n": 39,
-   "order": 164
+   "order": 173
   },
   {
    "lang": "zh",
@@ -4133,7 +4358,7 @@
    "note": "原創底下（日報）；1,389 粉；他在問",
    "url": "https://x.com/ShindadNB/status/2134123401908556024",
    "n": 40,
-   "order": 165
+   "order": 174
   },
   {
    "lang": "zh",
@@ -4158,7 +4383,7 @@
    "note": "原創底下（ai1m 長文）；搭子；10,335 粉",
    "url": "https://x.com/serlo123/status/2134124342095368394",
    "n": 41,
-   "order": 166
+   "order": 175
   },
   {
    "lang": "zh",
@@ -4183,7 +4408,7 @@
    "note": "Grok inbox 1005 表一 #1；13,077 粉；發文 2.7 小時",
    "url": "https://x.com/livermoerR/status/2134095920392519803",
    "n": 42,
-   "order": 167
+   "order": 176
   },
   {
    "lang": "zh",
@@ -4208,7 +4433,7 @@
    "note": "Grok inbox 1005 表一 #3；941 粉；發文 1.9 小時",
    "url": "https://x.com/8l9iaWVobSBpCPS/status/2134105583972225189",
    "n": 43,
-   "order": 168
+   "order": 177
   },
   {
    "lang": "zh",
@@ -4233,7 +4458,7 @@
    "note": "Grok inbox 1005 表一 #4；4,860 粉；發文 1.7 小時",
    "url": "https://x.com/Noctua_btc/status/2134108454046564587",
    "n": 44,
-   "order": 169
+   "order": 178
   },
   {
    "lang": "zh",
@@ -4258,7 +4483,7 @@
    "note": "Grok inbox 1005 表一 #5；864 粉；發文 1.8 小時",
    "url": "https://x.com/CoinGod88/status/2134107557413159070",
    "n": 45,
-   "order": 170
+   "order": 179
   },
   {
    "lang": "zh",
@@ -4283,7 +4508,7 @@
    "note": "Grok inbox 1005 表一 #9；673 粉；發文 15 小時",
    "url": "https://x.com/hzs19881/status/2133908705280155863",
    "n": 46,
-   "order": 171
+   "order": 180
   },
   {
    "lang": "zh",
@@ -4308,7 +4533,7 @@
    "note": "Grok inbox 1005 表一 #7；506 粉；發文 12.6 小時",
    "url": "https://x.com/thomasz10692030/status/2133942641759002919",
    "n": 47,
-   "order": 172
+   "order": 181
   },
   {
    "lang": "zh",
@@ -4333,7 +4558,7 @@
    "note": "Grok inbox 1005 表一 #6；1,276 粉；發文 14.5 小時",
    "url": "https://x.com/PotatoeFriedly/status/2133916097070158305",
    "n": 48,
-   "order": 173
+   "order": 182
   },
   {
    "lang": "zh",
@@ -4358,7 +4583,7 @@
    "note": "xsearch.py 搜尋找到；2,387 粉；發文 1.6 小時",
    "url": "https://x.com/bfxk2010_aldo/status/2134111610260340848",
    "n": 49,
-   "order": 174
+   "order": 183
   },
   {
    "lang": "zh",
@@ -4383,7 +4608,7 @@
    "note": "xsearch.py 搜尋找到；715 粉；發文 1 小時",
    "url": "https://x.com/wanhuodehouzi/status/2134122376996495509",
    "n": 50,
-   "order": 175
+   "order": 184
   },
   {
    "lang": "zh",
@@ -4408,7 +4633,7 @@
    "note": "搭子（10 天裡多天在我們原創底下留言）；固定名單；10,335 粉；發文 1.4 小時",
    "url": "https://x.com/serlo123/status/2134115920792727856",
    "n": 51,
-   "order": 176
+   "order": 185
   },
   {
    "lang": "zh",
@@ -4433,7 +4658,7 @@
    "note": "固定名單；11,966 粉；發文 0.3 小時",
    "url": "https://x.com/dmdm8358/status/2134133327288467618",
    "n": 52,
-   "order": 177
+   "order": 186
   },
   {
    "lang": "zh",
@@ -4458,7 +4683,7 @@
    "note": "固定名單；5,009 粉；發文 1.3 小時",
    "url": "https://x.com/paulxue1979/status/2134116899487400091",
    "n": 53,
-   "order": 178
+   "order": 187
   },
   {
    "lang": "zh",
@@ -4483,7 +4708,7 @@
    "note": "第二次接觸（上次 12/18 看得到）；2,580 粉；發文 2.5 小時",
    "url": "https://x.com/blune66/status/2134099276448010269",
    "n": 54,
-   "order": 179
+   "order": 188
   },
   {
    "lang": "zh",
@@ -4508,7 +4733,7 @@
    "note": "Grok inbox 1005 表一 #10（熟）；22,686 粉；發文 3.4 小時；熟帳號今天已超過 5 則，跳過",
    "url": "https://x.com/sunday77985/status/2134081898167353698",
    "n": 55,
-   "order": 180
+   "order": 189
   },
   {
    "lang": "zh",
@@ -4533,7 +4758,7 @@
    "note": "Grok inbox 1005 表一 #11（熟）；7,769 粉；發文 3.8 小時；熟帳號今天已超過 5 則，跳過",
    "url": "https://x.com/HushCompound/status/2134076248116920619",
    "n": 56,
-   "order": 181
+   "order": 190
   },
   {
    "lang": "zh",
@@ -4558,7 +4783,7 @@
    "note": "接話（我們已回 1 輪）；5,029 粉；串頭是他自己的長帖",
    "url": "https://x.com/huangmi12916508/status/2134115764936556845",
    "n": 57,
-   "order": 182
+   "order": 191
   },
   {
    "lang": "zh",
@@ -4583,7 +4808,7 @@
    "note": "接話（我們已回 2 輪）；純加油、不在我們原創底下，按讚",
    "url": "https://x.com/thankUX0001/status/2134126341872296436",
    "n": 58,
-   "order": 183
+   "order": 192
   },
   {
    "lang": "zh",
@@ -4608,7 +4833,7 @@
    "note": "接話（我們已回 2 輪）；2,039 粉；串頭是他自己的帖",
    "url": "https://x.com/Ned_us/status/2134111745631564042",
    "n": 33,
-   "order": 184
+   "order": 193
   },
   {
    "lang": "zh",
@@ -4633,7 +4858,7 @@
    "note": "接話（我們已回 1 輪）；1,904 粉；搭子",
    "url": "https://x.com/gcc_web3/status/2134112492934836561",
    "n": 34,
-   "order": 185
+   "order": 194
   },
   {
    "lang": "zh",
@@ -4658,7 +4883,7 @@
    "note": "★ 2 小時內，截止 12:15；scan.py 固定名單大帳號；32,726 粉；發文 0.6 小時；visible.jsonl 4 筆都看得到；不用順便關注",
    "url": "https://x.com/terryharmonic/status/2134110424744509618",
    "n": 35,
-   "order": 186
+   "order": 195
   },
   {
    "lang": "zh",
@@ -4683,7 +4908,7 @@
    "note": "xsearch.py 搜尋找到；10,714 粉；發文 1.3 小時；第一次回",
    "url": "https://x.com/btc2688/status/2134099616278978705",
    "n": 36,
-   "order": 187
+   "order": 196
   },
   {
    "lang": "zh",
@@ -4708,7 +4933,7 @@
    "note": "第二次接觸（上次 12/17 看得到）；4,593 粉；發文 0.2 小時",
    "url": "https://x.com/lifeiyuzhaji/status/2134116382505861519",
    "n": 37,
-   "order": 188
+   "order": 197
   },
   {
    "lang": "zh",
@@ -4733,7 +4958,7 @@
    "note": "搭子（10 天裡 3 天在我們原創底下留言）；9,103 粉；發文 0.6 小時",
    "url": "https://x.com/zhoujinyuanfafa/status/2134110123304075369",
    "n": 38,
-   "order": 189
+   "order": 198
   },
   {
    "lang": "zh",
@@ -4758,7 +4983,7 @@
    "note": "★ 2 小時內，截止 10:46；scan.py 固定名單大帳號；69,062 粉；發文 1.1 小時；visible.jsonl 沒紀錄（第一次試）；昨天引用過他前一則「大結局」帖，這則是他接著發的漫畫帖；不用順便關注",
    "url": "https://x.com/TraderS18/status/2134087873473507376",
    "n": 16,
-   "order": 190
+   "order": 199
   },
   {
    "lang": "zh",
@@ -4785,7 +5010,7 @@
    "note": "引用（Grok 表二）；23,980 粉；發文 2.8 小時；今天第 1 則引用；他有完整的宏觀＋衍生品判斷，我們補現貨買賣的地區分佈",
    "url": "https://x.com/DrHashClub/status/2134061981485375596",
    "n": 17,
-   "order": 191
+   "order": 200
   },
   {
    "lang": "zh",
@@ -4810,7 +5035,7 @@
    "note": "Grok 表一 #2（inbox 0905）；5,856 粉；發文 2.3 小時；第一次回；無數據帖，回觀點＋請教一句",
    "url": "https://x.com/Kira199601/status/2134069952487334094",
    "n": 18,
-   "order": 192
+   "order": 201
   },
   {
    "lang": "zh",
@@ -4835,7 +5060,7 @@
    "note": "Grok 表一 #12（inbox 0905）；5,222 粉；發文 3.3 小時；第一次回",
    "url": "https://x.com/dd6267368/status/2134054651414843749",
    "n": 19,
-   "order": 193
+   "order": 202
   },
   {
    "lang": "zh",
@@ -4860,7 +5085,7 @@
    "note": "Grok 表一 #11（inbox 0905）；3,987 粉；發文 2.8 小時；第一次回；日報帖，只接第 6、7 條",
    "url": "https://x.com/ll86461688/status/2134061332991476119",
    "n": 20,
-   "order": 194
+   "order": 203
   },
   {
    "lang": "zh",
@@ -4885,7 +5110,7 @@
    "note": "Grok 表一 #13（inbox 0905）；4,391 粉；發文 7.4 小時；第一次回；玩笑帖不放數據",
    "url": "https://x.com/xa5787/status/2133992444891185218",
    "n": 21,
-   "order": 195
+   "order": 204
   },
   {
    "lang": "zh",
@@ -4910,7 +5135,7 @@
    "note": "Grok 表一 #8（inbox 0905）；6,500 粉；發文 6.7 小時；第一次回；吐槽帖不放數據",
    "url": "https://x.com/Francobigbro/status/2134002889089745096",
    "n": 22,
-   "order": 196
+   "order": 205
   },
   {
    "lang": "zh",
@@ -4935,7 +5160,7 @@
    "note": "搭子（10 天裡 5 天在我們原創底下留言）；10,115 粉；發文 0.4 小時；他帖子後面的掛單計畫不接不評",
    "url": "https://x.com/creascy1/status/2134098686292713713",
    "n": 23,
-   "order": 197
+   "order": 206
   },
   {
    "lang": "zh",
@@ -4960,7 +5185,7 @@
    "note": "搭子（10 天裡 3 天在我們原創底下留言）；17,396 粉；發文 2.5 小時",
    "url": "https://x.com/FishLabs/status/2134065750360887738",
    "n": 24,
-   "order": 198
+   "order": 207
   },
   {
    "lang": "zh",
@@ -4985,7 +5210,7 @@
    "note": "第二次接觸（上次看得到）；4,881 粉；發文 0.9 小時",
    "url": "https://x.com/NameHOLD/status/2134091511054946444",
    "n": 25,
-   "order": 199
+   "order": 208
   },
   {
    "lang": "zh",
@@ -5010,7 +5235,7 @@
    "note": "Grok 表一 #16（inbox 0905）；熟帳號；7,650 粉；發文 1.7 小時",
    "url": "https://x.com/BTC1000008/status/2134079078491889683",
    "n": 26,
-   "order": 200
+   "order": 209
   },
   {
    "lang": "zh",
@@ -5035,7 +5260,7 @@
    "note": "Grok 表一 #17（inbox 0905）；熟帳號；1,551 粉；發文 17.8 小時（快過 18 小時）",
    "url": "https://x.com/dizhu818/status/2133955390459265509",
    "n": 27,
-   "order": 201
+   "order": 210
   },
   {
    "lang": "zh",
@@ -5059,7 +5284,7 @@
    "note": "接話（我們回過 1 輪）；3,421 粉；他把重複用地址讀成冷錢包不安全，補一句",
    "url": "https://x.com/0xN1o_Cheese/status/2134090752447910318",
    "n": 28,
-   "order": 202,
+   "order": 211,
    "posted": "Sat Dec 19 00:57:39 +0000 2026"
   },
   {
@@ -5084,7 +5309,7 @@
    "note": "接話（我們已回 4 輪）；1,994 粉",
    "url": "https://x.com/SentinelBTC214/status/2134097455276867939",
    "n": 29,
-   "order": 203,
+   "order": 212,
    "posted": "Sat Dec 19 01:24:17 +0000 2026"
   },
   {
@@ -5109,7 +5334,7 @@
    "note": "接話（我們回過 1 輪）；純附和，按讚",
    "url": "https://x.com/0xN1o_Cheese/status/2134090831741252054",
    "n": 30,
-   "order": 204,
+   "order": 213,
    "posted": "Sat Dec 19 00:57:58 +0000 2026"
   },
   {
@@ -5134,7 +5359,7 @@
    "note": "接話（我們回過 1 輪）；重講我們的話，沒新東西，按讚",
    "url": "https://x.com/huangmi12916508/status/2134092491322499395",
    "n": 31,
-   "order": 205,
+   "order": 214,
    "posted": "Sat Dec 19 01:04:34 +0000 2026"
   },
   {
@@ -5159,7 +5384,7 @@
    "note": "接話（我們已回 3 輪）；純讚嘆，按讚",
    "url": "https://x.com/gcc_web3/status/2134088532478120437",
    "n": 32,
-   "order": 206,
+   "order": 215,
    "posted": "Sat Dec 19 00:48:50 +0000 2026"
   },
   {
@@ -5185,7 +5410,7 @@
    "posted": "Fri Dec 18 16:24:31 +0000 2026",
    "n": 4,
    "url": "https://x.com/Zitanna1227/status/2133961619592114187",
-   "order": 207
+   "order": 216
   },
   {
    "lang": "zh",
@@ -5210,7 +5435,7 @@
    "posted": "Fri Dec 18 16:36:11 +0000 2026",
    "n": 6,
    "url": "https://x.com/chaohaha6/status/2133964554032029974",
-   "order": 208
+   "order": 217
   },
   {
    "lang": "zh",
@@ -5235,7 +5460,7 @@
    "posted": "Sat Dec 19 00:25:25 +0000 2026",
    "n": 8,
    "url": "https://x.com/Crypto_t2024/status/2134082642085835257",
-   "order": 209
+   "order": 218
   },
   {
    "lang": "zh",
@@ -5260,7 +5485,7 @@
    "posted": "Fri Dec 18 23:53:51 +0000 2026",
    "n": 9,
    "url": "https://x.com/hellosuoha/status/2134074696635474242",
-   "order": 210
+   "order": 219
   },
   {
    "lang": "zh",
@@ -5285,7 +5510,7 @@
    "posted": "Fri Dec 18 21:13:13 +0000 2026",
    "n": 13,
    "url": "https://x.com/Aevumvoid/status/2134034272621392171",
-   "order": 211
+   "order": 220
   },
   {
    "lang": "zh",
@@ -5310,7 +5535,7 @@
    "posted": "Fri Dec 18 23:06:56 +0000 2026",
    "n": 10,
    "url": "https://x.com/yonghao131419/status/2134062890642784370",
-   "order": 212
+   "order": 221
   },
   {
    "lang": "zh",
@@ -5335,7 +5560,7 @@
    "posted": "Sat Dec 19 00:24:24 +0000 2026",
    "n": 11,
    "url": "https://x.com/huangmi12916508/status/2134082384245223720",
-   "order": 213
+   "order": 222
   },
   {
    "lang": "zh",
@@ -5360,7 +5585,7 @@
    "posted": "Fri Dec 18 23:00:02 +0000 2026",
    "n": 12,
    "url": "https://x.com/Xingge888668/status/2134061153517289726",
-   "order": 214
+   "order": 223
   },
   {
    "lang": "zh",
@@ -5386,7 +5611,7 @@
    "posted": "Sat Dec 19 00:40:46 +0000 2026",
    "n": 14,
    "url": "https://x.com/gcc_web3/status/2134086505073385498",
-   "order": 215
+   "order": 224
   },
   {
    "lang": "zh",
@@ -5412,7 +5637,7 @@
    "posted": "Fri Dec 18 21:04:15 +0000 2026",
    "n": 15,
    "url": "https://x.com/ShawnTangsc/status/2134032013439168783",
-   "order": 216
+   "order": 225
   },
   {
    "lang": "zh",
@@ -5437,7 +5662,7 @@
    "posted": "Fri Dec 18 16:14:17 +0000 2026",
    "n": 1,
    "url": "https://x.com/thankUX0001/status/2133959042339053923",
-   "order": 217
+   "order": 226
   },
   {
    "lang": "zh",
@@ -5462,7 +5687,7 @@
    "posted": "Fri Dec 18 16:16:20 +0000 2026",
    "n": 2,
    "url": "https://x.com/SentinelBTC214/status/2133959557080871291",
-   "order": 218
+   "order": 227
   },
   {
    "lang": "zh",
@@ -5487,7 +5712,7 @@
    "posted": "Fri Dec 18 16:24:06 +0000 2026",
    "n": 3,
    "url": "https://x.com/Zitanna1227/status/2133961513501413647",
-   "order": 219
+   "order": 228
   },
   {
    "lang": "zh",
@@ -5512,7 +5737,7 @@
    "posted": "Fri Dec 18 16:35:25 +0000 2026",
    "n": 5,
    "url": "https://x.com/chaohaha6/status/2133964359407960106",
-   "order": 220
+   "order": 229
   },
   {
    "lang": "zh",
@@ -5537,7 +5762,7 @@
    "posted": "Sat Dec 19 00:10:27 +0000 2026",
    "n": 7,
    "url": "https://x.com/Larry_Scholar/status/2134078875110199686",
-   "order": 221
+   "order": 230
   }
  ]
 }
