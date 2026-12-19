@@ -669,6 +669,13 @@ try:
                              min_since_top=dict(top=_top, x=_mn[0], price=_mn[1], pct_4y=_mn[5], usd_m=_mn[4]) if _mn else None,
                              rows=c_rows[::-1][::2][::-1], note='rows＝[日, 價格, 30 日累計 ÷ 市值 %, 主線＝之前 4 年第 3 百分位 %, 30 日累計百萬美元, 4 年百分位, 淡線＝之前 4 年最大 30 日淨獲利 × −1/4 %, 獲利線＝之前 4 年最大 30 日淨獲利 %]；trig＝首次跌破主線（相隔 90 天）；trig_q＝首次跌破 −1/4 淡線（2026-11-04～12-05 曾是主線）；2015 起每 2 天一點；只作讀值')
 except Exception as e: errors.append(f'npl {e}')
+# 2026-12-19 P23 燈號一（投降）：收盤創歷史新高之後，30 天淨已實現損益 ÷ 市值跌破之前 4 年第 3 百分位（npl.cum30 的投降線，#343）。
+#   原本 capitulation_seen 牛市翻熊時清成 False 之後沒有任何地方再設回 True，熊市會永遠進不了轉換期（運營長文 session 回報）。
+#   回測 2018 起：轉換期 2019/05、2020/05、2023/02，和每輪低點後站上上升的 200 日均線一致；舊邏輯同期一直停在熊市
+try:
+    _ath = max(mv, key=lambda x: x[1]); _ct = [t['date'] for t in R['npl']['cum30']['trig'] if t['date'] > _ath[0]]
+    R.setdefault('market_stage', {}).update(ath_date=_ath[0], cap_date=_ct[-1] if _ct else None)
+except Exception as e: errors.append(f'stage cap {e}')
 # 2026-10-09 P23 修訂：市場階段的佐證燈號（只顯示、不作為門檻）。回測（2014 起、3–4 輪）沒有任何單一指標同時兼顧速度與少假訊號，
 # 交易所供給 90 日轉負換視窗長度就失效、且 2025 年 99% 的日子成立，所以從牛市必要條件降為佐證之一
 try:

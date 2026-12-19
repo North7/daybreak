@@ -53,7 +53,8 @@ def build(L, N, E, dn, X):
     else:
         cs = st.get('capitulation_seen'); k_ = (1 if cs else 0) + (1 if ar else 0)
         prog = [row('進入過渡的條件', 'To enter transition', '%d / 2' % k_, ve='%d / 2' % k_, bar=k_ / 2 * 100, col='up' if k_ else 'k2',
-                    nz='投降訊號%s；收盤%s上升的 200 日均線。' % ('出現過' if cs else '還沒出現', '站上' if ar else '還沒站上'), ne='Capitulation %s; the close is %s a rising 200-day MA.' % ('seen' if cs else 'not seen yet', 'above' if ar else 'not yet above'))]
+                    nz='投降訊號%s；收盤%s上升的 200 日均線。投降訊號＝創歷史新高之後，30 天淨已實現損益跌破之前 4 年第 3 百分位（淨已實現損益那張的投降線）。' % ('出現過（%s）' % st['cap_date'].replace('-', '/') if cs and st.get('cap_date') else '出現過' if cs else '還沒出現', '站上' if ar else '還沒站上'),
+                    ne='Capitulation %s; the close is %s a rising 200-day MA. Capitulation = after an all-time high, 30-day net realized P/L falls below the 4-year 3rd percentile (the capitulation line on the Net Realized Profit/Loss card).' % (('seen (%s)' % st['cap_date']) if cs and st.get('cap_date') else 'seen' if cs else 'not seen yet', 'above' if ar else 'not yet above'))]
     X['stage'] = dict(k='stage', zh='市場階段', en='Market stage', hz=('從 %s 起・鎖定中' if st['stage'] == '牛市' else '從 %s 起') % st['since'].replace('-', '/'), he=('Since %s, locked' if st['stage'] == '牛市' else 'Since %s') % st['since'], hs=dict(v=st['stage'], f='txt', ve=STN.get(st['stage'], st['stage'])),
       list=dict(rows=prog + [row(e['label'], EVN.get(e['id'], e['label']), evv(e), ve=evv(e), col='up' if e['ok'] else 'k2', nz=('成立：' if e['ok'] else '不成立：') + e['cond'], ne='Met' if e['ok'] else 'Not met') for e in st['evidence']['items']]),
       dz='這是什麼：用最簡單的規則替市場貼標籤，只看價格和 200 日均線（過去 200 天收盤的平均，常被當成長期趨勢線），加上「投降」有沒有出現過（大跌之後大量認賠賣出）。三個階段：熊市 → 過渡 → 牛市。投降出現過、收盤又站上還在往上走的 200 日均線，進入過渡；這樣連 30 天，成為牛市並鎖定。'

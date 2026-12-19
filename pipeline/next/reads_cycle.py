@@ -71,7 +71,8 @@ def stage(L):
     if s['stage'] == '轉換期':
         rz, re_ = '收盤在往上走的 200 日均線上連 30 天，成為牛市；連 5 天收在均線下，退回熊市。', '30 straight closes above a rising 200-day MA make it bull; 5 closes below send it back to bear.'
     else:
-        rz, re_ = '要先出現投降，收盤再站上往上走的 200 日均線，才進入過渡期。', 'It needs a capitulation, then a close above a rising 200-day MA, to enter the transition.'
+        rz, re_ = (('投降已出現過（%s），收盤站上往上走的 200 日均線就進入過渡期。' % md(s['cap_date']), 'Capitulation has happened (%s); a close above a rising 200-day MA starts the transition.' % mde(s['cap_date'])) if s.get('capitulation_seen') and s.get('cap_date')
+                   else ('要先出現投降，收盤再站上往上走的 200 日均線，才進入過渡期。', 'It needs a capitulation, then a close above a rising 200-day MA, to enter the transition.'))
     dn_ = not s['sma200_rising'] and gap < 0
     return sz, se, [
         *([] if lk else [it('下一步', 'What comes next', s['stage'], STN.get(s['stage'], s['stage']), 'neu', rz, re_)]),
