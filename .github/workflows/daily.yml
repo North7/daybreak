@@ -91,6 +91,12 @@ jobs:
           git commit -m "data: $(python3 -c "import json;print(json.load(open('data/latest.json'))['meta']['bar_date'])")"
           bash .github/ci_push.sh "python3 pipeline/next/build.py"   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: 產生檔另寫一份到 site-data 分支
+        # 2026-12-20 repo 瘦身第一階段：main 還是正本，這裡只是多寫一份到 site-data（單一提交、不留歷史；.github/site_data.sh）。
+        # 確認幾輪沒問題後第二階段才切換：這些檔不再進 main。失敗不影響這次流程
+        if: steps.chk.outputs.skip != 'true'
+        continue-on-error: true
+        run: bash .github/site_data.sh push
       - name: 部署到 Cloudflare（有推新提交才部署）
         # 2026-11-25 直接接在這個工作後面（.github/actions/deploy-cf），不另開部署工作
         if: steps.commit.outputs.pushed == 'true'

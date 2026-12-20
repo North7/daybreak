@@ -1,0 +1,13 @@
+# 不進 main、放在 site-data 分支的檔案（2026-12-20 repo 瘦身）。一行一個路徑，可以用 * 萬用字元。
+# 只放「機器每次重寫、又大」的：這 9 類佔 main 每週新增體積的 66%（約 104 MB／156 MB）。
+# 判讀（notes）、小的狀態檔、會累積而且抓不回來的檔（opt_daily、ob_hist…）留在 main，有歷史可以救。
+# 讀的人：.github/site_data.sh（流程）、pipeline/sdata.py（本機、排程、運營工具）。改這份清單兩邊都會跟著變。
+data/latest.json
+data/latest.prev.json
+data/next.js
+data/next-*.js
+app/index.html
+latest.md
+latest.en.md
+pipeline/coc_cache/bitview.json
+pipeline/coc_cache/mvrv_bands.json
