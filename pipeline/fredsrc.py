@@ -14,7 +14,7 @@ Yahoo 的對應不是每個都完全同一個定義（美元用 DXY 代替 Fed �
 """
 import os, json, subprocess
 
-YAHOO = {'NASDAQCOM': '%5EIXIC', 'SP500': '%5EGSPC', 'VIXCLS': '%5EVIX', 'DGS10': '%5ETNX', 'DTB3': '%5EIRX',
+YAHOO = {'NASDAQCOM': '%5EIXIC', 'NASDAQ100': '%5ENDX', 'SP500': '%5EGSPC', 'VIXCLS': '%5EVIX', 'DGS10': '%5ETNX', 'DTB3': '%5EIRX',
          'DEXKOUS': 'KRW%3DX', 'DEXUSEU': 'EURUSD%3DX', 'DEXJPUS': 'JPY%3DX', 'DEXCHUS': 'CNY%3DX', 'DTWEXBGS': 'DX-Y.NYB'}
 API = 'https://api.stlouisfed.org/fred/series/observations?series_id=%s&file_type=json&observation_start=%s&api_key=%s'
 GRAPH = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s'
