@@ -102,6 +102,9 @@ def buddy_accounts(days=10, min_days=3):
     except Exception: W = {}
     for h in (W.get('buddies') or {}).get('accounts', {}):
         out.setdefault(h.lower(), len(per.get(h.lower(), ())))
+    # 2026-12-20 使用者：自動算到、但不適合當搭子的（很少發 BTC、回了沒人看、沒在我們底下留言），列在 buddies.exclude
+    for h in (W.get('buddies') or {}).get('exclude', {}):
+        out.pop(h.lower(), None)
     return out
 
 
@@ -135,6 +138,13 @@ def main():
     if o.buddies: o.second = True
     W = [a for a in second_accounts() if a.get('buddy')] if o.buddies else second_accounts() if o.second else json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
     skip, now, rows, miss = done_ids(), time.time(), [], []
+    # 2026-12-20 使用者：watchlist 帳號可以設 daily_max（一天最多主動回幾則；接話不算），量多回報少的降頻
+    try: RJ = json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8'))
+    except Exception: RJ = {}
+    today_n = {}
+    for it in RJ.get('items') or []:
+        if it.get('kind') != 'followup' and it.get('status') != 'skip':
+            today_n[(it.get('author') or '').lower()] = today_n.get((it.get('author') or '').lower(), 0) + 1
     for acc in W:
         try:
             d = fetch(f'https://api.fxtwitter.com/2/profile/{acc["handle"]}/statuses')
@@ -168,6 +178,8 @@ def main():
             elif not BTC.search(text + ' ' + q): why.append('沒講比特幣')
             elif not tps and not acc.get('buddy'): why.append('沒有對得上的主題')   # 搭子只要在講 BTC 就列，回法照接話（12/16）
             if not must and (a.get('followers') or 0) > 500_000 and hrs > 1: why.append('大帳號超過 1 小時')
+            if acc.get('daily_max') is not None and today_n.get(acc['handle'].lower(), 0) >= acc['daily_max']:
+                why.append(f"今天已回 {today_n[acc['handle'].lower()]} 則（一天上限 {acc['daily_max']}）")
             sc, parts = score(acc, s, hrs, tps)
             rows.append({'must': bool(acc.get('must')) and not why, 'score': sc, 'parts': parts, 'why': why, 'acc': acc, 's': s,
                          'hrs': hrs, 'lang': lang, 'tps': tps,
