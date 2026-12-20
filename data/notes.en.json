@@ -541,5 +541,36 @@
     "meaning": "Price is still inside its range, and the Dec 5 low has held for 14 days. It wants open interest to fall and 30-day realized volatility under 30% first; open interest here has not fallen, and 30-day realized volatility is 86.6%."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "Leaning bullish: valuation is in the cycle's coldest stretch, week 6 of deep night; 74% of past weeks here were higher six months on, but the weekly trend still points down and this can drag.",
+    "avgd": "Cheap by history: against nine cost lines and averages, price ranks among the lowest days on record, edging up this week. Past bear lows read lower, and after 2014/10 price still fell 46.6% in a year.",
+    "p20": "Bullish in that the top is far off: at today's cost basis the warning line sits near $103,602, about 120% higher, and Pi Cycle and the top gauges are cold. It measures tops only.",
+    "blist": "Neutral: five of eight bottom readings are lit; still missing are short-term holders down 20%+, long-term holders underwater and weak miner revenue. Past cycle lows saw six or seven.",
+    "cyccmp": "Neutral: by the calendar, past cycles bottomed about a year after the top and this one is past that; by depth it falls short, with a worst drawdown of 65.5% versus 77–84% before.",
+    "simd": "Neutral: the closest match to today's readings is 2018/12, up 107% a year later; but 2019/11 fell another 31% first, and backtests show the method guesses direction no better than always calling up.",
+    "levels": "Bearish: the close just got back above the long-term holder cost of $46.7K, but the realized price at $49.8K and the true market mean at $68.9K still sit overhead; the bull/bear line is far away.",
+    "urpd": "Neutral: the nearest thick pile below is 44K–46K, a first support; the one above at 48K–50K brings break-even sellers. Part of the recent thickening here is wallet reshuffling, not new buyers.",
+    "strike": "Neutral: for the 3/26 expiry, calls cluster at $60,000 and puts at $40,000, with price between the two; max pain sits far above, and evidence that price gets pulled there is thin.",
+    "legs": "Neutral: the up-leg is intact, but after peaking 17.2% above the low it has kept only about half the gain, on thin weekend volume. A close at $42,866 would end it.",
+    "bookimb": "Neutral: spot bids outweigh asks, as on 61 of the last 75 days, but within 5% of price the book leans slightly to sellers; the extra bids sit far away and can be pulled.",
+    "pullback": "Bearish: pullback pressure stays high, with price under the short-term holder cost and most recent buyers at a loss. After past setups like this, 90-day returns had a slightly negative median.",
+    "profit": "Leaning bullish: most recent buyers are underwater, for 45 days straight. After readings like this, price was usually higher 30 days on, though in bear markets the loss share can climb past 90%.",
+    "sopr": "Bearish: recent buyers have sold at a loss for 44 days, deeper than the 10/30 dip, with realized profit about a tenth of realized loss. The handover ends when sellers get back to break-even.",
+    "rpl": "Bearish for now: the one-year ratio sits in the zone of past cycle lows, but last week realized losses still ran 8x profits and the ratio hasn't turned. A rebound to 0.59 held the low all 4 times before.",
+    "miners": "Bearish: miners are still losing money on power, with price below the shutdown level of older rigs and revenue per unit of hashpower at 38% of the 2022 low. Difficulty is set to drop again.",
+    "oldpl": "Neutral: old-coin profit taking fell back to about its one-year median after a one-year record day on 12/18 for 5y+ coins. About 719K exposed-key coins moved this week, mostly address changes.",
+    "etf": "Bearish: one small inflow day doesn't offset $895M out over the last 5 sessions, and Strategy trades at 65% of its coin value, so the biggest buyer has less room to keep buying.",
+    "pr-us": "Neutral: US buying runs level with offshore, inside the normal band. But USDT trades slightly under $1 and Asian OTC desks are converting back to fiat, so sideline cash is leaving.",
+    "ad": "Neutral: 30-day demand beats 99% of days since 2020, even after stripping wallet moves, but the one-year view is still net negative and realized cap fell 6.76% in a month; new money hasn't arrived.",
+    "whale": "Bearish: whales trimmed over the month but bought this past week; long-term holders have been net sellers for 138 days since 8/4, and coins keep flowing to short-term holders.",
+    "svd": "Bearish: market sellers outweighed buyers on 6 of the last 7 days; the last 24 hours tilted slightly to buyers on OKX, but over the month large orders sold and only small ones bought.",
+    "stk": "Bearish: BTC has lagged stocks and gold for two months, catching only 17% of Nasdaq's up days and more than all of its down days; bonds price another hike and the dollar hasn't softened.",
+    "ssro": "Neutral: stablecoins are large relative to BTC, 36 days in the blue zone, but past blue-zone days fared about like any other day 90 days out, and total stablecoin supply fell $5.6B in a month.",
+    "fh": "Bearish: longs pay little to hold positions, so it looks uncrowded; yet price fell 24.1% in a month while open positions rose 6.2%, meaning leverage built into the drop and hasn't been flushed.",
+    "vol": "Neutral: option-implied volatility sits near a one-year high with near-dated options pricier, a sign of nerves; options give 3/26 a 50% range of $37.4K–$56.5K, open both ways.",
+    "oi": "Leaning bearish: the biggest expiry is 12/25 with max pain far above price, which rarely pulls price; puts cost more than calls and traders have favored downside protection for 52 days.",
+    "fng": "Bearish: sentiment has been stuck in extreme fear for over a month, up a little from last week's low. After past drops into this zone the 30-day median was −5.5%; a move above 25 would end it.",
+    "basis3m": "Neutral: the futures premium has sat below the 2-year Treasury yield for 13 days, so the carry trade pays less than bonds. Days like this have split evenly afterward."
+  }
 }
