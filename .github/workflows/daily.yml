@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   actions: write   # 呼叫 chart-img.yml（每張圖的靜態小圖）
+  issues: write    # 2026-12-20 資料來源連續失敗時開／更新／關一張 issue（pipeline/alert.py）
 
 concurrency:
   group: daily-data
@@ -50,6 +51,7 @@ jobs:
         working-directory: pipeline
         env:
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}   # 2026-11-08 清算熱力圖多家交易所＋每日多空清算量；沒有也能跑（改用 OKX）
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 2026-12-20 FRED 的圖表下載擋程式：有金鑰就走官方 API（pipeline/fredsrc.py）；沒有的話只有 Yahoo 也有的序列拿得到
         run: |
           UP=$(python3 -c "import json;print(json.load(open('params.json'))['up'])")
           DOWN=$(python3 -c "import json;print(json.load(open('params.json'))['down'])")
@@ -60,6 +62,13 @@ jobs:
       - name: Build site data
         if: steps.chk.outputs.skip != 'true'
         run: python3 pipeline/build.py pipeline/today.json
+      - name: 資料來源連續失敗就開 issue
+        # 2026-12-20：FRED 擋了兩天、流程照樣綠燈沒人知道。連續兩個收盤日都沒抓到的來源寫進一張 issue，恢復後自動關（pipeline/alert.py）。失敗不擋資料提交
+        if: steps.chk.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/alert.py --apply
       - name: Build the site (app/index.html + data/next.js, then the landing page index.html)
         id: nb
         # 2026-11-11 首頁換成新版：用剛更新的資料重建（讀數由 pipeline/next/reads.py 產生；2026-11-17 起不再開舊版抽讀值）。失敗不擋資料提交
@@ -77,7 +86,7 @@ jobs:
         run: |
           git config user.name "apogee-bot"
           git config user.email "apogee-bot@users.noreply.github.com"
-          git add data pipeline/state_min.json pipeline/coc_cache pipeline/cohort_cache index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md
+          git add data pipeline/state_min.json pipeline/src_fail.json pipeline/coc_cache pipeline/cohort_cache index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "data: $(python3 -c "import json;print(json.load(open('data/latest.json'))['meta']['bar_date'])")"
           bash .github/ci_push.sh "python3 pipeline/next/build.py"   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
