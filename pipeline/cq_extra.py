@@ -193,7 +193,7 @@ def kp_viz(px, last, step=3):
     try:
         fx = {d: v['KRW'] for d, v in _get('https://api.frankfurter.app/2017-12-01..?from=USD&to=KRW')['rates'].items()}; fsrc = '歐洲央行參考匯率（Frankfurter）'
     except Exception:
-        fx = {r['observation_date']: float(r['DEXKOUS']) for r in csv.DictReader(io.StringIO(_get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS&cosd=2017-12-01', True, timeout=60))) if r['DEXKOUS'] not in ('', '.')}; fsrc = 'FRED DEXKOUS'
+        fx = {r['observation_date']: float(r['DEXKOUS']) for r in csv.DictReader(io.StringIO(__import__('fredsrc').csv('DEXKOUS', '2017-12-01'))) if r['DEXKOUS'] not in ('', '.')}; fsrc = 'FRED DEXKOUS'
     FD = sorted(fx)
     def fxat(d): i = bisect.bisect_right(FD, d) - 1; return (fx[FD[i]], FD[i]) if i >= 0 else (None, None)
     K = {}

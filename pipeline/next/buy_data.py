@@ -22,7 +22,9 @@ def build(L, N, E, dn, X):
     pc = lambda v, d=0: mi('%+.*f%%' % (d, v))                        # +12%、−3%
     sn = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + format(abs(int(round(v))), ',')   # +26,522
     usdm = lambda v: ('+' if v >= 0 else '−') + '$' + (('%.2fB' % (abs(v) / 1000)) if abs(v) >= 1000 else ('%.0fM' % abs(v)))
-    NA = lambda k, zh, en, sz, se: dict(k=k, zh=zh, en=en, na=dict(zh='今天沒有資料：%s沒有取得。' % sz, en='No data today: %s is missing.' % se))
+    # 2026-12-20 產品檢視：說明裡的欄位名（flows.crd 這種）是給我們自己找問題用的，讀者看到的那句拿掉、另存在 na.f
+    _nf = lambda t: __import__('re').sub(r'\s*[（(]\s*[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+(?:[、,]\s*[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)*\s*[）)]', '', t)
+    NA = lambda k, zh, en, sz, se: dict(k=k, zh=zh, en=en, na=dict(zh='今天沒有資料：%s沒有取得，來源恢復後會自動補上。' % _nf(sz), en='No data today: %s is missing. It fills in once the source is back.' % _nf(se), f=sz))
     has = lambda x, key='rows', n=2: bool(x) and isinstance(x.get(key), list) and len(x[key]) >= n
 
     def thin(rows, col, step=3, keep=1100):   # 控制頁面大小：近 3 年（預設範圍）每一筆都留；更早的每 step 筆留一筆，留 col 那一欄絕對值最大的，極值不會被抽掉

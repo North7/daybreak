@@ -100,6 +100,9 @@ _NE = E_
 print('reads', reads.apply(SITE['chapters'], L, N, _NE))   # 2026-11-17 新版自己產生的讀數（reads.py），做好的頁不再用舊版的
 print('say', say_data.attach(SITE['chapters'], L, held=bool(HELD)))
 import ideas1219; print('ideas1219 late', ideas1219.late(SITE['chapters']))   # 2026-12-19 讀數要等 attach 之後才插得進 say（rloss、oi 的讀數是 attach 才掛上）
+import stale   # 2026-12-20 沿用舊讀數的卡標上資料日期（stale.py）
+try: print('stale', stale.apply(SITE['chapters'], L))
+except Exception as e: print('stale failed:', e)
 import lean_str   # 2026-12-02 偏向的強度（略偏／明顯／強烈）：要在 AI 判讀蓋過偏向之後算
 print('lean strength', lean_str.apply(SITE['chapters'], L))
 import horizon   # 2026-12-06 每張圖的看法管多久（短線／中線／長線），看法膠囊、找圖、段落統計用

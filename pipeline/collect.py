@@ -17,6 +17,9 @@ ap.add_argument('--prev-state')
 a = ap.parse_args()
 errors = []
 def get(url):
+    if 'fred.stlouisfed.org/graph/fredgraph.csv?id=' in url:   # 2026-12-20 FRED 的圖表下載被擋：改由 fredsrc.py 決定走官方 API、Yahoo 還是原網址；拿不到就丟例外，各段自己的 except 會記下原因
+        import fredsrc; q = dict(x.split('=', 1) for x in url.split('?', 1)[1].split('&') if '=' in x)
+        return fredsrc.csv(q['id'], q.get('cosd') or '1971-01-01')
     try:
         out = subprocess.run(['curl', '-sS', '--max-time', '40', url], capture_output=True, text=True).stdout
         return json.loads(out) if out.strip().startswith(('{', '[')) else out
@@ -1897,7 +1900,11 @@ R['errors'] = errors
 # 避免某個本來就隔幾天才有的欄位被一直帶著走。沿用了哪些寫進 errors，網站頁尾的資料狀態看得到。
 try:
     import re as _re
-    _RK = set(_re.findall(r"\bR\['([a-zA-Z0-9_]+)'\]\s*=", open(__file__, encoding='utf-8').read()))
+    _src_txt = open(__file__, encoding='utf-8').read()
+    _RK = set(_re.findall(r"\bR\['([a-zA-Z0-9_]+)'\]\s*=", _src_txt))
+    # 2026-12-20 產品檢視：用迴圈設的欄位（for k_, f_ in (('cot', lambda: …), …): R[k_] = f_()）上面那條規則認不到，
+    #   CFTC 12/20 失敗一次，CME 持倉和 ETF 扣基差兩張就直接沒資料；信用利差、恐慌比、全球央行資產也是。把 ('名字', lambda 這種寫法也算進來
+    _RK |= set(_re.findall(r"\('([a-zA-Z0-9_]+)',\s*lambda\b", _src_txt))
     _PL = json.load(open('../data/latest.json', encoding='utf-8'))
     _PV = {}
     for _sec, _sv in _PL.items():
@@ -1916,6 +1923,23 @@ try:
         except Exception: pass
         R[_k] = dict(_old, stale=True, stale_since=_since)
         errors.append(f'{_k}: 今天沒抓到，用上一版的讀數（{_old.get("date") or _since}）')
+    # 2026-12-20 包在別的欄位裡面的三組，同一套規則各自沿用：fred 的每支序列、extra.dfii10（實質利率）、i19 的每一項
+    def _nest(_cur, _prev, _tag):
+        if not isinstance(_cur, dict) or not isinstance(_prev, dict): return
+        for _k2, _o2 in _prev.items():
+            if _cur.get(_k2) is not None or not isinstance(_o2, dict) or not _o2: continue
+            _s2 = _o2.get('stale_since') or _today
+            try:
+                if (_dtm.date.fromisoformat(_today[:10]) - _dtm.date.fromisoformat(_s2[:10])).days > 7:
+                    errors.append(f'{_tag}.{_k2}: 已沿用超過 7 天（從 {_s2}），不再沿用'); continue
+            except Exception: pass
+            _cur[_k2] = dict(_o2, stale=True, stale_since=_s2)
+            errors.append(f'{_tag}.{_k2}: 今天沒抓到，用上一版的讀數（{_o2.get("date") or _o2.get("last_date") or _s2}）')
+    import datetime as _dtm
+    _fl = _PL.get('flows') or {}
+    if _fl.get('fred'): _nest(R.setdefault('fred', {}), _fl['fred'], 'fred')
+    if _fl.get('dfii10'): _nest(R.setdefault('extra', {}), {'dfii10': _fl['dfii10']}, 'extra')
+    if _fl.get('i19'): _nest(R.setdefault('i19', {}), _fl['i19'], 'i19')
 except Exception as e: errors.append(f'fallback {e}')
 with open('today.json', 'w') as _fo: json.dump(R, _fo, ensure_ascii=False, indent=1)   # 2026-11-25 用 with 確實關檔（原本靠垃圾回收關，計時的取樣執行緒抓著 frame 時檔案沒寫完整）
 print(json.dumps({k_: R[k_] for k_ in ('bar_date', 'bar', 'mayer', 'baserate') if k_ in R}, ensure_ascii=False))
