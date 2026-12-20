@@ -11,8 +11,14 @@ except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, subprocess, sys, urllib.request, datetime as D
 REPO, OUT = sys.argv[1], sys.argv[2]
 REV = sys.argv[sys.argv.index('--rev') + 1] if '--rev' in sys.argv else 'origin/main'
-subprocess.run(['git', '-C', REPO, 'fetch', '-q', 'origin', 'main'], check=False)
-g = lambda p: json.loads(subprocess.run(['git', '-C', REPO, 'show', f'{REV}:{p}'], check=True, capture_output=True).stdout)
+# 2026-12-20 repo 瘦身（#441）：latest.json 不在 main 了，在 site-data 分支。x_post.json、notes.json 照舊讀 main；latest.json 先讀 REV，沒有再讀 origin/site-data。
+#   下面的 assert 會檢查三個檔是同一期：site-data 比 x_post 晚更新（或 --rev 指到舊的一期）就直接停，不會用到別期的資料
+subprocess.run(['git', '-C', REPO, 'fetch', '-q', 'origin', 'main', 'site-data'], check=False)
+def g(p):
+    for rev in [REV] + (['origin/site-data'] if p == 'data/latest.json' else []):
+        r = subprocess.run(['git', '-C', REPO, 'show', f'{rev}:{p}'], capture_output=True)
+        if r.returncode == 0: return json.loads(r.stdout)
+    sys.exit(f'讀不到 {p}（{REV} 和 origin/site-data 都沒有）')
 xp, d, n = g('data/x_post.json'), g('data/latest.json'), g('data/notes.json')
 assert xp['date'] == d['meta']['bar_date'] == n['date'], (xp['date'], d['meta']['bar_date'], n['date'])
 zh = xp['zh'].split('\n')
