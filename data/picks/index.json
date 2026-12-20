@@ -1,16 +1,16 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/cohort",
-   "chart": "data/picks/onchain-cohort.png",
-   "chart_en": "data/picks/onchain-cohort-en.png",
+   "id": "onchain/quant",
+   "chart": "data/picks/onchain-quant.png",
+   "chart_en": "data/picks/onchain-quant-en.png",
    "name": {
-    "zh": "長短期持有者供給",
-    "en": "Short- and long-term holder supply"
+    "zh": "供給分位成本線",
+    "en": "Supply quantile cost lines"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
+   "link": "https://daybreak.aronlab.dev/app/?k=quant"
   }
  ]
 }
