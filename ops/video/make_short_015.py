@@ -1,5 +1,11 @@
 """破曉 No.015（10/20）直式短影片：1080×1920、30fps，Pillow 逐格繪製後交給 ffmpeg 編碼。
 用法：python make_short_015.py <repo> <fonts> <out.mp4> [--frames 秒,秒,...]"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, math, os, subprocess, sys, datetime as D
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont

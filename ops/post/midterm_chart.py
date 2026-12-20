@@ -4,6 +4,12 @@
 usage（倉庫根目錄）: python3 ops/post/midterm_chart.py <輸出資料夾> <字型資料夾>
 輸出：midterm-paths.png（四次期中選舉前後的走勢，以選舉日收盤為 0%）、midterm-bottoms.png（週期底離選舉日幾天）
 只描述過去，不預測；樣本只有三次。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import datetime as dt, json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'pipeline'))

@@ -85,6 +85,17 @@ python3 pipeline/next/build.py
 - FRED：`pipeline/fredsrc.py`，官方 API（`FRED_API_KEY`）→ fredgraph.csv → Yahoo。
 - 文字的共同小毛病（「再跌 −27%」、滿 100 的「百萬美元」）由 `txtfix.py` 在建站最後統一修，不用每張卡自己處理。
 
+## 資料檔不在 main（2026-12-20 repo 瘦身）
+
+main 一週長 150 MB，三分之二是機器每次重寫的大檔。這些檔改放 `site-data` 分支（永遠只有一個提交，不留歷史），在 main 的 `.gitignore` 裡：
+`data/latest.json`、`data/latest.prev.json`、`data/next.js`、`data/next-*.js`、`app/index.html`、`latest.md`、`latest.en.md`、`pipeline/coc_cache/bitview.json`、`mvrv_bands.json`（清單 `.github/site-data.txt`）。
+
+- 剛 clone 或剛 pull：`python3 pipeline/sdata.py` 把它們拉進工作目錄（建站 `build.py` 發現沒有會自己拉；只讀資料的工具開頭有 `sdata.ensure()`）。
+- 長期用的本機 clone：`python3 pipeline/sdata.py --hooks` 裝一次，之後 pull／checkout 會在背景自動拉。
+- 流程（daily／share／etf／chart-img／check）：開頭 `.github/site_data.sh pull`，結尾 `push`（只疊這次改過的檔）；部署時 `deploy-cf` 把 site-data 疊到 main 上。
+- PR 不用、也不能提交這些檔。check.yml 會用 PR 的程式重建一次再測。
+- 要加／減搬出去的檔：改 `.github/site-data.txt` 和 `.gitignore` 兩處（要一致）。會累積、抓不回來的狀態檔不要搬（site-data 沒有歷史可以救）。
+
 ## 網址和上一頁（2026-12-20）
 
 換頁會記瀏覽紀錄、網址帶 `?p=<頁>`（今天頁不帶）；全螢幕圖、找圖、圖表對照開著時按上一頁是關掉它（`page.html` 的 `HS`）。新的全螢幕層要接 `HS.open('名字')`／`HS.shut('名字')`，並在 popstate 那段關掉。

@@ -5,6 +5,12 @@
   轉換期：收盤連 30 天在上升的 200 日均線之上成為牛市；連 5 天收在均線下退回熊市
   熊市：投降出現過＋收盤站上上升的均線（兩個條件）進入轉換期
 用法：from post_facts import stage_progress, facts"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import datetime as dt
 
 NAMES = {'熊市': ('熊市', 'Bear'), '轉換期': ('熊牛轉換期', 'Transition'), '過渡': ('熊牛轉換期', 'Transition'), '過渡期': ('熊牛轉換期', 'Transition'), '牛市': ('牛市', 'Bull')}

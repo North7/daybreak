@@ -9,8 +9,9 @@
 # 用法：.github/ci_push.sh [重建指令]，例如 .github/ci_push.sh "python3 pipeline/next/build.py"
 set -u
 REBUILD="${1:-}"
-GEN='^(app/index\.html|index\.html|data/next(-[a-z0-9]+)?\.js|data/intro\.js|data/sigcards\.json|sitemap\.xml|llms\.txt|latest(\.en)?\.md|data/leans\.json|data/card_born\.json)$'
-GEN_PATHS="app/index.html index.html data/next.js data/next-*.js data/intro.js data/sigcards.json sitemap.xml llms.txt latest.md latest.en.md data/leans.json data/card_born.json"
+# 2026-12-20 repo 瘦身：app/index.html、data/next*.js、latest*.md 搬到 site-data 分支（不在 main、不會衝突），這裡只剩還在 main 的建站檔
+GEN='^(index\.html|data/intro\.js|data/sigcards\.json|sitemap\.xml|llms\.txt|data/leans\.json|data/card_born\.json)$'
+GEN_PATHS="index.html data/intro.js data/sigcards.json sitemap.xml llms.txt data/leans.json data/card_born.json"
 
 for i in 1 2 3 4 5; do
   if ! git pull --rebase --autostash; then

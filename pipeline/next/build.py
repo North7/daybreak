@@ -7,12 +7,24 @@
    data/next.js 裡這幾頁只留每張卡的代號、名稱這些小欄位（ops/post/next_shot.py 的目錄照樣讀得到），和每頁的主圖（桌機分頁卡片上的小圖要用）。
 用法：python3 pipeline/next/build.py（舊的 --no-interp 參數照收，不再有作用）
 每日資料流程（daily.yml）和日報推送後（share.yml）都會跑一次。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.need()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, os, sys, datetime as dt, bisect
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 import subprocess, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(REPO, 'data', 'latest.json'), encoding='utf-8'))
+# 2026-12-20 repo 瘦身：latest.json 不在 main，每日判讀的排程改不到它。排程查到 ETF 暫定值時只在 data/etf.json 加一列（partial），這裡補進來
+try:
+    _er = json.load(open(os.path.join(REPO, 'data', 'etf.json'), encoding='utf-8')).get('rows') or []; _le = (L.get('flows') or {}).get('etf') or []
+    _nw = [r for r in _er if r.get('partial') and _le and r.get('d') and r['d'] > _le[-1]['d']]
+    if _nw: L['flows']['etf'] = _le + _nw; print('etf partial rows from etf.json:', [r['d'] for r in _nw])
+except Exception as e: print('etf partial overlay failed', e)
 N = json.load(open(os.path.join(REPO, 'data', 'notes.json'), encoding='utf-8'))
 # 2026-11-19 使用者同意 Gemini 的建議：發現與追蹤的文字裡出現「2026-11-16-1」這種原始代號，讀者看不懂。顯示時換成「11/16 第 1 則發現」／"finding 1 of Nov 16"
 #   （id、since 欄位本身不動；notes_lint 也會擋，這裡是寫漏時的保險）

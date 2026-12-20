@@ -6,6 +6,12 @@
   intro/index.html 是固定的轉址檔（舊的 /intro/ 連結轉到 /?intro），不在這裡寫
 圖的張數、每頁幾張、每種資料幾張都從資料算，不寫死（使用者：「圖的數量可能會一直增加」）。
 用法：python3 pipeline/intro/build.py（pipeline/next/build.py 跑完會接著呼叫；失敗不影響首頁）"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.need()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, glob, os, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))

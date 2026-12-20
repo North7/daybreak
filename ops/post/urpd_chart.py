@@ -2,6 +2,12 @@
 讀 data/latest.json 的 chips.viz.urpd（Bitview）。深色、網站同字型，輸出 2280 寬，直接丟給 longpost_img.py。
 usage（倉庫根目錄）: python3 ops/post/urpd_chart.py <輸出.png> <字型資料夾> [--zh] [--thick 76000 86000] [--thin 66000 74000] [--lo 50000] [--hi 126000]
   --thick／--thin 不給就只畫現價線；價格區間是左閉右開（76000 86000 = 76K 起到 86K 前，五格）。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import sys, os, json, argparse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'pipeline')); import share_card as SC
 from PIL import Image, ImageDraw

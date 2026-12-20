@@ -32,6 +32,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: 拉 site-data，用這裡的程式重建網站
+        # 2026-12-20 repo 瘦身第二階段：latest.json、各頁資料、app/index.html 不在 main，從 site-data 拉（.github/site_data.sh）。
+        # 順便補一個洞：以前測的是 main 上建好的 app/index.html，PR 改的 page.html 和各頁資料其實沒被測到；現在用 PR 的程式重建一次再測
+        run: |
+          bash .github/site_data.sh pull
+          python3 pipeline/next/build.py
       - name: Syntax
         run: |
           python3 -m py_compile pipeline/*.py pipeline/next/*.py pipeline/intro/*.py

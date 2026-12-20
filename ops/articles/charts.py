@@ -11,6 +11,12 @@
   regime   週線多空分數 2013 年起（cycle.regime.rows）
   powerlaw 價格 ÷ 冪律趨勢價 2012 年起（cycle.powerlaw.rows，對數）
 沿用 picks.py 的圖：cost、cbp、sopr、rcliq、oc-lth-net-position-change-30d-btc。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, os, sys, math, argparse, datetime as dt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

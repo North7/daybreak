@@ -13,8 +13,8 @@
 公開倉庫。任何檔案都不得出現任何人的實際持倉數量、個人買賣數量、資金或生活開支金額。
 
 ### 步驟
-1. `git fetch origin && git checkout -B main origin/main`。
-2. 確認今天的頭版已經寫好：`data/notes.json` 的 `date` 要等於 `data/latest.json` 的 `meta.bar_date`。還沒好就每 3 分鐘 `git pull` 一次，最多等 45 分鐘；等不到就不寫，直接回報「頭版還沒寫好，主卡沒寫」。
+1. `git fetch origin && git checkout -B main origin/main`，再執行 `python3 pipeline/sdata.py`（2026-12-20 起 `data/latest.json`、`data/next*.js` 不在 main，放在 `site-data` 分支，要靠這支拉進工作目錄）。
+2. 確認今天的頭版已經寫好：`data/notes.json` 的 `date` 要等於 `data/latest.json` 的 `meta.bar_date`。還沒好就每 3 分鐘 `git pull` 加 `python3 pipeline/sdata.py` 一次，最多等 45 分鐘；等不到就不寫，直接回報「頭版還沒寫好，主卡沒寫」。
 3. 執行 `python3 pipeline/cards_brief.py` 讀摘要（約 25KB）：今天頭版的判讀（`front`），以及每一段主卡（`leads`）——規則產生的一句結論（`rule_sentence`）、規則判的偏向和理由（`rule_view`）、事實列（`facts`）、同一段其他卡的結論和偏向（`siblings`）。需要更細的數字可以讀 `data/latest.json` 對應欄位，不要整份讀進來。
 4. 每一張主卡寫一句判讀（寫作規則見下），存成一個暫存檔，格式：
    `{"date": 資料日, "cards": {"dawn": {"lean": "up|down|neu", "zh": "…", "en": "…"}, …}}`，`leads` 裡的每一個 `k` 都要有。

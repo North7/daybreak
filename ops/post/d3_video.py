@@ -12,6 +12,12 @@ job.json: {"k": "urpd", "ratio": "45"|"169", "fps": 30, "dpr": 1, "lang": "zh",
   不要每格都帶 fit:1，大小會忽大忽小。範圍改了要在同一次 set 再帶 sel。4:5 是 1080×1350、16:9 是 1600×900（dpr 1.2 就是 1920×1080）。
 需要 ffmpeg：PATH 上有就用，沒有就用 imageio_ffmpeg（pip install imageio-ffmpeg）。輸出放 ops/video/out/，不進 git。
 """
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import base64, json, os, shutil, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
