@@ -3,6 +3,12 @@
 X 字數 280 以內、不談出場框架、配圖檔存在、數據日期是當期。有錯就以非零結束。
 另外印不擋的提醒：整批的 AI 腔、看不到看法的回覆（2026-11-17）。
 用法（在倉庫根目錄）：python3 ops/replies/check.py"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, os, re, sys
 from collections import Counter
 from statistics import mean, pstdev

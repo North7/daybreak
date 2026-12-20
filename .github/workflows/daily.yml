@@ -30,6 +30,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: 拉 site-data（latest.json、各頁資料、app/index.html 這些不進 main 的檔）
+        # 2026-12-20 repo 瘦身第二階段：清單在 .github/site-data.txt，說明在 .github/site_data.sh
+        run: bash .github/site_data.sh pull
       - name: Skip if already updated
         id: chk
         if: github.event_name == 'schedule' || github.event_name == 'repository_dispatch'
@@ -86,20 +89,19 @@ jobs:
         run: |
           git config user.name "apogee-bot"
           git config user.email "apogee-bot@users.noreply.github.com"
-          git add data pipeline/state_min.json pipeline/src_fail.json pipeline/coc_cache pipeline/cohort_cache index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md
-          git diff --cached --quiet && echo "no changes" && exit 0
+          git add data pipeline/state_min.json pipeline/src_fail.json pipeline/coc_cache pipeline/cohort_cache index.html sitemap.xml llms.txt   # 2026-12-20 latest.json、data/next*.js、app/index.html、latest*.md、兩個大快取在 .gitignore，由下一步推到 site-data
+          git diff --cached --quiet && echo "main 沒有要提交的" && exit 0
           git commit -m "data: $(python3 -c "import json;print(json.load(open('data/latest.json'))['meta']['bar_date'])")"
           bash .github/ci_push.sh "python3 pipeline/next/build.py"   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
           echo "pushed=true" >> "$GITHUB_OUTPUT"
-      - name: 產生檔另寫一份到 site-data 分支
-        # 2026-12-20 repo 瘦身第一階段：main 還是正本，這裡只是多寫一份到 site-data（單一提交、不留歷史；.github/site_data.sh）。
-        # 確認幾輪沒問題後第二階段才切換：這些檔不再進 main。失敗不影響這次流程
+      - name: 推 site-data（這次改過的產生檔）
+        # 2026-12-20 repo 瘦身第二階段：這些檔不進 main，只在 site-data 分支（單一提交）。這一步失敗＝這次的資料沒存下來，流程標紅
+        id: sd
         if: steps.chk.outputs.skip != 'true'
-        continue-on-error: true
         run: bash .github/site_data.sh push
       - name: 部署到 Cloudflare（有推新提交才部署）
         # 2026-11-25 直接接在這個工作後面（.github/actions/deploy-cf），不另開部署工作
-        if: steps.commit.outputs.pushed == 'true'
+        if: steps.commit.outputs.pushed == 'true' || steps.sd.outputs.changed == 'true'
         uses: ./.github/actions/deploy-cf
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -110,7 +112,7 @@ jobs:
         # 2026-11-22 原本 Share cards 每跑一次就截（一天五次），改成資料更新後一次。
         # 2026-11-25 使用者：只是給 GEO（單頁的圖、分享預覽）用，改成每週一次——上次截圖滿 7 天，或清單裡有上次沒截的新圖才呼叫。
         # 補跑資料也不會再多截。查不到就照舊呼叫，失敗不影響資料提交。
-        if: steps.commit.outputs.pushed == 'true'
+        if: steps.commit.outputs.pushed == 'true' || steps.sd.outputs.changed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

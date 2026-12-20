@@ -5,7 +5,7 @@
 #
 #   site_data.sh pull   把 site-data 上的檔解到工作目錄（不動 git 的索引），並記下每個檔的雜湊（推的時候用來認哪些是這次改的）
 #   site_data.sh push   把這次改過的清單內檔案疊到 site-data 最新的樹上，做成單一提交強推（--force-with-lease，撞車重試 5 次）
-#                       沒有先 pull 過（第一階段：main 還是正本，只是多寫一份）就把清單內的檔全部照工作目錄寫上去
+#                       沒有先 pull 過就把清單內的檔全部照工作目錄寫上去；推了東西會寫 changed=true 到 GITHUB_OUTPUT（流程用來決定要不要部署）
 #
 # 兩個流程同時跑：各自只疊自己改過的檔，不會把對方剛推的蓋回舊版；同一個檔兩邊都改，後推的贏（建站的檔本來就是後建的對）。
 set -u
@@ -49,7 +49,7 @@ push)
     commit=$(git -c user.name="apogee-bot" -c user.email="apogee-bot@users.noreply.github.com" commit-tree "$tree" -m "site data: $(date -u +%FT%TZ)（${GITHUB_WORKFLOW:-local} ${GITHUB_RUN_ID:-}）")
     unset GIT_INDEX_FILE
     if [ -n "$base" ]; then lease="--force-with-lease=refs/heads/$BR:$base"; else lease=""; fi
-    if git push -q $lease origin "$commit:refs/heads/$BR"; then echo "site-data 推送成功（第 $i 次，這次寫了 $n 個檔）→ $commit"; exit 0; fi
+    if git push -q $lease origin "$commit:refs/heads/$BR"; then echo "site-data 推送成功（第 $i 次，這次寫了 $n 個檔）→ $commit"; [ -n "${GITHUB_OUTPUT:-}" ] && echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
     echo "site-data 被別的流程先推了，$((i * 5)) 秒後重疊一次"; sleep $((i * 5))
   done
   echo "::error title=site-data 推送失敗::重試 5 次都推不上去"; exit 1

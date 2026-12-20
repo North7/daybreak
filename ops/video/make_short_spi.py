@@ -1,6 +1,12 @@
 """SPI（賣壓累積）直式短影片，YouTube Shorts／X 共用：1080×1920、30fps、深色，Pillow 逐格畫、ffmpeg 編碼。
 數字全部讀 data/latest.json 的 chips.stress（本站自製指標，只作讀值）；旁白和字幕在 lines_spi.json。
 用法：python make_short_spi.py <repo> <fonts> <out.mp4> [--audio <make_audio.py 的輸出資料夾>] [--frames 秒,秒,...]"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, math, os, subprocess, sys, statistics as st, datetime as D
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont

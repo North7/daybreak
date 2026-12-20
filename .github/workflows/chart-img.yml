@@ -28,6 +28,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - name: 拉 site-data（latest.json、各頁資料、app/index.html 這些不進 main 的檔）
+        # 2026-12-20 repo 瘦身第二階段：清單在 .github/site-data.txt，說明在 .github/site_data.sh
+        run: bash .github/site_data.sh pull
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

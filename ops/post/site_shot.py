@@ -14,6 +14,12 @@ jobs.json: {"lang": "zh"|"en", "theme": "dark"|"light", "width": 1440,
   改成：每張先捲到底等版面高度穩定（settle）→ 捲到目標、連量兩次位置一樣才截 → 只截畫面內（不用 captureBeyondViewport；
   面板比視窗高就只加高視窗，寬度不變）→ 截完再量一次，位置變了就重截。畫面上壓到截圖範圍的固定／黏住的元素（手機頂欄、換頁掃描線）截圖時先藏起來。
 """
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import base64, contextlib, json, os, socket, struct, subprocess, sys, tempfile, time, urllib.request, re
 
 import shutil

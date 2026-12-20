@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 15   # 2026-11-11 多了重建新版首頁（約 1 分鐘）
     steps:
       - uses: actions/checkout@v4
+      - name: 拉 site-data（latest.json、各頁資料、app/index.html 這些不進 main 的檔）
+        # 2026-12-20 repo 瘦身第二階段：清單在 .github/site-data.txt，說明在 .github/site_data.sh
+        run: bash .github/site_data.sh pull
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -67,14 +70,13 @@ jobs:
           git add data/calls.jsonl 2>/dev/null || true
           git add data/card_born.json 2>/dev/null || true   # 2026-12-14 每張卡第一次上線的日期（新卡標記），新卡合併後這次建站才記
           git add data/leans.json 2>/dev/null || true   # 2026-12-12 Codex 檢視 01：判讀寫好後這次建置才記方向（daily 那次在等判讀、跳過），沒提交的話隔天會拿更早的一天當「昨天」
-          git add -A -- data/next.js 'data/next-*.js' data/sigcards.json data/intro.js index.html app/index.html sitemap.xml llms.txt latest.md latest.en.md 2>/dev/null || true
+          git add -A -- data/sigcards.json data/intro.js index.html sitemap.xml llms.txt 2>/dev/null || true
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "share: $(python3 -c "import json;print(json.load(open('data/notes.json'))['date'])")"
           bash .github/ci_push.sh "python3 pipeline/next/build.py"   # 2026-12-15 推不上去自動重試、建站檔案衝突自動重建（見腳本說明）
-      - name: 產生檔另寫一份到 site-data 分支
-        # 2026-12-20 repo 瘦身第一階段：main 還是正本，這裡只是多寫一份到 site-data（單一提交、不留歷史；.github/site_data.sh）。
-        # 確認幾輪沒問題後第二階段才切換：這些檔不再進 main。失敗不影響這次流程
-        continue-on-error: true
+      - name: 推 site-data（這次改過的產生檔）
+        # 2026-12-20 repo 瘦身第二階段：這些檔不進 main，只在 site-data 分支（單一提交）。這一步失敗＝這次的資料沒存下來，流程標紅
+        id: sd
         run: bash .github/site_data.sh push
       - name: 部署到 Cloudflare
         # 2026-11-22 觸發這次的推送（notes／picks／pipeline/next）cloudflare.yml 不會自己部署，一律在這裡部署，沒有新提交也要；日報上線這次順便通知搜尋引擎

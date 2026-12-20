@@ -16,3 +16,14 @@ ops/replies/*.md
 ops/replies/watchlist.json
 # 2026-11-20：本機短影片和預覽圖的暫存，不進程式庫（舊檔搬到 daybreak-ops/ops/video/out/）
 media/
+# 2026-12-20 repo 瘦身：機器每次重寫的大檔不進 main，放在 site-data 分支（清單 .github/site-data.txt 要和這裡一致）。
+# 拉進工作目錄：python3 pipeline/sdata.py（流程裡是 .github/site_data.sh pull）
+/data/latest.json
+/data/latest.prev.json
+/data/next.js
+/data/next-*.js
+/app/index.html
+/latest.md
+/latest.en.md
+/pipeline/coc_cache/bitview.json
+/pipeline/coc_cache/mvrv_bands.json

@@ -43,6 +43,8 @@ runs:
         git fetch -q --depth=1 origin main
         git worktree add -f --detach "$SRC" FETCH_HEAD
         echo "部署 main $(git -C "$SRC" rev-parse --short HEAD)"
+        # 2026-12-20 repo 瘦身：latest.json、各頁資料、app/index.html 這些不在 main，疊上 site-data 分支最新的一份（清單 .github/site-data.txt）
+        git fetch -q --depth=1 origin site-data && git archive FETCH_HEAD | tar -x -C "$SRC" && echo "疊上 site-data $(git rev-parse --short FETCH_HEAD)"
         # 跟 GitHub Pages 一樣，倉庫裡的檔案都上線（.git、.github、.claude 除外；functions/ 是 Cloudflare 的伺服器端程式，不當靜態檔）
         # 2026-11-30 GEO 清單：開發用的檔案不上線（README.md 是兩百多 KB 的開發紀錄、pipeline/ 程式、docs/、tests/、ops/ 底下的 .py 和 .md），AI 爬蟲才不會讀到舊說明。
         #   ops/ 的手機小幫手（HTML、JS、圖）照常上線；pages.py 在 $SRC 跑、寫進 $SITE，排除的只是上傳的資料夾，不影響建置

@@ -1,6 +1,12 @@
 """Daybreak 資料建置：把 collect.py 輸出的 today.json 整理成網站讀的 data/latest.json，並更新 data/history/。
 用法（在倉庫根目錄）：python3 pipeline/build.py pipeline/today.json
 只輸出市場資料與模型讀值；不含任何個人持倉資訊。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.need()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import json, sys, os, math, subprocess, datetime as dt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

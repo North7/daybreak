@@ -4,6 +4,12 @@
   title_zh／title_en：中英文圖的大標題；stats：覆寫底部三格 [{"zh_label", "en_label", "zh", "en"}]（例如換成盤中低點）。
 用法（在倉庫根目錄）：python3 ops/post/flash.py --fonts <字型資料夾>
 只作讀值：快訊只放市場資訊，不放出場框架或買賣建議。"""
+# 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
+try:
+    import importlib.util as _iu, os as _os
+    _sp = _iu.spec_from_file_location('sdata', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'pipeline', 'sdata.py'))
+    _sd = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sd); _sd.ensure()
+except Exception as _e: print('sdata:', _e, file=__import__('sys').stderr)
 import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
