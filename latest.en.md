@@ -566,31 +566,31 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$23M: −$2M above price and −$20M below.
+Neutral: Total gamma within 45 days is −$23M: −$2M above price and −$21M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-20 08:29 UTC
+Source: Deribit · 12-20 09:09 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
 ### Liquidation map (estimated)
 
-Bullish: The brightest band below is $41.2K–$42.5K (−10.0%) and above $47.5K–$49.8K (+4.6%).
+Bullish: The brightest band below is $41.2K–$42.5K (−10.1%) and above $47.5K–$49.8K (+4.5%).
 
 What it shows: The industry-standard liquidation heatmap (CoinGlass-style). Time runs across the last 7 days, one column per hour; price runs up the side. Brighter means more estimated BTC awaiting liquidation: longs below the close, shorts above; bands that price trades through are cleared. The strip on the right is the amount at each price right now, with the brightest band above and below labelled. Method: rises in perpetual open interest across several exchanges count as new positions, with leverage assumed between 5x and 100x. The switch above the chart changes to six months: one column per day in $500 buckets, which shows the large clusters further from price. A model, not exchange data.
 
-Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/20 08:00 UTC
+Source: Coinalyze · perpetuals on 7 exchanges · snapshot 12/20 09:00 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $538M of bids and $391M of asks, a ratio of 1.38: thicker support below.
+Bullish: Within ±15%: $545M of bids and $374M of asks, a ratio of 1.46: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-20 08:31 UTC
+Source: 13 exchanges · ±15% · snapshot 12-20 09:11 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -950,7 +950,7 @@ Page: https://daybreak.aronlab.dev/en/charts/treasury/
 
 ### Strategy's mNAV: share price against its bitcoin
 
-Bearish: Strategy's stock is worth only 65% of its bitcoin, below 1x for 402 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
+Bearish: Strategy's stock is worth only 66% of its bitcoin, below 1x for 402 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
 
 What it shows: What it is: Strategy (MSTR) is the listed company that bought the most bitcoin this cycle. mNAV is its stock market value divided by the market value of the bitcoin it holds: above 1x it can sell new shares to buy bitcoin and each share ends up with more coins; below 1x, doing so dilutes holders and that route narrows. How to read it: the yellow line is basic (stock market value only); the teal line is Strategy's own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. Caveats: the data comes from the interface Strategy's own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.
 
@@ -998,7 +998,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bearish: The Asian OTC USDT premium is −0.76%, below the exchange rate: Asian holders are cashing out.
+Bearish: The Asian OTC USDT premium is −0.79%, below the exchange rate: Asian holders are cashing out.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (48 days so far).
 
@@ -1421,9 +1421,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from 1.5% to 3.7% across expiries, higher further out; the level is low.
+Bullish: Annualized basis runs from 0.9% to 3.6% across expiries, higher further out; the level is low.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 1.5–3.7%, which is very low: little demand to be long; perpetual funding is +0.1% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 0.9–3.6%, which is very low: little demand to be long; perpetual funding is +0.1% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1501,9 +1501,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $37.1K and $56.4K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $37.1K and $56.1K, with a 57% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 96 days out) the 25–75 range is $37.1K to $56.4K; at the 2027/09/24 expiry the median is $45.5K, with a 57% chance of settling below the realized price $49.8K and 29% of settling above the STH cost $58.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 96 days out) the 25–75 range is $37.1K to $56.1K; at the 2027/09/24 expiry the median is $45.4K, with a 57% chance of settling below the realized price $49.8K and 29% of settling above the STH cost $58.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 

@@ -5,16 +5,28 @@
   "msg": "crd FRED BAA10Y 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
   "since": "2026-12-19"
  },
+ "dfii10": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "dfii10 FRED DFII10 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "since": "2026-12-19"
+ },
+ "extra.dfii10": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "extra.dfii10: 今天沒抓到，用上一版的讀數（2026-12-17）",
+  "since": "2026-12-19"
+ },
  "gliq": {
   "days": 1,
   "last": "2026-12-19",
-  "msg": "gliq FRED ECBASSETSW 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "msg": "gliq FRED WALCL 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
   "since": "2026-12-19"
  },
  "macro_cycle": {
   "days": 1,
   "last": "2026-12-19",
-  "msg": "macro_cycle FRED WTREGEN 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "msg": "macro_cycle FRED WALCL 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
   "since": "2026-12-19"
  }
 }
