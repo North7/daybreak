@@ -14,7 +14,7 @@ Overall: Short-term bearish · bounce not on firm ground; long-term in the botto
 
 BTC close $47,041 (+2.9%)
 
-158 charts. Today: 31 bullish, 53 bearish, 71 neutral, 3 reference charts without a lean.
+158 charts. Today: 31 bullish, 54 bearish, 71 neutral, 2 reference charts without a lean.
 
 ## Cycle: Where we are in the cycle
 
@@ -566,11 +566,11 @@ Page: https://daybreak.aronlab.dev/en/charts/strike/
 
 ### Gamma exposure (estimated)
 
-Neutral: Total gamma within 45 days is −$22M: −$2M above price and −$20M below.
+Neutral: Total gamma within 45 days is −$23M: −$2M above price and −$20M below.
 
 What it shows: Dealer gamma by strike. Where it is positive, dealers trade against the move and price tends to pin; where negative, they trade with it and moves are amplified. Estimated, not actual positions.
 
-Source: Deribit · 12-20 08:16 UTC
+Source: Deribit · 12-20 08:29 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/gex/
 
@@ -586,11 +586,11 @@ Page: https://daybreak.aronlab.dev/en/charts/liq/
 
 ### Order book
 
-Bullish: Within ±15%: $539M of bids and $387M of asks, a ratio of 1.39: thicker support below.
+Bullish: Within ±15%: $538M of bids and $391M of asks, a ratio of 1.38: thicker support below.
 
 What it shows: Resting orders per $1,000 bucket across seven venues, in $ millions. A snapshot at 00:05 UTC each day; orders can be pulled at any time, so read it for rough location only.
 
-Source: 13 exchanges · ±15% · snapshot 12-20 08:18 UTC
+Source: 13 exchanges · ±15% · snapshot 12-20 08:31 UTC
 
 Page: https://daybreak.aronlab.dev/en/charts/book/
 
@@ -950,7 +950,7 @@ Page: https://daybreak.aronlab.dev/en/charts/treasury/
 
 ### Strategy's mNAV: share price against its bitcoin
 
-Bearish: Strategy's stock is worth only 66% of its bitcoin, below 1x for 402 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
+Bearish: Strategy's stock is worth only 65% of its bitcoin, below 1x for 402 days, the longest on record; below 1x, selling new shares to buy bitcoin dilutes holders, so the biggest buyer of this cycle has less firepower.
 
 What it shows: What it is: Strategy (MSTR) is the listed company that bought the most bitcoin this cycle. mNAV is its stock market value divided by the market value of the bitcoin it holds: above 1x it can sell new shares to buy bitcoin and each share ends up with more coins; below 1x, doing so dilutes holders and that route narrows. How to read it: the yellow line is basic (stock market value only); the teal line is Strategy's own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. Caveats: the data comes from the interface Strategy's own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.
 
@@ -998,7 +998,7 @@ Page: https://daybreak.aronlab.dev/en/charts/usdt-usd/
 
 ### Asia: OTC USDT premium
 
-Bearish: The Asian OTC USDT premium is −0.78%, below the exchange rate: Asian holders are cashing out.
+Bearish: The Asian OTC USDT premium is −0.76%, below the exchange rate: Asian holders are cashing out.
 
 What it shows: The mid price of USDT against the yuan on OKX's OTC desk, divided by the USD/CNY rate, minus 1. Above +0.3% means buyers are rushing into USDT; below −0.3% means more people are cashing out to yuan; in between is flat. One snapshot a day, recorded since 2026-11-02 (48 days so far).
 
@@ -1232,11 +1232,11 @@ Page: https://daybreak.aronlab.dev/en/charts/stk/
 
 ### BTC vs the Nasdaq 100: rising less, falling more
 
-Bearish: Over the last 60 US sessions BTC kept 17% of the Nasdaq 100's up days and took 133% of its down days: rising less and falling more, since Nov 18.
+Bearish: Over the last 60 US sessions BTC kept 21% of the Nasdaq 100's up days and took 133% of its down days: rising less and falling more, since Nov 18.
 
-What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 16.6% on up days, 133.0% on down days (stock data to 2026-12-17). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 44% ended lower 60 days later, median +6.2%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
+What it shows: Over the last 60 US sessions: how much of the Nasdaq 100's gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100% on up days and over 100% on down days is "rises less, falls more", shaded on the chart. Now in the "rises less, falls more" state (since 2026-11-18): 20.9% on up days, 133.0% on down days (stock data to 2026-12-18). Since 2013 it entered 27 times (re-entries within 45 days not counted); of the 26 that have run 60 days, 15 ended lower, median −4.0%; from any day over the same years, 44% ended lower 60 days later, median +6.1%. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.
 
-Source: FRED NASDAQ100 · Kraken · 12/17
+Source: FRED NASDAQ100 · Kraken · 12/18
 
 Page: https://daybreak.aronlab.dev/en/charts/stkc/
 
@@ -1284,7 +1284,9 @@ Page: https://daybreak.aronlab.dev/en/charts/dxyev/
 
 ### Rates, the dollar and correlations
 
-The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.
+Bearish: BTC moves closely with the Nasdaq (30-day correlation 0.52); the dollar is not the main driver now.
+
+What it shows: The 30-day correlation of BTC with the Nasdaq and with the dollar index, plus the real and nominal 10-year Treasury yields. A correlation above 0.5 means they rise and fall together; the higher the real yield, the higher the cost of holding an asset that pays no income. The live site has no charts for these, so this card shows readings only.
 
 Page: https://daybreak.aronlab.dev/en/charts/macro/
 
@@ -1419,9 +1421,9 @@ Page: https://daybreak.aronlab.dev/en/charts/fh/
 
 ### Futures basis curve
 
-Bullish: Annualized basis runs from 1.3% to 3.7% across expiries, higher further out; the level is low.
+Bullish: Annualized basis runs from 1.5% to 3.7% across expiries, higher further out; the level is low.
 
-What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 1.3–3.7%, which is very low: little demand to be long; perpetual funding is +0.1% annualized.
+What it shows: How much futures trade above spot, annualized; the horizontal axis is days to expiry (expiries within 7 days are left out). A high basis means traders pay up to be long through futures: 3–15% is normal, above 15% is hot, below 3% is cold. Expiries now sit at 1.5–3.7%, which is very low: little demand to be long; perpetual funding is +0.1% annualized.
 
 Source: annualized % · excludes expiries within 7 days
 
@@ -1499,9 +1501,9 @@ Page: https://daybreak.aronlab.dev/en/charts/ivt/
 
 ### Options-implied price range
 
-Neutral: Options price half the odds for 2027/03/26 between $37.1K and $56.2K, with a 57% chance of settling below the realized price.
+Neutral: Options price half the odds for 2027/03/26 between $37.1K and $56.4K, with a 57% chance of settling below the realized price.
 
-What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 96 days out) the 25–75 range is $37.1K to $56.2K; at the 2027/09/24 expiry the median is $45.6K, with a 57% chance of settling below the realized price $49.8K and 29% of settling above the STH cost $58.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
+What it shows: Deribit option prices for each expiry, turned into odds of where price settles: the dark band is the 25th–75th percentile (half the odds), the light band the 15th–85th. At the 2027/03/26 expiry (about 96 days out) the 25–75 range is $37.1K to $56.4K; at the 2027/09/24 expiry the median is $45.5K, with a 57% chance of settling below the realized price $49.8K and 29% of settling above the STH cost $58.6K. This is what options price (risk-neutral, including the cost of hedging), not a forecast; beyond the outermost strikes the last implied volatility is carried out.
 
 Page: https://daybreak.aronlab.dev/en/charts/orng/
 
