@@ -1,0 +1,26 @@
+{
+ "crd": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "crd FRED BAMLH0A0HYM2 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "since": "2026-12-19"
+ },
+ "dfii10": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "dfii10 FRED DFII10 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "since": "2026-12-19"
+ },
+ "gliq": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "gliq FRED ECBASSETSW 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "since": "2026-12-19"
+ },
+ "ndx_cap": {
+  "days": 1,
+  "last": "2026-12-19",
+  "msg": "ndx_cap FRED NASDAQ100 拿不到（fredgraph.csv 被擋）；沒有設 FRED_API_KEY",
+  "since": "2026-12-19"
+ }
+}
