@@ -245,7 +245,7 @@ def check_longposts():
     pend = lambda ids: any(not it.get('posted') for it in zh5 if it['id'] in ids)
     closers = [it['id'] for it in zh5 if CLOSER.search(it.get('zh') or '') or LISTCLOSE.search(it.get('zh') or '')]
     if len(closers) >= 2 and pend(closers): notes.append(f'最近 5 篇中文長文有 {len(closers)} 篇用列點式「接下來看幾件事」收尾：{closers}。最多一篇；其他停在最重的那句判斷、把價位和推翻條件寫成一段連著的話，或只留一個開關（v3 6.6）')
-    two = [it['id'] for it in zh5 if re.search(r'[，,]', re.sub(r'（[^）]*）', '', COLUMN.sub('', it['title'])))]
+    two = [it['id'] for it in zh5 if re.search(r'[，,]', re.sub(r'（[^）]*）|(?<=\d),(?=\d)', '', COLUMN.sub('', it['title'])))]   # 12/21：千分位逗號不算（「7,500 顆」被當成兩段式）
     cc = [it['id'] for it in zh5 if CONCL.search(it.get('zh') or '')]
     if len(cc) >= 2 and pend(cc): notes.append(f'最近 5 篇中文長文有 {len(cc)} 篇寫「先講結論」：{cc}。可以用（2026-12-20 使用者放寬），但連著用就是 11/18 被退的「每篇一個樣」，這篇換一種講法')
     if len(two) >= 4 and pend(two): notes.append(f'最近 5 篇中文長文有 {len(two)} 篇標題是「前半，後半」兩段式：{two}。換一種形狀：一句到底的判斷、懸著的問句、場景或時間點、對著讀者講、帶情緒的短開頭、一個數字（v3 6.8）')
