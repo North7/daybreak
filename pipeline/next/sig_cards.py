@@ -125,6 +125,7 @@ def _texts(c, b, ep):
     zc, ec = c.get('zh') or '', c.get('en') or ''
     zs, es = b.get('name') or '', b.get('name_en') or ''
     zc, ec = zc.split('：')[0], ec.split(': ')[0]   # 卡名有副標的只留主名
+    if c.get('sgn'): zc, ec = c['sgn'], c.get('sgne') or c['sgn']   # 2026-12-20 卡名是一句話（「美元從高點回落之後」）的，自動異動改用數列自己的名字（「美元指數到近一年最高」）
     many = sum(1 for s in c.get('ser') or [] if isinstance(s, dict) and not s.get('hide')) > 1
     zn = '%s（%s）' % (zc, zs) if many and zs and len(zs) <= 12 and zs not in zc and zc not in zs else zc
     en = '%s (%s)' % (ec, es) if many and es and len(es) <= 28 and es not in ec and ec not in es else ec

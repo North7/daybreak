@@ -1964,6 +1964,7 @@ html:not(.share) #oc-hd { --cqcap: 1000px; }
 .pano-r { display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
 .pano-h { font-size: 14px; color: var(--ink); line-height: 22px; } .pano-h b { display: block; font: 500 10.5px var(--f-mono); color: var(--k2); letter-spacing: .06em; line-height: 1.2; }
 .pano-n { font: 500 11px/22px var(--f-mono); color: var(--k2); text-align: right; }
+.pano-b, .pano-fl, .pano-e1 { display: none; }
 .pano-c { display: flex; flex-wrap: wrap; gap: 4px; }
 #oc .pano-x, .pano-sw { position: relative; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; transition: opacity var(--d-ui, .35s), transform var(--d-press, .15s), box-shadow var(--d-press, .15s); }
 .pano-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; cursor: default; }
@@ -1983,7 +1984,12 @@ html:not(.share) #oc-hd { --cqcap: 1000px; }
 .pano-cg { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); font-size: 13px; line-height: 1.7; color: var(--ink); } .pano-cg b { display: block; font-weight: 500; font-size: 11.5px; color: var(--k2); margin-bottom: 2px; }
 @media (max-width: 760px) {
   .pano-w { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .pano-r { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 8px; }
+  .pano-r { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 8px; align-items: center; }
+  #oc .pano-b { display: flex; gap: 2px; height: 26px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; overflow: hidden; cursor: pointer; }
+  .pano-b i { display: flex; align-items: center; justify-content: center; min-width: 18px; font: 600 11px var(--f-mono); font-style: normal; color: var(--bg); border-radius: 3px; } .pano-b i.t-neu { color: var(--ink); }
+  .pano-fl { display: block; font: 500 10.5px var(--f-mono); font-style: normal; color: var(--k2); line-height: 1.3; }
+  .pano-e1 { display: inline; }
+  .pano-n { grid-column: 3; grid-row: 1; } .pano-r .pano-c { display: none; grid-column: 1 / -1; grid-row: 2; padding: 4px 0 2px; } .pano-r.op .pano-c, .pano.flt .pano-r .pano-c { display: flex; }
   .pano-d { position: static; }
   #oc .pano-x { width: 26px; height: 26px; min-width: 0; min-height: 0; } .pano-c { gap: 5px; }
   @media (pointer: coarse) { #oc .pano-x::before { content: ""; position: absolute; inset: -3px; } }
@@ -3129,15 +3135,20 @@ function initOC() {
   /* ㊿-6 市場全景（2026-12-15，Codex 研究日刊提案）：全站每張有看法的圖一格，照六頁排六列。
      顏色＝偏向（偏多綠、偏空紅、中性灰，和全站偏向同一套）；圓點＝今天換了方向。新異動不在這裡標（強調色外框和偏空紅撞色，異動另有右下角的面板）。
      上面一排篩選只把不符合的格子變淡，不搬動位置（格子的位置本身就是資訊）。點一格右邊（手機在下面）出現那張的看法、理由、改變條件和跳過去的圖名。 */
+  /* 2026-12-20 產品檢視：手機上市場全景佔 1,285px（119 格、每列 6 格）。手機改成每頁一條比例條（偏空／中性／偏多各幾張），點了才展開那一頁的格子；
+     按上面的篩選時全部展開。電腦照舊是格子（.pano-b 只在 760px 以下顯示） */
+  const panoBar = r => { const n = t => r.cells.filter(q => q[3] === t).length, seg = t => n(t) ? `<i class="t-${t}" style="flex:${n(t)}">${n(t)}</i>` : '';
+    return `<button type="button" class="pano-b" aria-expanded="false" aria-label="${esc(T(r.zh, r.en) + T('：偏空 ', ': bearish ') + n('down') + T('、中性 ', ', neutral ') + n('neu') + T('、偏多 ', ', bullish ') + n('up') + T('，點了展開每一張', '; select to show each chart'))}">${seg('down')}${seg('neu')}${seg('up')}</button>`; };
   const panoHtml = (c, key) => { const R = c.pano.rows, all = R.reduce((a, r) => a.concat(r.cells), []), cnt = t => all.filter(q => q[3] === t).length, nf = all.filter(q => q[6]).length;
     const chips = [['', T('全部', 'All'), all.length], ['down', T(TN.down[0], TN.down[1]), cnt('down')], ['neu', T(TN.neu[0], TN.neu[1]), cnt('neu')], ['up', T(TN.up[0], TN.up[1]), cnt('up')]].concat(nf ? [['f', T('今天翻轉', 'Flipped today'), nf]] : []);
     return `<div class="pano" data-key="${key}"><div class="pano-f" role="group" aria-label="${T('篩選', 'Filter')}">${chips.map(q => `<button type="button" data-pf="${q[0]}" aria-pressed="${!q[0]}">${q[0] && q[0] !== 'f' ? `<i class="pano-sw t-${q[0]}" aria-hidden="true"></i>` : q[0] === 'f' ? '<i class="pano-sw t-neu f" aria-hidden="true"></i>' : ''}${esc(q[1])}<u>${q[2]}</u></button>`).join('')}</div>
-      <div class="pano-w"><div class="pano-g">${R.map((r, ri) => `<div class="pano-r"><span class="pano-h"><b>${p2(CH.findIndex(x => x.id === r.id))}</b>${esc(T(r.zh, r.en))}</span><div class="pano-c">${r.cells.map((q, qi) => `<button type="button" class="pano-x t-${q[3]}${q[6] ? ' f' : ''}" data-r="${ri}" data-i="${qi}" aria-label="${esc(T(q[1], q[2]) + '：' + T(TN[q[3]][0], TN[q[3]][1]))}"></button>`).join('')}</div><span class="pano-n">${r.cells.length}</span></div>`).join('')}</div>
-      <div class="pano-d" aria-live="polite"><p class="pano-e">${T('點一格，看那張圖今天的看法、理由和什麼會讓它改變。', 'Select a cell to see that chart\'s view today, the reason and what would change it.')}</p><p class="pano-lg"><span><i class="pano-sw t-neu f"></i>${T('有圓點：今天換了方向', 'Dotted: changed side today')}</span></p></div></div></div>`; };
+      <div class="pano-w"><div class="pano-g">${R.map((r, ri) => `<div class="pano-r"><span class="pano-h"><b>${p2(CH.findIndex(x => x.id === r.id))}</b>${esc(T(r.zh, r.en))}${r.cells.some(q => q[6]) ? `<em class="pano-fl">${T('翻 ', 'flip ') + r.cells.filter(q => q[6]).length}</em>` : ''}</span>${panoBar(r)}<div class="pano-c">${r.cells.map((q, qi) => `<button type="button" class="pano-x t-${q[3]}${q[6] ? ' f' : ''}" data-r="${ri}" data-i="${qi}" aria-label="${esc(T(q[1], q[2]) + '：' + T(TN[q[3]][0], TN[q[3]][1]))}"></button>`).join('')}</div><span class="pano-n">${r.cells.length}</span></div>`).join('')}</div>
+      <div class="pano-d" aria-live="polite"><p class="pano-e"><span class="pano-e1">${T('點一條展開那一頁，再', 'Open a page\'s bar, then ')}</span>${T('點一格，看那張圖今天的看法、理由和什麼會讓它改變。', 'select a cell to see that chart\'s view today, the reason and what would change it.')}</p><p class="pano-lg"><span><i class="pano-sw t-neu f"></i>${T('有圓點：今天換了方向', 'Dotted: changed side today')}</span></p></div></div></div>`; };
   function panoBind(ol, c, key) { const R = c.pano.rows, box = ol.querySelector('.pano'), d = box.querySelector('.pano-d'); let cur = null;
     const show = b => { if (cur) { cur.classList.remove('on'); cur.setAttribute('aria-pressed', 'false'); } cur = b; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); const r = R[+b.dataset.r], q = r.cells[+b.dataset.i], tn = TN[q[3]], pt = q[6] && TN[q[6]];
       d.innerHTML = `<p class="pano-m"><span>${esc(T(r.zh, r.en))}</span>${q[4] ? HRC(q[4]) : ''}<b style="color:var(--${tn[2]})">${pt ? `<s>${esc(T(pt[0], pt[1]))}</s> → ` : ''}${esc(T(tn[0], tn[1]))}</b></p><button type="button" class="rl-j pano-t" data-sgp="${esc(r.id)}" data-sgk="${esc(q[0])}">${esc(T(q[1], q[2]))}${IC('go')}</button>${q[8] ? `<p class="pano-v">${esc(T(q[8], q[9]))}</p>` : ''}${q[10] ? `<p class="pano-why">${esc(T(q[10], q[11]))}</p>` : ''}${q[12] ? `<p class="pano-cg"><b>${T('什麼會讓它改變', 'What would change it')}</b>${esc(T(q[12], q[13]))}</p>` : ''}<button type="button" class="pano-cm" data-cmo="${esc(q[0])}">${IC('chart')}${T('和價格對照', 'Compare with price')}</button>`; };
     box.querySelectorAll('.pano-x').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => show(b); });
+    box.querySelectorAll('.pano-b').forEach(b => { b.onclick = () => { const on = b.parentNode.classList.toggle('op'); b.setAttribute('aria-expanded', String(on)); }; });
     box.querySelectorAll('[data-pf]').forEach(f => { f.onclick = () => { const v = f.dataset.pf; box.querySelectorAll('[data-pf]').forEach(o => o.setAttribute('aria-pressed', String(o === f))); box.classList.toggle('flt', !!v);
       box.querySelectorAll('.pano-x').forEach(b => { const q = R[+b.dataset.r].cells[+b.dataset.i]; b.classList.toggle('dim', !!v && (v === 'f' ? !q[6] : q[3] !== v)); }); }; });
     const f0 = box.querySelector('.pano-x.f'); if (f0) show(f0); }
@@ -3675,7 +3686,7 @@ function initOC() {
     stg.innerHTML = CH.map((c, i) => c.todo ? '' : `<article class="os" data-k="${i}" tabindex="0" style="--dl:${(-i * 1.7).toFixed(1)}s"><div class="os-in"><div class="os-h"><span class="k">${p2(i)}</span><h3>${esc(T(c.zh, c.en))}</h3><span class="sub">${esc(T(c.qz, c.qe))}</span></div><div class="os-pw"><span class="pw-k">${esc(hv(c)[0])}</span><div class="pw-n">${esc(hv(c)[1])}</div><p class="pw-l">${esc(T(c.lead_zh, c.lead_en) || T(c.qz, c.qe))}</p><div class="pw-c"></div></div></div></article>`).join('');
     ord = order(); headBody(); renderBar(); renderOv(); poster(); hx(); keep(renderSecs); place(); renderCmp(); if (fx) openFx(fx.k + '_' + fx.i);
   }
-  function openFx(key) { const p = String(key).split('_'); fx = { k: +p[0], i: +p[1] }; const x = G[fx.k - 1]; $('#oc-fxk').textContent = p2(fx.k) + ' / ' + p2(G.length); $('#oc-fxt').textContent = T(x.zh, x.en); $('#oc-fxq').textContent = T(x.sz, x.se); $('#oc-fxc').innerHTML = ctl(); fxBtns(); $('#oc-fx').hidden = false; renderLead('F'); fxAnim(true, key); if (agFxHook) agFxHook(key); }
+  function openFx(key) { const p = String(key).split('_'); fx = { k: +p[0], i: +p[1] }; const x = G[fx.k - 1]; $('#oc-fxk').textContent = p2(fx.k) + ' / ' + p2(G.length); $('#oc-fxt').textContent = T(x.zh, x.en); $('#oc-fxq').textContent = T(x.sz, x.se); $('#oc-fxc').innerHTML = ctl(); fxBtns(); $('#oc-fx').hidden = false; renderLead('F'); fxAnim(true, key); if (agFxHook) agFxHook(key); HS.open('fx'); }
   const fxBtns = () => { [['#oc-fxl', 'link', T('複製這張圖的連結', 'Copy a link to this chart')], ['#oc-fxd', 'down', T('下載這張圖（16:9 圖片）', 'Download this chart (16:9 image)')]].forEach(q => { const e2 = $(q[0]); if (!e2) return; e2.innerHTML = IC(q[1]); e2.setAttribute('aria-label', q[2]); e2.dataset.tip = q[2]; }); const mx = $('#oc-fx').classList.contains('max'), a = $('#oc-fxm'), b = $('#oc-fxx'), ta = mx ? T('顯示數字和結論', 'Show figures and read') : T('只看圖', 'Chart only'), tb = T('收回', 'Close'); a.innerHTML = IC(mx ? 'text' : 'chart'); a.setAttribute('aria-label', ta); a.dataset.tip = ta; b.innerHTML = IC('close'); b.setAttribute('aria-label', tb); b.dataset.tip = tb; };
   function fxAnim(open, key, done, from) {
     const box = $('#oc-fx'), os = box.querySelector('.os'), a = key ? document.getElementById('oc-ol' + key) : null, f = a ? a.closest('.fc') : key ? document.querySelector('#oc-secs .fr[data-fx="' + key + '"]') : null, r = f ? f.getBoundingClientRect() : null, VW = window.innerWidth, VH = window.innerHeight, tk = box._tk = (box._tk || 0) + 1;
@@ -3700,7 +3711,7 @@ function initOC() {
     if (open) { os.style.opacity = '0'; requestAnimationFrame(() => requestAnimationFrame(run)); }   /* 先讓內容畫好（看不見），隔兩格再開始動，動的時候就不會掉格 */
     else { if (from) os.style.opacity = '0'; else os.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 120, easing: 'ease-out', fill: 'forwards' }); run(); }
   }
-  function closeFx(from) { const box = $('#oc-fx'), os = box.querySelector('.os'); if (!fx) { box.hidden = true; box.classList.remove('on'); return; } const key = fx.k + '_' + fx.i; fx = null; delete REG.F; fxAnim(false, key, () => { if (!fx) { box.hidden = true; os.getAnimations && os.getAnimations().forEach(a2 => a2.cancel()); os.style.opacity = ''; } }, from && typeof from.s === 'number' ? from : null); }
+  function closeFx(from) { const box = $('#oc-fx'), os = box.querySelector('.os'); if (!fx) { box.hidden = true; box.classList.remove('on'); return; } const key = fx.k + '_' + fx.i; fx = null; delete REG.F; HS.shut('fx'); fxAnim(false, key, () => { if (!fx) { box.hidden = true; os.getAnimations && os.getAnimations().forEach(a2 => a2.cancel()); os.style.opacity = ''; } }, from && typeof from.s === 'number' ? from : null); }
   /* 2026-11-15 瘦身：卡片多的頁另外放在 data/next-<頁>.js（build.py），點到才載；首頁閒下來後在背景依序先載（省流量模式不先載） */
   const LZ = {}; let lzWant = -1;
   const loadCh = i => { const c = CH[i]; if (!c || !c.lz) return Promise.resolve(); if (LZ[c.id]) return LZ[c.id];
@@ -3708,9 +3719,23 @@ function initOC() {
       s.onload = () => { const g = (window.DAYBREAK_CH || {})[c.id]; if (g) { c.groups = g; delete c.lz; ok(); } else { delete LZ[c.id]; no(new Error('no data ' + c.id)); } };
       s.onerror = () => { delete LZ[c.id]; s.remove(); no(new Error('load ' + c.id)); }; document.head.appendChild(s); })); };
   const loadAll = () => Promise.all(CH.map((c, i) => loadCh(i)));
+  /* 2026-12-20 產品檢視：瀏覽器的「上一頁」。原本換頁、開全螢幕圖都不留瀏覽紀錄：手機按返回直接離開網站、網址看不出在哪一頁、重新整理跳回今天頁。
+     現在換頁記一筆、網址帶 ?p=<頁>（今天頁不帶；k、m 等開圖用的參數拿掉），所以可以直接分享某一頁、重新整理留在原頁；
+     全螢幕圖、找圖、圖表對照開著時按上一頁是關掉它。自己按 ✕ 關掉的，那一筆紀錄跟著退掉（history.back 是非同步的：退完之前要記的換頁、開圖先排著，見 wait／nx／nov）。
+     分享截圖模式不動；用 ?k= 直接開圖進來的那一次不另外記（上一頁回到來的地方）。 */
+  const HS = { pop: false, boot: false, quiet: null, wait: 0, nx: null, nov: null,
+    busy() { return HS.wait && Date.now() - HS.wait < 1500; },
+    url(i) { const q = new URLSearchParams(location.search); ['k', 'm', 'on', 'u', 'rg', 'find', 'sel', 'wk', 'xr', 'yr', 'fit', 'd3v', 'p'].forEach(x => q.delete(x)); if (i > 0 && CH[i]) q.set('p', CH[i].id); const t = q.toString(); return location.pathname + (t ? '?' + t : ''); },
+    page(i) { if (HS.quiet === i) { HS.quiet = null; return; } if (SHARE || HS.pop) return; if (HS.busy()) { HS.nx = i; return; } try { history.pushState({ p: i }, '', HS.url(i)); } catch (e) {} },
+    open(tag) { if (SHARE || HS.pop || HS.boot) return; if (HS.busy()) { HS.nov = tag; return; } try { if (!(history.state && history.state.ov === tag)) history.pushState({ ov: tag, p: ci }, '', location.href); } catch (e) {} },
+    shut(tag) { if (SHARE || HS.pop) return; if (HS.busy()) { if (HS.nov === tag) HS.nov = null; return; } try { if (history.state && history.state.ov === tag) { HS.wait = Date.now(); history.back(); } } catch (e) {} } };
+  addEventListener('popstate', () => { if (SHARE) return;
+    if (HS.busy()) { HS.wait = 0; const n = HS.nx, o = HS.nov; HS.nx = HS.nov = null; try { if (n != null) history.pushState({ p: n }, '', HS.url(n)); if (o) history.pushState({ ov: o, p: ci }, '', location.href); } catch (e) {} return; }
+    HS.wait = 0; HS.pop = true; try { const ov = history.state && history.state.ov; if (ov !== 'fx' && fx) closeFx(); if (ov !== 'map') closeMap(); if (ov !== 'cmp') closeCmp();
+      const id = new URLSearchParams(location.search).get('p') || 'today', j = CH.findIndex(c => c.id === id); if (j >= 0 && j !== ci) { HS.quiet = j; goCh(j); } } catch (e) {} HS.pop = false; });
   function goCh(i) { if (i !== ci && LITE) setTimeout(() => nbr(i), 1500); if (i !== ci && CH[i] && !CH[i].todo && CH[i].lz) { lzWant = i; el.classList.add('lzw'); loadCh(i).then(() => { el.classList.remove('lzw'); if (lzWant === i) goCh(i); }, () => el.classList.remove('lzw')); return; } lzWant = i; SEEN.clear();
     if (i === ci || !CH[i] || CH[i].todo) return; const mf0 = agMorphHook ? agMorphHook(i) : null; const old = stg.querySelector('.os[data-k="' + ci + '"] .os-b'); if (old) old.remove(); closeFx();
-    ci = i; O = CH[ci]; G = O.groups; REG = {}; ord = order(); place(); headBody(); renderBar(); renderOv(); poster(); hx(); place(); if (mf0) mf0(); if (HDA) hdaIn();
+    ci = i; HS.page(i); O = CH[ci]; G = O.groups; REG = {}; ord = order(); place(); headBody(); renderBar(); renderOv(); poster(); hx(); place(); if (mf0) mf0(); if (HDA) hdaIn();
     const sc = $('#oc-secs'); sc.classList.add('sw'); setTimeout(() => { renderSecs(1); sc.classList.remove('sw'); }, reduce ? 0 : 170);
   }
   function renderCmp() { const a = $('#oc-cmp1'), b = $('#oc-cmp2'), cy = [].concat.apply([], CH.map(x => [].concat.apply([], x.groups.map(q => q.charts)))).find(x => x.k === 'aviv' && !x.stub); if (!a || !b || !cy) return; const c = cy, keep = lay, t0 = T0(SP(c), c); lay = 'sp'; leadChart(a, c, 91, t0); lay = 'ov'; leadChart(b, c, 92, t0); lay = keep; $('#oc-cmpn').textContent = T(c.zh, c.en); }
@@ -3845,14 +3870,14 @@ function initOC() {
       <div class="cm-c"><label><span>${T('第二張', 'Second')}</span><select data-s="1">${opt(CMP.sel[1] && CMP.sel[1].k)}</select></label><label><span>${T('第三張', 'Third')}</span><select data-s="2">${opt(CMP.sel[2] && CMP.sel[2].k)}</select></label><span class="cm-rg" role="group" aria-label="${T('時間範圍', 'Time range')}">${[[30, '30 天', '30d'], [90, '90 天', '90d'], [365, '1 年', '1y'], [1460, '4 年', '4y']].map(r => `<button type="button" data-rg="${r[0]}" aria-pressed="${r[0] === CMP.rg}">${T(r[1], r[2])}</button>`).join('')}</span></div>
       <div class="cm-d"><b id="cm-day"></b><span><button type="button" data-st="-1" aria-label="${T('前一天', 'Previous day')}">←</button><button type="button" data-st="1" aria-label="${T('後一天', 'Next day')}">→</button><button type="button" data-st="0">${T('回到收盤日', 'Back to latest')}</button></span></div>
       <div class="cm-ps">${[0, 1, 2].map(i => `<section class="cm-p" data-i="${i}"><div class="cm-ph"><span class="cm-n"></span><b class="cm-v"></b></div><div class="cm-g"><svg aria-hidden="true"></svg></div><p class="cm-s"></p></section>`).join('')}</div></div>`;
-    box.hidden = false; void box.offsetWidth; box.classList.add('on'); document.documentElement.classList.add('cm-lock');
+    box.hidden = false; void box.offsetWidth; box.classList.add('on'); document.documentElement.classList.add('cm-lock'); HS.open('cmp');
     box.querySelector('.cm-x').onclick = closeCmp; box.onclick = e => { if (e.target === box) closeCmp(); };
     box.querySelectorAll('select').forEach(sl => sl.onchange = () => { CMP.sel[+sl.dataset.s] = byK(sl.value); cmpDraw(); });
     box.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { CMP.rg = +b.dataset.rg; box.querySelectorAll('[data-rg]').forEach(o => o.setAttribute('aria-pressed', String(o === b))); if (CMP.d < tE - CMP.rg) CMP.d = tE; cmpDraw(); });
     box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => cmpStep(+b.dataset.st));
     box.querySelectorAll('.cm-g').forEach(g => { g.onpointermove = e => { const r = g.getBoundingClientRect(), t0 = tE - CMP.rg, u = Math.max(0, Math.min(1, (e.clientX - r.left - 4) / (r.width - 64))); CMP.d = Math.round(t0 + u * CMP.rg); cmpAt(); }; });
     cmpDraw(); setTimeout(() => { const s1 = box.querySelector('select'); if (s1 && window.innerWidth >= 701) s1.focus(); }, 80); }
-  function closeCmp() { const box = $('#oc-cmp'); if (!box || box.hidden) return; box.classList.remove('on'); document.documentElement.classList.remove('cm-lock'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, reduce ? 0 : 200); if (CMP && CMP.prev && CMP.prev.focus) try { CMP.prev.focus(); } catch (e) {} }
+  function closeCmp() { const box = $('#oc-cmp'); if (!box || box.hidden) return; HS.shut('cmp'); box.classList.remove('on'); document.documentElement.classList.remove('cm-lock'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, reduce ? 0 : 200); if (CMP && CMP.prev && CMP.prev.focus) try { CMP.prev.focus(); } catch (e) {} }
   const cmpStep = st => { if (!CMP) return; CMP.d = st === 0 ? tE : Math.max(tE - CMP.rg, Math.min(tE, CMP.d + st)); cmpAt(); };
   const cmpRow = (rows, d) => { let lo = 0, hi = rows.length - 1, b = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (rows[m][0] <= d) { b = m; lo = m + 1; } else hi = m - 1; } return b; };
   function cmpDraw() { const box = $('#oc-cmp'); if (!box || !CMP) return; const t0 = tE - CMP.rg;
@@ -3893,9 +3918,9 @@ function initOC() {
     { const f = $('#oc-maph'), cnt = h => MAP.filter(it => it.hr === h).length, ks = HRK.filter(h => cnt(h)); if (MHR && !cnt(MHR)) MHR = '';   /* 看法管多久：不分／短線／中線／長線 */
       f.setAttribute('aria-label', T('依看法管多久篩選', 'Filter by horizon')); f._sp = null; f.className = 'md mp-f mp-fh'; f.hidden = !ks.length;
       f.innerHTML = `<button type="button" data-hr="" aria-pressed="${!MHR}">${T('不分長短', 'Any horizon')}</button>` + ks.map(h => `<button type="button" data-hr="${h}" aria-pressed="${MHR === h}">${T(HRN[h][0], HRN[h][1])}<u>${cnt(h)}</u></button>`).join(''); }
-    m.hidden = false; m.scrollTop = 0; void m.offsetWidth; m.classList.add('on'); mapFilter(); if (window.innerWidth >= 701) setTimeout(() => inp.focus(), 60);
+    m.hidden = false; m.scrollTop = 0; void m.offsetWidth; m.classList.add('on'); mapFilter(); HS.open('map'); if (window.innerWidth >= 701) setTimeout(() => inp.focus(), 60);
   }
-  function closeMap() { const m = $('#oc-map'); if (m.hidden) return; m.classList.remove('on'); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, reduce ? 0 : 220); }
+  function closeMap() { const m = $('#oc-map'); if (m.hidden) return; HS.shut('map'); m.classList.remove('on'); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, reduce ? 0 : 220); }
   /* 定位到一張圖（找圖、「看那張圖」共用；2026-11-22 使用者：「手機版不能準確定位到圖表，電腦版只能定位到大概位置」）：
      1 目標：電腦是那張卡；手機收成清單列的頁，第二張以後是那一列（原本只找卡片，手機上找不到就什麼都不做）。
      2 捲法：離很遠先瞬間跳到目標前一個畫面，再順滑捲完最後一段（原本從頁首順滑捲一萬多 px，要 2.5 秒）；停穩後再量一次，偏了超過 24px 就補捲，補兩次還不到就直接跳（上面的卡片進場、圖畫好會改高度）。
@@ -4163,14 +4188,16 @@ function initOC() {
   const oldLink = () => { const m = /^#(overview|news|cycle|onchain|market|flows|deriv|exit|archive|method|calc|book|pg-[\w-]+)(?:\/([\w-]+))?/.exec(location.hash); if (!m || SHARE) return false;
     const OP = { overview: 'today', news: 'today', cycle: 'cycle', onchain: 'sell', market: 'lv', flows: 'buy', deriv: 'lev', book: 'lev', exit: 'exit' }, pg = m[1].replace(/^pg-/, ''), k = m[2] && (D.old || {})[m[2]], q = new URLSearchParams(location.search);
     if (k) { q.set('k', k); location.replace(location.pathname + '?' + q.toString()); return true; }
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} const j = CH.findIndex(c => c.id === (OP[pg] || 'today')); if (j >= 0 && j !== ci) goCh(j); return true; };
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} const j = CH.findIndex(c => c.id === (OP[pg] || 'today')); if (j >= 0 && j !== ci) { HS.quiet = j; goCh(j); try { history.replaceState({ p: j }, '', HS.url(j)); } catch (e) {} } return true; };
   if (!SHARE) { if (/^#/.test(location.hash)) addEventListener('load', oldLink, { once: true }); addEventListener('hashchange', oldLink); }
   if (!SHARE && SHK) addEventListener('load', () => { for (let i = 0; i < CH.length; i++) { const gs = CH[i].groups || []; for (let j = 0; j < gs.length; j++) { const n = (gs[j].charts || []).findIndex(x => x.k === SHK); if (n < 0) continue;
       loadCh(i).then(() => { const c9 = CH[i].groups[j].charts[n], mq = QS.get('m'); if (mq != null && mq !== '' && c9.modes) { const mi = mq === 'd3' ? (c9.d3 ? 1 : 0) : +mq; if (mi >= 0 && mi < c9.modes.length) c9._m = mi; } urlSt(c9);
-        if (i !== ci) goCh(i); setTimeout(() => { if (!c9.na && !c9.nofx && !c9.go) openFx((j + 1) + '_' + n); else { const a = document.querySelector('article[data-k="' + SHK + '"], .fr[data-k="' + SHK + '"]'); if (a) a.scrollIntoView({ block: 'center' }); } }, 260); }, () => {}); return; } } }, { once: true });
+        if (i !== ci) { HS.quiet = i; goCh(i); } setTimeout(() => { if (!c9.na && !c9.nofx && !c9.go) { HS.boot = true; openFx((j + 1) + '_' + n); HS.boot = false; } else { const a = document.querySelector('article[data-k="' + SHK + '"], .fr[data-k="' + SHK + '"]'); if (a) a.scrollIntoView({ block: 'center' }); } }, 260); }, () => {}); return; } } }, { once: true });
   /* 2026-12-08 使用者：「找圖頁有沒有 link 打開後直接可以到找圖頁面」→「加上這個連結」。?find 打開網站就是找圖；?find=溢價 搜尋框先填好、直接列出結果（可加 &lang=en／hans）。
      ?k= 同時出現時以那張圖為準。打開後網址拿掉 find（重新整理、關掉之後不會一直彈出來），其他參數保留。章節還沒載完時 openMap 會先載，這裡等它真的打開再填字 */
-  if (!SHARE && !SHK && QS.has('find')) addEventListener('load', () => { const fq = (QS.get('find') || '').trim().slice(0, 40); let n9 = 0; openMap();
+  /* 2026-12-20 ?p=<頁>：直接開在那一頁（換頁時 HS.page 寫上去的；重新整理、分享某一頁用） */
+  if (!SHARE && !SHK && QS.get('p')) addEventListener('load', () => { const j = CH.findIndex(c => c.id === QS.get('p') && !c.todo); if (j > 0 && j !== ci) { HS.quiet = j; goCh(j); } }, { once: true });
+  if (!SHARE && !SHK && QS.has('find')) addEventListener('load', () => { const fq = (QS.get('find') || '').trim().slice(0, 40); let n9 = 0; HS.boot = true; openMap(); HS.boot = false;
     const fill = () => { if ($('#oc-map').hidden) { if (++n9 < 120) setTimeout(fill, 100); return; } if (fq) { const inp = $('#oc-mapq'); inp.value = fq; mapFilter(); } };
     fill(); try { const q = new URLSearchParams(location.search); q.delete('find'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch (e) {} }, { once: true });
   if (SHARE && SHK) loadAll().then(() => { for (let i = 0; i < CH.length; i++) { const gs = CH[i].groups || []; for (let j = 0; j < gs.length; j++) { const n = (gs[j].charts || []).findIndex(x => x.k === SHK); if (n < 0) continue; { const c9 = gs[j].charts[n], mq = QS.get('m'); if (mq != null && mq !== '' && c9.modes) { const mi = mq === 'd3' ? (c9.d3 ? 1 : 0) : +mq; if (mi >= 0 && mi < c9.modes.length) c9._m = mi; } urlSt(c9); }   /* ㉛-10：m＝第幾個檢視，d3＝立體那一個 */

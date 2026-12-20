@@ -107,6 +107,9 @@ import lean_str   # 2026-12-02 偏向的強度（略偏／明顯／強烈）：�
 print('lean strength', lean_str.apply(SITE['chapters'], L))
 import horizon   # 2026-12-06 每張圖的看法管多久（短線／中線／長線），看法膠囊、找圖、段落統計用
 print('horizon', horizon.apply(SITE['chapters']))
+import txtfix   # 2026-12-20 文字最後一道整理（「再跌 −27%」的負號、滿 100 的百萬美元改寫成億）
+try: print('txtfix', txtfix.apply(SITE['chapters']))
+except Exception as e: print('txtfix failed:', e)
 def _exm_note():
     """2026-12-08 交易所公告的內部搬移（pipeline/exch_moves.py）：資料被修過的卡，在「這是什麼」最後加一句說明這筆已經拿掉；
     搬移後 155 天（Bitview 自己把這批幣算回長期持有者）之後不再寫。量子曝險那張是真的變化、沒有拿掉，只說明原因。"""
