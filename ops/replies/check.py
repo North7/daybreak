@@ -20,6 +20,7 @@ FINDING_ID = re.compile(r'(?<![\d-])20\d\d-\d\d-\d\d-\d{1,2}(?![\d-])')   # 2026
 BAN = re.compile(r'出場|階梯|避險|賣出線|減碼|加碼|分批賣|分批買|留現金|買進後|exit (plan|ladder|framework)|sell (signal|trigger)|take profit', re.I)
 # 2026-11-12 使用者：品牌名中英文都只寫 Daybreak，中文也不寫「破曉」（譯名保留，但對外儘量用英文）。hashtag、網址不受影響（不會出現這兩字）
 BRAND = re.compile(r'破曉')
+BAN_OK = re.compile(r'避險(?:基金|資產|情緒|需求|部位|買盤)|(?:做市商|造市商|交易商|賣方|買方)[^，。；\n]{0,14}避險|(?:Delta|Gamma)\s*避險', re.I)   # 只給長文用，見 check_longposts
 NEED = ('n', 'order', 'status', 'url', 'id', 'author', 'followers', 'posted', 'lang', 'angle', 'summary', 'reply')
 # 2026-11-17 使用者：「目前我覺得回覆最大的問題就是缺乏觀點，大量的放了數據，但沒有對目標文的直接觀點輸出。需要先有觀點，你的數據才有意義」。
 # 同一天補充：「不用那麼死，要看具體內容靈活調整，不能硬擋，我只是說之前的回覆大部分是直接放數據，沒有觀點，這樣不行」。
@@ -101,6 +102,15 @@ EMO = re.compile(r"哈|欸|啊|吧|啦|蠻|老實講|說真的|沒想到|我以�
 PERSON = re.compile(r"你|我|？|\byou\b|\bI\b|\bI'|\?", re.I)
 
 
+# 2026-12-20 長文規則 v3（使用者：「優化一下不合理的地方…文章結構是不是過於刻板」，私人 research/GEMINI.md 第 6 節）：12/14 取消字數上限後，數據篇一篇 100–170 個數字、第一段 8–14 個，
+# 段落固定成「先看…再看…最後看…放到現在…接下來看 N 件事」。下面幾條只提醒不擋，看的是「是不是在堆數字、是不是又長成同一個樣子」，不規定要寫什麼。
+DATE_TOK = re.compile(r'20\d\d\s*年(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)?|\d{1,2}\s*月\s*\d{1,2}\s*日|\d{1,2}/\d{1,2}|\d{1,2}\s*月|圖\s*\d')
+def data_nums(p): return re.findall(r'\d[\d,.]*', DATE_TOK.sub(' ', p))   # 日期和圖號不算數字
+SIGNPOST = re.compile(r'^(?:先看|再看|最後看|接著看|放到現在|放到價格上|放回[^，。]{0,6}看|拉回[^，。]{0,6}看)')
+LISTCLOSE = re.compile(r'(?:接下來|往後|之後|這週|本週|下週)[^，。：\n]{0,4}(?:看|盯)[^，。：\n]{0,3}[兩二三四幾][件條個](?:事|線|開關|地方|數字)')
+GLOSSDEF = re.compile(r'（[A-Za-z][A-Za-z0-9 /\-]{2,}[，,][^）]*[\u4e00-\u9fff]{2,}[^）]*）')   # 括號英文後面接中文定義；「（At-The-Market，ATM）」這種英文＋縮寫不算
+
+
 def longpost_notes(tag, t, lang, posted=None):
     """單篇長貼文的結構提醒（不擋，voice.md「去 AI 味第二輪」2026-11-09）：小標數、段落長度都一樣、對比句、每段短句收尾。
     lieflat 配對實測：人寫的長文一篇 0–1 個小標（AI 1.26 個／千字）、段落長度 CV 人類 0.83（AI 0.31）、「不是 A 而是 B」人類 0.22 次／千字（AI 0.94）。"""
@@ -134,11 +144,13 @@ def longpost_notes(tag, t, lang, posted=None):
         tr = BRIDGE.findall(body)
         if tr: out.append(f'{tag} 簡報式過渡 {"、".join(dict.fromkeys(tr))}：拿掉，直接接下一件事')
         title = (t.split('\n')[0] if t else '').strip()   # 2026-11-20 Gemini 看主頁：5 篇有 4 篇標題「問句→秒答」、「不是 A，是 B」當標題公式、第一段寫讀者心聲鋪墊
-        if re.search(r'？\s*\S', re.sub(r'（[上中下]）\s*$', '', title.split('｜')[0])): out.append(f'{tag} 標題是「問句＋秒答」（「{title[:24]}…」）：主頁連著看最像同一個 Prompt 產的。換成直接給反直覺的結論，或第一人稱「我把…拆開看」')
+        if re.search(r'？\s*[^？，,、\s]{1,8}[。！]?\s*$', re.sub(r'（[上中下]）\s*$', '', title.split('｜')[0])): out.append(   # 2026-12-20 v3：只抓問完馬上短答（「…還算數嗎？不算了。」）；問句後面接場景的不算（「BTC被破解？恐慌那兩小時，2009 年的老幣也動了」8,192 瀏覽，使用者自己下的標題）
+            f'{tag} 標題是「問句＋秒答」（「{title[:24]}…」）：主頁連著看最像同一個 Prompt 產的。換成直接給反直覺的結論，或第一人稱「我把…拆開看」')
         if CONTRAST.search(title): out.append(f'{tag} 標題用「不是 A，是 B」：已經是帳號最明顯的 Claude 指紋，標題一律不用')
         tnum = re.findall(r'\d[\d,.]*\s*(?:%|萬|億|次|天|年|倍|顆|K)?', re.sub(r'（[上中下]）', '', title))   # 2026-11-26 使用者看小幫手：「標題應該就一句話，要說到別人心裡那種…不是一堆數據。要有結論，一句話鉤子」
         tlen = len(re.sub(r'（[A-Za-z][^）]*）', '', title))   # 2026-11-27 使用者：標題的關鍵名詞也加括號英文，英文註解不算進標題長度
-        if tlen > 30 or len(tnum) >= 2 or '：' in title: out.append(f'{tag} 標題太長或數字太多（{tlen} 字、{len(tnum)} 個數字{"、有冒號接第二句" if "：" in title else ""}）：標題只要一句話、有結論、說到讀者心裡，數字留在正文和圖上；上下篇用同一個標題加（上）（下）（2026-11-26 使用者）')
+        if tlen > 36 or len(tnum) >= 2 or '：' in title:   # 2026-12-20 v3：30 字上下、超過 36 才提醒（使用者自己改的標題有 38 字的）
+            out.append(f'{tag} 標題太長或數字太多（{tlen} 字、{len(tnum)} 個數字{"、有冒號接第二句" if "：" in title else ""}）：標題只要一句話、有結論、說到讀者心裡，數字留在正文和圖上；上下篇用同一個標題加（上）（下）（2026-11-26 使用者）')
         p0 = paras[0] if paras else ''
         rv = re.search(r'最想知道的是|你是不是(?:還|又)?在想|你手上的[^，。？]{0,8}是不是|很多人在問|很多人覺得', p0)
         if rv: out.append(f'{tag} 第一段在寫讀者心聲鋪墊（「{rv.group(0)}」）：刪掉，第一句直接進數據、自己的發現，或吐槽市場共識')
@@ -154,6 +166,20 @@ def longpost_notes(tag, t, lang, posted=None):
         fy = FANYI.findall(body)
         if fy: out.append(f'{tag} 直譯腔 {"、".join(dict.fromkeys(fy))}：換成講行情的人會說的（比較高→高過當時／漲回來；讀不出方向→看它猜不出；有一塊看得到→明牌的…擺著）')
     # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「沒看到對交易來說這代表什麼」
+    if lang == 'zh' and not posted:   # 2026-12-20 v3：6.5 篇幅和數字、6.6 結構、6.8 語言
+        bp = [p for p in paras if p not in heads and '純看數據' not in p]
+        if bp:
+            n0 = len(data_nums(bp[0]))
+            if n0 > 4: out.append(f'{tag} 第一段 {n0} 個數字（日期不算）：「顯示更多」之前留一個判斷和最狠的那一兩個數字，其餘往後放或上圖（v3 6.5；瀏覽最高的幾篇第一段只有 0–3 個）')
+            dense = sorted(((len(data_nums(p)), p) for p in bp[1:]), key=lambda x: -x[0])
+            dn = [(n, p) for n, p in dense if n > 10]
+            if dn: out.append(f'{tag} {len(dn)} 段的數字超過 10 個（最多的「{dn[0][1][:14]}…」{dn[0][0]} 個）：逐輪逐次的數列畫在圖上，正文講方向和頭尾；每段問一次「拿掉它判斷會不會變」（v3 6.5）')
+            sp = [p[:8] for p in bp if SIGNPOST.search(p)]
+            if len(sp) >= 2: out.append(f'{tag} 路標句開頭 {len(sp)} 段（{"／".join(sp[:4])}）：第一句直接寫內容，段落的關係寫進句子裡（v3 6.6）')
+        fd = re.findall(r'20\d\d\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日', body)
+        if len(fd) >= 3: out.append(f'{tag} 完整年月日 {len(fd)} 處（{fd[0]}…）：今年的寫 12/05，跨年的寫「去年 12/31」「今年 6/30」（v3 6.8）')
+        gd = GLOSSDEF.findall(body)
+        if gd: out.append(f'{tag} 括號英文裡又塞定義（{gd[0][:24]}…）：括號只放英文名或縮寫，定義要講就寫成句子（v3 6.8）')
     return out
 
 
@@ -169,7 +195,8 @@ def check_longposts():
             if not t: continue
             tag = f'長貼文 {it.get("id")} {lang}'
             if AI_WORDS.search(t): err.append(f'{tag} AI 腔（「{AI_WORDS.search(t).group(0)}」）')
-            if BAN.search(t): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(t).group(0)}')
+            tb = BAN_OK.sub('', t)   # 2026-12-20 v3：做市商避險、避險基金、避險資產是在描述市場，不是出場框架（12/20 選擇權篇被擋後只好寫成大陸用語「對沖」）；「200 日均線避險」照擋
+            if BAN.search(tb): err.append(f'{tag} 提到出場框架或買賣動作：{BAN.search(tb).group(0)}')
             if (it.get('time') or '') >= '2026-12-11' and LIANG.search(t + (it.get('title') or '')): err.append(f'{tag} 「{LIANG.search(t + (it.get("title") or "")).group(0)}」改成「看的是」（2026-12-11 使用者）')
             # 2026-12-07 長文規則 v2（使用者：「照 v2 換掉」）：塑形用的提醒拿掉，見私人 research/GEMINI.md 第 6 節：拿掉「沒有括號英文」「標題或第一段有括號英文」（英文放哪一段自己決定）
             if not it.get('posted') and FINDING_ID.search(t + (it.get('title') or '')): err.append(f'{tag} 寫了發現的原始代號「{FINDING_ID.search(t + (it.get("title") or "")).group(0)}」：改成「11/16 第一則發現」或直接寫結論（網站 #235，2026-11-19）')
@@ -203,8 +230,12 @@ def check_longposts():
     for it in zh5: op.setdefault(_open5(it), []).append(it['id'])
     for k, ids in op.items():
         if k and len(ids) >= 2 and any(not it.get('posted') for it in zh5 if it['id'] in ids): notes.append(f'最近 5 篇中文長文有 {len(ids)} 篇正文用同一個開頭「{k}…」：{ids}。第一段要先給結論，但開頭的說法每篇換（2026-11-30 使用者：也不要每個文章都用這個開頭）')
-    closers = [it.get('id') for it in items if CLOSER.search((it.get('zh') or '') + (it.get('en') or ''))]
-    if len(closers) >= 2: notes.append(f'長貼文 {len(closers)} 篇都用「這週看幾件事」收尾：{closers}，連著幾篇就是模板，併進結論段或換個寫法')
+    # 2026-12-20 v3：收尾和標題的形狀只看最近 5 篇、其中有還沒發的才提醒（原本看全部歷史，而且只認「這週看幾件事」，12/13 以後 16 篇有 8 篇「接下來看兩／三件事。第一…第二…」沒被抓到）
+    pend = lambda ids: any(not it.get('posted') for it in zh5 if it['id'] in ids)
+    closers = [it['id'] for it in zh5 if CLOSER.search(it.get('zh') or '') or LISTCLOSE.search(it.get('zh') or '')]
+    if len(closers) >= 2 and pend(closers): notes.append(f'最近 5 篇中文長文有 {len(closers)} 篇用列點式「接下來看幾件事」收尾：{closers}。最多一篇；其他停在最重的那句判斷、把價位和推翻條件寫成一段連著的話，或只留一個開關（v3 6.6）')
+    two = [it['id'] for it in zh5 if re.search(r'[，,]', re.sub(r'（[^）]*）', '', it['title']))]
+    if len(two) >= 4 and pend(two): notes.append(f'最近 5 篇中文長文有 {len(two)} 篇標題是「前半，後半」兩段式：{two}。換一種形狀：一句到底的判斷、懸著的問句、場景或時間點、對著讀者講、帶情緒的短開頭、一個數字（v3 6.8）')
     return err, notes
 
 
