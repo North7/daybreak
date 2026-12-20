@@ -910,7 +910,7 @@ def build(L, N, E, dn, X):
           list=dict(rows=[yrow(y) for y in reversed(Y_)]),
           say=_own([('收跌的年', 'Down years', '%d 年' % len(neg), '%d' % len(neg), 'neu', '%s；全都是減半後第 2 年。' % '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) if all(y['n'] == 2 for y in neg) else '、'.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) + '。',
                      '%s; all in the 2nd year after a halving.' % ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) if all(y['n'] == 2 for y in neg) else ', '.join('%d %s' % (y['y'], _P0(y['ret'])) for y in neg) + '.'),
-                    ('年內回撤', 'Deepest fall within the year', '中位數 %s' % _P0(med_dd), 'Median %s' % _P0(med_dd), 'neu', '就算是收漲的年，年內也常跌掉三成以上：%s。' % '、'.join('%d %s' % (y['y'], _P0(y['dd'])) for y in Y_ if y['ret'] > 0 and y['dd'] <= -30 and not y['open']),
+                    ('年內回撤', 'Deepest fall within the year', '中位數 %s' % _P0(med_dd), 'Median %s' % _P0(med_dd), 'neu', '就算是收漲的年，年內也常跌掉 30%% 以上：%s。' % '、'.join('%d %s' % (y['y'], _P0(y['dd'])) for y in Y_ if y['ret'] > 0 and y['dd'] <= -30 and not y['open']),
                      'Even up years often fell 30%%+ along the way: %s.' % ', '.join('%d %s' % (y['y'], _P0(y['dd'])) for y in Y_ if y['ret'] > 0 and y['dd'] <= -30 and not y['open']))], hz_, he_),
           dz='這是什麼：每一年 BTC 漲跌多少（上一年最後一天收盤到今年最後一天），和那一年從最高收盤往下最深跌過多少，旁邊標減半後第幾年（減半那年算第 0 年）。'
              '怎麼看：數字是年漲跌，綠漲紅跌；灰色長條是年內最深跌了多少，越長越深，細線是所有完整年份的中位數。今年還沒過完，數字會變。'
