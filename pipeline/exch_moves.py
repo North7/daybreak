@@ -83,14 +83,21 @@ def _txs(addr, since):
 def _scan(s):
     """回傳 ({日期: 這組地址當天的餘額變化（顆）}, {日期: [從組外收進來的交易]})。餘額變化＝收進 − 轉出，組內互轉自動抵掉"""
     A = set(s['addrs']); seen, D, T = set(), {}, {}
+    B = {a: 0 for a in s['addrs']}; SP = set()   # 2026-12-21 每個地址的餘額、有沒有花過（花過公鑰就露出，剩下的幣又算曝險；qexp「誰在搬」視圖用）
     for a in s['addrs']:
         for t in _txs(a, s['since']):
             if t['txid'] in seen: continue
             seen.add(t['txid'])
             v = sum(o['value'] for o in t['vout'] if o.get('scriptpubkey_address') in A) - sum(i['prevout']['value'] for i in t['vin'] if (i.get('prevout') or {}).get('scriptpubkey_address') in A)
+            for o in t['vout']:
+                if o.get('scriptpubkey_address') in A: B[o['scriptpubkey_address']] += o['value']
+            for i in t['vin']:
+                x = (i.get('prevout') or {}).get('scriptpubkey_address')
+                if x in A: B[x] -= i['prevout']['value']; SP.add(x)
             d = dt.datetime.fromtimestamp(t['status']['block_time'], dt.timezone.utc).date().isoformat()
             D[d] = D.get(d, 0) + v
             if v > 0: T.setdefault(d, []).append(t)
+    s['_bal'] = dict(held=round(sum(B.values()) / 1e8, 2), reexp=round(sum(v for a, v in B.items() if a in SP) / 1e8, 2))   # reexp＝花過的地址裡還剩的幣（公鑰已露出）
     return {d: round(v / 1e8, 2) for d, v in sorted(D.items())}, T
 
 
@@ -158,8 +165,9 @@ def refresh(fetch=True, save=True):
                     except Exception as e: ERR.append('%s lots %s: %s' % (s['id'], d, e))
             except Exception as e: ERR.append('%s: %s' % (s['id'], e)); print('exch_moves %s fetch failed, using cache: %s' % (s['id'], e))
         STATE[s['id']] = dict(set=s, days=dict(sorted(days.items())), lots=dict(sorted(lots.items())), src=src)
+        if src != 'cache' and s.get('_bal'): c = dict(c, bal=s['_bal'])
         C[s['id']] = dict(c, who=s['who'], url=s['url'], days=STATE[s['id']]['days'], lots=STATE[s['id']]['lots'], src=src, checked=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M'),
-                          note='days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列')
+                          note='days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列。bal＝這組地址現在的餘額 held，其中 reexp 在已經花過的地址裡（公鑰已露出）')
     STATE['_done'] = True
     if save: _save(C)
     return STATE
