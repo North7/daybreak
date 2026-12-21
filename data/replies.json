@@ -7081,6 +7081,34 @@
    "note": "第二次接觸（上次 4 天內看得到）；7.7 千粉；發文 0.1 小時",
    "n": 28,
    "order": 282
+  },
+  {
+   "n": 292,
+   "order": 283,
+   "status": "send",
+   "kind": "quote",
+   "mode": "quote",
+   "lang": "en",
+   "style": "口語版",
+   "url": "https://x.com/WhaleScan/status/2134255550909063551",
+   "id": "2134255550909063551",
+   "author": "WhaleScan",
+   "name": "",
+   "followers": 334096,
+   "posted": "Sat Dec 19 11:52:30 +0000 2026",
+   "summary": "喊底：頂部後 60 週見底（前兩輪 52、54 週），40,833 是熊底，2027/12/13 到 30 萬（+536%）",
+   "angle": "時間對得上，估值和第一年漲幅對不上",
+   "take": "同意見底的時間節奏，但 MVRV 還沒到前幾輪的底，30 萬要的漲幅前幾輪見底後一年都沒有過",
+   "sources": "latest.json 12/20：cycle.cm MVRV 0.93；mvrv_halv 前三輪最低 0.56、0.69、0.75；price.history 週收盤：見底後一年內最高 2015 +67%、2019 +261%、2023 +130%（都不到 4 倍）；300K÷47,169≈6.4 倍",
+   "reply": "",
+   "note": "使用者點名（貼網址）；33 萬粉英文；發文已約 2 天，不在 2 小時內；今天引用已 2/2，使用者點名不算額度；配圖 mvrvh 英文版",
+   "image": {
+    "site": {
+     "k": "mvrvh"
+    },
+    "title": "Past lows took MVRV to 0.75 or lower. This one is still above 0.9"
+   },
+   "quote": "WhaleScan's timing fits: a low about a year after the top, like 2018 and 2022.\nValuation doesn't yet. Past lows took MVRV to 0.75 or below; it's above 0.9.\n$300K by next December needs ~6x. No cycle got past 4x in the year after its bottom.\n#Bitcoin #BTC"
   }
  ]
 }
