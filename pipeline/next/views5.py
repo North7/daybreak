@@ -4,7 +4,7 @@
   mvrvb   月線 Z（collect.py G1a2 onchain.mvzm，2026-12-11 加）
   cvdd    對照 Delta Price（另一條長期地板模型，bv_views.delta）；對照平衡價格（bv_views.bal，2026-12-09 加）；月線綠柱（bv_more cvdd.green，2026-12-11 加）
   agecost 1–3 個月（買家成本換一組幣齡，bv_views.c13）
-  floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）
+  floors  常動的幣虧多少（五層地板背後的讀數，bv_views.awl）；常動的資金虧多少（bv_views.awc，_awc，2026-12-21 加）
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
   rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）；每次跌破之後（oc_data 的 _eps，2026-12-14 加）
@@ -214,6 +214,9 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
           de='The reading behind the five floors: the share of supply at a loss under Bitview\'s awake weighting (coins that still move weigh more, long-idle coins barely count). The floors are the prices at which this share would hit its worst 5%–0.1% in history. Circles mark the highest within 10 days of each bear low. '
              'Caveats: a high reading means pain, not that the bottom is in; the August 2015 record came half a year after the January low. A reading only.'))
         done.append('floors')
+    try:
+        if _awc(bv.get('awc'), X.get('floors'), dn): done.append('floors awc')
+    except Exception as e: print('  views5 floors awc:', str(e)[:120])
 
     # ── lqv：佔未平倉 ──
     c = X.get('lqv'); oh = (d.get('oi_hist') or {}).get('rows') or []
@@ -396,6 +399,53 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
         if _qwho(o, X.get('qexp'), dn): done.append('qexp who')
     except Exception as e: print('  views5 qexp who:', str(e)[:120])
     return done
+
+
+def _awc(a, c, dn):
+    """2026-12-21 floors 視圖「常動的資金虧多少」（bv_views._awc）：和「常動的幣虧多少」同一套加權，每顆幣再乘上買進成本。
+    兩條線是外面流傳的門檻（虧損 > 92.5%、獲利 > 98%，事先給定）。回測照段算：每一輪第一次超過之後都還再跌一段，所以這張只說「痛的區間」，不指時間點，
+    和 floors 卡本身的寫法一致（規則 ㊻：同一個讀數換加權，不另外表態）。"""
+    if not (a and c and a.get('rows') and a.get('green') and c.get('modes')): return False
+    G, R = a['green'], a.get('red') or []; thl, thp = a['thl'], a['thp']
+    S0 = lambda v: ('%+.0f%%' % v).replace('-', '−'); P1_ = lambda v: '%.1f%%' % v; ymd = lambda d: '%d/%d' % (int(d[5:7]), int(d[8:10]))
+    B = lambda v: '%s 億美元' % format(round(v / 1e8), ','); BE = lambda v: '$%.0fB' % (v / 1e9)
+    f365 = [g for g in G if g['r365'] is not None]; f90 = [g for g in G if g['r90'] is not None]
+    u365 = sum(1 for g in f365 if g['r365'] > 0); u90 = sum(1 for g in f90 if g['r90'] > 0)
+    fs = [g for g in G if g.get('first')]; fd = [g for g in fs if g['r365'] is not None]   # 每一輪第一次；走完一年的才拿來講範圍
+    cur = G[-1]; on = a['v'] > thl
+    r90 = [r for r in R if r['r90'] is not None]; ru = sum(1 for r in r90 if r['r90'] > 0); rd = [r for r in r90 if r['r90'] <= 0]
+    its = [('現在', 'Now', P1_(a['v']), P1_(a['v']), 'neu',
+            '常動的資金有 %s 在虧損（%s 裡的 %s），%s 年以來第 %.0f 百分位；30 天內最高 %s。最近 7 天在 %s–%s 之間來回：全體成本擠在一起，價格動幾個百分點，這個比例就跳一大段，所以會在 %g%% 線上下反覆。' % (
+                P1_(a['v']), B(a['cap']), B(a['loss']), a['since'][:4], a['pct'], P1_(a['hi30']), P1_(a['lo7']), P1_(a['hi7']), thl),
+            '%s of awake capital is at a loss (%s of %s), the %.0f percentile since %s; 30-day high %s. Over the past 7 days it ranged %s–%s: cost bases are bunched together, so a few percent in price moves this share a lot and it keeps crossing the %g%% line.' % (
+                P1_(a['v']), BE(a['loss']), BE(a['cap']), a['pct'], a['since'][:4], P1_(a['hi30']), P1_(a['lo7']), P1_(a['hi7']), thl)),
+           ('超過 %g%% 之後' % thl, 'After crossing %g%%' % thl, '%d / %d' % (u365, len(f365)), '%d / %d' % (u365, len(f365)), 'neu',
+            '%s 年起超過 %g%% 有 %d 段（隔 30 天以上算新的一段）。從每段第一天算，一年後較高 %d/%d 次（任一天 %d%%），90 天後較高 %d/%d 次（任一天 %d%%），沒有比較好。每一輪第一次超過之後，一年內最深再跌：%s。' % (
+                a['since'][:4], thl, len(G), u365, len(f365), a['base365'], u90, len(f90), a['base90'], '、'.join('%s %s%s' % (YM(g['d']), S0(g['worst']), '' if g['r365'] is not None else '（到目前）') for g in fs)),
+            '%d stretches above %g%% since %s (30+ days apart counts as new). From the first day of each, price was higher a year later %d of %d times (any day: %d%%) and 90 days later %d of %d (any day: %d%%): no better. After each cycle\'s first crossing, the deepest further fall within a year: %s.' % (
+                len(G), thl, a['since'][:4], u365, len(f365), a['base365'], u90, len(f90), a['base90'], ', '.join('%s %s%s' % (g['d'][:7], S0(g['worst']), '' if g['r365'] is not None else ' (so far)') for g in fs)))]
+    if a.get('alld') and a['alld'].get('up') is not None and fd:
+        its.append(('為什麼有人當成買點', 'Why some call it a buy zone', '%d%%' % a['alld']['up'], '%d%%' % a['alld']['up'], 'neu',
+            '把超過 %g%% 的 %d 天全部一起算，一年後 %d%% 上漲、中位數 %s：這個數字被靠近底部的那些日子撐高。從第一次超過到之後一年內的最低點，過去 %d 輪還差 %s，隔了 %d–%d 天。它標的是痛的區間，不是時間點。' % (
+                thl, a['alld']['n'], a['alld']['up'], S0(a['alld']['med']), len(fd), '%d%%–%d%%' % (round(-max(g['worst'] for g in fd)), round(-min(g['worst'] for g in fd))), min(g['wdays'] for g in fd), max(g['wdays'] for g in fd)),
+            'Pooling all %d days above %g%%, %d%% were higher a year later (median %s): the figure is lifted by the days nearest the bottom. From the first crossing to the lowest point of the following year, the past %d cycles still had %s to fall over %d–%d days. It marks a zone of pain, not a moment.' % (
+                a['alld']['n'], thl, a['alld']['up'], S0(a['alld']['med']), len(fd), '%d%%–%d%%' % (round(-max(g['worst'] for g in fd)), round(-min(g['worst'] for g in fd))), min(g['wdays'] for g in fd), max(g['wdays'] for g in fd))))
+    if r90:
+        its.append(('獲利超過 %g%% 之後' % thp, 'After profit share tops %g%%' % thp, '%d / %d' % (ru, len(r90)), '%d / %d' % (ru, len(r90)), 'neu',
+            '另一頭（常動資金 %g%% 以上在獲利，也就是虧損不到 %g%%）有 %d 段，90 天後 %d 次較高：多半出現在牛市中段，不是頂部訊號%s。' % (thp, 100 - thp, len(R), ru, ('；之後下跌的是 %s' % '、'.join(YM(r['d']) for r in rd)) if rd else ''),
+            'The other extreme (%g%%+ of awake capital in profit, i.e. under %g%% at a loss) has %d stretches; price was higher 90 days later %d times: mostly mid-bull, not a top signal%s.' % (thp, 100 - thp, len(R), ru, ('; the ones followed by falls were %s' % ', '.join(r['d'][:7] for r in rd)) if rd else '')))
+    mk = [dict(d=g['dn'], v=g['px'], on='p', col='up', up=0, **(dict(zh='%s 再跌 %s' % (YM(g['d']), S0(g['worst']).lstrip('−')), en='%s then %s' % (g['d'][:7], S0(g['worst']))) if g.get('first') else {})) for g in G] + \
+         [dict(d=r['dn'], v=r['px'], on='p', col='dn', up=1) for r in R]
+    c['modes'].append(dict(mz='常動的資金虧多少', me='Awake capital at a loss', hz='常動的資金在虧損的比例', he='Awake capital at a loss', f='p1', p=1, npc=1, hero=0, rows=a['rows'], bands=[], one=0, marks=mk,
+      ser=[ser(2, zh='常動的資金在虧損的比例', en='Awake capital at a loss', col='c3', w=1.5)],
+      refs=[dict(v=thl, col='up', zh='虧損 > %g%%' % thl, en='Loss > %g%%' % thl), dict(v=100 - thp, col='dn', zh='獲利 > %g%%' % thp, en='Profit > %g%%' % thp)],
+      zones=[dict(lo=thl, hi=None, col='up', zh='%g%% 以上在虧損' % thl, en='%g%%+ at a loss' % thl, nz='%g%% 線' % thl, ne='the %g%% line' % thl), dict(lo=None, hi=100 - thp, col='dn', zh='%g%% 以上在獲利' % thp, en='%g%%+ in profit' % thp, nz='獲利 %g%% 線' % thp, ne='the %g%% profit line' % thp)],
+      leg=[['up', '每段第一次超過 %g%%（字：之後一年內最深再跌）' % thl, 'First day above %g%% (label: deepest fall within a year)' % thl, 'ring'], ['dn', '每段第一次獲利超過 %g%%' % thp, 'First day with profit above %g%%' % thp, 'ring']],
+      say=own(its, '常動的資金 %s 在虧損%s，是痛的區間；過去每一輪第一次超過 %g%% 之後還再跌 %s，不指時間點。' % (P1_(a['v']), ('，在 %g%% 線上' % thl) if on else ('，30 天內最高 %s' % P1_(a['hi30'])), thl, ('%d%%–%d%%' % (round(-max(g['worst'] for g in fd)), round(-min(g['worst'] for g in fd)))) if fd else '一段'),
+              '%s of awake capital is at a loss%s: a zone of pain. After each cycle\'s first crossing of %g%%, price still fell %s more; it does not time the low.' % (P1_(a['v']), (', above the %g%% line' % thl) if on else (', 30-day high %s' % P1_(a['hi30'])), thl, ('%d%%–%d%%' % (round(-max(g['worst'] for g in fd)), round(-min(g['worst'] for g in fd)))) if fd else 'further')),
+      dz='這是什麼：和「常動的幣虧多少」同一套加權（還常移動的幣算得重，久放不動的幾乎不算），但每顆幣再乘上買進成本，看的是「還會動的錢」有多少比例在虧損；另一頭就是在獲利的比例（兩個加起來 100%%）。怎麼看這張圖：線是在虧損的比例；綠底是 %g%% 以上在虧損，紅底是 %g%% 以上在獲利，這兩條線是外面常用的門檻，不是我們挑的。價格上的綠圈是每一段第一次超過 %g%% 的那天，紅圈是每一段第一次獲利超過 %g%% 的那天。要保留的地方：綠圈之後多半還有一段跌，紅圈之後多半還在漲，兩個都不是進出場的時間點；樣本只有幾輪。只作讀值。' % (thl, thp, thl, thp),
+      de='What it is: the same weighting as "Awake supply at a loss" (coins that still move count more, long-dormant coins hardly at all), but each coin is multiplied by its cost basis, so it shows what share of money that still moves is underwater; the other side is the share in profit (the two sum to 100%%). How to read it: the line is the share at a loss; green shading is %g%%+ at a loss and red is %g%%+ in profit, two commonly used thresholds, not ones we tuned. Green rings on price mark the first day of each stretch above %g%%; red rings mark the first day of each stretch with profit above %g%%. Caveats: price usually fell further after green rings and kept rising after red ones, so neither times an entry or exit; only a few cycles of data. A reading only.' % (thl, thp, thl, thp)))
+    return True
 
 
 QW_BASE, QW_FROM = '2026-11-30', '2026-11-20'   # 這一波搬移從 12 月初開始，基準取 11/30；圖從 11/20 畫起
