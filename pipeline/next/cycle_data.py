@@ -617,10 +617,15 @@ def build(L, N, E, dn, X):
         else:
             mz = '減半後第 %d 天，MVRV %s；前幾輪的底在第 %d–%d 天、MVRV %s–%s，這一輪還沒走到那個時間點。' % (dN, n2(mh['mvrv']), min(ldays), max(ldays), n2(min(lv)), n2(max(lv)))
             me = 'Day %d after the halving, MVRV %s; past bottoms came on days %d–%d at MVRV %s–%s, and this cycle has not reached that point yet.' % (dN, n2(mh['mvrv']), min(ldays), max(ldays), n2(min(lv)), n2(max(lv)))
+        # 2026-12-21 這一輪到目前的最低值也寫出來（使用者問「哪個圖有這輪最低只到 0.83」：資料裡有、卡上沒寫）
+        cl_ = cu.get('low') or {}; clz = cle = ''
+        if cl_.get('v') and cl_['v'] < 1 and cl_.get('date'):
+            clz = '這一輪到目前最低是 %d/%d 的 %s%s。' % (int(cl_['date'][5:7]), int(cl_['date'][8:10]), n2(cl_['v']), ('，比前幾輪底部裡最高的 %s 還高' % n2(max(lv))) if cl_['v'] > max(lv) else '')
+            cle = ' The low so far this cycle is %s on %s%s.' % (n2(cl_['v']), cl_['date'], (', above the %s of the highest past low' % n2(max(lv))) if cl_['v'] > max(lv) else '')
         X['mvrvh']['say'] = own([
             ('這一輪', 'This cycle', n2(mh['mvrv']), n2(mh['mvrv']), 'neu',
-             '減半後第 %d 天（第 %.0f 個月），價格是全體平均成本的 %s 倍；%s。' % (dN, mh['month_now'], n2(mh['mvrv']), '在 1 以下已經 %d 天' % cu['below'] if cu['below'] else '還沒在 1 以下待過'),
-             'Day %d after the halving (month %.0f); price is %s× the average cost; %s.' % (dN, mh['month_now'], n2(mh['mvrv']), '%d days below 1 so far' % cu['below'] if cu['below'] else 'it has not spent a day below 1 yet')),
+             '減半後第 %d 天（第 %.0f 個月），價格是全體平均成本的 %s 倍；%s。%s' % (dN, mh['month_now'], n2(mh['mvrv']), '在 1 以下已經 %d 天' % cu['below'] if cu['below'] else '還沒在 1 以下待過', clz),
+             'Day %d after the halving (month %.0f); price is %s× the average cost; %s.%s' % (dN, mh['month_now'], n2(mh['mvrv']), '%d days below 1 so far' % cu['below'] if cu['below'] else 'it has not spent a day below 1 yet', cle)),
             ('前幾輪的最低', 'Past cycle lows', '%s–%s' % (n2(min(lv)), n2(max(lv))), '%s–%s' % (n2(min(lv)), n2(max(lv))), 'warn' if not deep else 'neu',
              '%s。前幾輪在 1 以下待了 %d–%d 天。用今天的已實現價格換算是 %s–%s。' % ('、'.join('%s 在第 %d 天 %s' % (ymz(l_['date']), l_['day'], n2(l_['v'])) for l_ in lows), min(bl), max(bl), kU(min(lv)), kU(max(lv))),
              '%s. Past cycles spent %d–%d days below 1. At today\'s realized price that is %s–%s.' % ('; '.join('%s on day %d at %s' % (l_['date'][:7], l_['day'], n2(l_['v'])) for l_ in lows), min(bl), max(bl), kU(min(lv)), kU(max(lv)))),
