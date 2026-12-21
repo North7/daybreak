@@ -8,7 +8,7 @@
   lqv     佔未平倉（清算量換單位：除以當天未平倉的美元價值）
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
   rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）；每次跌破之後（oc_data 的 _eps，2026-12-14 加）
-  qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）
+  qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）；誰在搬（_qwho：對得到的交易所搬移 vs 其餘，2026-12-21 加）
 沒做的：月度報酬（格子卡，不能加圖）；算力價格歷史 2026-12-13 另開卡 hashp（sell_data）；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
 from say_data import own
 
@@ -392,7 +392,73 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
           dz='把公鑰已公開的幣拆成兩種：結構性是 P2PK 和 Taproot 這兩種格式，公鑰本來就寫在鏈上，只能把幣搬到別的格式；操作性是其他的（多半是同一個地址收過又花過、公鑰因此露出），換一個新地址就好。下面的讀數另外照地址持有量分級。資料是地址層級（Bitview），一個交易所可能有很多地址。',
           de='Coins with exposed public keys split two ways: structural is the P2PK and Taproot formats, where the public key is on-chain by design and the only fix is moving to another format; operational is the rest (mostly addresses that received and then spent, exposing the key), fixed by moving to a fresh address. The readings below also split by address balance. Address-level data (Bitview); one exchange may use many addresses.'))
         done.append('qexp')
+    try:
+        if _qwho(o, X.get('qexp'), dn): done.append('qexp who')
+    except Exception as e: print('  views5 qexp who:', str(e)[:120])
     return done
+
+
+QW_BASE, QW_FROM = '2026-11-30', '2026-11-20'   # 這一波搬移從 12 月初開始，基準取 11/30；圖從 11/20 畫起
+
+
+def _qwho(o, c, dn):
+    """2026-12-21 qexp 視圖「誰在搬」（使用者看了一張把這波減少拆成交易所和其他持有者的圖：「加這個拆分」）。
+    我們沒有地址標籤，只能拿「對得到的交易所搬移」當下限：pipeline/exch_moves.py 的 SETS（公告或鏈上對得到的新地址，每天的餘額變化在 data/exch_moves.json）
+    和 PEND（只有第三方說法、地址沒公布）。其餘＝全部減少 − 對得到的，是上限（沒公告的交易所、託管、基金、個人都在裡面）。
+    新地址只要再花過一次公鑰就露出，剩下的幣又算曝險：exch_moves 的 bal.reexp 從對得到的那一層扣掉。
+    兩邊的切日可能差一天，對得到的那一層不畫超過全部減少。同一個讀數拆組成（規則 ㊻），不另外表態。"""
+    import json, os, sys, datetime as dt
+    x = o.get('qexp')
+    if not (x and x.get('rows') and c and c.get('modes')): return False
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, '..')); import exch_moves as em
+    try: C = json.load(open(os.path.join(here, '..', '..', 'data', 'exch_moves.json'), encoding='utf-8'))
+    except Exception: C = {}
+    iso = lambda n: (dt.date(1970, 1, 1) + dt.timedelta(days=n)).isoformat()
+    R = [(iso(r[0]), r[0], r[1], r[2] * 1e6) for r in x['rows'] if r[2] is not None]
+    b0 = next((v for d, _, _, v in R if d == QW_BASE), None); R = [r for r in R if r[0] >= QW_FROM]
+    if b0 is None or len(R) < 10 or R[-1][0] <= QW_BASE: return False
+    sets = [(st_, C.get(st_['id']) or {}) for st_ in em.SETS]; sets = [(st_, c_) for st_, c_ in sets if c_.get('days')]
+    pend = [p_ for p_ in em.PEND if p_.get('btc') and p_['date'] > QW_BASE]
+    if not sets and not pend: return False
+    reexp = sum((c_.get('bal') or {}).get('reexp') or 0 for _, c_ in sets)
+    chk = bool(sets) and all(c_.get('bal') for _, c_ in sets)   # 每一組都查過有沒有再花過，才寫「到現在都沒再花過」
+    def known(d):   # 到 d 那天為止，對得到的：(SETS 合計, PEND 合計)
+        a = sum(v for _, c_ in sets for k, v in c_['days'].items() if QW_BASE < k <= d)
+        return max(0, a - reexp), sum(p_['btc'] for p_ in pend if p_['date'] <= d)
+    rows = []
+    for d, n, px, v in R:
+        tot = min(0, v - b0) if d > QW_BASE else 0; a, b = known(d) if d > QW_BASE else (0, 0)
+        la = max(tot, -a); lb = max(tot, -(a + b))   # 不畫超過全部減少（切日差一天時）
+        rows.append([n, px, 0, round(la), round(lb), round(tot), round(-la), round(la - lb), round(lb - tot)])
+    last = rows[-1]; tot, A, B_, rest = -last[5], last[6], last[7], last[8]
+    if tot < 100000: return False
+    W = lambda v: '%.1f 萬顆' % (v / 1e4) if abs(v) >= 1e4 else format(int(round(v)), ',') + ' 顆'; WE = lambda v: '%.2fM BTC' % (v / 1e6) if abs(v) >= 1e6 else '%sK BTC' % format(round(v / 1e3), ',')
+    md = lambda d: '%d/%d' % (int(d[5:7]), int(d[8:10])); pc = lambda v: round(v / tot * 100)
+    whoz = '、'.join(sorted(set(st_['who'] for st_, _ in sets))); nd = R[-1][0]
+    held = sum((c_.get('bal') or {}).get('held') or 0 for _, c_ in sets)
+    # 其餘那一層單日增加最多的兩天（對不到公告的大搬移）
+    dr = sorted(((rows[i][8] - rows[i - 1][8], R[i][0]) for i in range(1, len(rows))), reverse=True)[:2]; dr = [q for q in dr if q[0] >= 100000]
+    its = [('%s 以來' % md(QW_BASE), 'Since %s' % QW_BASE[5:], '−' + W(tot), '−' + WE(tot), 'neu',
+            '公鑰已公開的幣從 %s 的 %s 降到 %s 的 %s，少了 %s。' % (md(QW_BASE), W(b0), md(nd), W(b0 - tot), W(tot)),
+            'Coins with exposed public keys fell from %s on %s to %s on %s, down %s.' % (WE(b0), QW_BASE, WE(b0 - tot), nd, WE(tot)))]
+    kz = []; ke = []
+    if A: kz.append('%s %s：%s，新地址在鏈上對得到%s' % (whoz, W(A), '、'.join('%s %s' % (md(st_['since']), '公告換冷錢包' if 'x.com' in st_['url'] else '第二批') for st_, _ in sets), ('，到現在都沒再花過，所以不再曝險' if chk else '') if not reexp else '；其中 %s 所在的地址後來又花過、公鑰露出，已經扣掉' % W(reexp)))
+    if A: ke.append('%s %s: moves on %s into new addresses traceable on-chain%s' % (whoz, WE(A), ', '.join(st_['since'][5:] for st_, _ in sets), (', none of which has spent since, so they are no longer exposed' if chk else '') if not reexp else '; %s sitting in addresses that spent again is excluded' % WE(reexp)))
+    for p_ in pend:
+        if B_: kz.append('%s 約 %s：%s，交易所沒公布地址，是第三方研究的說法（%s），待核對' % (p_['who'], W(p_['btc']), md(p_['date']), p_['src'])); ke.append('%s about %s on %s: addresses not published, a third-party estimate (%s), unverified' % (p_['who'], WE(p_['btc']), p_['date'][5:], p_['src']))
+    its.append(('對得到的交易所搬移', 'Traced exchange moves', '%s（%d%%）' % (W(A + B_), pc(A + B_)), '%s (%d%%)' % (WE(A + B_), pc(A + B_)), 'neu', '。'.join(kz) + '。這是下限：只算有公告或鏈上對得到的。', '. '.join(ke) + '. A lower bound: only announced or traceable moves count.'))
+    its.append(('其餘', 'The rest', '%s（%d%%）' % (W(rest), pc(rest)), '%s (%d%%)' % (WE(rest), pc(rest)), 'neu',
+                '對不到任何公告：可能是沒公告的交易所、託管機構、基金或個人，鏈上分不出來，所以這是上限。%s之後有交易所補公告，會從這一層移到上面那一層。搬到新地址不等於賣出。' % (('最大的是 %s，共 %s。' % ('、'.join(md(q[1]) for q in sorted(dr, key=lambda q: q[1])), W(sum(q[0] for q in dr)))) if dr else ''),
+                'Matched to no announcement: unannounced exchanges, custodians, funds or individuals, which the chain cannot tell apart, so this is an upper bound.%s If an exchange announces later, coins move from this layer to the one above. Moving to a new address is not selling.' % ((' The largest days were %s, %s in all.' % (', '.join(q[1][5:] for q in sorted(dr, key=lambda q: q[1])), WE(sum(q[0] for q in dr)))) if dr else '')))
+    c['modes'].append(dict(mz='誰在搬', me='Who moved', hz='%s 以來的累計變化' % md(QW_BASE), he='Cumulative change since %s' % QW_BASE[5:], f='sbw', rows=rows, p=1, npc=1, hero=0, rng=0, marks=[], zones=[], refs=[dict(v=0, col='k2', solid=1)],
+      ser=[ser(5, zh='全部', en='Total', col='ink', w=1.6), ser(6, hide=1, zh='對得到：%s' % whoz, en='Traced: %s' % whoz, f='btc0'), ser(7, hide=1, zh='待核對：%s' % '、'.join(p_['who'] for p_ in pend), en='Unverified: %s' % ', '.join(p_['who'] for p_ in pend), f='btc0'), ser(8, hide=1, zh='其餘', en='The rest', f='btc0')],
+      bands=[dict(a=2, b=3, col='c5', op=.55), dict(a=3, b=4, col='c4', op=.55), dict(a=4, b=5, col='c3', op=.4)],
+      leg=[['c5', '%s（公告或鏈上對得到）' % whoz, '%s (announced or traceable)' % whoz, 'box']] + ([['c4', '%s（第三方說法，待核對）' % '、'.join(p_['who'] for p_ in pend), '%s (third-party estimate, unverified)' % ', '.join(p_['who'] for p_ in pend), 'box']] if pend else []) + [['c3', '其餘（對不到公告）', 'The rest (no announcement)', 'box']],
+      say=own(its, '%s 以來少的 %s 裡，對得到交易所搬移的有 %s（%d%%），其餘 %s 對不到公告。' % (md(QW_BASE), W(tot), W(A + B_), pc(A + B_), W(rest)),
+              'Of the %s drop since %s, %s (%d%%) matches traced exchange moves; the other %s matches no announcement.' % (WE(tot), QW_BASE[5:], WE(A + B_), pc(A + B_), WE(rest))),
+      dz='這是什麼：公鑰已公開的幣這一波少了多少，拆成「對得到的交易所搬移」和「其餘」。怎麼看這張圖：白線是 %s 以來的累計變化，往下是減少；色塊由上到下是對得到公告的交易所、只有第三方說法的交易所、其餘。要保留的地方：我們沒有地址標籤，交易所那一層只算有公告或鏈上對得到的，是下限；其餘是上限，裡面可能還有沒公告的交易所。兩邊資料的切日可能差一天，單日的分法只是近似，看累計。搬到新地址不等於賣出。只作讀值。' % md(QW_BASE),
+      de='What it is: how far coins with exposed public keys have fallen in this wave, split into traced exchange moves and the rest. How to read it: the white line is the cumulative change since %s (down is a decrease); the shaded layers, top to bottom, are exchanges with announced moves, exchanges known only from a third-party estimate, and the rest. Caveats: without address labels, the exchange layer counts only announced or traceable moves and is a lower bound; the rest is an upper bound and may still contain unannounced exchanges. The two data sources may cut days differently, so single-day splits are approximate; read the cumulative. Moving to a new address is not selling. A reading only.' % QW_BASE[5:]))
+    return True
 
 
 def _iso(n):
