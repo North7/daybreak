@@ -4,6 +4,7 @@
 fng_viz   恐懼貪婪指數全部歷史（alternative.me，2018/02 起）：歷次極度恐懼（≤ 20）、極度貪婪（≥ 80）之後 30／90 天漲跌。
 wiki_viz  散戶關注度：英文維基百科「Bitcoin」條目每日瀏覽量（Wikimedia 公開 API，2015/07 起，只算真人 user）。
           7 日平均 ÷ 自己過去一年的中位數；大量新手湧入時會暴增（2017/12、2021 年都是），只代表關注度，不分買賣。
+          2026-12-21 lows：歷次週期低點前後的絕對瀏覽量（30 日平均）——低點那天不是最低，最低在 600 多天後，關注度跟在價格後面。
 cot_viz   CME 機構持倉：CFTC 每週「金融期貨交易者持倉」（Traders in Financial Futures）的 CME 比特幣期貨（代號 133741，每口 5 顆）。
           槓桿基金（避險基金、CTA）與資產管理機構的淨部位（多單 − 空單）。槓桿基金的空單很大一部分是基差交易
           （買現貨／ETF、放空期貨賺價差），不等於看空；週二持倉、週五公布。
@@ -107,6 +108,29 @@ def cmc_fng(last):
 WK_SPIKE = 2.5
 
 
+def _wiki_lows(days, v, D, ix, P, first):
+    """2026-12-21 歷次週期低點前後的絕對瀏覽量（使用者貼的說法：熊底時關注度也在最低、之後價格先漲人才回來）。
+    一律用 30 日平均比（單週會被新聞帶著跳）。每個低點：低點那天、低點之後到下一個週期高點之間的最低（還沒走到高點就到最新一天）、
+    前一個高點到低點之間的最低、一年後、回到低點那天水準花了幾天。週期高低點讀 data/model.json（cycle_low.py 會跟著新低移動最後一個）。"""
+    m = json.load(open(os.path.join(ROOT, '..', 'data', 'model.json')))
+    tops = [t[0] for t in m['cycle_tops']]; v30 = {}
+    for i, d in enumerate(days): w = v[max(0, i - 29):i + 1]; v30[d] = sum(w) / len(w)
+    U = [d for d in days if d in ix]; last = U[-1]; gap = lambda a, b: dn(b) - dn(a); pc = lambda a, b: round((b / a - 1) * 100, 1)
+    out = []
+    for L, _ in m['cycle_bottoms']:
+        if L < first or L not in v30 or L not in ix: continue
+        nt = next((t for t in tops if t > L), None); pt = max((t for t in tops if t < L), default=None)
+        aft = [d for d in U if L <= d <= (nt or last)]; t = min(aft, key=lambda d: v30[d])
+        bef = [d for d in U if (pt or first) <= d <= L]; b = min(bef, key=lambda d: v30[d])
+        y1 = next((d for d in U if gap(L, d) >= 365), None)
+        bk = next((d for d in U if d > t and v30[d] >= v30[L]), None) if t != L else None
+        out.append(dict(d=L, px=round(P(L)), v=round(v30[L]), open=nt is None,
+                        tr=dict(d=t, v=round(v30[t]), days=gap(L, t), px=pc(P(L), P(t))), pre=dict(d=b, v=round(v30[b]), days=gap(L, b), px=pc(P(L), P(b))),
+                        y1=dict(px=pc(P(L), P(y1)), v=pc(v30[L], v30[y1])) if y1 else None,
+                        back=dict(d=bk, days=gap(L, bk), px=pc(P(L), P(bk))) if bk else None))
+    return out
+
+
 def wiki_viz(px, last, step=2):
     end = last.replace('-', '')
     j = _get(f'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20150701/{end}')
@@ -126,13 +150,16 @@ def wiki_viz(px, last, step=2):
     spikes = _eps(D, ix, P, R_, lambda d: ratio[d] >= WK_SPIKE, gap=60)
     for e in spikes:   # 這一段的最高倍數
         w = [d for d in R_ if 0 <= dn(d) - dn(e['date']) <= 60]; m = max(w, key=lambda d: ratio[d]); e['peak'] = round(ratio[m], 1); e['peak_date'] = m
-    vd = dict(raw)   # 第 5 欄＝當天瀏覽量 ÷ 同一個一年中位數（D1）；最近 400 天每天都留
+    vd = dict(raw)   # 第 5 欄＝當天瀏覽量 ÷ 同一個一年中位數（D1）；第 6 欄＝30 日平均（2026-12-21「每天幾次」視圖用）；最近 400 天每天都留
+    v30 = {d: sum(v[max(0, i - 29):i + 1]) / len(v[max(0, i - 29):i + 1]) for i, d in enumerate(days)}
     from stage_viz import thin_recent
-    rows = thin_recent([[dn(d), round(P(d)), round(v7[d]), round(ratio[d], 2), round(vd[d] / med[d], 2)] for d in R_], step)
+    rows = thin_recent([[dn(d), round(P(d)), round(v7[d]), round(ratio[d], 2), round(vd[d] / med[d], 2), round(v30[d])] for d in R_], step)
+    try: lows = _wiki_lows(days, v, D, ix, P, R_[0])
+    except Exception as e: lows = None; print('  wiki lows 失敗:', str(e)[:80])
     top = max(R_, key=lambda d: v7[d]); back = max((d for d in R_ if dn(d) <= dn(d1) - 30), default=None)
     return dict(date=d1, v7=round(v7[d1]), med=round(med[d1]), ratio=round(ratio[d1], 2), r30=round(ratio[back], 2) if back else None, pct=round(sum(h < v7[d1] for h in H) / len(H) * 100, 1),
                 peak=dict(date=top, v7=round(v7[top])), spike=WK_SPIKE, spikes=spikes, s30=_stat([e['r30'] for e in spikes]), s90=_stat([e['r90'] for e in spikes]),
-                base30=_base(D, ix, P, 30, R_[0]), base90=_base(D, ix, P, 90, R_[0]), rows=rows, src='Wikimedia',
+                base30=_base(D, ix, P, 30, R_[0]), base90=_base(D, ix, P, 90, R_[0]), rows=rows, lows=lows, v30=round(v30[d1]), src='Wikimedia',
                 note='英文維基百科「Bitcoin」條目每日瀏覽量（只算真人）；7 日平均 ÷ 過去一年中位數；倍數 ≥ 2.5 算暴增（隔 60 天以上算新的一段）；只代表關注度、不分買賣，只作讀值')
 
 

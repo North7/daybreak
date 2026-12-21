@@ -353,6 +353,50 @@ def build(L, N, E, dn, X):
               ('。%s 以來到 %g 倍以上只有 %d 次' % (ym(ymd_of(x['rows'][0][0])), sp, nsp)) if nsp else ''),
           de='Daily views of the English Wikipedia "Bitcoin" article as a 7-day average, divided by its own past-year median, to see whether attention is suddenly heating up. It spikes when newcomers pour in, at tops and in crashes alike; it only shows people looking things up, not whether they buy or sell%s.' % (
               ('. It has reached %g× only %d times since %s' % (sp, nsp, ymd_of(x['rows'][0][0])[:7])) if nsp else ''))
+        # 2026-12-21 視圖「每天幾次」：絕對瀏覽量（30 日平均）對價格，標出歷次週期低點和低點之後瀏覽量的最低點。
+        #   同一個讀數換單位（規則 ㊻），立場不變；舊的 latest.json 沒有第 6 欄或 lows 就不加
+        wl = [l for l in (x.get('lows') or []) if l.get('tr')]
+        if wl and len(x['rows'][-1]) > 5:
+            from say_data import own as _own
+            n0_ = lambda v: format(int(round(v)), ','); ymz = lambda d_: d_[:7].replace('-', '/'); sg0 = lambda v: ('%+.0f%%' % v).replace('-', '−'); md0 = lambda d_: '%d/%d' % (int(d_[5:7]), int(d_[8:10]))
+            cl = [l for l in wl if not l.get('open') and l['tr']['days'] > 0]; op = next((l for l in wl if l.get('open')), None)
+            J = lambda f_, sep='、': sep.join(f_(l) for l in cl); JE = lambda f_: ', '.join(f_(l) for l in cl)
+            wr = [[r[0], r[1], r[5], r[2]] for r in x['rows']]   # 底下的灰線用 7 日平均（每天的值尖峰太多，對數刻度上會蓋過主線）
+            mk = [dict(d=dn(l['d']), v=l['px'], on='p', col='c4', up=0, zh=('低點（暫定）' if l.get('open') else '底 ' + ymz(l['d'])), en=('Low so far' if l.get('open') else 'Low ' + l['d'][:7])) for l in wl] + \
+                 [dict(d=dn(l['tr']['d']), v=l['tr']['v'], col='c3', up=0, zh='%s 最低 %s' % (ymz(l['tr']['d']), n0_(l['tr']['v'])), en='%s low %s' % (l['tr']['d'][:7], n0_(l['tr']['v']))) for l in cl] + \
+                 ([dict(d=dn(op['pre']['d']), v=op['pre']['v'], col='c3', up=1, zh='%s 最低 %s' % (ymz(op['pre']['d']), n0_(op['pre']['v'])), en='%s low %s' % (op['pre']['d'][:7], n0_(op['pre']['v'])))] if op and op['pre']['days'] < 0 else [])
+            its = [('現在', 'Now', '%s 次' % n0_(x['v30']), n0_(x['v30']), 'neu',
+                    '%s 的 30 日平均每天 %s 次；7 日平均 %s 次，在 %s 以來第 %d 百分位。最高是 %s 的 %s 次（7 日平均），是現在的 %d 倍。' % (md0(x['date']), n0_(x['v30']), n0_(x['v7']), ym(ymd_of(x['rows'][0][0])), round(x['pct']), ymz(x['peak']['date']), n0_(x['peak']['v7']), round(x['peak']['v7'] / x['v7'])),
+                    'The 30-day average on %s is %s views a day; the 7-day average is %s, the %s percentile since %s. The peak was %s in %s (7-day average), %d times today.' % (x['date'], n0_(x['v30']), n0_(x['v7']), '%d%s' % (round(x['pct']), 'th'), ymd_of(x['rows'][0][0])[:7], n0_(x['peak']['v7']), x['peak']['date'][:7], round(x['peak']['v7'] / x['v7'])))]
+            if cl:
+                y1 = [l for l in cl if l.get('y1')]; bk = [l for l in cl if l.get('back')]
+                its.append(('價格見底那天', 'On the day of the price low', '不是最低', 'Not the low', 'neu',
+                    '%s 價格見底那天，30 日平均是 %s 次，都不是最低：急跌本身會把人引來查。最低出現在 %s 天之後（%s），那時價格已經比低點高 %s。' % (
+                        J(lambda l: ymz(l['d'])), J(lambda l: n0_(l['v'])), J(lambda l: '%d' % l['tr']['days']), J(lambda l: '%s 的 %s 次' % (ymz(l['tr']['d']), n0_(l['tr']['v']))), J(lambda l: '%d%%' % round(l['tr']['px']))),
+                    'On the days price bottomed (%s) the 30-day average was %s, not the low: a crash itself draws people in. Views bottomed %s days later (%s), by when price was %s above its low.' % (
+                        JE(lambda l: l['d'][:7]), JE(lambda l: n0_(l['v'])), JE(lambda l: '%d' % l['tr']['days']), JE(lambda l: '%s in %s' % (n0_(l['tr']['v']), l['tr']['d'][:7])), JE(lambda l: '%d%%' % round(l['tr']['px'])))))
+                if y1 and bk:
+                    its.append(('誰先回來', 'Which came back first', '價格', 'Price', 'neu',
+                        '低點一年後價格 %s，瀏覽量 %s。瀏覽量回到低點那天的水準花了 %s 天，那時價格是低點的 %s 倍。關注度跟在價格後面，不能拿來提前看；只有 %d 輪可以比。' % (
+                            '、'.join(sg0(l['y1']['px']) for l in y1), '、'.join(sg0(l['y1']['v']) for l in y1), '、'.join('%d' % l['back']['days'] for l in bk), '、'.join('%.1f' % (1 + l['back']['px'] / 100) for l in bk), len(cl)),
+                        'A year after the low price was %s and views %s. Views took %s days to get back to their level on the day of the low, by when price was %s times the low. Attention trails price and gives no early read; only %d cycles to compare.' % (
+                            ', '.join(sg0(l['y1']['px']) for l in y1), ', '.join(sg0(l['y1']['v']) for l in y1), ', '.join('%d' % l['back']['days'] for l in bk), ', '.join('%.1f' % (1 + l['back']['px'] / 100) for l in bk), len(cl))))
+            if op:
+                seq = [l['tr']['v'] for l in cl] + [op['pre']['v']]; dec = all(a_ > b_ for a_, b_ in zip(seq, seq[1:]))
+                its.append(('這一輪', 'This cycle', '%s 次' % n0_(op['pre']['v']), n0_(op['pre']['v']), 'neu',
+                    '這一輪到目前最低是 %s 的 %s 次，比 %s 的價格低點早 %d 天，那時價格還比低點高 %d%%；價格低點那天是 %s 次。%s' % (
+                        ymz(op['pre']['d']), n0_(op['pre']['v']), md0(op['d']), -op['pre']['days'], round(op['pre']['px']), n0_(op['v']),
+                        ('歷次最低一次比一次低（%s），絕對量不能跨輪直接比，也分不出是沒人在乎還是大家不再查維基百科；要看有沒有突然升溫，用「相對過去一年」那個畫面。' % ' → '.join(n0_(v_) for v_ in seq)) if dec else '要看有沒有突然升溫，用「相對過去一年」那個畫面。'),
+                    'The low so far this cycle is %s in %s, %d days before the price low of %s, when price was still %d%% above that low; on the day of the price low it was %s.%s' % (
+                        n0_(op['pre']['v']), op['pre']['d'][:7], -op['pre']['days'], op['d'], round(op['pre']['px']), n0_(op['v']),
+                        (' Each low has been lower than the last (%s), so absolute levels do not compare across cycles, and the chart cannot tell indifference from people simply not using Wikipedia; for sudden surges use the "vs past year" view.' % ' → '.join(n0_(v_) for v_ in seq)) if dec else '')))
+            X['wiki']['modes'] = [dict(mz='相對過去一年', me='vs past year'),
+                dict(mz='每天幾次', me='Daily views', hz='30 日平均，每天瀏覽幾次', he='30-day average, views a day', f='n0', rows=wr, hero=len(D1s(wr, 3)), refs=[], zones=[], marks=mk,
+                     ser=D1s(wr, 3, zh='7 日平均', en='7-day average') + [ser(2, zh='30 日平均', en='30-day average', col='c3', w=1.3)],
+                     leg=[['c4', '價格的週期低點', 'Cycle lows in price', 'ring'], ['c3', '低點之後瀏覽量的最低點（30 日平均）', 'Where views bottomed after each low (30-day average)', 'ring']],
+                     dz='這是什麼：英文維基百科「Bitcoin」條目每天被看幾次，取 30 日平均（灰色細線是 7 日平均），對數刻度；上面是價格。怎麼看這張圖：價格上的圓圈是歷次週期低點，瀏覽量線上的圓圈是那個低點之後瀏覽量最低的一天。兩個圓圈隔很遠：價格先見底、先漲，瀏覽量還繼續掉，要等價格漲了好幾倍人才回來。要保留的地方：只有兩輪走完可以比；每一輪的最低都比上一輪低，絕對量不能跨輪比；它只代表有人在查，不分買賣。只作讀值。',
+                     de='What it is: how many times a day the English Wikipedia "Bitcoin" article is viewed, as a 30-day average (the thin grey line is the 7-day average), on a log scale, with price above. How to read it: rings on price mark cycle lows; rings on the views line mark where views bottomed after that low. The two sit far apart: price bottoms and rises first while views keep falling, and people only return after price has multiplied. Caveats: only two completed cycles; each low in views is lower than the last, so absolute levels do not compare across cycles; it only shows people looking things up, not buying or selling. A reading only.',
+                     say=_own(its))]
     else:
         na('wiki', '散戶關注度：維基百科瀏覽量', 'Retail attention: Wikipedia page views', 'flows.wiki', 'Wikimedia', '這張圖畫維基百科「Bitcoin」條目的 7 日平均瀏覽量，除以過去一年的中位數。', 'This chart shows the 7-day average views of the Wikipedia "Bitcoin" article divided by its past-year median.')
 
