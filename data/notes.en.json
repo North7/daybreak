@@ -534,5 +534,36 @@
     "meaning": "Price is still inside its range, and the Dec 5 low has held for 15 days. It wants open interest to fall first and 30-day realized volatility below 30% before a recovery can start; on this site open interest is up 3.7% in 30 days and 30-day realized volatility is 85.3%."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "Leaning bullish: valuation sits in the cycle's coldest stretch for a 6th week, and 78% of past weeks here were higher six months on; the weekly trend and market stage still point down.",
+    "avgd": "Leaning bullish: against nine cost lines and averages, price ranks among the cheapest days on record. Past bear lows read lower, and after first entering this zone in 2014/10 price fell another 46.6%.",
+    "p20": "Bullish in that the top is far off: at today's cost basis the warning line sits near $103,693, about 123% higher, and Pi Cycle and the top gauges are cold too. It measures tops, not bottoms.",
+    "blist": "Leaning bullish: seven of eight bottom readings are in, all but low miner revenue, matching past cycle lows; the three past stretches with this many all sat near the low, with at most 17% further downside.",
+    "cyccmp": "Neutral: by the calendar this cycle is past where earlier ones bottomed, but not by depth: its deepest drop is 65.5% versus 77–84% before, and post-halving valuation hasn't reached past lows.",
+    "simd": "Neutral: the five closest historical matches were all higher a year later, though the 2019/11 one fell another 34% first; backtested, the method calls direction no better than always guessing up.",
+    "levels": "Bearish: the close slipped back just under long-term holders' cost, so veterans are slightly underwater again; realized price at $49.9K and the true market mean at $68.9K sit well above.",
+    "urpd": "Neutral: price sits between two piles. The thick 44K–46K band below is first support, and 48K–50K above is where buyers get back to even and sell. Part of the local build-up is wallet moves.",
+    "strike": "Neutral: for the 3/26 expiry the biggest call strike is $60,000 and the biggest put strike $40,000, with price in between; max pain sits far above, and evidence it pulls price is thin.",
+    "legs": "Neutral: the up-leg is still alive, but after peaking at +17.2% it has given back more than half; a close at $42,866 would flip it to a down-leg, while 48K–50K above is break-even selling.",
+    "bookimb": "Neutral: spot bids below outweigh asks above, on 62 of 76 days; but within 5% of price the book leans to sellers, so the bid support sits far away and can be pulled at any time.",
+    "pullback": "Bearish: three of five pullback lights stay on, with price below recent buyers' cost and most of them underwater. After past such stretches, 90-day results split evenly, worst −46.6%.",
+    "profit": "Leaning bullish: most recent buyers have been underwater for about six weeks; after past stretches this deep, price was higher 30 days later in 12 of 17 cases, though bears can push it toward 90%.",
+    "sopr": "Bearish: recent buyers have sold at a loss for 45 straight days, deeper than the 10/30 dip, with realized profit about a tenth of realized loss. The washout ends when sellers break even again.",
+    "rpl": "Bearish for now: the one-year ratio is in past cycles' bottom zone, but last week realized loss ran six times profit and the ratio hasn't turned. A rebound to 0.59 preceded no new low all 4 times.",
+    "miners": "Bearish: miners are losing money on power, with price below shutdown cost for older mainstream rigs and revenue per hash at 37% of the 2022 low; hashrate fell this week and difficulty should drop 12/26.",
+    "oldpl": "Neutral: coins held 5+ years booked the year's biggest profit day on 12/20, but such totals are often inflated by a single wallet move; the same week 739K exposed-key coins moved, mostly to new addresses.",
+    "etf": "Bearish: institutions are still pulling back. One small inflow day doesn't offset about $895M out over five sessions, ETFs still sell net of basis trades, and Strategy trades at 66% of its coins.",
+    "pr-us": "Neutral: US demand is in line with offshore once USDT is stripped out; but USDT trades just under $1 and Asian OTC buyers are cashing out to yuan, so side money is leaving and the US isn't stepping in.",
+    "ad": "Neutral: the two horizons disagree. Net of wallet moves, 30-day demand beats 99% of days since 2020, but the one-year view is negative and realized cap fell 6.43% in a month; new money isn't in.",
+    "whale": "Bearish: whales trimmed this month and the 1K–10K tier was still selling this week; long-term holders have been net sellers for 139 days, with coins flowing steadily to short-term hands.",
+    "svd": "Bearish: sellers still lead, with market sells outweighing buys on 6 of the last 7 days on OKX, including the past two; over the month, large and mid-size orders sold while only small ones bought.",
+    "stk": "Bearish: BTC has lagged stocks and gold for two months, catching only 21% of Nasdaq's up days while falling harder on down days; bonds price more hikes and the dollar sits near its high.",
+    "ssro": "Neutral: stablecoins are large relative to BTC, 37 days in the blue zone, so there is money on the sidelines; but past blue-zone days fared like any other, and supply shrank $3.6B in a month.",
+    "fh": "Leaning bearish: longs pay little to hold, so it doesn't look crowded; but open interest rose 3.7% while price fell 21.2% this month. Positions are building into the drop and leverage hasn't flushed.",
+    "vol": "Neutral: expected volatility is near a one-year high and near-dated options cost more, so the market is tense; implied still runs below realized, and 3/26 pricing puts half the odds at $37K–$56K.",
+    "oi": "Leaning bearish: the biggest expiry is 12/25 with max pain over 30% above price, too far to act as a magnet; puts cost more than calls and traders have favored downside protection for 53 days.",
+    "fng": "Bearish: sentiment remains in extreme fear, up a bit from last week's low; past drops into this zone saw a −5.5% median 30 days later, worse than usual, and the first visit is often not the bottom.",
+    "basis3m": "Neutral: the futures premium has trailed the 2-year Treasury yield for 14 days, so cash-and-carry earns less than bonds and institutional appetite is thin; such days have split evenly on what came next."
+  }
 }
