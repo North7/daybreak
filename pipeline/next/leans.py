@@ -280,7 +280,8 @@ def pl(L):   # 2026-11-25 表態寫成區間判斷（使用者：不能寫「分
 def _top(name_z, name_e, hot, near, far_z, far_e, why_z, why_e):
     if hot: return V('down', '頂部跡象出現', 'Top signs are showing', why_z, why_e, '回到門檻以下', 'A drop back below the line')
     if near: return V('neu', '接近頂部門檻', 'Close to the top line', why_z, why_e, '跨過門檻', 'Crossing the line')
-    return V('up', '離頂部還遠', 'Far from a top', far_z, far_e, '升到門檻附近', 'A move near the line')
+    # 2026-12-22 整體檢視（使用者「全部照做」）：離頂部遠不代表接近底部，原本算偏多，四張一起把長線的偏多張數墊高；改中性
+    return V('neu', '離頂部還遠', 'Far from a top', far_z + '離頂部遠不代表接近底部，所以不算偏多。', far_e + ' Far from a top does not mean near a bottom, so it is not counted as bullish.', '升到門檻附近', 'A move near the line')
 def p6(L):
     p = C(L)['p6']; v = sorted(p.values()); hot = sum(1 for x in v if x >= 80) >= 2
     return _top('', '', hot, v[-2] >= 65, '三個指標都遠低於 80 的門檻（近 4 年最熱的 20%），看不到頂部跡象。', 'All three are well below 80 (the hottest 20% of four years): no sign of a top.', '任兩項到 80（近 4 年最熱的 20%）才算頂部區。', 'Any two at 80 (the hottest 20% of four years) make a top zone.')
@@ -957,5 +958,25 @@ def oiq(L):   # 回測：倉位增加的兩格 90 天後較弱，倉位減少的
              'Price %s and open interest %s over 30 days. Days in this quadrant were higher 90 days later %d%% of the time (median %s); any day %d%% (%s).' % (pc(x['px30']), pc(x['oi30']), q['upp'], pc(q['med']), b['upp'], pc(b['med'])),
              '未平倉一天少 %d%% 以上的全面去槓桿，或倉位轉為減少' % -x['th'] if x['q'] in (0, 3) else '倉位轉為增加', 'A full deleveraging day (OI down %d%%+), or positions starting to shrink' % -x['th'] if x['q'] in (0, 3) else 'Positions growing again')
 
+def mbars(L):   # 2026-12-22 月收盤底部訊號（cvdd「月線綠柱」＋ mvrvb「月線 Z」拆出來合成一張）：要收完的月份才算數
+    a = (O(L)['bvx'].get('cvdd') or {}).get('green'); b = O(L).get('mvzm'); qs = [q for q in (a, b) if q and q.get('mons')]
+    if not qs: return None
+    closed = [any(m['g'] and not m['open'] for m in q['mons'][-13:]) for q in qs]; live = [bool(q['cur']['open'] and q['cur']['g']) for q in qs]
+    n = max(len(q.get('firsts') or []) for q in qs); fw = [m['worst'] for q in qs for m in q.get('firsts') or [] if m.get('worst') is not None]; w = round(abs(min(fw + [0]))); up = all(m['y1'] > 0 for q in qs for m in q.get('firsts') or [] if m.get('y1') is not None)
+    if len(qs) == 2 and all(closed) and up and fw: return V('up', '兩個都亮過了', 'Both have lit', '最近一年 CVDD 和 MVRV Z 的月收盤都亮過綠柱；過去 %d 輪第一根之後，一年後價格都比當時高，但中間最多還再跌 %d%%，也只有 %d 輪可以對照。' % (n, w, n),
+                                             'Both CVDD and MVRV Z have lit a month-end green bar in the past year. After the first bar in each of the past %d cycles price was higher a year later, but fell as much as another %d%% in between, and there are only %d cycles to compare.' % (n, w, n), '一年內沒有新的綠柱', 'A year without a new bar')
+    if any(closed): return V('neu', '只亮了一個', 'Only one has lit', '最近一年兩個裡只有一個的月收盤亮過綠柱，還不一致。', 'Only one of the two has lit a month-end green bar in the past year, so they do not agree yet.', '另一個也在月收盤亮綠柱', 'The other lighting at a month-end')
+    if any(live): return V('neu', '這個月還沒收，不算數', 'The month is not closed yet', '照目前價格會亮綠柱，但要等月底收盤才算。', 'A green bar would light at the current price, but only the month-end close counts.', '月底收盤亮綠柱', 'A green bar at the month-end close')
+    return V('neu', '還沒亮', 'Not lit', '兩個的月收盤都沒有亮綠柱。', 'Neither has lit a green bar at a month-end.', '月底收盤亮綠柱', 'A green bar at the month-end close')
+def awloss(L):   # 2026-12-22 常動的幣虧多少（floors 拆出來）：超過 92.5% 之後沒有比任一天好，只說明有多痛
+    a = (O(L).get('bvv') or {}).get('awc')
+    if not a or not a.get('green'): return None
+    fd = [g['worst'] for g in a['green'] if g.get('first') and g.get('r365') is not None]; th = a['thl']
+    tz = ('過去每一輪第一次超過 %g%% 之後，一年內還再跌 %d%%–%d%%。' % (th, round(-max(fd)), round(-min(fd)))) if fd else ''
+    te = (' After each cycle\'s first move above %g%%, price still fell another %d%%–%d%% within a year.' % (th, round(-max(fd)), round(-min(fd)))) if fd else ''
+    if a['hi30'] > th: return V('neu', '痛的區間，不是時間點', 'A zone of pain, not a moment', '還會動的錢 30 天內最多 %.1f%% 在虧損。%s' % (a['hi30'], tz), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days.%s' % (a['hi30'], te), '虧損的資金，30 天最高掉回 %g%% 以下' % th, 'The 30-day high of money at a loss dropping below %g%%' % th)
+    return V('neu', '還沒到痛的區間', 'Not in the zone of pain', '還會動的錢 30 天內最多 %.1f%% 在虧損，沒有超過 %g%%。' % (a['hi30'], th), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days, below %g%%.' % (a['hi30'], th), '虧損的資金超過 %g%%' % th, 'Money at a loss moving above %g%%' % th)
+SINCE = {k: '2026-12-21' for k in ('p6', 'p20', 'pi', 'radar')}   # 規則改過的卡：前一份紀錄早於這天就不報「翻轉」（build._lean_flip）
+NOBULL = ('p6', 'p20', 'pi', 'radar')   # 只量離頂部多遠的卡：AI 判讀寫偏多也算中性（reads.apply）
 FN = {k: v for k, v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('V', 'pc', 'usd', 'better', 'O', 'F', 'D', 'C')}
 FN.update({'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'pr-neg': pr_neg, 'usdt-usd': usdt_usd})

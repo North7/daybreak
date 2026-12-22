@@ -163,6 +163,7 @@ def _pend_note():
     return n
 try: print('pending moves note', _pend_note())
 except Exception as e: print('pending moves note failed:', e)
+_MG = layout.merge(SITE['chapters']); print('merge', _MG)   # 2026-12-22 看法一樣的卡收成一張卡的檢視：要在讀數、強度、說明都掛好之後，計票、翻牌、全景之前
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}
@@ -196,11 +197,12 @@ def _lean_flip():
                 if v: vw[c['k']] = v
     # 2026-12-12 Codex 檢視 01：12/09、12/10 的紀錄沒提交（share.yml 沒 git add leans.json），12/11 被拿去和 12/08 比，多列 3、漏列 2、前值錯 1。
     #   改成 hist 存最近 14 個資料日各自最後一次的方向；「昨天」＝hist 裡比今天早的最近一天，同一天重跑只覆蓋那一天。前一天缺了，頁面寫「和 12/08 比」不寫「跟昨天比」
-    import flipstate   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
+    import flipstate, leans   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
     S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():
+        if leans.SINCE.get(k, '') > (S.get('prev_date') or ''): continue   # 規則改了的那一天不算翻轉（不是市場變了）
         if P.get(k) and P[k] != v['tone']: v['pt'] = P[k]; v['pd'] = S.get('prev_date'); n += 1
     return dict(date=bd, prev=S.get('prev_date'), flips=n)
 _LF = _lean_flip() if not HELD else None
@@ -275,8 +277,9 @@ SIGS = _sigs(); print('sigs', len(SIGS))
 # 2026-11-16 舊版（classic.html）對外下線：舊網址 #頁/代號 的「代號」是舊版的面板（pn-…）或圖（c-…），對到新版的圖代號，頁面讀到就轉過去（page.html ㉝）
 def _old_map():
     have = {c['k'] for ch in SITE['chapters'] for g in ch.get('groups') or [] for c in g.get('charts') or []}
-    out = {a: k for a, k in json.load(open(os.path.join(HERE, 'old.json'), encoding='utf-8')).items() if k in have}   # 2026-11-17 從舊版凍結的對照（舊面板、舊圖 id、別名 → 新版圖代號）
+    out = {a: k for a, k in json.load(open(os.path.join(HERE, 'old.json'), encoding='utf-8')).items() if k in have or k in _MG['map']}   # 2026-11-17 從舊版凍結的對照（舊面板、舊圖 id、別名 → 新版圖代號）
     for k in have: out.setdefault(k, k)   # 舊版和新版同名的
+    for k in _MG['map']: out.setdefault(k, k)   # 2026-12-22 併掉的卡：先轉到舊代號，page.html 的 MK 再對到主卡的檢視
     return out
 OLD = _old_map(); print('old links', len(OLD))
 import pm_data
@@ -284,7 +287,7 @@ try:   # 2026-11-16 頁尾「資料來源」要寫每天從 Bitview 抓幾條序
     sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import bitview as _bv; BVN = len(_bv.COLS)
 except Exception as e: print('bitview count failed', e); BVN = None
 D = dict(
-    site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, sigs=SIGS,
+    site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, mk=_MG['map'], sigs=SIGS,
     date=L['meta']['bar_date'], issue=N.get('edition'), price=round(c), chg=L['price']['bar']['chg_pct'],
     headline=N['headline'], summary=N['summary'], stance=N.get('stance'), leads={k: m.get('lead') for k, m in N['modules'].items()},
     dawn=dict(heat=dw['heat'], stage=dw['stage'], weeks=dw['stage_weeks'], heat4=dw['heat4']),

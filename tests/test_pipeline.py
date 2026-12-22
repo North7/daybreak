@@ -100,6 +100,24 @@ _R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline')
 _keys = __import__('re').findall(r"lat\['flows'\]\['(\w+)'\]", open(os.path.join(_R, 'etf.py'), encoding='utf-8').read()); _bs = open(os.path.join(_R, 'build.py'), encoding='utf-8').read()
 eq('etf.py 的欄位 build.py 都有帶', [k for k in _keys if "'%s':" % k not in _bs], [])
 
+# ── 11. 合併（layout.merge，2026-12-22）：主卡的看法管整張、舊代號對得到檢視、主卡的標記不漏到併進來的檢視 ──
+import layout
+_v = lambda z: dict(view=1, tone='down', vz=z)
+_ch = [dict(id='buy', groups=[dict(zh='g', charts=[
+    dict(k='lthnet', zh='A', f='pct', rows=[[1, 2]], ser=[1], marks=[9], say=dict(items=[_v('主')], sz='主句')),
+    dict(k='lsrchg', zh='B', f='pct1', rows=[[1, 3]], ser=[2], say=dict(items=[_v('副'), dict(vz='讀數')], sz='副句')),
+    dict(k='sthd', zh='C', rows=[[1, 4]], ser=[3], modes=[dict(mz='x'), dict(mz='y', rows=[[1, 5]])], say=dict(copy=1, items=[_v('主')], sz='主句'))])])]
+_mk = layout.merge(_ch)['map']; _c = _ch[0]['groups'][0]['charts']
+eq('併完剩一張', [c['k'] for c in _c], ['lthnet'])
+eq('舊代號對到檢視', _mk, {'lsrchg': ['lthnet', 1], 'sthd': ['lthnet', 2]})
+eq('一張卡只有主卡的看法', [q['vz'] for q in _c[0]['modes'][1]['say']['items']], ['主', '讀數'])
+eq('主卡的標記不漏過去', _c[0]['modes'][1]['marks'], None)
+eq('照抄讀數的檢視用主卡的', 'say' in _c[0]['modes'][2], False)
+eq('原本有檢視的一個一個搬', [(m['mz'], m.get('rows')) for m in _c[0]['modes'][2:]], [('短期持有者 90 天', [[1, 4]]), ('短期持有者 90 天', [[1, 5]])])
+_ch = [dict(id='cycle', groups=[dict(zh='g', charts=[dict(k='p6', zh='A', hz='h', hs=1, list=dict(rows=[1]), say=dict(items=[], sz='s')), dict(k='p6v', zh='B', modes=[dict(mz='Z', rows=[[1, 2]], ser=[1])])])])]
+layout.merge(_ch); _c = _ch[0]['groups'][0]['charts'][0]
+eq('清單搬進第一個檢視', ('list' in _c, 'list' in _c['modes'][0], [m['mz'] for m in _c['modes']]), (False, True, ['現在排第幾', 'Z']))
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
