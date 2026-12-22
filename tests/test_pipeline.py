@@ -86,6 +86,15 @@ import oc_extra
 eq('回測統計有最差', oc_extra._stat([3.0, -5.5, None, 8.0]), dict(n=3, up=2, med=3.0, worst=-5.5))
 eq('沒有樣本', oc_extra._stat([None]), dict(n=0, up=0, med=None))
 
+# ── 9. 已實現市值大幅流出的段落（rc_bleed；2026-12-22）──
+import rc_bleed
+_D = [(dt.date(2020, 1, 1) + dt.timedelta(i)).isoformat() for i in range(8)]
+_E = rc_bleed.episodes(_D, [100, 90, 80, 100, 120, 130, 110, 105], [1, -1, -5, -2, 0.5, 1, -1, -4.5], -4)
+eq('兩段：一段翻正、一段進行中', [bool(e.get('open')) for e in _E], [False, True])
+eq('翻正時離底多遠、晚幾天', (_E[0]['up'], _E[0]['late'], _E[0]['turn']), (50.0, 2, '2020-01-05'))
+eq('沒縮到門檻不算', rc_bleed.episodes(_D, [100] * 8, [1, -1, -2, 1, 1, 1, 1, 1], -4), [])
+eq('30 天內沒有搬錢包日就不出扣除後的數字', rc_bleed.adj([(dt.date(2020, 1, 1) + dt.timedelta(i)).isoformat() for i in range(40)], [100.0] * 40, []), None)
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')

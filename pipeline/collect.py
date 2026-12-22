@@ -733,6 +733,10 @@ try:
                              zero_now=bool(zero_now), state_run_days=run, last_episode=eps[-1] if eps else None, episodes=eps, rows=rows,
                              note='CoinMetrics community 市值 ÷ MVRV 推得；只作資金背景讀值，不作買賣訊號')
 except Exception as e: errors.append(f'rc_liquidity {e}')
+try:   # 2026-12-22 運營轉來的建議：歷史拉到 2011、歷次大幅流出和翻正時離底多遠（rc_bleed.py）；價格用全站統一的收盤
+    if 'rc_liquidity' in R:
+        import rc_bleed; R['rc_liquidity']['bleed'] = rc_bleed.build(_d, [PXC.get(x, _p[j]) for j, x in enumerate(_d)], _rc)
+except Exception as e: errors.append(f'rc_bleed {e}')
 # G1b-2. 2026-11-21 使用者要求：Checkonchain「Realised Cap Liquidity Cycle」的 Liquidity Index（已實現市值卡的第二個檢視）。
 #   反推並逐日驗證（誤差 0）：每個視窗算已實現市值落在「過去 N 天最低～最高」的哪裡（最低＝0、最高＝1），N＝30、90、365（他的圖例寫 180-day，實際是 365 天），三個取平均。
 #   指數＝0 ⟺ 已實現市值創 365 天新低（同時也是 30、90 天新低）。2013 起只有 3 段（2015、2018–19、2022），都在週期底部附近；只作讀值。
@@ -1146,6 +1150,9 @@ if BV:
             for m in (EXB or {}).get('moves') or []: _kl[m['date']] = _kl.get(m['date'], 0) + (m.get('lth_loss') or 0); _kb[m['date']] = _kb.get(m['date'], 0) + (m.get('btc') or 0)   # 同一天可能有兩批（12/12），要加總
             R['moves'] = dict(days=move_days.flags(R['qexp']['big1d'], _lb, BV.get('rloss'), _kl, globals().get('PXC') or {}, _kb), note=move_days.NOTE)
     except Exception as e: errors.append(f'move_days {e}')
+    try:   # 2026-12-22 已實現市值 30 日變化扣掉疑似搬錢包日再算一次（rc_bleed.adj）
+        if (R.get('rc_liquidity') or {}).get('bleed') and R.get('moves'): R['rc_liquidity']['bleed']['adj'] = rc_bleed.adj(_d, _rc, R['moves']['days'])
+    except Exception as e: errors.append(f'rc_bleed adj {e}')
     # 2026-11-08 使用者要求：短期持有者供給 90 天變化（sthd）
     try: R['sthd'] = stage_viz.sthd_viz(BV, globals().get('PXC') or {}, LAST, _md['cycle_tops'])
     except Exception as e: errors.append(f'bitview sthd {e}')
