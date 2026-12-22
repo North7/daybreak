@@ -68,6 +68,16 @@ const ROOT = process.env.ROOT || 'http://localhost:8765/app/';   // 2026-11-20 �
           const zero = res.filter(r => !r[1]).map(r => r[0]); if (zero.length) bad(`找圖：${zero.length} 組查詢沒有結果：${zero.join('、')}`);
           const oi = (res.find(r => r[0] === 'OI') || [])[1]; if (oi > 8) bad(`找圖：「OI」找到 ${oi} 張，短縮寫應該從字首比對`);
           console.log(`找圖 42 組：零結果 ${zero.length}，OI ${oi} 張`); } }
+      // 2026-12-22 圖表對照：換圖、換時間範圍後線和刻度要重畫（12/15 上線後一直抓到標題旁的圖示，圖沒換）；合併後清單排第一的卡也要能選
+      { const r = await p.evaluate(async () => { const w = t => new Promise(f => setTimeout(f, t)), T = i => document.querySelectorAll('#oc-cmp .cm-g svg')[i].textContent;
+          document.getElementById('oc-mapcm').click(); for (let i = 0; i < 40 && !document.querySelector('#oc-cmp.on select'); i++) await w(250);
+          const s0 = document.querySelector('#oc-cmp select'); if (!s0) return null; const a = T(1); s0.value = 'p6'; const has = s0.value === 'p6'; s0.dispatchEvent(new Event('change', { bubbles: true })); await w(200); const b = T(1);
+          document.querySelector('#oc-cmp [data-rg="365"]').click(); await w(200); return { has, pick: a !== b, range: b !== T(1) }; });
+        if (!r) bad('圖表對照：打不開'); else { if (!r.has) bad('圖表對照：選單裡沒有頂部三指標'); if (!r.pick) bad('圖表對照：換圖後線沒有重畫'); if (!r.range) bad('圖表對照：換時間範圍後線沒有重畫'); console.log('圖表對照：' + JSON.stringify(r)); } }
+      // 2026-12-22 併掉的卡、搬走的檢視：舊網址要打開現在那張卡的對應檢視
+      for (const [q, k, m] of [['k=p6v&m=1', 'p6', 2], ['k=whstrip', 'whale', 4], ['k=cvdd&m=4', 'mbars', 0], ['k=floors&m=3', 'awloss', 1]]) {
+        await p.goto(ROOT + '?' + q);
+        await p.waitForFunction(([k, m]) => document.querySelector(`#oc-fx.on #oc-olF[data-ck="${k}"] button[data-m="${m}"][aria-pressed="true"]`), [k, m], { timeout: 30000 }).then(() => console.log(`舊網址 ?${q} → ${k} 檢視 ${m}`), () => bad(`舊網址 ?${q} 沒有打開 ${k} 的檢視 ${m}`)); }
       await p.goto(ROOT + '?from=post#onchain/sthsig');   // 從貼文點進來是整頁載入（只換 # 的話是同一頁裡跳，另由 hashchange 處理）
       // 2026-11-16 舊版對外下線（規則 ㉝）：舊網址轉到新版對應的那張圖（?k=sthsig），原本的參數（from）保留、# 拿掉，那張圖的放大檢視要打開
       await p.waitForFunction(() => /[?&]k=sthsig\b/.test(location.search) && /[?&]from=post\b/.test(location.search) && !location.hash && document.querySelector('#oc-fx.on #oc-olF[data-ck="sthsig"]'), null, { timeout: 30000 }).catch(() => bad('舊網址 #onchain/sthsig 沒有轉到新版的 sthsig'));

@@ -449,6 +449,11 @@ def main():
         for en in (False, True): write(out, ('en/charts/%s' if en else 'charts/%s') % c['k'], chart_page(c, en))
         if H: write(out, 'zh-hans/charts/%s' % c['k'], hans_page(chart_page, c, False))
         urls.append(('charts/%s/' % c['k'], 'en/charts/%s/' % c['k'], DATE, hz('charts/%s/' % c['k'])))
+    # 2026-12-22 併進別張的卡（layout.merge）：原本的單張頁已被收錄，301 到現在那一張（deploy-cf 先寫好 _redirects 的前幾行，這裡接在後面）
+    mv = [(o, t[0]) for o, t in (geo.NX.get('mk') or {}).items()]
+    with open(os.path.join(out, '_redirects'), 'a', encoding='utf-8') as f:
+        for o, k in mv:
+            for pre in ('', 'en/', 'zh-hans/'): f.write('/%scharts/%s /%scharts/%s/ 301\n/%scharts/%s/ /%scharts/%s/ 301\n' % ((pre, o, pre, k) * 2))
     for en in (False, True): write(out, 'en/charts' if en else 'charts', charts_index(en))
     if H: write(out, 'zh-hans/charts', hans_page(charts_index, False))
     urls.append(('charts/', 'en/charts/', DATE, hz('charts/')))

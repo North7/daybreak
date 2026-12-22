@@ -1460,7 +1460,7 @@ svg.lq { position: absolute; left: 0; display: block; overflow: visible; pointer
   .oc .md button { min-height: 30px; }
   .pn { grid-template-columns: minmax(0, 1fr); } .pn button.pv { order: 2; }
   .oc-ft { padding-bottom: 14px; }
-  .oc-fx .os-h h3 { font-size: 16px; } .oc-fx .os-h .sub, .oc-fx .os-h .k { display: none; }
+  .oc-fx .os-h { gap: 6px; } .oc-fx .os-h h3 { font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .oc-fx .os-h .sub, .oc-fx .os-h .k { display: none; }
   .oc-fx .og { gap: 8px; }
   .oc-fx .ol-big { font-size: 34px; }
   .oc-fx .ol-hl { grid-template-columns: minmax(0, 1fr); }
@@ -2153,8 +2153,13 @@ function initOC() {
       /* ㊻ 2026-12-07 拆卡（layout.py）：只對已經不存在的檢視編號；agecost 的 0、1 現在是新的檢視，不轉（舊的交叉檢視在 agex） */
       stk: { 2: ['stkc', 0], 3: ['ndd', 0], 4: ['ndd', 1] }, stab: { 3: ['staby', 0] }, rloss: { 2: ['rlossr', 0], 3: ['rloss', 2] },   /* 2026-12-14 投降疊圖是 rloss 第 3 個檢視，m=2 已給舊網址，用 m=3 打開 */ vol: { 2: ['volspk', 0] }, agepl: { 2: ['oldpl', 0] }, agecost: { 2: ['agecost', 1] },
       /* 2026-12-17 whale 的近一年、全部歷史、小戶三個檢視併成「各層 30 日」一張圖（圖例開關各層）：舊的 m=1、m=3 開那張圖、照原本的線和範圍；頂前後、歷次對照照舊用 m=2、m=4 打開 */
-      whale: { 1: ['whale', 0, { on: 't1,t100,g1k', rg: '0' }], 2: ['whale', 1], 3: ['whale', 0, { on: 'lt1,t1', rg: '0' }], 4: ['whale', 2] } };
-  { const mv = (MV[QS.get('k')] || {})[QS.get('m')];   /* 2026-12-04 lthrl 拆成三張：舊的 k＋m 截圖網址照樣對到原本那個檢視 */
+      whale: { 1: ['whale', 0, { on: 't1,t100,g1k', rg: '0' }], 2: ['whale', 1], 3: ['whale', 0, { on: 'lt1,t1', rg: '0' }], 4: ['whale', 2],
+        /* 2026-12-22 併進來的「各層現在」「7 天熱力條」是第 4、5 個檢視，編號 3、4 已給舊網址，用 m=5、6 打開 */ 5: ['whale', 3], 6: ['whale', 4] },
+      /* 2026-12-22 月收盤亮綠柱、常動的幣虧多少拆成自己的卡（layout.py SPLITS） */
+      cvdd: { 4: ['mbars', 0] }, mvrvb: { 2: ['mbars', 1] }, floors: { 2: ['awloss', 0], 3: ['awloss', 1] } };
+  /* 2026-12-22 併掉的卡（layout.py MERGES）：?k=舊代號[&m=] 對到主卡的檢視，直接用主卡實際的編號、不再過 MV */
+  let mkHit = 0; { const mk = (D.mk || {})[QS.get('k')]; if (mk) { mkHit = 1; QS.set('k', mk[0]); QS.set('m', String(mk[1] + (+QS.get('m') || 0))); } }
+  if (!mkHit) { const mv = (MV[QS.get('k')] || {})[QS.get('m')];   /* 2026-12-04 lthrl 拆成三張：舊的 k＋m 截圖網址照樣對到原本那個檢視 */
     if (mv) { QS.set('k', mv[0]); QS.set('m', String(mv[1])); if (mv[2]) Object.keys(mv[2]).forEach(x => { if (!QS.has(x)) QS.set(x, mv[2][x]); }); } }
   /* 2026-12-17 網址上的 on（開哪幾條線）、u（單位）、rg（時間範圍，天數，0＝全部）：分享、複製連結時照目前的樣子帶上 */
   const urlSt = c9 => { const oq = QS.get('on'), uq = QS.get('u'), rq = QS.get('rg'); if (oq) c9._on = oq.split(',').filter(Boolean); if (uq != null && uq !== '') c9._u = +uq || 0; if (rq != null && rq !== '' && !isNaN(+rq)) c9._rg = +rq; };
@@ -2250,7 +2255,7 @@ function initOC() {
   const area = (rows, col, X, Y, y0) => { let d = '', pen = 0, lx = '0'; const y = F1(y0); for (let i = 0; i < rows.length; i++) { const v = rows[i][col]; if (v == null) { if (pen) d += 'L' + lx + ',' + y + 'Z'; pen = 0; continue; } const x = F1(X(rows[i][0])); d += pen ? 'L' + x + ',' + F1(Y(v)) : 'M' + x + ',' + y + 'L' + x + ',' + F1(Y(v)); pen = 1; lx = x; } if (pen) d += 'L' + lx + ',' + y + 'Z'; return d; };
   const TF = { lin: v => v, log: v => Math.log10(Math.max(v, 1e-9)), sqrt: v => Math.sign(v) * Math.sqrt(Math.abs(v)), slog: v => Math.sign(v) * Math.log10(1 + Math.abs(v) / 10) };
   const RAMP = n => n === 4 ? 'var(--k2)' : `color-mix(in srgb, var(--${n < 4 ? 'dn' : 'up'}) ${Math.abs(n - 4) * 25}%, var(--k2))`;
-  const MX = c => c.modes && !c.xy && !c.list ? (m => m && (m.xy || m.list) ? m : null)(c.modes[c._m || 0]) : null;   /* ㊶ 目前的檢視是 xy 圖或清單 */
+  const MX = c => c.modes && !c.xy && !c.list ? (m => m && (m.xy || m.list || m.strip) ? m : null)(c.modes[c._m || 0]) : null;   /* ㊶ 目前的檢視是 xy 圖或清單 */
   const isT = c => !c.dist && !c.na && !c.list && !c.xy && !c.grid && !c.strip && !c.sim && !c.qa && !c.pano && !MX(c), sval = c => MX(c) ? (MX(c).hs ? fm(MX(c).hs.f, MX(c).hs.v) : '') : c.na ? T('沒有資料', 'No data') : !c.hs ? '' : c.hs.f === 'txt' ? T(c.hs.v, c.hs.ve) : fm(c.hs.f, c.hs.v);
   const PRG = [[.86, 1.16, '近', 'Near'], [.62, 1.72, '中', 'Mid'], [.6, 2.95, '全', 'Wide']], pgOf = c => c._pg != null ? c._pg : c.dist.pg != null ? c.dist.pg : 1;
 
@@ -3153,7 +3158,7 @@ function initOC() {
       box.querySelectorAll('.pano-x').forEach(b => { const q = R[+b.dataset.r].cells[+b.dataset.i]; b.classList.toggle('dim', !!v && (v === 'f' ? !q[6] : q[3] !== v)); }); }; });
     const f0 = box.querySelector('.pano-x.f'); if (f0) show(f0); }
   function fill(ol, c, key, flat) {
-    if (c.modes && !c.xy) { const m0 = c.modes[c._m || 0]; if (m0 && (m0.xy || m0.list)) c = Object.assign({}, c, m0); }   /* ㊶ 2026-11-26：時間序列卡的某個檢視可以是 xy 圖（例：lthrl 的退潮對齊）或清單（例：stk 的「BTC 跟著跌多少」），換到那個檢視就照那種卡畫 */
+    if (c.modes && !c.xy) { const m0 = c.modes[c._m || 0]; if (m0 && (m0.xy || m0.list || m0.strip)) c = Object.assign({}, c, m0); }   /* ㊶ 2026-11-26：時間序列卡的某個檢視可以是 xy 圖（例：lthrl 的退潮對齊）或清單（例：stk 的「BTC 跟著跌多少」），換到那個檢視就照那種卡畫 */
     ol.classList.toggle('m-mo', MORPH === key); ol._pin = ol._iso = null;   /* ㉟ 4 換範圍時這次重畫不重播進場動畫，圖自己變形過去 */
     const s = isT(c) ? SP(c) : c, t0 = isT(c) ? T0(s, c) : tE - 365, LG = isT(c) ? legend(s, key) : [];
     const md = c.modes ? `<span class="md" role="group">${c.modes.map((m, i) => [m, i]).sort((p, q) => (p[0].o != null ? p[0].o : p[1]) - (q[0].o != null ? q[0].o : q[1])).map(([m, i]) => `<button type="button" data-m="${i}" data-key="${key}" aria-pressed="${i === (c._m || 0)}">${esc(T(m.mz, m.me))}</button>`).join('')}</span>` : '';
@@ -3809,19 +3814,19 @@ function initOC() {
   /* 2026-12-15 Codex 審稿：搜「老手成本」「恐慌」0 筆，但我們自己的頭條就在用這些說法。讀者常用的俗稱對到相關的圖（前面是詞，後面是圖代號） */
   [['老手成本 老手的成本 老手的平均成本 LTH 成本', 'levels agecost'], ['新手成本 新手的成本 散戶成本 STH 成本', 'sthgap agecost'],
    ['散戶買大戶賣 頂部誰在買 頂部前誰在買 大戶吐貨 大戶出貨 鯊魚 頂前買 小戶 散戶 各層地址 持幣分層 1 顆以下','whale'],
-     ['老手 長期持有者 長期持有人 LTH long-term holder', 'levels agecost lthrl lthpk lthloss lthvs hnupl lthnet cohort oldc oldpl lsrchg'],
-   ['新手 散戶 短期持有者 短期持有人 短線客 STH short-term holder', 'sthgap sopr profit pnlr sthsig sthd agecost cohort wiki'],
+     ['老手 長期持有者 長期持有人 LTH long-term holder', 'levels agecost lthrl lthpk lthloss lthvs hnupl lthnet cohort oldc oldpl'],
+   ['新手 散戶 短期持有者 短期持有人 短線客 STH short-term holder', 'sthgap sopr profit pnlr sthsig lthnet agecost cohort wiki'],
    ['恐慌 恐慌賣 恐慌拋售 恐慌指數 panic', 'fng dvix rloss lthpk sthsig npl volspk vol sec'],
    ['投降 認賠 割肉 停損 capitulation', 'npl rloss rlossr lthrl lthpk sthsig hashr npl365 pnlr'],
-   ['抄底 見底 底部 熊底 bottom', 'blist dawn cvdd mvrvb rupl psx mrsi simd lthloss hnupl mvrvh pl'],
-   ['逃頂 見頂 頂部 過熱 泡沫 top bubble', 'p6 p6v radar radarv pi tm tmh p20 rup aviv mvrvb'],
+   ['抄底 見底 底部 熊底 bottom', 'blist mbars awloss dawn cvdd mvrvb rupl psx mrsi simd lthloss hnupl mvrvh pl'],
+   ['逃頂 見頂 頂部 過熱 泡沫 top bubble', 'p6 radar pi tmh p20 rup aviv mvrvb'],
    ['便宜 低估 高估 估值 valuation', 'mvrvb aviv pl rrisk rupl mvrvh avgd'],
-   ['鯨魚 大戶 巨鯨 whale', 'whale whalet whstrip whcorr tiercost hlw'],
+   ['鯨魚 大戶 巨鯨 whale', 'whale whcorr tiercost hlw'],
    ['支撐 壓力 支撐位 壓力位 support resistance', 'urpd levels floors quant book liq sthgap agecost'],
    ['套牢 被套 解套 賺錢 賠錢 帳面虧損 浮虧 浮盈', 'pnlb profit psx lthloss urpd sthgap hnupl rupl'],
    ['成本 成本線 平均成本 cost basis', 'levels agecost sthgap etfcost tiercost pcost quant avgd'],
    ['賣壓 拋壓 selling pressure', 'sx pullback exflow svd tk spl'],
-   ['買盤 需求 承接 demand', 'ad dmd svd tk capflow'],
+   ['買盤 需求 承接 demand', 'ad svd tk capflow'],
    ['機構 華爾街 institution', 'etf etf20 etfb cot treasury mnav etfcost'],
    ['微策略 MSTR Saylor Strategy', 'mnav treasury'],
    ['美股 那斯達克 納斯達克 Nasdaq 黃金 gold', 'stk stkc stkg ndd dvix'],
@@ -3858,7 +3863,7 @@ function initOC() {
      入口：找圖右上的「對照」、市場全景每一格的「拿去對照」。打開時要先把各頁的資料載完（和找圖一樣）。
      每格用那張圖預設檢視的主讀數（hero），單位和格式照它自己的；只放每天或每週有一筆的序列，分布圖、清單、規則不放。 */
   let CMP = null;
-  const cmpList = () => { const out = []; CH.forEach((ch, c2) => { if (ch.id === 'today' || ch.todo) return; (ch.groups || []).forEach(g => (g.charts || []).forEach(c => { if (!c || c.stub || c.na || c.go || c.sim) return; const s0 = c.modes && c.modes[0] && c.modes[0].rows ? Object.assign({}, c, c.modes[0]) : c; if (!isT(s0) || !s0.ser || !s0.rows || s0.rows.length < 30) return; const h = hero(s0); if (!h) return; out.push({ k: c.k, ci: c2, ch: ch.id, zh: c.zh, en: c.en || c.zh, hz: h.zh, he: h.en || h.zh, f: h.f || s0.f, rows: s0.rows.filter(r => r[h.c] != null && isFinite(r[h.c])).map(r => [r[0], r[h.c]]) }); })); }); return out.filter(q => q.rows.length >= 30); };
+  const cmpList = () => { const out = []; CH.forEach((ch, c2) => { if (ch.id === 'today' || ch.todo) return; (ch.groups || []).forEach(g => (g.charts || []).forEach(c => { if (!c || c.stub || c.na || c.go || c.sim) return; const m9 = c.modes && (c.modes[0] && !c.modes[0].list ? c.modes[0] : c.modes.find(m => m && m.rows)), s0 = m9 && m9.rows ? Object.assign({}, c, m9, { modes: null }) : c;   /* 清單排第一的卡（p6、radar）用第一個有逐日數列的檢視 */ if (!isT(s0) || !s0.ser || !s0.rows || s0.rows.length < 30) return; const h = hero(s0); if (!h) return; out.push({ k: c.k, ci: c2, ch: ch.id, zh: c.zh, en: c.en || c.zh, hz: h.zh, he: h.en || h.zh, f: h.f || s0.f, rows: s0.rows.filter(r => r[h.c] != null && isFinite(r[h.c])).map(r => [r[0], r[h.c]]) }); })); }); return out.filter(q => q.rows.length >= 30); };
   function openCmp(k0) { if (CH.some(c => c.lz)) { el.classList.add('lzw'); loadAll().then(() => { el.classList.remove('lzw'); openCmp(k0); }, () => el.classList.remove('lzw')); return; }
     let box = $('#oc-cmp'); if (!box) { el.insertAdjacentHTML('beforeend', '<div class="oc-cmp" id="oc-cmp" role="dialog" aria-modal="true" hidden></div>'); box = $('#oc-cmp'); }
     const L = cmpList(), byK = k => L.find(q => q.k === k), pick = [k0, 'svd', 'lthrl', 'sopr', 'fh'].filter((k, i, a) => k && byK(k) && a.indexOf(k) === i);
@@ -3881,7 +3886,7 @@ function initOC() {
   const cmpStep = st => { if (!CMP) return; CMP.d = st === 0 ? tE : Math.max(tE - CMP.rg, Math.min(tE, CMP.d + st)); cmpAt(); };
   const cmpRow = (rows, d) => { let lo = 0, hi = rows.length - 1, b = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (rows[m][0] <= d) { b = m; lo = m + 1; } else hi = m - 1; } return b; };
   function cmpDraw() { const box = $('#oc-cmp'); if (!box || !CMP) return; const t0 = tE - CMP.rg;
-    box.querySelectorAll('.cm-p').forEach((pn, i) => { const q = CMP.sel[i], svg = pn.querySelector('svg'), g = pn.querySelector('.cm-g'); pn._q = q; if (!q) { svg.innerHTML = ''; return; }
+    box.querySelectorAll('.cm-p').forEach((pn, i) => { const q = CMP.sel[i], svg = pn.querySelector('.cm-g svg'), g = pn.querySelector('.cm-g'); pn._q = q; if (!q) { svg.innerHTML = ''; return; }
       pn.querySelector('.cm-n').innerHTML = q.k === '_px' ? `<span>${esc(T(q.zh, q.en))}</span>` : `<button type="button" class="rl-j" data-cmj="${esc(q.ch)}" data-sgk="${esc(q.k)}">${esc(T(q.zh, q.en))}${IC('go')}</button>${q.hz && q.hz !== q.zh ? `<small>${esc(T(q.hz, q.he))}</small>` : ''}`;
       const R = q.rows.filter(r => r[0] >= t0 - 7 && r[0] <= tE), W = g.clientWidth || 600, H = g.clientHeight || 140, xr = W - 60, X = d => 4 + (d - t0) / CMP.rg * (xr - 8), lg = q.k === '_px' && CMP.rg > 400;
       if (R.length < 2) { svg.innerHTML = `<text x="8" y="${H / 2}" class="cm-tx">${T('這段期間沒有資料', 'No data in this range')}</text>`; pn._G = null; return; }
@@ -3907,7 +3912,7 @@ function initOC() {
     const m = $('#oc-map'); if (!m.hidden) return; if (CH.some(c => c.lz)) { el.classList.add('lzw'); loadAll().then(() => { el.classList.remove('lzw'); openMap(); }, () => el.classList.remove('lzw')); return; } MAP = [];
     $('#oc-mapt').textContent = T('找圖', 'Find a chart'); { const cb = $('#oc-mapcm'); if (cb) cb.innerHTML = IC('chart') + T('對照', 'Compare'); } $('#oc-mapi').innerHTML = IC('find'); const inp = $('#oc-mapq'); inp.value = ''; inp.placeholder = T('輸入圖名，例如「溢價」「SOPR」', 'Type a name, e.g. “premium”, “SOPR”'); inp.setAttribute('aria-label', T('搜尋圖名', 'Search chart names'));
     { const xb = $('#oc-mapx'), tc = T('關閉（Esc）', 'Close (Esc)'); xb.innerHTML = IC('close'); xb.dataset.tip = tc; xb.setAttribute('aria-label', tc); }
-    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length, ln = mapLn(c), vw = mapVw(c), lv = LVD(vw), g2 = c.sig || [], sg = g2.length ? (sgOn(c) ? 'new' : 'on') : ''; MAP.push({ c, ci: c2, gi, i, ln, lv, sg, nw: c.nw || '', hr: c.hr || '', key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '') + ' ' + (c.k || '') + ' ' + (c.hz || '') + ' ' + (c.he || '') + ' ' + (MALS[c.k] || '')).toLowerCase(), vws: (c.modes || []).map((m, vi) => ({ vi, zh: m.mz || '', en: m.me || '', t: ((m.mz || '') + ' ' + (m.me || '')).toLowerCase() })).filter(v => v.t.trim()) });   /* ㊼-5 搜尋也找代號、主讀數名、別名；視圖名另外放，搜到時標出是哪個視圖 */ tiles += `<button type="button" class="mp-t${sg === 'new' ? ' sg' : ''}" data-mi="${idx}"><span class="mp-m">${HRC(c.hr)}${NWC(c)}${sg ? `<span class="mp-sg${sg === 'on' ? ' on' : ''}" data-tip="${esc(L2(g2[0].tz, g2[0].te))}${g2.length > 1 ? esc(T('（另有 ' + (g2.length - 1) + ' 則）', ' (+' + (g2.length - 1) + ' more)')) : ''}"><i aria-hidden="true"></i>${sg === 'on' ? T('持續中', 'Ongoing') : T('異動', 'Signal')}</span>` : ''}</span><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span><span class="mp-hv" hidden></span>${sg ? `<span class="mp-sw${sg === 'on' ? ' on' : ''}">${g2.map(q => esc(L2(q.tz, q.te))).join(T('；', '; '))}</span>` : ''}<span class="mp-r">${ln ? `<b class="mp-l" style="--lc:var(--${TN[ln][2]})"${lvTip(vw)}>${T(TN[ln][0], TN[ln][1])}${lvm(vw)}</b>` : ''}<span class="mp-x">${esc(mapVal(c))}</span></span></button>`; }));
+    let html = ''; CH.forEach((ch, c2) => { if (ch.todo || ch.id === 'today') return; let tiles = ''; ch.groups.forEach((g, gi) => g.charts.forEach((c, i) => { if (c.na || c.sim || c.go) return; const idx = MAP.length, ln = mapLn(c), vw = mapVw(c), lv = LVD(vw), g2 = c.sig || [], sg = g2.length ? (sgOn(c) ? 'new' : 'on') : ''; MAP.push({ c, ci: c2, gi, i, ln, lv, sg, nw: c.nw || '', hr: c.hr || '', key: (c.zh + ' ' + (c.en || '') + ' ' + g.zh + ' ' + (g.en || '') + ' ' + ch.zh + ' ' + (ch.en || '') + ' ' + (c.k || '') + ' ' + (c.hz || '') + ' ' + (c.he || '') + ' ' + (MALS[c.k] || '') + ' ' + (c.al || '')).toLowerCase(), vws: (c.modes || []).map((m, vi) => ({ vi, zh: m.mz || '', en: m.me || '', t: ((m.mz || '') + ' ' + (m.me || '')).toLowerCase() })).filter(v => v.t.trim()) });   /* ㊼-5 搜尋也找代號、主讀數名、別名；視圖名另外放，搜到時標出是哪個視圖 */ tiles += `<button type="button" class="mp-t${sg === 'new' ? ' sg' : ''}" data-mi="${idx}"><span class="mp-m">${HRC(c.hr)}${NWC(c)}${sg ? `<span class="mp-sg${sg === 'on' ? ' on' : ''}" data-tip="${esc(L2(g2[0].tz, g2[0].te))}${g2.length > 1 ? esc(T('（另有 ' + (g2.length - 1) + ' 則）', ' (+' + (g2.length - 1) + ' more)')) : ''}"><i aria-hidden="true"></i>${sg === 'on' ? T('持續中', 'Ongoing') : T('異動', 'Signal')}</span>` : ''}</span><span class="mp-s"></span><span class="mp-nm">${esc(T(c.zh, c.en))}</span><span class="mp-hv" hidden></span>${sg ? `<span class="mp-sw${sg === 'on' ? ' on' : ''}">${g2.map(q => esc(L2(q.tz, q.te))).join(T('；', '; '))}</span>` : ''}<span class="mp-r">${ln ? `<b class="mp-l" style="--lc:var(--${TN[ln][2]})"${lvTip(vw)}>${T(TN[ln][0], TN[ln][1])}${lvm(vw)}</b>` : ''}<span class="mp-x">${esc(mapVal(c))}</span></span></button>`; }));
       if (tiles) html += `<section class="mp-sec"><h4><span>${p2(c2)}</span>${CHI(ch.id) ? ICS(ch.id, 'ch') : ''}${esc(T(ch.zh, ch.en))}<small>${esc(T(ch.qz, ch.qe))}</small></h4><div class="mp-g">${tiles}</div></section>`; });
     $('#oc-mapg').innerHTML = html + `<p class="mp-e" id="oc-mape" hidden>${T('沒有符合的圖。試試別的字，或清空搜尋。', 'No chart matches. Try another word or clear the search.')}</p>`;
     $$('.mp-t', $('#oc-mapg')).forEach(b2 => { MAP[+b2.dataset.mi].el = b2; });

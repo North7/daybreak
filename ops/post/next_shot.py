@@ -51,6 +51,22 @@ def catalog():
     return cat
 
 
+MOVED = {('cvdd', 4): ('mbars', 0), ('mvrvb', 2): ('mbars', 1), ('floors', 2): ('awloss', 0), ('floors', 3): ('awloss', 1), ('whale', 5): ('whale', 3), ('whale', 6): ('whale', 4)}   # 2026-12-22 檢視搬家（和網站 page.html 的 MV 一致）；併掉的整張卡讀 data/next.js 的 mk
+
+
+def moved(it):
+    """舊代號（併進別張的卡、搬走的檢視）換成現在的 k＋m；沒搬過的原樣回傳"""
+    k, m = it.get('k'), it.get('m')
+    try: s = open(os.path.join(S.REPO, 'data', 'next.js'), encoding='utf-8').read(); mk = json.loads(s[s.index('{'):s.rindex('}') + 1]).get('mk') or {}
+    except (OSError, ValueError): return it
+    if not mk: return it   # 網站資料還是合併之前的：照舊
+    if k in mk: to = (mk[k][0], mk[k][1] + int(m or 0))
+    elif str(m).isdigit() and (k, int(m)) in MOVED: to = MOVED[(k, int(m))]
+    else: return it
+    if to != (k, m): print(f'注意：{k}' + (f' m={m}' if m is not None else '') + f' 搬到 {to[0]} m={to[1]}', file=sys.stderr)
+    return dict(it, k=to[0], m=to[1])
+
+
 def open_card(ws, c, lang):
     """整頁重載、切到那一頁，等那張卡片出現（標題對得上才算，避免還停在上一頁同位置的卡片）"""
     S.goto(ws, '')
@@ -151,7 +167,7 @@ def main():
     with S.browser(jobs.get('width', 1440), H=jobs.get('height', 1000), theme='dark', lang=lang) as (ws, view):
         ws.call('Emulation.setEmulatedMedia', features=[{'name': 'prefers-color-scheme', 'value': 'dark'}, {'name': 'prefers-reduced-motion', 'value': 'reduce'}])
         for it in jobs['items']:
-            k = it['k']; c = cat.get(k); name = it.get('out', k); fx = it.get('view') == 'fx'; share = str(it.get('view', '')).startswith('share')
+            name = it.get('out', it['k']); it = moved(it); k = it['k']; c = cat.get(k); fx = it.get('view') == 'fx'; share = str(it.get('view', '')).startswith('share')
             def fail(why): print('ERROR', name, k, why, file=sys.stderr); fails.append(name)
             if not c: fail('data/next.js 裡沒有這個代號（--list 可查）'); continue
             if BLOCK(c['ch_id'], k): fail('出場框架的卡片不截（社群內容不放出場框架）'); continue
