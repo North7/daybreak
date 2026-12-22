@@ -3,9 +3,11 @@
 
 一把尺量全部的卡：找出決定這張卡偏向的那個讀數，看它現在落在自己近 4 年（不足 4 年就用全部）的哪個百分位，
 離中間越遠越強：
-- 3 強烈：落在最極端的 5%（第 5 百分位以下或第 95 百分位以上）
-- 2 明顯：落在最極端的 15%
+- 3 強烈：近 4 年和手上全部的歷史都落在最極端的 1%（第 1 百分位以下或第 99 百分位以上），而且至少有 4 年資料
+- 2 明顯：近 4 年落在最極端的 5%
 - 1 略偏：其他（剛過門檻、或只是看正負號的規則讀數其實不大）
+2026-12-22 使用者：「調嚴」。原本是 5%／15%、只看近 4 年，12 月急跌時 58 張裡 36 張是強烈（12/6 到過 79%），分不出輕重。2016 年起每兩週回算：
+平常的中位數舊標準 7%、新標準 0%；2018/12 熊底新標準 38%。只把門檻縮到 1% 還有 20 張；再加「歷史上也要最極端」，2015、2018 更低過的（冪律、MVRV 估值帶）和只有兩三年資料的（ETF 類）就不會是強烈。
 只有偏多、偏空才分級；中性不分。強度說的是讀數多極端，不是之後漲跌的把握（把握看卡上的回測）。
 沒有夠長歷史的卡（只有一張快照、或資料不到 90 個點、不到 11 個月）不分級，頁面上照舊只寫偏多／偏空，滑過看法會說明為什麼不分級（2026-12-03）。
 快照、模型或看狀態、沒有歷史可排的：liq、oi、path、pullback、legs、miners、treasury；還在累積的：pr-asia、pcr、ivt、fedmkt、svd、book（滿 11 個月自動分級）。
@@ -20,7 +22,8 @@ SP 每張卡的設定：(模式, 讀數, 轉換)
 import bisect
 
 WIN, MINPT, MINSPAN = 1461, 90, 330   # 至少 90 個點、跨 11 個月以上（只有幾個月的資料，排名說不了「極端」）
-CUT3, CUT2 = 90, 70          # 離中間的距離（0–100）：≥90＝最極端 5%，≥70＝最極端 15%
+CUT3, CUT2 = 98, 90          # 離中間的距離（0–100）：≥98＝最極端 1%，≥90＝最極端 5%
+FULL = 3.9                   # 資料至少幾年才可能是「強烈」
 
 
 def _r(a, b): return lambda r: (r[a] / r[b] - 1) * 100 if r[a] and r[b] else None   # 價格離某條線幾 %
@@ -169,29 +172,36 @@ def _tf(pts, tf):
     return out
 
 
-def _lvl(p):
+def _lvl(p, pa=None, yrs=None):
+    """p＝近 4 年百分位，pa＝全部歷史的百分位，yrs＝歷史幾年（pa、yrs 沒給＝讀數本身就是百分位，只看 p）"""
     e = abs(p - 50) * 2
-    return 3 if e >= CUT3 else 2 if e >= CUT2 else 1
+    if e >= CUT3 and (pa is None or ((p - 50) * (pa - 50) > 0 and abs(pa - 50) * 2 >= CUT3 and yrs >= FULL)): return 3
+    return 2 if e >= CUT2 else 1
+
+
+def _pp(p): return round(p, 1) if p < 5 or p > 95 else round(p)   # 靠近兩端留一位小數：1.4 寫成 1 會看不出為什麼不算強烈
+
+
+def _rank(w, v): return 100.0 * (sum(1 for q in w if q < v) + sum(1 for q in w if q == v) / 2.0) / len(w)
 
 
 def measure(c, tone, L, X=None):
-    """回傳 dict(lv＝1–3, lp＝百分位, ly＝用了幾年的歷史)；量不到回傳 None"""
+    """回傳 dict(lv＝1–3, lp＝近 4 年百分位, ly＝用了幾年的歷史, la＝全部歷史的百分位, lt＝全部歷史幾年)；量不到回傳 None"""
     sp = SP.get(c.get('k'))
     if isinstance(sp, dict): sp = sp.get(tone)
     if not sp: return None
     if sp[0] == 'ref':
         o = (X or {}).get(sp[1]); return measure(o, tone, L, X) if o else None
     if sp[0] == 'pct':
-        p = float(sp[1](c, L)); return dict(lv=_lvl(p), lp=round(p), ly=4)
+        p = float(sp[1](c, L)); return dict(lv=_lvl(p), lp=_pp(p), ly=4)
     mode, get, tf = sp
     pts = _tf(_pts(c, mode, get, L, X), tf)
     if len(pts) < MINPT: return None
     x, v = pts[-1]
     win = [(xx, vv) for xx, vv in pts if xx > x - WIN]; w = [vv for _, vv in win]
     if len(w) < MINPT or x - win[0][0] < MINSPAN or len(set(round(q, 9) for q in w)) < 10: return None
-    lo = sum(1 for q in w if q < v); eq = sum(1 for q in w if q == v)
-    p = 100.0 * (lo + eq / 2.0) / len(w)
-    return dict(lv=_lvl(p), lp=round(p), ly=round((x - win[0][0]) / 365.25, 1))
+    p, pa, yrs = _rank(w, v), _rank([vv for _, vv in pts], v), (x - pts[0][0]) / 365.25
+    return dict(lv=_lvl(p, pa, yrs), lp=_pp(p), ly=round((x - win[0][0]) / 365.25, 1), la=_pp(pa), lt=round(yrs, 1))
 
 
 def apply(chapters, L):

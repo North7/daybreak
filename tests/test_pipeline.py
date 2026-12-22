@@ -118,6 +118,15 @@ _ch = [dict(id='cycle', groups=[dict(zh='g', charts=[dict(k='p6', zh='A', hz='h'
 layout.merge(_ch); _c = _ch[0]['groups'][0]['charts'][0]
 eq('清單搬進第一個檢視', ('list' in _c, 'list' in _c['modes'][0], [m['mz'] for m in _c['modes']]), (False, True, ['現在排第幾', 'Z']))
 
+# ── 12. 強度（lean_str，2026-12-22 調嚴）：強烈＝近 4 年和全部歷史都最極端 1%、至少 4 年資料 ──
+import lean_str
+eq('兩個都最極端', lean_str._lvl(0.5, 0.8, 10), 3)
+eq('歷史上更低過', lean_str._lvl(0.5, 1.5, 10), 2)
+eq('資料只有三年', lean_str._lvl(0.5, 0.5, 3), 2)
+eq('兩邊方向相反不算', lean_str._lvl(0.5, 99.5, 10), 2)
+eq('近 4 年最極端 5%', [lean_str._lvl(p, p, 10) for p in (4.9, 5.1, 95.1)], [2, 1, 2])
+eq('讀數本身是百分位', [lean_str._lvl(p) for p in (99.5, 96, 60)], [3, 2, 1])
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
