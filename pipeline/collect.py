@@ -1855,6 +1855,7 @@ try:
     for k_, f_ in (('gold_dd', lambda: _i19.gold_dd(_px19, [['2011-06-08', 29.6]] + _md19['cycle_tops'])),
                    ('dxy_ev', lambda: _i19.dxy_ev(_px19)), ('okx_ls', lambda: _i19.okx_ls(LAST, _px19)),
                    ('sopr_z', lambda: _i19.sopr_z(BV, _px19)), ('reclaim', lambda: _i19.reclaim(_px19, _md19['cycle_tops'], _md19['cycle_bottoms'])),
+                   ('crash', lambda: __import__('crash_range').build(_px19)),   # 2026-12-23 急跌後的區間（dd 卡的檢視）
                    ('cvdd_ex', lambda: _i19.cvdd_ex(BV, _px19, (R.get('moves') or {}).get('days'), _cv19['v'], _cv19['now']['d'])),
                    ('etf_x', lambda: _i19.etf_x(_px19, __import__('etf_src').fetch()[0], min(LAST, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'etf.json'))).get('last_complete') or LAST), ((R.get('mining') or {}).get('btc_day') or 450)))):
         try: R['i19'][k_] = f_()

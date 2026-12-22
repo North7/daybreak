@@ -127,6 +127,19 @@ eq('兩邊方向相反不算', lean_str._lvl(0.5, 99.5, 10), 2)
 eq('近 4 年最極端 5%', [lean_str._lvl(p, p, 10) for p in (4.9, 5.1, 95.1)], [2, 1, 2])
 eq('讀數本身是百分位', [lean_str._lvl(p) for p in (99.5, 96, 60)], [3, 2, 1])
 
+# ── 13. 急跌後的區間（crash_range，2026-12-23）──
+import crash_range
+_P = [100.0] * 8 + [70.0] + [75.0] * 15 + [80.0] + [90.0] * 5 + [65.0] + [66.0] * 100   # 第 8 天急跌見低、第 25 天向上突破、第 30 天又跌破區間底
+_D = [(dt.date(2020, 1, 1) + dt.timedelta(i)).isoformat() for i in range(len(_P))]
+_I = crash_range.lows(_D, _P); _a = crash_range.after(_P, 8)
+eq('急跌的低點', _I[0], 8)
+eq('區間、突破日、又跌破', (_a['lo'], _a['hi'], _a['b'], _a['up'], _a['fail'], _a['newlow'], _a['full']), (70.0, 80.0, 17, True, True, True, True))
+eq('只跌 15% 不算急跌', crash_range.lows(_D, [100.0] * 8 + [85.0] * (len(_P) - 8)), [])
+_n = crash_range.build(dict(zip(_D[:20], _P[:20])))['now']
+eq('還沒滿 16 天＝成形中', (_n['st'], _n['day'], _n['lo']), ('forming', 11, 70))
+_n = crash_range.build(dict(zip(_D[:25], _P[:25])))['now']
+eq('滿 16 天還沒突破', (_n['st'], _n['day'], _n['hi']), ('in', 16, 80))
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
