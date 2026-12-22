@@ -585,6 +585,6 @@
     "vol": "Neutral: expected volatility is still high for the year but has cooled since the early-December spike, and near and far expiries are level. Pricing for 3/26 puts even odds on $36.1K–$54.2K.",
     "oi": "Leaning bearish: positions cluster in the 12/25 expiry, but max pain at $60,000 is too far away to mean much. Puts cost more than calls and buyers have favored them for 54 days, a guard against more downside.",
     "fng": "Bearish: the market is still in extreme fear, if slightly less than a week ago. After first drops into this zone, price rose in just 7 of 17 cases over 30 days. A move back above 25 would end it.",
-    "basis3m": "Neutral: the futures premium has paid less than Treasuries for 15 days, so institutions have little reason to run the trade. Past days like this were higher 90 days later 47% of the time, no real signal."
+    "basis3m": "Neutral: buying spot and selling futures now pays less than holding Treasuries, and the premium has shrunk since its November high, so institutions have little reason to run the trade. It gives no price direction."
   }
 }
