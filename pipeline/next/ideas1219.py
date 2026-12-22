@@ -5,7 +5,7 @@
   lsa     OKX 大戶部位 vs 帳戶
   oih     各交易所 7 天
   sopr    Z 分數（Bitview）
-  dd      熊底之後多久站回前高
+  dd      熊底之後多久站回前高；急跌後的區間（flows.i19.crash，2026-12-23 加）
   stk     以黃金計價的回撤
   levels  主要買家的成本
   pcr     25Δ 蝶式（清單多一列，12/19 起累積）
@@ -60,7 +60,7 @@ def late(chapters):
 
 def apply(L, dn, X):
     I = (L.get('flows') or {}).get('i19') or {}; done = []
-    for name, f in (('etf', _etf), ('lsa', _lsa), ('oih', _oih), ('sopr', _sopr), ('dd', _dd), ('stk', _stk), ('levels', _levels),
+    for name, f in (('etf', _etf), ('lsa', _lsa), ('oih', _oih), ('sopr', _sopr), ('dd', _dd), ('dd', _crash), ('stk', _stk), ('levels', _levels),
                     ('pcr', _pcr), ('miners', _miners), ('cvdd', _cvdd), ('rloss', _rloss), ('oi', _oi), ('book', _book)):
         try:
             if X.get(name) and f(L, I, dn, X[name]) is not False: done.append(name)
@@ -230,6 +230,52 @@ def _dd(L, I, dn, c):
       de='What it is: past bear lows lined up as day 0, with price divided by the highest close before the low (the prior top), to show how long getting back took. It answers "how long is the wait after the bottom". '
          'How to read it: the x-axis is days after the low, the y-axis how far below the prior high price was (log scale; 0%% means back); labelled points are the first close back above it. The thick line is this cycle, counted from the %s low. '
          'Caveats: only three cycles; bear lows are known only afterwards, this cycle\'s low is not confirmed and a lower low would restart the count; each cycle being faster does not mean the next will be. A reading only.' % (now['low'] if now else '—')))
+
+
+# ── dd：急跌後的區間（2026-12-23，crash_range.py）──
+def _crash(L, I, dn, c):
+    """低點對齊成第 0 天。看法管整張卡（剛創新低／回撤多深），這個檢視只給位置和過去怎麼走，不另外表態"""
+    x = I.get('crash')
+    if not x or not x.get('eps'): return False
+    s, b, n, w = x['sum'], x['base'], x.get('now'), x['w']; P0 = lambda v: '0%' if abs(v) < .5 else S0(v); bd = int(s['brk'] + .5)
+    pc = lambda a, q: round(100 * a / q); hold = s['up'] - s['fail']
+    fr = [pc(q['fail'], q['up']) for q in x['alt'] if q['up']] + [pc(s['fail'], s['up'])]; fz = '%d%%–%d%%' % (min(fr), max(fr))
+    EP = x['eps']; bad = [e for e in EP if e['up'] and e['fail']]; badz = '、'.join(YM(e['low']) for e in bad); bade = ', '.join(e['low'][:7] for e in bad)
+    sers = [dict(zh=e['low'], en=e['low'], col='up' if e['up'] and not e['fail'] else 'dn', faint=1, nor=1, rows=e['rows']) for e in EP] + \
+           [dict(zh='中位數', en='Median', col='ink', w=2, op=1, rows=x['med'])]
+    its, band = [], None
+    if n:
+        sers.append(dict(zh='現在', en='Now', col='c3', w=2.8, op=1, rows=n['rows']))
+        band = [1, round(n['hi'] / n['lo'], 4), 'c3']   # 這次的區間畫成色帶；「現在」用藍色，不和結局的紅綠同色系
+        ST = dict(forming=('區間還在成形', 'the range is still forming'), up=('第 %s 天向上突破' % n['b'], 'broke up on day %s' % n['b']), down=('第 %s 天跌破區間底' % n['b'], 'broke down on day %s' % n['b']),
+                  back=('向上突破後又跌破區間底', 'broke up, then fell below the range'))
+        ST['in'] = ('還沒突破', 'no break yet'); z, e = ST[n['st']]; rg = '%s–%s' % (U(n['lo']), format(n['hi'], ','))
+        its.append(('這次的區間', 'This range', rg, rg, 'neu',
+                    '%s 收盤見到 %s，今天是第 %d 天，%s。最新收盤 %s，離區間頂 %s、離區間底 %s。' % (YMD(n['low']), U(n['lo']), n['day'], z, U(n['v']), S1((n['hi'] / n['v'] - 1) * 100), S1((n['lo'] / n['v'] - 1) * 100)),
+                    'The low close was %s on %s; today is day %d and %s. The latest close is %s: %s to the top of the range, %s to the bottom.' % (U(n['lo']), n['low'], n['day'], e, U(n['v']), S1((n['hi'] / n['v'] - 1) * 100), S1((n['lo'] / n['v'] - 1) * 100))))
+        hz, he, hs = '急跌低點後第幾天', 'Days since the crash low', dict(v='第 %d 天' % n['day'], ve='Day %d' % n['day'], f='txt')
+        sz = '急跌後的區間是 %s，第 %d 天，%s；過去向上突破有 %d/%d 次在 90 天內又跌破區間底，不是買賣訊號。' % (rg, n['day'], z, s['fail'], s['up'])
+        se = 'The post-crash range is %s, day %d, %s. Past upward breaks fell back below the range within 90 days %d of %d times: not a trading signal.' % (rg, n['day'], e, s['fail'], s['up'])
+    else:
+        hz, he, hs = '向上突破後守住的次數', 'Upward breaks that held', dict(v='%d / %d' % (hold, s['up']), f='txt')
+        sz = '現在不在急跌後的區間裡；過去 %d 次向上突破，%d 次在 90 天內又跌破區間底。' % (s['up'], s['fail']); se = 'Not in a post-crash range now. Of %d past upward breaks, %d fell back below the range within 90 days.' % (s['up'], s['fail'])
+    its += [('向上突破之後', 'After an upward break', '%d / %d' % (s['fail'], s['up']), '%d / %d' % (s['fail'], s['up']), 'neu',
+             '%s 年以來 %d 次急跌，%d 次先向上突破，其中 %d 次在 90 天內又跌破區間底（%s）。突破後 90 天的漲跌中位數是 %s，隨便挑一天是 %s：%s。' % (x['since'], s['n'], s['up'], s['fail'], badz, P0(s['r90']), P0(b['any90']), '突破本身沒有比較好' if s['r90'] <= b['any90'] + 3 else '比隨便挑一天好，但次數很少'),
+             'Of %d crashes since %s, %d broke upward first and %d of those fell back below the range within 90 days (%s). The median move 90 days after the break was %s, against %s from any day: %s.' % (s['n'], x['since'], s['up'], s['fail'], bade, P0(s['r90']), P0(b['any90']), 'a break is no edge by itself' if s['r90'] <= b['any90'] + 3 else 'better than any day, but on few cases')),
+            ('低點守不守得住', 'Did the low hold', '%d / %d' % (s['newlow'], s['n']), '%d / %d' % (s['newlow'], s['n']), 'neu',
+             '%d 次裡有 %d 次，90 天內收盤跌破了那個低點。突破的日子中位數是低點後第 %d 天（區間要先走滿 %d 天，所以最早是第 %d 天）。' % (s['n'], s['newlow'], bd, w, w + 1),
+             'In %d of %d cases price closed below that low within 90 days. The median break came on day %d after the low (the range needs %d days to form, so day %d is the earliest possible).' % (s['newlow'], s['n'], bd, w, w + 1))]
+    _modes(c, '和歷史高點比', 'Against the all-time high').append(dict(mz='急跌後的區間', me='Range after a crash', hz=hz, he=he, hs=hs,
+      xy=dict(xk='days', log=1, f='rpc', z0=['低點', 'Low', 'low'], series=sers, **(dict(band=band) if band else {}),
+              leg=([['c3', '現在這次', 'This time', 'line'], ['c3', '這次的區間 %s' % rg, 'This range %s' % rg, 'box']] if n else []) + [['ink', '%d 次的中位數' % s['n'], 'Median of %d' % s['n'], 'line'], ['up', '淡線：向上突破後守住（%d 次）' % hold, 'Faint: broke up and held (%d)' % hold, 'line'],
+                   ['dn', '淡線：突破後又跌破，或先往下（%d 次）' % (s['n'] - hold), 'Faint: fell back, or broke down first (%d)' % (s['n'] - hold), 'line']]),
+      say=own(its, sz, se),
+      dz='這是什麼：%d 天內跌 %d%% 以上算一次急跌。把每次急跌的最低收盤對齊成第 0 天，看價格之後在多寬的區間裡盤整、往哪邊突破。區間是低點起 %d 天的最高和最低收盤。'
+         '怎麼看這張圖：橫軸是低點後第幾天，縱軸是比低點高或低多少（對數刻度，0%% 就是低點收盤）。藍線是現在這次，藍色的帶是這次的區間；沒有顏色的粗線是中位數。綠色淡線是向上突破後 90 天都沒跌破區間底，紅色淡線是突破後又跌破，或一開始就往下；漲到低點兩倍以上的部分不畫，統計照算。'
+         '要保留的地方：低點要過 %d 天才確認，區間成形時價格常已離開最低點；只有 %d 次。急跌換幾種定義，向上突破後又跌破的比例在 %s 之間。這張只看位置，不指方向。只作讀值。' % (x['win'], -x['drop'], w, w, s['n'], fz),
+      de='What it is: a fall of %d%% or more within %d days counts as a crash. Each crash\'s lowest close is lined up as day 0, to show how wide a range price then moved in and which way it broke. The range is the highest and lowest close over the %d days from the low. '
+         'How to read it: the x-axis is days after the low, the y-axis how far above or below the low (log scale; 0%% is the low close). The blue line is this time and the blue band its range; the uncoloured thick line is the median. Faint green lines broke up and stayed above the range for 90 days; faint red ones fell back below it, or broke down first; lines stop once price doubles from the low, but the counts use the full data. '
+         'Caveats: a low takes %d days to confirm, by which time price has often moved away from it; only %d cases. Under other definitions of a crash, the share of upward breaks that failed ranges over %s. It shows position, not direction. A reading only.' % (-x['drop'], x['win'], w, w, s['n'], fz)))
 
 
 # ── stk：以黃金計價的回撤 ──
