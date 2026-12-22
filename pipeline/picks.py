@@ -607,6 +607,9 @@ SKIP_PANELS = {
 #   PANELS 的鍵（cycle/dawn 這種）照舊當 id 用（picks.json、history.json 都是這個）；sel 是舊版的圖 id，
 #   對到新版圖代號靠 data/next.js 的 old 表（網站 build.py 產生，舊網址轉新版也用同一張表），網站改對照就跟著改。
 #   對不到新版、新版目前沒資料、不能放大（分享模式開不了）或在出場分頁的面板不推（NEW_MISS，plan 的 skip 裡列出原因）。
+_MK = {}
+
+
 def _next_catalog():
     try:
         s = open(P('data', 'next.js'), encoding='utf-8').read(); D = json.loads(s[s.index('{'):s.rindex('}') + 1])
@@ -616,6 +619,9 @@ def _next_catalog():
     for c in D['site']['chapters']:
         for gr in c.get('groups') or []:
             for x in gr.get('charts') or []: cat[x['k']] = dict(ch=c['id'], na=bool(x.get('na')), fx=not x.get('nofx'))
+    for o, (k, _) in (D.get('mk') or {}).items():   # 2026-12-22 併進別張的卡：舊代號照用（網址和 next_shot.moved 都會轉到那個檢視）
+        if k in cat: cat.setdefault(o, cat[k])
+    _MK.update(D.get('mk') or {})
     return D.get('old') or {}, cat
 
 
@@ -639,6 +645,8 @@ def _next_modes():
             except Exception: continue
             names = [x.get('mz') or '' for x in arr if isinstance(x, dict)]
             if len(names) > 1: out[k] = names
+    for o, (k, i) in _MK.items():   # 舊代號的 m 從它在新卡的第一個檢視算起
+        if len(out.get(k, [])[i:]) > 1: out[o] = out[k][i:]
     return out
 
 

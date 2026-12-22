@@ -127,7 +127,7 @@ def shoot_next(items, lang, Fn):
         with SS.browser(1440, H=1000, theme='dark', lang=lang) as (ws, view):
             ws.call('Emulation.setEmulatedMedia', features=[{'name': 'prefers-color-scheme', 'value': 'dark'}, {'name': 'prefers-reduced-motion', 'value': 'reduce'}])
             for n, k, st, title in items:
-                c = cat.get(k)
+                st = NS.moved(dict(st, k=k)); k = st['k']; c = cat.get(k)   # 2026-12-22 併掉的卡、搬走的檢視換成現在的代號
                 why = ('data/next.js 裡沒有這個代號（next_shot.py --list 可查）' if not c else '出場框架的卡片不截' if NS.BLOCK(c['ch_id'], k)
                        else '這張卡片目前沒有資料' if c['na'] else '這張卡片不能放大' if not c['fx'] else '')
                 if why: print('ERROR', n, k, why); continue
