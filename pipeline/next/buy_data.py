@@ -550,6 +550,7 @@ def build(L, N, E, dn, X):
         x = f.get('rc_liq')
         if not has(x): return NA('rcliq', '資金流入：已實現市值 30 日變化', 'Capital inflow: realized cap, 30-day change', '已實現市值（flows.rc_liq）', 'the realized cap series (flows.rc_liq)')
         rows = x['rows']; t0 = rows[0][0]; cap = x.get('realized_cap_usd_b')
+        bl = (x.get('bleed') or {}).get('rows'); rows = [[r[0], r[1]] for r in bl if r[0] >= t0] if bl else rows   # 2026-12-22 近 400 天逐日（原本每 3 天一點，「負值已經幾天」會少算兩天）
         return dict(k='rcliq', zh='資金流入：已實現市值 30 日變化', en='Capital inflow: realized cap, 30-day change', hz='30 日變化' + ('（已實現市值 %.2f 兆美元）' % (cap / 1000) if cap else ''), he='30-day change' + (' (realized cap $%.2fT)' % (cap / 1000) if cap else ''),
           f='ps2', rng=0, rows=thin(rows, 1), ser=[ser(1, zh='30 日變化', en='30-day change', t='sign', base=0, w=1.5)],
           spans=[dict(a=max(t0, dn(e['start'])), b=dn(e['end']) + 1, col='dn', op=.08) for e in x.get('episodes') or [] if dn(e['end']) >= t0],
@@ -715,6 +716,11 @@ def build(L, N, E, dn, X):
                 format(int(round(fv['vol_musd'] / 100)), ','), '流入' if u >= 0 else '流出', abs(u), md(fv['date']), 100 - fv['pct_own'] if u < 0 else fv['pct_own'], '低' if u < 0 else '高', md(lo['d']), sp(lo['v']), sp(fv['prev5']))
             fe = 'Over the last 30 sessions the ETFs traded $%sB, and net %s came to about %.1f%% of that (through %s). %s than on %.0f%% of days since launch; the 60-day low was %s on %s, and five sessions ago it was %s. The ratio tracks the past month or so of price and says little about what comes next; a reading only.' % (
                 format(int(round(fv['vol_musd'] / 1000)), ','), 'inflow' if u >= 0 else 'outflow', abs(u), md(fv['date']), 'Lower' if u < 0 else 'Higher', 100 - fv['pct_own'] if u < 0 else fv['pct_own'], sp(lo['v']), md(lo['d']), sp(fv['prev5']))
+            v5 = fv.get('vol5')
+            if v5:   # 2026-12-22 成交熱不熱：只說高低，不表態（回測低量和高量之後的漲跌差別不穩）
+                hot = '偏冷清' if v5['pct1y'] <= 25 else '偏熱' if v5['pct1y'] >= 75 else '不算冷也不算熱'; hoe = 'on the quiet side' if v5['pct1y'] <= 25 else 'on the busy side' if v5['pct1y'] >= 75 else 'neither quiet nor busy'
+                fz += '最近 5 個交易日成交 %s 億美元，前 5 天是 %s 億；近一年有 %d%% 的時間比現在低，%s。' % (format(int(round(v5['musd'] / 100)), ','), format(int(round(v5['prev'] / 100)), ','), v5['pct1y'], hot)
+                fe += ' The last 5 sessions traded $%.1fB, against $%.1fB in the 5 before; %d%% of the past year was lower, so %s.' % (v5['musd'] / 1000, v5['prev'] / 1000, v5['pct1y'], hoe)
             items.append(('淨流入佔成交', 'Net flow / volume', sp(u), sp(u), 'down' if u < 0 else 'up', fz, fe))
             fmode = [dict(mz='佔成交', me='Share of volume', hz='近 30 個交易日淨流入佔成交額', he='30-session net flow as a share of volume', f='pct1', rows=[[r[0], r[1], pxm.get(r[0])] for r in fv['rows']], p=2, hero=0,
                           ser=[ser(1, zh='淨流入佔成交', en='Net flow / volume', t='sign', base=0, w=1.5)], refs=[dict(v=0, col='k2', solid=1, zh='0：進出一樣多', en='0: inflows equal outflows')], zones=[], marks=[],

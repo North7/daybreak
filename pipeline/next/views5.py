@@ -9,6 +9,7 @@
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
   rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）；每次跌破之後（oc_data 的 _eps，2026-12-14 加）
   qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）；誰在搬（_qwho：對得到的交易所搬移 vs 其餘，2026-12-21 加）
+  rcliq   翻正時離底多遠（_bleed：rc_bleed.py，2026-12-22 加）
 沒做的：月度報酬（格子卡，不能加圖）；算力價格歷史 2026-12-13 另開卡 hashp（sell_data）；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
 from say_data import own
 
@@ -217,6 +218,9 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
     try:
         if _awc(bv.get('awc'), X.get('floors'), dn): done.append('floors awc')
     except Exception as e: print('  views5 floors awc:', str(e)[:120])
+    try:
+        if _bleed(((L.get('flows') or {}).get('rc_liq') or {}).get('bleed'), X.get('rcliq'), dn): done.append('rcliq bleed')
+    except Exception as e: print('  views5 rcliq bleed:', str(e)[:120])
 
     # ── lqv：佔未平倉 ──
     c = X.get('lqv'); oh = (d.get('oi_hist') or {}).get('rows') or []
@@ -445,6 +449,53 @@ def _awc(a, c, dn):
               '%s of awake capital is at a loss%s: a zone of pain. After each cycle\'s first crossing of %g%%, price still fell %s more; it does not time the low.' % (P1_(a['v']), (', above the %g%% line' % thl) if on else (', 30-day high %s' % P1_(a['hi30'])), thl, ('%d%%–%d%%' % (round(-max(g['worst'] for g in fd)), round(-min(g['worst'] for g in fd)))) if fd else 'further')),
       dz='這是什麼：和「常動的幣虧多少」同一套加權（還常移動的幣算得重，久放不動的幾乎不算），但每顆幣再乘上買進成本，看的是「還會動的錢」有多少比例在虧損；另一頭就是在獲利的比例（兩個加起來 100%%）。怎麼看這張圖：線是在虧損的比例；綠底是 %g%% 以上在虧損，紅底是 %g%% 以上在獲利，這兩條線是外面常用的門檻，不是我們挑的。價格上的綠圈是每一段第一次超過 %g%% 的那天，紅圈是每一段第一次獲利超過 %g%% 的那天。要保留的地方：綠圈之後多半還有一段跌，紅圈之後多半還在漲，兩個都不是進出場的時間點；樣本只有幾輪。只作讀值。' % (thl, thp, thl, thp),
       de='What it is: the same weighting as "Awake supply at a loss" (coins that still move count more, long-dormant coins hardly at all), but each coin is multiplied by its cost basis, so it shows what share of money that still moves is underwater; the other side is the share in profit (the two sum to 100%%). How to read it: the line is the share at a loss; green shading is %g%%+ at a loss and red is %g%%+ in profit, two commonly used thresholds, not ones we tuned. Green rings on price mark the first day of each stretch above %g%%; red rings mark the first day of each stretch with profit above %g%%. Caveats: price usually fell further after green rings and kept rising after red ones, so neither times an entry or exit; only a few cycles of data. A reading only.' % (thl, thp, thl, thp)))
+    return True
+
+
+def _bleed(b, c, dn):
+    """2026-12-22 rcliq 視圖「翻正時離底多遠」（運營轉來的建議；pipeline/rc_bleed.py）：同一條 30 日變化拉到 2011 年，標出歷次縮超過 4% 的期間，
+    和之後第一次翻正那天價格離低點多遠。讀數、傾向照原本的卡（規則 ㊻：同一個讀數看長歷史），不拿來推這一次會到哪個價位。"""
+    if not (b and c and b.get('rows') and c.get('rows')): return False
+    P = [e for e in b['eps'] if not e.get('open')]; cur = next((e for e in b['eps'] if e.get('open')), None); now = b['rows'][-1]; th = b['th']; aj = b.get('adj') or {}
+    if len(P) < 3: return False
+    md = lambda d: '%d/%d' % (int(d[5:7]), int(d[8:10])); S2 = lambda v: ('%+.2f%%' % v).replace('-', '−'); T = '%g%%' % abs(th); ln = '−' + T
+    I = lambda v: '%d%%' % round(v); u0, u1 = min(e['up'] for e in P), max(e['up'] for e in P); l0, l1 = min(e['late'] for e in P), max(e['late'] for e in P)
+    done_ = [e for e in P if e['after_hit'] > -10]; more = [e for e in P if e['after_hit'] <= -10]; X_ = b.get('extra') or []; bad = [e for e in X_ if e['broke']]
+    ref = lambda: dict(v=th, col='dn')
+    ms = _modes(c, '30 日變化', '30-day change'); c['refs'] = (c.get('refs') or []) + [ref()]
+    c['dz'] += '虛線是 30 天縮 %s 的位置，過去到過那裡的幾次，看「翻正時離底多遠」這個檢視。' % T; c['de'] += ' The dashed line marks a 30-day drop of %s; see the "How late the turn is" view for the past cases.' % T
+    v = now[1]
+    if cur:
+        nz = '30 天 %s，%s 起縮超過 %s，還沒翻正。' % (S2(v), md(cur['hit']), T); ne = '%s over 30 days; the drop passed %s on %s and has not turned positive yet.' % (S2(v), T, cur['hit'])
+        if aj:
+            lo, hi = sorted((aj['med'], aj['batch']))
+            nz += '其中有交易所搬錢包：舊幣換地址會照當天價格重新計價，看起來像有人撤資。扣掉 %s 這幾天，大約是 %s 到 %s，%s。' % ('、'.join(md(x) for x in aj['days']), S1(hi), S1(lo), '還是超過 %s' % T if hi <= th else '就不一定超過 %s' % T)
+            ne += ' Part of it is exchanges moving wallets: old coins sent to a new address are repriced that day and look like money leaving. Without %s it is roughly %s to %s, %s.' % (', '.join(x[5:] for x in aj['days']), S1(hi), S1(lo), 'still past %s' % T if hi <= th else 'not clearly past %s' % T)
+    else:
+        nz = '30 天 %s，現在不在縮超過 %s 的期間裡。' % (S2(v), T); ne = '%s over 30 days; not in a stretch that passed %s.' % (S2(v), T)
+    its = [('現在', 'Now', S2(v), S2(v), 'neu', nz, ne),   # 中性：大標會挑第一條有方向的，這個檢視要講翻正晚多少
+           ('翻正那天，價格離低點', 'Price above the low when it turned', '+%s 到 +%s' % (I(u0), I(u1)), '+%s to +%s' % (I(u0), I(u1)), 'neu',
+            '2011 年起縮超過 %s 的有 %d 次：%s。比最低收盤晚了 %d 到 %d 天，之後一年%s。' % (T, len(P), '、'.join('%s 年 +%s' % (e['turn'][:4], I(e['up'])) for e in P), l0, l1, '都沒有再跌破那個低點' if not any(e['broke'] for e in P) else '有 %d 次再跌破那個低點' % sum(e['broke'] for e in P)),
+            'Since 2011 it has passed %s %d times: %s. That was %d to %d days after the lowest close, and %s within the following year.' % (T, len(P), ', '.join('+%s in %s' % (I(e['up']), e['turn'][:4]) for e in P), l0, l1, 'price never broke that low' if not any(e['broke'] for e in P) else 'price broke that low %d times' % sum(e['broke'] for e in P)))]
+    its.append(('剛縮超過 %s 的時候' % T, 'When it first passed %s' % T, '%d / %d' % (len(more), len(P)), '%d / %d' % (len(more), len(P)), 'neu',
+                '%d 次裡有 %d 次之後還再跌一大段（%s），另外 %d 次低點就在附近（%s）。所以縮得兇不代表已經見底。' % (len(P), len(more), '、'.join('%s 年 −%s' % (e['hit'][:4], I(-e['after_hit'])) for e in more), len(done_), '、'.join(e['hit'][:4] + ' 年' for e in done_)),
+                '%d of %d times price still had a long way to fall (%s); the other %d were close to the low (%s). A sharp drop does not mean the bottom is in.' % (len(more), len(P), ', '.join('−%s in %s' % (I(-e['after_hit']), e['hit'][:4]) for e in more), len(done_), ', '.join(e['hit'][:4] for e in done_))))
+    its = [its[1], its[0], its[2]]   # 第一條是這個檢視的大標
+    capz = '%s 這條線是看過歷史才畫的，次數也只有 %d 次。' % (ln, len(P)); cape = 'The %s line was drawn after seeing the history, and there are only %d cases.' % (ln, len(P))
+    if X_:
+        capz += '改成 −%g%% 會多出 %d 次（%s），其中 %d 次翻正之後價格又跌破低點。' % (abs(b['alt']), len(X_), '、'.join(YM(e['turn']) for e in X_), len(bad))
+        cape += ' At −%g%% there would be %d more (%s), and in %d of them price broke the low after the turn.' % (abs(b['alt']), len(X_), ', '.join(e['turn'][:7] for e in X_), len(bad))
+    end = lambda e: dn(e['turn']) if e.get('turn') else b['rows'][-1][0] + 1
+    ms.append(dict(mz='翻正時離底多遠', me='How late the turn is', hz='30 日變化', he='30-day change', f='ps2', p=2, npc=1, rng=0, hero=0, rows=b['rows'], dom=[-12, 20], zones=[], bands=[],
+      ser=[ser(1, zh='30 日變化', en='30-day change', t='sign', base=0, w=1.3)], refs=[ref()],
+      spans=[dict(a=dn(e['start']), b=end(e), col='dn', op=.14) for e in b['eps']],
+      marks=[dict(d=dn(e['turn']), v=e['px_turn'], on='p', col='up', up=1, zh='+' + I(e['up']), en='+' + I(e['up'])) for e in P],
+      leg=[['up', '30 天變化翻正那天（字：價格比低點高多少）', 'The day the 30-day change turned positive (label: how far price was above the low)', 'ring'], ['dn', '從轉負到翻正，中間縮超過 %s 的期間' % T, 'From turning negative to turning positive, where it passed %s' % T, 'box']],
+      src='CoinMetrics · {d} · 2011 起', srce='CoinMetrics · {d} · since 2011',
+      say=own(its, '資金翻正都比價格低點晚：過去 %d 次翻正時，價格已經比低點高 %s 到 %s。' % (len(P), I(u0), I(u1)),
+              'Money has always turned later than price: in the past %d cases price was already %s to %s above its low.' % (len(P), I(u0), I(u1))),
+      dz='這是什麼：和前一個檢視同一個數字（已實現市值，也就是所有幣照最後一次移動的價格加起來，30 天變了多少），拉長到 2011 年。怎麼看這張圖：虛線是縮 %s 的位置；紅底是錢流出、而且曾經碰到這條線的期間，價格上的綠圈是之後第一次翻正的那天，旁邊的字是當時價格比那段最低收盤高多少。漲幅超過 20%% 的部分截掉，早年的數字很大。要保留的地方：%s換一家資料，翻正那天多半差一兩天，2015 年差了三個多月；用 Bitview 的資料算，離低點是 44%% 到 74%%。這張回答的是「等資金回來會晚多少」，不是這一次價格會走到哪裡。只作讀值。' % (T, capz),
+      de='What it is: the same number as the previous view (realized cap, all coins valued at the price they last moved, and how much it changed in 30 days), extended back to 2011. How to read it: the dashed line is a %s drop, and red shading marks stretches where money was leaving and that line was reached; green rings on price mark the first day it turned positive again, labelled with how far price was above the lowest close of that stretch. Readings above 20%% are cut off, as the early years were very large. Caveats: %s On another data provider the turning day usually shifts by a day or two, but by more than three months in 2015; on Bitview data the gap is 44%% to 74%%. This answers how late you are if you wait for money to return, not where price goes this time. A reading only.' % (T, cape)))
     return True
 
 

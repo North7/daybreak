@@ -58,7 +58,8 @@ def fvr(tb, vol):
         rows.append([dn(D[i]), round(sum(tb[d] for d in w) * 1e6 / sum(vol[d] for d in w) * 100, 2)])
     xs = [r[1] for r in rows]; v = xs[-1]
     lo60 = min(range(max(0, len(xs) - 60), len(xs)), key=lambda i: xs[i])
-    return dict(date=D[-1], n=FVR_N, v=v, prev5=xs[-6], prev10=xs[-11], pct_own=round(sum(x < v for x in xs) / len(xs) * 100, 1),
+    w5 = [sum(vol[d] for d in D[i - 4:i + 1]) for i in range(4, len(D))]   # 2026-12-22 近 5 個交易日成交額（運營轉來的建議：併進「佔成交」的讀數，不另開檢視）
+    return dict(vol5=dict(musd=round(w5[-1] / 1e6), prev=round(w5[-6] / 1e6), pct1y=round(sum(x < w5[-1] for x in w5[-250:]) / len(w5[-250:]) * 100)), date=D[-1], n=FVR_N, v=v, prev5=xs[-6], prev10=xs[-11], pct_own=round(sum(x < v for x in xs) / len(xs) * 100, 1),
                 lo60=dict(d=D[lo60 + FVR_N - 1], v=xs[lo60]), vol_musd=round(sum(vol[d] for d in D[-FVR_N:]) / 1e6), rows=rows)
 
 
