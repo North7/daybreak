@@ -95,6 +95,11 @@ eq('翻正時離底多遠、晚幾天', (_E[0]['up'], _E[0]['late'], _E[0]['turn
 eq('沒縮到門檻不算', rc_bleed.episodes(_D, [100] * 8, [1, -1, -2, 1, 1, 1, 1, 1], -4), [])
 eq('30 天內沒有搬錢包日就不出扣除後的數字', rc_bleed.adj([(dt.date(2020, 1, 1) + dt.timedelta(i)).isoformat() for i in range(40)], [100.0] * 40, []), None)
 
+# ── 10. etf.py 寫進 flows 的欄位，build.py 也要帶（2026-12-22：build.py 後跑，漏帶 etf_fvr，「佔成交」檢視在正式網站上一直沒出現）──
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline')
+_keys = __import__('re').findall(r"lat\['flows'\]\['(\w+)'\]", open(os.path.join(_R, 'etf.py'), encoding='utf-8').read()); _bs = open(os.path.join(_R, 'build.py'), encoding='utf-8').read()
+eq('etf.py 的欄位 build.py 都有帶', [k for k in _keys if "'%s':" % k not in _bs], [])
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
