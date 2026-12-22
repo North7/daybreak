@@ -3886,7 +3886,7 @@ function initOC() {
   const cmpStep = st => { if (!CMP) return; CMP.d = st === 0 ? tE : Math.max(tE - CMP.rg, Math.min(tE, CMP.d + st)); cmpAt(); };
   const cmpRow = (rows, d) => { let lo = 0, hi = rows.length - 1, b = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (rows[m][0] <= d) { b = m; lo = m + 1; } else hi = m - 1; } return b; };
   function cmpDraw() { const box = $('#oc-cmp'); if (!box || !CMP) return; const t0 = tE - CMP.rg;
-    box.querySelectorAll('.cm-p').forEach((pn, i) => { const q = CMP.sel[i], svg = pn.querySelector('svg'), g = pn.querySelector('.cm-g'); pn._q = q; if (!q) { svg.innerHTML = ''; return; }
+    box.querySelectorAll('.cm-p').forEach((pn, i) => { const q = CMP.sel[i], svg = pn.querySelector('.cm-g svg'), g = pn.querySelector('.cm-g'); pn._q = q; if (!q) { svg.innerHTML = ''; return; }
       pn.querySelector('.cm-n').innerHTML = q.k === '_px' ? `<span>${esc(T(q.zh, q.en))}</span>` : `<button type="button" class="rl-j" data-cmj="${esc(q.ch)}" data-sgk="${esc(q.k)}">${esc(T(q.zh, q.en))}${IC('go')}</button>${q.hz && q.hz !== q.zh ? `<small>${esc(T(q.hz, q.he))}</small>` : ''}`;
       const R = q.rows.filter(r => r[0] >= t0 - 7 && r[0] <= tE), W = g.clientWidth || 600, H = g.clientHeight || 140, xr = W - 60, X = d => 4 + (d - t0) / CMP.rg * (xr - 8), lg = q.k === '_px' && CMP.rg > 400;
       if (R.length < 2) { svg.innerHTML = `<text x="8" y="${H / 2}" class="cm-tx">${T('這段期間沒有資料', 'No data in this range')}</text>`; pn._G = null; return; }
