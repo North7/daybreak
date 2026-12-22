@@ -1,16 +1,16 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/agepl",
-   "chart": "data/picks/onchain-agepl.png",
-   "chart_en": "data/picks/onchain-agepl-en.png",
+   "id": "deriv/prem",
+   "chart": "data/picks/deriv-prem.png",
+   "chart_en": "data/picks/deriv-prem-en.png",
    "name": {
-    "zh": "各幣齡已實現獲利／虧損",
-    "en": "Realized profit/loss by holding age"
+    "zh": "選擇權買方權利金差",
+    "en": "Options buyer premium spread"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=agepl"
+   "link": "https://daybreak.aronlab.dev/app/?k=prem"
   }
  ]
 }

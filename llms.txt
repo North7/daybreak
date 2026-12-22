@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 160 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 20, 2026 close, No.76.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 21, 2026 close, No.77.
 
 ## Latest reading
 
-The bounce isn't holding and the odds still favor lower: price spent one day above $46,772, its third failure in two weeks. — Short-term bearish: likely to probe lower, 17 of 35 short-term indicators bearish; Sunday's drop was leveraged longs leaving, and people buying spot at market price did not step in. Long-term bullish: likely in the bottom zone, 19 of 31 long-term indicators bullish and price below the market's average cost (MVRV 0.93). Turning point: a close back above $46,772 puts 155-day-plus holders out of loss; below the $43,028 low is a new low, with nearly all newer holders in loss.
+Odds still favor lower, and a big stock rally didn't help: market sellers of spot sold a net 3,759 BTC Monday, with the $43,028 low under $2,000 away. — Short-term bearish: likely to probe lower, 17 of 35 short-term indicators bearish; US stocks rose a fourth day and market selling on Coinbase did not stop. Long-term bullish: likely in the bottom zone, 20 of 31 long-term indicators bullish and miner income at a three-year low (Puell multiple 0.51). Turning point: a close back above $46,689 puts 155-day-plus holders out of loss; below $44,000 nearly everyone who bought in the past month is in loss, with the $43,028 low next.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)
