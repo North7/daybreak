@@ -57,12 +57,13 @@ MOVES = [
 # 2026-12-15 研究庫（使用者看了精簡方案「照建議做」）：回測沒有比任一天好、只當背景、和別張重複、資料太短還沒回測的卡，
 # 從原本的段搬到該頁最後一段「研究庫」（group 帶 lab=1）。page.html 把這段收成一列、點了才展開；頁面和日報的偏向張數不算這段（build._qa_tally、brief.py）。
 # 資料照每天更新、網址照舊、找圖搜得到。以後的新卡照 README.md「加卡門檻和研究庫」，不符合的直接加進這裡。
+# 2026-12-23 cyccmp（和前幾輪比）、volspk（DVOL 暴衝之後）移進來：兩張自己的看法就寫「只是背景」「暴衝之後結果對半」，沒有方向。
 LAB = {
-    'cycle': ['simd', 'wkst', 'agex', 'wma', 'capeff', 'long', 'mon', 'yrs'],
+    'cycle': ['simd', 'wkst', 'agex', 'wma', 'capeff', 'long', 'mon', 'yrs', 'cyccmp'],
     'lv': ['bookimb'],
     'sell': ['oldpl', 'qexp'],
     'buy': ['ssro', 'move', 'jpy', 'gliq', 'ndd', 'pmi', 'staby', 'whcorr', 'pr-neg', 'r2y', 'txu', 'stkg'],
-    'lev': ['basis3m', 'bfx', 'oieth', 'hlw', 'wiki'],
+    'lev': ['basis3m', 'bfx', 'oieth', 'hlw', 'wiki', 'volspk'],
 }
 LAB_G = dict(zh='研究庫', en='Research shelf', sz='回測不指方向、只當背景，或資料還太短的圖：照常每天更新，不算進這一頁的偏向張數',
              se='Charts whose backtests show no edge, that are background only, or whose data is still too short: updated daily, not counted in this page\'s lean tally', lab=1)
