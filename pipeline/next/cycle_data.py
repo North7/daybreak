@@ -373,12 +373,12 @@ def build(L, N, E, dn, X):
         tp_, bt_ = tm['top'], tm['bottom']; th_[-1][2:7] = [tp_['signal'], tp_.get('heat', th_[-1][3]), tp_.get('timing', th_[-1][4]), bt_['signal'], bt_.get('cold', th_[-1][6])]
     tmt = [dict(d=dn(d_), col='k2', dash='4 3') for d_ in tm['hist'].get('tops') or []]; tmb = [dict(d=dn(d_), col='k2', dash='4 3') for d_ in tm['hist'].get('bottoms') or []] + ([dict(d=dn(tm['hist']['low']['date']), col='up', dash='1 3', op=.9)] if (tm['hist'].get('low') or {}).get('date') else [])
     X['tmh'] = dict(k='tmh', zh='Tidemark 分數的歷史', en='Tidemark scores over time', _m=1 if TMB else 0,   # 底部分數比較高時預設打開「底部視角」（_m 是網站記目前檢視的欄位）
-      dz='這是什麼：外部模型 Tidemark（見上一張）兩個分數的歷史，2011 年起每週、近一年每天，可以看過去頂部和底部前後分數升到多高、提前多久亮。'
+      dz='這是什麼：外部模型 Tidemark 兩個分數（各自怎麼算，見「今天的分數」）的歷史，2011 年起每週、近一年每天，可以看過去頂部和底部前後分數升到多高、提前多久亮。'
          '怎麼看：「頂部視角」粗線是頂部分數，另一條實線是熱度（估值多貴），灰虛線是時間（離以前頂部出現的時間多近），橫線是 50 窗口和 70 警戒，直虛線是歷次頂部。「底部視角」粗的綠線是底部分數，藍線是冷度（估值多便宜），橫線是 50 底部區，直虛線是歷次底部，綠色點線是這一輪到目前的低點。'
-         '要保留的地方：歷史是用現在的規則回算的，不是當時真的這樣亮；有些指標 2012 年底以後才有，之前只有熱度。最後一天用的是 Tidemark 當天的即時讀數（和上一張卡同一個數），回算的歷史在同一天可能差幾分。',
-      de='What it is: the history of the two scores from the outside model Tidemark (see the previous card), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. '
+         '要保留的地方：歷史是用現在的規則回算的，不是當時真的這樣亮；有些指標 2012 年底以後才有，之前只有熱度。最後一天用的是 Tidemark 當天的即時讀數（和「今天的分數」同一個數），回算的歷史在同一天可能差幾分。',
+      de='What it is: the history of the two scores from the outside model Tidemark (how they are built: see Today\'s scores), weekly since 2011 and daily for the past year, to see how high they rose around past tops and bottoms and how early. '
          'Reading it: in the top view the thick line is the top score, the other solid line is heat (how expensive) and the grey dashes are timing (how close to when past tops came); horizontal lines mark the 50 window and 70 alert, vertical dashes past tops. In the bottom view the thick green line is the bottom score and the blue line is cold (how cheap); the horizontal line is the 50 bottom zone, vertical dashes past bottoms, and the green dotted line this cycle\'s low so far. '
-         'Caveats: the history is back-calculated under today\'s rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark\'s live reading for that day (the same figure as the previous card); the back-calculated history can differ by a few points on the same day.',
+         'Caveats: the history is back-calculated under today\'s rules, not what it showed at the time; some inputs start in late 2012, before which only heat exists. The last day uses Tidemark\'s live reading for that day (the same figure as in Today\'s scores); the back-calculated history can differ by a few points on the same day.',
       modes=[dict(mz='頂部視角', me='Top view', rows=th_, p=1, f='n1', dom=[0, 100], hero=2, ser=[ser(4, zh='時間', en='Timing', col='k2', dash='4 3', w=1), ser(3, zh='熱度', en='Heat', col='c5', w=1.2), ser(2, zh='頂部分數', en='Top score', col='dn', w=2)], refs=[dict(v=50, col='k2', zh='50 窗口', en='50 window'), dict(v=70, col='k2', zh='70 警戒', en='70 alert')], vl=tmt, leg=[['k2', '歷次週期頂部', 'Past cycle tops', 'dash']]),
              dict(mz='底部視角', me='Bottom view', rows=th_, p=1, f='n1', dom=[0, 100], hero=1, ser=[ser(6, zh='冷度', en='Cold', col='c3', w=1.2), ser(5, zh='底部分數', en='Bottom score', col='up', w=2)], refs=[dict(v=50, col='k2', zh='50 底部區', en='50 bottom zone')], vl=tmb, leg=[['k2', '歷次週期底部', 'Past cycle bottoms', 'dash'], ['up', '這一輪目前的低點', 'This cycle\'s low so far', 'dash']])])
     # ── 底部訊號 ──
@@ -967,7 +967,7 @@ def build(L, N, E, dn, X):
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
     G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
-         grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 兩張頂部和底部都看', 'How close to a top; the two Tidemark cards cover bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
+         grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 那張頂部和底部都看', 'How close to a top; the Tidemark card covers bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['blist', 'lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),
          grp('和歷史比', 'Against history', '和前幾輪、和模型比', 'Against past cycles and models', ['cyccmp', 'mvrvh', 'mrsi', 'dd', 'capeff', 'path', 'long', 'mon', 'yrs'])]
     s1 = dw['stats'][k] if k < len(dw['stats']) else {}
