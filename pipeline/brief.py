@@ -81,7 +81,7 @@ try:
             if not _v: continue
             _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[_v[0]] += 1; _st = _LS.get(_k); _e['cards'].append([_k, _v[0], _v[1]] + ([_st] if _st else []))
             if _st and _st >= 2 and _v[0] in ('up', 'down'): _e['strong'][_v[0]] += 1
-    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數在自己近 4 年排多極端；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒。pages 是按頁數，頁面不等於時間長度：sell＋buy＋lev 要寫「賣壓、買盤、槓桿三頁」，不能寫「短線三頁」；hz 是按看法管多久（s 短線／m 中線／l 長線，和找圖的篩選同一套），講「短線」就用 hz.s', pages=_lv, hz=_hz)
+    out['leans'] = dict(note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數排多極端：3＝近 4 年和全部歷史都在最極端 1%，2＝近 4 年最極端 5%，2026-12-22 調嚴，和之前的張數不能直接比；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒。pages 是按頁數，頁面不等於時間長度：sell＋buy＋lev 要寫「賣壓、買盤、槓桿三頁」，不能寫「短線三頁」；hz 是按看法管多久（s 短線／m 中線／l 長線，和找圖的篩選同一套），講「短線」就用 hz.s', pages=_lv, hz=_hz)
 except Exception as _e:
     out['leans'] = dict(error=repr(_e))
 # 2026-12-02 日報三層：X 日報的「位置」兩行（市場階段＋往下一階段的進度、ETF 7 個交易日）照這裡抄，和分享圖同一份（pipeline/post_facts.py）
