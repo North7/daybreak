@@ -140,6 +140,25 @@ eq('還沒滿 16 天＝成形中', (_n['st'], _n['day'], _n['lo']), ('forming', 
 _n = crash_range.build(dict(zip(_D[:25], _P[:25])))['now']
 eq('滿 16 天還沒突破', (_n['st'], _n['day'], _n['hi']), ('in', 16, 80))
 
+# ── 14. 選擇權權利金差（opt_flow，2026-12-23）：大宗／組合單先互抵、只算價外 ──
+import opt_flow
+def _t(name, side, usd, **k): return dict(timestamp=k.pop('ts', 1782000000000), instrument_name=name, direction=side, price=usd / 45000, amount=1, index_price=45000, **k)
+_c, _G = dict(days={}, net={}), {}
+for _x in [_t('BTC-25DEC26-40000-P', 'buy', 100), _t('BTC-25DEC26-60000-P', 'buy', 9000), _t('BTC-25DEC26-60000-C', 'buy', 50), _t('BTC-25DEC26-40000-C', 'buy', 700),   # 單筆：價外才算
+           _t('BTC-25DEC26-42000-P', 'buy', 300, block_trade_id='B1'), _t('BTC-25DEC26-38000-P', 'sell', 120, block_trade_id='B1'),   # 買賣權價差：淨付 180
+           _t('BTC-25DEC26-38000-P', 'buy', 120, block_trade_id='B2'), _t('BTC-25DEC26-42000-P', 'sell', 300, block_trade_id='B2'),   # 了結：淨收，算 0
+           _t('BTC-25DEC26-70000-C', 'buy', 40, combo_trade_id=7), _t('BTC-25DEC26-80000-C', 'sell', 10, combo_trade_id=7),
+           _t('BTC-25DEC26-70000-C', 'buy', 999, block_trade_id='B3', ts=1782000009000)]: opt_flow._add(_c, _G, _x)
+_k = opt_flow._fold(_c, _G, 1782000005000); _r = next(iter(_c['days'].values()))
+eq('互抵後的價外買權、賣權', [round(v) for v in _r[5:]], [80, 280])
+eq('沒互抵的總額不變', round(_r[1]), 9520)
+eq('剛成交的大宗留到下一批', list(_k), ['B3'])
+_c['days'][next(iter(_c['days']))] = [1, 2, 3, 4, 5]; opt_flow._add(_c, _G, _t('BTC-25DEC26-40000-P', 'buy', 100)); opt_flow._fold(_c, _G)
+eq('舊格式的列不混進新欄位', len(next(iter(_c['days'].values()))), 5)
+_q = {(dt.date(2026, 1, 1) + dt.timedelta(i)).isoformat(): [9e6, 9e8, 0, 0, 1, 3e6, 1e6] for i in range(40)}; _q['2025-12-31'] = [1, 1, 1, 1, 1]
+_v = opt_flow.prem_viz(dict(days=_q), {d: 100 for d in _q}, '2026-02-09')
+eq('只用新欄位', (_v['net'], _v['run'], _v['since'], _v['gross']['put'], _v['after']['pos']['med']), (2.0, 40, '2026-01-01', 900.0, 0.0))
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')

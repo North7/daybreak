@@ -2,7 +2,9 @@
 ① 選擇權 Gamma 曝險（依履約價）：Deribit 每個合約的未平倉 × Black-Scholes gamma × 價格² × 1%，正負號用「推算的做市商部位」：
    逐筆成交裡主動方（taker）買進＝客戶買、做市商賣，所以做市商部位 ≈ −（主動買進 − 主動賣出）的累計，再限制在未平倉以內。
    正 Gamma＝做市商逆勢對沖（漲了賣、跌了買），價格容易被吸住；負 Gamma＝順勢對沖，波動會被放大。推算、只作讀值。
-② 選擇權買方權利金差：每天主動買進買權（call）付出的權利金 − 主動買進賣權（put）付出的權利金（美元）。正＝錢押上漲，負＝買下跌保護。
+② 選擇權買方權利金差：每天主動買進價外買權（call）付出的權利金 − 主動買進價外賣權（put）付出的權利金（美元）。正＝錢押上漲，負＝買下跌保護。
+   2026-12-23 改算法：同一筆大宗／組合單的買賣先互抵（買權、賣權各自抵，抵完是淨賣就算 0），而且只算價外合約。
+   之前只加總「買進」那一腿：12/21、12/22 的大額賣權買進約九成配著賣出更高行權價的賣權（價差單），被當成有人買下跌保護。
 ③ OKX 現貨主動買賣差（主動買進量 − 主動賣出量，BTC）：OKX rubik 公開統計（日線是 UTC+8 的日界；Binance 從本站伺服器連不到）。
 資料：Deribit history API（逐筆成交，免費、不用金鑰）、OKX rubik。快取 coc_cache/deribit_flow.json、okx_taker.json（每日工作流程會一起提交）。
 第一次建立快取要回補一年的逐筆成交（約 2,000 次請求，本機跑一次）；之後每天只補前一天。"""
@@ -39,29 +41,51 @@ def _load(p, empty):
     except Exception: return empty
 
 
+def _add(c, G, x):
+    """一筆成交記進快取。days 每列：主動買 call、主動買 put、主動賣 call、主動賣 put（美元）、筆數、
+    互抵後的價外 call、價外 put（美元，2026-12-23 起；舊列只有前五欄，畫圖時跳過）。大宗／組合單先放進 G，由 _fold 抵完再加"""
+    p = _parse(x['instrument_name'])
+    if not p: return
+    d = dt.datetime.fromtimestamp(x['timestamp'] / 1000, dt.timezone.utc).date().isoformat()
+    usd = x['price'] * x['amount'] * x['index_price']; buy = x['direction'] == 'buy'; put = p[2] != 'C'
+    row = c['days'].setdefault(d, [0] * 7)
+    row[(0 if buy else 2) + put] += usd; row[4] += 1
+    c['net'][x['instrument_name']] = c['net'].get(x['instrument_name'], 0) + (x['amount'] if buy else -x['amount'])
+    if len(row) < 7 or not (p[1] <= x['index_price'] if put else p[1] >= x['index_price']): return   # 只算價外
+    g = x.get('block_trade_id') or x.get('combo_trade_id')
+    if g:
+        e = G.setdefault(str(g), [d, x['timestamp'], 0, 0]); e[2 + put] += usd if buy else -usd
+    elif buy: row[5 + put] += usd
+
+
+def _fold(c, G, before=None):
+    """互抵完的大宗／組合單加進當天；同一筆的各腿時間差在幾毫秒內，before 之後的留著等下一批（可能還有腿沒抓到）。回傳留下的"""
+    keep = {}
+    for g, e in G.items():
+        if before is not None and e[1] >= before: keep[g] = e; continue
+        row = c['days'].get(e[0])
+        if row and len(row) >= 7: row[5] += max(e[2], 0); row[6] += max(e[3], 0)
+    return keep
+
+
 def update_trades(now=None, backfill_days=365, max_pages=4000, log=print):
     """把逐筆成交補到現在：每天的權利金（主動買／賣 × 買權／賣權，美元）、每個合約的主動方向淨量。回傳快取"""
     now = now or dt.datetime.now(dt.timezone.utc)
     c = _load(DF_CACHE, {})
     if not c.get('last_ts'): c = dict(days={}, net={}, last_ts=int((now.timestamp() - backfill_days * 86400) * 1000), tail=[])
-    t0, t1 = c['last_ts'], int(now.timestamp() * 1000); seen = set(c.get('tail') or []); pages = 0
+    t0, t1 = c['last_ts'], int(now.timestamp() * 1000); seen = set(c.get('tail') or []); pages = 0; G = c.get('grp') or {}
     while t0 < t1 and pages < max_pages:
         r = _get(HIST.format(t0, t1))['result']; T = r.get('trades') or []; pages += 1
         for x in T:
             if x['trade_id'] in seen: continue
             seen.add(x['trade_id'])
-            p = _parse(x['instrument_name'])
-            if not p: continue
-            d = dt.datetime.fromtimestamp(x['timestamp'] / 1000, dt.timezone.utc).date().isoformat()
-            usd = x['price'] * x['amount'] * x['index_price']; buy = x['direction'] == 'buy'
-            row = c['days'].setdefault(d, [0, 0, 0, 0, 0])   # 主動買 call、主動買 put、主動賣 call、主動賣 put（美元）、筆數
-            row[(0 if buy else 2) + (0 if p[2] == 'C' else 1)] += usd; row[4] += 1
-            c['net'][x['instrument_name']] = c['net'].get(x['instrument_name'], 0) + (x['amount'] if buy else -x['amount'])
+            _add(c, G, x)
         if not T or not r.get('has_more'): t0 = t1; break
         nt = T[-1]['timestamp']
         if nt <= t0: nt = t0 + 1   # 同一毫秒超過 1000 筆時往前推，避免卡住
         t0 = nt; seen = {x['trade_id'] for x in T if x['timestamp'] >= nt}   # 下一頁從同一毫秒開始，這幾筆會再出現一次
         if pages % 200 == 0: log(f'deribit trades: {pages} pages, at {dt.datetime.fromtimestamp(t0 / 1000, dt.timezone.utc):%Y-%m-%d %H:%M}')
+    c['grp'] = {g: [e[0], e[1], round(e[2]), round(e[3])] for g, e in _fold(c, G, t0 - 5000).items()}
     c['last_ts'] = t0; c['tail'] = sorted(seen)[-200:]
     today = now.date().isoformat()   # 已到期的合約不再需要淨量
     c['net'] = {k: round(v, 1) for k, v in c['net'].items() if (lambda p: p and p[0] > now)(_parse(k)) and abs(v) >= 0.1}
@@ -113,31 +137,36 @@ def gex_viz(opt_result, net, now=None, urpd_band=None, width=2000, span=0.25, ho
 
 
 def prem_viz(cache, px, last, days=365):
-    """選擇權買方權利金差（主動買 call − 主動買 put，百萬美元）與 7 日平均。7 日平均轉負（隔 30 天以上算新的一次）之後 30 天的漲跌。只作讀值"""
+    """選擇權買方權利金差（主動買價外 call − 主動買價外 put，同一筆大宗／組合單先互抵，百萬美元）與 7 日平均。
+    7 日平均轉負（隔 30 天以上算新的一次）之後、以及偏買權／偏賣權的日子之後 30 天的漲跌，和任一天比。只作讀值"""
     dd = cache.get('days') or {}
-    D = [d for d in sorted(dd) if d <= last and d < (cache.get('fetched_utc') or '9')[:10]]   # 當天未收完不放
+    D = [d for d in sorted(dd) if len(dd[d]) >= 7 and d <= last and d < (cache.get('fetched_utc') or '9')[:10]]   # 當天未收完不放
     if len(D) < 30: return None
-    net = {d: (dd[d][0] - dd[d][1]) / 1e6 for d in D}; a7 = {}
+    net = {d: (dd[d][5] - dd[d][6]) / 1e6 for d in D}; a7 = {}
     for i, d in enumerate(D): w = D[max(0, i - 6):i + 1]; a7[d] = sum(net[x] for x in w) / len(w)
     ix = {d: i for i, d in enumerate(D)}
     def fwd(d, n):
         t = dn(d) + n; j = next((k for k in range(ix[d], len(D)) if dn(D[k]) >= t), None)
         return round((px[D[j]] / px[d] - 1) * 100, 1) if j is not None and px.get(D[j]) and px.get(d) else None
+    def summ(v):
+        v = [x for x in v if x is not None]
+        return dict(n=len(v), up=sum(x > 0 for x in v), med=round(st.median(v), 1) if v else None, worst=round(min(v), 1) if v else None)
     flips, prev = [], None
     for i, d in enumerate(D[7:], 7):
         if a7[d] < 0 <= a7[D[i - 1]] and (prev is None or dn(d) - dn(prev) > 30):
             flips.append(dict(date=d, price=round(px[d]) if px.get(d) else None, r30=fwd(d, 30))); prev = d
-    E = D[-days:]; d1 = D[-1]
-    rows = [[dn(d), round(px[d]) if px.get(d) else None, round(net[d], 1), round(a7[d], 1), round(dd[d][0] / 1e6, 1), round(dd[d][1] / 1e6, 1)] for d in E]
+    E = D[-days:]; d1 = D[-1]; f30 = {d: fwd(d, 30) for d in D[6:]}
+    rows = [[dn(d), round(px[d]) if px.get(d) else None, round(net[d], 1), round(a7[d], 1), round(dd[d][5] / 1e6, 1), round(dd[d][6] / 1e6, 1)] for d in E]
     run = 0
-    for d in reversed(E):
+    for d in reversed(D):
         if (a7[d] < 0) == (a7[d1] < 0): run += 1
         else: break
-    r30 = [f['r30'] for f in flips if f['r30'] is not None]
-    return dict(date=d1, net=round(net[d1], 1), a7=round(a7[d1], 1), call=round(dd[d1][0] / 1e6, 1), put=round(dd[d1][1] / 1e6, 1), run=run,
-                flips=flips[-8:], n_flips=len(flips), r30=dict(n=len(r30), up=sum(x > 0 for x in r30), med=round(st.median(r30), 1) if r30 else None, worst=round(min(r30), 1) if r30 else None),
-                since=D[0], rows=rows, src='Deribit',
-                note='每天主動買進買權的權利金 − 主動買進賣權的權利金（Deribit 逐筆成交，美元，UTC 日界）；只作讀值')
+    return dict(date=d1, net=round(net[d1], 1), a7=round(a7[d1], 1), call=round(dd[d1][5] / 1e6, 1), put=round(dd[d1][6] / 1e6, 1), run=run,
+                gross=dict(call=round(dd[d1][0] / 1e6, 1), put=round(dd[d1][1] / 1e6, 1)),   # 沒互抵、含價內的主動買進總額（舊算法），只供對照
+                flips=flips[-8:], n_flips=len(flips), r30=summ([f['r30'] for f in flips]),
+                after=dict(pos=summ([v for d, v in f30.items() if a7[d] >= 0]), neg=summ([v for d, v in f30.items() if a7[d] < 0]), any=summ(list(f30.values()))),
+                since=D[0], rows=rows, src='Deribit', method='net-otm',
+                note='每天主動買進價外買權的權利金 − 主動買進價外賣權的權利金；同一筆大宗或組合單的買賣先互抵（Deribit 逐筆成交，美元，UTC 日界；2026-12-23 改算法，歷史已重算）；只作讀值')
 
 
 def okx_update(now=None):

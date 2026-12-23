@@ -133,14 +133,14 @@
 },
 "prem": {
 "hz": [
-"圖上：每天主動買進買權付的權利金 − 主動買進賣權付的權利金：綠＝買權多，紅＝賣權多；金線是 7 日平均。",
-"怎麼看：長時間為正＝錢在押上漲；轉負＝搶買下跌保護，恐慌時常見，事後看常在相對低點附近（只代表過去）。",
-"小心：資料只有一年；只算主動買方；只有 Deribit。"
+"圖上：每天主動買進價外買權付的權利金 − 主動買進價外賣權付的權利金：綠＝買權多，紅＝賣權多；金線是 7 日平均。同一筆大宗或組合單先把買賣互抵，價差單才不會被當成單純買保險。",
+"怎麼看：為正＝錢在押上漲；為負＝在買下跌保護，恐慌時最多。一年多的資料裡，兩邊之後 30 天的表現都和任一天差不多，所以只看錢押哪邊，不當方向。",
+"小心：資料只有一年多；只有 Deribit；分開下單的價差抵不掉，也看不出是開倉還是平倉。2026/12/23 改過算法，歷史已重算。"
 ],
 "he": [
-"WhatPremium paid by takers buying calls minus puts each day: green = calls lead, red = puts lead; the gold line is the 7-day average.",
-"ReadingPersistently positive means money is betting on upside; turning negative means a rush for downside protection, common in fear and often near relative lows in hindsight (past only).",
-"CaveatOnly a year of data; aggressive buyers only; Deribit only."
+"WhatPremium paid by takers for out-of-the-money calls minus puts each day: green = calls lead, red = puts lead; the gold line is the 7-day average. Buys and sells inside one block or combo trade are netted first, so a spread is not mistaken for plain protection.",
+"ReadingPositive means money is betting on upside; negative means it is buying downside protection, most of all in a panic. In just over a year of data, the 30 days after either side looked like any other day, so it shows where money leans, not direction.",
+"CaveatJust over a year of data; Deribit only; spreads traded leg by leg cannot be netted, and opening and closing trades look the same. The method changed on Dec 23, 2026 and history was recalculated."
 ]
 },
 "fng": {

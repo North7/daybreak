@@ -84,7 +84,7 @@ node tests/smoke_next.js                  # 新版各頁 × 中英 × 桌機／�
 - 參考資料是付費內容，**只存在本機** `.claude/research/subs/`（git 不追蹤）：`index.json`、`catalogue_group1-4.md`（逐張圖的說明）、`img/`。公開 repo、網站、PR、commit 都不能出現參考資料的原文、原圖或出處的人名。
 - 網站上只放用本站資料重做的版本：鏈上版（回調壓力清單、供給分位成本線、已實現虧損峰值背離、鏈上勢能、長短期供給比 30 日變化、資金與價格增量梯度；籌碼分布加雙錨與缺口；短期持有者獲利比例加虧損比例的歷次）、週期版（相對未實現獲利的地板）、衍生品版（Gamma 曝險推算、買方權利金差、OKX 現貨主動買賣差）。每項都附回測，沒有優勢的照寫（例如回調壓力清單、短期持有者虧損 > 60%）。
 - 做不到：BRS、BSS（Glassnode 付費 ML 模型）；交易所流量依轉帳金額分層、實體調整的指標（要付費的實體標籤）；他的 TradingView 付費腳本。
-- `coc_cache/deribit_flow.json`：Deribit 選擇權逐筆成交的每日權利金與每個未到期合約的主動方向淨量（Gamma 曝險的做市商方向靠它）。第一次在本機回補了一年（約 4,400 頁、45 分鐘）；每日管線只補前一天（約 12 頁）。**快取不見時每日管線只補 3 天**，Gamma 曝險的覆蓋率會很低，要在本機重跑 `python3 -c "import opt_flow as F; F.update_trades(backfill_days=366, max_pages=7000)"`（在 pipeline/ 底下）再提交。
+- `coc_cache/deribit_flow.json`：Deribit 選擇權逐筆成交的每日權利金與每個未到期合約的主動方向淨量（Gamma 曝險的做市商方向靠它）。2026-12-23 起 `days` 每列多兩欄：同一筆大宗／組合單互抵後的價外買權、價外賣權，權利金差只用這兩欄；舊五欄的列會被跳過。第一次在本機回補了一年（約 4,400 頁、45 分鐘）；每日管線只補前一天（約 12 頁）。**快取不見時每日管線只補 3 天**，Gamma 曝險的覆蓋率會很低，要在本機重跑 `python3 -c "import opt_flow as F; F.update_trades(backfill_days=366, max_pages=7000)"`（在 pipeline/ 底下）再提交。
 - `coc_cache/okx_taker.json`：OKX 日線（UTC+8 日界）會一直累積，API 本身只給 180 天。
 - **Bitview 依賴變大**（2026-11-06）：鏈上與週期版約 20 張圖靠 Bitview（`bitview.py` 每天約 110 次請求、全表約 70 秒，含 `bv_extra.py` 六項）。Bitview 失敗時用 `coc_cache/bitview.json` 快取，超過 4 天就顯示「本日未取得」，會一次空掉很多張；若常失敗，考慮把部分序列改回 CheckOnChain 或分兩批抓。
 
