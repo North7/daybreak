@@ -6,6 +6,8 @@
    2026-11-15 瘦身：卡片多的頁（週期、價位、賣壓、買盤、槓桿）的卡片另外寫成 data/next-<頁>.js，點到那一頁才載（頁面閒下來時也會先在背景載）。
    data/next.js 裡這幾頁只留每張卡的代號、名稱這些小欄位（ops/post/next_shot.py 的目錄照樣讀得到），和每頁的主圖（桌機分頁卡片上的小圖要用）。
 用法：python3 pipeline/next/build.py（舊的 --no-interp 參數照收，不再有作用）
+      python3 pipeline/next/build.py --tally <輸出檔> [--latest <latest.json>]：只算每張卡今天的看法給日報數張數（pipeline/brief.py），
+      用當天資料、不管網站是不是還停在上一期，除了輸出檔什麼都不寫（2026-12-23）
 每日資料流程（daily.yml）和日報推送後（share.yml）都會跑一次。"""
 # 2026-12-20 repo 瘦身：latest.json、data/next*.js、app/index.html 不在 main，放在 site-data 分支；讀之前先確認工作目錄裡有最新的（pipeline/sdata.py）
 try:
@@ -18,7 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 import subprocess, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
-L = json.load(open(os.path.join(REPO, 'data', 'latest.json'), encoding='utf-8'))
+_arg = lambda f: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else None
+TALLY = _arg('--tally')
+L = json.load(open(_arg('--latest') or os.path.join(REPO, 'data', 'latest.json'), encoding='utf-8'))
 # 2026-12-20 repo 瘦身：latest.json 不在 main，每日判讀的排程改不到它。排程查到 ETF 暫定值時只在 data/etf.json 加一列（partial），這裡補進來
 try:
     _er = json.load(open(os.path.join(REPO, 'data', 'etf.json'), encoding='utf-8')).get('rows') or []; _le = (L.get('flows') or {}).get('etf') or []
@@ -43,7 +47,7 @@ N = _rid(N, False)
 HELD = None
 try:
     _pf = os.path.join(REPO, 'data', 'latest.prev.json')
-    if N.get('date') != L['meta']['bar_date'] and os.path.exists(_pf):
+    if not TALLY and N.get('date') != L['meta']['bar_date'] and os.path.exists(_pf):
         _P = json.load(open(_pf, encoding='utf-8'))
         if _P['meta']['bar_date'] == N.get('date'): HELD = L['meta']['bar_date']; L = _P
 except Exception as e: print('held check failed', e)
@@ -103,6 +107,7 @@ E_ = _rid(json.load(open(os.path.join(REPO, 'data', 'notes.en.json'), encoding='
 import site_data
 SITE = site_data.build(L, N, E_, dn)
 import simdays   # 2026-12-08 歷史相似日卡（simdays.py）：讀各頁卡片已經算好的數列，要在拆卡之前；出錯只印出來、不出卡
+if TALLY: simdays.WF_DAYS = 10**6   # 只算張數時不重跑回測、不寫存檔
 try: print('simdays', simdays.apply(SITE['chapters'], L))
 except Exception as e: print('simdays failed:', e)
 import layout   # 2026-12-07 拆卡和換段（layout.py）：要在讀數、看法、強度、管多久之前
@@ -110,7 +115,7 @@ print('layout', layout.apply(SITE['chapters']))
 import say_data, reads
 _NE = E_
 print('reads', reads.apply(SITE['chapters'], L, N, _NE))   # 2026-11-17 新版自己產生的讀數（reads.py），做好的頁不再用舊版的
-print('say', say_data.attach(SITE['chapters'], L, held=bool(HELD)))
+print('say', say_data.attach(SITE['chapters'], L, held=bool(HELD or TALLY)))   # held 只管 sig_cards 要不要寫 sigcards.json
 import ideas1219; print('ideas1219 late', ideas1219.late(SITE['chapters']))   # 2026-12-19 讀數要等 attach 之後才插得進 say（rloss、oi 的讀數是 attach 才掛上）
 import stale   # 2026-12-20 沿用舊讀數的卡標上資料日期（stale.py）
 try: print('stale', stale.apply(SITE['chapters'], L))
@@ -164,6 +169,9 @@ def _pend_note():
 try: print('pending moves note', _pend_note())
 except Exception as e: print('pending moves note failed:', e)
 _MG = layout.merge(SITE['chapters']); print('merge', _MG)   # 2026-12-22 看法一樣的卡收成一張卡的檢視：要在讀數、強度、說明都掛好之後，計票、翻牌、全景之前
+if TALLY:   # 2026-12-23 日報 08:15 數張數時，網站的卡片檔還停在上一期（HELD），數到前一天的。這裡看法、強度、管多久、併卡都套完了，交給 brief.py 數
+    json.dump(dict(date=L['meta']['bar_date'], notes=N.get('date'), pages={ch['id']: ch.get('groups') or [] for ch in SITE['chapters']}), open(TALLY, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    sys.exit(0)
 def _qa_tally():
     """㊵ 今天頁六張概覽卡的偏向：數那一頁每張圖「我們的看法」的方向（和每段答案同一套：AI 判讀的 lean 已經蓋上去），偏空多就偏空、偏多多就偏多、打平是中性"""
     CH = {ch['id']: ch for ch in SITE['chapters']}; out = {}
