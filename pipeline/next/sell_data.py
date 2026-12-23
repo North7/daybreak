@@ -73,7 +73,7 @@ def build(L, N, E, dn, X):
             e = eps[-1]; rows.append(row('這一段從 %s 開始' % sl(e['start']), 'Current stretch began %s' % e['start'], '%d 天' % e['days'], ve='%d days' % e['days'], col='up', nz='開始那天收盤 %s' % usd(e['price']), ne='Close on the first day: %s' % usd(e['price'])))
         n_ok = x.get('n_ok', sum(1 for it in x['items'] if it.get('ok'))); n = x.get('n', len(x['items']))
         return dict(k='pullback', zh='回調壓力清單', en='Pullback pressure checklist', hz='五盞燈亮了幾盞', he='Lights lit, out of five', hs=dict(v='%d / %d' % (n_ok, n), f='txt', ve='%d of %d' % (n_ok, n)), list=dict(rows=rows),
-                    dz='過去熊市轉牛市的過渡期，回調走到後段時常同時出現這五個條件。前三項每天可以回測，後兩項只看現在。這張清單說的是回調的壓力釋放到哪裡，不是買點。',
+                    dz='過去熊市轉牛市的轉換期，回調走到後段時常同時出現這五個條件。前三項每天可以回測，後兩項只看現在。這張清單說的是回調的壓力釋放到哪裡，不是買點。',
                     de='Five conditions that have tended to show up together late in pullbacks during past bear-to-bull transitions. The first three can be back-tested daily; the last two are current readings only. The list shows how far pullback pressure has been released, not a buy signal.')
 
     # ── 2. 賣壓累積與動能品質（chips.stress）：照 drawSx，動能乘 100 和賣壓畫在同一個 0–100 的高度 ──
