@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """資料流程的驗收測試（2026-12-12 Codex 檢視「建議加進每次發布的驗收」，使用者「接著做」）。
-不連網、不讀正式資料，只測容易改壞、改壞了頁面看不出來的邏輯：
+不連網、不讀正式資料（只有第 15 節拿工作目錄裡的資料算一次，檔案不在就跳過），只測容易改壞、改壞了頁面看不出來的邏輯：
 看法翻轉的「昨天」、記帳認得的立場寫法、平盤算法、昨天價位的四種狀態、ETF 20 日合計的拆解、待核對搬移的窗口、日報用語檢查。
 用法：python3 tests/test_pipeline.py（Site checks 會跑）。"""
-import os, sys
+import json, os, sys
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'pipeline'), os.path.join(R, 'pipeline', 'next')]
@@ -158,6 +158,18 @@ eq('舊格式的列不混進新欄位', len(next(iter(_c['days'].values()))), 5)
 _q = {(dt.date(2026, 1, 1) + dt.timedelta(i)).isoformat(): [9e6, 9e8, 0, 0, 1, 3e6, 1e6] for i in range(40)}; _q['2025-12-31'] = [1, 1, 1, 1, 1]
 _v = opt_flow.prem_viz(dict(days=_q), {d: 100 for d in _q}, '2026-02-09')
 eq('只用新欄位', (_v['net'], _v['run'], _v['since'], _v['gross']['put'], _v['after']['pos']['med']), (2.0, 40, '2026-01-01', 900.0, 0.0))
+
+# ── 15. 日報的看法張數（brief.py，2026-12-23）：用傳進去的那天資料當場算，不讀還停在上一期的網站檔；只算不寫 ──
+_DD = os.path.join(R, 'data'); _LP, _PP = os.path.join(_DD, 'latest.json'), os.path.join(_DD, 'latest.prev.json')
+if os.path.exists(_LP) and os.path.exists(_PP):
+    import subprocess
+    _snap = lambda: {f: os.stat(os.path.join(_DD, f)).st_mtime_ns for f in os.listdir(_DD)}
+    for _nm, _f in (('當天', _LP), ('前一天', _PP)):
+        _o = json.loads(subprocess.run([sys.executable, os.path.join(R, 'pipeline', 'brief.py'), _f], capture_output=True, text=True, check=True).stdout)['leans']
+        if _nm == '當天': _s0 = _snap()   # 第一次可能先拉最新的 site-data，從第二次開始比
+        eq('張數的資料日：' + _nm, (_o.get('source'), _o.get('date')), ('tally', json.load(open(_f, encoding='utf-8'))['meta']['bar_date']))
+        eq('張數有分短中長線：' + _nm, sorted(_o.get('hz') or {}), ['l', 'm', 's'])
+    eq('數張數不寫 data/', _snap(), _s0)
 
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

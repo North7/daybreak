@@ -15,7 +15,7 @@
   2. **文字日報**：另一個排程（UTC 00:15，台北 08:15；2026-11-06 起，原本 00:30）照 `docs/CLAUDE_DAILY.md` 寫 `notes.json`、`notes.en.json`、`x_post.json`。
 - 主要檔案：
   - `pipeline/collect.py`：所有 API 抓取與計算（區塊用 `# G4d.`、`# G9b.` 這類標籤分段）。
-  - `pipeline/build.py`：整理成完整資料 `data/latest.json`，再由 `pipeline/site_data.py` 產生網站實際讀的 `data/site.json`（內容相同、數字表按欄存放，gzip 約小 30%）；`pipeline/brief.py`：給日報的精簡版。
+  - `pipeline/build.py`：整理成完整資料 `data/latest.json`，再由 `pipeline/site_data.py` 產生網站實際讀的 `data/site.json`（內容相同、數字表按欄存放，gzip 約小 30%）；`pipeline/brief.py`（看法張數用 `next/build.py --tally` 以當天資料當場算，不讀還停在上一期的發布檔，2026-12-23）：給日報的精簡版。
   - `pipeline/bitview.py`（Bitview 鏈上資料＋快取）、`pipeline/stage_viz.py`（各圖的資料）、`pipeline/hl_whales.py`（Hyperliquid）、`pipeline/liq_heat.py`（清算熱力圖、2 年範圍、每日多空清算量）、`pipeline/coinalyze.py`（Coinalyze 讀取；key 在 GitHub secret `COINALYZE_API_KEY`，本機 `~/.config/daybreak/coinalyze.key`）。
   - `assets/app.js`（全部頁面與圖，自己寫的 SVG 圖表：`lineChart`、`twoPane`、`panel`、`interpHtml`、`legend`）、`assets/app.css`。
   - 文件：`docs/CLAUDE_DAILY.md`（日報寫法與資料欄位）、`docs/chart-style.md`（圖表風格與配色）、`docs/indicator-ideas.md`（運營記的指標點子）、`README.md`（變更紀錄、資料來源）。
