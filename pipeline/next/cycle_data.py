@@ -52,12 +52,12 @@ def build(L, N, E, dn, X):
                 row('退回熊市的進度', 'Progress back to bear', '%d / %d 天' % (b_, N2), ve='%d / %d days' % (b_, N2), bar=b_ / N2 * 100, col='dn' if b_ else 'k2', nz='連 %d 天收在均線下退回熊市。' % N2, ne='%d straight closes below the MA send it back to bear.' % N2)]
     else:
         cs = st.get('capitulation_seen'); k_ = (1 if cs else 0) + (1 if ar else 0)
-        prog = [row('進入過渡的條件', 'To enter transition', '%d / 2' % k_, ve='%d / 2' % k_, bar=k_ / 2 * 100, col='up' if k_ else 'k2',
+        prog = [row('進入轉換期的條件', 'To enter transition', '%d / 2' % k_, ve='%d / 2' % k_, bar=k_ / 2 * 100, col='up' if k_ else 'k2',
                     nz='投降訊號%s；收盤%s上升的 200 日均線。投降訊號＝創歷史新高之後，30 天淨已實現損益跌破之前 4 年第 3 百分位（淨已實現損益那張的投降線）。' % ('出現過（%s）' % st['cap_date'].replace('-', '/') if cs and st.get('cap_date') else '出現過' if cs else '還沒出現', '站上' if ar else '還沒站上'),
                     ne='Capitulation %s; the close is %s a rising 200-day MA. Capitulation = after an all-time high, 30-day net realized P/L falls below the 4-year 3rd percentile (the capitulation line on the Net Realized Profit/Loss card).' % (('seen (%s)' % st['cap_date']) if cs and st.get('cap_date') else 'seen' if cs else 'not seen yet', 'above' if ar else 'not yet above'))]
     X['stage'] = dict(k='stage', zh='市場階段', en='Market stage', hz=('從 %s 起・鎖定中' if st['stage'] == '牛市' else '從 %s 起') % st['since'].replace('-', '/'), he=('Since %s, locked' if st['stage'] == '牛市' else 'Since %s') % st['since'], hs=dict(v=st['stage'], f='txt', ve=STN.get(st['stage'], st['stage'])),
       list=dict(rows=prog + [row(e['label'], EVN.get(e['id'], e['label']), evv(e), ve=evv(e), col='up' if e['ok'] else 'k2', nz=('成立：' if e['ok'] else '不成立：') + e['cond'], ne='Met' if e['ok'] else 'Not met') for e in st['evidence']['items']]),
-      dz='這是什麼：用最簡單的規則替市場貼標籤，只看價格和 200 日均線（過去 200 天收盤的平均，常被當成長期趨勢線），加上「投降」有沒有出現過（大跌之後大量認賠賣出）。三個階段：熊市 → 過渡 → 牛市。投降出現過、收盤又站上還在往上走的 200 日均線，進入過渡；這樣連 30 天，成為牛市並鎖定。'
+      dz='這是什麼：用最簡單的規則替市場貼標籤，只看價格和 200 日均線（過去 200 天收盤的平均，常被當成長期趨勢線），加上「投降」有沒有出現過（大跌之後大量認賠賣出）。三個階段：熊市 → 轉換期 → 牛市。投降出現過、收盤又站上還在往上走的 200 日均線，進入轉換期；這樣連 30 天，成為牛市並鎖定。'
          '怎麼看：大字是現在的階段；第一列是往下一個階段走的進度，後面六項是其他佐證，綠色代表成立，只作參考、不參與判定。'
          '要保留的地方：鎖定是為了不被短暫跌破洗掉標籤，代價是反應慢：價格跌破均線之後，還會顯示牛市好一段時間。',
       de='What it is: the simplest possible label for the market, using only price against the 200-day MA (the average close of the past 200 days, often used as the long-run trend line) and whether a capitulation (heavy loss-taking after a big fall) has happened. Three stages: bear → transition → bull. A capitulation plus a close above a still-rising 200-day MA starts the transition; 30 straight days of that makes it bull, and it locks. '
@@ -965,7 +965,7 @@ def build(L, N, E, dn, X):
              'How to read it: in Checklist each row is one reading, green if met now and grey if not; the small print gives the line, since when it has been met, and whether it was met within 30 days of the 2015, 2018 and 2022 cycle lows. How many each day shows, from November 2014, how many were met on each day, with price above. '
              'Caveats: many met on one day has always come around cycle lows, but not on the lowest day: price still fell %s after the first such day. Several of the eight are all "price below some cost basis", so they are not independent. Only three cycles; a reading, not a buy signal.' % (ddz or '—'))
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
-    G = [grp('現在的階段', 'Where we are', '熊市、過渡還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
+    G = [grp('現在的階段', 'Where we are', '熊市、轉換期還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 那張頂部和底部都看', 'How close to a top; the Tidemark card covers bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['blist', 'lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),

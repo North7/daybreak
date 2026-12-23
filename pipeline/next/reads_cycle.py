@@ -62,17 +62,17 @@ def stage(L):
         sz = '市場階段是牛市（%s 起）：收盤在 200 日均線上 %.0f%%，長期趨勢往上；但這張只看價格和均線，不看貴不貴。' % (md(s['since']), gap)
         se = 'The market stage is bull (since %s): the close is %.0f%% above the 200-day MA and the long-run trend is up, though this card only looks at price and the average, not at valuation.' % (mde(s['since']), gap)
     elif s['stage'] == '轉換期':
-        sz = '市場在熊市和牛市之間的過渡期（收盤在 200 日均線%s %.0f%%）：還要站穩一段時間才算牛市，跌回均線下就會退回熊市。' % (uz, abs(gap))
+        sz = '市場在熊市和牛市之間的轉換期（收盤在 200 日均線%s %.0f%%）：還要站穩一段時間才算牛市，跌回均線下就會退回熊市。' % (uz, abs(gap))
         se = 'The market is in transition between bear and bull (the close is %.0f%% %s the 200-day MA): it needs to hold above for a while to count as bull, and falling back below sends it back to bear.' % (abs(gap), ue)
     else:
         cs = s.get('capitulation_seen')
-        sz = '市場階段是熊市（收盤在 200 日均線%s %.0f%%）：%s。' % (uz, abs(gap), '投降已經出現過，還差收盤站上往上走的均線，才會進入過渡期' if cs else '還沒看到投降，長期趨勢往下')
+        sz = '市場階段是熊市（收盤在 200 日均線%s %.0f%%）：%s。' % (uz, abs(gap), '投降已經出現過，還差收盤站上往上走的均線，才會進入轉換期' if cs else '還沒看到投降，長期趨勢往下')
         se = 'The market stage is bear (the close is %.0f%% %s the 200-day MA): %s.' % (abs(gap), ue, 'a capitulation has happened; a close above a rising average would start the transition' if cs else 'no capitulation yet, and the long-run trend is down')
     if s['stage'] == '轉換期':
         rz, re_ = '收盤在往上走的 200 日均線上連 30 天，成為牛市；連 5 天收在均線下，退回熊市。', '30 straight closes above a rising 200-day MA make it bull; 5 closes below send it back to bear.'
     else:
-        rz, re_ = (('投降已出現過（%s），收盤站上往上走的 200 日均線就進入過渡期。' % md(s['cap_date']), 'Capitulation has happened (%s); a close above a rising 200-day MA starts the transition.' % mde(s['cap_date'])) if s.get('capitulation_seen') and s.get('cap_date')
-                   else ('要先出現投降，收盤再站上往上走的 200 日均線，才進入過渡期。', 'It needs a capitulation, then a close above a rising 200-day MA, to enter the transition.'))
+        rz, re_ = (('投降已出現過（%s），收盤站上往上走的 200 日均線就進入轉換期。' % md(s['cap_date']), 'Capitulation has happened (%s); a close above a rising 200-day MA starts the transition.' % mde(s['cap_date'])) if s.get('capitulation_seen') and s.get('cap_date')
+                   else ('要先出現投降，收盤再站上往上走的 200 日均線，才進入轉換期。', 'It needs a capitulation, then a close above a rising 200-day MA, to enter the transition.'))
     dn_ = not s['sma200_rising'] and gap < 0
     return sz, se, [
         *([] if lk else [it('下一步', 'What comes next', s['stage'], STN.get(s['stage'], s['stage']), 'neu', rz, re_)]),
@@ -598,7 +598,7 @@ def mon(L):   # 2026-11-25 改寫：只有十幾個樣本，季節性不能當�
 CARDS = dict(dawn=dawn, stage=stage, regime=regime, hnupl=hnupl, rup=rup, aviv=aviv, rrisk=rrisk, pl=pl, p6=p6, p20=p20, pi=pi, tmh=tmh, lthloss=lthloss, npl365=npl365, agecost=agecost, agex=agex, hashr=hashr, cyccmp=cyccmp, capeff=capeff, path=path, long=long, mon=mon)
 # 舊版沒有「怎麼讀」的卡片，這裡補上（中、英各三行內）
 HOWX = {
-    'stage': (['只看兩件事：價格和 200 日均線（過去 200 天收盤的平均），加上「投降」有沒有出現過。', '熊市 → 過渡 → 牛市；牛市成立後鎖定，要在往下走的均線下連 30 天才退回熊市，所以標籤反應慢。', '其他佐證只顯示、不參與判定；這是背景標籤，不指短線方向。'],
+    'stage': (['只看兩件事：價格和 200 日均線（過去 200 天收盤的平均），加上「投降」有沒有出現過。', '熊市 → 轉換期 → 牛市；牛市成立後鎖定，要在往下走的均線下連 30 天才退回熊市，所以標籤反應慢。', '其他佐證只顯示、不參與判定；這是背景標籤，不指短線方向。'],
               ['Only two things count: price against the 200-day MA (the average close of the past 200 days), and whether a capitulation has happened.', 'Bear → transition → bull. Once bull, it is locked until price spends 30 days under a falling average, so the label is slow.', 'The other checks are shown but decide nothing. It is a background label, not a short-term direction.']),
     'rup': (['還沒賣的幣帳面上賺的錢，佔市值的百分比（只算賺的，不扣賠的）。', '35% 是歷次熊市尾聲附近的地板，35–37.5% 是近地板區。', '跌到這一帶之後一年多半比較高，但進來後幾個月內常再跌一段。'],
             ['Paper profit on unsold coins as a share of market cap (gains only, losses not netted).', '35% has been the floor near the end of past bear markets; 35–37.5% is the near-floor zone.', 'A year after reaching this zone price was usually higher, but it often fell further in the months after.']),
