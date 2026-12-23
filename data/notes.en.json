@@ -556,5 +556,36 @@
     "meaning": "Price is still inside its range, and Tuesday's high of $49,500 did not reach the realized price at $49,741. It wants 30-day realized volatility below 30% before a recovery can start; ours is 88.3%, a one-year high."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "Valuation is still in the coldest stretch of the cycle, a bottom zone: 74% of such weeks since 2013 were higher six months later. The price trend still points down, and heat above 10 would end this phase.",
+    "avgd": "The bounce narrowed the gap to the cost lines, but this is still a rarely seen cheap zone, with active investors underwater for 48 days. Cheap can get cheaper: after October 2014 price fell another 46.6% within a year.",
+    "p20": "Still far from a top: at today's cost basis the warning line sits near $103,434, and the three gauges that lit up at the 2025 top are all cool. This chart measures tops only and says nothing about where the bottom is.",
+    "blist": "It looks a little less like a bottom: the bounce pushed several readings back past their thresholds, leaving half in place versus 6–7 at past lows. Long-term holder losses still match past bottoms.",
+    "mvrvh": "The clock has run past earlier cycles, but valuation has not: the last three bottomed 777–912 days after the halving with MVRV at 0.56–0.75, and this one has not been that low. Three cycles make a loose guide.",
+    "simd": "Today's readings look most like December 2018, late in that bear market. All 5 closest matches were higher a year later, though December 2014 first fell 45%. In testing, the method did no better than always guessing up.",
+    "levels": "Price is back above the long-term holder cost of $46.7K, but most cost lines still sit overhead. The nearest is the Realized Price at $49.7K, where the average holder breaks even.",
+    "urpd": "Supply is thick below and thin above: 1.338M BTC sits at 44K–46K, against just 516K BTC waiting to break even at 48K–50K. Part of the thickness is suspected wallet moves, so support is less solid than it looks.",
+    "strike": "Positions for the March 26 expiry bracket the price: calls cluster at $60,000 and puts at $40,000. Max pain is still 17% above the close, and evidence that price gets pulled there before expiry is thin.",
+    "legs": "The bounce from the December 5 low is intact but small next to the last 12 up-legs, and Tuesday's jump came mostly from shorts being forced to close, so its strength is in doubt. A close at $42,866 would end it.",
+    "bookimb": "More bids than offers are resting in the book, but the surplus sits well away from price; within 5% the two sides are nearly even. Bids led on 64 of 78 days and can be pulled at any time, so this gives no direction.",
+    "pullback": "The weak spell is not over: price sits below recent buyers' cost, over half of them are losing, and selling pressure is building. Only 6 of 13 past cases were higher 90 days later; the worst fell 46.6%.",
+    "profit": "Recent buyers have gone from deep, broad losses to a near-even split as the bounce lifted many to breakeven. Pressure has eased, yet losers have been the majority for 48 days and the group's average cost is overhead.",
+    "sopr": "Selling pressure is not worked off: recent buyers have sold at a loss for 47 days, even on the bounce, and this spell cut deeper than the October 30 one. It ends when their sales are back at breakeven overall.",
+    "rpl": "This is the bottom zone of past cycles, but no upturn yet: daily losses have eased while the one-year ratio hugs its low. Wallet moves also inflate the 7-day losses. A rise to 0.59 would suggest it is over.",
+    "miners": "Miners are still squeezed: hashrate fell sharply this week, price is below the shutdown level of some major rigs, and revenue per unit of hashrate is 37% of its 2022 low. A difficulty cut due December 26 helps a little.",
+    "oldpl": "Realized Profit from old coins is above normal again, and December 20 was the biggest day in a year. Such spikes often come from one or two wallet transfers, so selling and moving look the same; no direction.",
+    "etf": "Institutional money is still leaving: this outflow stretch is on its 30th trading day, with $3.93B out over the last 20, and net selling even without basis trades. Several straight days of inflows would mark a return.",
+    "pr-us": "The bounce drew no rush of US buying; prices match those offshore, and the commonly quoted discount is almost all USDT trading below $1. Asian OTC desks are cashing out to yuan too, so no region is chasing price.",
+    "ad": "Short-term demand is there, long-term is not: excluding wallet moves, 30-day demand is the strongest since 2020, but the one-year figure is negative. Realized Cap fell 6.57% in 30 days, so new money has not arrived.",
+    "whale": "Large holders are still reducing this month, though they are splitting: over the past week 100–1K BTC addresses added while 1K–10K ones kept selling. Long-term holders have been net reducing for 141 days.",
+    "svd": "Sellers still have the edge, but it is fading: market sells beat buys on 5 of the last 7 days, and the latest day tipped slightly to buyers. Over a month, large orders are selling and Coinbase is heavier than usual.",
+    "stk": "No outside tailwind, and BTC is weaker still: it trails stocks and gold over two months, catching 18% of Nasdaq's gains but more than all its losses. Markets also price a Fed hike. Catching up would mark a turn.",
+    "ssro": "Stablecoins look plentiful relative to BTC mainly because BTC got cheaper, as total supply shrank by $2.7B in 30 days. Past stretches in this zone led to 90-day results about the same as any other day.",
+    "fh": "Longs pay little, so leverage does not look crowded, but it has not been flushed out: price fell 21.6% in 30 days while open contracts grew 8.2%. After that mix in the past, only 42% of cases were higher 90 days later.",
+    "vol": "Options still price big moves, though smaller than those just seen, and near and far expiries are about level. They give even odds of landing within $38.6K–$57.5K by March 26, leaving room both ways and no direction.",
+    "oi": "Positions are most concentrated in the December 25 expiry, but max pain is too far from price to mean much. The lean says more: puts cost more and have been favored for 55 days, so the bounce has not calmed nerves.",
+    "fng": "Price bounced, yet the market is still in extreme fear, only a touch warmer than a week ago. After first drops into this zone, just 7 of 17 cases were higher 30 days later, so it often was not the low. Above 25 ends it.",
+    "basis3m": "Buying spot and selling futures has paid less than Treasuries for 16 days, giving institutions little reason to do the trade. Price was higher 90 days later 47% of the time, versus 53% when it paid more; no direction."
+  }
 }
