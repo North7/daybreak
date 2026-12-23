@@ -777,10 +777,12 @@ def ivt(L):
     if x['slope'] > 0: return V('down', '近月貴：市場緊張', 'Front end dear: stress', '期限結構倒掛，常見於急跌或清算潮。', 'An inverted curve is common in sharp falls and liquidation waves.', '回到正常（近月比遠月便宜）', 'A normal curve again')
     return V('neu', '期限結構正常', 'A normal curve', '遠月比近月貴，市場不緊張。', 'Longer expiries cost more: no stress.')
 def oi(L): return V('neu', '證據薄弱', 'Weak evidence', '到期前價格被拉向最大痛點的證據很薄，這張看的是關卡在哪。', 'The pull toward max pain is weakly supported; read it for where the levels are.')
-def prem(L):
-    p = D(L)['prem']
-    if p['a7'] < 0: return V(better(p['r30'], {'med': 0}) if p['r30']['n'] >= 5 else 'down', '在買下跌保護', 'Buying protection', '7 日平均偏賣權；過去轉負之後 30 天中位數 %s%s。' % (pc(p['r30']['med']), NW(p['r30'])), 'Tilted to puts; after past turns negative the 30-day median was %s%s.' % (pc(p['r30']['med']), NW(p['r30'], False)), '轉為偏買權', 'A tilt back to calls')
-    return V('up', '在買上漲', 'Buying upside', '7 日平均偏買權。', 'The 7-day average tilts to calls.', '轉為偏賣權', 'A tilt to puts')
+def prem(L):   # 2026-12-23 改算法（大宗／組合單先互抵、只算價外）後重算：偏買權、偏賣權之後的 30 天都和任一天差不多，只看錢押哪邊，不給方向
+    p = D(L)['prem']; neg = p['a7'] < 0; a = p.get('after'); x = '7 日平均偏%s。' % ('賣權' if neg else '買權'); y = 'The 7-day average tilts to %s.' % ('puts' if neg else 'calls')
+    if a and all(a[k]['med'] is not None for k in ('pos', 'neg', 'any')):
+        x = x[:-1] + '；一年來偏買權之後 30 天中位數 %s，偏賣權之後 %s，任一天 %s，看不出方向。' % tuple(pc(a[k]['med']) for k in ('pos', 'neg', 'any'))
+        y = y[:-1] + '; over the past year the 30-day median was %s after call-tilted days, %s after put-tilted ones and %s for any day: no direction.' % tuple(pc(a[k]['med']) for k in ('pos', 'neg', 'any'))
+    return V('neu', ('買保護的錢多' if neg else '押上漲的錢多'), 'More paid for protection' if neg else 'More paid for upside', x, y)
 def pcr(L):
     r = D(L)['pcr']['rr25']
     if r <= -5: return V('down', '偏防守', 'Defensive', '賣權比買權貴 %.1f 點，市場在買保護。' % -r, 'Puts are %.1f points dearer than calls: the market is buying protection.' % -r, '風險逆轉回到 −2 以上', 'Risk reversal back above −2')
@@ -976,7 +978,7 @@ def awloss(L):   # 2026-12-22 常動的幣虧多少（floors 拆出來）：超�
     te = (' After each cycle\'s first move above %g%%, price still fell another %d%%–%d%% within a year.' % (th, round(-max(fd)), round(-min(fd)))) if fd else ''
     if a['hi30'] > th: return V('neu', '痛的區間，不是時間點', 'A zone of pain, not a moment', '還會動的錢 30 天內最多 %.1f%% 在虧損。%s' % (a['hi30'], tz), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days.%s' % (a['hi30'], te), '虧損的資金，30 天最高掉回 %g%% 以下' % th, 'The 30-day high of money at a loss dropping below %g%%' % th)
     return V('neu', '還沒到痛的區間', 'Not in the zone of pain', '還會動的錢 30 天內最多 %.1f%% 在虧損，沒有超過 %g%%。' % (a['hi30'], th), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days, below %g%%.' % (a['hi30'], th), '虧損的資金超過 %g%%' % th, 'Money at a loss moving above %g%%' % th)
-SINCE = {k: '2026-12-21' for k in ('p6', 'p20', 'pi', 'radar')}   # 規則改過的卡：前一份紀錄早於這天就不報「翻轉」（build._lean_flip）
+SINCE = {**{k: '2026-12-21' for k in ('p6', 'p20', 'pi', 'radar')}, 'prem': '2026-12-22'}   # 規則改過的卡：前一份紀錄早於這天就不報「翻轉」（build._lean_flip）
 NOBULL = ('p6', 'p20', 'pi', 'radar')   # 只量離頂部多遠的卡：AI 判讀寫偏多也算中性（reads.apply）
 FN = {k: v for k, v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('V', 'pc', 'usd', 'better', 'O', 'F', 'D', 'C')}
 FN.update({'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'pr-neg': pr_neg, 'usdt-usd': usdt_usd})

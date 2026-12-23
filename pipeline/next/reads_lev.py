@@ -106,9 +106,14 @@ def oi(L):
 
 def prem(L):
     p = L['deriv']['prem']; neg = p['a7'] < 0; m = lambda v: (M if v < 0 else '+' if v > 0 else '') + '$%.1fM' % abs(v)
-    return '權利金差 7 日平均 %s，%s已 %d 天。' % (m(p['a7']), '偏買賣權' if neg else '偏買買權', p['run']), 'The 7-day average premium gap is %s, tilted to %s for %d days.' % (m(p['a7']), 'puts' if neg else 'calls', p['run']), [
-        it('最近一天', 'Latest day', m(p['net']), m(p['net']), 'down' if p['net'] < 0 else 'up', '買方花在買權 $%.0fM、賣權 $%.0fM。' % (p['call'], p['put']), 'Buyers spent $%.0fM on calls and $%.0fM on puts.' % (p['call'], p['put'])),
-        it('轉負之後', 'After turning negative', '%d / %d' % (p['r30']['up'], p['r30']['n']), '%d / %d' % (p['r30']['up'], p['r30']['n']), 'neu', '%s 起 %d 次，30 天後 %s；資料只有一年。' % (ym(p['since']), p['n_flips'], st(p['r30'])), '%d times since %s; 30 days on: %s. Only a year of data.' % (p['n_flips'], yme(p['since']), st(p['r30'], False)))]
+    g = p.get('gross'); a = p.get('after')
+    out = [it('最近一天', 'Latest day', m(p['net']), m(p['net']), 'neu', '買權 $%.0fM、賣權 $%.0fM%s。' % (p['call'], p['put'], ('；沒互抵、含價內的總額是 $%.0fM、$%.0fM' % (g['call'], g['put'])) if g else ''),
+              'Calls $%.0fM, puts $%.0fM%s.' % (p['call'], p['put'], ('; before netting and with in-the-money contracts, $%.0fM and $%.0fM' % (g['call'], g['put'])) if g else ''))]
+    if a and a['neg']['n']:
+        z = a['neg']
+        out.append(it('偏賣權之後 30 天', '30 days after a put tilt', '%d / %d' % (z['up'], z['n']), '%d / %d' % (z['up'], z['n']), 'neu', '偏賣權的 %d 天裡有 %d 天，30 天後價格較高，中位數 %s；偏買權之後 %s、任一天 %s。資料從 %s 起，只有一年多。' % (z['n'], z['up'], pc(z['med']), pc(a['pos']['med']), pc(a['any']['med']), ym(p['since'])),
+                      'Days with a higher price 30 days on; median %s, against %s after a call tilt and %s for any day. Just over a year of data, since %s.' % (pc(z['med']), pc(a['pos']['med']), pc(a['any']['med']), yme(p['since']))))
+    return '權利金差 7 日平均 %s，%s已 %d 天。' % (m(p['a7']), '偏賣權' if neg else '偏買權', p['run']), 'The 7-day average premium gap is %s, tilted to %s for %d day%s.' % (m(p['a7']), 'puts' if neg else 'calls', p['run'], '' if p['run'] == 1 else 's'), out
 
 def pcr(L):
     p = L['deriv']['pcr']; r = p['rr25']

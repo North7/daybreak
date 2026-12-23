@@ -284,9 +284,9 @@ def build(L, N, E, dn, X):
         X['prem'] = dict(k='prem', zh='選擇權買方權利金差', en='Options buyer premium: calls − puts', hz='7 日平均，百萬美元', he='7-day average, $M', f='s1', rows=rows, p=1, hero=2,
           ser=[ser(2, zh='每日：買權 − 賣權', en='Daily: calls − puts', t='bar', base=0), ser(3, zh='7 日平均', en='7-day average', col='c5', w=2), ser(3, hide=1, t='sign', base=0)],
           leg=[['up', '買權花得多：錢押在上漲', 'Calls lead: betting on upside', 'box'], ['dn', '賣權花得多：在買下跌保護', 'Puts lead: buying downside protection', 'box']],
-          dz='每天主動買進買權付出的權利金，減掉主動買進賣權付出的權利金（百萬美元）。只算願意主動付錢的買方：正值是錢押在上漲，負值是在買下跌保護。沙金色的線是 7 日平均%s。' % (
+          dz='每天主動買進買權付出的權利金，減掉主動買進賣權付出的權利金（百萬美元）：正值是錢押在上漲，負值是在買下跌保護。同一筆大宗或組合單有買有賣時先互抵，再只算價外合約（價格還沒走到的履約價）。沙金色的線是 7 日平均%s。' % (
               ('，最近一天買權 %.1f、賣權 %.1f' % (x['call'], x['put'])) if x.get('call') is not None and x.get('put') is not None else ''),
-          de='Premium paid each day by takers buying calls, minus premium paid by takers buying puts ($M). Only the aggressive buyer is counted: positive means money is betting on upside, negative means it is buying downside protection. The sand line is the 7-day average%s.' % (
+          de='Premium paid each day by takers buying calls, minus premium paid by takers buying puts ($M): positive means money is betting on upside, negative means it is buying downside protection. Buys and sells inside one block or combo trade are netted first, and only out-of-the-money contracts count. The sand line is the 7-day average%s.' % (
               ('; on the latest day, calls %.1f and puts %.1f' % (x['call'], x['put'])) if x.get('call') is not None and x.get('put') is not None else ''))
     else:
         na('prem', '選擇權買方權利金差', 'Options buyer premium: calls − puts', 'deriv.prem', 'Deribit', '這張圖畫每天主動買進買權和賣權的權利金差，以及 7 日平均。', 'This chart shows the daily gap between premium paid for calls and for puts, with its 7-day average.')
