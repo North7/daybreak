@@ -7,6 +7,8 @@
   python3 ops/log/log.py refresh [日期]                    重新讀那天每則的瀏覽／讚／回覆／轉推
   python3 ops/log/log.py comments [日期]                   讀每則底下的留言：誰回、是不是藍勾；回覆對象本人有回就填 back.replied
   python3 ops/log/log.py followers [日期]                  追蹤者快照：總數、藍勾數、比上次多了誰；回覆對象有回追就填 back.followed
+  python3 ops/log/log.py unfollow-js [日期]                印出在 x.com/aronlabX 跑的 JS：核對那天名單沒讀到的人是不是真的取關
+  python3 ops/log/log.py unfollow-check <日期> <檔案或 ->  把上面 JS 的結果寫回紀錄（account.unfollowed_checked）
   python3 ops/log/log.py add <日期> <類型> <網址或ID>...    手動加（回覆一定要用這個：個人頁讀不到回覆分頁）
   python3 ops/log/replies_log.py [日期] [commit]          從那天的 replies.json 找實際發出的回覆一次加完（自動任務 23:30 那輪跑）
   python3 ops/log/log.py summary                          彙整所有紀錄
@@ -266,39 +268,92 @@ def followers(date):
     # 這天已經記過快照的話，新增的累加上去、名單合併。
     again = bool(a.get('followers_at')) and 'new_list' in a
     a.update({'followers': total, 'followers_listed': len(users), 'verified_followers': nver, 'followers_at': now()})
+    missing = {}
     if prev:
-        old = set(prev['ids'])
-        fresh = [u for u in users if u['id'] not in old]
-        # 2026-11-11 使用者問「今天誰取關了我」：以前只記人數，名單一覆蓋就查不到是誰。快照改成存 id→帳號，取關的人記名字。
-        names_prev = prev.get('names') or {}
-        gone_ids = old - seen
-        gone_list = [{'by': names_prev.get(i, f'id:{i}'), 'verified': (prev.get('verified') or {}).get(i), 'at': now()} for i in sorted(gone_ids)]
-        gone = len(gone_ids)
+        # 2026-12-23：名單每次只讀得到 96–97%，漏掉的人會連續好幾天都不在，重讀也補不回來。以前把「這次沒讀到」全當取關、
+        # 「又讀到了」全當新增，兩邊都多算（12/20 記 42 人，實際 15 人）。現在沒讀到的先放 missing，再出現不算新增。
+        # 名單順序固定（新追蹤的在最上面），排在認得的人下面才冒出來的是以前漏讀的老追蹤者，也不算新增；留 3 人的餘地給取關又追回來的。
+        # 取關人數用總數倒推：新增的人（按這次讀到的比例補回漏讀的）− 總追蹤數的變化。用 12/20–12/22 對過：估 13、8、18，逐個核對 15、8、17。
+        old, waiting = set(prev['ids']), prev.get('missing') or {}
+        fresh, known = [], 0
+        for u in users:
+            if u['id'] in old or u['id'] in waiting: known += 1
+            elif known <= 3: fresh.append(u)
+        names_prev, ver_prev = prev.get('names') or {}, prev.get('verified') or {}
+        lost = {i: {'by': names_prev.get(i, f'id:{i}'), 'verified': ver_prev.get(i), 'at': now()} for i in sorted(old - seen)}
+        missing = {**{i: x for i, x in waiting.items() if i not in seen}, **lost}
         lst = [{'by': u['screen_name'], 'verified': ver(u), 'followers': u.get('followers')} for u in fresh]
+        maybe = [{'id': i, **x} for i, x in lost.items()]
         if again:
             have = {x['by'] for x in a.get('new_list') or []}
             lst = (a.get('new_list') or []) + [x for x in lst if x['by'] not in have]
-            gone += a.get('unfollowed') or 0
-            gone_list = (a.get('unfollowed_list') or []) + gone_list
+            maybe = [x for x in a.get('unfollowed_maybe') or [] if x['id'] in missing and x['id'] not in lost] + maybe
         a['new_followers'] = len(lst)
         a['new_verified_followers'] = sum(1 for x in lst if x['verified'])
-        a['unfollowed'] = gone
-        a['unfollowed_list'] = gone_list
         a['new_list'] = lst
+        # 同一天跑好幾次時，一律跟當天第一次跑之前的總數比
+        if a.get('followers_base') is None:
+            a['followers_base'] = prev.get('total')
+        base = a['followers_base']
+        a['unfollowed'] = max(0, round(len(lst) * total / len(users)) - (total - base)) if total and users and base is not None else None
+        a['unfollowed_maybe'] = maybe
+        a.pop('unfollowed_checked', None)   # 又跑了一次，之前核對的結果不再完整
         names = {u['screen_name'].lower() for u in fresh}
         for p in D['posts']:
             if p.get('to') and p['to'].lower() in names and p['kind'] in ('reply', 'quote', 'followup'):
                 p.setdefault('back', {})['followed'] = True
-        print(f'比上次（{prev["at"]}）多了 {len(fresh)} 人（藍勾 {a["new_verified_followers"]}），少了 {len(gone_ids)} 人'
-              + (('：' + '、'.join('@' + x['by'] if not x['by'].startswith('id:') else x['by'] for x in gone_list[-len(gone_ids):])) if gone_ids else ''))
-        if gone_ids and len(users) < (total or 0):
-            print(f'  名單只讀到 {len(users)}／{total} 人，少掉的人裡可能有幾位只是這次沒讀到，不一定是取關')
+        gone = '算不出來（上次快照沒有總數）' if a['unfollowed'] is None else f'約 {a["unfollowed"]} 人'
+        print(f'比上次（{prev["at"]}）多了 {len(fresh)} 人；{date} 新增 {len(lst)} 人（藍勾 {a["new_verified_followers"]}），取關{gone}（用總數倒推）')
+        if maybe:
+            print(f'  這次名單沒讀到 {len(maybe)} 人，不等於取關；要知道是誰走的，跑 unfollow-js 核對')
     else:
         print('第一次快照，下次才比得出新增的是誰')
-    json.dump({'at': now(), 'ids': [u['id'] for u in users], 'names': {u['id']: u['screen_name'] for u in users},
-               'verified': {u['id']: ver(u) for u in users}}, open(cp, 'w'))
+    json.dump({'at': now(), 'total': total, 'ids': [u['id'] for u in users], 'names': {u['id']: u['screen_name'] for u in users},
+               'verified': {u['id']: ver(u) for u in users}, 'missing': missing}, open(cp, 'w'))
     save(D)
     print(f'追蹤 {total}（名單讀到 {len(users)}），藍勾 {nver}，離 {GOAL} 還差 {GOAL - nver}')
+
+
+# 在內建瀏覽器剛打開（或重新整理過）的 https://x.com/aronlabX 跑：從頁面自己的請求借登入標頭（只留在頁面記憶體、不印出來），問 X 這些人還有沒有追蹤我們
+UNFOLLOW_JS = r"""const ids=__IDS__;const f0=window.fetch;let hdr=null;
+window.fetch=function(...a){try{const h=a[1]&&a[1].headers;if(!hdr&&h&&String(a[0]&&a[0].url||a[0]).includes('/graphql/')){const o={};
+ (h instanceof Headers?[...h.entries()]:Object.entries(h)).forEach(([k,v])=>o[k.toLowerCase()]=v);delete o['x-client-transaction-id'];delete o['content-type'];if(o.authorization)hdr=o}}catch(e){}return f0.apply(this,a)};
+for(const e of document.querySelectorAll('[role=tablist] a[href^="/__HANDLE__/"]')){if(hdr)break;e.click();for(let i=0;i<20&&!hdr;i++)await new Promise(r=>setTimeout(r,200))}
+window.fetch=f0;let out='抓不到登入標頭：先重新整理 x.com/__HANDLE__，確認已登入，再跑一次';
+if(hdr){const L=[];let err='';for(let i=0;i<ids.length;i+=100){const r=await f0('https://x.com/i/api/1.1/friendships/lookup.json?user_id='+ids.slice(i,i+100).join(','),{headers:hdr,credentials:'include'});if(!r.ok){err='查詢失敗 '+r.status;break}L.push(...await r.json())}
+ out=err||'REL '+ids.map(i=>{const x=L.find(x=>x.id_str===i);return i+':'+(!x?'gone':x.connections.includes('followed_by')?'still':'left')}).join(' ')}
+out"""
+
+
+def unfollow_js(date):
+    ids = [x['id'] for x in (load(date).get('account') or {}).get('unfollowed_maybe') or []]
+    if not ids:
+        sys.exit(f'{date} 沒有要核對的人')
+    print(UNFOLLOW_JS.replace('__IDS__', json.dumps(ids)).replace('__HANDLE__', HANDLE))
+
+
+def unfollow_check(date, src):
+    """把 unfollow-js 的結果（REL id:still|left|gone …）寫回紀錄：真的走了誰、誰只是沒讀到、誰的帳號不在了。"""
+    text = sys.stdin.read() if src == '-' else open(src, encoding='utf-8').read()
+    rel = dict(re.findall(r'(\d+):(still|left|gone)', text))
+    D = load(date)
+    a = D.get('account') or {}
+    maybe = a.get('unfollowed_maybe') or []
+    lack = [x['by'] for x in maybe if x['id'] not in rel]
+    if not maybe or lack:
+        sys.exit(f'{date} 對不上：{len(maybe)} 人要核對，{len(lack)} 人沒有結果，沒有寫入')
+    pick = lambda k: [x['by'] for x in maybe if rel[x['id']] == k]
+    left, still, gone = pick('left'), pick('still'), pick('gone')
+    a['unfollowed_checked'] = {'at': now(), 'by': 'X friendships/lookup（內建瀏覽器）', 'real': len(left), 'still_following': len(still),
+                               'account_gone': len(gone), 'real_list': left}
+    save(D)
+    cp = os.path.join(CACHE, f'followers-{HANDLE}.json')
+    c = json.load(open(cp))
+    for i, k in rel.items():   # 確定走了的移掉，之後再追蹤回來才會算新增
+        if k != 'still': (c.get('missing') or {}).pop(i, None)
+    json.dump(c, open(cp, 'w'))
+    print(f'{date}：真的取關 {len(left)} 人' + ('：' + '、'.join('@' + x for x in left) if left else '')
+          + f'；還在追蹤 {len(still)} 人；帳號不在了 {len(gone)} 人')
 
 
 def update(date):
@@ -398,6 +453,10 @@ if __name__ == '__main__':
         add(a[1], a[2], a[3:])
     elif cmd in ('sync', 'refresh', 'comments', 'followers', 'update'):
         globals()[cmd](day)
+    elif cmd == 'unfollow-js':
+        unfollow_js(day)
+    elif cmd == 'unfollow-check' and len(a) == 3:
+        unfollow_check(a[1], a[2])
     elif cmd == 'summary':
         summary()
     else:
