@@ -15,6 +15,56 @@
    "thread": "ours",
    "posted": "",
    "kind": "followup",
+   "author": "Ricardo_7967",
+   "followers": 4409,
+   "id": "2136017750917013790",
+   "url": "https://x.com/Ricardo_7967/status/2136017750917013790",
+   "summary": "觀點：SOPR 還在 1 下面磨最煎熬，恐慌盤出得差不多，後面拼耐心",
+   "angle": "同意最兇的過去了，接他說的「拼耐心」，一句就停",
+   "sources": "不帶市場數字；接 12/24 短期持有者 SOPR 貼文",
+   "reply": "我也覺得最兇的那段過去了，剩下慢慢磨這段最考驗人",
+   "note": "原創底下（12/24 短期持有者 SOPR 貼文）",
+   "n": 9,
+   "take": "同意最兇的過去了，接他說的「拼耐心」，一句就停",
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
+   "author": "donnywongbtc",
+   "followers": 347,
+   "id": "2136024443675640114",
+   "url": "https://x.com/donnywongbtc/status/2136024443675640114",
+   "summary": "觀點：SOPR 一週從 0.91 升到 0.96，認賠的確實少了",
+   "angle": "同意變少了，看能不能繼續少；不重報他寫過的數字",
+   "sources": "data/notes.json 12/23：STH-SOPR 0.961，已實現虧損一週少 27.6%（回覆不寫數字）",
+   "reply": "這週真的少很多，看接下來能不能繼續少下去",
+   "note": "原創底下（12/24 短期持有者 SOPR 貼文）",
+   "n": 8,
+   "take": "同意變少了，看能不能繼續少；不重報他寫過的數字",
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
    "author": "Minggwedd",
    "followers": 4699,
    "id": "2136013846477488332",
@@ -26,7 +76,7 @@
    "note": "原創底下（12/24 前五次資金流回 BTC 長文）",
    "n": 7,
    "take": "接他的感慨，等一個安心是有代價的，一句就停",
-   "order": 1
+   "order": 3
   },
   {
    "lang": "zh",
@@ -51,7 +101,7 @@
    "note": "原創底下（12/24 前五次資金流回 BTC 長文）",
    "n": 6,
    "take": "同意，補一句當下沒人知道哪天是底",
-   "order": 2
+   "order": 4
   },
   {
    "lang": "zh",
@@ -76,7 +126,7 @@
    "note": "原創底下（12/24 前五次資金流回 BTC 長文）",
    "n": 5,
    "take": "回他說的「結構」：熊市裡很多次看起來都像底",
-   "order": 3
+   "order": 5
   },
   {
    "lang": "zh",
@@ -101,7 +151,7 @@
    "note": "原創底下（12/24 短期持有者 SOPR 貼文）",
    "n": 4,
    "take": "接他說的站回 1：剛回本的人容易想先走，那幾天還會晃",
-   "order": 4
+   "order": 6
   },
   {
    "lang": "zh",
@@ -126,7 +176,7 @@
    "note": "原創底下（12/23 日報）",
    "n": 3,
    "take": "接他說的「反覆洗」：兩條線只隔三千美元，這個月來回好幾趟；倉位輕重不接",
-   "order": 5
+   "order": 7
   },
   {
    "lang": "zh",
@@ -151,7 +201,7 @@
    "note": "原創底下（12/23 日報）",
    "n": 2,
    "take": "同意訊號本來就慢，抓最低點多半靠運氣",
-   "order": 6
+   "order": 8
   },
   {
    "lang": "zh",
@@ -176,7 +226,7 @@
    "note": "原創底下（12/23 日報）",
    "n": 1,
    "take": "順著他的玩笑接一句就停",
-   "order": 7
+   "order": 9
   }
  ]
 }
