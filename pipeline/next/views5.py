@@ -9,6 +9,7 @@
   tk      Coinbase vs Binance（現貨主動買賣拆交易所，deriv.taker 的第 4、5 欄）
   rupl    美元金額（bv_ideas.ulusd，2026-12-13 加）；每次跌破之後（oc_data 的 _eps，2026-12-14 加）
   qexp    結構性和操作性（bv_ideas.qsplit，2026-12-13 加）；誰在搬（_qwho：對得到的交易所搬移 vs 其餘，2026-12-21 加）
+  svol    加上 ETF（_volx：vol_etf.py，2026-12-24 加）
   rcliq   翻正時離底多遠（_bleed：rc_bleed.py，2026-12-22 加）
 沒做的：月度報酬（格子卡，不能加圖）；算力價格歷史 2026-12-13 另開卡 hashp（sell_data）；價格和 DVOL 的相關（換了讀數，要自己的回測，另開卡才合規則）。"""
 from say_data import own
@@ -221,6 +222,9 @@ mz='1–3 個月', me='1–3 months', hz='1–3 個月前買家的成本', he='C
     try:
         if _bleed(((L.get('flows') or {}).get('rc_liq') or {}).get('bleed'), X.get('rcliq'), dn): done.append('rcliq bleed')
     except Exception as e: print('  views5 rcliq bleed:', str(e)[:120])
+    try:
+        if _volx(d.get('vol_etf'), X.get('svol'), dn): done.append('svol etf')
+    except Exception as e: print('  views5 svol etf:', str(e)[:120])
 
     # ── lqv：佔未平倉 ──
     c = X.get('lqv'); oh = (d.get('oi_hist') or {}).get('rows') or []
@@ -496,6 +500,45 @@ def _bleed(b, c, dn):
               'Money has always turned later than price: in the past %d cases price was already %s to %s above its low.' % (len(P), I(u0), I(u1))),
       dz='這是什麼：和前一個檢視同一個數字（已實現市值，也就是所有幣照最後一次移動的價格加起來，30 天變了多少），拉長到 2011 年。怎麼看這張圖：虛線是縮 %s 的位置；紅底是錢流出、而且曾經碰到這條線的期間，價格上的綠圈是之後第一次翻正的那天，旁邊的字是當時價格比那段最低收盤高多少。漲幅超過 20%% 的部分截掉，早年的數字很大。要保留的地方：%s換一家資料，翻正那天多半差一兩天，2015 年差了三個多月；用 Bitview 的資料算，離低點是 44%% 到 74%%。這張回答的是「等資金回來會晚多少」，不是這一次價格會走到哪裡。只作讀值。' % (T, capz),
       de='What it is: the same number as the previous view (realized cap, all coins valued at the price they last moved, and how much it changed in 30 days), extended back to 2011. How to read it: the dashed line is a %s drop, and red shading marks stretches where money was leaving and that line was reached; green rings on price mark the first day it turned positive again, labelled with how far price was above the lowest close of that stretch. Readings above 20%% are cut off, as the early years were very large. Caveats: %s On another data provider the turning day usually shifts by a day or two, but by more than three months in 2015; on Bitview data the gap is 44%% to 74%%. This answers how late you are if you wait for money to return, not where price goes this time. A reading only.' % (T, cape)))
+    return True
+
+
+def _volx(x, c, dn):
+    """2026-12-24 svol 視圖「加上 ETF」（使用者問：這次底部沒放量，是不是 ETF 分走了；pipeline/vol_etf.py）。同一件事（低點有沒有放量）換一組量：
+    三家美元現貨所，加上美國現貨 ETF 換成顆數。句子全部跟著數字走，低點往下移也不用改。看法照原本的卡（中性）。"""
+    if not (x and c and c.get('rows') and x.get('rows') and len(x.get('lows') or []) >= 3): return False
+    W = lambda v: '%.1f 萬顆' % (v / 1e4); WE = lambda v: '%.0fK BTC' % (v / 1e3); X1 = lambda v: '%.1f 倍' % v; XE = lambda v: '%.1f×' % v
+    y = lambda q: '%s 年%s' % (q['low'][:4], '底' if q['low'][5:7] in ('11', '12') else '初' if q['low'][5:7] in ('01', '02') else ''); ye = lambda q: 'late %s' % q['low'][:4] if q['low'][5:7] in ('11', '12') else q['low'][:4]
+    md = lambda d: '%d/%d' % (int(d[5:7]), int(d[8:10])); cur, P = x['lows'][-1], x['lows'][:-1]; a, e, now = cur['all'], cur['ex'], x['now']; n = len(P); N2 = '兩' if n == 2 else str(n)
+    def rk(v, vs): return '多' if v > max(vs) else '少' if v < min(vs) else ''   # 比過去每一次都多／都少；其他＝介於之間
+    ra, re_, rx = rk(a['v'], [q['ex']['v'] for q in P]), rk(e['v'], [q['ex']['v'] for q in P]), rk(e['x'], [q['ex']['x'] for q in P])
+    CZ = {'多': '比前%s次低點都多' % N2, '少': '比前%s次低點都少' % N2, '': '介於前%s次低點之間' % N2}; CE = {'多': 'more than at either past low' if n == 2 else 'more than at all %d past lows' % n, '少': 'less than at either past low' if n == 2 else 'less than at all %d past lows' % n, '': 'between the past lows'}
+    MZ = {'多': '比前%s次都大' % N2, '少': '比前%s次都小' % N2, '': '介於前%s次之間' % N2}; ME = {'多': 'larger than in the past %d cases' % n, '少': 'smaller than in the past %d cases' % n, '': 'between the past cases'}
+    pz = '、'.join('%s %s' % (y(q), W(q['ex']['v'])) for q in P); pe = ', '.join('%s in %s' % (WE(q['ex']['v']), ye(q)) for q in P)
+    qz = '、'.join('%s %s' % (y(q), X1(q['ex']['x'])) for q in P); qe = ', '.join('%s in %s' % (XE(q['ex']['x']), ye(q)) for q in P)
+    its = [('加上 ETF，低點前後', 'With ETFs, around the low', W(a['v']), WE(a['v']), 'neu',
+            '這一輪到目前的最低收盤是 %s。前後最熱的一週，三家交易所加 ETF 平均每天成交 %s，%s（%s，那時還沒有美國現貨 ETF）。' % (md(cur['low']), W(a['v']), CZ[ra], pz),
+            'The lowest close of this cycle so far was on %s. In the busiest week around it, the three exchanges plus the ETFs traded %s a day, %s (%s, before US spot ETFs existed).' % (cur['low'], WE(a['v']), CE[ra], pe)),
+           ('只看交易所', 'Exchanges only', X1(e['x']), XE(e['x']), 'neu',
+            '三家交易所最熱的一週平均每天 %s，%s。和自己前一年的平均比是 %s，放大的幅度%s（%s）。' % (W(e['v']), CZ[re_], X1(e['x']), MZ[rx], qz) + ('加上 ETF 反而只有 %s，因為 ETF 平常的量就大。' % X1(a['x']) if a['x'] < e['x'] else '加上 ETF 是 %s。' % X1(a['x'])),
+            'The busiest week on the three exchanges averaged %s a day, %s. Against their own average of the year before that is %s, a jump %s (%s). ' % (WE(e['v']), CE[re_], XE(e['x']), ME[rx], qe) + ('With ETFs it is only %s, because ETF volume is high to begin with.' % XE(a['x']) if a['x'] < e['x'] else 'With ETFs it is %s.' % XE(a['x']))),
+           ('最近一週', 'Latest week', W(now['all']), WE(now['all']), 'neu',
+            '到 %s 為止的 7 天，平均每天 %s，其中 ETF 佔 %d%%。' % (md(x['date']), W(now['all']), now['etf']), 'Over the 7 days to %s the total averaged %s a day, %d%% of it in ETFs.' % (x['date'], WE(now['all']), now['etf']))]
+    sz = '三家交易所加上 ETF，這次低點前後的成交顆數%s；' % CZ[ra] + ('只看交易所，放大的幅度也比前%s次大。' % N2 if rx == '多' else '只看交易所，放大的幅度%s。' % MZ[rx]) + '放量不代表已經見底。'
+    se = 'On three exchanges plus the ETFs, BTC traded around this low was %s; on the exchanges alone the jump was %s. Heavy volume does not mean the bottom is in.' % (CE[ra], ME[rx])
+    _modes(c, '平常的幾倍', 'Versus normal').append(dict(mz='加上 ETF', me='With ETFs', hz='三家現貨交易所＋美國現貨 ETF，每天成交顆數（7 日平均）', he='Three spot exchanges plus US spot ETFs, BTC traded a day (7-day average)',
+      f='cbtc', rows=x['rows'], p=1, npc=1, hero=1, rng=0, refs=[], zones=[], bands=[],
+      ser=[ser(2, zh='三家交易所', en='Three exchanges', col='c3', w=1.2, fill=1), ser(3, zh='三家交易所＋ETF', en='Exchanges + ETFs', col='c5', w=1.6)],
+      marks=[dict(d=dn(q['all']['d']), v=q['all']['v'], col='k2', up=1, zh='%.1f 萬' % (q['all']['v'] / 1e4), en='%.0fK' % (q['all']['v'] / 1e3)) for q in x['lows']],
+      leg=[['k2', '每次低點前後最熱的一週（字：平均每天幾顆）', 'The busiest week around each low (label: BTC a day)', 'ring']],
+      src='Coinbase · Bitstamp · Bitfinex · Yahoo · %s' % md(x['date']), srce='Coinbase · Bitstamp · Bitfinex · Yahoo · %s' % md(x['date']), say=own(its, sz, se),
+      dz='這是什麼：有人說這次低點沒有放量，是因為 ETF 分走了交易量。這個畫面把兩邊加起來看：Coinbase、Bitstamp、Bitfinex 三家現貨交易所每天成交幾顆，加上美國現貨 ETF 的成交額換算成幾顆。'
+         '怎麼看這張圖：藍色是三家交易所，另一條線是再加上 ETF（2024 年 1 月上市後才有），都是 7 日平均；圓圈是每次低點前 %d 天到後 %d 天裡最熱的一週。倍數是拿那一週除以更早一年的平均。'
+         '要保留的地方：沒有放幣安，因為它 2022/07 到 2023/03 零手續費，成交量被撐大好幾倍，2022 年底拿來比會失真。ETF 成交多半是份額換手，不等於真的買賣比特幣，造市商避險時還會在現貨再算一次。比特幣越貴，同樣的錢成交的顆數越少，所以顆數和倍數要一起看。低點只有 %d 次，這一次也還不能確定是底。只作讀值。' % (x['bef'], x['aft'], len(x['lows'])),
+      de='What it is: some say volume did not spike at this low because ETFs took the trading away. This view adds the two together: BTC traded a day on three spot exchanges (Coinbase, Bitstamp, Bitfinex), plus US spot ETF turnover converted into BTC. '
+         'How to read it: blue is the three exchanges and the other line adds the ETFs (from their January 2024 launch), both as 7-day averages; circles mark the busiest week from %d days before to %d days after each low. The multiples divide that week by the average of the year before. '
+         'Caveats: Binance is left out because it charged no fees from July 2022 to March 2023, which inflated its volume several times over and would distort the late-2022 comparison. Most ETF turnover is shares changing hands, not BTC being bought or sold, and market makers hedging it are counted again on spot. The pricier BTC gets, the fewer coins the same money trades, so read the BTC count and the multiple together. There are only %d lows, and this one is not confirmed. A reading only.' % (x['bef'], x['aft'], len(x['lows']))))
+    c['dz'] += '把 ETF 的成交算進來，看「加上 ETF」這個檢視。'; c['de'] += ' For volume including ETFs, see the "With ETFs" view.'
     return True
 
 

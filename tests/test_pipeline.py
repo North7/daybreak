@@ -171,6 +171,19 @@ if os.path.exists(_LP) and os.path.exists(_PP):
         eq('張數有分短中長線：' + _nm, sorted(_o.get('hz') or {}), ['l', 'm', 's'])
     eq('數張數不寫 data/', _snap(), _s0)
 
+# ── 16. 現貨成交量加上 ETF（vol_etf，2026-12-24）──
+import vol_etf
+_A = vol_etf.A; _S = {_A('2017-08-01', i): 10.0 for i in range(3400)}   # 平常每天 10 顆
+for _l, _v in (('2018-12-15', 30.0), ('2022-11-21', 20.0), ('2026-10-05', 15.0)):
+    for i in range(7): _S[_A(_l, i)] = _v   # 低點後一週放量
+_P = {d: 100.0 for d in _S}; _E = {d: 1000.0 for d in _S if dt.date.fromisoformat(d).weekday() < 5}   # ETF 平日 1,000 美元＝10 顆
+_x = vol_etf.build(_S, _P, _E, _P, [['2015-01-14', 1], ['2018-12-15', 1], ['2022-11-21', 1], ['2026-10-05', 1]], '2026-11-06')
+eq('2018 以前的低點不算', [q['low'][:4] for q in _x['lows']], ['2018', '2022', '2026'])
+eq('低點前後最大的 7 日平均和倍數', [(q['ex']['v'], q['ex']['x']) for q in _x['lows']], [(30, 3.0), (20, 2.0), (15, 1.5)])
+eq('上市前的 ETF（場外 GBTC）不算、上市後換成顆數', [q['all']['v'] for q in _x['lows']], [30, 20, 22])
+eq('ETF 上市滿一週才有合計', [next(r[3] for r in _x['rows'] if r[0] >= vol_etf.dn(d)) is None for d in ('2024-01-14', '2024-01-22')], [True, False])
+eq('平日還沒有 ETF 成交就算到前一個交易日；週末照算', [vol_etf._end(a, {b: 1}) for a, b in (('2026-12-22', '2026-12-21'), ('2026-12-20', '2026-12-18'))], ['2026-12-21', '2026-12-20'])
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
