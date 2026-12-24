@@ -3,10 +3,6 @@
  "items": [
   {
    "date": "2026-11-03",
-   "id": "onchain/sthband"
-  },
-  {
-   "date": "2026-11-03",
    "id": "onchain/cohort"
   },
   {
@@ -240,6 +236,10 @@
   {
    "date": "2026-12-22",
    "id": "deriv/vol"
+  },
+  {
+   "date": "2026-12-23",
+   "id": "onchain/sopr"
   }
  ]
 }

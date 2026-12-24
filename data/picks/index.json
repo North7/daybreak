@@ -1,16 +1,16 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "captions": true,
  "picks": [
   {
-   "id": "deriv/vol",
-   "chart": "data/picks/deriv-vol.png",
-   "chart_en": "data/picks/deriv-vol-en.png",
+   "id": "onchain/sopr",
+   "chart": "data/picks/onchain-sopr.png",
+   "chart_en": "data/picks/onchain-sopr-en.png",
    "name": {
-    "zh": "隱含波動 vs 實際波動",
-    "en": "Implied vs realized volatility"
+    "zh": "短期持有者 SOPR（已花費產出利潤率）",
+    "en": "Short-Term Holder SOPR"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=vol"
+   "link": "https://daybreak.aronlab.dev/app/?k=sopr"
   }
  ]
 }
