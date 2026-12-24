@@ -304,7 +304,7 @@
  ],
  "source": "CoinMarketCap",
  "source_url": "https://coinmarketcap.com/etf/bitcoin/",
- "updated_utc": "2026-12-24T00:12:29+00:00",
+ "updated_utc": "2026-12-24T00:52:13+00:00",
  "last_complete": "2026-12-22",
  "roll20": {
   "date": "2026-12-22",
@@ -5059,21 +5059,21 @@
  },
  "fvr": {
   "vol5": {
-   "musd": 8530,
+   "musd": 11409,
    "prev": 12706,
-   "pct1y": 8
+   "pct1y": 36
   },
   "date": "2026-12-22",
   "n": 30,
-  "v": -6.69,
+  "v": -6.48,
   "prev5": -6.93,
   "prev10": -7.05,
-  "pct_own": 5.2,
+  "pct_own": 5.6,
   "lo60": {
    "d": "2026-12-03",
    "v": -8.79
   },
-  "vol_musd": 88754,
+  "vol_musd": 91633,
   "rows": [
    [
     19776,
@@ -7905,7 +7905,7 @@
    ],
    [
     20809,
-    -6.69
+    -6.48
    ]
   ]
  }
