@@ -1,5 +1,4 @@
-{"m": "illiquid-supply", "fetched_utc": "2026-12-23T22:40:33+00:00", "rows": [
-{"d":"2022-12-23","illiquidSupply":16677591.7383,"liquidSupply":2564008.2617},
+{"m": "illiquid-supply", "fetched_utc": "2026-12-24T22:40:36+00:00", "rows": [
 {"d":"2022-12-24","illiquidSupply":16678282.6116,"liquidSupply":2563917.3884},
 {"d":"2022-12-25","illiquidSupply":16672005.4567,"liquidSupply":2571094.5433},
 {"d":"2022-12-26","illiquidSupply":16670291.5265,"liquidSupply":2573608.4735},
@@ -1452,5 +1451,6 @@
 {"d":"2026-12-19","illiquidSupply":12750875.16128288,"liquidSupply":7375596.53881744},
 {"d":"2026-12-20","illiquidSupply":12732083.15705177,"liquidSupply":7394435.79040915},
 {"d":"2026-12-21","illiquidSupply":12713388.91454668,"liquidSupply":7382376.30158415},
-{"d":"2026-12-22","illiquidSupply":12663807.36524178,"liquidSupply":7394503.49449865}
+{"d":"2026-12-22","illiquidSupply":12663807.36524178,"liquidSupply":7394503.49449865},
+{"d":"2026-12-23","illiquidSupply":12653283.76112388,"liquidSupply":7456570.38286385}
 ]}
