@@ -1861,6 +1861,10 @@ try:
         try: R['i19'][k_] = f_()
         except Exception as e: errors.append(f'i19 {k_} {e}')
 except Exception as e: errors.append(f'ideas_1219 {e}')
+# G9g-6. 2026-12-24 現貨成交量加上 ETF（vol_etf.py，svol 卡的第二個檢視）：Coinbase 約 11 次、Bitstamp 4 次、Bitfinex 1 次、Yahoo 11 次。失敗只是沒有這個檢視（build.py 沿用最多 4 天前的）
+try:
+    R['vol_etf'] = __import__('vol_etf').run(LAST, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_bottoms'])
+except Exception as e: errors.append(f'vol_etf {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:
