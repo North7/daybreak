@@ -2,12 +2,12 @@
 """2026-12-25 上網找的三個指標（使用者：「查查網上有沒有有價值可以加入的圖表指標」）。各自失敗只是少那張卡，build.py 沿用上一份。
 
 strc  Strategy 的優先股 STRC 對 100 美元面額，加上它每週買賣多少 BTC：最大買家的錢還進不進得來。
-      價格 Yahoo（2025-07-30 起），持幣 api.strategy.com（mstr_nav.fetch，持幣變化記在公告那天）。
+      價格和持幣都是 api.strategy.com（2025-07-30 起；持幣 mstr_nav.fetch，變化記在公告那天）。
       它在 100 附近才好發新股換錢；只有一年多、一輪熊市，價格低和 BTC 跌常一起發生，不是因果。
 loan  鏈上用 BTC 借錢：Morpho 兩個 cbBTC 池（Base、Ethereum）的借款 ÷ 抵押品，DefiLlama 每天一筆。
       兩個池只有一種抵押品、主要市場的強平線都是 86%，所以平均借款成數和強平距離算得準；Aave 的借款對不到單一抵押品，不用。
       平均會蓋掉最危險的那些；抵押品變少也可能是自己拿回去。
-ibsi  IBIT 放空餘額：FINRA 每月兩次（月中、月底結算，約 8 個工作天後公布）。股數 × 當天 IBIT 收盤 ÷ BTC 收盤＝約當顆數。
+ibsi  IBIT 放空餘額：FINRA 每月兩次（月中、月底結算，約 8 個工作天後公布）。股數 × 每股含幣量（PER）＝約當顆數。
       裡面有基差套利和造市的避險，不等於看空。回測（70 期）：增加最多的四分之一之後 30 天和任一期差不多。
 只作讀值：strc 低於 95 偏空（低於 95 的週多半沒買），其他中性。"""
 import datetime as dt, json, statistics as st, subprocess
@@ -17,21 +17,22 @@ dn = lambda d: (dt.date.fromisoformat(d) - dt.date(1970, 1, 1)).days
 UA = 'daybreak-reader'
 POOLS = ('7d33d57d-36dc-414b-9538-22a223250468', 'd70d42b1-4ba3-4572-bf76-0ac12781bde4')   # Morpho cbBTC：Base、Ethereum
 LLTV = 86
+PER = lambda d: 5.702e-4 * (1 - .0025) ** ((dt.date.fromisoformat(d) - dt.date(2024, 1, 11)).days / 365.25)   # IBIT 每股含幾顆 BTC：742 天 IBIT 收盤 ÷ 同一小時 BTC 價的中位數（四分位差不到 0.2%），每年扣 0.25% 管理費
 
 
 def _curl(*a):
     r = subprocess.run(['curl', '-sS', '--compressed', '--max-time', '45', '-A', UA, *a], capture_output=True, text=True)
-    return json.loads(r.stdout)
+    try: return json.loads(r.stdout)
+    except ValueError: raise RuntimeError('%s 沒有回 JSON：%s' % (next(q for q in a if q.startswith('http')).split('?')[0], (r.stdout or r.stderr).strip()[:80]))   # 錯誤訊息要看得出是哪個來源
 
 
-def yahoo(sym, last):
-    r = _curl('https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5y&interval=1d' % sym)['chart']['result'][0]
-    o = {dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(): c for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c}
-    return {d: c for d, c in o.items() if d <= last}
+def strc_fetch():   # STRC 收盤價：Strategy 自己的介面就有（和 Yahoo 同一份日線），GitHub Actions 上 Yahoo 沒有回應
+    j = _curl('https://api.strategy.com/btc/timeSeries?tickers=STRC'); v = next(t for t in j if t.get('ticker') == 'STRC')['values']
+    return {x['date'][:10]: x['price'] for x in v if x.get('price')}
 
 
 def strc(vals, px, pxc, last):
-    ds = sorted(px)
+    ds = sorted(d for d in px if d <= last)
     if len(ds) < 200: raise RuntimeError('STRC 只有 %d 天' % len(ds))
     H = sorted((v['date'][:10], v['btcHoldings']) for v in vals if v.get('btcHoldings') and v['date'][:10] <= last); buy = {}
     for (_, a), (d, b) in zip(H, H[1:]):
@@ -80,11 +81,11 @@ def ibsi_fetch():
     return _curl('-X', 'POST', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', '-H', 'Content-Type: application/json', '-H', 'Accept: application/json', '-d', json.dumps(q))
 
 
-def ibsi(raw, ib, pxc, last):
+def ibsi(raw, pxc, last):
     R = []
     for r in sorted(raw, key=lambda r: r['settlementDate']):
-        d = r['settlementDate']; n = r['currentShortPositionQuantity']; e = next((A(d, -i) for i in range(6) if A(d, -i) in ib), None)
-        if d <= last and n and e and pxc.get(e): R.append((d, n / 1e6, n * ib[e] / pxc[e]))
+        d = r['settlementDate']; n = r['currentShortPositionQuantity']
+        if d <= last and n: R.append((d, n / 1e6, n * PER(d)))
     if len(R) < 40: raise RuntimeError('IBIT 放空只有 %d 期' % len(R))
     n = R[-1]; pk = max(R, key=lambda r: r[1]); pv = max((r for r in R[:-1]), key=lambda r: r[1])
     ch = sorted((R[i][1] / R[i - 1][1] - 1, R[i][0]) for i in range(1, len(R)))
@@ -97,7 +98,7 @@ def ibsi(raw, ib, pxc, last):
 def run(pxc, last, errors):
     import mstr_nav
     out = {}
-    for k, f in (('strc', lambda: strc(mstr_nav.fetch(), yahoo('STRC', last), pxc, last)), ('loan', lambda: loan(loan_fetch(), pxc, last)), ('ibsi', lambda: ibsi(ibsi_fetch(), yahoo('IBIT', last), pxc, last))):
+    for k, f in (('strc', lambda: strc(mstr_nav.fetch(), strc_fetch(), pxc, last)), ('loan', lambda: loan(loan_fetch(), pxc, last)), ('ibsi', lambda: ibsi(ibsi_fetch(), pxc, last))):
         try: out[k] = f()
         except Exception as e: errors.append(f'{k} {e}')
     return out

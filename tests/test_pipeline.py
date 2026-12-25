@@ -250,8 +250,8 @@ _ms = [d for d in (_D(i) for i in range(400, 720)) if dt.date.fromisoformat(d).w
 _v = [dict(date=d, btcHoldings=1000 + 10 * sum(1 for q in _ms if q <= d and dt.date.fromisoformat(q).weekday() == 0)) for d in _ms]
 _s = n25.strc(_v, {d: 90.0 if d > _D(650) else 99.5 for d in _ms}, _pxc, _ms[-1])
 eq('STRC：每週買 10 顆，兩個價位分開算', (_s['weeks']['hi']['med'], _s['weeks']['hi']['none'], _s['v5'], _s['buy28']), (10, 0, 90.0, 40))
-_ib = n25.ibsi([dict(settlementDate=_D(i * 15), currentShortPositionQuantity=(i + 1) * 1e6) for i in range(45)], {k: v / 1800 for k, v in _pxc.items()}, _pxc, _D(719))
-eq('IBIT 放空：約當顆數、創新高', (_ib['btc'], _ib['peak'], _ib['prev'][1]), (25000, True, 44.0))
+_ib = n25.ibsi([dict(settlementDate=_D(i * 15), currentShortPositionQuantity=(i + 1) * 1e6) for i in range(45)], _pxc, _D(719))
+eq('IBIT 放空：約當顆數、創新高', (round(_ib['btc'], -2), _ib['peak'], _ib['prev'][1]), (25500, True, 44.0))
 eq('STRC 低於 95 才偏空', [leans.strc(dict(flows=dict(strc=dict(_s, v5=v))))[0] for v in (90, 97)], ['down', 'neu'])
 _dn = lambda s: (dt.date.fromisoformat(s) - dt.date(1970, 1, 1)).days
 for _c in (c25.strc(_s, _dn), c25.loan(_l, _dn), c25.ibsi(_ib, _dn)):
