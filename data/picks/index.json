@@ -1,16 +1,16 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/sopr",
-   "chart": "data/picks/onchain-sopr.png",
-   "chart_en": "data/picks/onchain-sopr-en.png",
+   "id": "onchain/agecost",
+   "chart": "data/picks/onchain-agecost.png",
+   "chart_en": "data/picks/onchain-agecost-en.png",
    "name": {
-    "zh": "短期持有者 SOPR（已花費產出利潤率）",
-    "en": "Short-Term Holder SOPR"
+    "zh": "各幣齡已實現價格",
+    "en": "Realized Price by Coin Age"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=sopr"
+   "link": "https://daybreak.aronlab.dev/app/?k=agecost"
   }
  ]
 }

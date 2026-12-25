@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 151 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 23, 2026 close, No.79.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 24, 2026 close, No.80.
 
 ## Latest reading
 
-This bounce still won't travel far, and today adds evidence: ETFs lost $54M on the day price jumped, and $600M over five sessions. — Short-term bearish: it will probably slip further, with 13 of 35 short-term indicators bearish; on Wednesday neither people buying spot at market nor ETF money came back. Long-term bullish: probably in the bottom zone, with 14 of 31 long-term indicators bullish and price still below the market's average cost (MVRV 0.95). Turning point: a close below $46,511 puts 155-day-plus holders in loss as a group; above $49,517 the average holder is back at break-even.
+The bounce finally has real buying and the bearish case is weaker: spot buyers took a net 4,609 BTC, a step below the average cost of $49,486. — Short-term bearish: less sure than yesterday and hard to call; 11 of 35 short-term indicators are bearish, but on Thursday spot market buyers and ETF money returned together for the first time. Long-term bullish: probably in the bottom zone, with 14 of 31 long-term indicators bullish and price right at the market's average cost (MVRV 0.99). Turning point: a close above $49,486 puts the average holder back at break-even; below $47,510, last month's buyers are in loss again.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)

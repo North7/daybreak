@@ -3,10 +3,6 @@
  "items": [
   {
    "date": "2026-11-03",
-   "id": "onchain/cohort"
-  },
-  {
-   "date": "2026-11-03",
    "id": "flows/pr-us"
   },
   {
@@ -240,6 +236,10 @@
   {
    "date": "2026-12-23",
    "id": "onchain/sopr"
+  },
+  {
+   "date": "2026-12-24",
+   "id": "onchain/agecost"
   }
  ]
 }
