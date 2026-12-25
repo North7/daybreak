@@ -25,7 +25,7 @@ def strc(x, dn):
                'STRC is back at $%.1f, so the biggest buyer\'s funding route is reopening, but it bought only %s BTC in four weeks.' % (x['v'], I(x['buy28'])) if 0 < x['buy28'] < 5000 else 'STRC is at $%.1f, close to par: the biggest buyer\'s funding route is open.' % x['v']))
     f0 = x['rows'][0][0]
     return dict(k='strc', zh='STRC 優先股：Strategy 還籌得到錢買幣嗎', en='STRC preferred stock: can Strategy still raise money to buy?', hz='STRC 收盤價（面額 $100）', he='STRC close (par $100)',
-      src='Yahoo、Strategy · ' + MD(x['date']), srce='Yahoo, Strategy · ' + x['date'], say=own(items, hz, he),
+      src='Strategy · ' + MD(x['date']), srce='Strategy · ' + x['date'], say=own(items, hz, he),
       modes=[dict(mz='價格', me='Price', f='usd2', rows=x['rows'], p=1, rng=0, npc=1, dom=[int(x['lo'][1] // 5) * 5 - 5, 102], ser=[ser(2, zh='STRC', en='STRC', col='c5', w=1.7)],
                   refs=[dict(v=100, col='k2', solid=1, zh='面額 $100', en='Par $100'), dict(v=95, col='dn', zh='$95：低於這裡多半沒買', en='$95: mostly no buying below')],
                   marks=[dict(d=dn(x['lo'][0]), v=x['lo'][1], col='dn', up=0, zh='%s $%.1f' % (MD(x['lo'][0]), x['lo'][1]), en='%s $%.1f' % (x['lo'][0][5:], x['lo'][1]))]),
@@ -87,9 +87,9 @@ def ibsi(x, dn):
     return dict(k='ibsi', zh='IBIT 放空餘額：有多少人在放空貝萊德 ETF', en='IBIT short interest', hz='放空股數約當 BTC', he='Shares sold short, in BTC', f='btc0', rows=x['rows'], p=1, rng=0, npc=1,
       ser=[ser(2, zh='約當 BTC', en='In BTC', t='bar', bw=6, col='c5'), ser(3, hide=1, zh='百萬股', en='Million shares', f='n1')],
       src='FINRA · ' + MD(x['date']), srce='FINRA · ' + x['date'], say=own(items, hz, he),
-      dz='這是什麼：IBIT 是貝萊德的比特幣現貨 ETF，也是最大的一檔。放空餘額是借來賣掉、還沒買回的股數，這裡換算成約當幾顆 BTC。'
+      dz='這是什麼：IBIT 是貝萊德的比特幣現貨 ETF，也是最大的一檔。放空餘額是借來賣掉、還沒買回的股數，這裡用每股含幣量（約 0.00057 顆）換算成幾顆 BTC。'
          '怎麼看：柱子越高，放空的部位越大。增加有三種可能：看跌、替手上的部位避險、賣 ETF 同時買期貨或選擇權賺價差，這份資料分不出來。CME 持倉和「扣掉基差的 ETF 流量」可以幫忙判斷是不是套利。'
          '要保留的地方：FINRA 每月只公布兩次，而且晚約 8 個工作天，最新一根不是今天的狀況；2024 年才有資料。只作讀值。',
-      de='What it is: IBIT is BlackRock\'s spot bitcoin ETF, the largest one. Short interest is the number of borrowed shares sold and not yet bought back, shown here as its bitcoin equivalent. '
+      de='What it is: IBIT is BlackRock\'s spot bitcoin ETF, the largest one. Short interest is the number of borrowed shares sold and not yet bought back, converted here at about 0.00057 BTC per share. '
          'How to read it: taller bars mean larger short positions. An increase can mean bearish bets, hedges on existing holdings, or arbitrage against futures or options, and this data cannot separate them. CME positioning and ETF flows net of the basis trade help judge the arbitrage part. '
          'Caveats: FINRA publishes twice a month, about eight business days late, so the latest bar is not today\'s position; data starts in 2024. A reading only.')
