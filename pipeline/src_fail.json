@@ -4,5 +4,17 @@
   "last": "2026-12-24",
   "msg": "gliq BIS 人行資產沒有回應",
   "since": "2026-12-23"
+ },
+ "ibsi": {
+  "days": 1,
+  "last": "2026-12-24",
+  "msg": "ibsi Expecting value: line 1 column 1 (char 0)",
+  "since": "2026-12-24"
+ },
+ "strc": {
+  "days": 1,
+  "last": "2026-12-24",
+  "msg": "strc Expecting value: line 1 column 1 (char 0)",
+  "since": "2026-12-24"
  }
 }

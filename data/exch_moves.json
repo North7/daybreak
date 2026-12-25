@@ -865,7 +865,7 @@
   },
   "status": "restated",
   "src": "mempool.space",
-  "checked": "2026-12-25 00:06",
+  "checked": "2026-12-25 16:08",
   "note": "days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列。bal＝這組地址現在的餘額 held，其中 reexp 在已經花過的地址裡（公鑰已露出）",
   "bal": {
    "held": 406427.86,
@@ -1169,7 +1169,7 @@
    }
   },
   "src": "mempool.space",
-  "checked": "2026-12-25 00:06",
+  "checked": "2026-12-25 16:08",
   "note": "days＝公告地址每天的餘額變化（顆），pipeline/exch_moves.py 把它加回 CoinMetrics 的交易所淨流量；status：applied 有扣、restated 資料源已自己修正所以停用、none 沒有可扣的。lots＝每天搬進來的每一批 [原本建立日期, 顆數, 搬移當下美元價]，fix_bv 用它修正 Bitview 的幣齡類數列。bal＝這組地址現在的餘額 held，其中 reexp 在已經花過的地址裡（公鑰已露出）",
   "status": "applied",
   "bal": {
