@@ -184,6 +184,25 @@ eq('上市前的 ETF（場外 GBTC）不算、上市後換成顆數', [q['all'][
 eq('ETF 上市滿一週才有合計', [next(r[3] for r in _x['rows'] if r[0] >= vol_etf.dn(d)) is None for d in ('2024-01-14', '2024-01-22')], [True, False])
 eq('平日還沒有 ETF 成交就算到前一個交易日；週末照算', [vol_etf._end(a, {b: 1}) for a, b in (('2026-12-22', '2026-12-21'), ('2026-12-20', '2026-12-18'))], ['2026-12-21', '2026-12-20'])
 
+# ── 17. 兩週換過幾次方向、出場頁頂部和清單寫同一個狀態（2026-12-25 產品檢視）──
+import copy, exit_data
+_H = {'2026-12-%02d' % (i + 1): {'liq': v} for i, v in enumerate(['up', 'neu', 'up', 'up', 'down'])}
+eq('換過幾次：5 天換 3 次', flipstate.flips(_H, 'liq', '2026-12-05'), 3)
+eq('換過幾次：只算到那一天', flipstate.flips(_H, 'liq', '2026-12-03'), 2)
+eq('換過幾次：沒有這張', flipstate.flips(_H, 'x', '2026-12-05'), 0)
+_step = [125000, 135000]
+_EX = dict(cycle=dict(cm=dict(mvrv=2.0)), exit=dict(
+    framework=dict(ladder=_step, per_step_pct=12.5, time_stop='t', time_stop_en='t', unit='u', unit_en='u', name='出場框架', top3='a', top3_en='a', onchain=[], hedge=dict(pct=20, rule='r', rule_en='r')),
+    status=dict(close=50000, sma200=60000, below_sma200_run=43, next_step=125000, next_step_dist_pct=150.0, steps_hit=[], p20_ratio=.36, k075_price=100000, k080_price=110000, p20_run_075=0, p20_run_080=0, p6=dict(a=3))))
+def _ex(**k):
+    L_ = copy.deepcopy(_EX); L_['cycle']['cm']['mvrv'] = k.pop('mvrv', 2.0); L_['exit']['status'].update(k); X_ = {}
+    r_ = exit_data.build(L_, {}, {}, None, X_)[1]; return r_['sz'], X_['x_now']['list']['rows'][0]['nz']
+_a = _ex(z7=1.2); eq('線下 43 天、補回條件沒成立：頂部寫已觸發', ('已觸發' in _a[0], '減 20%' in _a[1]), (True, True))
+_a = _ex(z7=-.03); eq('補回條件成立：兩處都寫到', ('補回條件也成立' in _a[0], '補回條件也成立' in _a[1]), (True, True))
+_a = _ex(mvrv=.99); eq('舊資料沒有 z7、MVRV 低於 1：一樣算成立', '補回條件也成立' in _a[0], True)
+_a = _ex(sma200=48000, below_sma200_run=0, z7=1.2); eq('在線上方：沒有觸發', _a[0], '沒有任何一條規則觸發')
+_a = _ex(p20_run_075=6, z7=1.2); eq('鏈上賣點連 5 天以上：頂部寫已觸發', '鏈上賣點已觸發' in _a[0], True)
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')

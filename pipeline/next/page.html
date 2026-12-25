@@ -1954,6 +1954,15 @@ html:not(.share) #oc-hd { --cqcap: 1000px; }
   html:not(.share) .oc-hd .bp-big.hc svg { top: 0; bottom: 0; height: 100%; }
 }
 
+/* ㊿-8 文字卡的「怎麼讀」（2026-12-25 產品檢視）：今天頁、出場頁的清單卡，底下只為了一顆 ⓘ 多出一條分隔線和一排空白（每張約 55px，今天頁 11 張）。
+     規則：這類卡的 ⓘ 放在標題列右邊，點了說明在標題下面長出來；圖卡照舊收在「⋯」裡，全螢幕、分享截圖不動。 */
+#oc-secs .ol.hwt > .ol-t { position: relative; flex-wrap: wrap; padding-right: 40px; min-height: 28px; }
+#oc-secs .ol.hwt .ol-how { flex: 0 0 0px; width: 0; margin: 0; }
+#oc-secs .ol.hwt .ol-how[open] { flex: 1 1 100%; width: auto; margin-right: -40px; }
+#oc-secs .ol.hwt .ol-how > summary { position: absolute; top: 0; right: 0; }
+#oc-secs .ol.hwt .ol-how p { font-weight: 400; }
+@media (max-width: 700px) { #oc-secs .fc[data-k^="q_"] .ol-num { display: none; } }
+
 /* ㊿-6 市場全景（2026-12-15）：一格一張圖、一列一頁；顏色是偏向，圓點是今天翻轉；篩選只把其他格子變淡 */
 .pano { margin-top: 14px; }
 .pano-f { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
@@ -2165,7 +2174,7 @@ function initOC() {
   const urlSt = c9 => { const oq = QS.get('on'), uq = QS.get('u'), rq = QS.get('rg'); if (oq) c9._on = oq.split(',').filter(Boolean); if (uq != null && uq !== '') c9._u = +uq || 0; if (rq != null && rq !== '' && !isNaN(+rq)) c9._rg = +rq; };
   const SHARE = QS.has('share') ? (QS.get('share') === '45' ? '45' : '169') : '', SHK = QS.get('k') || '', FSC = SHARE ? 1.3 : 1;
   if (SHARE) { document.documentElement.classList.add('share'); document.documentElement.dataset.ratio = SHARE; }
-  const reduce = !!SHARE || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), esc = s => String(s).replace(/[<>&]/g, '');
+  const reduce = !!SHARE || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }, esc = s => String(s).replace(/[<>&"]/g, m => ESC[m]);   /* 2026-12-25 原本是把這幾個字元刪掉：「MVRV Z 7 日均 < 0.5」少了 <、「獲利 > 98%」少了 >、英文 Fear & Greed 少了 & */
   /* ㊷ 首頁摘要三句一句一行、標籤加粗（「短線偏空：」「Long-term bullish:」「轉折點：」）；沒有標籤的舊摘要照原本整段 */
   const sumLines = t => { const x = String(t || ''), zh = /[\u4e00-\u9fff]/.test(x), ps = zh ? x.split(/(?<=。)/) : x.split(/(?<=[.!?])\s+(?=(?:Long[- ]term|Turning point)\b)/), lab = zh ? /^(短線[^：，。、]{1,8}|長線[^：，。、]{1,8}|转折点|轉折點|短线[^：，。、]{1,8}|长线[^：，。、]{1,8})：/ : /^((?:Short|Long)[- ]term [^:.]{1,30}|Turning point):\s*/;
     const L3 = ps.map(q => q.trim()).filter(Boolean); if (L3.length < 2 || !lab.test(L3[0])) return esc(x);
@@ -2924,7 +2933,7 @@ function initOC() {
   /* 讀數清單：每列一個名字、一個值，可以帶一條 0–100 的橫條和一條門檻線 */
   /* 2026-12-15 今天頁縮短（使用者看了精簡方案「照建議做」，方案 A）：今天頁的清單每條只留一句（標題＋值），說明點了那一條才展開；
      超過 TDN 條的只先列前 TDN 條，其餘收在「另外 N 條」；「跟昨天比」排成兩欄小格。只在頁面上收，全螢幕打開那張卡照舊全部攤開（CSS 限 #oc-secs） */
-  const TDX = { t_find: 3, t_wtrk: 3, t_fol: 3, t_act: 3, t_chg: 3, t_evt: 4, t_news: 3, t_res: 3, t_dlt: 99 };
+  const TDX = { t_find: 3, t_wtrk: 3, t_fol: 3, t_act: 3, t_chg: 3, t_evt: 4, t_news: 3, t_res: 3, t_dlt: 99, t_flip: 4 };   /* 2026-12-25 看法翻轉也收：一天常有 8–10 張 */
   const listHtml = c => { const tn = TDX[c.k], rows = c.list.rows; if (!tn) return listHtml0(c);
     const lg = r => r.nz || r.ne || T(r.zh, r.en).length > T(44, 90), cnt = {}; if (c.k === 't_fol') rows.forEach(r => { const v = T(r.v, r.ve); if (v) (cnt[v] = cnt[v] || [0, r.col])[0]++; });   /* 2026-12-15 長的一條（消息、日期）也先收成兩行，點了攤開；之前的發現上面先給成立／追蹤中幾條 */
     const sum = Object.keys(cnt).length ? `<p class="rl-sum">${Object.keys(cnt).map(v => `<span style="color:${CV(cnt[v][1] || 'ink2')}">${esc(v)} <b>${cnt[v][0]}</b></span>`).join('<i>·</i>')}</p>` : '';
@@ -3130,7 +3139,7 @@ function initOC() {
     if (sg && !sg.classList.contains('on')) lb.insertAdjacentHTML('beforeend', `<span class="lb-sg"><i></i>${T('異動', 'Signal')}</span>`);
     if (ol.dataset.stl) lb.insertAdjacentHTML('beforeend', STL(ol.dataset.stl, 'lb-st'));   /* 2026-12-20 來源今天沒更新、沿用舊讀數的卡：標出資料停在哪天（stale.py） */
     if (tag) { const h = tag.closest('[style*="--sc"]'), sc = h ? h.style.getPropertyValue('--sc') : ''; if (sc) tag.style.setProperty('--sc', sc); lb.appendChild(tag); } if (hr) lb.appendChild(hr);
-    const fk = (ol.closest('.fc') || {}).dataset || {}; if (/^(q|t|x)_/.test(fk.k || '')) { ol.classList.add('nx'); if (lb.children.length) t.parentNode.insertBefore(lb, t); return; }   /* 今天頁的概覽卡和清單卡本來就短，不加 ⋯、不收東西 */
+    const fk = (ol.closest('.fc') || {}).dataset || {}; if (/^(q|t|x)_/.test(fk.k || '')) { ol.classList.add('nx'); if (lb.children.length) t.parentNode.insertBefore(lb, t); const f = q('.ol-f'); if (f && f.querySelector('.ol-how') && f.children.length === 1) { ol.classList.add('hwt'); t.appendChild(f.querySelector('.ol-how')); f.parentNode.removeChild(f); } return; }   /* 今天頁的概覽卡和清單卡本來就短，不加 ⋯、不收東西 */
     if (lb.children.length) t.parentNode.insertBefore(lb, t);
     const hide = '.ol-src, .src-b, .ol-sig, .ol-st, .ol-pair, .sy-c, .sy-m, .ol-ctl > .md[aria-label], .ol-ctl > .more, .ol-lg, .ol-pr:not(:empty), .ol-f, .ol-big small';
     if (ol.querySelector(hide) && !t.querySelector('.ol-xb')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ol-xb'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', T('日期、來源、證據和圖的設定', 'Date, source, evidence and chart settings')); b.innerHTML = '<i></i><i></i><i></i>';
@@ -3156,7 +3165,7 @@ function initOC() {
     box.querySelectorAll('.pano-b').forEach(b => { b.onclick = () => { const on = b.parentNode.classList.toggle('op'); b.setAttribute('aria-expanded', String(on)); }; });
     box.querySelectorAll('[data-pf]').forEach(f => { f.onclick = () => { const v = f.dataset.pf; box.querySelectorAll('[data-pf]').forEach(o => o.setAttribute('aria-pressed', String(o === f))); box.classList.toggle('flt', !!v);
       box.querySelectorAll('.pano-x').forEach(b => { const q = R[+b.dataset.r].cells[+b.dataset.i]; b.classList.toggle('dim', !!v && (v === 'f' ? !q[6] : q[3] !== v)); }); }; });
-    const f0 = box.querySelector('.pano-x.f'); if (f0) show(f0); }
+    const f0 = box.querySelector('.pano-x.f'); if (f0 && !matchMedia('(max-width: 760px)').matches) show(f0); }   /* 2026-12-25 手機不先開第一張：上面「看法翻轉」已經列過，格子也還沒展開，看不出是哪一格 */
   function fill(ol, c, key, flat) {
     if (c.modes && !c.xy) { const m0 = c.modes[c._m || 0]; if (m0 && (m0.xy || m0.list || m0.strip)) c = Object.assign({}, c, m0); }   /* ㊶ 2026-11-26：時間序列卡的某個檢視可以是 xy 圖（例：lthrl 的退潮對齊）或清單（例：stk 的「BTC 跟著跌多少」），換到那個檢視就照那種卡畫 */
     ol.classList.toggle('m-mo', MORPH === key); ol._pin = ol._iso = null;   /* ㉟ 4 換範圍時這次重畫不重播進場動畫，圖自己變形過去 */
@@ -3304,7 +3313,7 @@ function initOC() {
         <div class="bp-bar"><span>BTC / USD · ${T('收盤', 'close')} <b id="oc-bpd">${n ? dts(P[n - 1][0]) : ''}</b> UTC</span><span>${T('日漲跌', 'Daily change')} <b id="oc-bpc" style="color:${CV(br.chg >= 0 ? 'up' : 'dn')}">${sgn(br.chg, 2)}%</b></span></div>
         <div class="bp-big${HC ? ' hc' : ''}" id="oc-bp" tabindex="0" aria-label="${T('收盤價，用左右鍵逐日回看', 'Closing price; use the arrow keys to step through the days')}"><span class="bp-n" id="oc-bpn">${n0(br.close)}</span>${HC ? `<div class="bp-ch" id="oc-bpch"><svg class="bp-l" aria-hidden="true"></svg><p class="bp-tip" id="oc-bptip" hidden></p></div>` : n > 1 ? `<svg class="bp-l" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map((r, i2) => F1(px(i2)) + ',' + F1(py(r[1]))).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line id="oc-bpx" x1="1000" x2="1000" y1="0" y2="300" stroke="var(--ink)" stroke-opacity=".0" vector-effect="non-scaling-stroke"/></svg><i class="bp-dot" id="oc-bpo" style="left:100%;top:${F1(py(P[n - 1][1]) / 3)}%"></i>` : ''}</div>
         <p class="bp-hint">${HC ? T('滑過圖逐日回看近 ' + n + ' 天；右邊橫條是每個價位有多少比特幣的成本（URPD，' + (+br.ub.date.slice(5, 7) + '/' + +br.ub.date.slice(8, 10)) + '）；點下面的價位換參考線', 'Move across the chart to step back through ' + n + ' days; the bars on the right show how much bitcoin has its cost at each price (URPD, ' + (+br.ub.date.slice(5, 7) + '/' + +br.ub.date.slice(8, 10)) + '); tap a level below to switch the reference line') : T('滑過數字，逐日回看近 ' + n + ' 天', 'Move across the number to step back through the last ' + n + ' days')}</p>`;
-      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${sumLines(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.slice().sort((a, b) => b.v - a.v).map((w, j) => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k${HC && !j ? ' on' : ''}"${HC ? ` role="button" tabindex="0" aria-pressed="${!j}" data-j="${j}" style="--kc:${CV(dv < 0 ? 'dn' : 'up')}"` : ''}><span>${esc(T(w.zh, w.en))}</span><b style="color:${CV(dv < 0 ? 'dn' : 'up')}">${sgn(dv, 1)}%</b><em>$${n0(w.v)}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
+      $('#oc-or0').innerHTML = `<div class="bp-bot"><div class="bp-s"><div class="bp-chips"><span class="bp-chip on"><i></i>${esc(T(br.st[0], br.st[1]))}</span></div><p class="br-s">${sumLines(T(br.sz, br.se))}</p></div><div class="bp-kp">${br.watch.slice().sort((a, b) => b.v - a.v).map((w, j) => { const dv = (w.v / br.close - 1) * 100; return `<div class="bp-k${HC && !j ? ' on' : ''}"${HC ? ` role="button" tabindex="0" aria-pressed="${!j}" data-j="${j}" style="--kc:${CV(dv < 0 ? 'dn' : 'up')}"` : ''}><span>${esc(T(w.zh, w.en))}</span><b>${n0(w.v)}</b><em style="color:${CV(dv < 0 ? 'dn' : 'up')}">${T((dv < 0 ? '比收盤低 ' : '比收盤高 ') + F1(Math.abs(dv)) + '%', F1(Math.abs(dv)) + '% ' + (dv < 0 ? 'below close' : 'above close'))}</em><small>${esc(T(w.nz, w.ne))}</small></div>`; }).join('')}</div></div>`;
       const hc = HC && n > 1 ? hcMake($('#oc-bpch'), P, br) : null;
       { const bx = $('#oc-bp'), nn = $('#oc-bpn'), dd = $('#oc-bpd'), xl = $('#oc-bpx'), dot = $('#oc-bpo'), cc = $('#oc-bpc'); let cur = n - 1; if (bx && n > 1) { const set = i2 => { const r = P[i2]; cur = i2; nn.textContent = n0(r[1]); dd.textContent = dts(r[0]); if (hc) hc.at(i2);
             /* 2026-12-12 Codex 檢視 05：往回看時日漲跌跟著換成那一天的（前一天收盤比），第一天沒有前收就顯示 —；回到最新一天用原本的 br.chg */
@@ -3315,7 +3324,7 @@ function initOC() {
       REG[0] = { c: { na: 1 }, s: {}, L: null, t0, key: 0, lg: [], items: [] };
     } else if (O.run) {
       const rw = O.run;
-      $('#oc-ol0').innerHTML = `<span class="ol-n">${T('離出場第一階', 'Distance to the first exit step')}</span><div class="ol-big"><span class="odo" id="oc-b0"></span><span class="ol-u" id="oc-u0"></span><small id="oc-d0"></small></div><p class="ol-st"><i style="background:${CV(rw.hit ? 'ac' : 'up')}"></i><b style="color:${CV(rw.hit ? 'ac' : 'up')}">${T(rw.hit ? '已經賣了 ' + rw.hit + ' 階' : '沒有任何一條規則觸發', rw.hit ? rw.hit + ' steps sold' : 'No rule has fired')}</b></p>${txt}<div class="ov-ls">${cards('ov-c ov-r')}</div>`;
+      $('#oc-ol0').innerHTML = `<span class="ol-n">${T('離出場第一階', 'Distance to the first exit step')}</span><div class="ol-big"><span class="odo" id="oc-b0"></span><span class="ol-u" id="oc-u0"></span><small id="oc-d0"></small></div><p class="ol-st"><i style="background:${CV(rw.sc || 'up')}"></i><b style="color:${CV(rw.sc || 'up')}">${esc(T(rw.sz || '', rw.se || ''))}</b></p>${txt}<div class="ov-ls">${cards('ov-c ov-r')}</div>`;
       $('#oc-or0').innerHTML = `<div class="dl-r">${runwaySvg(rw)}</div>`;
       odo($('#oc-b0'), sgn(rw.dist, 1) + '%'); $('#oc-u0').textContent = ''; $('#oc-d0').textContent = D.date.replace(/-/g, '/') + T('　最新', '  latest');
       REG[0] = { c: { na: 1 }, s: {}, L: null, t0, key: 0, lg: [], items: items() };

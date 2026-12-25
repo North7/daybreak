@@ -76,6 +76,14 @@ def build(L, N, E, dn, pm):
         if _pv and L['meta']['bar_date'] == N['date'] and bar.get('h') and bar.get('l'):
             pd_ = max(r['date'] for r in _pv); P0 = min((r for r in _pv if r['date'] == pd_), key=lambda r: r.get('rev') or 1)
             WN = {w.get('label'): w.get('value') for w in N.get('watch') or []}; WEN = {w.get('label'): (E.get('watch') or [{}] * 9)[i].get('label') if i < len(E.get('watch') or []) else None for i, w in enumerate(N.get('watch') or [])}
+            # 2026-12-25 產品檢視：今天沒再列的價位，英文版印出中文名（WEN 只有今天的）。先查那一期的英文存檔，再查更早的
+            try:
+                for _d in sorted({r['date'] for r in _pv}):
+                    _a = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', '..', 'data', 'archive', _d)
+                    if not (_o.path.exists(_a + '.json') and _o.path.exists(_a + '.en.json')): continue
+                    for _z, _e in zip(_j.load(open(_a + '.json', encoding='utf-8')).get('watch') or [], _j.load(open(_a + '.en.json', encoding='utf-8')).get('watch') or []):
+                        if _z.get('label') and _e.get('label') and not WEN.get(_z['label']): WEN[_z['label']] = _e['label']
+            except Exception as _x: print('t_wtrk en labels:', _x)
             hi, lo, cl = bar['h'], bar['l'], bar['c']; n0 = lambda v: format(int(round(v)), ','); rows_ = []
             for w in P0.get('watch') or []:
                 v, d = w.get('value'), w.get('dir')
@@ -122,9 +130,9 @@ def build(L, N, E, dn, pm):
             return ('昨天 %s → 今天 %s：%s。%s%s。' % (MI(x['fz'](x['y'])), MI(x['fz'](x['t'])), x['mz'], LV[x['lvl']][0], q)), ('%s yesterday, %s today: %s. %s%s.' % (MI(x['fe'](x['y'])), MI(x['fe'](x['t'])), x['me'], LV[x['lvl']][1], qe))
         big = [x for x in DL['rows'] if x['lvl']]
         c_dlt = dict(k='t_dlt', zh='跟昨天比', en='Since yesterday', nofx=1, wide=1,
-          dz='幾個關鍵讀數今天和前一天（%s）比變了多少，變化大的排前面。「平常算不算大」是和這個讀數過去一年每天的變化比；只有變化偏大的才上色，平常的小波動不用太在意。%s' % (md(DL['d0']), ('今天動得比平常大的是' + '、'.join(x['zh'].split('（')[0] for x in big) + '。') if big else '今天沒有哪一項動得比平常大。'),
-          de='How much a few key readings moved since the previous day (%s), biggest moves first. "Usual or not" compares today\'s move with every day of the past year; only larger-than-usual moves are coloured, ordinary wiggles are not worth much attention. %s' % (md(DL['d0']), ('Moving more than usual today: ' + ', '.join(x['en'].split(' (')[0] for x in big) + '.') if big else 'Nothing moved more than usual today.'),
-          list=dict(rows=[row(x['zh'], x['en'], v=dv(x)[0], ve=dv(x)[1], col='ac' if x['lvl'] == 2 else 'c5' if x['lvl'] == 1 else 'k2', nz=dz(x)[0], ne=dz(x)[1]) for x in DL['rows']]))
+          dz='幾個關鍵讀數今天和前一天（%s）比變了多少，變化大的排前面。「平常算不算大」是和這個讀數過去一年每天的變化比；只有變化偏大的才上色：綠是往上、紅是往下，資金費率和未平倉不分好壞用黃色；平常的小波動不用太在意。%s' % (md(DL['d0']), ('今天動得比平常大的是' + '、'.join(x['zh'].split('（')[0] for x in big) + '。') if big else '今天沒有哪一項動得比平常大。'),
+          de='How much a few key readings moved since the previous day (%s), biggest moves first. "Usual or not" compares today\'s move with every day of the past year; only larger-than-usual moves are coloured: green up, red down, and yellow for funding and open interest, which are neither good nor bad. Ordinary wiggles are not worth much attention. %s' % (md(DL['d0']), ('Moving more than usual today: ' + ', '.join(x['en'].split(' (')[0] for x in big) + '.') if big else 'Nothing moved more than usual today.'),
+          list=dict(rows=[row(x['zh'], x['en'], v=dv(x)[0], ve=dv(x)[1], col='k2' if not x['lvl'] else ('up' if x['ch'] > 0 else 'dn') if x['k'] in ('px', 'etf', 'stab', 'cbp', 'fng') else 'c5', nz=dz(x)[0], ne=dz(x)[1]) for x in DL['rows']]))
     # 2026-12-12 Codex 檢視：手機上「今日發現」在 10,811px 才出現，前面是 8 則新聞和 8 篇研報；影響今天怎麼讀圖卡的事（例如 Upbit 搬錢包）就藏在後面。
     #   改成頭條之後先放今日發現和之前發現的追蹤，再跟昨天比、六個問題，新聞和研報放最後
     G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find] + ([c_wtrk] if c_wtrk else []) + [c_fol])] + \

@@ -155,15 +155,24 @@ def gliq_fetch(get):
             time.sleep(3)
         return fn(*a)
     S = {k: rt(fred, get, k) for k in ('WALCL', 'ECBASSETSW', 'JPNASSETS', 'DEXUSEU', 'DEXJPUS', 'DEXCHUS')}
-    raw = rt(get, BIS_CN); cn = []
-    if not isinstance(raw, str) or 'TIME_PERIOD' not in raw[:2000]: raise RuntimeError('BIS 人行資產沒有回應')
-    import csv, io
+    # 2026-12-25 BIS 整站 503 兩天，整張卡跟著停。人行資產一個月才一筆、晚三個月，抓到就存一份，斷線時用存檔（其他三家照樣更新）
+    import csv, io, json, os
+    CF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'coc_cache', 'bis_cn.json')
+    try: raw = rt(get, BIS_CN)
+    except Exception: raw = None
+    cn = []
+    if not isinstance(raw, str) or 'TIME_PERIOD' not in raw[:2000]:
+        try: S['CN'] = [tuple(x) for x in json.load(open(CF, encoding='utf-8'))]
+        except Exception: raise RuntimeError('BIS 人行資產沒有回應')
+        if (dt.date.today() - dt.date.fromisoformat(S['CN'][-1][0])).days > 200: raise RuntimeError('BIS 人行資產沒有回應，存檔也太舊')
+        return S
     for r in csv.DictReader(io.StringIO(raw)):
         if r.get('CURRENCY') == 'CNY' and r.get('OBS_VALUE'):
             y, m = map(int, r['TIME_PERIOD'].split('-')); e = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()   # 月底
             cn.append((e, float(r['OBS_VALUE'])))
     S['CN'] = sorted(cn)
     if len(S['CN']) < 100: raise RuntimeError('BIS 人行資產只有 %d 筆' % len(S['CN']))
+    json.dump(S['CN'], open(CF, 'w', encoding='utf-8'), separators=(',', ':'))
     return S
 
 

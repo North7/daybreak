@@ -5,6 +5,12 @@
 KEEP = 14
 
 
+def flips(H, k, bd):
+    """卡 k 在 hist（最近 KEEP 個資料日，到 bd 為止）裡換過幾次方向。2026-12-25：清算地圖 13 天換 7 次，和一個月才換一次的放在一起看不出差別"""
+    s = [H[d].get(k) for d in sorted(H) if d <= bd]; s = [x for x in s if x]
+    return sum(a != b for a, b in zip(s, s[1:]))
+
+
 def update(S, bd, td, lv=None):
     """S＝舊的 leans.json 內容，bd＝這次的資料日，td＝{卡: 方向}。回傳新的內容（prev_date／prev＝比 bd 早的最近一天）。"""
     S = S or {}; H = dict(S.get('hist') or {})

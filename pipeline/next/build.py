@@ -211,7 +211,7 @@ def _lean_flip():
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():
         if leans.SINCE.get(k, '') > (S.get('prev_date') or ''): continue   # 規則改了的那一天不算翻轉（不是市場變了）
-        if P.get(k) and P[k] != v['tone']: v['pt'] = P[k]; v['pd'] = S.get('prev_date'); n += 1
+        if P.get(k) and P[k] != v['tone']: v['pt'] = P[k]; v['pd'] = S.get('prev_date'); v['fc'] = flipstate.flips(S['hist'], k, bd); n += 1
     return dict(date=bd, prev=S.get('prev_date'), flips=n)
 _LF = _lean_flip() if not HELD else None
 print('lean flip', _LF if _LF else 'skipped (held)')   # 沿用上一期時不動 leans.json，免得把新一天的紀錄蓋回前一天
@@ -227,15 +227,16 @@ def _flip_card():
             for c in g.get('charts') or []:
                 y = c.get('say') or {}; v = next((q for q in y.get('items') or [] if q.get('view')), None)
                 if not v or not v.get('pt') or y.get('copy') or c.get('na') or c['k'] in seen or v['pt'] not in TZ or v.get('tone') not in TZ: continue
-                seen.add(c['k']); a, b = TZ[v['pt']], TZ[v['tone']]
+                seen.add(c['k']); a, b = TZ[v['pt']], TZ[v['tone']]; fc = v.get('fc') or 1; jz, je = ('　這兩週換了 %d 次，容易來回跳，單看一天參考性低。' % fc, ' It has changed side %d times in two weeks, so a single day says little.' % fc) if fc >= 4 else ('', '')
                 rows.append(dict(zh=c['zh'], en=c.get('en') or c['zh'], v='%s → %s' % (a[0], b[0]), ve='%s → %s' % (a[1], b[1]), col=b[2], jp=ch['id'], jk=c['k'],
-                                 nz='%s頁 · 現在的看法：%s' % (ch['zh'], (v.get('vz') or '').rstrip('。')), ne='%s page · the view now: %s' % (ch.get('en') or ch['zh'], (v.get('ve') or '').rstrip('.'))))
+                                 nz='%s頁 · 現在的看法：%s%s' % (ch['zh'], (v.get('vz') or '').rstrip('。'), '。' + jz.strip() if jz else ''), ne='%s page · the view now: %s%s' % (ch.get('en') or ch['zh'], (v.get('ve') or '').rstrip('.'), '.' + je if je else ''), _o=(fc >= 4, v['tone'] == 'neu')))
     if not rows: return 0
+    nj = sum(r['_o'][0] for r in rows); rows.sort(key=lambda r: r['_o']); [r.pop('_o') for r in rows]   # 2026-12-25 排序：有新方向的在前、翻成中性的在後，兩週內換過 4 次以上的（容易來回跳）放最後
     pd = (_LF or {}).get('prev') or ''; pdz = pd[5:].replace('-', '/') if pd else '前一天'
     gap = bool(pd) and (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date.fromisoformat(pd)).days > 1   # 2026-12-12 前一個資料日不是昨天（漏了紀錄）：卡名寫明和哪天比，不冒稱昨天（同一段的「跟昨天比」讀數是另一份，和昨天比）
     card = dict(k='t_flip', zh=('看法翻轉：和 %s 比，哪幾張圖換了方向' % pdz) if gap else '看法翻轉：今天哪幾張圖換了方向', en=('View flips: which charts changed side since %s' % pd[5:].replace('-', '/')) if gap else 'View flips: which charts changed side today', nofx=1, wide=1,
-                dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。翻成中性的代表原本的理由不成立了，不等於反向。' % (pdz, len(rows)),
-                de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call.' % (pd or 'the previous day', len(rows)),
+                dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。有新方向的排前面；翻成中性的代表原本的理由不成立了，不等於反向。%s' % (pdz, len(rows), '其中 %d 張兩週內換了 4 次以上，容易來回跳，排在最後。' % nj if nj else ''),
+                de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call. New directions come first.%s' % (pd or 'the previous day', len(rows), ' %d changed side four or more times in two weeks; those jump around easily and sit last.' % nj if nj else ''),
                 list=dict(rows=rows))
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
     if not td: return 0
