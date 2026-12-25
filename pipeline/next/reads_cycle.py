@@ -415,7 +415,8 @@ def agex_bt(a):
 def agecost(L):
     # 2026-11-25 改寫（WRITING.md）；2026-12-07 6–12 對 12–18 個月的交叉拆成 agex（layout.py），這張只講近期買家的成本
     a = L['cycle']['age_cost']; c = a['c36']; w = a.get('c1m') or {}; px = a['price']
-    wz = ('，也%s 1 週到 1 個月前買的人的成本（%s）' % ('高於' if w['above'] else '低於', usd(w['cost']))) if w else ''; we = (', and %s the cost of buyers from one week to one month ago (%s)' % ('above' if w['above'] else 'below', usd(w['cost']))) if w else ''
+    sm = bool(w) and bool(w['above']) == bool(c['above'])   # 2026-12-25 兩邊方向不同時寫「但」（原本「低 30.5%，也高於…」）
+    wz = ('，%s%s 1 週到 1 個月前買的人的成本（%s）' % ('也' if sm else '但', '高於' if w['above'] else '低於', usd(w['cost']))) if w else ''; we = (', %s %s the cost of buyers from one week to one month ago (%s)' % ('and' if sm else 'but', 'above' if w['above'] else 'below', usd(w['cost']))) if w else ''
     if c['above']:
         sz = '價格比近 3–6 個月買幣的人的成本高 %.1f%%%s：照這張圖，近期買家有賺錢，反彈比較不會遇到解套賣壓。' % (c['gap_pct'], wz)
         se = 'Price is %.1f%% above what buyers of the last 3–6 months paid%s: on this chart recent buyers are in profit, and rallies meet less break-even selling.' % (c['gap_pct'], we)

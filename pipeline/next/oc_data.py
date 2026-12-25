@@ -251,7 +251,7 @@ def build(L, N, E, dn):
     def dip(d):
         k = KD.get(d.get('kind'), ('k2', None, None)); return dict(d=d['x'], v=d['sopr'], col=k[0], up=0, zh=k[1], en=k[2])
     c_sopr = dict(k='sopr', zh='短期持有者 SOPR（已花費產出利潤率）', en='Short-Term Holder SOPR', f='n3', rows=so['rows'], p=2, ser=[ser(1, zh='STH-SOPR', en='STH-SOPR', col='c3', w=1.6)],
-      zones=[dict(lo=.9, hi=1, col='dn', zh='低於 1，賠錢賣', en='Below 1: selling at a loss', nz='1 以下', ne='below 1')], refs=[dict(v=1, col='k2', zh='1.0＝賣在成本', en='1.0 = selling at cost')], marks=[dip(d) for d in so['dips']],
+      zones=[dict(lo=None, hi=1, col='dn', zh='低於 1，賠錢賣', en='Below 1: selling at a loss', nz='1 以下', ne='below 1')], refs=[dict(v=1, col='k2', zh='1.0＝賣在成本', en='1.0 = selling at cost')], marks=[dip(d) for d in so['dips']],
       leg=[['up', '賣壓遞減', 'Easing', 'ring'], ['dn', '賣壓加重', 'Heavier', 'ring']],
       dz='短期持有者賣出的價格除以買進的價格。低於 1 是賠錢賣。圓圈是每次跌破 1 的低點，和上一次比是加重還是遞減。', de='The price short-term holders sell at, divided by the price they paid. Below 1 means selling at a loss. Circles mark each dip below 1 and whether it was heavier or lighter than the one before.')
     sp = o['sth_pnl']['rows']
@@ -467,8 +467,9 @@ def build(L, N, E, dn):
     if cp_ and cp_.get('rows'):   # 2026-11-18 使用者要求（Glassnode 週報那張「虧損到了只有週期低點才見過的程度」，見 oc_extra._rl_cap）：第三個檢視，用一年的獲利當分母
         bk = cp_['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']; _nr = lambda d: (dt.date.fromisoformat(cp_['date']) - dt.date.fromisoformat(d)).days < 92; ymz = lambda d: ('%d/%d' % (int(d[5:7]), int(d[8:10]))) if _nr(d) else d[:7].replace('-', '/')   # 2026-12-12 近三個月寫到日（「是 2026/12 以來最高」讀起來像本月才開始算）
         sg = lambda v: ('%+.0f%%' % v).replace('-', '−')
-        now_z = ('現在 %.1f，超過門檻 %.1f' % (cp_['v'], cp_['q']) + ('，是 %s 以來最高' % ymz(cp_['hi_since']) if cp_.get('hi_since') else '，是有資料以來最高')) if cp_['above'] else '現在 %.1f，在門檻 %.1f 以下' % (cp_['v'], cp_['q'])
-        now_e = ('Now %.1f, above the %.1f line' % (cp_['v'], cp_['q']) + (', the highest since %s' % ymz(cp_['hi_since']) if cp_.get('hi_since') else ', the highest on record')) if cp_['above'] else 'Now %.1f, below the %.1f line' % (cp_['v'], cp_['q'])
+        _yd = cp_.get('hi_since') and (dt.date.fromisoformat(cp_['date']) - dt.date.fromisoformat(cp_['hi_since'])).days < 14   # 2026-12-25 前幾天就更高時不寫
+        now_z = ('現在 %.1f，超過門檻 %.1f' % (cp_['v'], cp_['q']) + ('' if _yd else '，是 %s 以來最高' % ymz(cp_['hi_since']) if cp_.get('hi_since') else '，是有資料以來最高')) if cp_['above'] else '現在 %.1f，在門檻 %.1f 以下' % (cp_['v'], cp_['q'])
+        now_e = ('Now %.1f, above the %.1f line' % (cp_['v'], cp_['q']) + ('' if _yd else ', the highest since %s' % ymz(cp_['hi_since']) if cp_.get('hi_since') else ', the highest on record')) if cp_['above'] else 'Now %.1f, below the %.1f line' % (cp_['v'], cp_['q'])
         c_rloss['modes'].append(dict(mz='÷ 一年獲利', me='÷ 1-year profit', rows=[r[:4] + ([1, -round(r[2] - r[3], 1)] if r[2] > r[3] else [0, None]) + r[4:5] for r in cp_['rows']], bub=dict(c=5, rank=6, r=7), hero=len(D1s(cp_['rows'], 4)),   # 第 7 欄＝當天（D1，舊資料沒有就不畫）   # 2026-11-25 使用者「要，標紅」：第 4 欄＝當天超過門檻，上格價格線那幾段畫成紅色；第 5 欄給價格上的紅點（大小＝超過門檻多少，最大半徑 7；畫圖照正負上色，存成負值才是紅色），照 Glassnode 那張的價格標紅
           p=1, tf='sqrt', f='bp', rng=0, hz='7 日平均 ÷ 一年獲利（萬分之／天）', he='7-day average ÷ 1-year profit (bp per day)',
           ser=D1s(cp_['rows'], 4, draw=6, t='bar') + [ser(2, zh='虧損 ÷ 一年獲利（7 日平均）', en='Loss ÷ 1-year profit (7-day average)', col='dn', fill=1, w=1.1, cc=4, cols={1: 'dn'}), ser(3, zh='門檻：歷史第 95 百分位', en='Line: 95th percentile to date', col='k2', dash='4 3', w=1)],

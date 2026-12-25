@@ -11,6 +11,18 @@ SIG = {'oc-puell-multiple': 'p6v', 'cost': 'levels', 'ov-px': 'levels', 'stab': 
 SIGKEY = {'tm_top': 'tmh', 'tm_bottom': 'tmh', 'top_zone': 'p6', 'hash_cap': 'hashr', 'funding_pos': 'fh', 'rr_pos': 'pcr', 'fg_zone': 'fng', 'stage': 'stage'}
 # ── 卡片上的結論標題（2026-11-11）：不要「標籤：數字」把大數字重講一遍，挑讀值說明裡第一句白話 ──
 NUM = re.compile(r'[−+\-]?\$?\d[\d,.:/]*\s?(?:%|‰|×|倍|萬顆|萬|顆|天|個|[KMB]\b)?')
+def _soprf_say(c):
+    """2026-12-25 SOPR 三個視角：原本照抄「短期持有者 SOPR」那張，圖卻是全網和長期持有者。結論改寫三群各在哪（7 日平均）；看法和證據照舊沿用"""
+    if not c or not (c.get('say') or {}).get('copy') or len(c.get('modes') or []) != 3: return
+    v = [m['rows'][-1][1] for m in c['modes']]   # 第 1 欄＝7 日平均（粗線），第 2 欄是當天
+    if any(x is None for x in v): return
+    n = sum(x < 1 for x in v)
+    tz = {3: '三群都在 1 以下，都在賠錢賣', 0: '三群都在 1 以上，都賣在成本之上'}.get(n) or '%s在賠錢賣' % '、'.join(z for z, x in zip(('全網', '長期持有者', '短期持有者'), v) if x < 1)
+    te = {3: 'all three are below 1, selling at a loss', 0: 'all three are above 1, selling above cost'}.get(n) or '%s below 1, selling at a loss' % ' and '.join(e for e, x in zip(('network', 'long-term', 'short-term'), v) if x < 1)
+    c['say']['sz'] = '7 日平均：全網 %.3f、長期持有者 %.3f、短期持有者 %.3f；%s。' % (*v, tz)
+    c['say']['se'] = '7-day averages: network %.3f, long-term holders %.3f, short-term holders %.3f; %s.' % (*v, te)
+
+
 def _nums(t): return len(NUM.findall(t))
 def _strip(t): return re.sub(r'\s+', ' ', re.sub(r'（[^（）]*）|\([^()]*\)', '', t)).strip(' ，,；;：:')
 DEFN = ('多單被清算多', 'More long liq', '美國現貨的代表', 'The US spot')   # 這幾句是定義，不是結論
@@ -100,6 +112,7 @@ def attach(chapters, L, held=False):
         if a_ is not None and b_ is not None and b_.get('src') and not a_.get('src'): a_['src'], a_['srce'] = b_['src'], b_['srce']
         if a_ is not None and b_ is not None and b_.get('say') and not (a_.get('say') and (a_['say']['items'] or a_['say']['sz'])):
             a_['say'] = dict(copy=1, items=list(b_['say']['items']), sz=b_['say']['sz'], se=b_['say']['se'], hz=(a_.get('say') or {}).get('hz') or [], he=(a_.get('say') or {}).get('he') or [])
+    _soprf_say(X.get('soprf'))
     have = [c for c in X.values() if c.get('say') and (c['say']['items'] or c['say']['sz'])]
     for c in X.values():
         if c.get('say') and not (c['say']['items'] or c['say']['sz'] or c['say']['hz']): del c['say']

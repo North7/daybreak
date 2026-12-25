@@ -294,9 +294,11 @@ def sthd(L):
         it('轉正之後', 'After turning positive', '%d/%d' % (u['up'], u['n']), '%d/%d' % (u['up'], u['n']), 'neu', '90 天後上漲的次數，中位數 %s（任一天 %d%%、%s）；翻正翻負不是買賣訊號。' % (pc(u['med']), b['up'], pc(b['med'])), 'Rises 90 days later, median %s (any day: %d%%, %s); flips are not trade signals.' % (pc(u['med']), b['up'], pc(b['med'])))]
 
 def dorm(L):
-    d = L['onchain']['dorm']; t, bt = d['tops'][-1], d['bottoms'][-2]
+    import leans
+    d = L['onchain']['dorm']; t, bt = d['tops'][-1], d['bottoms'][-2]; pm = leans._pend(L['meta']['bar_date'], 'dorm')
     lv = '在近 4 年的平常範圍' if 20 <= d['a30_pct4'] <= 80 else '偏高，老幣在動' if d['a30_pct4'] > 80 else '偏低，賣出的多是新幣'
     lve = 'within its normal four-year range' if 20 <= d['a30_pct4'] <= 80 else 'high: old coins are moving' if d['a30_pct4'] > 80 else 'low: mostly young coins are being sold'
+    if pm: lv += '；其中有 %s，不是賣出' % pm[0]['zh']; lve += "; that includes %s, which is not selling" % pm[0]['en']
     return '賣出的幣平均放了 %.1f 天（30 天平均），%s。' % (d['dorm30'], lv), 'Coins spent had sat %.1f days on average (30-day average), %s.' % (d['dorm30'], lve), [
         it('30 天平均', '30-day average', '%.1f 天' % d['dorm30'], '%.1f days' % d['dorm30'], 'neu', '近 4 年第 %d 百分位；%s 頂部附近 %.1f 天、%s 底部附近 %.1f 天。' % (round(d['a30_pct4']), t['date'][:4], t['value'], bt['date'][:4], bt['value']), 'The %s percentile over four years; %.1f days near the %s top and %.1f near the %s bottom.' % (ord_en(d['a30_pct4']), t['value'], t['date'][:4], bt['value'], bt['date'][:4])),
         it('Liveliness 90 天', 'Liveliness, 90 days', sg(d['live90'], 2) + '‰', sg(d['live90'], 2) + '‰', 'neu', '花掉的持有時間比新累積的%s；看方向不看絕對值。' % ('多' if d['live90'] > 0 else '少'), 'Holding time spent is %s than time added; read the direction, not the level.' % ('greater' if d['live90'] > 0 else 'less'))]

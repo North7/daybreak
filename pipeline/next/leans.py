@@ -64,6 +64,7 @@ def _pend(d, k):   # 2026-12-12 Codex 檢視 03：沒公布地址的交易所搬
         return _em.pending(d, k)
     except Exception: return []
 def _pz(p): return ('%.1f' % (p['btc'] / 1e4)).rstrip('0').rstrip('.') + ' 萬顆', ('%.0fK BTC' % (p['btc'] / 1e3))
+def _new(L): return L['meta']['bar_date'] >= '2026-12-25'   # 2026-12-25 改了看法規則的卡（dorm、lthrl）從下一個資料日開始用：當天日報已經寫了「幾張偏多」，中途改會對不上
 def exflow(L):
     x = F(L)['exflow']; pm = _pend(x.get('date'), 'exflow'); lo = x['pct4'] <= 10; ok = x['out_r90']['med'] > x['base90']['med']
     rz = '30 天淨%s %s 顆，在近 4 年排第 %.0f 百分位' % ('流出' if x['s30'] < 0 else '流入', format(abs(int(x['s30'])), ','), x['pct4']); re_ = '30-day net %s of %s BTC, at the %.0fth percentile of four years' % ('outflow' if x['s30'] < 0 else 'inflow', format(abs(int(x['s30'])), ','), x['pct4'])
@@ -163,7 +164,11 @@ def sthd(L):
     v = O(L)['sthd']['value']
     return V('down', '舊幣在換手', 'Old coins are changing hands', '短期持有者供給 90 天增加：老幣賣給新人。', 'Short-term holder supply rose over 90 days: old coins are being sold to newcomers.', '90 天轉為減少', 'A 90-day decrease') if v > 0 else V('up', '幣在沉澱', 'Coins are settling', '短期持有者供給 90 天減少：新進的幣放久了。', 'Short-term holder supply fell over 90 days: newer coins are ageing.', '90 天轉為增加', 'A 90-day increase')
 def dorm(L):
-    p = O(L)['dorm']['a30_pct4']
+    p = O(L)['dorm']['a30_pct4']; pm = _pend(L['meta']['bar_date'], 'dorm') if _new(L) else []
+    if pm and p > 80:   # 2026-12-25 和「老幣移動」同一批搬移、同一個來源，那張已經不表態，這張卻寫「老手在賣」
+        q = pm[0]; qz, qe = _pz(q)
+        return V('neu', '搬移待核對', 'Transfer under review', '賣出的幣平均放得比平常久，但 30 天平均裡有 %s約 %s（%s），只是換地址、不是賣，先不據此判斷方向。' % (q['zh'], qz, q['src']),
+                 'Coins spent had sat longer than usual, but the 30-day average includes %s of about %s (%s). It is a change of address, not selling, so no call from it.' % (q['en'], qe, q['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
     if p > 80: return V('down', '老幣在動', 'Old coins are moving', '賣出的幣平均放得比平常久：老手在賣。', 'Coins sold had sat longer than usual: old hands are selling.', '回到平常範圍', 'A return to the normal range')
     if p < 20: return V('up', '老手沒在賣', 'Old hands are not selling', '賣出的多是新幣，老幣不動。', 'Mostly young coins are being sold; old coins stay put.', '升到近 4 年高檔', 'A move into the four-year high range')
     return V('neu', '平常範圍', 'Ordinary', '賣出的幣平均持有時間在近 4 年的平常範圍。', 'The average age of coins sold is within its normal four-year range.')
@@ -504,6 +509,8 @@ def profit(L):
     return V('neu', '中間區段', 'Middle zone', '短期持有者賺賠參半。', 'Short-term holders are split between profit and loss.')
 def sopr(L):
     s = L['chips']['viz']['sopr']; d = s['dips']; cur = d[-1] if d and d[-1].get('open') else None; pv = d[-2] if cur and len(d) > 1 else None
+    if s['value'] < 1 and cur and pv and cur['sopr'] < pv['sopr'] and 1 - s['value'] < (1 - cur['sopr']) / 2:   # 2026-12-25 最深那天已經過去、縮回一半以上：不能再寫「在加重」（上面的判讀寫「賠的幅度明顯縮小」）
+        return V('down', '還在賠錢賣，最重的一天過了', 'Still selling at a loss, past the worst day', '這次最深到 %.3f，比上一次深；現在縮回 %.3f，但還在 1 以下。' % (cur['sopr'], s['value']), 'This dip reached %.3f, deeper than the last; it is back to %.3f but still below 1.' % (cur['sopr'], s['value']), '回到 1 以上', 'A move back above 1')
     if s['value'] < 1 and cur and pv and cur['sopr'] < pv['sopr']: return V('down', '賠錢賣在加重', 'Loss-selling is getting heavier', '這次跌破比上一次更深。', 'This dip is deeper than the last.', '回到 1 以上', 'A move back above 1')
     if s['value'] < 1: return V('up', '賠錢賣在減輕', 'Loss-selling is easing', '還在 1 以下，但比上一次淺：賣壓遞減。', 'Still below 1 but shallower than the last dip: pressure is easing.', '跌得比上次深', 'A deeper dip than the last')
     return V('neu', '賣在成本之上', 'Selling above cost', '短期持有者賣出時有獲利。', 'Short-term holders are selling at a profit.')
@@ -514,10 +521,15 @@ def pnlr(L):
     if p['ratio'] > 2: return V('up', '獲利為主', 'Mostly profit-taking', '獲利是虧損的 %.2f 倍，短期持有者整體在賺。' % p['ratio'], 'Profit is %.2f times loss.' % p['ratio'], '比值掉到 1 以下', 'A ratio below 1')
     return V('neu', '賺賠相當', 'Balanced', '獲利和虧損差不多。', 'Profit and loss are similar.')
 def sthsig(L):
-    x = O(L)['sthsig']; side = 'up' if x['above200'] else 'dn'; g = x['cap'] if x['cap']['on'] or not x['tp']['on'] else x['tp']
+    x = O(L)['sthsig']; side = 'up' if x['above200'] else 'dn'; on = x['cap']['on'] or x['tp']['on']
+    g = x['cap'] if x['cap']['on'] else x['tp'] if x['tp']['on'] else min((x['cap'], x['tp']), key=lambda q: q['ago'] if q.get('ago') is not None else 9999)
+    if not on and (g.get('ago') is None or g['ago'] > 30):   # 2026-12-25 回測只看訊號後 30 天；過了就沒有依據，原本沒有訊號也照「集中認賠」判
+        return V('neu', '兩邊都不集中', 'Neither side is concentrated', '最近 30 天沒有集中止盈、也沒有集中認賠，這張現在不提供方向。', 'No concentrated profit- or loss-taking in the past 30 days: no direction from this chart now.', '任一邊的強度超過 2', 'Either intensity above 2')
     s, b = g[side]['f30'], x['base'][side]['f30']; d = s['up'] / float(s['n']) * 100 - b['up']; t = 'up' if d >= 8 else 'down' if d <= -8 else 'neu'
     nm = '集中認賠' if g is x['cap'] else '集中止盈'; ne = 'concentrated loss-taking' if g is x['cap'] else 'concentrated profit-taking'
-    return V(t, '%s，在均線%s' % (nm, '上方' if x['above200'] else '下方'), '%s, %s the 200-day' % (ne.capitalize(), 'above' if x['above200'] else 'below'), '過去在 200 日均線%s時，30 天後 %d/%d 次上漲（任一天 %d%%）。' % ('上方' if x['above200'] else '下方', s['up'], s['n'], b['up']), 'Past cases %s the 200-day: %d of %d higher 30 days on (any day %d%%).' % ('above' if x['above200'] else 'below', s['up'], s['n'], b['up']), '收盤%s 200 日均線' % ('跌破' if x['above200'] else '站上'), 'A close %s the 200-day' % ('below' if x['above200'] else 'above'))
+    e = g['last']['end'] if not on else ''; tz = '%s剛過 %d 天' % (nm, g['ago']) if not on else '%s，在均線%s' % (nm, '上方' if x['above200'] else '下方'); te = '%s ended %d days ago' % (ne.capitalize(), g['ago']) if not on else '%s, %s the 200-day' % (ne.capitalize(), 'above' if x['above200'] else 'below')
+    pz = '最近一次到 %d/%d。' % (int(e[5:7]), int(e[8:10])) if e else ''; pe = 'The latest ended %s. ' % e if e else ''
+    return V(t, tz, te, pz + '過去在 200 日均線%s時，30 天後 %d/%d 次上漲（任一天 %d%%）。' % ('上方' if x['above200'] else '下方', s['up'], s['n'], b['up']), pe + 'Past cases %s the 200-day: %d of %d higher 30 days on (any day %d%%).' % ('above' if x['above200'] else 'below', s['up'], s['n'], b['up']), '收盤%s 200 日均線' % ('跌破' if x['above200'] else '站上'), 'A close %s the 200-day' % ('below' if x['above200'] else 'above'))
 def conf(L):
     c = O(L)['sthconf']; nb = c['nb']
     if c['value'] >= nb: return V('up', '對趨勢有信心', 'Confident', '賣出的幣成本高於還在持有的：持有者沒在恐慌。', 'Coins sold cost more than coins held: holders are not panicking.', '跌到 −%g 以下' % nb, 'A drop below −%g' % nb)
@@ -537,6 +549,8 @@ def rpl(L):
     if w and s7:   # 2026-11-20 卡片打開是一年合計（使用者：判讀和大數字不能打架）；近期用最近 7 天合計（同一份 Bitview，合計相除）
         cz, ce = ('比值回升到 %.2f（最低點 %.2f 的 10%% 以上）' % (y['conf_at'], y['cur_low']), 'The ratio rising to %.2f (10%% above its %.2f low)' % (y['conf_at'], y['cur_low'])) if y.get('conf_at') else ('一年合計回到 1 以上', 'The one-year sum back above 1')
         if y['below'] and y.get('confirmed'): return V('up', '底部確認', 'Bottom confirmed', '一年合計低於 1，比值已從這一段最低點回升 10%；過去之後價格都沒再破底。', 'Below 1 over a year and already 10% off its low; in the past price never made a new low after that.', '價格跌破這一段的最低價', "Price breaking this spell's low")
+        if y['below'] and s7 < 1 and y.get('s30') and s7 >= y['s30']:   # 2026-12-25 最近 7 天已經比 30 天輕，不能再寫「還在加重」
+            return V('down', '底部區、認賠還多但在減輕', 'Bottom zone, losses easing but still heavy', '一年合計低於 1，是過去週期的底部區；最近 7 天認賠是獲利的 %.1f 倍，比 30 天的 %.1f 倍輕，但一年比值還沒從低點回升。' % (1 / s7, 1 / y['s30']), 'Below 1 over a year, where past cycles bottomed; losses were %.1fx profits over the last 7 days, lighter than %.1fx over 30, but the one-year ratio has not turned up from its low.' % (1 / s7, 1 / y['s30']), cz, ce)
         if y['below'] and s7 < 1: return V('down', '底部區、認賠還在加重', 'Bottom zone, losses still building', '一年合計低於 1，是過去週期的底部區；但最近 7 天認賠是獲利的 %.0f 倍，比值還沒從低點回升。' % (1 / s7), 'Below 1 over a year, where past cycles bottomed; but losses were %.0fx profits over the last 7 days and the ratio has not turned up from its low.' % (1 / s7), cz, ce)
         if y['below']: return V('neu', '底部區、未確認', 'Bottom zone, unconfirmed', '一年合計低於 1，過去都是週期底部區；最近 7 天獲利多於認賠，但比值還沒從低點回升 10%。', 'Below 1 over a year, a past cycle-bottom zone; profits led over the last 7 days, but the ratio is not yet 10% off its low.', cz, ce)
         if w['value'] < 1: return V('down', '認賠多於獲利', 'Losses outweigh profits', '一年合計在 1 以上，但 90 天合計已低於 1。', 'Above 1 over a year, but the 90-day sum is below 1.', '90 天合計回到 1 以上', 'The 90-day sum back above 1')
@@ -576,7 +590,8 @@ def ssr(L):
     s = O(L)['ssr']
     if s['pct4'] <= 10: return V(better(s['r365'], s['base365']), '賣的人少', 'Few sellers', '低檔區之後一年中位數 %s，任一天 %s；常在盤整末端。' % (pc(s['r365']['med']), pc(s['base365']['med'])), 'After the low zone the one-year median was %s versus %s; often late in a range.' % (pc(s['r365']['med']), pc(s['base365']['med'])), '離開低檔區', 'Leaving the low zone')
     if s['pct4'] >= 90: return V('down', '賣的人多', 'Many sellers', '實現的獲利加虧損在近 4 年高檔。', 'Realized profit plus loss is high for four years.', '回到中間', 'A return to the middle')
-    return V('neu', '平常水準', 'Normal level', '近 4 年的中間。', 'Mid-range for four years.', '跌進低檔區', 'A drop into the low zone')
+    if s['pct4'] >= 70: return V('neu', '偏高，還沒到極端', 'High, not extreme', '近 4 年第 %d 百分位，要到最高 10%% 才算賣的人多。' % round(s['pct4']), 'Percentile %d over four years; only the top 10%% counts as many sellers.' % round(s['pct4']), '升進最高 10%', 'A move into the top 10%')
+    return V('neu', '平常水準', 'Normal level', '近 4 年第 %d 百分位。' % round(s['pct4']), 'Percentile %d over four years.' % round(s['pct4']), '跌進低檔區', 'A drop into the low zone')
 def sec(L):
     s = O(L)['sec']
     if s['value'] < s['th']: return V('up', '賣方衰竭', 'Sellers exhausted', '跌破 %g 之後，走完一年的每一次一年後都較高（樣本少）。' % s['th'], 'After each break below %g with a full year after, price was higher a year on (few cases).' % s['th'], '升回門檻以上', 'A move back above the line')
@@ -586,6 +601,10 @@ def mom(L):
     return V('down', '沒有獲利推力', 'No profit-taking push', '賣出的幣整體在認賠，上漲少了獲利盤的推力。', 'Coins sold are at a loss overall: rallies lack a profit-taking tailwind.', '轉為正值', 'A positive reading') if v < 0 else V('up', '有獲利推力', 'Profit-taking push', '賣出的幣整體有獲利，勢能在多方。', 'Coins sold are in profit overall: momentum is up.', '轉為負值或出現頂背離', 'A negative reading or a top divergence')
 def lthrl(L):   # 2026-12-04 拆卡後只看「賠錢賣得多兇」：最高 5% 偏多（一年尺度），其餘中性；60–95 百分位 90 天後和任一天差不多，原本的偏空撤掉
     x = O(L)['lthrl']; bt = x.get('bt') or {}; T5 = [e for e in bt.get('top5') or [] if e['full']]; bd, an = bt.get('band'), bt.get('any')
+    ds = x.get('disp') or {}
+    if _new(L) and x['pct'] >= 95 and (ds.get('pct') or 100) < 95 and (ds.get('batch7_m') or 0) > .6 * (ds.get('raw7_m') or 1e9):   # 2026-12-25 卡上寫「扣掉大額批次佔市值 0.15%」，看法卻照沒扣的寫「投降」
+        return V('neu', '大額搬移待核對', 'Large transfers under review', '沒扣之前在 2015 年以來最高 5%%，但 %d%% 來自少數大額交易，疑似搬錢包；扣掉之後是第 %.0f 百分位，先不據此判斷投降。' % (round(ds['batch7_m'] / ds['raw7_m'] * 100), ds['pct']),
+                 'Unadjusted, losses are in the top 5%% since 2015, but %d%% came from a few large transactions that look like wallet moves; without them it is percentile %.0f, so no capitulation call yet.' % (round(ds['batch7_m'] / ds['raw7_m'] * 100), ds['pct']), '扣掉大額批次也進最高 5%', 'The top 5% even without the large batches')
     if x['pct'] >= 95 and not T5: return V('up', '長期持有者投降', 'Long-term holders capitulating', '認賠規模在 2015 年以來最高 5%，過去多在賣壓的尾段；看的是一年，短線還可能再跌。', 'Losses in the top 5% since 2015, usually late in a sell-off; a one-year view, price can still fall first.', '回落到最高 5% 以外', 'A drop out of the top 5%')
     if x['pct'] >= 95:
         up = [e for e in T5 if e['r365'] > 0]; dd = [e for e in T5 if e['dd180'] <= -30]
@@ -648,7 +667,7 @@ def oldc(L):
     if pm and y5['pct'] >= 90:   # 2026-12-12 最高 10% 的讀數裡有待核對的搬移：讀數照列，先不表態
         p = pm[0]; qz, qe = _pz(p)
         return V('neu', '搬移待核對', 'Transfer under review', '5 年以上的幣第 %d 分位，但 %s約 %s 也算在裡面（%s），只是換地址、不是賣，先不據此判斷方向。' % (y5['pct'], p['zh'], qz, p['src']),
-                 '5-year-old coins at the %dth percentile, but %s of about %s is counted in (%s). It is a change of address, not selling, so no call from it.' % (y5['pct'], p['en'], qe, p['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
+                 '5-year-old coins are at percentile %d, but %s of about %s is counted in (%s). It is a change of address, not selling, so no call from it.' % (y5['pct'], p['en'], qe, p['src']), '搬移核對完、扣掉之後再看', 'Once the transfer is verified and taken out')
     if y5['pct'] >= 90: return V('down', '老幣大量移動', 'Old coins are moving', '5 年以上的幣移動量在 2016 年以來最高 10%。', '5-year-old coins are moving at a top-tenth pace since 2016.', '回到平常', 'A return to normal')
     return V('neu', '老幣移動在平常範圍', 'Old-coin moves are ordinary', '5 年以上的幣第 %d 分位，不算多。' % y5['pct'], '5-year-old coins at the %dth percentile: not heavy.' % y5['pct'], '升到最高 10%', 'A move into the top tenth')
 
@@ -915,6 +934,8 @@ def dvix(L):   # 2026-12-13 DVOL ÷ VIX（macro_more.py）：最高五分之一�
     t = x['grp'][-1]
     if x['v'] >= x['q80']: return V('down', '幣圈自己慌', 'Crypto-specific fear', 'BTC 的預期波動是美股的 %.2f 倍，在歷史最高的五分之一；過去在這一區，之後 30 天上漲只有 %d%%、中位數 %s。多半集中在 2021 年和 2024 年初。' % (x['v'], t['up'], pc(t['med'])),
                                      'BTC\'s expected volatility is %.2f times stocks\', in the top fifth; from there BTC was up only %d%% of the time 30 days later, median %s. Mostly 2021 and early 2024.' % (x['v'], t['up'], pc(t['med'])), '比值回到 %.2f 以下' % x['q80'], 'The ratio back below %.2f' % x['q80'])
+    if x['pct'] >= 60: return V('neu', '比平常偏高，還沒到極端', 'Above normal, not extreme', 'BTC 的預期波動是美股的 %.2f 倍（第 %d 百分位），最高的五分之一從 %.2f 倍算起；只有那一區之後表現明顯較差。' % (x['v'], x['pct'], x['q80']),
+             'BTC\'s expected volatility is %.2f times stocks\' (percentile %d); the top fifth starts at %.2f, and only that zone was followed by clearly weaker returns.' % (x['v'], x['pct'], x['q80']), '比值升到 %.2f 以上' % x['q80'], 'The ratio above %.2f' % x['q80'])
     return V('neu', '跟著美股一起不安', 'Uneasy along with stocks', 'BTC 的預期波動是美股的 %.2f 倍，在歷史中間（第 %d 百分位）；只有最高的五分之一之後表現明顯較差。' % (x['v'], x['pct']),
              'BTC\'s expected volatility is %.2f times stocks\', mid-range (%dth percentile); only the top fifth was followed by clearly weaker returns.' % (x['v'], x['pct']), '比值升到 %.2f 以上' % x['q80'], 'The ratio above %.2f' % x['q80'])
 def crd(L):   # 2026-12-13 信用利差（macro_more.py）：快速走闊之後 30 天 BTC 反而較好（13 次、最差 −44%）→ 走闊期間偏多；其他中性
@@ -977,9 +998,9 @@ def awloss(L):   # 2026-12-22 常動的幣虧多少（floors 拆出來）：超�
     fd = [g['worst'] for g in a['green'] if g.get('first') and g.get('r365') is not None]; th = a['thl']
     tz = ('過去每一輪第一次超過 %g%% 之後，一年內還再跌 %d%%–%d%%。' % (th, round(-max(fd)), round(-min(fd)))) if fd else ''
     te = (' After each cycle\'s first move above %g%%, price still fell another %d%%–%d%% within a year.' % (th, round(-max(fd)), round(-min(fd)))) if fd else ''
-    if a['hi30'] > th: return V('neu', '痛的區間，不是時間點', 'A zone of pain, not a moment', '還會動的錢 30 天內最多 %.1f%% 在虧損。%s' % (a['hi30'], tz), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days.%s' % (a['hi30'], te), '虧損的資金，30 天最高掉回 %g%% 以下' % th, 'The 30-day high of money at a loss dropping below %g%%' % th)
+    if a['hi30'] > th: return V('neu', '痛的區間，不是時間點', 'A zone of pain, not a moment', '換成金額看（每顆幣乘上買進價），30 天內最多 %.1f%% 的錢在虧損。%s' % (a['hi30'], tz), 'Weighted by what each coin cost, up to %.1f%% of the money was at a loss in the past 30 days.%s' % (a['hi30'], te), '虧損的資金，30 天最高掉回 %g%% 以下' % th, 'The 30-day high of money at a loss dropping below %g%%' % th)
     return V('neu', '還沒到痛的區間', 'Not in the zone of pain', '還會動的錢 30 天內最多 %.1f%% 在虧損，沒有超過 %g%%。' % (a['hi30'], th), 'Up to %.1f%% of the money that still moves was at a loss in the past 30 days, below %g%%.' % (a['hi30'], th), '虧損的資金超過 %g%%' % th, 'Money at a loss moving above %g%%' % th)
-SINCE = {**{k: '2026-12-21' for k in ('p6', 'p20', 'pi', 'radar')}, 'prem': '2026-12-22'}   # 規則改過的卡：前一份紀錄早於這天就不報「翻轉」（build._lean_flip）
+SINCE = {**{k: '2026-12-21' for k in ('p6', 'p20', 'pi', 'radar')}, 'prem': '2026-12-22', **{k: '2026-12-25' for k in ('dorm', 'lthrl')}}   # 規則改過的卡：前一份紀錄早於這天就不報「翻轉」（build._lean_flip）
 NOBULL = ('p6', 'p20', 'pi', 'radar')   # 只量離頂部多遠的卡：AI 判讀寫偏多也算中性（reads.apply）
 FN = {k: v for k, v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('V', 'pc', 'usd', 'better', 'O', 'F', 'D', 'C')}
 FN.update({'pr-us': pr_us, 'pr-asia': pr_asia, 'pr-perp': pr_perp, 'pr-neg': pr_neg, 'usdt-usd': usdt_usd})

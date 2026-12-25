@@ -203,6 +203,27 @@ _a = _ex(mvrv=.99); eq('舊資料沒有 z7、MVRV 低於 1：一樣算成立', '
 _a = _ex(sma200=48000, below_sma200_run=0, z7=1.2); eq('在線上方：沒有觸發', _a[0], '沒有任何一條規則觸發')
 _a = _ex(p20_run_075=6, z7=1.2); eq('鏈上賣點連 5 天以上：頂部寫已觸發', '鏈上賣點已觸發' in _a[0], True)
 
+# ── 18. 同一張卡的說明和看法不能打架（2026-12-25 產品檢視第二批）──
+import leans, reads_sell, txtfix
+def _so(v, low=.899): return dict(meta=dict(bar_date='2026-12-24'), chips=dict(viz=dict(sopr=dict(date='2026-12-24', value=v, below_run=49, dips=[dict(d='2026-10-30', sopr=.992, open=False), dict(d='2026-12-17', sopr=low, open=True)]))))
+eq('SOPR 縮回一半以上：不寫加重', leans.sopr(_so(.981))[1], '還在賠錢賣，最重的一天過了')
+eq('SOPR 還在最深附近：加重', leans.sopr(_so(.91))[1], '賠錢賣在加重')
+def _pn(r, r7, drv): return reads_sell.pnlr(dict(onchain=dict(sth_pnl=dict(date='2026-12-24', ratio=r, profit=4e3, loss=27e3, d7=dict(date='2026-12-17', ratio=r7, profit=4e3, loss=50e3, profit_chg_pct=-4, loss_chg_pct=-46, drive=drv)))))[0]
+eq('比值上升、虧損變動較大：認賠變少', '認賠變少' in _pn(.15, .08, 'loss'), True)
+eq('比值下降、虧損變動較大：認賠變多', '認賠變多' in _pn(.08, .15, 'loss'), True)
+eq('比值下降、獲利變動較大：獲利了結變少', '獲利了結變少' in _pn(.08, .15, 'profit'), True)
+def _ss(ago): _f = dict(f30=dict(up=10, n=23, med=-3)); return dict(onchain=dict(sthsig=dict(above200=False, base=dict(up=dict(f30=dict(up=59)), dn=dict(f30=dict(up=53))), tp=dict(on=False, ago=63, last=dict(end='2026-10-22'), up=_f, dn=_f), cap=dict(on=False, ago=ago, last=dict(end='2026-12-18'), up=_f, dn=_f))))
+eq('集中認賠結束 6 天：寫剛過，不寫正在', leans.sthsig(_ss(6))[1], '集中認賠剛過 6 天')
+eq('超過 30 天沒有訊號：中性', leans.sthsig(_ss(45))[0], 'neu')
+def _lr(bar, dp): return dict(meta=dict(bar_date=bar), onchain=dict(lthrl=dict(pct=98, disp=dict(pct=dp, raw7_m=7271, batch7_m=5806))))
+eq('長期持有者認賠多半是大額搬移：不表態', leans.lthrl(_lr('2026-12-25', 94.3))[0], 'neu')
+eq('扣掉之後也在最高 5%：照舊', leans.lthrl(_lr('2026-12-25', 97))[0], 'up')
+eq('改規則那天之前照舊（當天日報的張數已經寫了）', leans.lthrl(_lr('2026-12-24', 94.3))[0], 'up')
+import say_data
+_c = dict(say=dict(copy=1), modes=[dict(rows=[[1, .964, .974]]), dict(rows=[[1, 1.11, .618]]), dict(rows=[[1, .962, .981]])]); say_data._soprf_say(_c)
+eq('SOPR 三個視角：用 7 日平均、不是當天', _c['say']['sz'], '7 日平均：全網 0.964、長期持有者 1.110、短期持有者 0.962；全網、短期持有者在賠錢賣。')
+eq('多餘的空格', txtfix.fix('少了 27 萬 顆，MVRV 約 20.1 萬顆 也算在裡面， MVRV 0.8'), '少了 27 萬顆，MVRV 約 20.1 萬顆也算在裡面，MVRV 0.8')
+
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')

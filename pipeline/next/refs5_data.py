@@ -72,7 +72,7 @@ def build(L, dn, X):
                    ('現在', 'Now', wan(x['supply']) + ' 顆', '%.2fM BTC' % (x['supply'] / 1e6), 'neu',
                     '佔流通量 %.1f%%（一年前 %.1f%%）。量子電腦如果哪天能從公鑰推回私鑰，這些幣最先受影響；搬到沒用過的新地址就不再曝險。' % (x['share'], x['share_1y']),
                     '%.1f%% of circulating supply (%.1f%% a year ago). If a quantum computer could ever derive private keys from public keys, these coins would be exposed first; moving them to a fresh address removes the exposure.' % (x['share'], x['share_1y']))],
-                  '公鑰已公開的幣 7 天%s %s 顆、P2PK 老幣%s %s 顆；多半是換到新地址，搬動不等於賣出，不指方向。' % ('少了' if x['chg7'] < 0 else '多了', wan(abs(x['chg7'])), '少了' if x['p2pk_chg7'] < 0 else '多了', n0(abs(x['p2pk_chg7']))),
+                  '公鑰已公開的幣 7 天%s %s 顆，P2PK 老幣%s；多半是換到新地址，搬動不等於賣出，不指方向。' % ('少了' if x['chg7'] < 0 else '多了', wan(abs(x['chg7'])), '沒有動' if abs(x['p2pk_chg7']) < 1 else '%s %s 顆' % ('少了' if x['p2pk_chg7'] < 0 else '多了', n0(abs(x['p2pk_chg7'])))),
                   'Exposed-key coins %s by %s BTC in 7 days and P2PK coins by %s BTC; mostly moves to new addresses. Moving is not selling, so no direction.' % ('fell' if x['chg7'] < 0 else 'rose', ke(abs(x['chg7'])).lstrip('+'), n0(abs(x['p2pk_chg7'])))),
           dz='這是什麼：放在「公鑰已經公開」地址裡的幣。比特幣地址平常只露出公鑰的雜湊，花過一次（或用 P2PK、Taproot 這類格式）公鑰就留在鏈上。量子電腦如果能從公鑰推回私鑰，這些幣最先受影響，2026 年 12 月初這是一波下跌的理由之一。'
              '怎麼看：藍線是全部，橘線是其中的 P2PK（第三個視圖單獨放大）（中本聰時代的格式，大多是 2009–2010 年的挖礦獎勵、從沒動過）。線往下掉，是有人把幣搬到沒用過的新地址（不再曝險）或賣掉；圓圈是一天少最多的幾次。'
