@@ -81,7 +81,7 @@ HUBS = [
          ie='Since spot Bitcoin ETFs launched in January 2024 they have become the most direct route for US money into and out of bitcoin. This page follows institutional money: daily ETF net flows, the 20-session total, the average cost of ETF buyers, plus public-company holdings, institutional positioning in CME futures and the premium US spot buyers pay. ETF figures come from per-fund data on CoinMarketCap; every chart updates daily and is marked bullish, bearish or neutral with a reason.',
          secs=[('ETF 資金流', 'ETF flows', ['etf20', 'etf', 'etfb']),
                ('ETF 買家的成本', 'What ETF buyers paid', ['etfcost']),
-               ('其他機構', 'Other institutions', ['treasury', 'mnav', 'cot']),
+               ('其他機構', 'Other institutions', ['treasury', 'mnav', 'strc', 'cot', 'ibsi']),
                ('美國現貨買盤', 'US spot demand', ['pr-us', 'pr-neg'])],
          faq=[('現貨比特幣 ETF 最近是淨流入還是淨流出？', 'Are spot Bitcoin ETFs seeing net inflows or outflows lately?', ['etf20', 'etf']),
               ('ETF 買家的平均成本是多少？現在賺還是賠？', 'What did ETF buyers pay on average, and are they in profit?', ['etfcost']),

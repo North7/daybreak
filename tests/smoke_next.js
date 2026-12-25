@@ -31,6 +31,10 @@ const ROOT = process.env.ROOT || 'http://localhost:8765/app/';   // 2026-11-20 �
       if (lang === 'hans') { const left = await count(p, TR); if (left.length) bad(`hans ${w}px 第 ${i} 頁：還有 ${left.length} 段繁體字，例如「${left[0]}」`); }
       cards += st.fc;
     }
+    // 2026-12-26 「每張圖怎麼說」點一列要跳到那張圖（12/08–12/25 選擇器寫錯，點了沒反應）
+    { await p.evaluate(s => document.querySelector(s + ' [data-ch="5"]').click(), nav); await p.waitForTimeout(900);
+      const j = await p.evaluate(async () => { const b = document.querySelector('#oc-secs .fs-r[data-jump]'); if (!b) return '沒有'; const y = scrollY; b.click(); await new Promise(f => setTimeout(f, 900)); return scrollY !== y ? '' : '沒動'; });
+      if (j) bad(`${lang} ${w}px「每張圖怎麼說」點了${j}`); }
     // 2026-12-12 Codex 檢視：價格列的數字不能被截（英文 375px 曾被截成「+0.」），每一段都要整段放得進價格列
     { await p.evaluate(() => document.querySelector('#oc-crumb [data-ch="0"], #oc-tab [data-ch="0"]').click()); await p.waitForTimeout(900);
       const clip = await p.evaluate(() => { const bar = document.querySelector('.bp-bar'); if (!bar) return null; const br = bar.getBoundingClientRect();
