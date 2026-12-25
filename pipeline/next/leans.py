@@ -135,7 +135,8 @@ def rcliq(L):
 def rlc(L):   # 2026-11-22 流動性週期（Checkonchain Liquidity Index）。2013 起之後 180 天：0＝中位數 +81%、全部上漲（只有 3 輪）；1＝+36%、68%；0.2–1 之間＝+3%、51%（平常 +26%、62%），所以中間不指方向
     li = F(L)['rc_liq'].get('li') or {}; v = li.get('idx')
     if v is None: return V('neu', '沒有資料', 'No data', '', '')
-    if v < 1e-6: return V('up', '資金底部區', 'Capital bottom zone', '已實現市值創一年新低；2013 年以來只有 3 輪，都在週期底部附近，但碰到後價格還再跌 0% 到 −19%。', 'Realized cap is at a one-year low; since 2013 only 3 cycles, each near a cycle bottom, though price fell a further 0% to −19% after the first touch.', '指數離開 0 且已實現市值回升', 'The index leaving 0 as realized cap recovers')
+    # 2026-12-25 原本 v < 1e-6：12/20 那天 0.009（離一年新低 0.9%）就翻成中性、隔天又翻回來，兩週換了 4 次。貼著一年新低（0.02 以內）當成同一個狀態
+    if v < .02: return V('up', '資金底部區', 'Capital bottom zone', '已實現市值在一年新低或貼著一年新低；2013 年以來只有 3 輪，都在週期底部附近，但碰到後價格還再跌 0% 到 −19%。', 'Realized cap is at or right by a one-year low; since 2013 only 3 cycles, each near a cycle bottom, though price fell a further 0% to −19% after the first touch.', '指數離開 0 且已實現市值回升', 'The index leaving 0 as realized cap recovers')
     if v >= .999: return V('up', '資金持續流入', 'Capital keeps arriving', '已實現市值在 30、90、365 天裡都是最高：新資金一直進來。', 'Realized cap is at its 30-, 90- and 365-day highs: new money keeps arriving.', '指數從 1 掉下來', 'The index dropping from 1')
     return V('neu', '不指方向', 'No direction', '2013 年以來指數在 0.2 到 1 之間時，之後 180 天差不多一半漲一半跌（中位數 +3%，平常是 +26%），不指方向；要看它往 0 還是往 1 走。', 'Since 2013, with the index between 0.2 and 1, the next 180 days rose about half the time (median +3%, against +26% normally): no direction. Watch whether it heads for 0 or 1.', '跌到 0（已實現市值一年新低）或回到 1', 'A drop to 0 (realized cap at a one-year low) or a return to 1')
 def stab(L):

@@ -96,7 +96,7 @@ out = {
             'next_halving_est': model['next_halving_est'], 'tops': model['cycle_tops'], 'bottoms': model['cycle_bottoms'],
             'low': __import__('cycle_low').info(model, td['bar_date'])},   # 2026-12-03 這一輪到目前的最低收盤（開放的低點，見 pipeline/cycle_low.py）
   'exit': {'framework': model['exit_framework'], 'status': {
-            'close': c, 'sma200': ma.get('sma200'), 'below_sma200_run': (td.get('p19') or {}).get('below_sma200_run'),
+            'close': c, 'sma200': ma.get('sma200'), 'below_sma200_run': (td.get('p19') or {}).get('below_sma200_run'), 'z7': ((td.get('onchain') or {}).get('mvrv-zscore') or {}).get('ma7'),   # 2026-12-25 避險線的補回條件（MVRV Z 7 日平均 < 0.5）
             'next_step': nxt, 'next_step_dist_pct': round((nxt / c - 1) * 100, 1) if nxt else None, 'steps_hit': [x for x in ladder if x <= c],
             'p20_ratio': cmr.get('mvrv_vs_prior'), 'k075_price': cmr.get('k075_price'), 'k080_price': cmr.get('k080_price'),
             'p20_run_075': cmr.get('p20_run_ge075'), 'p20_run_080': cmr.get('p20_run_ge080'),
