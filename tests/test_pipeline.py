@@ -226,4 +226,18 @@ eq('多餘的空格', txtfix.fix('少了 27 萬 顆，MVRV 約 20.1 萬顆 也�
 
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
+# ── 19. 量同一件事的圖：張數旁邊寫清楚，而且真的同步（2026-12-25 產品檢視第三批）──
+import fam
+_v = [('dawn', 'up', 'l'), ('rup', 'up', 'l'), ('pl', 'up', 'l'), ('tmh', 'up', 'l'), ('floors', 'neu', 'l'), ('tiercost', 'up', 'm'), ('treasury', 'down', 'l')]
+eq('同一家 3 張、其他 1 張：理由 2 個', fam.note(_v), {'up': dict(n=4, same=3, left=2, ks=['dawn', 'pl', 'rup'])})
+eq('不到 3 張就不提', (fam.note(_v[1:]), fam.text({})), ({}, ('', '')))
+_cd = {}
+for _p in ('cycle', 'lv'):
+    _s = open(os.path.join(R, 'data', 'next-%s.js' % _p), encoding='utf-8').read()
+    for _g in json.JSONDecoder().raw_decode(_s[_s.index('=[') + 1:])[0]:
+        for _c in _g['charts']: _cd[_c['k']] = _c
+_ck = fam.check(_cd)
+eq('抓得到 8 張以上的數列', len(_ck) >= 8, True)
+eq('同一家的四週變化真的同步（中位相關 ≥ 0.5）', {k: v for k, v in _ck.items() if v < .5}, {})
+
 print('資料流程測試全部通過')

@@ -50,7 +50,7 @@ try:
     #   「短線」只能用 hz.s 的張數；三頁合計要寫「賣壓、買盤、槓桿三頁」。讀不到發布檔才退回規則原始方向（舊做法）
     # 2026-12-23 改成當場用當天資料算（build.py --tally，同一套建站程式，不寫檔）：日報 08:15 讀的時候網站還停在上一期（build.py 的 HELD），
     #   發布檔數到的是前一天的張數（12/22 寫成短線 16、長線 16，實際 15、13）。算不出來才讀發布檔，而且發布檔的日期要等於當天，不然退回規則
-    _lv, _hz, _seen = {}, {}, set()
+    _lv, _hz, _seen, _vw = {}, {}, set(), []
     _dd = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     def _walk(o, pg):
         if isinstance(o, dict):
@@ -63,6 +63,7 @@ try:
                     _e = _lv.setdefault(pg, dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[t] += 1; _e['cards'].append([o['k'], t, v.get('vz') or ''] + ([st] if st else []))
                     if st and st >= 2 and t in ('up', 'down'): _e['strong'][t] += 1
                     h = v.get('hr') or o.get('hr')
+                    _vw.append((o['k'], t, h))
                     if h:
                         _h = _hz.setdefault(h, dict(up=0, down=0, neu=0, strong=dict(up=0, down=0))); _h[t] += 1
                         if st and st >= 2 and t in ('up', 'down'): _h['strong'][t] += 1
@@ -80,10 +81,10 @@ try:
             _T = json.load(open(_o, encoding='utf-8'))
         if _T['date'] != _bd: raise RuntimeError('tally %s != %s' % (_T['date'], _bd))
         for _p in ('cycle', 'lv', 'sell', 'buy', 'lev'): _walk(_T['pages'][_p], _p)
-    except Exception as _e: print('leans tally:', _e, file=sys.stderr); _lv, _hz = {}, {}; _seen.clear(); _from = 'published'
+    except Exception as _e: print('leans tally:', _e, file=sys.stderr); _lv, _hz = {}, {}; _seen.clear(); _vw.clear(); _from = 'published'
     for _p in ('cycle', 'lv', 'sell', 'buy', 'lev') if _from == 'published' and _nx.get('date') == _bd else ():
         try: _s = open(os.path.join(_dd, 'next-%s.js' % _p), encoding='utf-8').read(); _walk(json.loads(_s[_s.index(']=') + 2:_s.rindex(']') + 1]), _p)
-        except Exception: _lv, _hz = {}, {}; break
+        except Exception: _lv, _hz = {}, {}; _vw.clear(); break
     if not _lv:
         _from = 'rules'
         try: _LS = json.load(open(os.path.join(_dd, 'leans.json'), encoding='utf-8')).get('lv') or {}
@@ -95,7 +96,8 @@ try:
             if not _v: continue
             _e = _lv.setdefault(_pg[_k], dict(up=0, down=0, neu=0, strong=dict(up=0, down=0), cards=[])); _e[_v[0]] += 1; _st = _LS.get(_k); _e['cards'].append([_k, _v[0], _v[1]] + ([_st] if _st else []))
             if _st and _st >= 2 and _v[0] in ('up', 'down'): _e['strong'][_v[0]] += 1
-    out['leans'] = dict(date=_bd, source=_from, note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數排多極端：3＝近 4 年和全部歷史都在最極端 1%，2＝近 4 年最極端 5%，2026-12-22 調嚴，和之前的張數不能直接比；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒。date＝張數是哪個資料日的；source＝tally（當天資料當場算，正常）／published（網站發布檔）／rules（只有規則方向，沒有 hz，不要寫張數）。pages 是按頁數，頁面不等於時間長度：sell＋buy＋lev 要寫「賣壓、買盤、槓桿三頁」，不能寫「短線三頁」；hz 是按看法管多久（s 短線／m 中線／l 長線，和找圖的篩選同一套），講「短線」就用 hz.s', pages=_lv, hz=_hz)
+    import fam as _fam   # 2026-12-25 長線偏多／偏空裡，量「價格有多便宜」這同一件事的佔幾張
+    out['leans'] = dict(date=_bd, source=_from, same=_fam.note(_vw), same_text=_fam.text(_fam.note(_vw))[0], note='每張指標卡今天的偏向（up 偏多／down 偏空／neu 中性）＋立場短句＋強度（第 4 欄，1 略偏／2 明顯／3 強烈＝讀數排多極端：3＝近 4 年和全部歷史都在最極端 1%，2＝近 4 年最極端 5%，2026-12-22 調嚴，和之前的張數不能直接比；沒有就是不分級）；strong＝明顯以上的張數；cycle＝長線估值與週期，lv＝價位與籌碼，sell＝賣壓，buy＝買盤與資金，lev＝槓桿與情緒。date＝張數是哪個資料日的；source＝tally（當天資料當場算，正常）／published（網站發布檔）／rules（只有規則方向，沒有 hz，不要寫張數）。pages 是按頁數，頁面不等於時間長度：sell＋buy＋lev 要寫「賣壓、買盤、槓桿三頁」，不能寫「短線三頁」；hz 是按看法管多久（s 短線／m 中線／l 長線，和找圖的篩選同一套），講「短線」就用 hz.s', pages=_lv, hz=_hz)
 except Exception as _e:
     out['leans'] = dict(error=repr(_e))
 # 2026-12-02 日報三層：X 日報的「位置」兩行（市場階段＋往下一階段的進度、ETF 7 個交易日）照這裡抄，和分享圖同一份（pipeline/post_facts.py）
