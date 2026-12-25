@@ -877,6 +877,21 @@ def mnav(L):   # 2026-12-13 Strategy 的 mNAV（mstr_nav.py）：沒有回測，
                             'Strategy\'s basic mNAV is %.2fx, below 1x%s: selling shares to buy bitcoin dilutes holders, so the cycle\'s biggest single buyer is left with debt and preferred stock.' % (x['b'], (' for %d days' % x['run']['days']) if x.get('run') else ''), 'basic mNAV 回到 1 倍以上', 'Basic mNAV back above 1x')
     if x['b'] >= 2: return V('up', '溢價夠高、買幣划算', 'A premium that pays for buying', 'basic mNAV %.2f 倍：發新股買幣每股分到的幣變多，Strategy 有理由繼續大買。' % x['b'], 'Basic mNAV is %.2fx: new shares buy more bitcoin per share, so Strategy has every reason to keep buying.' % x['b'], 'basic mNAV 跌回 2 倍以下', 'Basic mNAV back below 2x')
     return V('neu', '溢價不大', 'A modest premium', 'basic mNAV %.2f 倍：增發買幣還不會稀釋，但溢價不大。' % x['b'], 'Basic mNAV is %.2fx: buying with new shares does not dilute, but the premium is small.' % x['b'], '跌破 1 倍或升到 2 倍以上', 'Below 1x or above 2x')
+def strc(L):   # 2026-12-25 STRC 優先股（new_1225.py）：近 5 天平均低於 95 → 最大買家籌錢的路不順，過去那些週多半沒買 → 偏空；95 以上只代表路通，不代表會大買 → 中性
+    x = F(L).get('strc')
+    if not x: return None
+    w = x['weeks'].get('lo') or {}
+    if x['v5'] < 95: return V('down', '最大買家籌錢不順', 'The biggest buyer\'s funding is strained', 'STRC 近 5 天平均 $%.1f，低於 $95：過去這樣的 %d 週，Strategy 有 %d 週沒買或在賣。' % (x['v5'], w.get('n', 0), w.get('none', 0)), 'STRC averaged $%.1f over five days, under $95: in %d such weeks Strategy bought nothing or sold in %d.' % (x['v5'], w.get('n', 0), w.get('none', 0)), 'STRC 站回 $95 以上', 'STRC back above $95')
+    return V('neu', '籌錢的路通著，買得不多' if x['buy28'] < 5000 else '籌錢的路通著', 'Funding is open, buying is light' if x['buy28'] < 5000 else 'Funding is open', 'STRC $%.1f，離面額不遠；近 4 週淨買 %s 顆。路通著不代表它會大買，所以中性。' % (x['v'], format(x['buy28'], ',')), 'STRC is at $%.1f, close to par, and Strategy added a net %s BTC in four weeks. An open route does not mean heavy buying, so neutral.' % (x['v'], format(x['buy28'], ',')), 'STRC 掉到 $95 以下', 'STRC below $95')
+def loan(L):   # 2026-12-25 鏈上 BTC 抵押借款（new_1225.py）：借款成數升到最高一成之後 30 天漲跌各半 → 中性，看離強平多遠
+    x = F(L).get('loan')
+    if not x: return None
+    t = x['v'] >= x['th']
+    return V('neu', '借款偏緊' if t else '離強平還遠', 'Loans are stretched' if t else 'Far from liquidation', '平均借款成數 %.0f%%，離強平還有約 %d%% 的跌幅；過去升到高處 %d 次，30 天後 %d 次較高，看不出方向。' % (x['v'], x['buf'], x['ev']['n'], x['ev']['up']), 'The average loan-to-value is %.0f%%, about %d%% from liquidation. After %d past highs BTC was higher 30 days later in %d: no clear direction.' % (x['v'], x['buf'], x['ev']['n'], x['ev']['up']))
+def ibsi(L):   # 2026-12-25 IBIT 放空餘額（new_1225.py）：混著避險和套利，大增之後和任一期差不多 → 中性
+    x = F(L).get('ibsi')
+    if not x: return None
+    return V('neu', '放空創新高，但分不出是避險還是看空' if x['peak'] else '放空沒有創新高', 'Record shorts, but hedges and bets are mixed' if x['peak'] else 'Shorts below the record', '%s 放空約當 %.1f 萬顆；過去大增之後 30 天和任一期差不多，看不出方向。' % (x['date'][5:].replace('-', '/'), x['btc'] / 1e4), 'Shorts were worth about %.0fK BTC on %s. After past jumps the next 30 days looked like any other period: no clear direction.' % (x['btc'] / 1e3, x['date']))
 def blist(L):   # 2026-12-14 底部清單（btm_list.py）：同一天到很多項都在週期低點前後，但之後還跌 7%–25% → 中性，只作讀值
     x = O(L).get('blist')
     if not x or not x.get('items'): return None

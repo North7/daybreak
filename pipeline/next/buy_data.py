@@ -107,6 +107,13 @@ def build(L, N, E, dn, X):
              'How to read it: the yellow line is basic (stock market value only); the teal line is Strategy\'s own version (enterprise value, including debt and preferred stock, from late 2024). Red shading marks stretches with basic below 1x for 20+ days. The top pane is the BTC price. '
              'Caveats: the data comes from the interface Strategy\'s own website uses, on US trading days only; share counts before February 2022 come from SEC filing covers. Strategy also raises debt and preferred stock to buy bitcoin, so a low mNAV does not mean it must stop buying.')
 
+    def c_strc():   # 2026-12-25 cards1225.py：最大買家另一條籌錢的路
+        import cards1225; x = f.get('strc')
+        return cards1225.strc(x, dn) if has(x, 'rows', 200) else NA('strc', 'STRC 優先股：Strategy 還籌得到錢買幣嗎', 'STRC preferred stock: can Strategy still raise money to buy?', 'STRC 股價和 Strategy 持幣（flows.strc）', 'the STRC price and Strategy\'s holdings (flows.strc)')
+    def c_ibsi():   # 2026-12-25 cards1225.py；chart-ideas 12/21（問了五次）
+        import cards1225; x = f.get('ibsi')
+        return cards1225.ibsi(x, dn) if has(x, 'rows', 40) else NA('ibsi', 'IBIT 放空餘額', 'IBIT short interest', 'FINRA 放空資料（flows.ibsi）', 'FINRA short interest (flows.ibsi)')
+
     def c_cot():   # 顏色：drawCot（槓桿基金 s1→c3、資產管理機構 s3→c4）
         x = f.get('cot')
         if not has(x): return NA('cot', 'CME 機構持倉', 'CME institutional positioning', 'CFTC 持倉報告（flows.cot）', 'the CFTC positioning report (flows.cot)')
@@ -1472,7 +1479,7 @@ def build(L, N, E, dn, X):
         return dict(zh=zh, en=en, sz=sz, se=se, charts=charts)
 
     return [
-        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_mnav(), c_cot(), c_etfb()]),
+        grp('機構', 'Institutions', 'ETF 和 CME 的機構資金是進還是出', 'Is institutional money in ETFs and on CME coming in or going out', [c_etf(), c_etf20(), c_treasury(), c_mnav(), c_strc(), c_cot(), c_etfb(), c_ibsi()]),
         grp('各地買盤', 'Regional demand', '美國、亞洲、韓國哪邊在買，幣往交易所進還是出', 'Which region is buying, and whether coins are moving onto or off exchanges', [c_prus(), c_prneg(), c_usdt(), c_prasia(), c_prperp(), c_kp(), c_exflow(), c_exch()]),
         grp('鏈上需求', 'On-chain demand', '新的需求接不接得住供給，新的錢有沒有進來', 'Is new demand absorbing supply, and is new money arriving', [c_ad(), c_dmd(), c_capflow(), c_grad(), c_rcliq(), c_rlc(), c_stab(), c_ssro(), c_txu()]),
         grp('大戶與長期持有者', 'Whales and long-term holders', '大戶和長期持有者在加碼、出貨還是不動', 'Are whales and long-term holders adding, distributing or sitting still',

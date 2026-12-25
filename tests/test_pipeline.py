@@ -240,4 +240,23 @@ _ck = fam.check(_cd)
 eq('抓得到 8 張以上的數列', len(_ck) >= 8, True)
 eq('同一家的四週變化真的同步（中位相關 ≥ 0.5）', {k: v for k, v in _ck.items() if v < .5}, {})
 
+# ── 20. 2026-12-25 三張新卡（new_1225.py、cards1225.py）──
+import new_1225 as n25, cards1225 as c25, re as _re2
+_D = lambda i: (dt.date(2025, 1, 1) + dt.timedelta(days=i)).isoformat()
+_pxc = {_D(i): 100000 - i * 50 for i in range(720)}; _raw = [[dict(timestamp=_D(i) + 'T23:01:00Z', totalSupplyUsd=100e6, totalBorrowUsd=(62 if i == 700 else 50) * 1e6) for i in range(720)]] * 2
+_l = n25.loan(_raw, _pxc, _D(719))
+eq('借款成數、離強平、最近最緊的一天', (_l['v'], _l['buf'], _l['hi30']), (50.0, 42, [_D(700), 62.0, 28]))
+_ms = [d for d in (_D(i) for i in range(400, 720)) if dt.date.fromisoformat(d).weekday() < 5]
+_v = [dict(date=d, btcHoldings=1000 + 10 * sum(1 for q in _ms if q <= d and dt.date.fromisoformat(q).weekday() == 0)) for d in _ms]
+_s = n25.strc(_v, {d: 90.0 if d > _D(650) else 99.5 for d in _ms}, _pxc, _ms[-1])
+eq('STRC：每週買 10 顆，兩個價位分開算', (_s['weeks']['hi']['med'], _s['weeks']['hi']['none'], _s['v5'], _s['buy28']), (10, 0, 90.0, 40))
+_ib = n25.ibsi([dict(settlementDate=_D(i * 15), currentShortPositionQuantity=(i + 1) * 1e6) for i in range(45)], {k: v / 1800 for k, v in _pxc.items()}, _pxc, _D(719))
+eq('IBIT 放空：約當顆數、創新高', (_ib['btc'], _ib['peak'], _ib['prev'][1]), (25000, True, 44.0))
+eq('STRC 低於 95 才偏空', [leans.strc(dict(flows=dict(strc=dict(_s, v5=v))))[0] for v in (90, 97)], ['down', 'neu'])
+_dn = lambda s: (dt.date.fromisoformat(s) - dt.date(1970, 1, 1)).days
+for _c in (c25.strc(_s, _dn), c25.loan(_l, _dn), c25.ibsi(_ib, _dn)):
+    eq('每個檢視都有線（少了手機整頁畫不出來）：' + _c['k'], [bool(m.get('ser') and m.get('rows')) for m in _c.get('modes') or [_c]], [True] * len(_c.get('modes') or [_c]))
+_pg = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').read()
+eq('選擇器沒有多打引號（12/08–12/25「每張圖怎麼說」點了沒反應）', _re2.findall(r"""\[data-[a-z]+=""['"]""", _pg), [])
+
 print('資料流程測試全部通過')

@@ -1865,6 +1865,9 @@ except Exception as e: errors.append(f'ideas_1219 {e}')
 try:
     R['vol_etf'] = __import__('vol_etf').run(LAST, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_bottoms'])
 except Exception as e: errors.append(f'vol_etf {e}')
+# G9g-7. 2026-12-25 上網找的三個指標（new_1225.py）：STRC 優先股對面額、鏈上用 BTC 借錢、IBIT 放空餘額
+try: R.update(__import__('new_1225').run(globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST, errors))
+except Exception as e: errors.append(f'new_1225 {e}')
 # G9h. 2026-11-04 使用者要求（Glassnode 週報）：BTC 對 S&P 500 近 90 個交易日的勝率（BTC 當天漲幅大於標普的比例）與每日平均超額報酬；
 #   以及近兩個月和 S&P 500、那斯達克、黃金（Kraken 的 PAXG 代替金價）的相對表現。BTC 用 UTC 日收盤、美股用紐約收盤，兩者差約 3 小時。只作讀值
 try:

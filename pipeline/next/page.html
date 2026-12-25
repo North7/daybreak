@@ -3837,14 +3837,14 @@ function initOC() {
    ['成本 成本線 平均成本 cost basis', 'levels agecost sthgap etfcost tiercost pcost quant avgd'],
    ['賣壓 拋壓 selling pressure', 'sx pullback exflow svd tk spl'],
    ['買盤 需求 承接 demand', 'ad svd tk capflow'],
-   ['機構 華爾街 institution', 'etf etf20 etfb cot treasury mnav etfcost'],
-   ['微策略 MSTR Saylor Strategy', 'mnav treasury'],
+   ['機構 華爾街 institution', 'etf etf20 etfb cot treasury mnav strc ibsi etfcost'],
+   ['微策略 MSTR Saylor Strategy', 'mnav treasury strc'], ['優先股 特別股 STRC preferred 股息', 'strc'], ['貝萊德 IBIT BlackRock 放空 空單 做空 short interest', 'ibsi'], ['借貸 抵押 質押借款 DeFi 借款 LTV Morpho Aave loan', 'loan'],
    ['美股 那斯達克 納斯達克 Nasdaq 黃金 gold', 'stk stkc stkg ndd dvix'],
    ['美元 美元指數 DXY dollar', 'dxyev netliq r2y'],   /* 2026-12-19 */
    ['降息 升息 聯準會 美聯儲 Fed FOMC 利率', 'fedmkt r2y macro netliq basis3m'],
    ['流動性 放水 印鈔 liquidity', 'netliq gliq rlc rcliq supliq stab'],
    ['四年週期 減半 halving cycle', 'mvrvh cyccmp dawn capeff path pl'],
-   ['槓桿 爆倉 清算 合約 leverage', 'lqv liq oih oiq fh lsa'],
+   ['槓桿 爆倉 清算 合約 leverage', 'lqv liq oih oiq fh lsa loan'],
    ['泡菜溢價 韓國 kimchi', 'kp'],
    ['套息 日銀 日本央行 carry trade', 'jpy']].forEach(([w, ks]) => ks.split(' ').forEach(k => { MALS[k] = (MALS[k] || '') + ' ' + w; }));
   let MAP = [], MLN = '', MLV = '', MHR = '', MSG = false, MNW = false;   /* MNW＝只看新圖（㊺ 5，獨立開關） */   /* MSG＝只看有異動（獨立開關，可以和偏向、管多久一起用，㊺） */   /* MHR＝看法管多久的篩選（2026-12-06） */
@@ -3993,7 +3993,7 @@ function initOC() {
     if ((b = t.closest('[data-ch]'))) { navCh(+b.dataset.ch); return; }
     if ((b = t.closest('.lg-x'))) { const cd = b.closest('.fc'); const on = cd.classList.toggle('lg-all'); b.setAttribute('aria-expanded', on); b.textContent = on ? T('收起', 'Less') : b.textContent; if (!on) phLgRe(cd); return; }
     if ((b = t.closest('.rl-j'))) { sgGo(b.dataset.sgp, b.dataset.sgk); return; }   /* 「今天」頁看法翻轉總表：點圖名跳到那一頁的那張圖 */
-    if ((b = t.closest('[data-jump]'))) { const rw = $('#oc-secs .fr[data-k=""' + b.dataset.jump + '"]'); if (rw) { rw.closest('.frl').classList.add('in'); seek(rw); return; }   /* ㉞ 手機上那張圖收成了清單列 */
+    if ((b = t.closest('[data-jump]'))) { const rw = $('#oc-secs .fr[data-k="' + b.dataset.jump + '"]'); if (rw) { rw.closest('.frl').classList.add('in'); seek(rw); return; }   /* ㉞ 手機上那張圖收成了清單列 */
       let key = null; Object.keys(SEC).forEach(k => (SEC[k] || []).forEach(R1 => { if (R1.c.k === b.dataset.jump) key = R1.key; })); const tg = key ? $('#oc-ol' + key) : null; if (tg) { const cd = tg.closest('.fc'); cd.classList.add('in'); seek(cd); } return; }
     if ((b = t.closest('[data-chid]'))) { const ix = CH.findIndex(x => x.id === b.dataset.chid); if (ix >= 0 && !CH[ix].todo) { goCh(ix); hd.scrollIntoView({ behavior: 'instant', block: 'start' }); } return; }
     if ((b = t.closest('[data-src]'))) { toast(b.dataset.src, 1); return; }   /* ㉑ 4：手機點來源圖示 */
