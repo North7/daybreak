@@ -60,9 +60,9 @@ def sopr(L):
     se = ('Short-term holder SOPR is %.3f: selling at a loss for %d days running.' % (s['value'], s['below_run'])) if below else 'Short-term holder SOPR is %.3f: selling above cost.' % s['value']
     out = [it('最新', 'Latest', '%.3f' % s['value'], '%.3f' % s['value'], 'down' if below else 'up', '%s；1 以下是賣價低於買價。' % md(s['date']), '%s; below 1 means selling for less than was paid.' % mde(s['date']))]
     if cur and pv:
-        hv = cur['sopr'] < pv['sopr']
-        out.append(it('這次跌破', 'This dip', '%.3f' % cur['sopr'], '%.3f' % cur['sopr'], 'down' if hv else 'up', '比上一次（%s 的 %.3f）%s：賣壓%s。' % (md(pv['d']), pv['sopr'], '更低' if hv else '高', '加重' if hv else '遞減'),
-                      '%s the last dip (%.3f on %s): selling pressure is %s.' % ('Below' if hv else 'Above', pv['sopr'], mde(pv['d']), 'heavier' if hv else 'easing')))
+        hv = cur['sopr'] < pv['sopr']; ez = hv and 1 - s['value'] < (1 - cur['sopr']) / 2   # 2026-12-25 和 leans.sopr 同一個條件：最深那天過了
+        out.append(it('這次跌破', 'This dip', '%.3f' % cur['sopr'], '%.3f' % cur['sopr'], 'down' if hv else 'up', '比上一次（%s 的 %.3f）%s%s' % (md(pv['d']), pv['sopr'], '更低' if hv else '高', '，現在已經縮回 %.3f。' % s['value'] if ez else '：賣壓%s。' % ('加重' if hv else '遞減')),
+                      '%s the last dip (%.3f on %s)%s' % ('Below' if hv else 'Above', pv['sopr'], mde(pv['d']), ', now back to %.3f.' % s['value'] if ez else ': selling pressure is %s.' % ('heavier' if hv else 'easing'))))
     yr = [x for x in d if x['d'] >= str(int(s['date'][:4]) - 1) + s['date'][4:]]
     if yr:
         lo = min(yr, key=lambda x: x['sopr'])
@@ -71,7 +71,8 @@ def sopr(L):
 
 def pnlr(L):
     p = L['onchain']['sth_pnl']; d = p['d7']
-    dz, de = ('主要是認賠變多', 'mostly because loss-taking rose') if d.get('drive') == 'loss' else ('主要是獲利了結變少', 'mostly because profit-taking fell') if p['ratio'] < d['ratio'] else ('主要是獲利了結變多', 'mostly because profit-taking rose')
+    up_ = p['ratio'] >= d['ratio']   # 2026-12-25 原本 drive＝虧損就寫「認賠變多」：虧損一週少了 46%、比值上升時也寫反
+    dz, de = (('主要是認賠變少', 'mostly because loss-taking fell') if up_ else ('主要是認賠變多', 'mostly because loss-taking rose')) if d.get('drive') == 'loss' else ('主要是獲利了結變多', 'mostly because profit-taking rose') if up_ else ('主要是獲利了結變少', 'mostly because profit-taking fell')
     return '短期持有者已實現獲利是虧損的 %.2f 倍（7 天前 %.2f），%s。' % (p['ratio'], d['ratio'], dz), 'Short-term holders realized %.2f times as much profit as loss (%.2f a week ago), %s.' % (p['ratio'], d['ratio'], de), [
         it('已實現獲利', 'Realized profit', wan(p['profit'], False), kb(p['profit'], False), 'neu', '%s；7 天前 %s（%s）。' % (md(p['date']), wan(d['profit'], False), pc(d['profit_chg_pct'])), '%s; %s a week earlier (%s).' % (mde(p['date']), kb(d['profit'], False), pc(d['profit_chg_pct']))),
         it('已實現虧損', 'Realized loss', wan(p['loss'], False), kb(p['loss'], False), 'neu', '7 天前 %s（%s）。' % (wan(d['loss'], False), pc(d['loss_chg_pct'])), '%s a week earlier (%s).' % (kb(d['loss'], False), pc(d['loss_chg_pct'])))]
@@ -80,8 +81,12 @@ def sthsig(L):
     x = L['onchain']['sthsig']; c = x['cap']; t = x['tp']; b = x['base']
     if c['on']: sz, se = '集中認賠第 %d 天：已實現虧損強度 %.1f。' % (c['days'], x['zl']), 'Concentrated loss-taking, day %d: loss intensity %.1f.' % (c['days'], x['zl'])
     elif t['on']: sz, se = '集中止盈第 %d 天：已實現獲利強度 %.1f。' % (t['days'], x['zp']), 'Concentrated profit-taking, day %d: profit intensity %.1f.' % (t['days'], x['zp'])
-    else: sz, se = '兩邊都不集中：止盈 %s、認賠 %s。' % (f1(x['zp']), f1(x['zl'])), 'Neither is concentrated: profit %s, loss %s.' % (f1(x['zp']), f1(x['zl']))
-    g = c if (c['on'] or not t['on']) else t; nm, ne = ('集中認賠', 'concentrated loss-taking') if g is c else ('集中止盈', 'concentrated profit-taking')
+    else:
+        sz, se = '兩邊都不集中：止盈 %s、認賠 %s。' % (f1(x['zp']), f1(x['zl'])), 'Neither is concentrated: profit %s, loss %s.' % (f1(x['zp']), f1(x['zl']))
+        q = min((c, t), key=lambda z: z['ago'] if z.get('ago') is not None else 9999)
+        if q.get('ago') is not None and q['ago'] <= 30:   # 2026-12-25 看法看的是「訊號後 30 天」，把那一次寫出來
+            sz += '上一次%s %d 天前才結束。' % ('集中認賠' if q is c else '集中止盈', q['ago']); se += ' The last burst of %s ended %d days ago.' % ('loss-taking' if q is c else 'profit-taking', q['ago'])
+    g = c if c['on'] else t if t['on'] else min((c, t), key=lambda z: z['ago'] if z.get('ago') is not None else 9999); nm, ne = ('集中認賠', 'concentrated loss-taking') if g is c else ('集中止盈', 'concentrated profit-taking')
     side = 'up' if x['above200'] else 'dn'; s30 = g[side]['f30']; b30 = b[side]['f30']
     return sz, se, [
         it('現在', 'Now', '%s · %s' % (f1(x['zp']), f1(x['zl'])), '%s · %s' % (f1(x['zp']), f1(x['zl'])), 'neu', '止盈、已實現虧損強度；7 天前 %s、%s，超過 2 算集中。' % (f1(x['zp7']), f1(x['zl7'])), 'Profit and loss intensity; %s and %s a week ago. Above 2 counts as concentrated.' % (f1(x['zp7']), f1(x['zl7']))),
@@ -188,7 +193,8 @@ def rlossr(L):   # 2026-12-07 從 rloss 拆出來（layout.py）：已實現虧�
     if not c: return None
     bk = c['back']; r6, r18, d18 = bk['r60'], bk['r180'], bk['dd180']
     _nr = c.get('hi_since') and (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(c['hi_since'])).days < 92   # 2026-12-12 近三個月寫到日
-    hz = ('，是 %s 以來最高' % (md(c['hi_since']) if _nr else ym(c['hi_since'])) if c.get('hi_since') else '，是有資料以來最高') if c['above'] else ''; he = (', the highest since %s' % (mde(c['hi_since']) if _nr else yme(c['hi_since'])) if c.get('hi_since') else ', the highest on record') if c['above'] else ''
+    _yd = c.get('hi_since') and (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(c['hi_since'])).days < 14   # 2026-12-25 前一天就更高時寫「12/23 以來最高」沒有意義
+    hz = '' if _yd else ('，是 %s 以來最高' % (md(c['hi_since']) if _nr else ym(c['hi_since'])) if c.get('hi_since') else '，是有資料以來最高') if c['above'] else ''; he = '' if _yd else (', the highest since %s' % (mde(c['hi_since']) if _nr else yme(c['hi_since'])) if c.get('hi_since') else ', the highest on record') if c['above'] else ''
     sz = '每日已實現虧損（7 日平均）是過去一年已實現獲利的萬分之 %.1f，%s門檻 %.1f%s。' % (c['v'], '超過' if c['above'] else '在', c['q'], hz if c['above'] else ' 以下')
     se = 'Daily realized loss (7-day average) is %.1f bp of the past year\'s realized profit, %s the %.1f line%s.' % (c['v'], 'above' if c['above'] else 'below', c['q'], he)
     return sz, se, [
@@ -210,7 +216,7 @@ def oldpl(L):   # 2026-12-07 從 agepl 拆出來（layout.py）：老幣每日�
     return sz, se, out
 
 def ssr(L):
-    s = L['onchain']['ssr']; r = s['r365']; lv = '低檔區' if s['pct4'] <= 10 else '高檔' if s['pct4'] >= 90 else '平常水準'; le = 'the low zone' if s['pct4'] <= 10 else 'a high level' if s['pct4'] >= 90 else 'a normal level'
+    s = L['onchain']['ssr']; r = s['r365']; lv = '低檔區' if s['pct4'] <= 10 else '高檔' if s['pct4'] >= 90 else '偏高' if s['pct4'] >= 70 else '平常水準'; le = 'the low zone' if s['pct4'] <= 10 else 'a high level' if s['pct4'] >= 90 else 'on the high side' if s['pct4'] >= 70 else 'a normal level'
     return '賣方風險比 %.2f%%，近 4 年第 %d 百分位：%s。' % (s['all'] * 100, round(s['pct4']), lv), 'The sell-side risk ratio is %.2f%%, the %s percentile of four years: %s.' % (s['all'] * 100, ord_en(s['pct4']), le), [
         it('全網（7 天）', 'All holders (7 days)', '%.2f%%' % (s['all'] * 100), '%.2f%%' % (s['all'] * 100), 'neu', '30 天前 %.2f%%；短期持有者 %.2f%%、長期 %.2f%%。' % (s['all30'] * 100, s['sth'] * 100, s['lth'] * 100),
            '%.2f%% thirty days ago; short-term holders %.2f%%, long-term %.2f%%.' % (s['all30'] * 100, s['sth'] * 100, s['lth'] * 100)),
