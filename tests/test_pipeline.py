@@ -224,8 +224,6 @@ _c = dict(say=dict(copy=1), modes=[dict(rows=[[1, .964, .974]]), dict(rows=[[1, 
 eq('SOPR 三個視角：用 7 日平均、不是當天', _c['say']['sz'], '7 日平均：全網 0.964、長期持有者 1.110、短期持有者 0.962；全網、短期持有者在賠錢賣。')
 eq('多餘的空格', txtfix.fix('少了 27 萬 顆，MVRV 約 20.1 萬顆 也算在裡面， MVRV 0.8'), '少了 27 萬顆，MVRV 約 20.1 萬顆也算在裡面，MVRV 0.8')
 
-if FAIL:
-    print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 # ── 19. 量同一件事的圖：張數旁邊寫清楚，而且真的同步（2026-12-25 產品檢視第三批）──
 import fam
 _v = [('dawn', 'up', 'l'), ('rup', 'up', 'l'), ('pl', 'up', 'l'), ('tmh', 'up', 'l'), ('floors', 'neu', 'l'), ('tiercost', 'up', 'm'), ('treasury', 'down', 'l')]
@@ -259,4 +257,39 @@ for _c in (c25.strc(_s, _dn), c25.loan(_l, _dn), c25.ibsi(_ib, _dn)):
 _pg = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').read()
 eq('選擇器沒有多打引號（12/08–12/25「每張圖怎麼說」點了沒反應）', _re2.findall(r"""\[data-[a-z]+=""['"]""", _pg), [])
 
+# ── 21. 2026-12-26 日報裡的張數跟著網站最後的張數（cnt.py）──
+import cnt as _cn
+_v = lambda k, h, t, **a: dict(dict(k=k, say=dict(items=[dict(view=1, tone=t, hr=h)])), **a)
+_ch = [dict(id='today', groups=[dict(charts=[_v('x', 's', 'up')])]), dict(id='buy', groups=[dict(charts=[_v('a', 's', 'down'), _v('b', 's', 'down'), _v('c', 's', 'neu'), _v('d', 'l', 'up'), _v('a', 's', 'down'), _v('e', 's', 'up', na=1)]), dict(lab=1, charts=[_v('f', 's', 'up')])])]
+_C = _cn.counts(_ch); eq('張數：研究庫、沒資料、重複、今天頁不算', _C, dict(s=dict(up=0, down=2, neu=1), l=dict(up=1, down=0, neu=0)))
+eq('中文張數換掉，其他字不動', _cn.fix('短線偏空：短線指標 35 張有 11 張偏空，但…。長線指標 31 張有 14 張偏多，價格 35 張', _C), '短線偏空：短線指標 3 張有 2 張偏空，但…。長線指標 1 張有 1 張偏多，價格 35 張')
+eq('英文張數', _cn.fix('Short-term bearish: 11 of 35 short-term indicators are bearish, with 14 of 31 long-term indicators bullish and 5 of 9', _C), 'Short-term bearish: 2 of 3 short-term indicators are bearish, with 1 of 1 long-term indicators bullish and 5 of 9')
+eq('沒有張數就照原文', _cn.fix('中線指標 50 張有 27 張偏空', _C), '中線指標 50 張有 27 張偏空')
+_n = json.load(open(os.path.join(R, 'data', 'notes.json'), encoding='utf-8')); _ne = json.load(open(os.path.join(R, 'data', 'notes.en.json'), encoding='utf-8'))
+eq('這一期寫的張數都換得到（寫法變了要改 cnt.py）', [_n['summary'].count('張有') == len(_cn.ZH.findall(_n['summary'])), _ne['summary'].count('-term indicators') == len(_cn.EN.findall(_ne['summary']))], [True, True])
+import flipstate as _fs
+eq('張數按日期留著', _fs.update(_fs.update({}, '2026-12-24', {}, None, _C), '2026-12-25', {}, None, None)['cnt'], {'2026-12-24': _C})
+
+# ── 22. 2026-12-26 剛結束的一段還沒有之後的漲跌，建站不能當掉（12/25 站回已實現價格，整站停在前一天一個多小時）──
+#   把每一份「歷次紀錄」最後一筆改成「已結束、之後的漲跌全部空白」，一次全改，建得起來才算過
+import re as _re4, subprocess as _sp4, tempfile as _tf4
+_L4 = json.load(open(os.path.join(R, 'data', 'latest.json'), encoding='utf-8')); _n4 = 0
+def _blank(o):
+    global _n4
+    for k, v in (o.items() if isinstance(o, dict) else []):
+        if k in ('eps', 'events', 'cases') and isinstance(v, list) and v and isinstance(v[-1], dict):
+            e = v[-1]; ks = [q for q in e if _re4.match(r'(r|dd|f|y)\d+$', q)]
+            if ks:
+                _n4 += 1; e.update({q: None for q in ks}); e.update({q: False for q in ('open', 'full', 'done') if q in e})
+                if isinstance(o.get('open'), dict): o['open'] = None
+        _blank(v)
+_blank(_L4)
+with _tf4.TemporaryDirectory() as _t4:
+    json.dump(_L4, open(os.path.join(_t4, 'l.json'), 'w'))
+    _r4 = _sp4.run([sys.executable, os.path.join(R, 'pipeline', 'next', 'build.py'), '--tally', os.path.join(_t4, 'o.json'), '--latest', os.path.join(_t4, 'l.json')], capture_output=True, text=True)
+eq('剛結束的紀錄（10 份以上）沒有之後的漲跌，建站照樣成功', [_n4 >= 10, _r4.returncode, _r4.stderr.strip().split('\n')[-1] if _r4.returncode else ''], [True, 0, ''])
+
+# 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
+if FAIL:
+    print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
 print('資料流程測試全部通過')
