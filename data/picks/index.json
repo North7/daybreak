@@ -1,16 +1,16 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/agecost",
-   "chart": "data/picks/onchain-agecost.png",
-   "chart_en": "data/picks/onchain-agecost-en.png",
+   "id": "onchain/sthpnl",
+   "chart": "data/picks/onchain-sthpnl.png",
+   "chart_en": "data/picks/onchain-sthpnl-en.png",
    "name": {
-    "zh": "各幣齡已實現價格",
-    "en": "Realized Price by Coin Age"
+    "zh": "短期持有者已實現獲利與已實現虧損",
+    "en": "Short-Term Holder Realized Profit and Loss"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=agecost"
+   "link": "https://daybreak.aronlab.dev/app/?k=pnlr"
   }
  ]
 }
