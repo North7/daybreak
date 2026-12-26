@@ -59,7 +59,7 @@ def loan(x, dn):
     hz = ('鏈上用 BTC 借錢的人緩過來了：平均借款成數從 %s 的 %.0f%% 降到 %.0f%%，離強平還有約 %d%% 的跌幅。' % (MD(h[0]), h[1], x['v'], x['buf'])) if calm and h[1] >= x['th'] else ('平均借款成數 %.0f%%，離強平還有約 %d%% 的跌幅。' % (x['v'], x['buf'])) if calm else ('鏈上用 BTC 借錢的人偏緊：平均借款成數 %.0f%%，再跌約 %d%% 就到強平線。' % (x['v'], x['buf']))
     he = ('On-chain bitcoin borrowers have room again: the average loan-to-value fell from %.0f%% on %s to %.0f%%, about %d%% away from liquidation.' % (h[1], h[0], x['v'], x['buf'])) if calm and h[1] >= x['th'] else ('The average loan-to-value is %.0f%%, about %d%% away from liquidation.' % (x['v'], x['buf'])) if calm else ('On-chain bitcoin borrowers are stretched: the average loan-to-value is %.0f%%, about %d%% from liquidation.' % (x['v'], x['buf']))
     return dict(k='loan', zh='拿 BTC 抵押借錢的人，離強平多遠', en='Borrowers against BTC: how far from liquidation?', hz='平均借款成數（借款 ÷ 抵押品）', he='Average loan-to-value',
-      src='DefiLlama（Morpho）· ' + MD(x['date']), srce='DefiLlama (Morpho) · ' + x['date'], say=own(items, hz, he),
+      src='Morpho · ' + MD(x['date']), srce='Morpho · ' + x['date'], say=own(items, hz, he),
       # dom 寫死刻度：強平線離資料遠，自動刻度不會把它畫出來
       modes=[dict(mz='借款成數', me='Loan-to-value', f='p1', rows=x['rows'], p=1, rng=0, npc=1, dom=[int(min(r[2] for r in x['rows']) // 5) * 5 - 5, 90], ser=[ser(2, zh='借款 ÷ 抵押品', en='Debt ÷ collateral', col='c5', w=1.7)],
                   refs=[dict(v=x['lltv'], col='dn', solid=1, zh='強平線 %d%%' % x['lltv'], en='Liquidation %d%%' % x['lltv']), dict(v=x['med'], col='k2', zh='2025 年起中位數 %.0f%%' % x['med'], en='Median since 2025: %.0f%%' % x['med'])],

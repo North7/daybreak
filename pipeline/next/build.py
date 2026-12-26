@@ -242,7 +242,7 @@ def _flip_card():
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
     if not td: return 0
     g = next((g for g in td['groups'] if g.get('zh') == '跟昨天比'), None)
-    if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(1 if td['groups'] and td['groups'][0].get('zh') == '今日發現' else 0, g)   # 2026-12-12 今日發現排第一
+    if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(next((i + 1 for i, x in reversed(list(enumerate(td['groups']))) if x.get('zh') in ('今日發現', '今天要留意什麼')), 0), g)   # 2026-12-12 今日發現排第一
     g['charts'].insert(0, card); g['sz'], g['se'] = '哪幾張圖換了看法、幾個關鍵讀數變了多少', 'Which charts changed side, and how key readings moved'
     return len(rows)
 def _sync_cnt():
@@ -302,11 +302,16 @@ def _old_map():
     return out
 OLD = _old_map(); print('old links', len(OLD))
 import pm_data
+# 2026-12-26 判讀的流水帳（recap.py）：頭部摘要每句後面的「第 N 天、起算以來」和「你上次來之後」用；出錯只是少這兩樣
+import recap
+try: _RD = recap.days(N, c if L['meta']['bar_date'] == N.get('date') else None); REC = recap.runs(_RD) if _RD and _RD[-1]['d'] == N.get('date') else {}; SINCE = recap.since(_RD)
+except Exception as e: print('recap failed:', e); REC, SINCE = {}, []
+print('recap', REC, '| since', len(SINCE), 'days')
 try:   # 2026-11-16 頁尾「資料來源」要寫每天從 Bitview 抓幾條序列：直接數 bitview.COLS，不寫死
     sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import bitview as _bv; BVN = len(_bv.COLS)
 except Exception as e: print('bitview count failed', e); BVN = None
 D = dict(
-    site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, mk=_MG['map'], sigs=SIGS,
+    site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, mk=_MG['map'], sigs=SIGS, rec=REC, since=SINCE,
     date=L['meta']['bar_date'], issue=N.get('edition'), price=round(c), chg=L['price']['bar']['chg_pct'],
     headline=N['headline'], summary=N['summary'], stance=N.get('stance'), leads={k: m.get('lead') for k, m in N['modules'].items()},
     dawn=dict(heat=dw['heat'], stage=dw['stage'], weeks=dw['stage_weeks'], heat4=dw['heat4']),

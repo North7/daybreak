@@ -19,6 +19,28 @@ HEAD_ZH, HEAD_EN, SUM_ZH, SUM_EN = 60, 150, 180, 480   # 頭條與摘要的字�
 DETAIL_MIN = 300   # 2026-12-02 X 日報詳細解讀最少字數（不含空白）
 SUM_LAB_ZH = ((r'短線[^：，。、]{1,8}：', '短線偏X：'), (r'長線[^：，。、]{1,8}：', '長線偏X：'), (r'轉折點：', '轉折點：'))   # 2026-12-02 日報三層
 SUM_LAB_EN = (r'^\s*Short[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Long[- ]term [^:.]{1,30}:', r'(^|[.!?]\s+)Turning point:')
+# 2026-12-26 產品檢視（使用者「全部都做」）：摘要多一句「中線偏X：」，stance.label 固定寫「短線X・中線Y・長線Z」。從這一天的收盤版起要求；之前的期數照舊三句
+MID_FROM = '2026-12-26'; SUM_ZH4, SUM_EN4 = 240, 640
+SUM_LAB_ZH4 = (SUM_LAB_ZH[0], (r'中線[^：，。、]{1,8}：', '中線偏X：'), SUM_LAB_ZH[1], SUM_LAB_ZH[2])
+SUM_LAB_EN4 = (SUM_LAB_EN[0], r'(^|[.!?]\s+)(?:Mid|Medium)[- ]term [^:.]{1,30}:', SUM_LAB_EN[1], SUM_LAB_EN[2])
+STANCE_ZH = re.compile(r'短線(偏多|偏空|中性)・中線(偏多|偏空|中性)・長線(偏多|偏空|中性)')
+STANCE_EN = re.compile(r'Short-term (bullish|bearish|neutral) · Mid-term (bullish|bearish|neutral) · Long-term (bullish|bearish|neutral)')
+has_mid = lambda n: (n.get('date') or '') >= MID_FROM
+
+
+def stance_check(n, en=None):
+    """2026-12-26 起：stance.label 只寫三個期限的方向，而且和摘要三句標籤的方向一致（網站的立場紀錄、週報靠它認方向）。回傳要修的清單"""
+    if not has_mid(n): return []
+    bad = []; lab = (n.get('stance') or {}).get('label') or ''; m = STANCE_ZH.fullmatch(lab.strip())
+    if not m: return ['stance.label「%s」要寫成「短線X・中線Y・長線Z」（X／Y／Z 是 偏多／偏空／中性，不加理由），見 CLAUDE_DAILY.md「日報三層」' % lab]
+    for k, v in zip(('短線', '中線', '長線'), m.groups()):
+        q = re.search(k + r'([^：，。、]{1,8})：', n.get('summary') or '')
+        if q and v not in q.group(1): bad.append('stance.label 寫%s%s，摘要的標籤是「%s%s：」，兩邊方向要一致' % (k, v, k, q.group(1)))
+    if en is not None:
+        le = (en.get('stance') or {}).get('label') or ''; me = STANCE_EN.fullmatch(le.strip())
+        if not me: bad.append('英文 stance.label「%s」要寫成 "Short-term X · Mid-term Y · Long-term Z"（bullish／bearish／neutral）' % le)
+        elif tuple({'偏多': 'bullish', '偏空': 'bearish', '中性': 'neutral'}[v] for v in m.groups()) != me.groups(): bad.append('英文 stance.label 的方向和中文不同')
+    return bad
 BOILER = ('只作讀值', '不改變', '不是框架條件', '不碰')   # 制式提醒句；news[].read 本來就要寫影不影響週期，不算在內
 BOILER_MAX = 4
 F_KEYS = ('id', 'title', 'module', 'signals', 'confidence', 'lean', 'lean_why', 'what', 'why', 'alt', 'history', 'so', 'next', 'check')   # 2026-10-23 發現與追蹤
@@ -238,9 +260,10 @@ def lint_plain(n, en):
         bare = PAREN.sub('', t)
         hit = [(w, g) for w, g in JARGON_ZH if w in bare]
         if hit: bad.append(f'{nm}有沒解釋的行話：' + '、'.join(f'「{w}」→ 寫成「{g}」' for w, g in hit) + '；指標名要用就放進括號當附註，見 CLAUDE_DAILY.md「頭版要讓一般讀者看得懂」')
-    for i in (0, 1):
+    LB = SUM_LAB_ZH4 if has_mid(n) else SUM_LAB_ZH; NS = len(LB) - 1   # 帶方向的句數：2026-12-26 起 3 句（短線、中線、長線），之前 2 句
+    for i in range(NS):
         if len(sents) > i:
-            body_ = PAREN.sub('', re.sub(SUM_LAB_ZH[i][0], '', sents[i].strip(), count=1)); first = re.split(r'[，；,]', body_)[0]
+            body_ = PAREN.sub('', re.sub(LB[i][0], '', sents[i].strip(), count=1)); first = re.split(r'[，；,]', body_)[0]
             if re.search(r'\d', first) and any(w in first for w, _ in JARGON_ZH): bad.append(f'摘要第 {i + 1} 句一開頭就是指標名加數字（「{first[:24]}」）：先用白話講結論（「這兩天的上漲沒有真買盤」），指標和數字放後面或括號裡')
             elif re.search(r'\d', first): warn.append(f'摘要第 {i + 1} 句第一個逗號前就有數字（「{first[:24]}」）：如果是讀者一看就懂的事實（「ETF 連 10 個交易日流出」）可以留；是指標讀數就先講它代表什麼')
     soft = [w for w in JARGON_SOFT if w in PAREN.sub('', h + s)]
@@ -248,7 +271,7 @@ def lint_plain(n, en):
     lead = re.split(r'[：:]', h)[0]
     if COND_ZH.search(h): bad.append(f'頭條有條件句「{COND_ZH.search(h).group(0)}」：「站回 X 才算數」是轉折點的工作，頭條直接講接下來偏漲還是偏跌、有多強（見 CLAUDE_DAILY.md「今日判讀要有觀點」）')
     if not AHEAD_ZH.search(lead): bad.append(f'頭條第一段「{lead[:30]}」沒有往前看：先講接下來偏漲還是偏跌、有多強（「這波反彈大概走不遠」「跌勢還沒走完」），機制和數字放冒號後面')
-    for i, nm in ((0, '短線'), (1, '長線')):
+    for i, nm in enumerate(('短線', '中線', '長線') if has_mid(n) else ('短線', '長線')):
         if len(sents) > i:
             t_ = sents[i]
             if COND_ZH.search(t_): warn.append(f'摘要{nm}那句有條件句「{COND_ZH.search(t_).group(0)}」：條件放轉折點，{nm}這句直接講判斷')
@@ -271,10 +294,12 @@ def lint(n, en, bar_date):
     if not VIEW_ZH.search(h + s): bad.append('頭條和摘要沒有表態（偏多／偏空／中性／築底／見頂……）：今日判讀要綜合各版下判斷，不是數據摘要，見「今日判讀要有觀點」')
     if len(h) > HEAD_ZH: bad.append(f'頭條 {len(h)} 字，上限 {HEAD_ZH}')
     sents = [x for x in re.split(r'[。！？]', s) if x.strip()]
-    if len(sents) > 3: bad.append(f'摘要 {len(sents)} 句，上限 3 句')
-    if len(s) > SUM_ZH: bad.append(f'摘要 {len(s)} 字，上限 {SUM_ZH}')
+    LB = SUM_LAB_ZH4 if has_mid(n) else SUM_LAB_ZH; cap = SUM_ZH4 if has_mid(n) else SUM_ZH
+    if len(sents) > len(LB): bad.append(f'摘要 {len(sents)} 句，上限 {len(LB)} 句')
+    if len(s) > cap: bad.append(f'摘要 {len(s)} 字，上限 {cap}')
     # 2026-12-02 日報三層（使用者：「主次不明，文章結構不清楚」）：摘要三句是第二層「主要理由」，各帶固定標籤，網站和 X 日報都一句一行、標籤加粗
-    for i, (rx, want) in enumerate(SUM_LAB_ZH):
+    bad += stance_check(n)
+    for i, (rx, want) in enumerate(LB):
         if len(sents) <= i or not re.match(rx, sents[i].strip()): bad.append(f'摘要第 {i + 1} 句要用「{want}」開頭（日報三層，見 CLAUDE_DAILY.md「日報三層」）')
     for k, lo, hi in (('watch', 3, 3), ('actions', 4, 6), ('changes', 3, 5), ('news', 6, 10)):
         c = len(n.get(k) or [])
@@ -318,8 +343,10 @@ def lint(n, en, bar_date):
     if (en.get('date'), en.get('edition')) != (n.get('date'), n.get('edition')): bad.append('英文版 date／edition 和中文版不同')
     if not VIEW_EN.search(en.get('headline', '') + ' ' + en.get('summary', '')): bad.append('英文頭條和摘要沒有表態（bullish／bearish／neutral／cheap……）')
     if len(en.get('headline', '')) > HEAD_EN: bad.append(f"英文頭條 {len(en.get('headline', ''))} 字元，上限 {HEAD_EN}")
-    if len(en.get('summary', '')) > SUM_EN: bad.append(f"英文摘要 {len(en.get('summary', ''))} 字元，上限 {SUM_EN}")
-    if not all(re.search(rx, en.get('summary', '')) for rx in SUM_LAB_EN): bad.append('英文摘要三句要用「Short-term …:」「Long-term …:」「Turning point:」開頭（日報三層）')
+    capE = SUM_EN4 if has_mid(n) else SUM_EN
+    if len(en.get('summary', '')) > capE: bad.append(f"英文摘要 {len(en.get('summary', ''))} 字元，上限 {capE}")
+    if not all(re.search(rx, en.get('summary', '')) for rx in (SUM_LAB_EN4 if has_mid(n) else SUM_LAB_EN)): bad.append('英文摘要每句要用「Short-term …:」「Mid-term …:」（2026-12-26 起）「Long-term …:」「Turning point:」開頭（日報三層）')
+    bad += [b for b in stance_check(n, en) if '英文' in b]
     cjk = sorted({p for p, t in texts(en) if CJK.search(t) and not p.endswith('news.cat')})
     if cjk: bad.append(f'英文版有中文字：{cjk[:5]}')
     if [x.get('url') for x in en.get('news') or []] != [x.get('url') for x in n.get('news') or []]: bad.append('英文版 news 和中文版不一致')

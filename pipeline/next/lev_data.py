@@ -486,7 +486,7 @@ def build(L, N, E, dn, X):
     _ln = (L.get('flows') or {}).get('loan')   # 2026-12-25 cards1225.py：借貸的槓桿，期貨那幾張看不到
     if has(_ln):
         import cards1225; X['loan'] = cards1225.loan(_ln, dn)
-    else: na('loan', '拿 BTC 抵押借錢的人，離強平多遠', 'Borrowers against BTC: how far from liquidation?', 'flows.loan', 'DefiLlama', '這張圖畫鏈上用 BTC 抵押借錢的平均借款成數。', 'This chart shows the average loan-to-value of on-chain loans against BTC.')
+    else: na('loan', '拿 BTC 抵押借錢的人，離強平多遠', 'Borrowers against BTC: how far from liquidation?', 'flows.loan', 'Morpho', '這張圖畫鏈上用 BTC 抵押借錢的平均借款成數。', 'This chart shows the average loan-to-value of on-chain loans against BTC.')
     return [grp('槓桿', 'Leverage', '做多的槓桿擠不擠，最近是誰在被清算', 'How crowded leveraged longs are, and who has been getting liquidated', ['fh', 'basis', 'basis3m', 'oih', 'oiq', 'oieth', 'lsa', 'bfx', 'hlw', 'lqv', 'loan']),
             grp('波動', 'Volatility', '選擇權市場預期接下來會動多大', 'How big a move the options market is pricing', ['vol', 'ivt', 'orng']),
             grp('選擇權', 'Options', '未平倉堆在哪個到期日，錢押在哪一邊', 'Which expiries hold the open interest, and which side money is paying for', ['oi', 'prem', 'pcr']),
