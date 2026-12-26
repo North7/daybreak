@@ -11,11 +11,13 @@ def flips(H, k, bd):
     return sum(a != b for a, b in zip(s, s[1:]))
 
 
-def update(S, bd, td, lv=None):
-    """S＝舊的 leans.json 內容，bd＝這次的資料日，td＝{卡: 方向}。回傳新的內容（prev_date／prev＝比 bd 早的最近一天）。"""
+def update(S, bd, td, lv=None, cnt=None):
+    """S＝舊的 leans.json 內容，bd＝這次的資料日，td＝{卡: 方向}。回傳新的內容（prev_date／prev＝比 bd 早的最近一天）。cnt＝當天各期限的張數（cnt.py），留 400 天給每日簡報頁用。"""
     S = S or {}; H = dict(S.get('hist') or {})
     if S.get('date') and S.get('today') and S['date'] not in H: H[S['date']] = S['today']
     if S.get('prev_date') and S.get('prev') and S['prev_date'] not in H: H[S['prev_date']] = S['prev']
     H[bd] = td; H = {d: H[d] for d in sorted(H)[-KEEP:]}
     pdt = max((d for d in H if d < bd), default=None)
-    return dict(date=bd, today=td, prev_date=pdt, prev=H.get(pdt) or {}, hist=H, lv=lv or {})
+    C = dict(S.get('cnt') or {})
+    if cnt: C[bd] = cnt
+    return dict(date=bd, today=td, prev_date=pdt, prev=H.get(pdt) or {}, hist=H, lv=lv or {}, cnt={d: C[d] for d in sorted(C)[-400:]})

@@ -191,6 +191,7 @@ def _qa_tally():
             out[c['k']] = n
     return out
 print('qa', _qa_tally())
+import cnt; CNT = cnt.counts(SITE['chapters'])
 def _lean_flip():
     """2026-11-18 偏向翻牌（page.html ㉟ 1）：data/leans.json 記住每個資料日最後一次的偏向。換了資料日，前一天的那份變成「昨天」；
     今天和昨天不一樣的卡，看法那一項帶 pt＝昨天的偏向、pd＝昨天的資料日，頁面上的偏向膠囊從昨天翻到今天。同一天重跑（share.yml）不動「昨天」"""
@@ -206,7 +207,7 @@ def _lean_flip():
     # 2026-12-12 Codex 檢視 01：12/09、12/10 的紀錄沒提交（share.yml 沒 git add leans.json），12/11 被拿去和 12/08 比，多列 3、漏列 2、前值錯 1。
     #   改成 hist 存最近 14 個資料日各自最後一次的方向；「昨天」＝hist 裡比今天早的最近一天，同一天重跑只覆蓋那一天。前一天缺了，頁面寫「和 12/08 比」不寫「跟昨天比」
     import flipstate, leans   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
-    S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
+    S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')}, CNT)   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     P = S.get('prev') or {}; n = 0
     for k, v in vw.items():
@@ -244,6 +245,14 @@ def _flip_card():
     if g is None: g = dict(zh='跟昨天比', en='Since yesterday', sz='', se='', charts=[]); td['groups'].insert(1 if td['groups'] and td['groups'][0].get('zh') == '今日發現' else 0, g)   # 2026-12-12 今日發現排第一
     g['charts'].insert(0, card); g['sz'], g['se'] = '哪幾張圖換了看法、幾個關鍵讀數變了多少', 'Which charts changed side, and how key readings moved'
     return len(rows)
+def _sync_cnt():
+    """2026-12-26 日報摘要裡的張數換成網站最後的張數（cnt.py）：首頁、今天頁的簡報、文字版都讀這兩處"""
+    if N.get('date') != L['meta']['bar_date']: return 'skipped'
+    t0 = N['summary']; N['summary'] = cnt.fix(t0, CNT); br = next((ch.get('brief') for ch in SITE['chapters'] if ch['id'] == 'today'), None) or {}
+    for k in ('sz', 'se'):
+        if br.get(k): br[k] = cnt.fix(br[k], CNT)
+    return 'changed' if N['summary'] != t0 else 'same'
+print('brief counts', _sync_cnt(), CNT)
 print('flip card', _flip_card() if _LF else 'skipped (held)')
 def _pano():
     """2026-12-15 ㊿-6 市場全景（Codex 研究日刊提案）：全站每張有「我們的看法」的圖一格，照六頁排成六列，顏色是偏向，

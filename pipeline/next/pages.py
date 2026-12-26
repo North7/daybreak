@@ -24,6 +24,7 @@ import json, glob, os, sys, re, html, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import cnt
 import geo   # 讀好的資料（NX、PAGES、LEANS、QS…）和一張圖的一句話（geo.read）
 import hans as HANS   # 2026-11-25 簡體版（zh-hans/…）
 from geo import esc, SITE, PERSON, WEBSITE, TN, QS, PAGES, LEANS, NX, _MON
@@ -313,6 +314,9 @@ def archive():
             out[d] = (n, e if e and e.get('date') == d and e.get('headline') else None)
     except Exception as ex:
         print('notes fallback skipped', ex)
+    for d, C in (_LJ.get('cnt') or {}).items():   # 2026-12-26 摘要裡的張數用那一天最後的（cnt.py），和首頁一致
+        for a in out.get(d) or ():
+            if a and a.get('summary'): a['summary'] = cnt.fix(a['summary'], C)
     return out
 
 
