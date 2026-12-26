@@ -26,6 +26,9 @@ def gsm(v, sg):   # 高斯平滑（照現有網站 dwGs）
         out.append(round(a / w, 2) if w else None)
     return out
 
+from reads import lth_moves   # 長期持有者的幣被搬的日子（頂部雷達、買盤頁的部位變化共用）
+
+
 def build(L, N, E, dn, X):
     cy = L['cycle']; o = L['onchain']; p = L['price']; tE = dn(L['meta']['bar_date'])
     clo = cy.get('low'); lopen = lambda d: bool(clo) and d > clo['top']   # 2026-12-03 這一輪的低點是開放的（跟著最低收盤移動），標成「目前最低」，不叫「底」
@@ -248,15 +251,22 @@ def build(L, N, E, dn, X):
       de='What it is: reserve risk compares price with long-term holders\' conviction. The longer seasoned holders sit on their coins and the lower the price, the lower the reading: price is cheap relative to holders\' conviction. When price runs up and they start selling, it rises. The unit ‰ means per thousand. '
          'How to read it: the solid line is reserve risk (log scale); the two dashed lines are the lowest-10% and highest-10% marks of the last four years, moving daily; cyan bands mark stays in the lowest 10%. '
          'Caveats: tops fall every cycle and squash the line, so it is compared with four years, not all history; the 2018 bear bottom never reached the lowest 10%, so this gauge alone can miss a bottom.')
+    def spk(key, jm, col='c3'):
+        """2026-12-26 使用者「頂部雷達裡的指標，為什麼不在頂部訊號裡顯示出圖」→「兩處都改」：12/22 把走勢併成檢視之後，這一段只剩排名橫條。
+        清單每一列右邊放一條近一年的小走勢線（sp：v 數值、ref 參考線），點那一列跳到同一張卡的第 jm 個檢視（合併後清單是第 0 個）。沒有走勢資料就不放"""
+        v = (o.get('viz') or {}).get(key) or {}; R = [q for q in v.get('rows') or [] if len(q) > 1 and q[1] is not None]
+        if len(R) < 20: return {}
+        R = [q for q in R if q[0] >= R[-1][0] - 365]; sg = lambda y: (lambda z: int(z) if abs(z) >= 1000 else z)(float('%.4g' % y))
+        return dict(sp=dict(v=[sg(q[1]) for q in R], ref=(v.get('ref') or {}).get('y'), col=col), jm=jm)
     p6 = cy['p6']; hot = lambda v: 'ac' if v >= 80 else 'c5'
     X['p6'] = dict(k='p6', zh='頂部三指標', en='Top three indicators', hz='進入頂部區的有幾個', he='How many are in the top zone', hs=dict(v=sum(1 for v in p6.values() if v >= 80), f='n0'),
-      list=dict(rows=[row('MVRV Z', 'MVRV Z', p6['mvrv_z'], f='n0', bar=p6['mvrv_z'], mk=80, bc='ac', nz='市值對成本 · 和近 4 年比的排名', ne='Value vs cost · rank against four years'), row('NUPL', 'NUPL', p6['nupl'], f='n0', bar=p6['nupl'], mk=80, bc='ac', nz='帳面賺賠 · 和近 4 年比的排名', ne='Paper profit · rank against four years'),
-                      row('Puell 倍數', 'Puell multiple', p6['puell'], f='n0', bar=p6['puell'], mk=80, bc='ac', nz='礦工收入 · 和近 4 年比的排名', ne='Miner income · rank against four years')]),
+      list=dict(rows=[row('MVRV Z', 'MVRV Z', p6['mvrv_z'], f='n0', bar=p6['mvrv_z'], mk=80, bc='ac', nz='市值對成本 · 和近 4 年比的排名', ne='Value vs cost · rank against four years', **spk('mvrv-zscore', 1)), row('NUPL', 'NUPL', p6['nupl'], f='n0', bar=p6['nupl'], mk=80, bc='ac', nz='帳面賺賠 · 和近 4 年比的排名', ne='Paper profit · rank against four years', **spk('nupl', 2)),
+                      row('Puell 倍數', 'Puell multiple', p6['puell'], f='n0', bar=p6['puell'], mk=80, bc='ac', nz='礦工收入 · 和近 4 年比的排名', ne='Miner income · rank against four years', **spk('puell-multiple', 3, 'c5'))]),
       dz='這是什麼：三個常用來找週期頂部的指標。MVRV Z：市值比所有幣的平均成本高多少（換算成和平常相比的倍數）；NUPL：全體帳面賺賠佔市值的比例；Puell 倍數：礦工今天的收入是過去一年平均的幾倍。每一項都和自己近 4 年比排第幾，0 最冷、100 最熱。'
-         '怎麼看：橫條是排名，直線是 80（近 4 年最熱的 20%）；任兩項到 80 以上，算進入頂部區。'
+         '怎麼看：橫條是排名，直線是 80（近 4 年最熱的 20%）；任兩項到 80 以上，算進入頂部區。每一列右邊的小線是那一項近一年的原始數值，紅色虛線是它近 4 年的熱門檻，點那一列看大圖。'
          '要保留的地方：只看估值，不看時間；而且只說離頂部多遠，很冷不代表已經到底。',
       de='What it is: three indicators commonly used to spot cycle tops. MVRV Z: how far market value sits above the average cost of all coins (scaled against its usual swings); NUPL: all holders\' paper profit or loss as a share of market value; Puell multiple: miners\' income today against their one-year average. Each is ranked against its own last four years, 0 coldest, 100 hottest. '
-         'How to read it: bars show the rank and the tick is 80 (the hottest 20% of four years); any two at 80 or above count as the top zone. '
+         'How to read it: bars show the rank and the tick is 80 (the hottest 20% of four years); any two at 80 or above count as the top zone. The small line on each row is that indicator\'s raw value over the past year, with its four-year hot line dashed in red; tap a row for the full chart. '
          'Caveats: valuation only, not timing; it only measures distance from a top, and cold does not mean the bottom is in.')
     vz = o['viz']
     def vmode(key, zh, en, f, rz, re_, col='c3'):
@@ -305,21 +315,33 @@ def build(L, N, E, dn, X):
     tr = o['top_radar']; RN = {'lth-mvrv-zscore': ('長期持有者的獲利熱度（MVRV Z）', 'Long-term holder profit heat (MVRV Z)', 'n3'), 'supply-in-profit-pct': ('在賺錢的幣佔比', 'Share of coins in profit', 'p1'), 'lth-net-position-change-30d-btc': ('長期持有者 30 天淨增減', 'Long-term holders\' 30-day net change', 'btc')}
     fx = lambda f, v: ('%.2f' % v).replace('-', '−') if f == 'n3' else ('%.1f%%' % v) if f == 'p1' else (('%+.1f 萬顆' % (v / 1e4)).replace('-', '−'))
     fxe = lambda f, v: fx(f, v) if f != 'btc' else '%s%sK BTC' % ('+' if v > 0 else '−' if v < 0 else '', format(int(round(abs(v) / 1e3)), ','))   # 英文的顆數（舊版把「15.2 萬顆」換成「15.20K」是錯的，應該是 152K）
+    # 2026-12-26 使用者「兩處都改」：長期持有者 30 天淨減少 173.7 萬顆，是 2025 年頂部的 547%，但這 30 天有好幾天是交易所搬錢包（幣一搬就重新算持有時間，
+    # 從長期持有者變成短期持有者）。30 天內有疑似搬錢包日（move_days.py）或交易所公告搬的老幣（exch_moves，平均幣齡 155 天以上的那幾筆）時：
+    # 那一列不標紅、不和 2025 年頂部比，文字講清楚哪幾天、約多少顆。原始數字不改
+    RMV = lth_moves(o, tr['lth-net-position-change-30d-btc']['date']) if tr.get('lth-net-position-change-30d-btc', {}).get('date') and tr['lth-net-position-change-30d-btc']['value'] < 0 else []
+    rmv_n = sum(q[1] for q in RMV); _md = lambda d: '%d/%02d' % (int(d[5:7]), int(d[8:10])); _mde = lambda d: '%s %d' % (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(d[5:7]) - 1], int(d[8:10]))
     def rtone(k2, x):
         v = x['value']
+        if k2 == 'lth-net-position-change-30d-btc' and RMV: return None
         if k2 == 'lth-mvrv-zscore': return 'dn' if x['pct_since_2022_11'] >= 90 else None
         if k2 == 'supply-in-profit-pct': return 'dn' if v >= 95 else 'up' if v <= 50 else None
         return 'up' if v > 0 else 'dn' if v <= x['p10_since_2022_11'] else None
     X['radar'] = dict(k='radar', zh='頂部雷達：2025 年頂部時亮起的三項', en='Top radar: three gauges that lit up at the 2025 top', hz='三項裡排名最高的一項（100＝2022/11 以來最高）', he='Highest-ranked of the three (100 = highest since Nov 2022)', hs=dict(v=max(x['pct_since_2022_11'] for x in tr.values()), f='n0'),
-      list=dict(rows=[row(RN[k2][0], RN[k2][1], x['value'], f=RN[k2][2], bar=x['pct_since_2022_11'], bc='ink', col=rtone(k2, x), nz='2025 頂部附近的極值 ' + fx(RN[k2][2], x['extreme_near_2025_top']), ne='Extreme near the 2025 top ' + fxe(RN[k2][2], x['extreme_near_2025_top'])) for k2, x in tr.items()]),
+      list=dict(rows=[row(RN[k2][0], RN[k2][1], x['value'], f=RN[k2][2], bar=x['pct_since_2022_11'], bc='ink', col=rtone(k2, x),
+                          nz='2025 頂部附近的極值 ' + fx(RN[k2][2], x['extreme_near_2025_top']) + ('；這 30 天有 %d 天搬錢包，數字被放大' % len(RMV) if k2 == 'lth-net-position-change-30d-btc' and RMV else ''),
+                          ne='Extreme near the 2025 top ' + fxe(RN[k2][2], x['extreme_near_2025_top']) + ('; %d wallet-move day%s in these 30 days inflate it' % (len(RMV), '' if len(RMV) == 1 else 's') if k2 == 'lth-net-position-change-30d-btc' and RMV else ''),
+                          **spk(k2, j_ + 1, 'c3' if k2 == 'lth-mvrv-zscore' else 'c4')) for j_, (k2, x) in enumerate(tr.items())]),
       dz='這是什麼：2025 年頂部附近，有三個指標同時到了極端：長期持有者（幣放了 155 天以上沒動的人）的帳面獲利特別高（MVRV Z：拿他們現在的獲利和歷史平常比，高出幾個標準差）、幾乎所有幣都在賺錢、長期持有者一個月內大量賣出或轉手。這張把三項放在一起，看現在離那時的樣子多遠。'
-         '怎麼看：每一列是一個指標，大數字是現在的值，橫條是它在 2022 年 11 月以來的排名（越長代表越少日子比現在高），右邊寫 2025 年頂部附近的極值。'
-         '要保留的地方：三項是事後挑的，只對過一次頂部；長期持有者賣出那一項，頂部時是很大的負數，橫條短反而比較像頂部。',
+         '怎麼看：每一列是一個指標，大數字是現在的值，橫條是它在 2022 年 11 月以來的排名（越長代表越少日子比現在高），下面寫 2025 年頂部附近的極值。每一列右邊的小線是那一項近一年的走勢，紅色虛線是 2025 年頂部附近的極值，點那一列看大圖。'
+         '要保留的地方：三項是事後挑的，只對過一次頂部；長期持有者賣出那一項，頂部時是很大的負數，橫條短反而比較像頂部。交易所或大戶搬錢包時，幣一搬就不再算長期持有者，這一項會突然掉很多，那種時候不代表老手在賣。',
       de='What it is: near the 2025 top three gauges hit extremes together: long-term holders (coins unmoved for 155+ days) sat on unusually large paper profits (MVRV Z: their profit against its history, in standard deviations), almost every coin was in profit, and long-term holders sold or moved a lot within a month. This card puts the three side by side to show how far today is from that. '
-         'Reading it: each row is one gauge; the big number is today\'s value, the bar its rank since November 2022 (longer means fewer days were higher), and the note gives its extreme near the 2025 top. '
-         'Caveats: the three were picked after the fact and checked against only one top; for the long-term holder selling row the top reading was a large negative number, so a short bar is the more top-like one.')
+         'Reading it: each row is one gauge; the big number is today\'s value, the bar its rank since November 2022 (longer means fewer days were higher), and the note gives its extreme near the 2025 top. The small line on each row is that gauge over the past year, with the 2025-top extreme dashed in red; tap a row for the full chart. '
+         'Caveats: the three were picked after the fact and checked against only one top; for the long-term holder selling row the top reading was a large negative number, so a short bar is the more top-like one. When an exchange or a large holder moves wallets, the coins stop counting as long-term held and this row drops sharply; that is not seasoned holders selling.')
     X['radarv'] = dict(k='radarv', zh='頂部雷達的走勢', en='Top radar over time', dz='這是什麼：頂部雷達三項指標近一年的原始數值，一個檢視看一項。怎麼看：紅色虛線是 2025 年頂部附近的極值，線離它越近越像當時。要保留的地方：只對過一次頂部。', de='What it is: the three top-radar gauges over the past year, one per view. Reading it: the red dashed line is the extreme near the 2025 top; the closer the line, the more today resembles then. Caveat: checked against only one top.',
       modes=[vmode(k2, RN[k2][0], RN[k2][1], RN[k2][2], '2025 頂部附近的極值', 'Extreme near the 2025 top', 'c3' if k2 == 'lth-mvrv-zscore' else 'c4') for k2 in tr])
+    for m_ in X['radarv']['modes'] if RMV else []:
+        if m_['mz'] == RN['lth-net-position-change-30d-btc'][0]:
+            m_['vl'] = [dict(d=dn(q[0]), col='k2', dash='2 3', op=.8) for q in RMV]; m_['leg'] = [['k2', '交易所搬錢包或疑似搬錢包的日子', 'Exchange or likely wallet-move days', 'dash']]
     from say_data import own   # 2026-11-15 頂部雷達：舊版面板只有資料來源、沒有讀值，直接寫
     zs = lambda t: (' ' if t[:1].isascii() else '') + t + (' ' if t[-1:].isascii() else '')
     rmx = max(tr.items(), key=lambda kv: kv[1]['pct_since_2022_11'])
@@ -337,6 +359,11 @@ def build(L, N, E, dn, X):
             return ('長期持有者現在的帳面獲利，和歷史平常比只高出 %.2f 個標準差，%s；2025 年頂部附近是 %.2f。' % (v, pz, ex), 'Long-term holders\' paper profit is only %.2f standard deviations above normal, %s; near the 2025 top it was %.2f.' % (v, pe, ex))
         if k2 == 'supply-in-profit-pct': return ('現在 %s 的幣價格高於它最後一次移動時的價格，%s；2025 年頂部附近是 %s，幾乎全部在賺錢。' % (fx('p1', v), pz, fx('p1', ex)), '%s of coins are worth more than when they last moved, %s; near the 2025 top it was %s, nearly all of them.' % (fx('p1', v), pe, fx('p1', ex)))
         r = round(v / ex * 100) if ex else 0
+        if v < 0 and RMV:
+            return ('長期持有者 30 天內淨減少 %s，但這 30 天有 %d 天是交易所搬錢包或疑似搬錢包（%s，合計約 %s）。幣一搬動就重新算持有時間，不再算長期持有者，所以這個數字多半是搬錢包，不能當成老手在賣，也不和 2025 年頂部比。'
+                    % (fx('btc', -v).lstrip('+'), len(RMV), '、'.join(_md(q[0]) for q in RMV), fx('btc', rmv_n).lstrip('+')),
+                    'Long-term holders shed a net %s in 30 days, but %d of those days saw exchange or likely wallet moves (%s; about %s in all). A coin that moves restarts its holding clock and stops counting as long-term held, so most of this is wallets being reshuffled, not seasoned holders selling, and it is not compared with the 2025 top.'
+                    % (fxe('btc', -v).lstrip('+'), len(RMV), ', '.join(_mde(q[0]) for q in RMV), fxe('btc', rmv_n).lstrip('+')))
         if v < 0: return ('長期持有者 30 天內淨減少 %s（賣出或轉手），約是 2025 年頂部附近那次（%s）的 %d%%。' % (fx('btc', -v).lstrip('+'), fx('btc', -ex).lstrip('+'), r), 'Long-term holders shed a net %s in 30 days (sold or moved), about %d%% of the %s near the 2025 top.' % (fxe('btc', -v).lstrip('+'), r, fxe('btc', -ex).lstrip('+')))
         return ('長期持有者 30 天內淨增加 %s，在累積，不是頂部時的樣子（2025 年頂部附近是淨減少 %s）。' % (fx('btc', v).lstrip('+'), fx('btc', -ex).lstrip('+')), 'Long-term holders added a net %s in 30 days: accumulating, not what a top looks like (near the 2025 top they shed %s).' % (fxe('btc', v).lstrip('+'), fxe('btc', -ex).lstrip('+')))
     rps = [x['pct_since_2022_11'] for x in tr.values()]; rhot = sum(1 for q_ in rps if q_ >= 90)
