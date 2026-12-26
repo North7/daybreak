@@ -375,7 +375,7 @@ except ImportError: _sc = None; print('（沒有 Pillow，略過分享圖測試�
 if _sc:
     eq('頭條在第一個冒號切開，沒有冒號整句當結論', [_sc.split_head(x) for x in ('甲，乙：丙 49,483。', '甲乙。', 'It held: ETFs took $1M.', 'Ratio 3:1 holds.')], [('甲，乙', '丙 49,483'), ('甲乙', ''), ('It held', 'ETFs took $1M'), ('Ratio 3:1 holds', '')])
     eq('斷行先在逗號斷，放不下才拆字；行尾逗號不算寬度', [_sc.flow('甲甲甲，乙乙', len, w) for w in (6, 3, 2)], [(['甲甲甲，乙乙'], False), (['甲甲甲，', '乙乙'], False), (['甲甲', '甲，', '乙乙'], True)])
-    eq('英文行數不變、各行差不多長', (_sc.flow('aaa bbb ccc ddd eee', len, 16)[0], _sc.even('aaa bbb ccc ddd eee', len, 16, ['', ''])), (['aaa bbb ccc ddd', 'eee'], ['aaa bbb ccc', 'ddd eee']))
+    eq('英文行數不變、各行差不多長', (_sc.flow('aaa bbb ccc ddd eee', len, 16)[0], _sc.even('aaa bbb ccc ddd eee', lambda t: len(t) * 20, 320, ['', ''])), (['aaa bbb ccc ddd', 'eee'], ['aaa bbb ccc', 'ddd eee']))
     _T9 = (_dt8.date(2026, 12, 25) - _dt8.date(1970, 1, 1)).days
     _L9 = dict(meta=dict(bar_date='2026-12-25'), price=dict(bar=dict(c=200.0)), onchain=dict(rupl=dict(rp=100.0)), cycle=dict(mvrvb=dict(rows=[[_T9 - 10] + [0] * 7 + [200.0], [_T9] + [0] * 7 + [999.0]])))
     _r9 = _sc.ridge(_L9, [dict(date='2026-12-20', close=150.0), dict(date='2026-12-15', close=200.0), dict(date='2026-12-25', close=1.0), dict(date='2026-06-01', close=9.0), dict(date='2026-12-26', close=9.0)])
