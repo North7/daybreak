@@ -1025,81 +1025,6 @@
    "thread": null,
    "posted": "",
    "kind": "new",
-   "author": "songshu2016",
-   "followers": 2665,
-   "id": "2136491462170972536",
-   "url": "https://x.com/songshu2016/status/2136491462170972536",
-   "summary": "感慨：衝破五萬又跌回來，不知道要徘徊多久，自己一個月只動兩次",
-   "angle": "接他的步調和昨天那一下，不評他的做法",
-   "take": "接他的步調和昨天那一下，不評他的做法",
-   "sources": "無數字",
-   "reply": "這種步調的話，昨天衝上去又掉回來那一下根本不用管，有點羨慕",
-   "note": "Grok inbox 1636；第一次回；2,665 粉；發文 17 小時；3 萬粉以下，順便關注",
-   "n": 34,
-   "order": 41
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "thread": null,
-   "posted": "",
-   "kind": "new",
-   "author": "kmaxs41",
-   "followers": 1588,
-   "id": "2136470697543192862",
-   "url": "https://x.com/kmaxs41/status/2136470697543192862",
-   "summary": "問問題：抗量子難的是技術還是全網共識",
-   "angle": "正面回答：共識，簽名變大、區塊塞不塞得下已經在吵",
-   "take": "正面回答：共識，簽名變大、區塊塞不塞得下已經在吵",
-   "sources": "notes.json news：Blockstream 執行長談 SHRINCS 簽章大小（Crypto Briefing，12/25）",
-   "reply": "共識吧，簽名一變大，區塊塞不塞得下，現在就已經在吵了",
-   "note": "Grok inbox 1636；第一次回；1,588 粉；發文 18 小時；3 萬粉以下，順便關注",
-   "n": 33,
-   "order": 42
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "thread": null,
-   "posted": "",
-   "kind": "new",
-   "author": "BlockNomad01",
-   "followers": 4975,
-   "id": "2136444708188766575",
-   "url": "https://x.com/BlockNomad01/status/2136444708188766575",
-   "summary": "觀點：量子還沒破解 BTC 簽名，問題是行業能不能提前升級",
-   "angle": "正面回答：應該趕得上，頭痛的是沒人管的老地址",
-   "take": "正面回答：應該趕得上，頭痛的是沒人管的老地址",
-   "sources": "無數字",
-   "reply": "應該趕得上吧，我比較頭痛那些早就沒人管的老地址，方案做得再好也沒有人會去搬",
-   "note": "Grok inbox 1636；第一次回；4,975 粉；發文 20 小時；3 萬粉以下，順便關注",
-   "n": 32,
-   "order": 43
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "thread": null,
-   "posted": "",
-   "kind": "new",
    "author": "taolirensheng",
    "followers": 9012,
    "id": "2136688456005029940",
@@ -1111,7 +1036,7 @@
    "url": "https://x.com/taolirensheng/status/2136688456005029940",
    "take": "正面回答：不敢說是底，但每輪回撤在變淺，照抄上輪 77% 要打問號",
    "n": 25,
-   "order": 44
+   "order": 41
   },
   {
    "lang": "zh",
@@ -1136,7 +1061,7 @@
    "url": "https://x.com/XFENG999/status/2136711673545412623",
    "take": "正面回答：兩個都還不算，盤中摸到、收盤沒站上",
    "n": 24,
-   "order": 45
+   "order": 42
   },
   {
    "lang": "zh",
@@ -1161,7 +1086,7 @@
    "url": "https://x.com/_luckyj888/status/2136653016585695301",
    "take": "接他寫的細節：買之前要先過投資者知識測試",
    "n": 23,
-   "order": 46
+   "order": 43
   },
   {
    "lang": "zh",
@@ -1186,57 +1111,7 @@
    "url": "https://x.com/serlo123/status/2136700645180854634",
    "take": "接他「成本結構不一樣」：同一批新籌碼也讓這個比例變敏感",
    "n": 17,
-   "order": 47
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "thread": null,
-   "posted": "",
-   "kind": "new",
-   "author": "0xGummyBear",
-   "followers": 4517,
-   "id": "2136416745724514485",
-   "summary": "分析數據：上方三個阻力區、12/24 認賠少了 64%、獲利了結很少，要更高價才有明顯賣壓",
-   "angle": "補他發文之後 12/25 那天：盤中過五萬一，賠錢賣的又少一點、獲利了結沒變多",
-   "sources": "data/notes.json 12/25：短期持有者已實現虧損 27,264 → 23,612 顆，獲利 4,218 顆沒有變多；盤中最高 51,340",
-   "reply": "你發完之後又多了一天可以看，五萬一都摸到了，賠錢賣的還在變少，獲利了結也沒冒出來",
-   "note": "必看帳號；固定名單；4,517 粉；發文 21.5 小時",
-   "url": "https://x.com/0xGummyBear/status/2136416745724514485",
-   "take": "補他發文之後 12/25 那天：盤中過五萬一，賠錢賣的又少一點、獲利了結沒變多",
-   "n": 16,
-   "order": 48
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "thread": null,
-   "posted": "",
-   "kind": "new",
-   "author": "0xGummyBear",
-   "followers": 4517,
-   "id": "2136443990044221630",
-   "summary": "聊天：分享首爾清溪川 300 隻寶可夢的聖誕樹，祝大家聖誕快樂",
-   "angle": "接聖誕樹，不講行情",
-   "sources": "無數字",
-   "reply": "300 隻也太多了，現場看應該很壯觀吧\n聖誕快樂🎄",
-   "note": "必看帳號（不看主題）；固定名單；4,517 粉；發文 20 小時",
-   "url": "https://x.com/0xGummyBear/status/2136443990044221630",
-   "take": "接聖誕樹，不講行情",
-   "n": 15,
-   "order": 49
+   "order": 44
   },
   {
    "lang": "zh",
@@ -1261,7 +1136,7 @@
    "url": "https://x.com/paulxue1979/status/2136700766513766810",
    "take": "同意挑頭挑尾都不公平，接 2021 年買在高點的那個人",
    "n": 14,
-   "order": 50
+   "order": 45
   },
   {
    "lang": "zh",
@@ -1286,7 +1161,7 @@
    "url": "https://x.com/HHY0310/status/2136728546525802822",
    "take": "接「拿去質押」這個細節：看起來是打算放很久，不是做短線",
    "n": 13,
-   "order": 51
+   "order": 46
   },
   {
    "lang": "zh",
@@ -1311,7 +1186,7 @@
    "url": "https://x.com/zhenyuanp7jj/status/2136707110100693169",
    "take": "轉進交易所不一定馬上賣，但那種心情能理解",
    "n": 12,
-   "order": 52
+   "order": 47
   },
   {
    "lang": "zh",
@@ -1336,7 +1211,7 @@
    "url": "https://x.com/present5599/status/2136703565133406431",
    "take": "接他那句年齡的梗",
    "n": 11,
-   "order": 53
+   "order": 48
   },
   {
    "lang": "zh",
@@ -1361,7 +1236,7 @@
    "url": "https://x.com/btc_vee/status/2136707418499494291",
    "take": "接「跟朋友解釋」：朋友只會記得前半段",
    "n": 10,
-   "order": 54
+   "order": 49
   },
   {
    "lang": "zh",
@@ -1386,7 +1261,7 @@
    "url": "https://x.com/yff5188/status/2136654544193130724",
    "take": "接他「回頭看有點好笑」和 1 月底那份方案",
    "n": 9,
-   "order": 55
+   "order": 50
   },
   {
    "lang": "zh",
@@ -1411,7 +1286,7 @@
    "url": "https://x.com/Crypto_t2024/status/2136725960657674419",
    "take": "正面回答：先當假期量薄，半天市的數字，等週一",
    "n": 8,
-   "order": 56
+   "order": 51
   },
   {
    "lang": "zh",
@@ -1436,7 +1311,7 @@
    "url": "https://x.com/JimmyShequ/status/2136720612068659660",
    "take": "接「都是同樣的說辭」：用戶零損失聽多了，漏洞怎麼來的反而沒人講",
    "n": 7,
-   "order": 57
+   "order": 52
   },
   {
    "lang": "zh",
@@ -1461,7 +1336,7 @@
    "url": "https://x.com/Minggwedd/status/2136675534918861086",
    "take": "直接答先關機的比較多，兩次下調加起來就是證據",
    "n": 6,
-   "order": 58
+   "order": 53
   }
  ]
 }
