@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """買盤頁的讀數（2026-11-17，取代舊版抽來的讀數；規則見 reads.py）。每個函式回傳 (一句結論中, 英, [最多三條事實])"""
 import datetime as dt
-from reads import sg, pc, pu, n0, sn0, wan, kb, yi, bn, md, ymd, ym, ord_en, it, M, mde, ymde, yme, lth_moves
+from reads import sg, pc, pu, n0, sn0, wan, kb, yi, bn, md, ymd, ym, ord_en, it, M, mde, ymde, yme, lth_excl
 
 def etf(L):
     E = [e for e in L['flows']['etf'] if not e.get('partial')]
@@ -272,12 +272,19 @@ def lthnet(L):
               ('Coins are passing from long- to short-term holders, and someone is absorbing them (price has held). Past cycles all went through this on the way from the true market mean to new highs.' if sell and hold else 'Long-term holders are selling and price is falling with it.' if sell else 'Long-term holders are adding.'), view=1)
     sz = ('長期持有者從 %s 起淨%s %d 天，同期價格 %s。' % (md(r['start']), '減' if sell else '增', r['days'], pc(r['price_chg_pct'], 0)))
     se = 'Long-term holders have been net %s for %d days since %s, with price %s over the same stretch.' % ('sellers' if sell else 'buyers', r['days'], mde(r['start']), pc(r['price_chg_pct'], 0))
-    # 2026-12-26 和頂部雷達同一個數字：30 天裡有交易所搬錢包或疑似搬錢包的日子時，淨減少被放大（12 月 −173.7 萬顆），講清楚；方向（從 8 月起淨減）不受影響，看法不改
-    MV = lth_moves(L['onchain'], L['meta']['bar_date']) if l['last'] < 0 else []; mvn = sum(q[1] for q in MV)
-    mvz = ' 這 30 天有 %d 天是交易所搬錢包或疑似搬錢包（合計約 %s），幣一搬就不再算長期持有者，數字被放大，不能全部當成老手在賣。' % (len(MV), wan(mvn, False)) if MV else ''
-    mve = ' %d of these 30 days saw exchange or likely wallet moves (about %s in all); a coin that moves stops counting as long-term held, so the figure is inflated and not all of it is seasoned holders selling.' % (len(MV), kb(mvn, False)) if MV else ''
-    return sz, se, [view,
-        it('30 天淨部位', '30-day net position', wan(l['last']), kb(l['last']), 'warn' if l['last'] < 0 else 'neu', '四年來第 %d 百分位；這一段最多 %s。' % (round(l['pct_4y']), wan(r['extreme'])) + mvz, 'The %s percentile over four years; this run peaked at %s.' % (ord_en(l['pct_4y']), kb(r['extreme'])) + mve),
+    # 2026-12-26 使用者：「我們的數據可以把搬錢包的數據排除的部分表示出來嗎？避免失真」：最新 30 天裡有搬錢包日時，這一條改列扣掉之後的數字（reads.lth_excl），原始數字寫在說明裡
+    lx = lth_excl(L['onchain']); lx = lx if lx and lx['cut'] else None
+    if lx:
+        pz_ = '四年來最低' if lx['pct'] < 1 else '四年來最高' if lx['pct'] > 99 else '四年來第 %d 百分位' % round(lx['pct'])
+        pe_ = 'the lowest in four years' if lx['pct'] < 1 else 'the highest in four years' if lx['pct'] > 99 else 'the %s percentile over four years' % ord_en(lx['pct'])
+        net = it('30 天淨部位（扣掉搬錢包）', '30-day net position (wallet moves removed)', wan(lx['adj']), kb(lx['adj']), 'warn' if lx['adj'] < 0 else 'neu',
+                 '原始數字 %s。這 30 天有 %d 天是交易所搬錢包或疑似搬錢包（%s），幣一搬就不再算長期持有者；那幾天多掉的約 %s先拿掉，剩下 %s，%s。扣掉的量是估計，最多算到搬動的顆數。'
+                 % (wan(lx['raw']), len(lx['days']), '、'.join(md(d) for d in lx['days']), wan(abs(lx['cut']), False), wan(lx['adj']), pz_),
+                 'The raw figure is %s. %d of these 30 days saw exchange or likely wallet moves (%s), and a coin that moves stops counting as long-term held; the roughly %s of extra drop on those days is removed, leaving %s, %s. The amount removed is an estimate, capped at the amount moved.'
+                 % (kb(lx['raw']), len(lx['days']), ', '.join(mde(d) for d in lx['days']), kb(abs(lx['cut']), False), kb(lx['adj']), pe_))
+    else:
+        net = it('30 天淨部位', '30-day net position', wan(l['last']), kb(l['last']), 'warn' if l['last'] < 0 else 'neu', '四年來第 %d 百分位；這一段最多 %s。' % (round(l['pct_4y']), wan(r['extreme'])), 'The %s percentile over four years; this run peaked at %s.' % (ord_en(l['pct_4y']), kb(r['extreme'])))
+    return sz, se, [view, net,
         it('長短期供給比', 'LTH/STH supply ratio', '%.2f' % ls['ratio'], '%.2f' % ls['ratio'], 'neu', '30 天 %s：%s。' % (pc(ls['value']), '幣在流向短期持有者' if ls['value'] < 0 else '籌碼在沉澱'), '%s over 30 days: %s.' % (pc(ls['value']), 'coins are moving to short-term holders' if ls['value'] < 0 else 'supply is settling'))]
 
 def lsrchg(L):
