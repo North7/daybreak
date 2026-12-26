@@ -228,7 +228,7 @@ pipeline/cohort_cache/   每天的完整 URPD（63 格）與幣齡分布存檔�
 pipeline/bd_cache/       前一晚抓的鏈上指標快取
 pipeline/check_i18n.py   檢查 app.js 每個 _t() 都有英文
 pipeline/stamp_assets.py 更新 index.html 的 ?v= 版本號
-pipeline/share_card.py   每日分享圖 data/share.png、data/share-en.png（X 貼文附圖）
+pipeline/share_card.py   每日分享圖 data/share.png、data/share-en.png（X 貼文附圖，1600×900；地平線＝全市場平均成本、太陽＝今天收盤）
 pipeline/picks.py        今日推薦圖表：一天一張網站面板（截深色原圖＋問句標題）到 data/picks/、檢查 data/picks.json 的解說（見 ops/picks/README.md）
 post.html                轉址到 ops/post/（舊網址相容）
 ops/                     運營：發文小幫手 post/、每日推薦圖表 picks/、短影片 video/（見 ops/README.md）
