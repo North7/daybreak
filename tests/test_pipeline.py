@@ -369,6 +369,19 @@ eq('沒有搬錢包日、資料不夠、舊的 latest.json：回 None', [_rd8.lt
 eq('疑似搬家（1 年以上供給大跌）和同一天的其他來源取大的', _rd8.lth_moves(dict(_o7, ad=dict(moves=[dict(start='2026-12-06', btc=362000), dict(start='2025-11-22', btc=467000)]))), [('2025-11-22', 467000), ('2026-11-20', 50000), ('2026-12-06', 362000), ('2026-12-10', 201000), ('2026-12-23', 100000)])
 eq('強度排卡片的第 3 欄（有搬錢包日時是扣掉之後的）', lean_str.SP['lthnet'][:2], (None, 2))
 
+# ── 27. 日報分享圖「地平線」（2026-12-27 使用者選 A）：頭條切開、斷行、山稜對的是當天的成本 ──
+try: import PIL, share_card as _sc
+except ImportError: _sc = None; print('（沒有 Pillow，略過分享圖測試）')
+if _sc:
+    eq('頭條在第一個冒號切開，沒有冒號整句當結論', [_sc.split_head(x) for x in ('甲，乙：丙 49,483。', '甲乙。', 'It held: ETFs took $1M.', 'Ratio 3:1 holds.')], [('甲，乙', '丙 49,483'), ('甲乙', ''), ('It held', 'ETFs took $1M'), ('Ratio 3:1 holds', '')])
+    eq('斷行先在逗號斷，放不下才拆字；行尾逗號不算寬度', [_sc.flow('甲甲甲，乙乙', len, w) for w in (6, 3, 2)], [(['甲甲甲，乙乙'], False), (['甲甲甲，', '乙乙'], False), (['甲甲', '甲，', '乙乙'], True)])
+    eq('英文行數不變、各行差不多長', (_sc.flow('aaa bbb ccc ddd eee', len, 16)[0], _sc.even('aaa bbb ccc ddd eee', len, 16, ['', ''])), (['aaa bbb ccc ddd', 'eee'], ['aaa bbb ccc', 'ddd eee']))
+    _T9 = (_dt8.date(2026, 12, 25) - _dt8.date(1970, 1, 1)).days
+    _L9 = dict(meta=dict(bar_date='2026-12-25'), price=dict(bar=dict(c=200.0)), onchain=dict(rupl=dict(rp=100.0)), cycle=dict(mvrvb=dict(rows=[[_T9 - 10] + [0] * 7 + [200.0], [_T9] + [0] * 7 + [999.0]])))
+    _r9 = _sc.ridge(_L9, [dict(date='2026-12-20', close=150.0), dict(date='2026-12-15', close=200.0), dict(date='2026-12-25', close=1.0), dict(date='2026-06-01', close=9.0), dict(date='2026-12-26', close=9.0)])
+    eq('山稜：對當天的成本（中間照直線補）、今天用收盤和最新成本、90 天以外和之後的不算', ([(a, round(v, 4)) for a, v in _r9[0]], _r9[1:]), ([(10, 0.0), (5, 0.0), (0, 0.6931)], (200.0, 100.0)))
+    eq('每日收盤檔讀不到也畫得出來', len(_sc.ridge(_L9, None)[0]), 1)
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
