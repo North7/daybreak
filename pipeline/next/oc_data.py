@@ -93,7 +93,7 @@ def build(L, N, E, dn):
     if rl and len(rl.get('rows') or []) > 300:
         from say_data import own
         ymz = lambda s_: s_[:7].replace('-', '/'); mdz = lambda s_: '%d/%d' % (int(s_[5:7]), int(s_[8:10])); mde_ = lambda s_: '%s %d' % (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(s_[5:7]) - 1], int(s_[8:10]))
-        a0 = lambda v: '%d%%' % abs(round(v)); p0 = lambda v: ('%+d%%' % round(v)).replace('-', '−'); U0 = lambda v: '$' + format(int(round(v)), ',')
+        a0 = lambda v: '%d%%' % abs(round(v)); p0 = lambda v: '—' if v is None else ('%+d%%' % round(v)).replace('-', '−'); U0 = lambda v: '$' + format(int(round(v)), ',')
         EP = [e for e in rl['eps'] if e['full']]; op = rl.get('open'); r1 = [e['r365'] for e in EP]; r1m = sorted(r1)[len(r1) // 2]; dds = [e['dd'] for e in EP]
         lis = sorted(e['low_in'] for e in EP); neg = [e for e in EP if e['r365'] <= 0]; b1 = rl['base365']; rp_ = rl['rp']
         mo_ = lambda d_: round(d_ / 30.4)
@@ -148,9 +148,10 @@ def build(L, N, E, dn):
                             nz='離減半%s %d 天 · 第 %d 天，還沒站回 · 到目前最低在 %s' % ('約' if est else '', th, dd_(e['start'], rl['date']) + 1, mdz(e['low_date'])),
                             ne='%s%d days before the halving · day %d, not reclaimed yet · lowest so far on %s' % ('about ' if est else '', th, dd_(e['start'], rl['date']) + 1, mde_(e['low_date'])))
             bk = dd_(e['start'], e['end']) + 1; sh = e['days'] < 30
+            ry, rye = ('一年後 ' + p0(e['r365']), p0(e['r365']) + ' a year later') if e['r365'] is not None else ('還沒滿一年，漲跌未定', 'less than a year ago, outcome open')   # 2026-12-26 剛站回的這一段沒有一年後的漲跌，曾讓整站建不起來
             return dict(zh='%s 跌破' % ymz(e['start']), en='%s break' % e['start'][:7], v=p0(e['dd']) if e['dd'] else '0%', ve=p0(e['dd']) if e['dd'] else '0%', col='k2' if sh else 'dn',
-                        nz='離減半 %d 天 · %s · %d 天後站回（%s）· 一年後 %s' % (th, '當天就是最低' if e['low_in'] == 0 else '最低在 %d 天後（%s）' % (e['low_in'], ymz(e['low_date'])), bk, ymz(e['end']), p0(e['r365'])),
-                        ne='%d days before the halving · %s · reclaimed after %d days (%s) · %s a year later' % (th, 'the low was that day' if e['low_in'] == 0 else 'low %d days later (%s)' % (e['low_in'], e['low_date'][:7]), bk, e['end'][:7], p0(e['r365'])))
+                        nz='離減半 %d 天 · %s · %d 天後站回（%s）· %s' % (th, '當天就是最低' if e['low_in'] == 0 else '最低在 %d 天後（%s）' % (e['low_in'], ymz(e['low_date'])), bk, ymz(e['end']), ry),
+                        ne='%d days before the halving · %s · reclaimed after %d days (%s) · %s' % (th, 'the low was that day' if e['low_in'] == 0 else 'low %d days later (%s)' % (e['low_in'], e['low_date'][:7]), bk, e['end'][:7], rye))
         big = [e for e in rl['eps'] if not e['open'] and e['days'] >= 30]
         if big:
             bks = [dd_(e['start'], e['end']) + 1 for e in big]; ths = [dd_(e['start'], min(x for x in HV_ if x >= e['start'])) for e in big]
