@@ -545,10 +545,14 @@ def build(L, N, E, dn):
          % (w2['r90']['n'], w2['r90']['up'], pz(w2['r90']['med']), w2['base90']['up'], pz(w2['base90']['med']), w2['x90']['n'], w2['x90']['up']))
     # ── 長期持有者與大戶 ──
     lc = o['lth_color']
-    c_lth = dict(k='lthnet', zh='長期持有者 30 日淨部位變化', en='LTH 30-day net position change', f='usd0', rows=lc['rows'], one=1, hero=1,
-      ser=[ser(1, zh='BTC 價格', en='BTC price', t='ramp', rc=2, clip=lc['clip']), ser(2, hide=1, f='btc')],
+    # 2026-12-26 使用者：「我們的數據可以把搬錢包的數據排除的部分表示出來嗎？避免失真」：顏色和大數字改用扣掉搬錢包之後的淨部位（reads.lth_excl，放第 3 欄），原始數字移到第 4 欄
+    from reads import lth_excl
+    lx = lth_excl(o); lxr = [[r[0], r[1], round(a), r[2]] for r, a in zip(lc['rows'], lx['adjs'])] if lx and len(lx['adjs']) == len(lc['rows']) else None
+    c_lth = dict(k='lthnet', zh='長期持有者 30 日淨部位變化', en='LTH 30-day net position change', f='usd0', rows=lxr or lc['rows'], one=1, hero=1,
+      ser=[ser(1, zh='BTC 價格', en='BTC price', t='ramp', rc=2, clip=lc['clip']), ser(2, hide=1, f='btc', **(dict(zh='30 日淨部位，扣掉搬錢包（估計）', en='30-day net position, wallet moves removed (estimate)') if lxr else {}))] + ([ser(3, hide=1, f='btc', zh='原始', en='Raw')] if lxr else []),
       leg=[['dn', '淨減 ≥ 40 萬', 'Net cut ≥ 400K', 'box'], ['k2', '持平（±5 萬內）', 'Flat (within ±50K)', 'box'], ['up', '淨增 ≥ 40 萬', 'Net add ≥ 400K', 'box']],
-      dz='價格線的顏色，是長期持有者 30 天淨增減了多少顆：橘是在減、灰是持平、綠是在增。', de='The price line is coloured by how many BTC long-term holders added or shed over 30 days: orange for cutting, grey for flat, green for adding.')
+      dz='價格線的顏色，是長期持有者 30 天淨增減了多少顆：橘是在減、灰是持平、綠是在增。' + ('顏色用的是扣掉搬錢包之後的數字：交易所或託管換地址時，幣會重新算持有時間、不再算長期持有者，那幾天多掉的部分先拿掉（估計，最多算到搬動的顆數）。' if lxr else ''),
+      de='The price line is coloured by how many BTC long-term holders added or shed over 30 days: orange for cutting, grey for flat, green for adding.' + (' The colour uses the figure with wallet moves taken out: when an exchange or custodian changes addresses the coins restart their holding clock and stop counting as long-term held, so the extra drop on those days is removed (an estimate, capped at the amount moved).' if lxr else ''))
     ls = o['lsrchg']; tE = dn(L['meta']['bar_date'])
     c_lsr = dict(k='lsrchg', zh='長短期供給比 30 日變化', en='LTH/STH supply ratio, 30-day change', f='pct1', rows=ls['rows'], p=1, ser=[ser(2, zh='30 日變化', en='30-day change', t='sign', base=0, hi='c4', lo='ac', w=1.4)],
       spans=[dict(a=dn(t[0]) - 365, b=dn(t[0]), col='c5', op=.1) for t in cyc['tops']] + [dict(a=dn(t[0]), b=min(tE, dn(t[0]) + 365), col='c4', op=.13) for t in cyc['bottoms']],

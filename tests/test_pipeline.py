@@ -356,6 +356,19 @@ eq('頁面：清單列畫小走勢線、點列換檢視、縮圖畫成一疊線'
 _cs7 = open(os.path.join(R, 'pipeline', 'next', 'cycle_data.py'), encoding='utf-8').read()
 eq('頂部三指標和頂部雷達的每一列都帶走勢線', [_cs7.count(x) for x in ("**spk('mvrv-zscore', 1)", "**spk('nupl', 2)", "**spk('puell-multiple', 3, 'c5')", "**spk(k2, j_ + 1,")], [1] * 4)
 
+# ── 26. 扣掉搬錢包之後的長期持有者 30 天淨部位（2026-12-26 使用者：「我們的數據可以把搬錢包的數據排除的部分表示出來嗎？避免失真」）──
+import reads as _rd8, datetime as _dt8
+_D8 = lambda x: (_dt8.date(1970, 1, 1) + _dt8.timedelta(days=x)).isoformat()
+_r8 = [[x, 0, -50000 - (300000 if 20760 <= x < 20790 else 0) - (50000 if 20780 <= x < 20810 else 0)] for x in range(20700, 20800, 2)]
+_o8 = dict(moves=dict(days=[dict(date=_D8(20760), btc=200000), dict(date=_D8(20780), btc=400000)]), lth_color=dict(rows=_r8))
+_x8 = _rd8.lth_excl(_o8)
+eq('每個搬錢包日只扣那一步多掉的部分，最多算到搬動的顆數', _x8['ev'], [(20760, 200000, [_D8(20760)], 200000), (20780, 50000, [_D8(20780)], 400000)])
+eq('加回 30 天、155 天後放滿再扣掉', [_x8['f'](x) for x in (20759, 20760, 20789, 20790, 20810, 20915, 20945)], [0, 200000, 250000, 50000, 0, -200000, -50000])
+eq('最新讀數：原始、扣掉後、扣了多少、還在窗裡的日子', (_x8['raw'], _x8['adj'], _x8['cut'], _x8['days']), (-100000, -50000, 50000, [_D8(20780)]))
+eq('沒有搬錢包日、資料不夠、舊的 latest.json：回 None', [_rd8.lth_excl(o_) for o_ in (dict(lth_color=dict(rows=_r8)), dict(_o8, lth_color=dict(rows=_r8[:5])), {})], [None] * 3)
+eq('疑似搬家（1 年以上供給大跌）和同一天的其他來源取大的', _rd8.lth_moves(dict(_o7, ad=dict(moves=[dict(start='2026-12-06', btc=362000), dict(start='2025-11-22', btc=467000)]))), [('2025-11-22', 467000), ('2026-11-20', 50000), ('2026-12-06', 362000), ('2026-12-10', 201000), ('2026-12-23', 100000)])
+eq('強度排卡片的第 3 欄（有搬錢包日時是扣掉之後的）', lean_str.SP['lthnet'][:2], (None, 2))
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

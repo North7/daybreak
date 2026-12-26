@@ -13,12 +13,9 @@
 快照、模型或看狀態、沒有歷史可排的：liq、oi、path、pullback、legs、miners、treasury；還在累積的：pr-asia、pcr、ivt、fedmkt、svd、book（滿 11 個月自動分級）。
 2026-12-08 補：agepl（6 個月以上佔已實現獲利的比重）、basis（借 3 個月年化基差的歷史，曲線中位數本身只有快照）、macro（10 年期實質利率，collect.py 多存一份每週一點的歷史 flows.dfii10.hist）、book（掛單簿買賣比，ob_hist 從 2026-10-07 起累積）。
 看狀態、樣本很少的：lthpk（退潮了沒，2026-12-04 從 lthrl 拆出來）只寫偏多／偏空不分級；lthvs 永遠中性。
-
-SP 每張卡的設定：(模式, 讀數, 轉換)
-- 模式：None＝卡片本身的 rows；數字＝c['modes'][i]['rows']
-- 讀數：數字＝欄位；函式＝拿一列算出讀數（例：價格 ÷ 成本線 − 1）
-- 轉換：'lvl' 讀數本身；('chg', 天) 幾天變化；('pchg', 天) 幾天變化百分比；('sum', 點) 最近幾個點加總
-另外：{'up': …, 'down': …} 依偏向用不同讀數；('ref', 別張卡) 借另一張卡的結果；('pct', 函式(卡, L)) 已經是百分位（直接用）；模式 'L' 的函式拿 (L, 全部的卡)。"""
+2026-12-26 lthnet（長期持有者 30 天淨部位）排的是扣掉搬錢包之後的數字（reads.lth_excl；有搬錢包日時 oc_data 把它放在卡片的第 3 欄，原始移到第 4 欄）。
+使用者先同意「有搬錢包日時最高只評明顯」，接著問能不能把搬錢包排除掉；扣掉之後（−87.8 萬顆）仍是四年最低，所以直接排扣掉後的讀數，不另外設上限。
+"""
 import bisect
 
 WIN, MINPT, MINSPAN = 1461, 90, 330   # 至少 90 個點、跨 11 個月以上（只有幾個月的資料，排名說不了「極端」）
@@ -51,7 +48,7 @@ SP = {
     'rlc': (None, 1, 'lvl'),
     'stab': (0, 1, 'lvl'),
     'whale': (None, lambda r: r[1] + r[2] if r[1] is not None and r[2] is not None else None, 'lvl'), 'whalet': ('ref', 'whale'),
-    'lthnet': (None, 2, 'lvl'),
+    'lthnet': (None, 2, 'lvl'),   # 2026-12-26 有搬錢包日時第 3 欄是扣掉之後的（oc_data），原始在第 4 欄
     'lsrchg': (None, 2, 'lvl'),
     'sthd': (None, 2, 'lvl'),
     'dorm': (None, 3, 'lvl'),

@@ -42,16 +42,47 @@ def mvs(L, d1, days):
     for m in ((L.get('onchain') or {}).get('moves') or {}).get('days') or []:
         if m.get('px') and m.get('btc') and 0 <= (e - _dt.date.fromisoformat(m['date'])).days < days: r.append(m)
     return r
-def lth_moves(o, d1, days=30):
-    """d1 之前 days 天內（含 d1）長期持有者的幣被搬動的日子 [(日期, 顆數)]：疑似搬錢包日（move_days.py）加上交易所公告搬的老幣（exch_moves，平均幣齡 155 天以上的那幾筆）。
-    幣一搬就重新算持有時間，長期持有者的 30 天淨增減會突然掉很多（2026-12 掉到 −173.7 萬顆）。欄位不在（舊的 latest.json）就回空的"""
+def lth_moves(o, d1=None, days=30):
+    """長期持有者的幣被搬動的日子 [(日期, 顆數)]：疑似搬錢包日（move_days.py）、交易所公告搬的老幣（exch_moves，平均幣齡 155 天以上的那幾筆）、1 年以上供給單日大跌的疑似搬家（onchain.ad.moves）。
+    d1 給了就只回 d1 之前 days 天內（含 d1）的；沒給回全部。幣一搬就重新算持有時間，長期持有者的 30 天淨增減會突然掉很多（2026-12 掉到 −173.7 萬顆）。
+    欄位不在（舊的 latest.json）就回空的"""
     import datetime as _dt
-    e = _dt.date.fromisoformat(d1); near = lambda d: 0 <= (e - _dt.date.fromisoformat(d)).days < days; M = {}
+    e = _dt.date.fromisoformat(d1) if d1 else None; near = lambda d: e is None or 0 <= (e - _dt.date.fromisoformat(d)).days < days; M = {}
     for m in (o.get('moves') or {}).get('days') or []:
         if m.get('btc') and m.get('date') and near(m['date']): M[m['date']] = M.get(m['date'], 0) + m['btc']
     for m in ((o.get('exchange') or {}).get('exchange_moves_bv') or {}).get('moves') or []:
         if m.get('btc') and m.get('date') and near(m['date']) and (m.get('cdd') or 0) / m['btc'] >= 155: M[m['date']] = M.get(m['date'], 0) + m['btc']
+    for m in (o.get('ad') or {}).get('moves') or []:   # 1 年以上沒動的供給單日大跌（stage_viz 的疑似搬家，例：2025-11-22 46.8 萬顆）；和上面同一天的是同一批，取大的
+        if m.get('btc') and m.get('start') and near(m['start']): M[m['start']] = max(M.get(m['start'], 0), m['btc'])
     return sorted(M.items())
+def lth_excl(o, rows=None, col=2, win=30, back=155):
+    """扣掉搬錢包之後的長期持有者 30 天淨增減（2026-12-26 使用者：「我們的數據可以把搬錢包的數據排除的部分表示出來嗎？避免失真」）。
+    這個數列來自 bitcoin-data，交易所公告的搬移沒有像 Bitview 那幾條一樣修過（exch_moves.fix_bv 只修 Bitview）。這裡用估計的：
+    每個搬錢包日（lth_moves），看淨部位在那一步比平常多掉多少（和前 15 步的中位數比），最多算到搬動的顆數，這一塊就是搬錢包造成的；
+    搬動的顆數是公鑰已曝光供給的變化，不一定全是長期持有者的幣（12/16–17 搬了 57.3 萬顆，淨部位只多掉約 23 萬顆），所以不能直接加回整筆。
+    之後 30 天的讀數把這一塊加回去；155 天後這批幣放滿又算回長期持有者，那時再扣掉。
+    rows＝[[日序, …, 原始讀數]]（預設 lth_color 的 rows，隔天取樣也可以）。回傳 dict(ev＝[(生效日序, 估計顆數, [日期], 搬動顆數)], f＝函式(日序)→要加回的顆數,
+    raw／adj＝最新的原始和扣掉後、cut＝最新讀數裡扣掉多少、days＝還在 30 天窗裡的搬錢包日、pct＝扣掉後在整段（扣掉後）歷史的百分位、adjs＝每一列扣掉後)；沒有搬錢包日或資料不夠回 None"""
+    import bisect, datetime as _dt
+    rows = rows if rows is not None else ((o.get('lth_color') or {}).get('rows') or [])
+    R = [(r[0], r[col]) for r in rows if len(r) > col and r[col] is not None]
+    M = lth_moves(o)
+    if len(R) < 20 or not M: return None
+    X = [x for x, _ in R]; V = [v for _, v in R]; E0 = _dt.date(1970, 1, 1); G = {}
+    for d, b in M:
+        m = (_dt.date.fromisoformat(d) - E0).days; i = bisect.bisect_left(X, m)
+        if 0 < i < len(X) and X[i] - X[i - 1] <= 7: g = G.setdefault(i, [0, []]); g[0] += b; g[1].append(d)
+    ev = []
+    for i in sorted(G):
+        cap, ds = G[i]; base = sorted(V[j] - V[j - 1] for j in range(max(1, i - 15), i) if j not in G and X[j] - X[j - 1] <= 7)
+        med = base[len(base) // 2] if len(base) >= 5 else 0
+        est = min(cap, max(0, -(V[i] - V[i - 1] - med)))
+        if est > 0: ev.append((X[i], round(est), ds, cap))
+    if not ev: return None
+    f = lambda x: sum(e for t, e, _, _ in ev if x - win < t <= x) - sum(e for t, e, _, _ in ev if x - win < t + back <= x)
+    adjs = [v + f(x) for x, v in R]; a = adjs[-1]
+    return dict(ev=ev, f=f, raw=V[-1], adj=a, cut=a - V[-1], days=[d for t, _, ds, _ in ev if X[-1] - win < t <= X[-1] for d in ds],
+                pct=100.0 * (sum(1 for q in adjs if q < a) + sum(1 for q in adjs if q == a) / 2.0) / len(adjs), adjs=adjs, xs=X)
 def dlist(ms, en=False): return (', ' if en else '、').join((mde if en else md)(m['date']) for m in ms)
 def sth_ex(S, c, ms):
     """把疑似搬錢包的幣從短期持有者拿掉：幣一搬就算成短期持有者、成本記成當天收盤。S＝短期持有者顆數，c＝成本"""
