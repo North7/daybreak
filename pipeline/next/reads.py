@@ -42,6 +42,16 @@ def mvs(L, d1, days):
     for m in ((L.get('onchain') or {}).get('moves') or {}).get('days') or []:
         if m.get('px') and m.get('btc') and 0 <= (e - _dt.date.fromisoformat(m['date'])).days < days: r.append(m)
     return r
+def lth_moves(o, d1, days=30):
+    """d1 之前 days 天內（含 d1）長期持有者的幣被搬動的日子 [(日期, 顆數)]：疑似搬錢包日（move_days.py）加上交易所公告搬的老幣（exch_moves，平均幣齡 155 天以上的那幾筆）。
+    幣一搬就重新算持有時間，長期持有者的 30 天淨增減會突然掉很多（2026-12 掉到 −173.7 萬顆）。欄位不在（舊的 latest.json）就回空的"""
+    import datetime as _dt
+    e = _dt.date.fromisoformat(d1); near = lambda d: 0 <= (e - _dt.date.fromisoformat(d)).days < days; M = {}
+    for m in (o.get('moves') or {}).get('days') or []:
+        if m.get('btc') and m.get('date') and near(m['date']): M[m['date']] = M.get(m['date'], 0) + m['btc']
+    for m in ((o.get('exchange') or {}).get('exchange_moves_bv') or {}).get('moves') or []:
+        if m.get('btc') and m.get('date') and near(m['date']) and (m.get('cdd') or 0) / m['btc'] >= 155: M[m['date']] = M.get(m['date'], 0) + m['btc']
+    return sorted(M.items())
 def dlist(ms, en=False): return (', ' if en else '、').join((mde if en else md)(m['date']) for m in ms)
 def sth_ex(S, c, ms):
     """把疑似搬錢包的幣從短期持有者拿掉：幣一搬就算成短期持有者、成本記成當天收盤。S＝短期持有者顆數，c＝成本"""

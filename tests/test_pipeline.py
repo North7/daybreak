@@ -345,6 +345,17 @@ eq('今天頁：要留意什麼排在今日發現後面', _g6[:2], ['今日發�
 _pg6 = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').read()
 eq('頁面認得中線那一句、有立場紀錄、上次來之後、追蹤入口', [x in _pg6 for x in ('(?:短線|中線|長線|短线|中线|长线)', 'Mid[- ]term', 'sumLines(T(br.sz, br.se), D.rec)', "localStorage.getItem('daybreak.last')", 'https://x.com/aronlabX', "pre + 'week/")], [True] * 6)
 
+# ── 25. 清單列的小走勢線、頂部雷達的搬錢包說明（2026-12-26 使用者「頂部雷達裡的指標，為什麼不在頂部訊號裡顯示出圖」→「兩處都改」）──
+import cycle_data as _cyd
+_o7 = dict(moves=dict(days=[dict(date='2026-12-10', btc=200000, px=1), dict(date='2026-12-23', btc=100000, px=1), dict(date='2026-11-20', btc=50000, px=1), dict(date='2026-12-12')]),
+           exchange=dict(exchange_moves_bv=dict(moves=[dict(date='2026-12-06', btc=340000, cdd=340000 * 2000), dict(date='2026-12-11', btc=186000, cdd=186000 * 42), dict(date='2026-12-10', btc=1000, cdd=1000 * 400)])))
+eq('長期持有者的幣被搬的日子：30 天內、疑似搬錢包日加上交易所搬的老幣（幣齡不到 155 天的不算）', _cyd.lth_moves(_o7, '2026-12-25'), [('2026-12-06', 340000), ('2026-12-10', 201000), ('2026-12-23', 100000)])
+eq('舊的 latest.json 沒有這些欄位也不出錯', (_cyd.lth_moves({}, '2026-12-25'), _cyd.lth_moves(dict(moves=None, exchange=dict(exchange_moves_bv=None)), '2026-12-25')), ([], []))
+_pg7 = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').read()
+eq('頁面：清單列畫小走勢線、點列換檢視、縮圖畫成一疊線', [x in _pg7 for x in ("${r.sp ? spLine(r.sp) : ''}", "t.closest('.rl-r[data-jm]')", 'R.every(r => r.sp && r.sp.v && r.sp.v.length > 1)', '.rl-r.sp > .rl-b, .rl-r.sp > .rl-d { grid-column: 1 / 3; }')], [True] * 4)
+_cs7 = open(os.path.join(R, 'pipeline', 'next', 'cycle_data.py'), encoding='utf-8').read()
+eq('頂部三指標和頂部雷達的每一列都帶走勢線', [_cs7.count(x) for x in ("**spk('mvrv-zscore', 1)", "**spk('nupl', 2)", "**spk('puell-multiple', 3, 'c5')", "**spk(k2, j_ + 1,")], [1] * 4)
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
