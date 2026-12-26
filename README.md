@@ -194,7 +194,7 @@ assets/logo.svg、favicon.svg
 data/latest.json         每日資料（由 Actions 產生，不要手改）
 data/site.json           網站實際讀的資料：和 latest.json 內容相同，數字表按欄存放（gzip 約小 30%），由 pipeline/site_data.py 產生；
                          手動改了 latest.json 之後要執行 python3 pipeline/site_data.py（PR 檢查會擋）
-data/notes.json          每日頭條、各版判讀、行動、變化、要聞與研報（Claude 每日任務寫入）
+data/notes.json          每日頭條、各版判讀、要留意的事、變化、要聞與研報（Claude 每日任務寫入）
 data/notes.en.json       notes.json 的英文版
 data/etf.json            ETF 每日淨流量
 data/model.json          固定模型參數：出場框架、長期路徑（出場框架每月檢討時才改；路徑的換錨、已實現點與權重由 path_review.py 每月底自動更新；含 *_en 英文規則文字）

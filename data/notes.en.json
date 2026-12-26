@@ -250,9 +250,14 @@
   ],
   "actions": [
     {
-      "kind": "do",
-      "head": "No action today.",
-      "text": "Nothing new has triggered: zero rungs of the exit ladder, and the 44-day run of closes below the 200-day average dates from November."
+      "kind": "watch",
+      "head": "ETFs reopen Monday (Dec 28), the first test after the holiday.",
+      "text": "The $282M on Dec 24 came in a half-day session, and a normal session has to follow through; the same day at 23:50 UTC on Dec 27 the Bank of Japan publishes its December Summary of Opinions. Difficulty is expected to fall 6.84% on Dec 27. There are no ETFs over the weekend, and thin volume exaggerates moves."
+    },
+    {
+      "kind": "watch",
+      "head": "Above: $50,430 and $51,340. Below: $49,483, $47,319 and $46,455.",
+      "text": "There are $155M of asks at $50,000 and $222M of bids at $49,000, mostly Hyperliquid perpetual orders that can be pulled at any time (snapshot, Dec 26 00:08 UTC). An estimated 46K BTC of shorts have liquidation prices at $50,700–53,400 (a Coinalyze estimate, not actual positions)."
     },
     {
       "kind": "dont",
@@ -265,19 +270,9 @@
       "text": "DVOL fell 9 points in a week while 30-day realized volatility is still 90%. Coins within 5% of the close are only 6.7% of supply and positions held in contracts are at a historic high, so when price does move it will not be small, and it can go either way."
     },
     {
-      "kind": "watch",
-      "head": "ETFs reopen Monday (Dec 28), the first test after the holiday.",
-      "text": "The $282M on Dec 24 came in a half-day session, and a normal session has to follow through; the same day at 23:50 UTC on Dec 27 the Bank of Japan publishes its December Summary of Opinions. Difficulty is expected to fall 6.84% on Dec 27. There are no ETFs over the weekend, and thin volume exaggerates moves."
-    },
-    {
-      "kind": "watch",
-      "head": "Above: $50,430 and $51,340. Below: $49,483, $47,319 and $46,455.",
-      "text": "There are $155M of asks at $50,000 and $222M of bids at $49,000, mostly Hyperliquid perpetual orders that can be pulled at any time (snapshot, Dec 26 00:08 UTC). An estimated 46K BTC of shorts have liquidation prices at $50,700–53,400 (a Coinalyze estimate, not actual positions)."
-    },
-    {
       "kind": "flip",
-      "head": "The next things that would move the framework are the MVRV 0.75 line at $102,945 and $125,000.",
-      "text": "The first rung of the price ladder is 150.7% above the close; the nearest line, the 200-day average, is 37.3% above."
+      "head": "A close above $50,430, or spot back to net selling.",
+      "text": "Whichever comes first changes the short-term view; both run to Jan 1. The first would be a new closing high for this rebound. The second is the 7-day total on exchanges turning negative, which would mean the buying lasted only through the holiday. For the stage to leave the bear market, price still has to close above a rising 200-day average, which is at $68,445 and still falling."
     }
   ],
   "changes": [
