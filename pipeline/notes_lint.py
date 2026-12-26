@@ -42,10 +42,29 @@ FOCUS = re.compile(r"分辨的方法是|要盯的是|要看的是|要注意的�
 CONTRAST = re.compile(r"不是[^，。？\n]{1,24}[，,、 ]?(而)?是|不等於|\bnot (just |only )?an? [^,.]{1,30}, (but )?|, not an? |isn't [^,.]{1,30}[,.] it's|rather than", re.I)
 PET = {'比較像': 2, '真的': 3, '其實': 3, '我覺得': 3, 'to me': 2, 'though': 2}   # 一天全部解讀加起來的上限
 # 2026-11-17 使用者：「頭版不能直接寫要避險，這屬於交易指令了」「頭版是要對外的，網站內有提示沒問題，但是對外宣傳不能直接有交易指令」。
-# 頭版＝頭條（分享圖也用它）、摘要、stance、三個價位（watch）：只講市場的事實和距離，不寫買賣動作。網站裡的行動清單、各版判讀、出場頁照舊可以寫框架提示
+# 頭版＝頭條（分享圖也用它）、摘要、stance、三個價位（watch）：只講市場的事實和距離，不寫買賣動作。網站裡的各版判讀、出場頁照舊可以寫框架提示
 FRONT = ('.headline', '.summary', '.stance.label', '.stance.short', '.watch.label', '.watch.note')
 TRADE = re.compile(r"分批(買|賣|進|出|布局|佈局|獲利)|留(點|些)?現金|避險|減倉|減碼|補回(?!來)|清倉|建倉|抄底|停損|止損|該賣|該買|就賣|就買|賣出\s?\d|賣\s?\d+(\.\d+)?\s?%|減\s?\d+(\.\d+)?\s?%|照做|出場(?!框架|頁)|依框架|"
                    r"\b(hedg(e|es|ed|ing)|de-?risk(ing)?|trim(ming)?|scale (in|out)|buy(ing)?[- ]back|add(ing)? back|sell \d+(\.\d+)?%|cut \d+(\.\d+)?%|take profits?|stop[- ]loss|per the plan)\b", re.I)
+# 2026-12-26 使用者：「今天要做什麼」改成只講要留意什麼。actions 只剩 watch／dont／flip，不寫動作也不寫出場框架。
+#   「避險」「補回」在這裡常是在講市場（避險需求、空單被迫補回），不擋；框架的寫法都帶「框架」兩個字，由 ACT_EXTRA 抓
+ACT_KIND = ('watch', 'dont', 'flip')
+ACT_EXTRA = re.compile(r"框架|出場梯子|價格階梯|今天不動|不用動|不動作|\b(frameworks?|exit (ladder|plan)|price ladder|no action|do nothing|stay put)\b", re.I)
+ACT_MARKET = re.compile(r"避險|補回|hedg|buy(ing)?[- ]back", re.I)
+
+
+def act_check(n, en=None):
+    out = []
+    for doc, tag in ((n, ''), (en, '英文版')):
+        for i, a in enumerate((doc or {}).get('actions') or []):
+            if a.get('kind') not in ACT_KIND: out.append(f'{tag}actions[{i}] 的 kind「{a.get("kind")}」不能用：只有 watch 要盯、dont 別誤讀、flip 會改看法（「今天要留意什麼」不寫該做什麼）')
+            t = (a.get('head') or '') + ' ' + (a.get('text') or '')
+            ws = {m.group(0) for m in ACT_EXTRA.finditer(t)} | {m.group(0) for m in TRADE.finditer(t) if not ACT_MARKET.match(m.group(0))}
+            if ws: out.append(f'{tag}actions[{i}] 寫了動作或出場框架「{"」「".join(sorted(ws))}」：這一區只講要留意什麼，框架寫在 exit 版')
+    if en is not None and [a.get('kind') for a in n.get('actions') or []] != [a.get('kind') for a in en.get('actions') or []]: out.append('actions 中英文的項數或順序對不上')
+    return out
+
+
 # 2026-11-17 使用者：「今日判讀…需要的是綜合所有數據後的判讀，需要有觀點」：頭條或摘要要有一個表態的詞
 VIEW_ZH = re.compile(r"偏多|偏空|看多|看空|中性|偏強|偏弱|轉強|轉弱|築底|見底|見頂|過熱|出清|便宜|偏貴|短空|長多|短多|長空")
 VIEW_EN = re.compile(r"\b(bullish|bearish|neutral|cheap|expensive|overheated|bottoming|topping|washed out|leans? (up|down))\b", re.I)
@@ -285,7 +304,8 @@ def lint(n, en, bar_date):
         for p, t in texts(doc):
             if p not in FRONT and not p.startswith('.cards'): continue   # 主卡判讀（cards）在分享圖上也看得到
             for m in TRADE.finditer(t): hit.setdefault(m.group(0), set()).add(p)
-        for w, ps in hit.items(): bad.append(f'{tag}頭版有交易指令「{w}」（{"、".join(sorted(ps)[:3])}）：頭條、摘要、stance、watch 是對外的，只講市場的事實和距離（「連 5 天收在 200 日均線下」），不寫避險、減倉、賣幾 %、補回這類動作；框架提示寫在 actions、各版判讀')
+        for w, ps in hit.items(): bad.append(f'{tag}頭版有交易指令「{w}」（{"、".join(sorted(ps)[:3])}）：頭條、摘要、stance、watch 是對外的，只講市場的事實和距離（「連 5 天收在 200 日均線下」），不寫避險、減倉、賣幾 %、補回這類動作；框架提示寫在各版判讀')
+    bad += act_check(n, en)
     for k, z in (n.get('cards') or {}).items():   # 2026-11-17 主卡判讀：{"lean": up|down|neu, "text": 一句}，英文版是字串
         if not isinstance(z, dict) or z.get('lean') not in ('up', 'down', 'neu') or not z.get('text'): bad.append(f'cards.{k} 要寫成 {{"lean": "up|down|neu", "text": "…"}}')
         elif en is not None and not ((en.get('cards') or {}).get(k)): bad.append(f'英文版缺 cards.{k}')

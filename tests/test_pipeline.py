@@ -289,6 +289,19 @@ with _tf4.TemporaryDirectory() as _t4:
     _r4 = _sp4.run([sys.executable, os.path.join(R, 'pipeline', 'next', 'build.py'), '--tally', os.path.join(_t4, 'o.json'), '--latest', os.path.join(_t4, 'l.json')], capture_output=True, text=True)
 eq('剛結束的紀錄（10 份以上）沒有之後的漲跌，建站照樣成功', [_n4 >= 10, _r4.returncode, _r4.stderr.strip().split('\n')[-1] if _r4.returncode else ''], [True, 0, ''])
 
+# ── 23. 2026-12-26「今天要留意什麼」：不顯示、也不准寫「今天不動」這類動作和出場框架 ──
+import copy as _cp5
+import today_data as _td, notes_lint as _nl
+_L5 = json.load(open(os.path.join(R, 'data', 'latest.json'), encoding='utf-8'))
+_n5 = _cp5.deepcopy(_n); _e5 = _cp5.deepcopy(_ne)
+_n5['actions'] = [dict(kind=k, head=k + str(i), text='') for i, k in enumerate(('do', 'dont', 'watch', 'flip'))]; _e5['actions'] = [dict(kind=a['kind'], head='E' + a['head'], text='') for a in _n5['actions']]
+_px5 = dict(px=49865)
+_g5 = [c for g in _td.build(_L5, _n5, _e5, _dn, _px5)[0] for c in g['charts'] if c['k'] == 't_act'][0]['list']['rows']
+eq('留意的事：do 不顯示、要盯排前面、中英文對得上', [(r['v'], r['zh'], r['en']) for r in _g5], [('要盯', 'watch2', 'Ewatch2'), ('別誤讀', 'dont1', 'Edont1'), ('會改看法', 'flip3', 'Eflip3')])
+_ac = lambda k, t: len(_nl.act_check(dict(actions=[dict(kind=k, head=t, text='')])))
+eq('擋動作和框架，市場的事實放行', [_ac('do', '等'), _ac('flip', '下一個會讓框架動的是 102,945'), _ac('watch', '今天不動'), _ac('watch', 'No action today.'), _ac('dont', '不要把一天收在平均成本上面讀成底部確認'), _ac('watch', '空單被迫補回，避險需求還在')], [1, 1, 1, 1, 0, 0])
+eq('這一期的 actions 過得了檢查', _nl.act_check(_n, _ne), [])
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

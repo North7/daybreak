@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""「今天」這一頁的資料：頭版和消息併成一頁。頭部是晨報，下面三段：六個問題各一句、今天要做什麼、消息。site_data.py 會 import。"""
+"""「今天」這一頁的資料：頭版和消息併成一頁。頭部是晨報，下面三段：六個問題各一句、今天要留意什麼、消息。site_data.py 會 import。"""
 
 WST = dict(close_up=('收盤站上', 'Closed above', 'up', 'up'), touch_up=('盤中碰到、收盤沒站上', 'Touched, closed below', 'c5', 'pend'),
            close_dn=('收盤跌破', 'Closed below', 'dn', 'dn'), touch_dn=('盤中跌破又收回', 'Broke intraday, closed back above', 'c5', 'pend'), none=('沒碰到', 'Not reached', 'k2', 'flat'))
@@ -38,11 +38,13 @@ def build(L, N, E, dn, pm):
                  qa=dict(n={}) if cid != 'exit' else dict(n={}, nz='出場照規則行動，不表態多空。', ne='Exit follows its rules; it takes no side on direction.'))
         if hs: c['hs'] = hs; c['hz'] = hz; c['he'] = he
         qc.append(c)
-    # ── 今天要做什麼 ──
-    AK = dict(do=('照做', 'Do', 'up', 'ok'), dont=('不做', "Don't", 'dn', 'ban'), watch=('要盯', 'Watch', 'c5', 'eye'), flip=('會推翻', 'Would overturn', 'ac', 'flip'))   # 第四個是圖示代號（page.html 規則 ㉑）
-    A = N.get('actions') or []; AE = E.get('actions') or []
-    c_act = dict(k='t_act', zh='行動與要盯的價位', en='Actions and levels to watch', nofx=1, dz='照出場框架，今天該做什麼、不該做什麼、要盯哪裡，以及什麼情況會推翻現在的看法。', de='What the exit plan says to do today, what not to do, what to watch, and what would overturn the current view.',
-      list=dict(rows=[row(a.get('head') or '', en(AE, i, 'head', a.get('head') or ''), v=AK.get(a.get('kind'), ('', '', 'ink'))[0], ve=AK.get(a.get('kind'), ('', '', 'ink'))[1], col=AK.get(a.get('kind'), ('', '', 'ink'))[2], ic=(AK.get(a.get('kind')) or (0, 0, 0, None))[3], nz=a.get('text') or '', ne=en(AE, i, 'text', a.get('text') or '')) for i, a in enumerate(A)]))
+    # ── 今天要留意什麼 ──（2026-12-26 使用者：「改成留意什麼」。原本叫「今天要做什麼」，標籤是 照做／不做，讀起來像交易指令）
+    # 只有三種：要盯（事件與價位）、別誤讀（容易看錯的數字）、會改看法；舊日報裡的 do（「今天不動」）不顯示
+    AK = dict(watch=('要盯', 'Watch', 'c5', 'eye'), dont=('別誤讀', 'Misread', 'k2', 'ban'), flip=('會改看法', 'Flips view', 'ac', 'flip'))   # 第四個是圖示代號（page.html 規則 ㉑）；紅綠只留給方向，別誤讀用灰
+    AE = E.get('actions') or []; AO = list(AK)
+    A = sorted(((i, a) for i, a in enumerate(N.get('actions') or []) if a.get('kind') in AK), key=lambda x: AO.index(x[1]['kind']))   # i 是原本的位置，英文版照它對
+    c_act = dict(k='t_act', zh='要留意的事件和價位', en='Events and levels to watch', nofx=1, dz='今明兩天要看的事件和價位、哪些數字容易看錯，以及出現什麼會改變現在的看法。', de='Events and levels to watch over the next day or two, readings that are easy to misread, and what would change the current view.',
+      list=dict(rows=[row(a.get('head') or '', en(AE, i, 'head', a.get('head') or ''), v=AK[a['kind']][0], ve=AK[a['kind']][1], col=AK[a['kind']][2], ic=AK[a['kind']][3], nz=a.get('text') or '', ne=en(AE, i, 'text', a.get('text') or '')) for i, a in A]))
     C = N.get('changes') or []; CE = E.get('changes') or []
     c_chg = dict(k='t_chg', zh='今天變了什麼', en='What changed today', nofx=1, dz='和昨天比，有變化的幾件事。', de='What moved since yesterday.',
       list=dict(rows=[row(c.get('title') or '', en(CE, i, 'title', c.get('title') or ''), v='上升' if c.get('dir') == 'up' else '下降' if c.get('dir') == 'down' else '持平', ve='Up' if c.get('dir') == 'up' else 'Down' if c.get('dir') == 'down' else 'Flat', ic='up' if c.get('dir') == 'up' else 'dn' if c.get('dir') == 'down' else 'go', io=1, col='up' if c.get('dir') == 'up' else 'dn' if c.get('dir') == 'down' else 'k2',
@@ -138,7 +140,7 @@ def build(L, N, E, dn, pm):
     G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find] + ([c_wtrk] if c_wtrk else []) + [c_fol])] + \
         ([dict(zh='跟昨天比', en='Since yesterday', sz='幾個關鍵讀數今天變了多少，變化大的排前面', se='How key readings moved since yesterday, biggest first', charts=[c_dlt])] if c_dlt else []) + \
         [dict(zh='六個問題各一句', en='The six questions, one line each', sz='每個問題今天的結論，點進去看證據', se="Today's verdict on each question; open the page for the evidence", charts=qc),
-         dict(zh='今天要做什麼', en='What to do today', sz='行動、變化、接下來的日子', se='Actions, changes and dates ahead', charts=[c_act, c_chg, c_evt]),
+         dict(zh='今天要留意什麼', en='What to watch today', sz='事件和價位、變化、接下來的日子', se='Events and levels, changes and dates ahead', charts=[c_act, c_chg, c_evt]),
          dict(zh='消息', en='News', sz='新聞和研報', se='News and research', charts=[c_news, c_res])]
     st = N.get('stance') or {}; ste = E.get('stance') or {}; W = N.get('watch') or []; WE = E.get('watch') or []
     brief = dict(edition=N.get('edition'), date=N.get('date'), hz=N.get('headline') or '', he=E.get('headline') or N.get('headline') or '', sz=N.get('summary') or '', se=E.get('summary') or N.get('summary') or '',
