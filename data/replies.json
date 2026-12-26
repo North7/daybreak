@@ -15,6 +15,586 @@
    "thread": "ours",
    "posted": "",
    "kind": "followup",
+   "author": "deepUniverse999",
+   "followers": 14733,
+   "id": "2136742320083022176",
+   "url": "https://x.com/deepUniverse999/status/2136742320083022176",
+   "summary": "觀點：認賠賣的量驟降，浮籌洗得差不多了",
+   "angle": "同意賣得最急的走了，但每天還有兩萬多顆在認賠",
+   "take": "同意賣得最急的走了，但每天還有兩萬多顆在認賠",
+   "sources": "notes.json onchain：短期持有者單日已實現虧損 23,612 顆（12/25）",
+   "reply": "賣得最急的那批應該是走了，剩下每天還有兩萬多顆在認賠，我會再看幾天",
+   "note": "原創底下（12/26 回本的人沒有趁漲賣）",
+   "n": 43,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
+   "author": "donnywongbtc",
+   "followers": 381,
+   "id": "2136024443675640114",
+   "url": "https://x.com/donnywongbtc/status/2136024443675640114",
+   "summary": "分析數據：SOPR 一週從 0.91 升到 0.96，認賠少了",
+   "angle": "補最新：這兩天又升到 0.99，快不賠了",
+   "take": "補最新：這兩天又升到 0.99，快不賠了",
+   "sources": "notes.json onchain：STH-SOPR 0.9956（12/25）",
+   "reply": "這兩天又爬上去一點，0.99 多了，就差臨門一腳",
+   "note": "原創底下（12/24 賠錢賣的人一週少了一大截）；留言約 48 小時",
+   "n": 44,
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
+   "author": "ShindadNB",
+   "followers": 1752,
+   "id": "2135687505987133560",
+   "url": "https://x.com/ShindadNB/status/2135687505987133560",
+   "summary": "觀點：漲的從來不是幣，是公告裡那筆比公司還大的新錢",
+   "angle": "接他講的公告：賣幣在標題、新錢在後面",
+   "take": "接他講的公告：賣幣在標題、新錢在後面",
+   "sources": "接他原話，不放數字",
+   "reply": "賣幣寫在標題，新錢藏在後面，很多人看到標題就先轉出去了",
+   "note": "原創底下（Bitmax 賣幣那篇）；留言約 71 小時，不急",
+   "n": 45,
+   "order": 3
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "skip",
+   "thread": "chain",
+   "posted": "",
+   "kind": "followup",
+   "author": "dunzaier",
+   "followers": 3910,
+   "id": "2136756522281791935",
+   "url": "https://x.com/dunzaier/status/2136756522281791935",
+   "summary": "附和：「是的」",
+   "angle": "按讚就好",
+   "take": "按讚就好",
+   "sources": "",
+   "reply": "",
+   "note": "只回「是的」，沒有新內容，按讚就好",
+   "n": 46,
+   "order": 4
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": {
+    "site": {
+     "k": "tk"
+    },
+    "title": "拉長到 30 天，現貨還是賣的比買的多"
+   },
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "Murphychen888",
+   "followers": 81894,
+   "id": "2136748963537748096",
+   "url": "https://x.com/Murphychen888/status/2136748963537748096",
+   "summary": "分析數據：下午跌破 48,900 後企穩，是合約在買，現貨只回補 12%，要警惕上方被動賣壓",
+   "angle": "接他「現貨沒跟上」：前一天還是一起買，拉長 30 天現貨仍是淨賣",
+   "take": "接他「現貨沒跟上」：前一天還是一起買，拉長 30 天現貨仍是淨賣",
+   "sources": "data/latest.json deriv.taker：12/25 spot.d1 +2,599、perp.d1 +3,730、spot.d30 −16,803 顆（現貨 Binance、Coinbase、Bybit）",
+   "reply": "前一天現貨和永續還是一起買的，今天縮手的就是現貨\n拉長到 30 天看，現貨還淨賣了 1.7 萬顆，一兩天的買盤補不回來",
+   "note": "★ 必看帳號（Murphy）；81,894 粉；發文 0.6 小時；★ 2 小時內，截止 19:00；不用順便關注",
+   "n": 47,
+   "order": 5
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "GYYMAE",
+   "followers": 166403,
+   "id": "2136733140861554757",
+   "url": "https://x.com/GYYMAE/status/2136733140861554757",
+   "summary": "觀點帶玩笑：衝到 50,704 又掉下來，熊了 425 天，但在山腳磨的時間還不夠",
+   "angle": "接他「跌多久跟在山腳磨多久是兩回事」：低點到現在才三個禮拜",
+   "take": "接他「跌多久跟在山腳磨多久是兩回事」：低點到現在才三個禮拜",
+   "sources": "data/latest.json price.swing：低點 2026-12-05，到 12/25 20 天",
+   "reply": "425 天聽起來很久，可是從月初那個低點算起，在山腳下也才三個禮拜，難怪你還嫌不夠",
+   "note": "Grok inbox 1705；第一次回；166,403 粉；發文 1.6 小時；★ 2 小時內，截止 17:57；3 萬粉以上，不用順便關注",
+   "n": 48,
+   "order": 6
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "ETH116688",
+   "followers": 17180,
+   "id": "2136739232593084689",
+   "url": "https://x.com/ETH116688/status/2136739232593084689",
+   "summary": "問問題：五萬這次是真突破還是休市偷襲",
+   "angle": "正面回答：偏偷襲，漲幅收盤只留三分之一",
+   "take": "正面回答：偏偷襲，漲幅收盤只留三分之一",
+   "sources": "notes.json overview：收盤只留下漲幅的三分之一（12/25，Kraken）",
+   "reply": "我猜偷襲多一點，那天衝上去的漲幅，收盤只留住三分之一\n你說嘴上沒人敢信，我也算一個",
+   "note": "Grok inbox 1705；第一次回；17,180 粉；發文 1.2 小時；3 萬粉以下，順便關注",
+   "n": 49,
+   "order": 7
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "0xLogicLog",
+   "followers": 6533,
+   "id": "2136750442445246891",
+   "url": "https://x.com/0xLogicLog/status/2136750442445246891",
+   "summary": "自嘲：大家喊小牛的時候我在虧錢，庫存低位做空、高位做多，要管理庫存",
+   "angle": "接他的庫存問題，問是不是掛雙邊",
+   "take": "接他的庫存問題，問是不是掛雙邊",
+   "sources": "接他原話，不放數字",
+   "reply": "別人在喊小牛、自己在虧，這種最悶了\n你這是兩邊掛單在做嗎，單邊衝起來庫存是不是一路堆在錯的那邊",
+   "note": "Grok inbox 1705；第一次回；6,533 粉；發文 0.5 小時；3 萬粉以下，順便關注",
+   "n": 50,
+   "order": 8
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "congbufushu",
+   "followers": 765,
+   "id": "2136745144221368366",
+   "url": "https://x.com/congbufushu/status/2136745144221368366",
+   "summary": "觀點：跌幅、時間、型態都顯示熊市結束，要走到 18 萬以上",
+   "angle": "時間和跌幅有同感，18 萬不敢想",
+   "take": "時間和跌幅有同感，18 萬不敢想",
+   "sources": "接他原話；五萬附近見 notes.json 12/25",
+   "reply": "跌這麼深又熬這麼久，我也希望你是對的\n18 萬我還不敢想，先看五萬站不站得住吧",
+   "note": "Grok inbox 1705；第一次回；765 粉；發文 0.8 小時；3 萬粉以下，順便關注",
+   "n": 51,
+   "order": 9
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "StlightLeon",
+   "followers": 3807,
+   "id": "2136743286530539525",
+   "url": "https://x.com/StlightLeon/status/2136743286530539525",
+   "summary": "吐槽：說破解加密會搞垮比特幣很愚蠢，真破了先崩的是金融世界",
+   "angle": "接他引用的企業財務拔網線那件事",
+   "take": "接他引用的企業財務拔網線那件事",
+   "sources": "接他引用的貼文，不放數字",
+   "reply": "看到有公司直接把財務那台網線拔了，就覺得你講得沒錯，真出事也是那邊先亂",
+   "note": "Grok inbox 1705；第一次回；3,807 粉；發文 1 小時；3 萬粉以下，順便關注",
+   "n": 52,
+   "order": 10
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "HanLiDV",
+   "followers": 1848,
+   "id": "2136741304914907180",
+   "url": "https://x.com/HanLiDV/status/2136741304914907180",
+   "summary": "觀點：市場怕的是不確定性，不是技術，自己不被一週的情緒帶著跑",
+   "angle": "接他引用的 222 份筆記：一樣的東西，看懂之前之後反應差很多",
+   "take": "接他引用的 222 份筆記：一樣的東西，看懂之前之後反應差很多",
+   "sources": "接他原話，不放數字",
+   "reply": "222 份筆記應該沒幾個人看完，知道是在講怎麼防，大家就先鬆一口氣了",
+   "note": "Grok inbox 1705；第一次回；1,848 粉；發文 1.1 小時；3 萬粉以下，順便關注",
+   "n": 53,
+   "order": 11
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "_pogai_",
+   "followers": 98833,
+   "id": "2136715584926601394",
+   "url": "https://x.com/_pogai_/status/2136715584926601394",
+   "summary": "觀點：聖誕夜 ETF 流入是真金白銀，底部資金在表態",
+   "angle": "同意是真的有人買，但前面流出去的還多",
+   "take": "同意是真的有人買，但前面流出去的還多",
+   "sources": "notes.json flows：ETF 近 20 個交易日合計 −24.14 億美元（12/24）",
+   "reply": "這筆我也覺得是有人想買才進來的\n說是底部表態我還不敢，前面一個月流出去的還有二十幾億美元沒回來",
+   "note": "Grok inbox 1705；第一次回；98,833 粉；發文 2.8 小時（過了 2 小時，不急）；3 萬粉以上，不用順便關注",
+   "n": 54,
+   "order": 12
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "kongtouboss",
+   "followers": 4765,
+   "id": "2136661910988923330",
+   "url": "https://x.com/kongtouboss/status/2136661910988923330",
+   "summary": "玩笑：穩定幣一天多 2 億，希望不要急著畫聖誕樹",
+   "angle": "接聖誕樹的梗：拉長一個月看穩定幣還是少的",
+   "take": "接聖誕樹的梗：拉長一個月看穩定幣還是少的",
+   "sources": "notes.json flows：穩定幣供給 30 天少 28 億美元（12/25）",
+   "reply": "樹先別畫啦，一天多兩億是好事，整個月算下來還少了快三十億",
+   "note": "Grok inbox 1705；第一次回；4,765 粉；發文 6.3 小時；3 萬粉以下，順便關注",
+   "n": 55,
+   "order": 13
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "PUU60K1V",
+   "followers": 6420,
+   "id": "2136665751688011934",
+   "url": "https://x.com/PUU60K1V/status/2136665751688011934",
+   "summary": "分析數據：季度選擇權交割完，舊倉位出清，年末包袱輕了",
+   "angle": "補他沒講的：交割後選擇權也變便宜，市場在賭平靜",
+   "take": "補他沒講的：交割後選擇權也變便宜，市場在賭平靜",
+   "sources": "notes.json deriv：DVOL 63.0 → 59.1（12/25 到期當天）；findings 2026-12-25-2",
+   "reply": "交割完選擇權也跟著便宜下來，看起來大家都在賭接下來會很平靜，我自己是沒那麼放心",
+   "note": "Grok inbox 1705；第一次回；6,420 粉；發文 6.1 小時；3 萬粉以下，順便關注",
+   "n": 56,
+   "order": 14
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "EricXuan_",
+   "followers": 1212,
+   "id": "2136703538483097614",
+   "url": "https://x.com/EricXuan_/status/2136703538483097614",
+   "summary": "問問題：是敘事決定幣價，還是幣價決定敘事",
+   "angle": "直接答：幣價決定敘事",
+   "take": "直接答：幣價決定敘事",
+   "sources": "notes.json：月初低點 41,000 一帶；接他原話",
+   "reply": "我投幣價決定敘事，同一個量子，跌的時候是末日，漲回來就沒人提了",
+   "note": "Grok inbox 1705；第一次回；1,212 粉；發文 3.6 小時；3 萬粉以下，順便關注",
+   "n": 57,
+   "order": 15
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "zhuxiangfe",
+   "followers": 679,
+   "id": "2136659005749838029",
+   "url": "https://x.com/zhuxiangfe/status/2136659005749838029",
+   "summary": "問問題：下次有人拿最大痛點說行情，會先看什麼",
+   "angle": "直接答：先看現貨有沒有人買",
+   "take": "直接答：先看現貨有沒有人買",
+   "sources": "data/latest.json deriv.taker：12/25 現貨、永續都是淨買",
+   "reply": "我會先看現貨那邊有沒有人在買，這次衝過五萬那天，現貨跟合約剛好都是買的多",
+   "note": "Grok inbox 1705；第一次回；679 粉；發文 6.5 小時；3 萬粉以下，順便關注",
+   "n": 58,
+   "order": 16
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "luogang12",
+   "followers": 1890,
+   "id": "2136657002856403331",
+   "url": "https://x.com/luogang12/status/2136657002856403331",
+   "summary": "吐槽：睡一覺起來全吐回去，熊市每一次假突破都是給追高的人準備的",
+   "angle": "接他「睡一覺起來」的畫面",
+   "take": "接他「睡一覺起來」的畫面",
+   "sources": "接他原話，不放數字",
+   "reply": "睡前還在五萬，起床全沒了，昨晚追進去的人今天應該不太想打開 app",
+   "note": "Grok inbox 1705；第一次回；1,890 粉；發文 6.7 小時；3 萬粉以下，順便關注",
+   "n": 59,
+   "order": 17
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "nazha06884447",
+   "followers": 597,
+   "id": "2136567661937209853",
+   "url": "https://x.com/nazha06884447/status/2136567661937209853",
+   "summary": "觀點：禁礦機的消息市場已經不怕，五萬站不穩還是要回來磨",
+   "angle": "同意禁令聽到麻木，問他覺得要磨多久",
+   "take": "同意禁令聽到麻木，問他覺得要磨多久",
+   "sources": "接他原話，不放數字",
+   "reply": "禁礦機這種消息聽太多次了，現在沒什麼人理\n你說的回來磨，你覺得會磨到明年春天嗎",
+   "note": "Grok inbox 1705；第一次回；597 粉；發文 12.6 小時；3 萬粉以下，順便關注",
+   "n": 60,
+   "order": 18
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "yff5188",
+   "followers": 27920,
+   "id": "2136746588571865553",
+   "url": "https://x.com/yff5188/status/2136746588571865553",
+   "summary": "觀點：上面 300 天堆出來的籌碼，得靠時間慢慢磨",
+   "angle": "補一個他沒講的：籌碼不用等價格上去，認賠賣掉也會往下搬",
+   "take": "補一個他沒講的：籌碼不用等價格上去，認賠賣掉也會往下搬",
+   "sources": "notes.json onchain：短期持有者每天仍在認賠賣出（12/25）；urpdchg 卡",
+   "reply": "也不一定要等價格漲上去才消化得掉，每天都有人認賠賣掉，上面的籌碼自己也在慢慢往下搬",
+   "note": "固定名單；27,920 粉；發文 0.7 小時；3 萬粉以下，順便關注",
+   "n": 61,
+   "order": 19
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "btc_vee",
+   "followers": 7420,
+   "id": "2136667553380569533",
+   "url": "https://x.com/btc_vee/status/2136667553380569533",
+   "summary": "分析：拿 2015、2018、2022 的底對照，反彈後回調都沒破低點，40,869 可能是大底",
+   "angle": "補 2022 年 6 月那次的反例：彈了兩個月，11 月還是破底",
+   "take": "補 2022 年 6 月那次的反例：彈了兩個月，11 月還是破底",
+   "sources": "Kraken 週線：2022/6 低 17,600、8 月高 25,200、11 月低 15,470",
+   "reply": "2022 年 6 月那次也很像底，彈了兩個月，到 11 月還是破了\n所以我跟你一樣，想看它回調那一下守不守得住",
+   "note": "固定名單；7,420 粉；發文 6 小時；3 萬粉以下，順便關注",
+   "n": 62,
+   "order": 20
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "Minggwedd",
+   "followers": 4774,
+   "id": "2136668856517296133",
+   "url": "https://x.com/Minggwedd/status/2136668856517296133",
+   "summary": "問問題：CZ 身家信 1146 億還是 635 億",
+   "angle": "直接答 635 億，沒上市的股份要賣得掉才算",
+   "take": "直接答 635 億，沒上市的股份要賣得掉才算",
+   "sources": "接他原文數字，不放我們的讀數",
+   "reply": "我信 635 億那個，沒上市的股份想估多少都行，真要賣又是另一回事",
+   "note": "搭子（10 天裡 4 天在我們原創底下留言）；4,774 粉；發文 5.9 小時",
+   "n": 63,
+   "order": 21
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "Crypto_t2024",
+   "followers": 5654,
+   "id": "2136684845682372690",
+   "url": "https://x.com/Crypto_t2024/status/2136684845682372690",
+   "summary": "問問題：週末會動手還是直接休息",
+   "angle": "接他的問題，聊週末盤磨人",
+   "take": "接他的問題，聊週末盤磨人",
+   "sources": "接他原話，不放數字",
+   "reply": "休息吧，週末盯一整天，最後常常又回到原來的地方",
+   "note": "搭子（使用者點名）；5,654 粉；發文 4.8 小時",
+   "n": 64,
+   "order": 22
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "status": "send",
+   "thread": null,
+   "posted": "",
+   "kind": "new",
+   "author": "Noahmving",
+   "followers": 1328,
+   "id": "2136632250603373008",
+   "url": "https://x.com/Noahmving/status/2136632250603373008",
+   "summary": "分析數據：清算圖下方 48,962、48,764 兩檔最重，跌破 48,764 才算鬆動",
+   "angle": "補後續：中午兩檔都碰到了，沒有一路往下",
+   "take": "補後續：中午兩檔都碰到了，沒有一路往下",
+   "sources": "Kraken 1 小時 K：12/26 12:00 低 48,709，17:00 約 49,080",
+   "reply": "中午最低到 48,709，你列的那兩檔都碰到了，結果也沒有一路往下，又回到四萬九",
+   "note": "搭子（10 天裡 3 天在我們原創底下留言）；1,328 粉；發文 8.3 小時",
+   "n": 65,
+   "order": 23
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
    "author": "serlo123",
    "followers": 10372,
    "id": "2136731418642551003",
@@ -26,7 +606,7 @@
    "url": "https://x.com/serlo123/status/2136731418642551003",
    "take": "正面回答：這一段算小了，五萬七附近還套著一批，那邊不敢講",
    "n": 22,
-   "order": 1
+   "order": 24
   },
   {
    "lang": "zh",
@@ -51,7 +631,7 @@
    "url": "https://x.com/0xGummyBear/status/2136734493624942624",
    "take": "同意，補那條線自己一直在往下掉",
    "n": 21,
-   "order": 2
+   "order": 25
   },
   {
    "lang": "zh",
@@ -76,7 +656,7 @@
    "url": "https://x.com/JimmyShequ/status/2136727244655784186",
    "take": "同意，講自己原本以為會跑一堆人",
    "n": 20,
-   "order": 3
+   "order": 26
   },
   {
    "lang": "zh",
@@ -101,7 +681,7 @@
    "note": "原創底下（12/25 日報）",
    "n": 5,
    "take": "ETF 那筆是放假前一天買的，昨天休市沒進場",
-   "order": 4
+   "order": 27
   },
   {
    "lang": "zh",
@@ -126,7 +706,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）；同一人在這則底下的另一則留言另外回",
    "n": 4,
    "take": "這兩天吃下來了，衝過五萬一又被賣回來，上面還有人在賣",
-   "order": 5
+   "order": 28
   },
   {
    "lang": "zh",
@@ -151,7 +731,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）",
    "n": 3,
    "take": "目前還沒急著走，回本的人賣出的量沒變多",
-   "order": 6
+   "order": 29
   },
   {
    "lang": "zh",
@@ -176,7 +756,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）",
    "n": 2,
    "take": "接他的感慨，不放數據",
-   "order": 7
+   "order": 30
   },
   {
    "lang": "zh",
@@ -201,7 +781,7 @@
    "note": "原創底下（12/24 日報）",
    "n": 1,
    "take": "同意看週一；補放假前那天 ETF 已經進來一大筆",
-   "order": 8
+   "order": 31
   },
   {
    "lang": "zh",
@@ -226,7 +806,7 @@
    "url": "https://x.com/AlphaMao2030/status/2136731933644149058",
    "take": "直接答 B，講當下的心情，不貼數據",
    "n": 18,
-   "order": 9
+   "order": 32
   },
   {
    "lang": "zh",
@@ -256,7 +836,7 @@
    "url": "https://x.com/Murphychen888/status/2136665182512521453",
    "take": "補另一個降溫的地方：選擇權定價的波動比實際波動低很多，但 30 天窗口還包著月初急跌",
    "n": 19,
-   "order": 10
+   "order": 33
   },
   {
    "lang": "zh",
@@ -281,7 +861,7 @@
    "reply": "量其實沒有很薄，聖誕節那天比平常多了 20% 左右，只是衝上去又縮回來\n能不能撐到新年，我會先看美股開盤後 ETF 還有沒有人買",
    "note": "Grok inbox 1636；第一次回；1,602 粉；發文 1 小時；3 萬粉以下，順便關注",
    "n": 42,
-   "order": 11
+   "order": 34
   },
   {
    "lang": "zh",
@@ -306,7 +886,7 @@
    "reply": "左右兩張原來是 call 跟 put，我第一眼還在那邊看型態\n手裡還剩的存貨，你的答案是盈虧比嗎",
    "note": "Grok inbox 1636；第一次回；1,322 粉；發文 0 小時；3 萬粉以下，順便關注",
    "n": 41,
-   "order": 12
+   "order": 35
   },
   {
    "lang": "zh",
@@ -331,7 +911,7 @@
    "reply": "最近進場的人，成本確實都擠在 44,000 到 48,000 這一段，說那邊有人接我同意\n再往上到五萬二就稀稀落落了",
    "note": "Grok inbox 1636；第一次回；3,888 粉；發文 3 小時；3 萬粉以下，順便關注",
    "n": 40,
-   "order": 13
+   "order": 36
   },
   {
    "lang": "zh",
@@ -356,7 +936,7 @@
    "reply": "對喔，28 號晚上才開盤，這幾天沒有 ETF 的錢進出，漲跌我都先打個折看",
    "note": "Grok inbox 1636；第一次回；624 粉；發文 3 小時；3 萬粉以下，順便關注",
    "n": 39,
-   "order": 14
+   "order": 37
   },
   {
    "lang": "zh",
@@ -381,7 +961,7 @@
    "reply": "看到聖誕節賣掉那段心都痛了，這一輪跌得比較淺，底過了沒我還在猶豫",
    "note": "Grok inbox 1636；第一次回；1,156 粉；發文 7 小時；3 萬粉以下，順便關注",
    "n": 38,
-   "order": 15
+   "order": 38
   },
   {
    "lang": "zh",
@@ -406,7 +986,7 @@
    "reply": "你列的那四項我會先看現貨主動買賣，這兩天剛好都是買的多\nETF 要等 28 號才有新數字，這幾天也只能看它",
    "note": "Grok inbox 1636；第一次回；862 粉；發文 8 小時；3 萬粉以下，順便關注",
    "n": 37,
-   "order": 16
+   "order": 39
   },
   {
    "lang": "zh",
@@ -431,7 +1011,7 @@
    "reply": "年初怕買不到，年底怕沒人接",
    "note": "Grok inbox 1636；第一次回；810 粉；發文 15 小時；3 萬粉以下，順便關注",
    "n": 36,
-   "order": 17
+   "order": 40
   },
   {
    "lang": "zh",
@@ -456,7 +1036,7 @@
    "reply": "你說的脆我很有感，51,000 附近本來就沒什麼人買過，衝上去跟縮回來都特別快",
    "note": "Grok inbox 1636；第一次回；3,224 粉；發文 14 小時；3 萬粉以下，順便關注",
    "n": 35,
-   "order": 18
+   "order": 41
   },
   {
    "lang": "zh",
@@ -481,7 +1061,7 @@
    "reply": "這種步調的話，昨天衝上去又掉回來那一下根本不用管，有點羨慕",
    "note": "Grok inbox 1636；第一次回；2,665 粉；發文 17 小時；3 萬粉以下，順便關注",
    "n": 34,
-   "order": 19
+   "order": 42
   },
   {
    "lang": "zh",
@@ -506,7 +1086,7 @@
    "reply": "共識吧，簽名一變大，區塊塞不塞得下，現在就已經在吵了",
    "note": "Grok inbox 1636；第一次回；1,588 粉；發文 18 小時；3 萬粉以下，順便關注",
    "n": 33,
-   "order": 20
+   "order": 43
   },
   {
    "lang": "zh",
@@ -531,7 +1111,7 @@
    "reply": "應該趕得上吧，我比較頭痛那些早就沒人管的老地址，方案做得再好也沒有人會去搬",
    "note": "Grok inbox 1636；第一次回；4,975 粉；發文 20 小時；3 萬粉以下，順便關注",
    "n": 32,
-   "order": 21
+   "order": 44
   },
   {
    "lang": "zh",
@@ -556,7 +1136,7 @@
    "reply": "前陣子站上去又掉下來那次，大家應該是被騙怕了，先裝沒看到哈哈",
    "note": "Grok inbox 1636；第一次回；9,485 粉；發文 23 小時；3 萬粉以下，順便關注",
    "n": 31,
-   "order": 22
+   "order": 45
   },
   {
    "lang": "zh",
@@ -581,7 +1161,7 @@
    "reply": "聖誕夜 ETF 那筆是有人拿錢在買\n空單也爆了一些，比 22 號那天少很多，應該不是靠爆倉硬拉的",
    "note": "Grok inbox 1636；第一次回；1,804 粉；發文 23 小時；3 萬粉以下，順便關注",
    "n": 30,
-   "order": 23
+   "order": 46
   },
   {
    "lang": "zh",
@@ -606,7 +1186,7 @@
    "reply": "手上有部位的時候看什麼都像底，太真實了\n牛市拖長一年，熊市會不會也跟著變樣，這題我也沒想通",
    "note": "Grok inbox 1636；第一次回；9,144 粉；發文 23 小時；3 萬粉以下，順便關注",
    "n": 29,
-   "order": 24
+   "order": 47
   },
   {
    "lang": "zh",
@@ -631,7 +1211,7 @@
    "reply": "Binance 這個月才自己搬過一次更大的，所以看到單筆提幣，我會先往你最後講的內部遷移那邊想",
    "note": "Grok inbox 1636；第一次回；14,545 粉；發文 24 小時；3 萬粉以下，順便關注",
    "n": 28,
-   "order": 25
+   "order": 48
   },
   {
    "lang": "zh",
@@ -656,7 +1236,7 @@
    "reply": "最好笑的是，喊 20 萬跟喊 3 萬的常常是同一批人",
    "note": "Grok inbox 1636；第一次回；1,263 粉；發文 24 小時；3 萬粉以下，順便關注",
    "n": 27,
-   "order": 26
+   "order": 49
   },
   {
    "lang": "zh",
@@ -681,7 +1261,7 @@
    "url": "https://x.com/taolirensheng/status/2136688456005029940",
    "take": "正面回答：不敢說是底，但每輪回撤在變淺，照抄上輪 77% 要打問號",
    "n": 25,
-   "order": 27
+   "order": 50
   },
   {
    "lang": "zh",
@@ -706,7 +1286,7 @@
    "url": "https://x.com/XFENG999/status/2136711673545412623",
    "take": "正面回答：兩個都還不算，盤中摸到、收盤沒站上",
    "n": 24,
-   "order": 28
+   "order": 51
   },
   {
    "lang": "zh",
@@ -731,7 +1311,7 @@
    "url": "https://x.com/_luckyj888/status/2136653016585695301",
    "take": "接他寫的細節：買之前要先過投資者知識測試",
    "n": 23,
-   "order": 29
+   "order": 52
   },
   {
    "lang": "zh",
@@ -758,7 +1338,7 @@
    "quote": "@BTCzcv 說期權的最大痛點被神化了，喊 6 萬，結果交割在 49,697\n這批到期的清掉了，還沒鬆的是永續合約，36 萬顆掛在那裡，2021 年以來 99% 的日子都比現在少\n接下來幾天晃得大不大，我會先看這一塊\n#BTC #比特幣",
    "note": "引用（Grok 表二）；35,328 粉；發文 23 小時，時效偏舊，不急；今天引用 1/2",
    "n": 26,
-   "order": 30
+   "order": 53
   },
   {
    "lang": "zh",
@@ -783,7 +1363,7 @@
    "url": "https://x.com/serlo123/status/2136700645180854634",
    "take": "接他「成本結構不一樣」：同一批新籌碼也讓這個比例變敏感",
    "n": 17,
-   "order": 31
+   "order": 54
   },
   {
    "lang": "zh",
@@ -808,7 +1388,7 @@
    "url": "https://x.com/0xGummyBear/status/2136416745724514485",
    "take": "補他發文之後 12/25 那天：盤中過五萬一，賠錢賣的又少一點、獲利了結沒變多",
    "n": 16,
-   "order": 32
+   "order": 55
   },
   {
    "lang": "zh",
@@ -833,7 +1413,7 @@
    "url": "https://x.com/0xGummyBear/status/2136443990044221630",
    "take": "接聖誕樹，不講行情",
    "n": 15,
-   "order": 33
+   "order": 56
   },
   {
    "lang": "zh",
@@ -858,7 +1438,7 @@
    "url": "https://x.com/paulxue1979/status/2136700766513766810",
    "take": "同意挑頭挑尾都不公平，接 2021 年買在高點的那個人",
    "n": 14,
-   "order": 34
+   "order": 57
   },
   {
    "lang": "zh",
@@ -883,7 +1463,7 @@
    "url": "https://x.com/HHY0310/status/2136728546525802822",
    "take": "接「拿去質押」這個細節：看起來是打算放很久，不是做短線",
    "n": 13,
-   "order": 35
+   "order": 58
   },
   {
    "lang": "zh",
@@ -908,7 +1488,7 @@
    "url": "https://x.com/zhenyuanp7jj/status/2136707110100693169",
    "take": "轉進交易所不一定馬上賣，但那種心情能理解",
    "n": 12,
-   "order": 36
+   "order": 59
   },
   {
    "lang": "zh",
@@ -933,7 +1513,7 @@
    "url": "https://x.com/present5599/status/2136703565133406431",
    "take": "接他那句年齡的梗",
    "n": 11,
-   "order": 37
+   "order": 60
   },
   {
    "lang": "zh",
@@ -958,7 +1538,7 @@
    "url": "https://x.com/btc_vee/status/2136707418499494291",
    "take": "接「跟朋友解釋」：朋友只會記得前半段",
    "n": 10,
-   "order": 38
+   "order": 61
   },
   {
    "lang": "zh",
@@ -983,7 +1563,7 @@
    "url": "https://x.com/yff5188/status/2136654544193130724",
    "take": "接他「回頭看有點好笑」和 1 月底那份方案",
    "n": 9,
-   "order": 39
+   "order": 62
   },
   {
    "lang": "zh",
@@ -1008,7 +1588,7 @@
    "url": "https://x.com/Crypto_t2024/status/2136725960657674419",
    "take": "正面回答：先當假期量薄，半天市的數字，等週一",
    "n": 8,
-   "order": 40
+   "order": 63
   },
   {
    "lang": "zh",
@@ -1033,7 +1613,7 @@
    "url": "https://x.com/JimmyShequ/status/2136720612068659660",
    "take": "接「都是同樣的說辭」：用戶零損失聽多了，漏洞怎麼來的反而沒人講",
    "n": 7,
-   "order": 41
+   "order": 64
   },
   {
    "lang": "zh",
@@ -1058,7 +1638,7 @@
    "url": "https://x.com/Minggwedd/status/2136675534918861086",
    "take": "直接答先關機的比較多，兩次下調加起來就是證據",
    "n": 6,
-   "order": 42
+   "order": 65
   }
  ]
 }
