@@ -99,7 +99,7 @@ def ld(graph):
 
 # 2026-11-25 簡體版：main() 寫完繁體頁後把 _H 設成 True，再呼叫同一個函式一次；shell 看到 _H 就把那一頁寫成 zh-hans/<繁體網址>（見 hans_page）
 _H = False
-HANS_PRE = ('charts/', 'brief/', 'feed.xml', 'bitcoin-')   # 有簡體版的網址（從網站根目錄算）；其他（app/、assets/、charts-img/…）簡體頁也連回原本那個
+HANS_PRE = ('charts/', 'brief/', 'week/', 'feed.xml', 'bitcoin-')   # 有簡體版的網址（從網站根目錄算）；其他（app/、assets/、charts-img/…）簡體頁也連回原本那個
 
 
 def relink(body, path_zh):
@@ -151,12 +151,12 @@ def shell(en, path_zh, path_en, title, desc, body, graph, og=None, path_hans=Non
 def footer(en, up, hans=False):
     if en:
         return ('Daybreak, by Aron. Code computes every number; AI only explains them. Daybreak makes no trade calls; readings are for information only.<br>'
-                '<a href="%sapp/?lang=en">Daybreak app</a> · <a href="%sen/charts/">All charts</a> · <a href="%sen/brief/">Daily briefs</a> · <a href="%scase-study/en/">Case study</a><br>'
-                '<a href="%sen/bitcoin-cycle/">Cycle analysis</a> · <a href="%sen/bitcoin-onchain/">On-chain analysis</a> · <a href="%sen/bitcoin-macro/">Macro analysis</a> · <a href="%sen/bitcoin-etf/">ETF data</a> · <a href="%sen/bitcoin-derivatives/">Derivatives data</a>') % ((up,) * 9)
+                '<a href="%sapp/?lang=en">Daybreak app</a> · <a href="%sen/charts/">All charts</a> · <a href="%sen/brief/">Daily briefs</a> · <a href="%sen/week/">Weekly review</a> · <a href="%sen/feed.xml">RSS</a> · <a href="https://x.com/aronlabX" rel="noopener">X @aronlabX</a> · <a href="%scase-study/en/">Case study</a><br>'
+                '<a href="%sen/bitcoin-cycle/">Cycle analysis</a> · <a href="%sen/bitcoin-onchain/">On-chain analysis</a> · <a href="%sen/bitcoin-macro/">Macro analysis</a> · <a href="%sen/bitcoin-etf/">ETF data</a> · <a href="%sen/bitcoin-derivatives/">Derivatives data</a>') % ((up,) * 11)
     h = 'zh-hans/' if hans else ''
     return ('Daybreak，Aron 製作。數字由程式計算，AI 只負責解釋；不給交易建議，判讀僅供參考。<br>'
-            '<a href="%sapp/?lang=%s">打開 Daybreak</a> · <a href="%s%scharts/">所有圖</a> · <a href="%s%sbrief/">每日簡報</a> · <a href="%scase-study/">Case study</a><br>'
-            '<a href="%s%sbitcoin-cycle/">週期分析</a> · <a href="%s%sbitcoin-onchain/">鏈上數據分析</a> · <a href="%s%sbitcoin-macro/">宏觀分析</a> · <a href="%s%sbitcoin-etf/">ETF 數據分析</a> · <a href="%s%sbitcoin-derivatives/">衍生品數據</a>') % ((up, 'hans' if hans else 'zh', up, h, up, h, up) + sum(((up, h),) * 5, ()))
+            '<a href="%sapp/?lang=%s">打開 Daybreak</a> · <a href="%s%scharts/">所有圖</a> · <a href="%s%sbrief/">每日簡報</a> · <a href="%s%sweek/">週報</a> · <a href="%s%sfeed.xml">RSS</a> · <a href="https://x.com/aronlabX" rel="noopener">X @aronlabX</a> · <a href="%scase-study/">Case study</a><br>'
+            '<a href="%s%sbitcoin-cycle/">週期分析</a> · <a href="%s%sbitcoin-onchain/">鏈上數據分析</a> · <a href="%s%sbitcoin-macro/">宏觀分析</a> · <a href="%s%sbitcoin-etf/">ETF 數據分析</a> · <a href="%s%sbitcoin-derivatives/">衍生品數據</a>') % ((up, 'hans' if hans else 'zh', up, h, up, h, up, h, up, h, up) + sum(((up, h),) * 5, ()))   # 2026-12-26 加週報、RSS、X：追蹤的入口原本只在給爬蟲看的文字裡
 
 
 def pill(lean, en):
@@ -214,6 +214,7 @@ def how(k, en):
 
 
 import topics   # 主題頁（topics.py 只 import geo、hans，不會繞回來）
+import weekly   # 週報（weekly.py 只 import recap、hans）
 HUB_OF = {}
 for _h in topics.HUBS:
     for _sz, _se, _ks in _h['secs']:
@@ -355,10 +356,10 @@ def hans_page(fn, *a):
     finally: _H = False
 
 
-SUM_LAB = {False: re.compile(r'^(短線[^：，。、]{1,8}|長線[^：，。、]{1,8}|轉折點)：'), True: re.compile(r'^((?:Short|Long)[- ]term [^:.]{1,30}|Turning point):\s*')}
+SUM_LAB = {False: re.compile(r'^((?:短線|中線|長線)[^：，。、]{1,8}|轉折點)：'), True: re.compile(r'^((?:Short|Mid|Medium|Long)[- ]term [^:.]{1,30}|Turning point):\s*')}   # 2026-12-26 加中線
 def sum_lines(t, en):
     """日報三層（2026-12-02）：摘要三句有固定標籤時一句一行、標籤加粗；舊摘要沒有標籤就照原本一段。"""
-    ps = [q.strip() for q in (re.split(r'(?<=[.!?])\s+(?=(?:Long[- ]term|Turning point)\b)', t) if en else re.split(r'(?<=。)', t)) if q.strip()]
+    ps = [q.strip() for q in (re.split(r'(?<=[.!?])\s+(?=(?:Mid[- ]term|Medium[- ]term|Long[- ]term|Turning point)\b)', t) if en else re.split(r'(?<=。)', t)) if q.strip()]
     lab = SUM_LAB[en]
     if len(ps) < 2 or not lab.match(ps[0]): return '<p class="read">%s</p>' % esc(t)
     one = lambda q: (lambda m: '<b>%s%s</b>%s%s' % (esc(m.group(1)), ':' if en else '：', ' ' if en else '', esc(q[m.end():])) if m else esc(q))(lab.match(q))
@@ -480,6 +481,7 @@ def main():
             open(os.path.join(out, 'latest.zh-hans.md'), 'w', encoding='utf-8').write(HANS.convert(md))
         except Exception as ex: print('latest.zh-hans.md skipped', ex)
     urls.append(('brief/', 'en/brief/', ds[-1] if ds else DATE, hz('brief/')))
+    urls += weekly.write_all(out, sys.modules[__name__], A)   # 2026-12-26 週報（weekly.py）
     # 2026-11-25 GEO 主題頁：週期分析、鏈上數據分析、宏觀與資金流、衍生品（見 topics.py）
     urls += topics.write_all(out, sys.modules[__name__])
     sm = os.path.join(out, 'sitemap.xml'); s = open(sm, encoding='utf-8').read()

@@ -33,7 +33,7 @@ def load():
     import calls_log as _cl
     for r in out:
         if r['date'] >= '2026-11-16' and not (r.get('st') or r.get('lt')):
-            a, b = _cl.sides(r.get('stance_short'), r.get('stance_label'))
+            a, _, b = _cl.sides(r.get('stance_short'), r.get('stance_label'))
             if a or b: r.update(st=a, lt=b, fixed=1)
     return C, out
 

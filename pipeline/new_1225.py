@@ -4,18 +4,23 @@
 strc  Strategy 的優先股 STRC 對 100 美元面額，加上它每週買賣多少 BTC：最大買家的錢還進不進得來。
       價格和持幣都是 api.strategy.com（2025-07-30 起；持幣 mstr_nav.fetch，變化記在公告那天）。
       它在 100 附近才好發新股換錢；只有一年多、一輪熊市，價格低和 BTC 跌常一起發生，不是因果。
-loan  鏈上用 BTC 借錢：Morpho 兩個 cbBTC 池（Base、Ethereum）的借款 ÷ 抵押品，DefiLlama 每天一筆。
+loan  鏈上用 BTC 借錢：Morpho 兩個 cbBTC 池（Base、Ethereum）的借款 ÷ 抵押品。
+      2026-12-26 起直接讀 Morpho 的 Read API（api.morpho.org/v0，免金鑰）：DefiLlama 的 chartLendBorrow 那天改成付費（402）。
+      Morpho 的歷史只有近 90 天是每天一筆（00:00 UTC 的快照，算前一天收盤），更早的是每週、每月一筆，
+      所以每天的值存在 pipeline/coc_cache/loan_hist.json（12/24 以前是 DefiLlama 那時的數字，之後每天補 Morpho 的；已經有的日子不改）。
+      借款是 USDC，抵押品是 cbBTC 顆數 × 本站收盤價。舊的 GraphQL 介面 2027-01-31 關閉，不要用。
       兩個池只有一種抵押品、主要市場的強平線都是 86%，所以平均借款成數和強平距離算得準；Aave 的借款對不到單一抵押品，不用。
       平均會蓋掉最危險的那些；抵押品變少也可能是自己拿回去。
 ibsi  IBIT 放空餘額：FINRA 每月兩次（月中、月底結算，約 8 個工作天後公布）。股數 × 每股含幣量（PER）＝約當顆數。
       裡面有基差套利和造市的避險，不等於看空。回測（70 期）：增加最多的四分之一之後 30 天和任一期差不多。
 只作讀值：strc 低於 95 偏空（低於 95 的週多半沒買），其他中性。"""
-import datetime as dt, json, statistics as st, subprocess
+import datetime as dt, json, os, statistics as st, subprocess
 
 A = lambda d, k: (dt.date.fromisoformat(d) + dt.timedelta(days=k)).isoformat()
 dn = lambda d: (dt.date.fromisoformat(d) - dt.date(1970, 1, 1)).days
 UA = 'daybreak-reader'
-POOLS = ('7d33d57d-36dc-414b-9538-22a223250468', 'd70d42b1-4ba3-4572-bf76-0ac12781bde4')   # Morpho cbBTC：Base、Ethereum
+MKTS = ('8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836', '1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64')   # Morpho cbBTC／USDC 86%：Base、Ethereum
+LOAN_HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'coc_cache', 'loan_hist.json')
 LLTV = 86
 PER = lambda d: 5.702e-4 * (1 - .0025) ** ((dt.date.fromisoformat(d) - dt.date(2024, 1, 11)).days / 365.25)   # IBIT 每股含幾顆 BTC：742 天 IBIT 收盤 ÷ 同一小時 BTC 價的中位數（四分位差不到 0.2%），每年扣 0.25% 管理費
 
@@ -54,15 +59,44 @@ def strc(vals, px, pxc, last):
                 weeks={k: dict(n=len(q), med=round(st.median(q)), none=sum(x <= 0 for x in q)) for k, q in bk.items() if q}, rows=rows)
 
 
-def loan_fetch(): return [_curl('https://yields.llama.fi/chartLendBorrow/' + p)['data'] for p in POOLS]
+def loan_days(raw, last):
+    """Morpho 兩個市場的 state/history → {收盤日: [借款美元, 抵押品顆數]}。00:00 UTC 的快照算前一天；
+    最後一筆是抓的當下，只有在 last 的隔天凌晨 3 點前、而且那天的 00:00 快照還沒出來時才拿來當 last 那天。兩個市場都有的日子才算。"""
+    P = []
+    for r in raw:
+        q = {}; live = None
+        for x in sorted(r, key=lambda x: x['timestamp']):
+            if x.get('total_collateral_assets') is None or x.get('total_borrow_assets') is None: continue
+            t = int(x['timestamp']); v = [int(x['total_borrow_assets']) / 1e6, int(x['total_collateral_assets']) / 1e8]
+            if t % 86400 == 0: q[A(dt.datetime.utcfromtimestamp(t).date().isoformat(), -1)] = v
+            else: live = (t, v)
+        if live and last not in q:
+            t0 = (dt.date.fromisoformat(last) - dt.date(1970, 1, 1)).days * 86400 + 86400
+            if t0 <= live[0] < t0 + 3 * 3600: q[last] = live[1]
+        P.append(q)
+    return {d: [round(sum(p[d][0] for p in P)), round(sum(p[d][1] for p in P), 2)] for d in sorted(set.intersection(*map(set, P))) if d <= last}
 
 
-def loan(raw, pxc, last, since='2025-01-01'):
-    P = [{x['timestamp'][:10]: (x['totalSupplyUsd'], x['totalBorrowUsd']) for x in r if x.get('totalSupplyUsd') and x.get('totalBorrowUsd') is not None} for r in raw]
-    ds = [d for d in sorted(set.intersection(*map(set, P))) if since <= d <= last and pxc.get(d)]
+def loan_fetch(last, path=None):
+    """存檔 + Morpho 近 90 天：已經有的日子不改，新的日子補進去再存回（daily.yml 會連同 coc_cache 一起提交）"""
+    path = path or LOAN_HIST; H = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    try: new = loan_days([_curl('https://api.morpho.org/v0/blue/markets/%s/state/history?lookback=ninety_days' % m, '-H', 'accept: application/json')['data'] for m in MKTS], last)
+    except Exception as e:   # 抓不到就用存檔；存檔太舊 loan() 會報「借貸停在」
+        if not H: raise
+        print('loan: Morpho 沒抓到，用存檔（到 %s）：%s' % (max(H), e)); return H
+    add = {d: v for d, v in new.items() if d not in H}
+    if H and add and min(add) > A(max(H), 1): raise RuntimeError('借貸存檔停在 %s，Morpho 最早只到 %s，中間有缺' % (max(H), min(add)))
+    if add:
+        H.update(add)
+        with open(path, 'w', encoding='utf-8') as f: json.dump(dict(sorted(H.items())), f, separators=(',', ':'))
+    return H
+
+
+def loan(H, pxc, last, since='2025-01-01'):
+    ds = [d for d in sorted(H) if since <= d <= last and pxc.get(d) and H[d][1] > 0]
     if len(ds) < 400: raise RuntimeError('借貸只有 %d 天' % len(ds))
     if ds[-1] < A(last, -4): raise RuntimeError('借貸停在 %s' % ds[-1])
-    C = {d: sum(p[d][0] for p in P) for d in ds}; B = {d: sum(p[d][1] for p in P) for d in ds}; V = {d: B[d] / C[d] * 100 for d in ds}
+    B = {d: H[d][0] for d in ds}; C = {d: H[d][1] * pxc[d] for d in ds}; V = {d: B[d] / C[d] * 100 for d in ds}
     s = sorted(V.values()); th = s[int(len(s) * .9)]; ev = []
     for d in ds:
         if V[d] >= th:
@@ -98,7 +132,7 @@ def ibsi(raw, pxc, last):
 def run(pxc, last, errors):
     import mstr_nav
     out = {}
-    for k, f in (('strc', lambda: strc(mstr_nav.fetch(), strc_fetch(), pxc, last)), ('loan', lambda: loan(loan_fetch(), pxc, last)), ('ibsi', lambda: ibsi(ibsi_fetch(), pxc, last))):
+    for k, f in (('strc', lambda: strc(mstr_nav.fetch(), strc_fetch(), pxc, last)), ('loan', lambda: loan(loan_fetch(last), pxc, last)), ('ibsi', lambda: ibsi(ibsi_fetch(), pxc, last))):
         try: out[k] = f()
         except Exception as e: errors.append(f'{k} {e}')
     return out

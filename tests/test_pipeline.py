@@ -39,8 +39,14 @@ eq('重建較早的一天：前一天不能是之後的日子', s6['prev_date'],
 import calls_log
 for t, want in (('短空長空', ('down', 'down')), ('短多長空', ('up', 'down')), ('短線轉中性，長線仍偏空', ('neu', 'down')),
                 ('短線仍偏空、長線偏多', ('down', 'up')), ('短線中性', ('neu', None)), ('', (None, None))):
-    eq('立場「%s」' % t, tuple(calls_log.sides(t)[:2]), want)
-eq('立場寫在標籤裡', tuple(calls_log.sides('', '短線轉為偏多')[:2]), ('up', None))
+    eq('立場「%s」' % t, calls_log.sides(t)[::2], want)
+eq('立場寫在標籤裡', calls_log.sides('', '短線轉為偏多')[::2], ('up', None))
+# 2026-12-26 加中線：標籤固定寫「短線X・中線Y・長線Z」；舊寫法中線是空的，記帳那一行不多欄位、key 不變
+eq('三個期限都認得', (calls_log.sides('短中性・中空・長多', '短線中性・中線偏空・長線偏多'), calls_log.sides('短空長多', '短線偏空・長線在底部區')), (('neu', 'down', 'up'), ('down', None, 'up')))
+_cr = lambda s_: calls_log.row(dict(date='2026-12-26', stance=dict(label='', short=''), summary=s_, watch=[]), 50000)
+_r3 = _cr('短線中性：甲。中線偏空：乙。長線偏多：丙。轉折點：丁。'); _r2 = _cr('短線中性：甲。長線偏多：丙。轉折點：丁。')
+eq('摘要的中線那句記得下來', (_r3['st'], _r3['mt'], _r3['lt'], _r3['st_why'], _r3['mt_why'], _r3['lt_why']), ('neu', 'down', 'up', '甲。', '乙。', '丙。'))
+eq('沒寫中線的舊版：不多欄位', ('mt' in _r2, 'mt_why' in _r2, _r2['st_why']), (False, False, '甲。'))
 
 # ── 3. 平盤不算對錯、中性不算對錯（calls_score.group）──
 import calls_score
@@ -241,8 +247,17 @@ eq('同一家的四週變化真的同步（中位相關 ≥ 0.5）', {k: v for k
 # ── 20. 2026-12-25 三張新卡（new_1225.py、cards1225.py）──
 import new_1225 as n25, cards1225 as c25, re as _re2
 _D = lambda i: (dt.date(2025, 1, 1) + dt.timedelta(days=i)).isoformat()
-_pxc = {_D(i): 100000 - i * 50 for i in range(720)}; _raw = [[dict(timestamp=_D(i) + 'T23:01:00Z', totalSupplyUsd=100e6, totalBorrowUsd=(62 if i == 700 else 50) * 1e6) for i in range(720)]] * 2
-_l = n25.loan(_raw, _pxc, _D(719))
+_pxc = {_D(i): 100000 - i * 50 for i in range(720)}
+# 2026-12-26 借貸改讀 Morpho 的 Read API：00:00 UTC 的快照算前一天；最後一筆是抓的當下，隔天凌晨 3 點前才當最後一天用
+_ts = lambda i: (dt.date.fromisoformat(_D(i)) - dt.date(1970, 1, 1)).days * 86400
+_mp = lambda i, t: dict(timestamp=t, total_borrow_assets=str(int((31 if i == 700 else 25) * 1e12)), total_collateral_assets=str(int(50e6 / _pxc[_D(i)] * 1e8)))
+_mk = lambda live: [_mp(i, _ts(i + 1)) for i in range(719)] + [_mp(719, _ts(720) + live)]
+_hd = n25.loan_days([_mk(600)] * 2, _D(719))
+eq('Morpho 快照算前一天、剛過午夜的那筆算最後一天', (min(_hd), max(_hd), len(_hd), _hd[_D(0)][0]), (_D(0), _D(719), 720, 50000000))
+eq('白天抓到的那筆不當成前一天收盤', max(n25.loan_days([_mk(8 * 3600)] * 2, _D(719))), _D(718))
+_lh = json.load(open(n25.LOAN_HIST, encoding='utf-8')); _ld = sorted(_lh)
+eq('借貸存檔從 2025 年起、近 300 天沒有缺日', (_ld[0], [d for a, d in zip(_ld[-300:], _ld[-299:]) if (dt.date.fromisoformat(d) - dt.date.fromisoformat(a)).days != 1]), ('2025-01-01', []))
+_l = n25.loan(_hd, _pxc, _D(719))
 eq('借款成數、離強平、最近最緊的一天', (_l['v'], _l['buf'], _l['hi30']), (50.0, 42, [_D(700), 62.0, 28]))
 _ms = [d for d in (_D(i) for i in range(400, 720)) if dt.date.fromisoformat(d).weekday() < 5]
 _v = [dict(date=d, btcHoldings=1000 + 10 * sum(1 for q in _ms if q <= d and dt.date.fromisoformat(q).weekday() == 0)) for d in _ms]
@@ -301,6 +316,34 @@ eq('留意的事：do 不顯示、要盯排前面、中英文對得上', [(r['v'
 _ac = lambda k, t: len(_nl.act_check(dict(actions=[dict(kind=k, head=t, text='')])))
 eq('擋動作和框架，市場的事實放行', [_ac('do', '等'), _ac('flip', '下一個會讓框架動的是 102,945'), _ac('watch', '今天不動'), _ac('watch', 'No action today.'), _ac('dont', '不要把一天收在平均成本上面讀成底部確認'), _ac('watch', '空單被迫補回，避險需求還在')], [1, 1, 1, 1, 0, 0])
 eq('這一期的 actions 過得了檢查', _nl.act_check(_n, _ne), [])
+
+# ── 24. 2026-12-26 產品檢視「全部都做」：立場加中線、立場紀錄、你上次來之後、週報、今天頁順序 ──
+import recap as _rc, weekly as _wk, types as _ty
+_mkd = lambda d, c, st, mt, lt, **k: dict(dict(d=d, c=c, st=st, mt=mt, lt=lt, ed=1, w=[], fu=[], nf=None), **k)
+_ds = [_mkd('2026-12-13', 100, 'down', None, 'up'), _mkd('2026-12-14', 110, 'down', None, 'up'), _mkd('2026-12-15', 99, 'neu', None, 'up', w=[dict(label='甲線', value=105, dir='up'), dict(label='乙線', value=90, dir='down')]),
+       _mkd('2026-12-16', 106, 'down', 'down', 'up', fu=[('2026-12-14-1', 'confirmed'), ('2026-12-14-2', 'refuted')], nf=4), _mkd('2026-12-17', 88, 'down', 'down', 'up', nf=2), _mkd('2026-12-21', 80, 'down', 'down', 'up')]
+_rn = _rc.runs(_ds)
+eq('立場連了幾天：長線從第一天起、短線從改回偏空那天起、中線從開始寫那天起', [(k, _rn[k]['since'], _rn[k]['n'], _rn[k]['c0'], _rn[k]['chg'], _rn[k]['prev']) for k in ('st', 'mt', 'lt')],
+   [('st', '2026-12-16', 6, 106, -24.5, 'neu'), ('mt', '2026-12-16', 6, 106, -24.5, None), ('lt', '2026-12-13', 9, 100, -20.0, None)])
+eq('你上次來之後：每天一列', _rc.since(_ds)[3], ['2026-12-16', 106, 'down', 'down', 'up', 4, 1, 1])
+_ws = _rc.weeks(_ds)
+eq('週一到週日一組、基準是上一週最後一天的收盤', [(w['id'], w['mon'], w['sun'], len(w['days']), w['base'], w['done']) for w in _ws], [('2026-W50', '2026-12-07', '2026-12-13', 1, 100, True), ('2026-W51', '2026-12-14', '2026-12-20', 4, 100, False), ('2026-W52', '2026-12-21', '2026-12-27', 1, 88, False)])
+eq('轉折價位只看之後的收盤：站上、跌破各一', [(x['label'], x['hit'], x['c']) for x in _rc.levels(_ws[1], _ws[2]['days'][:1])], [('甲線', '2026-12-16', 106), ('乙線', '2026-12-17', 88)])
+eq('這一週的立場：短線中間改過又改回、中線週中才開始寫', [(k, a, z, len(ch), st0) for k, a, z, ch, st0 in _wk.stance_rows(_ws[1], _ds[0])], [('st', 'down', 'down', 2, None), ('mt', 'down', 'down', 0, '2026-12-16'), ('lt', 'up', 'up', 0, None)])
+_PS = _ty.SimpleNamespace(WEBSITE={'@id': 'w'}, PERSON={'@id': 'p'}, SITE='https://x/', crumbs=lambda i, it: {}, shell=lambda en, pz, pe, t, d, b, g: '%s|%s|%s|%s' % (pz, pe, t, b))
+_A = {e['d']: (dict(headline='頭條' + e['d'][-2:], followups=[dict(id='2026-12-14-1', title='成立的那則', say='說明'), dict(id='2026-12-14-2', title='不成立的那則', say='')], events=[dict(date='2026-12-22', label='下週的事')], watch=[dict(label='甲線'), dict(label='乙線')]), None) for e in _ds}
+_wp = _wk.week_page(_ws[1], 1, _ws, _A, False, _PS)
+eq('週報頁：標題、進行中、頭條連到那天的日報、結案兩則、價位、沒有英文版',
+   [x in _wp for x in ('week/2026-W51/|None|', '收盤 100 → 88', '進行中，目前到 12/17', 'brief/2026-12-16/">頭條16', '<span class="pill up">成立</span>', '<span class="pill dn">不成立</span>', '12/16 收盤 106，站上了', '12/17 收盤 88，跌破了', '短線中間改過，週末回到偏空', '中線從 12/16 開始寫，偏空', '12/16 起開始寫，之後沒有改', '下週的事')], [True] * 12)
+eq('週報索引新的在前', (lambda t: t.index('2026 第 52 週') < t.index('2026 第 51 週'))(_wk.index_page(_ws, _A, False, _PS)), True)
+_n6 = dict(date='2026-12-26', stance=dict(label='短線中性・中線偏空・長線偏多'), summary='短線中性：甲。中線偏空：乙。長線偏多：丙。轉折點：丁。')
+eq('12/26 起立場標籤固定三個期限，而且和摘要的標籤一致', [len(_nl.stance_check(dict(_n6, **k))) for k in ({}, dict(stance=dict(label='短線中性・買盤進場，長線在底部區')), dict(summary='短線偏空：甲。中線偏空：乙。長線偏多：丙。轉折點：丁。'), dict(date='2026-12-25', stance=dict(label='隨便')))], [0, 1, 1, 0])
+eq('英文立場標籤', [len(_nl.stance_check(_n6, dict(stance=dict(label=t)))) for t in ('Short-term neutral · Mid-term bearish · Long-term bullish', 'Short-term bearish · Mid-term bearish · Long-term bullish', 'Neutral for now')], [0, 1, 1])
+eq('摘要的標籤 12/26 起四句', ([w for _, w in _nl.SUM_LAB_ZH4], _nl.has_mid(dict(date='2026-12-25')), _nl.has_mid(dict(date='2026-12-26'))), (['短線偏X：', '中線偏X：', '長線偏X：', '轉折點：'], False, True))
+_g6 = [g['zh'] for g in _td.build(_L5, _n5, _e5, _dn, _px5)[0]]
+eq('今天頁：要留意什麼排在今日發現後面', _g6[:2], ['今日發現', '今天要留意什麼'])
+_pg6 = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').read()
+eq('頁面認得中線那一句、有立場紀錄、上次來之後、追蹤入口', [x in _pg6 for x in ('(?:短線|中線|長線|短线|中线|长线)', 'Mid[- ]term', 'sumLines(T(br.sz, br.se), D.rec)', "localStorage.getItem('daybreak.last')", 'https://x.com/aronlabX', "pre + 'week/")], [True] * 6)
 
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""「今天」這一頁的資料：頭版和消息併成一頁。頭部是晨報，下面三段：六個問題各一句、今天要留意什麼、消息。site_data.py 會 import。"""
+"""「今天」這一頁的資料：頭版和消息併成一頁。頭部是晨報，下面依序：今日發現、今天要留意什麼、跟昨天比、六個問題各一句、消息。site_data.py 會 import。"""
 
 WST = dict(close_up=('收盤站上', 'Closed above', 'up', 'up'), touch_up=('盤中碰到、收盤沒站上', 'Touched, closed below', 'c5', 'pend'),
            close_dn=('收盤跌破', 'Closed below', 'dn', 'dn'), touch_dn=('盤中跌破又收回', 'Broke intraday, closed back above', 'c5', 'pend'), none=('沒碰到', 'Not reached', 'k2', 'flat'))
@@ -137,10 +137,11 @@ def build(L, N, E, dn, pm):
           list=dict(rows=[row(x['zh'], x['en'], v=dv(x)[0], ve=dv(x)[1], col='k2' if not x['lvl'] else ('up' if x['ch'] > 0 else 'dn') if x['k'] in ('px', 'etf', 'stab', 'cbp', 'fng') else 'c5', nz=dz(x)[0], ne=dz(x)[1]) for x in DL['rows']]))
     # 2026-12-12 Codex 檢視：手機上「今日發現」在 10,811px 才出現，前面是 8 則新聞和 8 篇研報；影響今天怎麼讀圖卡的事（例如 Upbit 搬錢包）就藏在後面。
     #   改成頭條之後先放今日發現和之前發現的追蹤，再跟昨天比、六個問題，新聞和研報放最後
-    G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find] + ([c_wtrk] if c_wtrk else []) + [c_fol])] + \
+    # 2026-12-26 產品檢視（使用者「全部都做」）：「今天要留意什麼」原本排在六個問題、市場全景後面，手機要滑到第 7 屏；它是每天最先要看的，移到今日發現後面
+    G = [dict(zh='今日發現', en="Today's findings", sz='今天最影響判讀的幾件事，和之前的發現到期了沒有', se="What matters most for today's read, and how earlier findings turned out", charts=[c_find] + ([c_wtrk] if c_wtrk else []) + [c_fol]),
+         dict(zh='今天要留意什麼', en='What to watch today', sz='事件和價位、變化、接下來的日子', se='Events and levels, changes and dates ahead', charts=[c_act, c_chg, c_evt])] + \
         ([dict(zh='跟昨天比', en='Since yesterday', sz='幾個關鍵讀數今天變了多少，變化大的排前面', se='How key readings moved since yesterday, biggest first', charts=[c_dlt])] if c_dlt else []) + \
         [dict(zh='六個問題各一句', en='The six questions, one line each', sz='每個問題今天的結論，點進去看證據', se="Today's verdict on each question; open the page for the evidence", charts=qc),
-         dict(zh='今天要留意什麼', en='What to watch today', sz='事件和價位、變化、接下來的日子', se='Events and levels, changes and dates ahead', charts=[c_act, c_chg, c_evt]),
          dict(zh='消息', en='News', sz='新聞和研報', se='News and research', charts=[c_news, c_res])]
     st = N.get('stance') or {}; ste = E.get('stance') or {}; W = N.get('watch') or []; WE = E.get('watch') or []
     brief = dict(edition=N.get('edition'), date=N.get('date'), hz=N.get('headline') or '', he=E.get('headline') or N.get('headline') or '', sz=N.get('summary') or '', se=E.get('summary') or N.get('summary') or '',

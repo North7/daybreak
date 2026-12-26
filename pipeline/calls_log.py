@@ -7,7 +7,8 @@
 欄位：
 - date 收盤日、edition 期數、rev 同一天第幾版、written_utc、commit（回補的才有）、close 那天收盤
 - st／lt：短線／長線偏向 up／down／neu；只在立場寫成「短X長Y」（11/16 起）時填，之前的階段標籤（「牛市第 N 天，不動」）填 null，原文留在 stance_short
-- st_why／lt_why：摘要裡「短線偏X：」「長線偏X：」那一句
+- mt：中線（一到三個月）偏向，2026-12-26 那一期起才有（產品檢視：中線 54 張圖最一面倒，頭版卻沒有結論）；之前的行沒有這一欄，不回填
+- st_why／mt_why／lt_why：摘要裡「短線偏X：」「中線偏X：」「長線偏X：」那一句
 - headline、stance_label、stance_short、tone
 - watch：每條 {label, value, dir}；dir＝up 代表收盤站上它算偏多、down 代表跌破它算偏空（照發布時在收盤的上方或下方判定）；
   watch_kind＝turning（12/06 起，當天的轉折價位）或 exit（之前放的是出場價位，不算判讀）
@@ -33,22 +34,23 @@ def side(s, which):
 
 
 def sides(short, label='', summ=''):
-    """2026-12-12 Codex 檢視：12/09 的立場寫成「短線轉中性」（不是「短中長多」），舊的只認「短X長Y」，短線長線都記成空白、中性日漏掉。
-    先認「短X長Y」；認不到就各自找「短線（轉）偏多／偏空／中性」，依序看 stance.short、stance.label、摘要的標籤"""
-    m = re.fullmatch(r'短([多空中])長([多空中])', (short or '').strip())
-    if m: return DIR[m.group(1)], DIR[m.group(2)]
+    """回傳 (短線, 中線, 長線)。2026-12-12 Codex 檢視：12/09 的立場寫成「短線轉中性」（不是「短中長多」），舊的只認「短X長Y」，短線長線都記成空白、中性日漏掉。
+    先認「短X長Y」（中線另外找）；認不到就各自找「短線／中線／長線（轉）偏多／偏空／中性」，依序看 stance.short、stance.label、摘要的標籤。
+    2026-12-26 起 stance.label 固定寫「短線X・中線Y・長線Z」，三個都從那裡認得到"""
     def one(k):
         for t in (short, label, summ):
             q = re.search(k + r'(?:仍|還是|轉為|轉)?(?:偏([多空])|(中性))', t or '')
             if q: return DIR[q.group(1)] if q.group(1) else 'neu'
         return None
-    return one('短線'), one('長線')
+    m = re.fullmatch(r'短([多空中])長([多空中])', (short or '').strip())
+    if m: return DIR[m.group(1)], one('中線'), DIR[m.group(2)]
+    return one('短線'), one('中線'), one('長線')
 
 
 def row(n, close, leans=None, commit=None, ts=None):
     st = n.get('stance') or {}; sh = st.get('short') or ''; summ = n.get('summary') or ''
-    sst, slt = sides(sh, st.get('label'), summ)
-    why = lambda k: (re.search(k + r'(?:偏[多空中]性?|中性)[：:]\s*(.+?)\s*(?=(?:短線|長線)(?:偏[多空中]性?|中性)[：:]|轉折點[：:]|\n|$)', summ) or [None, None])[1]   # 摘要三句常接在同一行，切到下一個標籤為止；12/12 也認「短線中性：」
+    sst, smt, slt = sides(sh, st.get('label'), summ)
+    why = lambda k: (re.search(k + r'(?:偏[多空中]性?|中性)[：:]\s*(.+?)\s*(?=(?:短線|中線|長線)(?:偏[多空中]性?|中性)[：:]|轉折點[：:]|\n|$)', summ) or [None, None])[1]   # 摘要三句常接在同一行，切到下一個標籤為止；12/12 也認「短線中性：」
     kind = 'turning' if n['date'] >= '2026-12-06' else 'exit'
     W = [dict(label=w.get('label'), value=w.get('value'), dir=(None if not close or not isinstance(w.get('value'), (int, float)) else 'up' if w['value'] > close else 'down')) for w in n.get('watch') or []]
     lz = None
@@ -56,13 +58,13 @@ def row(n, close, leans=None, commit=None, ts=None):
         t = leans.get('today') or {}; v = [x if isinstance(x, str) else (x or {}).get('l') for x in t.values()]
         lz = dict(up=v.count('up'), down=v.count('down'), neu=v.count('neu'), n=len(v))
     return dict(date=n['date'], edition=n.get('edition'), rev=None, written_utc=ts or n.get('written_utc'), commit=commit, close=close,
-                st=sst, lt=slt, st_why=why('短線'), lt_why=why('長線'),
+                st=sst, lt=slt, st_why=why('短線'), lt_why=why('長線'), **(dict(mt=smt, mt_why=why('中線')) if smt else {}),   # 沒寫中線的舊版不多這兩欄，key 也就不變
                 headline=n.get('headline'), stance_label=st.get('label'), stance_short=sh or None, tone=st.get('tone'),
                 watch_kind=kind, watch=W, leans=lz, h=dict(st=7, lt=[30, 90, 365]))
 
 
 def key(r):   # 判斷「內容有沒有變」：只看讀者看得到的判讀內容
-    return hashlib.sha1(json.dumps([r[k] for k in ('headline', 'stance_label', 'stance_short', 'st_why', 'lt_why', 'watch')], ensure_ascii=False).encode()).hexdigest()[:12]
+    return hashlib.sha1(json.dumps([r[k] for k in ('headline', 'stance_label', 'stance_short', 'st_why', 'lt_why', 'watch')] + ([r['mt_why']] if r.get('mt') else []), ensure_ascii=False).encode()).hexdigest()[:12]
 
 
 def load():

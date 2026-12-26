@@ -23,6 +23,7 @@
 | 比特幣衍生品數據 | [bitcoin-derivatives/](https://daybreak.aronlab.dev/bitcoin-derivatives/) | [zh-hans/bitcoin-derivatives/](https://daybreak.aronlab.dev/zh-hans/bitcoin-derivatives/) | [en/bitcoin-derivatives/](https://daybreak.aronlab.dev/en/bitcoin-derivatives/) |
 | 比特幣數據與指標（每張圖一頁） | [charts/](https://daybreak.aronlab.dev/charts/) | [zh-hans/charts/](https://daybreak.aronlab.dev/zh-hans/charts/) | [en/charts/](https://daybreak.aronlab.dev/en/charts/) |
 | 比特幣行情分析（每日簡報） | [brief/](https://daybreak.aronlab.dev/brief/) | [zh-hans/brief/](https://daybreak.aronlab.dev/zh-hans/brief/) | [en/brief/](https://daybreak.aronlab.dev/en/brief/) |
+| 比特幣週報（每週一頁） | [week/](https://daybreak.aronlab.dev/week/) | [zh-hans/week/](https://daybreak.aronlab.dev/zh-hans/week/) | [en/week/](https://daybreak.aronlab.dev/en/week/) |
 
 **[繁體中文](#繁體中文) · [English](#english)**
 
@@ -54,7 +55,7 @@
 
 - **首頁** `/`：Daybreak 是什麼、今天的結論。
 - **數據頁** `/app/`：「今天」加上六個問題各一頁（週期、價位、賣壓、買盤、槓桿、怎麼做），一百多張指標卡，每張有偏多／偏空／中性和理由；手機底部分頁列，桌面頂部分頁。
-- **單頁**：每張圖 `/charts/<代號>/`、每日簡報 `/brief/<日期>/`、上面的主題頁、RSS `/feed.xml`。部署時由 `pipeline/next/pages.py` 產生，不進倉庫；英文在 `/en/` 底下，簡體在 `/zh-hans/` 底下。
+- **單頁**：每張圖 `/charts/<代號>/`、每日簡報 `/brief/<日期>/`、週報 `/week/<年-W週>/`（2026-12-26 起；`pipeline/next/weekly.py` 從已發布的日報整理：立場有沒有改、每天的頭條、結案的發現、轉折價位後來怎樣）、上面的主題頁、RSS `/feed.xml`。部署時由 `pipeline/next/pages.py` 產生，不進倉庫；英文在 `/en/` 底下，簡體在 `/zh-hans/` 底下。
 - **語言**：繁／简／EN。數據頁的簡體由瀏覽器即時轉換（`assets/hans.js`），單頁和主題頁部署時轉好（`pipeline/next/hans.py`）。
 
 ## 出場框架
@@ -555,6 +556,7 @@ docs/CRON_JOB.md         cron-job.org 準時觸發的設定步驟
 | Bitcoin derivatives data | [bitcoin-derivatives/](https://daybreak.aronlab.dev/bitcoin-derivatives/) | [zh-hans/bitcoin-derivatives/](https://daybreak.aronlab.dev/zh-hans/bitcoin-derivatives/) | [en/bitcoin-derivatives/](https://daybreak.aronlab.dev/en/bitcoin-derivatives/) |
 | Bitcoin data and indicators (one page per chart) | [charts/](https://daybreak.aronlab.dev/charts/) | [zh-hans/charts/](https://daybreak.aronlab.dev/zh-hans/charts/) | [en/charts/](https://daybreak.aronlab.dev/en/charts/) |
 | Bitcoin market analysis (daily brief) | [brief/](https://daybreak.aronlab.dev/brief/) | [zh-hans/brief/](https://daybreak.aronlab.dev/zh-hans/brief/) | [en/brief/](https://daybreak.aronlab.dev/en/brief/) |
+| Bitcoin weekly review (one page a week) | [week/](https://daybreak.aronlab.dev/week/) | [zh-hans/week/](https://daybreak.aronlab.dev/zh-hans/week/) | [en/week/](https://daybreak.aronlab.dev/en/week/) |
 
 > **What follows is developer documentation.** The new home page has been live since 2026-11-11 (built by `pipeline/next/build.py`, see `pipeline/next/README.md`); the old site was removed from the repository on 2026-11-17. Some sections from “The exit plan” on still describe the old site; the code and the changelog take precedence.
 
@@ -562,7 +564,7 @@ docs/CRON_JOB.md         cron-job.org 準時觸發的設定步驟
 
 - **Home** `/`: what Daybreak is and today's conclusion.
 - **Data app** `/app/`: “Today” plus one page for each of the six questions (cycle, levels, selling, demand, leverage, what to do), over a hundred indicator cards, each marked bullish, bearish or neutral with a reason; a bottom tab bar on phones, top tabs on desktop.
-- **Single pages**: one per chart at `/charts/<code>/`, one per daily brief at `/brief/<date>/`, the topic pages above, and the feed at `/feed.xml`. Written at deploy time by `pipeline/next/pages.py` and not committed; English lives under `/en/`, Simplified Chinese under `/zh-hans/`.
+- **Single pages**: one per chart at `/charts/<code>/`, one per daily brief at `/brief/<date>/`, one per week at `/week/<year-Wnn>/` (since 2026-12-26; `pipeline/next/weekly.py` compiles it from the published briefs: whether the view changed, each day's headline, findings that closed, what happened to the turning levels), the topic pages above, and the feed at `/feed.xml`. Written at deploy time by `pipeline/next/pages.py` and not committed; English lives under `/en/`, Simplified Chinese under `/zh-hans/`.
 - **Languages**: Traditional Chinese, Simplified Chinese, English. The app converts to Simplified in the browser (`assets/hans.js`); single and topic pages are converted at deploy time (`pipeline/next/hans.py`).
 
 ### The exit plan
