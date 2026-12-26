@@ -15,6 +15,31 @@
    "thread": "ours",
    "posted": "",
    "kind": "followup",
+   "author": "laochen128",
+   "followers": 6106,
+   "id": "2136635907071787486",
+   "url": "https://x.com/laochen128/status/2136635907071787486",
+   "summary": "觀點：ETF 買得猛，收盤價卻縮回去一截",
+   "angle": "ETF 那筆是放假前一天買的，昨天休市沒進場",
+   "sources": "data/notes.json 12/25：ETF 12/24 淨流入 2.817 億美元、12/25 休市；盤中最高 51,340、收盤 49,865",
+   "reply": "ETF 那筆是放假前買的，昨天休市沒它的份\n衝過五萬一之後感覺就有點沒力了",
+   "note": "原創底下（12/25 日報）",
+   "n": 5,
+   "take": "ETF 那筆是放假前一天買的，昨天休市沒進場",
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "thread": "ours",
+   "posted": "",
+   "kind": "followup",
    "author": "yabuliskiclub",
    "followers": 3364,
    "id": "2136529371376849384",
@@ -26,7 +51,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）；同一人在這則底下的另一則留言另外回",
    "n": 4,
    "take": "這兩天吃下來了，衝過五萬一又被賣回來，上面還有人在賣",
-   "order": 1
+   "order": 2
   },
   {
    "lang": "zh",
@@ -51,7 +76,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）",
    "n": 3,
    "take": "目前還沒急著走，回本的人賣出的量沒變多",
-   "order": 2
+   "order": 3
   },
   {
    "lang": "zh",
@@ -76,7 +101,7 @@
    "note": "原創底下（12/25 一個月持有者成本那則）",
    "n": 2,
    "take": "接他的感慨，不放數據",
-   "order": 3
+   "order": 4
   },
   {
    "lang": "zh",
@@ -101,7 +126,7 @@
    "note": "原創底下（12/24 日報）",
    "n": 1,
    "take": "同意看週一；補放假前那天 ETF 已經進來一大筆",
-   "order": 4
+   "order": 5
   }
  ]
 }
