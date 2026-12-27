@@ -67,6 +67,8 @@ runs:
         # 2026-11-25 簡體版要 OpenCC（pipeline/next/hans.py）；裝不起來就只出繁體和英文（首頁和數據頁的簡體是瀏覽器裡轉的，不靠這一步）
         python3 -m pip install --quiet --break-system-packages opencc-python-reimplemented==0.1.7 || echo "::warning::opencc not installed; no zh-Hans pages"
         (cd "$SRC" && python3 pipeline/next/pages.py --out "$SITE") || echo "::warning::pages.py failed; deploying without chart/brief pages"
+        # 2026-12-27 給助理和程式讀的結構化資料：data/agent.json 和 data/series/<圖代號>.json（見 agent.py）。只寫進上傳的資料夾；失敗不擋網站上線
+        (cd "$SRC" && python3 pipeline/next/agent.py --out "$SITE") || echo "::warning::agent.py failed; deploying without data/agent.json"
         # 2026-11-15 使用者：「影片移出程式庫」。案例頁的展示影片放在 Release「media」，部署時下載回原本的路徑，網址不變
         gh release download media --repo "$REPO" -p showcase.mp4 -D "$SITE/case-study/img" --clobber
         test -s "$SITE/case-study/img/showcase.mp4"

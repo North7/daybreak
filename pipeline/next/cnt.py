@@ -5,8 +5,9 @@
 每個資料日最後的張數記在 data/leans.json 的 cnt，之後重建那一天的簡報頁（pages.py）才不會退回舊數字。"""
 import re
 HZ = {'短': 's', '中': 'm', '長': 'l', 'short': 's', 'mid': 'm', 'medium': 'm', 'long': 'l'}
-ZH = re.compile(r'(短|中|長)線指標 ?(\d+) ?張(?:裡|中)?有 ?(\d+) ?張偏(空|多)')
-EN = re.compile(r'\b(\d+) of (?:the )?(\d+) (short|mid|medium|long)-term indicators( are| lean| now)? (bearish|bullish)\b')
+# 2026-12-27 英文也寫 charts（12/26 那期漏換，中文 12 張、英文停在 10 張）；同一句後面接的第二個張數（「、1 張偏多」「and 1 bullish」）一起換
+ZH = re.compile(r'(短|中|長)線指標 ?(\d+) ?張(?:裡|中)?有 ?(\d+) ?張偏(空|多)(?:(、|，)(\d+) ?張偏(空|多))?')
+EN = re.compile(r'\b(\d+) of (the |our )?(\d+) (short|mid|medium|long)-term (indicators|charts)( are| lean| now)? (bearish|bullish)\b(?:( and |, )(\d+) (bearish|bullish)\b)?')
 
 
 def counts(chapters):
@@ -30,7 +31,7 @@ def fix(t, C):
     def one(h, w):
         c = C.get(HZ[h]); return (sum(c.values()), c['down' if w in ('空', 'bearish') else 'up']) if c else None
     def z(m):
-        r = one(m[1], m[4]); return '%s線指標 %d 張有 %d 張偏%s' % (m[1], r[0], r[1], m[4]) if r else m[0]
+        r = one(m[1], m[4]); return '%s線指標 %d 張有 %d 張偏%s%s' % (m[1], r[0], r[1], m[4], '%s%d 張偏%s' % (m[5], one(m[1], m[7])[1], m[7]) if m[5] else '') if r else m[0]
     def e(m):
-        r = one(m[3], m[5]); return '%d of %d %s-term indicators%s %s' % (r[1], r[0], m[3], m[4] or '', m[5]) if r else m[0]
+        r = one(m[4], m[7]); return '%d of %s%d %s-term %s%s %s%s' % (r[1], m[2] or '', r[0], m[4], m[5], m[6] or '', m[7], '%s%d %s' % (m[8], one(m[4], m[10])[1], m[10]) if m[8] else '') if r else m[0]
     return EN.sub(e, ZH.sub(z, t))
