@@ -1,16 +1,16 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/sthpnl",
-   "chart": "data/picks/onchain-sthpnl.png",
-   "chart_en": "data/picks/onchain-sthpnl-en.png",
+   "id": "flows/etfcost",
+   "chart": "data/picks/flows-etfcost.png",
+   "chart_en": "data/picks/flows-etfcost-en.png",
    "name": {
-    "zh": "短期持有者已實現獲利與已實現虧損",
-    "en": "Short-Term Holder Realized Profit and Loss"
+    "zh": "ETF 持有者成本",
+    "en": "ETF holder cost basis"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=pnlr"
+   "link": "https://daybreak.aronlab.dev/app/?k=etfcost"
   }
  ]
 }
