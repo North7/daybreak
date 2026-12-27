@@ -382,6 +382,26 @@ if _sc:
     eq('山稜：對當天的成本（中間照直線補）、今天用收盤和最新成本、90 天以外和之後的不算', ([(a, round(v, 4)) for a, v in _r9[0]], _r9[1:]), ([(10, 0.0), (5, 0.0), (0, 0.6931)], (200.0, 100.0)))
     eq('每日收盤檔讀不到也畫得出來', len(_sc.ridge(_L9, None)[0]), 1)
 
+# ── 28. 每日判斷的自我改進試跑（2026-12-27 使用者同意先試跑）：評分固定、只用當天以前的資料、只判一次 ──
+sys.path.insert(0, os.path.join(R, 'pipeline', 'shadow'))
+import shadow as _sh, score as _sq
+_dy = [_sq.add('2027-01-01', i) for i in range(120)]
+_pz = {}; _c = 100.0
+for _i, _d in enumerate(_dy): _c *= .97 if (_i // 7) % 2 == 0 else 1.03; _pz[_d] = _c   # 一週跌一週漲
+_pb = {d: 'down' for d in _dy}; _good = {d: 'down' if (_i // 7) % 2 == 0 else 'up' for _i, d in enumerate(_dy)}
+eq('短線：不重疊的結果不夠就等，夠了而且真的比較好才過關', [_sq.stance(_pb, _good, _pz, _dy[0], t_, 1)['res'] for t_ in (_dy[40], _dy[-1])], [None, 'pass'])
+eq('短線：同時試很多條，同樣的成績就不夠', _sq.stance(_pb, _good, _pz, _dy[0], _dy[-1], 10 ** 5)['res'], 'fail')
+eq('短線：和原本完全一樣，等滿 26 週作廢', _sq.stance(_pb, _pb, _pz, _dy[0], _sq.add(_dy[0], 182), 1)['res'], 'void')
+_fv = [dict(d=_dy[i], ok=i % 4 != 0 if i % 3 else i % 4 == 0, kinds=['combo'] if i % 3 == 0 else ['level'], lean='bear') for i in range(90)]
+eq('發現：開始之前的不算、滿 8 週才判', [_sq.findings(_fv, _sh.skip(dict(f='kind', v='combo')), s_, t_, 1)['res'] for s_, t_ in ((_dy[0], _dy[30]), (_dy[0], _dy[89]), (_dy[80], _dy[89]))], [None, 'pass', None])
+_de = [dict(d=d, st='down', v=dict(s=[5, 10, 5])) for d in _dy]
+eq('改過的判讀只看當天以前：把後面的價格換掉，前面不變', [[_sh.variant(r_, _de, p_)[_dy[60]] for r_ in _sh.GRID if r_['t'] == 'st'] for p_ in (_pz, {d: (v if d <= _dy[60] else 1.0) for d, v in _pz.items()})][0], [_sh.variant(r_, _de, {d: (v if d <= _dy[60] else 1.0) for d, v in _pz.items()})[_dy[60]] for r_ in _sh.GRID if r_['t'] == 'st'])
+eq('新方向連續 3 期才改口', list(_sh.variant(dict(t='st', f='wait', k=3), [dict(d=_dy[i], st=x) for i, x in enumerate(['down', 'up', 'down', 'up', 'up', 'up', 'up'])], {}).values()), ['down'] * 5 + ['up'] * 2)
+_op = dict(ev='open', id='T01', on=_dy[0], start=_dy[1], rule=dict(t='st', f='vote', q=.3), scorer='舊的')
+eq('評分檔改過，進行中的試跑作廢', [x['res'] for x in _sh.closed_now([_op], _de, _pz, [], _dy[20])[0]], ['void'])
+_tr = _sh.rl(_sh.TRIALS); _id = [t_['id'] for t_ in _tr if t_['ev'] == 'open']
+eq('試跑記錄：編號不重複、規則都在固定清單裡、從登記隔天開始', (len(_id) == len(set(_id)), all(t_['rule'] in _sh.GRID and t_['start'] > t_['on'] for t_ in _tr if t_['ev'] == 'open')), (True, True))
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

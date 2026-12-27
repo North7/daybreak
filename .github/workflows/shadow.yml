@@ -1,0 +1,39 @@
+name: Self-improvement trial
+
+# 2026-12-27 使用者同意先試跑：每週一替每日判斷找一個弱點、登記一條修改，只在背後記錄（pipeline/shadow/）。
+# 和每日流程、建站、部署完全分開：只提交 pipeline/shadow/ 裡的三個檔；這個資料夾不會發到網站，用內建 token 推送也不會觸發部署。
+# 有一條過關時開一張 issue 問要不要採用，不會自己採用。
+on:
+  schedule:
+    - cron: "30 4 * * 1"   # 週一 04:30 UTC：週日那一期已經寫好，避開每日流程
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: shadow-trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 記錄、評分、提案
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/shadow/shadow.py --apply
+      - name: Commit
+        run: |
+          git config user.name "apogee-bot"
+          git config user.email "apogee-bot@users.noreply.github.com"
+          git add pipeline/shadow/days.jsonl pipeline/shadow/trials.jsonl pipeline/shadow/STATUS.md
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "shadow: 自我改進試跑每週記錄"
+          bash .github/ci_push.sh
