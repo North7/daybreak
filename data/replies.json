@@ -13,56 +13,6 @@
    "known": null,
    "status": "send",
    "posted": "",
-   "kind": "new",
-   "thread": null,
-   "reply": "應該還敢吧，都自己打叉再補一句 lol 了，猜錯頂多明年再補一次",
-   "author": "haitang_in_web3",
-   "followers": 1675,
-   "id": "2137077908468343160",
-   "summary": "聊天：Haseeb 對自己 2026 年預測的答案，問他還敢不敢報年底價",
-   "angle": "回答他最後問的，接 lol",
-   "sources": "無數字",
-   "note": "搭子（10 天裡 3 天在我們原創底下留言）；1,675 粉；發文 1 小時；今天第 3 則（上限 3）",
-   "take": "回答他最後問的，接 lol",
-   "url": "https://x.com/haitang_in_web3/status/2137077908468343160",
-   "n": 140,
-   "order": 1
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "posted": "",
-   "kind": "new",
-   "thread": null,
-   "reply": "上午 49,734 那一下其實有越過 49,697，沒留住而已，我會偏薄量那邊一點",
-   "author": "yabuliskiclub",
-   "followers": 3406,
-   "id": "2137052526075916447",
-   "summary": "分析數據兼提問：守住 49,000 是蓄勢還是薄量裡的假穩",
-   "angle": "用他自己列的高點回答，偏向薄量",
-   "sources": "49,734、49,697 是他原文的數字",
-   "note": "搭子（10 天裡 8 天在我們原創底下留言）；3,406 粉；發文 2.5 小時；今天第 2 則",
-   "take": "用他自己列的高點回答，偏向薄量",
-   "url": "https://x.com/yabuliskiclub/status/2137052526075916447",
-   "n": 141,
-   "order": 2
-  },
-  {
-   "lang": "zh",
-   "style": "口語版",
-   "quote_own": null,
-   "tone": null,
-   "name": "",
-   "image": null,
-   "known": null,
-   "status": "send",
-   "posted": "",
    "kind": "followup",
    "thread": "ours",
    "reply": "嗯，沒人倒也沒人接，最近就是這種盤，看久了有點悶",
@@ -76,7 +26,7 @@
    "take": "同意接的人少，回一句看盤感受",
    "url": "https://x.com/OJBK_Global/status/2137076713989558546",
    "n": 123,
-   "order": 3
+   "order": 1
   },
   {
    "lang": "zh",
@@ -101,7 +51,7 @@
    "take": "平均成本底下差很多，先關的是舊機器",
    "url": "https://x.com/Cc_ETHH/status/2137073957501272074",
    "n": 124,
-   "order": 4
+   "order": 2
   },
   {
    "lang": "zh",
@@ -126,7 +76,7 @@
    "take": "接首尾差距，問墊底那個虧在哪",
    "url": "https://x.com/Vincent42_biu/status/2137056963787956289",
    "n": 125,
-   "order": 5
+   "order": 3
   },
   {
    "lang": "zh",
@@ -151,7 +101,7 @@
    "take": "接手癢，講跌和橫盤兩種心情",
    "url": "https://x.com/KuKu_Web3/status/2137073047937147168",
    "n": 126,
-   "order": 6
+   "order": 4
   },
   {
    "lang": "zh",
@@ -176,7 +126,7 @@
    "take": "補聖誕節那天和隔天的量",
    "url": "https://x.com/Lycore0808/status/2137078165143240833",
    "n": 127,
-   "order": 7
+   "order": 5
   },
   {
    "lang": "zh",
@@ -201,7 +151,7 @@
    "take": "接「牛市正常回調」那一派，講自己不太同意",
    "url": "https://x.com/Aellyy8/status/2137066030401024259",
    "n": 128,
-   "order": 8
+   "order": 6
   },
   {
    "lang": "zh",
@@ -226,7 +176,7 @@
    "take": "不評倉位，接「接飛刀和抄底」這兩種說法",
    "url": "https://x.com/pgrzc/status/2137012724119093705",
    "n": 129,
-   "order": 9
+   "order": 7
   },
   {
    "lang": "zh",
@@ -251,7 +201,7 @@
    "take": "問手動匯出之後有新資產要不要再匯",
    "url": "https://x.com/A9touyan/status/2137021627242299802",
    "n": 130,
-   "order": 10
+   "order": 8
   },
   {
    "lang": "zh",
@@ -276,7 +226,7 @@
    "take": "接「忌開市」",
    "url": "https://x.com/laogao_tw/status/2137017697737318664",
    "n": 131,
-   "order": 11
+   "order": 9
   },
   {
    "lang": "zh",
@@ -301,7 +251,7 @@
    "take": "不猜價，回答盤薄不薄",
    "url": "https://x.com/Hwqpixk/status/2137048426122510499",
    "n": 132,
-   "order": 12
+   "order": 10
   },
   {
    "lang": "zh",
@@ -326,7 +276,7 @@
    "take": "站在有錢人那邊想，換黃金不一定是錯",
    "url": "https://x.com/hggvd393107/status/2136863252151939367",
    "n": 133,
-   "order": 13
+   "order": 11
   },
   {
    "lang": "zh",
@@ -351,7 +301,7 @@
    "take": "24 號是半天盤，等完整交易日",
    "url": "https://x.com/FeixiangHu/status/2137051253670862866",
    "n": 134,
-   "order": 14
+   "order": 12
   },
   {
    "lang": "zh",
@@ -376,7 +326,7 @@
    "take": "同意看倉位那段，講升級難在大家要同意",
    "url": "https://x.com/xiaowangye_xc/status/2137013982791868706",
    "n": 135,
-   "order": 15
+   "order": 13
   },
   {
    "lang": "zh",
@@ -401,7 +351,7 @@
    "take": "補他那條支撐昨天盤中的實際高低點",
    "url": "https://x.com/chogori300/status/2137003859562405930",
    "n": 136,
-   "order": 16
+   "order": 14
   },
   {
    "lang": "zh",
@@ -426,7 +376,7 @@
    "take": "接照片裡徐明星和何一",
    "url": "https://x.com/GlyndaS97866064/status/2137082782480552014",
    "n": 137,
-   "order": 17
+   "order": 15
   },
   {
    "lang": "zh",
@@ -451,7 +401,7 @@
    "take": "接「我跑不掉了」",
    "url": "https://x.com/ZDX1450190/status/2137078785455567240",
    "n": 138,
-   "order": 18
+   "order": 16
   },
   {
    "lang": "zh",
@@ -478,6 +428,56 @@
    "take": "用今年聖誕節和隔天的量回答他最後那題",
    "url": "https://x.com/bc1qsnow/status/2137066336757162106",
    "n": 139,
+   "order": 17
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "posted": "",
+   "kind": "new",
+   "thread": null,
+   "reply": "應該還敢吧，都自己打叉再補一句 lol 了，猜錯頂多明年再補一次",
+   "author": "haitang_in_web3",
+   "followers": 1675,
+   "id": "2137077908468343160",
+   "summary": "聊天：Haseeb 對自己 2026 年預測的答案，問他還敢不敢報年底價",
+   "angle": "回答他最後問的，接 lol",
+   "sources": "無數字",
+   "note": "搭子（10 天裡 3 天在我們原創底下留言）；1,675 粉；發文 1 小時；今天第 3 則（上限 3）",
+   "take": "回答他最後問的，接 lol",
+   "url": "https://x.com/haitang_in_web3/status/2137077908468343160",
+   "n": 140,
+   "order": 18
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "posted": "",
+   "kind": "new",
+   "thread": null,
+   "reply": "上午 49,734 那一下其實有越過 49,697，沒留住而已，我會偏薄量那邊一點",
+   "author": "yabuliskiclub",
+   "followers": 3406,
+   "id": "2137052526075916447",
+   "summary": "分析數據兼提問：守住 49,000 是蓄勢還是薄量裡的假穩",
+   "angle": "用他自己列的高點回答，偏向薄量",
+   "sources": "49,734、49,697 是他原文的數字",
+   "note": "搭子（10 天裡 8 天在我們原創底下留言）；3,406 粉；發文 2.5 小時；今天第 2 則",
+   "take": "用他自己列的高點回答，偏向薄量",
+   "url": "https://x.com/yabuliskiclub/status/2137052526075916447",
+   "n": 141,
    "order": 19
   },
   {
