@@ -40,6 +40,10 @@
   }
   function getText(u) { return fetch(ROOT + u + '?t=' + T).then(function (r) { if (!r.ok) throw r.status; return r.text(); }); }
   function copy(t) { try { return navigator.clipboard.writeText(t); } catch (e) { return Promise.reject(e); } }
+  function copySync(t) {   // 馬上要切到新分頁時用：當下就複製完，不等 clipboard API（分頁一失焦它可能會被擋）
+    var ta = document.createElement('textarea'), ok = false; ta.value = t; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+  }
   var toastT;
   function toast(msg) { var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 2200); }
   function fans(n) { return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 萬粉' : Number(n || 0).toLocaleString() + ' 粉'; }
@@ -319,7 +323,7 @@
            w = weight(tx) + (m === 'quote' ? 23 : 0);
       var cnt = '<div class="count"><span>' + (m === 'quote' ? '引用發文 · 算原創、計入首頁曝光' + (x.long ? ' · 長文，X 先顯示前 280 字左右' : '') : '回覆') + '</span><span class="' + (w > lim ? 'over' : '') + '">' + w + ' / ' + (lim === 25000 ? '25,000' : lim) + '</span></div>';
       var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
-        : m === 'reply' ? '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?in_reply_to=' + x.id + '&text=' + encodeURIComponent(tx)) + '" target="_blank" rel="noopener">在 X 回覆</a>'
+        : m === 'reply' ? '<a class="btn primary" data-act="openfull" data-k="' + kk + '" href="' + esc(x.url) + '" target="_blank" rel="noopener">複製並打開全文</a>'   // 2026-12-27 使用者「開全文」：電腦版也先進貼文頁看完再貼，不直接開回覆框
         : '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?text=' + encodeURIComponent(tx) + '&url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">引用發文</a>';
       return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + (x.angle ? '<p class="angle">' + esc(x.angle) + '</p>' : '') + cnt + textBlock(tx, x.long) +
         (im ? '<div class="imgs small"><img src="' + im + '" alt="" loading="lazy"></div>' : '') +
@@ -418,6 +422,11 @@
     if (act === 'copy') { copy(TEXT[b.dataset.k] || '').then(function () { toast('已複製'); }, function () { toast('複製失敗'); }); return; }
     if (act === 'post') { postX(b.dataset.k, b); nudge(card); return; }
     if (act === 'open') { copy(TEXT[b.dataset.k] || '').catch(function () {}); nudge(card); return; }   // 不擋預設：連結照常打開（手機會跳到 X App）
+    if (act === 'openfull') {   // 不擋預設：新分頁打開貼文全文頁
+      if (copySync(TEXT[b.dataset.k] || '')) toast('文字已複製，到貼文底下貼上');
+      else copy(TEXT[b.dataset.k] || '').catch(function () { toast('沒複製到，回來按「複製文字」'); });
+      nudge(card); return;
+    }
     if (act === 'intent') { nudge(card); return; }
     if (act === 'app') { copy(TEXT[b.dataset.k] || '').catch(function () {}); toast('文字已複製；配圖先按「存圖」，再從相簿加'); nudge(card); return; }   // 不擋預設：twitter:// 打開 X App 發文框
     if (act === 'save') {
