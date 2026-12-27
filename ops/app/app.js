@@ -293,9 +293,9 @@
   function rfilter(x) {
     return RFILTER === 'all' || (RFILTER === 'follow' && x.kind === 'followup') || (RFILTER === 'new' && x.kind !== 'followup') || (RFILTER === 'quote' && (x.mode === 'quote' || (x.quote && !x.reply)));
   }
-  // 2026-12-27 使用者：x.com 網址在手機上會被 X App 開成「為你推薦」（原帖只排在最上面、字還被截掉），改用 App 自己的連結直接開貼文頁。
-  // 卡片裡「在 X 看原文」留 x.com 網址當備用（App 打不開時用）。
-  function appUrl(x) { return /^\d+$/.test(String(x.id)) ? 'twitter://status?id=' + x.id : x.url; }
+  // 2026-12-27：手機按鈕試過 twitter://status?id=，X App 照樣落在「為你推薦」，瀏覽器還會跳「不斷嘗試開啟另一個應用程式」，已撤回，別再試
+  // posted 空白時（12/27 整份都空，卡片顯示 NaN 天前）從貼文 ID 算時間
+  function postedAt(x) { return x.posted || (/^\d{15,}$/.test(String(x.id)) ? Math.floor(Number(x.id) / 4194304) + 1288834974657 : ''); }
   function replyCard(x, i) {
     var k = replyKey(x), dn = isDone(k), sk = isSkip(k), skip = x.status === 'skip', t = x.reply || '', q = x.quote || '';
     var modes = []; if (t) modes.push('reply'); if (q) modes.push('quote');
@@ -308,7 +308,7 @@
       (x.kind !== 'followup' && (x.followers || 0) >= 30000 ? '<span class="tag">不用關注</span>' : '') +   // 2026-12-16 使用者（RULES 第 2 節）：3 萬粉以上按人算只回關 6%，留言時不順便關注；先寫 1 萬，同日使用者要衝追蹤數改 3 萬（1–3 萬粉回關 17%）
       '<span class="tag blue" data-v="' + x.id + '" hidden>藍勾</span>';   // 2026-12-15：角度越寫越長，塞在標籤膠囊裡會斷成兩行，改放進卡片裡回覆上方
     var h = '<button class="card-h" data-act="toggle"><span class="who"><span class="ord">' + x.n + '</span><span class="name">@' + esc(x.author) + '</span>' +
-      '<span class="fans">' + fans(x.followers) + ' · ' + ago(x.posted) + '</span>' + tags + '<span class="line2">' + esc(x.summary || '') + '</span></span>' +
+      '<span class="fans">' + fans(x.followers) + ' · ' + ago(postedAt(x)) + '</span>' + tags + '<span class="line2">' + esc(x.summary || '') + '</span></span>' +
       (dn ? '<span class="state ok">已回</span>' : sk ? '<span class="state">不回</span>' : '') + '<span class="chev">›</span></button>';
     var b = '<div class="orig fold" id="o' + x.id + '">' + esc(x.summary) + '<span class="m">摘要（點開後讀原文）</span></div>' +
       '<button class="linkish" data-act="unfold-orig" hidden>展開原文</button> <a class="orig-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">在 X 看原文 ↗</a>';
@@ -318,7 +318,7 @@
       var tx = m === 'reply' ? t : q, kk = k + '|' + m, lim = m === 'quote' && x.long ? 25000 : (m === 'reply' && (x.followers || 0) >= 30000 ? 420 : 280),   // 2026-11-30 使用者：大帳號回覆字數提高（3 萬粉以上 420）
            w = weight(tx) + (m === 'quote' ? 23 : 0);
       var cnt = '<div class="count"><span>' + (m === 'quote' ? '引用發文 · 算原創、計入首頁曝光' + (x.long ? ' · 長文，X 先顯示前 280 字左右' : '') : '回覆') + '</span><span class="' + (w > lim ? 'over' : '') + '">' + w + ' / ' + (lim === 25000 ? '25,000' : lim) + '</span></div>';
-      var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(appUrl(x)) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
+      var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
         : m === 'reply' ? '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?in_reply_to=' + x.id + '&text=' + encodeURIComponent(tx)) + '" target="_blank" rel="noopener">在 X 回覆</a>'
         : '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?text=' + encodeURIComponent(tx) + '&url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">引用發文</a>';
       return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + (x.angle ? '<p class="angle">' + esc(x.angle) + '</p>' : '') + cnt + textBlock(tx, x.long) +
