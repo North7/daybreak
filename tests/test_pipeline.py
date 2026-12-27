@@ -273,15 +273,16 @@ _pg = open(os.path.join(R, 'pipeline', 'next', 'page.html'), encoding='utf-8').r
 eq('選擇器沒有多打引號（12/08–12/25「每張圖怎麼說」點了沒反應）', _re2.findall(r"""\[data-[a-z]+=""['"]""", _pg), [])
 
 # ── 21. 2026-12-26 日報裡的張數跟著網站最後的張數（cnt.py）──
-import cnt as _cn
+import cnt as _cn, re as _re2
 _v = lambda k, h, t, **a: dict(dict(k=k, say=dict(items=[dict(view=1, tone=t, hr=h)])), **a)
 _ch = [dict(id='today', groups=[dict(charts=[_v('x', 's', 'up')])]), dict(id='buy', groups=[dict(charts=[_v('a', 's', 'down'), _v('b', 's', 'down'), _v('c', 's', 'neu'), _v('d', 'l', 'up'), _v('a', 's', 'down'), _v('e', 's', 'up', na=1)]), dict(lab=1, charts=[_v('f', 's', 'up')])])]
 _C = _cn.counts(_ch); eq('張數：研究庫、沒資料、重複、今天頁不算', _C, dict(s=dict(up=0, down=2, neu=1), l=dict(up=1, down=0, neu=0)))
 eq('中文張數換掉，其他字不動', _cn.fix('短線偏空：短線指標 35 張有 11 張偏空，但…。長線指標 31 張有 14 張偏多，價格 35 張', _C), '短線偏空：短線指標 3 張有 2 張偏空，但…。長線指標 1 張有 1 張偏多，價格 35 張')
 eq('英文張數', _cn.fix('Short-term bearish: 11 of 35 short-term indicators are bearish, with 14 of 31 long-term indicators bullish and 5 of 9', _C), 'Short-term bearish: 2 of 3 short-term indicators are bearish, with 1 of 1 long-term indicators bullish and 5 of 9')
+eq('英文寫 charts、後面接第二個張數（12/26 那期漏換）', [_cn.fix('with 10 of 36 long-term charts bearish and 3 bullish, 10 of our 36 short-term charts bearish;', _C), _cn.fix('短線指標 36 張有 10 張偏空、5 張偏多，', _C)], ['with 0 of 1 long-term charts bearish and 1 bullish, 2 of our 3 short-term charts bearish;', '短線指標 3 張有 2 張偏空、0 張偏多，'])
 eq('沒有張數就照原文', _cn.fix('中線指標 50 張有 27 張偏空', _C), '中線指標 50 張有 27 張偏空')
 _n = json.load(open(os.path.join(R, 'data', 'notes.json'), encoding='utf-8')); _ne = json.load(open(os.path.join(R, 'data', 'notes.en.json'), encoding='utf-8'))
-eq('這一期寫的張數都換得到（寫法變了要改 cnt.py）', [_n['summary'].count('張有') == len(_cn.ZH.findall(_n['summary'])), _ne['summary'].count('-term indicators') == len(_cn.EN.findall(_ne['summary']))], [True, True])
+eq('這一期寫的張數都換得到（寫法變了要改 cnt.py）', [_n['summary'].count('張有') == len(_cn.ZH.findall(_n['summary'])), len(_re2.findall(r'\d+ (?:short|mid|medium|long)-term (?:\w+ )?(?:indicators|charts|gauges|readings)', _ne['summary'])) == len(_cn.EN.findall(_ne['summary']))], [True, True])
 import flipstate as _fs
 eq('張數按日期留著', _fs.update(_fs.update({}, '2026-12-24', {}, None, _C), '2026-12-25', {}, None, None)['cnt'], {'2026-12-24': _C})
 
