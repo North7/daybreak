@@ -15,6 +15,81 @@
    "posted": "",
    "kind": "new",
    "thread": null,
+   "author": "jiamiying",
+   "followers": 50443,
+   "id": "2136980410458616085",
+   "reply": "方向那邊我會猜空單多一點，昨天永續是賣的比買的多，價格跌、部位又加上去，不太像有人在抄底",
+   "summary": "分析數據：衝 5 萬沒有現貨買盤確認，BTC 跌價增倉，新槓桿的方向還要確認",
+   "angle": "接他說「方向仍需確認」的那批新增持倉，補永續吃單是淨賣",
+   "sources": "notes.json 12/26：永續吃單單日淨賣 2,986 顆、全市場未平倉一天 +1.7%、價格 −1.1%，發現寫「新開的多半是空單」；文中不放數字",
+   "note": "★ 2 小時內，截止 10:20；discover.py 自己找；在 @Murphychen888 留言區；50,443 粉；發文 0.5 小時；大帳號第一次試；不用順便關注",
+   "take": "接他說「方向仍需確認」的那批新增持倉，補永續吃單是淨賣",
+   "url": "https://x.com/jiamiying/status/2136980410458616085",
+   "n": 8,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "posted": "",
+   "kind": "new",
+   "thread": null,
+   "author": "00xLeo",
+   "followers": 1000,
+   "id": "2136841849268740470",
+   "reply": "我比較好奇他那五千顆是什麼時候買的，拿了很多年才換，跟今年才追進來就換，意思差很多",
+   "summary": "觀點：巨鯨把 5,105 顆 BTC 換成 ETH 還質押，代表他覺得 ETH 性價比更高",
+   "angle": "接他從換倉推想法那段，問那批 BTC 的來歷",
+   "sources": "五千顆是他原文寫的",
+   "note": "discover.py 自己找；在 @yff5188 留言區；1,000 粉；發文 9.6 小時；3 萬粉以下，順便關注",
+   "take": "接他從換倉推想法那段，問那批 BTC 的來歷",
+   "url": "https://x.com/00xLeo/status/2136841849268740470",
+   "n": 9,
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "status": "send",
+   "posted": "",
+   "kind": "new",
+   "thread": null,
+   "author": "longzong51888",
+   "followers": 8342,
+   "id": "2136945601787093497",
+   "reply": "真的，週末摸到的五萬我也當沒看到",
+   "summary": "感慨：週日美股休息，摸了 50,704 又掉回來，五萬摸一下不算數",
+   "angle": "附和他說的摸一下不算數",
+   "sources": "不放數據",
+   "note": "第二次接觸（12/26 回過，還沒抽查到）；8,342 粉；發文 2.8 小時",
+   "take": "附和他說的摸一下不算數",
+   "url": "https://x.com/longzong51888/status/2136945601787093497",
+   "n": 10,
+   "order": 3
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "status": "send",
+   "posted": "",
+   "kind": "new",
+   "thread": null,
    "author": "yonghao131419",
    "followers": 11166,
    "id": "2136974588622045375",
@@ -26,7 +101,7 @@
    "take": "接他寫的 Coinbase 溢價為負，補同一家交易所的現貨吃單",
    "url": "https://x.com/yonghao131419/status/2136974588622045375",
    "n": 1,
-   "order": 1
+   "order": 4
   },
   {
    "lang": "zh",
@@ -51,7 +126,7 @@
    "take": "直接回答他問的會不會在中間震盪",
    "url": "https://x.com/paulxue1979/status/2136972146140393589",
    "n": 2,
-   "order": 2
+   "order": 5
   },
   {
    "lang": "zh",
@@ -76,7 +151,7 @@
    "take": "回答他問的誰來接著買，補這週多空爆倉差不多",
    "url": "https://x.com/HHY0310/status/2136974339408904242",
    "n": 3,
-   "order": 3
+   "order": 6
   },
   {
    "lang": "zh",
@@ -101,7 +176,7 @@
    "take": "接他的 474 天倒數，不接上車那句",
    "url": "https://x.com/btc_vee/status/2136961630357586382",
    "n": 4,
-   "order": 4
+   "order": 7
   },
   {
    "lang": "zh",
@@ -126,7 +201,7 @@
    "take": "回答他問的，補日圓急升之後 BTC 實際怎麼走",
    "url": "https://x.com/laochen128/status/2136978869311676435",
    "n": 5,
-   "order": 5
+   "order": 8
   },
   {
    "lang": "zh",
@@ -151,7 +226,7 @@
    "take": "直接回答他問的會不會提到自己錢包",
    "url": "https://x.com/haitang_in_web3/status/2136867874497007638",
    "n": 6,
-   "order": 6
+   "order": 9
   },
   {
    "lang": "zh",
@@ -176,7 +251,7 @@
    "take": "接他列的兩件事，講哪一件比較還沒有答案",
    "url": "https://x.com/daxie_E/status/2136898004057797049",
    "n": 7,
-   "order": 7
+   "order": 10
   }
  ]
 }
