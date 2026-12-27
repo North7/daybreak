@@ -293,6 +293,9 @@
   function rfilter(x) {
     return RFILTER === 'all' || (RFILTER === 'follow' && x.kind === 'followup') || (RFILTER === 'new' && x.kind !== 'followup') || (RFILTER === 'quote' && (x.mode === 'quote' || (x.quote && !x.reply)));
   }
+  // 2026-12-27 使用者：x.com 網址在手機上會被 X App 開成「為你推薦」（原帖只排在最上面、字還被截掉），改用 App 自己的連結直接開貼文頁。
+  // 卡片裡「在 X 看原文」留 x.com 網址當備用（App 打不開時用）。
+  function appUrl(x) { return /^\d+$/.test(String(x.id)) ? 'twitter://status?id=' + x.id : x.url; }
   function replyCard(x, i) {
     var k = replyKey(x), dn = isDone(k), sk = isSkip(k), skip = x.status === 'skip', t = x.reply || '', q = x.quote || '';
     var modes = []; if (t) modes.push('reply'); if (q) modes.push('quote');
@@ -315,7 +318,7 @@
       var tx = m === 'reply' ? t : q, kk = k + '|' + m, lim = m === 'quote' && x.long ? 25000 : (m === 'reply' && (x.followers || 0) >= 30000 ? 420 : 280),   // 2026-11-30 使用者：大帳號回覆字數提高（3 萬粉以上 420）
            w = weight(tx) + (m === 'quote' ? 23 : 0);
       var cnt = '<div class="count"><span>' + (m === 'quote' ? '引用發文 · 算原創、計入首頁曝光' + (x.long ? ' · 長文，X 先顯示前 280 字左右' : '') : '回覆') + '</span><span class="' + (w > lim ? 'over' : '') + '">' + w + ' / ' + (lim === 25000 ? '25,000' : lim) + '</span></div>';
-      var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
+      var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(appUrl(x)) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
         : m === 'reply' ? '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?in_reply_to=' + x.id + '&text=' + encodeURIComponent(tx)) + '" target="_blank" rel="noopener">在 X 回覆</a>'
         : '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?text=' + encodeURIComponent(tx) + '&url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">引用發文</a>';
       return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + (x.angle ? '<p class="angle">' + esc(x.angle) + '</p>' : '') + cnt + textBlock(tx, x.long) +
