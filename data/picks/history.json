@@ -3,10 +3,6 @@
  "items": [
   {
    "date": "2026-11-04",
-   "id": "onchain/sthband"
-  },
-  {
-   "date": "2026-11-04",
    "id": "onchain/cohort"
   },
   {
@@ -240,6 +236,10 @@
   {
    "date": "2026-12-26",
    "id": "flows/etfcost"
+  },
+  {
+   "date": "2026-12-27",
+   "id": "cycle/cyccmp"
   }
  ]
 }
