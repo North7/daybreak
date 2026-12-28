@@ -14,7 +14,7 @@ ok('版本', J['v'] == 1, J['v'])
 ok('最上層欄位', set(J) >= set('v date updated edition close chg complete headline summary stance lean watch changes findings events pages series_url charts'.split()), sorted(J))
 ok('300 KB 內', os.path.getsize(os.path.join(out, 'data', 'agent.json')) < 300 * 1024, os.path.getsize(os.path.join(out, 'data', 'agent.json')))
 ok('雙語', two(J['headline']) and two(J['summary']) and two(J['stance']['label']))
-ok('三種期限', all(J['lean'][h]['dir'] in ('up', 'down', 'neu', None) and set(J['lean'][h]) == {'dir', 'since', 'counts'} for h in 'sml'), J['lean'])
+ok('三種期限', all(J['lean'][h]['dir'] in ('up', 'down', 'neu', None) and set(J['lean'][h]) == {'dir', 'since', 'counts', 'questions'} for h in 'sml'), J['lean'])
 ok('不放運營資料', not re.search(r'"(replies|longposts|picks|x_post|followups)"', json.dumps(J)))
 WK = (A.dt.date.fromisoformat(J['date']) + A.dt.timedelta(7)).isoformat()   # 一週一筆的圖，還沒走完的那週記在週末
 ks = [c['k'] for c in J['charts']]; ok('圖代號不重複、不會少一大片', len(ks) == len(set(ks)) and len(ks) > 100, len(ks))

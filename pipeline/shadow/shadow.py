@@ -77,7 +77,8 @@ def new_days(have, calls, leans, HR):
     for r in calls: first.setdefault(r['date'], r)
     for r in first.values():   # 12/09 寫成「短線轉中性」，當時的記帳漏認；和 calls_score.py 一樣用存下來的原文重新認
         if not (r.get('st') or r.get('lt')): q = calls_log.sides(r.get('stance_short'), r.get('stance_label')); r.update(st=q[0], lt=q[2])
-    H = leans.get('hist') or {}; got = {e['d'] for e in have}
+    H = {**(leans.get('hist') or {}), **(leans.get('raw') or {})}   # 2026-12-28 看法改照機率給：試驗的張數照舊用規則函式原本的方向（raw），前後口徑才一樣
+    got = {e['d'] for e in have}
     return [dict(d=d, c=r['close'], st=r.get('st'), mt=r.get('mt'), lt=r.get('lt'), **(dict(v=tally(H[d], HR)) if d in H else {})) for d, r in sorted(first.items()) if d not in got and d >= '2026-11-16' and r.get('close')]
 
 

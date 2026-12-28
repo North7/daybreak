@@ -14,14 +14,14 @@
 | `v` `date` `updated` `edition` `close` `chg` | 版本、資料日（UTC 收盤那天）、產生時間（UTC）、期數、收盤價、日漲跌 % |
 | `complete` | `false`＝新數字已到、當天判讀還沒寫好；這時 `watch` `changes` `findings` `events` 是空的 |
 | `headline` `summary` `stance.label` | `{zh, en}` |
-| `lean.s` `lean.m` `lean.l` | 短／中／長線：`dir`（`up` 偏多、`down` 偏空、`neu` 中性）、`since`、`counts{up,down,neu}`（張數，和摘要裡的一致；研究庫不算） |
+| `lean.s` `lean.m` `lean.l` | 短／中／長線：`dir`（`up` 偏多、`down` 偏空、`neu` 中性）、`since`、`counts{up,down,neu}`（圖表張數；研究庫不算）、`questions{up,down,neu}`（問同一件事的圖併成一件後的件數，和摘要裡的一致；2026-12-28 起） |
 | `watch[]` | 轉折點：`label` `value` `side` `basis` `note`。`side: "above"`＝價位在收盤上面，等收盤站上；`"below"`＝在下面，等收盤跌破 |
 | `changes` `findings` `events` | `{zh:[…], en:[…]}`，元素同 `data/notes.json` |
 | `prev_date` | `prev_lean` 是哪一天的 |
 | `pages[]` `series_url` | 頁面代號對照、數列檔網址樣板 |
 | `charts[]` | 每張圖一筆，見下 |
 
-`charts[]`：`k` 代號、`zh` `en` 圖名、`page`、`section{zh,en}`、`lab`（研究庫，不列入張數）、`horizon`（`s` `m` `l`）、`lean`、`prev_lean`、`flipped`（這一期剛翻）、`strength`（1–3，越大越強；`null` 沒有分級）、`view`（看法）、`why`（理由）、`changes_if`（什麼情況會改）、`now{v,text,date,f,label}`、`prev{v,text,date}`、`also[]`（同一張圖其他檢視的讀數，多一個 `view`，例如 MVRV 估值帶的「MVRV 比值」）、`names[]`、`search`（口語叫法，一串字，比對用）、`src`、`url`、`url_en`、`series`（有沒有數列檔）。
+`charts[]`：`k` 代號、`zh` `en` 圖名、`page`、`section{zh,en}`、`lab`（研究庫，不列入張數）、`horizon`（`s` `m` `l`）、`lean`、`prev_lean`、`flipped`（這一期剛翻）、`strength`（1–3，越大越強；`null` 沒有分級）、`odds`（過去讀數像現在這樣之後：`days` 幾天後、`up` 上漲 %、`normal` 平常 %、`cases` 段數、`tested` 是不是夠多次；沒測的是 `null`）、`view`（看法）、`why`（理由）、`changes_if`（什麼情況會改）、`now{v,text,date,f,label}`、`prev{v,text,date}`、`also[]`（同一張圖其他檢視的讀數，多一個 `view`，例如 MVRV 估值帶的「MVRV 比值」）、`names[]`、`search`（口語叫法，一串字，比對用）、`src`、`url`、`url_en`、`series`（有沒有數列檔）。
 
 - 念給人聽用 `text`（已經照圖上的寫法排好單位）；`f` 是網站內部的格式代號，不用解讀。
 - `now.v` 是 `null` 時讀數是文字（例如「熊市」），看 `text`。

@@ -23,6 +23,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _arg = lambda f: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else None
 TALLY = _arg('--tally')
 L = json.load(open(_arg('--latest') or os.path.join(REPO, 'data', 'latest.json'), encoding='utf-8'))
+def _closed(L):
+    """短期持有者 SOPR、獲利與虧損退回最後一根收盤那天（2026-12-28）：來源白天多給的「今天」只有半天。新資料在 coc._trace 就擋掉了，這裡處理已經存進 latest.json 的"""
+    e = (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date(1970, 1, 1)).days; O, day = L.get('onchain') or {}, L['meta']['bar_date']
+    cut = lambda x: bool(x and x.get('rows') and x['rows'][-1][0] > e and x.update(rows=[r for r in x['rows'] if r[0] <= e], date=day) is None)
+    s = ((L.get('chips') or {}).get('viz') or {}).get('sopr'); v = (O.get('viz') or {}).get('sth-sopr'); p = O.get('sth_pnl'); m = (O.get('metrics') or {}).get('sth-sopr')
+    if cut(s): s['value'] = s['rows'][-1][1]
+    if cut(v):
+        v['last'] = v['rows'][-1][1]
+        if m: m.update(date=day, ma7=v['rows'][-1][1], value=v['rows'][-1][2])
+    if cut(p): r = p['rows'][-1]; p.update(profit=r[1], loss=r[2], ratio=round(r[1] / r[2], 2) if r[2] else None)
+_closed(L)
 # 2026-12-20 repo 瘦身：latest.json 不在 main，每日判讀的排程改不到它。排程查到 ETF 暫定值時只在 data/etf.json 加一列（partial），這裡補進來
 try:
     _er = json.load(open(os.path.join(REPO, 'data', 'etf.json'), encoding='utf-8')).get('rows') or []; _le = (L.get('flows') or {}).get('etf') or []
@@ -191,7 +202,7 @@ def _qa_tally():
             out[c['k']] = n
     return out
 print('qa', _qa_tally())
-import cnt; CNT = cnt.counts(SITE['chapters'])
+import cnt, fam, odds; CNT = cnt.counts(SITE['chapters'])
 def _lean_flip():
     """2026-11-18 偏向翻牌（page.html ㉟ 1）：data/leans.json 記住每個資料日最後一次的偏向。換了資料日，前一天的那份變成「昨天」；
     今天和昨天不一樣的卡，看法那一項帶 pt＝昨天的偏向、pd＝昨天的資料日，頁面上的偏向膠囊從昨天翻到今天。同一天重跑（share.yml）不動「昨天」"""
@@ -206,14 +217,16 @@ def _lean_flip():
                 if v: vw[c['k']] = v
     # 2026-12-12 Codex 檢視 01：12/09、12/10 的紀錄沒提交（share.yml 沒 git add leans.json），12/11 被拿去和 12/08 比，多列 3、漏列 2、前值錯 1。
     #   改成 hist 存最近 14 個資料日各自最後一次的方向；「昨天」＝hist 裡比今天早的最近一天，同一天重跑只覆蓋那一天。前一天缺了，頁面寫「和 12/08 比」不寫「跟昨天比」
-    import flipstate, leans   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
-    S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')}, CNT)   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
+    import flipstate, leans, odds   # 邏輯在 flipstate.py（tests/test_pipeline.py 測漏一天、同日重跑、舊格式）
+    S = flipstate.update(S, bd, {k: v['tone'] for k, v in vw.items()}, {k: v['lv'] for k, v in vw.items() if v.get('lv') and v.get('tone') in ('up', 'down')}, CNT, {k: v['rt'] for k, v in vw.items() if v.get('rt')})   # 2026-12-08 lv＝強度 1 略偏／2 明顯／3 強烈（lean_str.py），brief 給日報寫「有多確定」
     json.dump(S, open(p, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-    P = S.get('prev') or {}; n = 0
+    P = S.get('prev') or {}; n = rc = 0
     for k, v in vw.items():
         if leans.SINCE.get(k, '') > (S.get('prev_date') or ''): continue   # 規則改了的那一天不算翻轉（不是市場變了）
+        if (S.get('prev_date') or '9') < odds.START <= bd:   # 2026-12-28 看法改照機率給的第一天：原規則的方向沒變、只是規則換了的，標成規則調整（rc），不算翻轉
+            if P.get(k) and P[k] != v['tone'] and v.get('rt', v['tone']) != v['tone']: v['rc'] = P[k]; rc += 1; continue
         if P.get(k) and P[k] != v['tone']: v['pt'] = P[k]; v['pd'] = S.get('prev_date'); v['fc'] = flipstate.flips(S['hist'], k, bd); n += 1
-    return dict(date=bd, prev=S.get('prev_date'), flips=n)
+    return dict(date=bd, prev=S.get('prev_date'), flips=n, rc=rc)
 _LF = _lean_flip() if not HELD else None
 print('lean flip', _LF if _LF else 'skipped (held)')   # 沿用上一期時不動 leans.json，免得把新一天的紀錄蓋回前一天
 def _flip_card():
@@ -231,13 +244,19 @@ def _flip_card():
                 seen.add(c['k']); a, b = TZ[v['pt']], TZ[v['tone']]; fc = v.get('fc') or 1; jz, je = ('　這兩週換了 %d 次，容易來回跳，單看一天參考性低。' % fc, ' It has changed side %d times in two weeks, so a single day says little.' % fc) if fc >= 4 else ('', '')
                 rows.append(dict(zh=c['zh'], en=c.get('en') or c['zh'], v='%s → %s' % (a[0], b[0]), ve='%s → %s' % (a[1], b[1]), col=b[2], jp=ch['id'], jk=c['k'],
                                  nz='%s頁 · 現在的看法：%s%s' % (ch['zh'], (v.get('vz') or '').rstrip('。'), '。' + jz.strip() if jz else ''), ne='%s page · the view now: %s%s' % (ch.get('en') or ch['zh'], (v.get('ve') or '').rstrip('.'), '.' + je if je else ''), _o=(fc >= 4, v['tone'] == 'neu')))
+    nf = len(rows); nj = sum(r['_o'][0] for r in rows); rows.sort(key=lambda r: r['_o']); [r.pop('_o') for r in rows]   # 2026-12-25 排序：有新方向的在前、翻成中性的在後，兩週內換過 4 次以上的（容易來回跳）放最後
+    rc = [(c['zh'].split('：')[0], v, (c.get('en') or c['zh']).split(':')[0]) for ch in SITE['chapters'] if ch['id'] != 'today' for g in ch.get('groups') or [] for c in g.get('charts') or [] for v in [next((q for q in (c.get('say') or {}).get('items') or [] if q.get('view')), None)] if v and v.get('rc') and not (c.get('say') or {}).get('copy')]
+    if rc:   # 2026-12-28 看法改照歷史機率給的第一天：一列說明，不逐張列
+        ne_, fl = [q for q in rc if q[1]['tone'] == 'neu'], [q for q in rc if q[1]['tone'] != 'neu']; TW = lambda q, i: '「%s」' % q[0] if i == 0 else q[2]
+        rows.append(dict(zh='規則調整：%d 張圖的看法改照歷史機率給' % len(rc), en='Rule change: %d charts now follow past odds' % len(rc), v='不算翻轉', ve='not a flip', col='k2',
+                         nz='行情沒有變，是規則換了。過去讀數像現在這樣之後，漲跌和平常沒有明顯差別的 %d 張改成中性，只描述現況%s。每張圖的看法下面都看得到機率。' % (len(ne_), ''.join('；%s改成%s' % (TW(q, 0), TZ[q[1]['tone']][0]) for q in fl)),
+                         ne='The market did not change, the rule did. %d charts whose past readings like today\'s led to ordinary returns are now neutral and only describe the state%s. The odds are shown under each view.' % (len(ne_), ''.join('; %s is now %s' % (TW(q, 1), TZ[q[1]['tone']][1].lower()) for q in fl))))
     if not rows: return 0
-    nj = sum(r['_o'][0] for r in rows); rows.sort(key=lambda r: r['_o']); [r.pop('_o') for r in rows]   # 2026-12-25 排序：有新方向的在前、翻成中性的在後，兩週內換過 4 次以上的（容易來回跳）放最後
     pd = (_LF or {}).get('prev') or ''; pdz = pd[5:].replace('-', '/') if pd else '前一天'
     gap = bool(pd) and (dt.date.fromisoformat(L['meta']['bar_date']) - dt.date.fromisoformat(pd)).days > 1   # 2026-12-12 前一個資料日不是昨天（漏了紀錄）：卡名寫明和哪天比，不冒稱昨天（同一段的「跟昨天比」讀數是另一份，和昨天比）
     card = dict(k='t_flip', zh=('看法翻轉：和 %s 比，哪幾張圖換了方向' % pdz) if gap else '看法翻轉：今天哪幾張圖換了方向', en=('View flips: which charts changed side since %s' % pd[5:].replace('-', '/')) if gap else 'View flips: which charts changed side today', nofx=1, wide=1,
-                dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。有新方向的排前面；翻成中性的代表原本的理由不成立了，不等於反向。%s' % (pdz, len(rows), '其中 %d 張兩週內換了 4 次以上，容易來回跳，排在最後。' % nj if nj else ''),
-                de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call. New directions come first.%s' % (pd or 'the previous day', len(rows), ' %d changed side four or more times in two weeks; those jump around easily and sit last.' % nj if nj else ''),
+                dz='和前一個資料日（%s）比，「我們的看法」換了方向的圖，今天有 %d 張。點圖名就跳到那張圖。有新方向的排前面；翻成中性的代表原本的理由不成立了，不等於反向。%s' % (pdz, nf, '其中 %d 張兩週內換了 4 次以上，容易來回跳，排在最後。' % nj if nj else ''),
+                de='Charts whose "Our view" changed side since the previous data day (%s): %d today. Select a name to jump to that chart. A flip to neutral means the earlier reason no longer holds; it is not the opposite call. New directions come first.%s' % (pd or 'the previous day', nf, ' %d changed side four or more times in two weeks; those jump around easily and sit last.' % nj if nj else ''),
                 list=dict(rows=rows))
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
     if not td: return 0
@@ -271,11 +290,11 @@ def _pano():
                 if not v or y.get('copy') or c.get('na') or v.get('tone') not in ('up', 'down', 'neu'): continue
                 sg = 1 if any(not q.get('on') for q in c.get('sig') or []) else 0
                 cells.append([c['k'], c['zh'], c.get('en') or c['zh'], v['tone'], v.get('hr') or '', v.get('lv') or 0, v.get('pt') or '', sg,
-                              (v.get('vz') or '').rstrip('。'), (v.get('ve') or '').rstrip('.'), s1(v.get('dz')), s1(v.get('de')), (v.get('cz') or ''), (v.get('ce') or ''), 1 if c['k'] in fam.KS else 0])
+                              (v.get('vz') or '').rstrip('。'), (v.get('ve') or '').rstrip('.'), s1(v.get('dz')), s1(v.get('de')), (v.get('cz') or ''), (v.get('ce') or ''), 0 if odds.active(L) else 1 if c['k'] in fam.KS else 0])
         if cells: rows.append(dict(id=ch['id'], zh=ch['zh'], en=ch.get('en') or ch['zh'], cells=cells))
     if not rows: return 0
     n = sum(len(r['cells']) for r in rows); cnt = lambda t: sum(1 for r in rows for q in r['cells'] if q[3] == t); nf = sum(1 for r in rows for q in r['cells'] if q[6])
-    card = dict(k='t_pano', zh='市場全景：%d 張圖今天各自的看法' % n, en='Market overview: today\'s view on each of %d charts' % n, nofx=1, wide=1, pano=dict(rows=rows, fam=fam.text(fam.note([(q[0], q[3], q[4]) for r in rows for q in r['cells']]))),
+    card = dict(k='t_pano', zh='市場全景：%d 張圖今天各自的看法' % n, en='Market overview: today\'s view on each of %d charts' % n, nofx=1, wide=1, pano=dict(rows=rows, fam=(fam.vall if odds.active(L) else lambda w: fam.text(fam.note(w)))([(q[0], q[3], q[4]) for r in rows for q in r['cells']])),
                 dz='一格一張圖，照六頁排成六列，顏色是那張圖「我們的看法」。%s點一格看理由和什麼會讓它改變，再點圖名跳過去。張數是看法的分布，不是漲跌的機率；研究庫的圖不算。' % ('有圓點的 %d 格是今天換了方向的。' % nf if nf else ''),
                 de='One cell per chart, one row per page, coloured by that chart\'s "Our view". %sSelect a cell for the reason and what would change it, then the name to jump there. The counts are a spread of views, not odds of a move; research-shelf charts are left out.' % ('The %d dotted cells changed side today. ' % nf if nf else ''))
     td = next((ch for ch in SITE['chapters'] if ch['id'] == 'today'), None)
@@ -311,7 +330,7 @@ try:   # 2026-11-16 頁尾「資料來源」要寫每天從 Bitview 抓幾條序
     sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import bitview as _bv; BVN = len(_bv.COLS)
 except Exception as e: print('bitview count failed', e); BVN = None
 D = dict(
-    site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, mk=_MG['map'], sigs=SIGS, rec=REC, since=SINCE,
+    od=int(odds.active(L)), site=SITE, pm=pm_data.build(L), bvn=BVN, old=OLD, mk=_MG['map'], sigs=SIGS, rec=REC, since=SINCE,
     date=L['meta']['bar_date'], issue=N.get('edition'), price=round(c), chg=L['price']['bar']['chg_pct'],
     headline=N['headline'], summary=N['summary'], stance=N.get('stance'), leads={k: m.get('lead') for k, m in N['modules'].items()},
     dawn=dict(heat=dw['heat'], stage=dw['stage'], weeks=dw['stage_weeks'], heat4=dw['heat4']),

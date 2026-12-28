@@ -118,6 +118,8 @@ def apply(chapters, L, N=None, E=None):
             if r: X[k]['say'] = say(k, *r); done.append(k)
         except Exception as e: bad.append('%s: %s' % (k, e))
     nl = lean(X, L)
+    import odds as _od   # 2026-12-28 看法照機率給（odds.py）：規則先說狀態，過去像現在這樣之後的漲跌和平常比，決定給不給方向、多強。AI 判讀不能改有機率可查的方向
+    print('odds', _od.apply(X, L, _prev(L)))
     # 2026-11-17 使用者：「先把今天的主卡用 Opus 5.5 更新一遍，我看看效果」。判讀檔的 cards＝每段主卡的綜合判讀（AI 寫，日期要等於資料日），
     # 蓋掉規則產生的一句結論；沒有或過期就照舊用規則的句子。偏向（我們的看法）照舊由 leans.py 決定
     nc = 0
@@ -129,6 +131,7 @@ def apply(chapters, L, N=None, E=None):
             c['say']['sz'] = z; c['say']['se'] = ce.get(k) or c['say'].get('se') or z; c['say']['ai'] = 1; nc += 1
             import leans as _ln9
             if ln == 'up' and k in _ln9.NOBULL: ln = 'neu'   # 2026-12-22 離頂部遠不代表接近底部
+            if ln and _od.active(L): ln = next((q['tone'] for q in c['say'].get('items') or [] if q.get('view')), ln)   # 2026-12-28 方向照機率，句子照 AI 的（cards_write.py 會擋方向不同的句子）
             if ln in ('up', 'down', 'neu'):   # 判讀句自己的方向：卡片上的偏向膠囊和每段答案的統計都用它，不和句子打架（2026-11-17）
                 for q in c['say'].get('items') or []:
                     if not q.get('view'): continue
@@ -141,6 +144,12 @@ def apply(chapters, L, N=None, E=None):
                         q['vz'], q['ve'], q['cz'], q['ce'] = lz, le, '', ''
                     q['tone'] = ln
     return dict(done=len(done), bad=bad, lean=nl, cards=nc)
+
+def _prev(L):
+    """前一個資料日每張卡的方向（data/leans.json），給 odds.py 的緩衝帶用"""
+    try: H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'leans.json'), encoding='utf-8')).get('hist') or {}
+    except Exception: return {}
+    d = max((x for x in H if x < L['meta']['bar_date']), default=None); return H.get(d) or {}
 
 def lean(X, L):
     """每張指標卡的偏向（leans.py，2026-11-17 使用者：「指標偏多還是空要有」）：放成讀數裡的「我們的看法」（view＝1），排在最前面；原本的看法換掉"""
