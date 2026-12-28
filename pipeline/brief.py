@@ -64,7 +64,7 @@ try:
                     if st and st >= 2 and t in ('up', 'down'): _e['strong'][t] += 1
                     h = v.get('hr') or o.get('hr')
                     _vw.append((o['k'], t, h))
-                    if t != 'neu' and (v.get('od') or {}).get('st') == 'ok': _bk[o['k']] = v['od']
+                    if t != 'neu' and (v.get('od') or {}).get('st') == 'ok': _bk[o['k']] = {q: z for q, z in v['od'].items() if q != 'lit'}
                     if h:
                         _h = _hz.setdefault(h, dict(up=0, down=0, neu=0, strong=dict(up=0, down=0))); _h[t] += 1
                         if st and st >= 2 and t in ('up', 'down'): _h['strong'][t] += 1

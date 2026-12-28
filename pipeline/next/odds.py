@@ -63,6 +63,15 @@ def segs(ds, h):
     return n
 
 
+def spans(ds, h):
+    """那些週連成的段落 [[起, 迄], …]，連法和 segs 一樣；每週取一點，前後各補 3 天。圖上亮起來的就是這些（page.html 52）"""
+    out = []
+    for d in sorted(ds):
+        if out and d - (out[-1][1] - 3) <= max(28, h // 4): out[-1][1] = d + 3
+        else: out.append([d - 3, d + 3])
+    return out
+
+
 def measure(pts, P, hz):
     """pts：[(日, 讀數)]。回傳 {main: 主要算法, A/B/C: {h: 結果}}；讀數不夠、過期就回 None"""
     if len(pts) < 90 or pts[-1][0] - pts[0][0] < 365 * 1.5: return None
@@ -83,6 +92,7 @@ def measure(pts, P, hz):
         if n0 is None: return None
         lo, hi = (0, max(10, n0 + 5)) if n0 <= 10 else (min(90, n0 - 5), 100) if n0 >= 90 else (n0 - 10, n0 + 10)
         R = {d for d in T for q in [rank(d, m)] if q is not None and lo <= q <= hi}; out[m] = {}
+        if m == out['main']: out['lit'] = spans(R, H)
         for h, B in base.items():
             hit = [(d, r) for d, r in B if d in R]
             if len(B) < 40 or len(hit) < 4: continue
@@ -96,7 +106,7 @@ def judge(M, hz, prev=None):
     H, near = MAIN[hz]; m = M['main']; q = M[m].get(H)
     if not q: return None
     d = q['up'] - q['b']; o = [M[x][H]['up'] - M[x][H]['b'] for x in 'ABC' if x != m and H in M[x]]
-    e = dict(h=H, up=round(q['up']), b=round(q['b']), s=q['s'], u='段', y=M['y'], d=round(d, 1), st='ok' if q['s'] >= MINSEG else 'few', dir='flat')
+    e = dict(h=H, up=round(q['up']), b=round(q['b']), s=q['s'], u='段', y=M['y'], d=round(d, 1), st='ok' if q['s'] >= MINSEG else 'few', dir='flat', lit=M.get('lit') or [])
     e['against'] = abs(d) >= GAP and all(sg(x) == sg(d) for x in o)   # 段數不夠時，只用來擋掉方向相反的規則
     nb = [M[m][h]['up'] - M[m][h]['b'] for h in near if h in M[m]]; nb = st.mean(nb) if nb else 0
     side = 'up' if d > 0 else 'down'; lim = KEEP if prev == side else GAP; s = sg(d)
@@ -147,8 +157,9 @@ def evidence(k, c, X, L, P, tone, prev=None):
         if M: e = judge(M, hz, prev)
     w = own(k, L, tone, P)
     if w:
-        h, up, b, n, u = w; d = up - b; n = n or (e or {}).get('s') or 0; side = 'up' if d > 0 else 'down'
-        e = dict(h=h, up=round(up), b=round(b), s=n, u=u, d=round(d, 1), st='ok' if n >= MINSEG else 'few', dir=side if abs(d) >= (KEEP if prev == side else GAP) else 'flat', against=abs(d) >= GAP, hard=False, lv=2 if abs(d) >= 15 else 1, own=1)
+        # lit：段數用自己那套算的，圖上就不亮段落（對不起來）；段數沿用 measure 的才亮
+        h, up, b, n, u = w; d = up - b; lit = [] if n else (e or {}).get('lit') or []; n = n or (e or {}).get('s') or 0; side = 'up' if d > 0 else 'down'
+        e = dict(h=h, up=round(up), b=round(b), s=n, u=u, d=round(d, 1), st='ok' if n >= MINSEG else 'few', dir=side if abs(d) >= (KEEP if prev == side else GAP) else 'flat', against=abs(d) >= GAP, hard=False, lv=2 if abs(d) >= 15 else 1, own=1, lit=lit)
     return e
 
 
@@ -165,7 +176,7 @@ def settle(k, v, e):
     if not e:
         if r != 'neu': v['od'] = dict(st='none')
         return v
-    u = {'段': ('段', 'stretches'), '次': ('次', 'cases')}[e['u']]; od = {q: e[q] for q in ('h', 'up', 'b', 's', 'st')}; od.update(uz=u[0], ue=u[1]); od.update({'y': e['y']} if e.get('y') else {'own': 1}); v['od'] = od; n = r; lo = lambda t: t[0].lower() + t[1:]
+    u = {'段': ('段', 'stretches'), '次': ('次', 'cases')}[e['u']]; od = {q: e[q] for q in ('h', 'up', 'b', 's', 'st')}; od.update(uz=u[0], ue=u[1]); od.update({'y': e['y']} if e.get('y') else {'own': 1}); od.update({'lit': e['lit']} if e.get('lit') else {}); v['od'] = od; n = r; lo = lambda t: t[0].lower() + t[1:]
     add = lambda z, x: v.update(dz=v['dz'].rstrip('。') + '。' + z, de=v['de'].rstrip('.') + '. ' + x)
     m = MECH.get(k); wrong = e['dir'] not in ('flat', r)   # 機率明確指向規則以外的方向
     if e['st'] == 'few':

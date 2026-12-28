@@ -419,6 +419,8 @@ eq('機率支持就留著並給強度；沒差別、或相反但不夠穩就中�
 eq('相反又夠穩，而且說得出為什麼的才改方向', [_S('rcliq', 'down', _E(20, 'up', hard=h_))[0] for h_ in (True, False)], ['up', 'neu'])
 eq('測不出機率的照定義、不分強弱；例子太少只擋相反的', [_S('x', 'down', None), _S('x', 'down', _E(-9, 'flat', st='few')), _S('x', 'down', _E(28, 'flat', st='few'))], [('down', None, 'down', 'none'), ('down', None, 'down', 'few'), ('neu', None, 'down', 'few')])
 eq('中性的卡機率差很多時，寫明為什麼不給方向', [_od.settle('x', _V('neu'), _E(d_, 'up' if d_ > 5 else 'flat'))['od']['wz'] for d_ in (1, 20)], ['差不多', '差距還不夠穩'])
+eq('圖上亮的段落：間隔小的連成一段，前後補 3 天（連法和「共 N 段」一樣）', (_od.spans([107, 100, 114, 200], 60), _od.spans([100, 180], 365), _od.spans([], 60)), ([[97, 117], [197, 203]], [[97, 183]], []))
+eq('亮的段落跟著機率走，沒有就不帶', [_od.settle('x', _V('neu'), dict(_E(1, 'flat'), **q_))['od'].get('lit') for q_ in ({'lit': [[1, 9]]}, {'lit': []}, {})], [[[1, 9]], None, None])
 _vt = _fm.votes([('levels', 'down', 'm'), ('cohort', 'down', 'm'), ('profit', 'neu', 'm'), ('regime', 'down', 'm'), ('sx', 'neu', 'm'), ('stk', 'down', 'm'), ('ssr', 'neu', 'm')])['m']
 eq('問同一件事的只算一票', ({t_: _vt[t_] for t_ in ('up', 'down', 'neu')}, _fm.vtext(_vt, 'm')[0]), ({'up': 0, 'down': 3, 'neu': 1}, '中線看的 4 件事裡有 3 件偏空、0 件偏多'))
 eq('分組沒有同一張圖放兩組', [k_ for k_ in _fm.FAM if sum(k_ in (x if isinstance(x, set) else x.split()) for _, _, _, x in _fm.G) > 1], [])
