@@ -1408,6 +1408,72 @@ def build(L, N, E, dn, X):
              'How to read it: watch direction and speed, not the level. Red circles mark days the BAA spread widened %.1f points or more in 20 sessions; the top pane shows BTC for comparison. '
              'Caveats: only %d fast widenings since 2014, four of them in 2022; the backtest runs against the usual "wider spreads hurt BTC" story, but the worst cases were deep. A reading only.' % (x['th'], (s30 or {}).get('n', 0)))
 
+    def c_fedx():   # 2026-12-28 聯準會在收錢還是放錢（pipeline/fed_turn.py）。顏色：50 週 c4、100 週 k2、總資產 ink 細線；兩線之間 50 週在上綠、在下紅
+        from say_data import own
+        x = f.get('fedx')
+        ZH, EN = '聯準會在收錢還是放錢：總資產 50／100 週均線', 'Is the Fed adding or draining money: total assets, 50/100-week averages'
+        if not has(x, 'rows', 300): return NA('fedx', ZH, EN, '聯準會總資產（flows.fedx）', 'Fed total assets (flows.fedx)')
+        T = x['tiers']; B = x['base']; lc = x['last']; y = x['yoy']; p1 = lambda v: mi('%+.1f%%' % v); p0 = lambda v: ('+' if v >= 0 else '−') + format(abs(int(round(v))), ',') + '%'
+        NM = dict(shrink=('比一年前少', 'Lower than a year ago'), small=('比一年前多 0–10%', '0–10% more than a year ago'), early=('多 10% 以上，前半年', 'Over 10% more, first half-year'), late=('多 10% 以上，半年之後', 'Over 10% more, after half a year'))
+        t = T.get(x['tier']); cool = [g for g in (T.get('small') or {}).get('seg') or [] if g.get('cool')]
+        G = [g for g in x['grid'] if g['after'] is not None]; hot = [g for g in G if g['peak'] > 10]; flat = [g for g in G if g['peak'] <= 10]; g1 = x['grid'][-1] if x['grid'] and x['grid'][-1]['after'] is None else None
+        h = x['h26'] * 10; md_ = lambda d: ymd(d)
+        items = [('現在', 'Now', '一年 ' + p1(y), p1(y) + ' in a year', 'neu',
+                  '總資產 %.2f 兆美元，一年%s %.2f 兆，最近半年%s %s 億美元。50 週均線在 %s %s 100 週。' % (x['v'], '多了' if x['chg'] >= 0 else '少了', abs(x['chg']), '只多' if 0 <= h < 1000 else '多' if h >= 0 else '少了', format(abs(round(h)), ','), md_(lc['d']), '站上' if lc['up'] else '跌破'),
+                  'Total assets are $%.2fT, %s$%.2fT over a year and %s$%.0fB over the last half-year. The 50-week average crossed %s the 100-week on %s.' % (x['v'], '+' if x['chg'] >= 0 else '−', abs(x['chg']), '+' if x['h26'] >= 0 else '−', abs(x['h26']), 'above' if lc['up'] else 'below', lc['d']))]
+        if t: items.append(('前提：先從收轉成放', 'The condition: from draining to adding', '%d%% 對 %d%%' % (t['up'], B['up']), '%d%% vs %d%%' % (t['up'], B['up']), 'neu',
+                  '過去「%s」的時候，之後一年 BTC 上漲的比例是 %d%%，任何一週是 %d%%。這 %d 週併起來只有 %d 段%s，不能當成 %d 次驗證。' % (NM[x['tier']][0], t['up'], B['up'], t['n'], len(t['seg']), ('，其中 %s 年開始的 %d 段是從大增降下來的，漲幅（%s）和同期任何一天（%s）差不多' % ('、'.join(g['a'][:4] for g in cool), len(cool), '、'.join(p0(g['med']) for g in cool), '、'.join(p0(g['same']) for g in cool))) if x['tier'] == 'small' and cool else '', t['n']),
+                  'When assets were "%s", BTC was higher a year later %d%% of the time, against %d%% for any week. Those %d weeks form only %d separate stretches%s, so they are not %d independent tests.' % (NM[x['tier']][1].lower(), t['up'], B['up'], t['n'], len(t['seg']), (' (the ones starting %s came down from faster growth, and their gains of %s were about the same as %s for any day around then)' % (' and '.join(g['a'][:4] for g in cool), ' and '.join(p0(g['med']) for g in cool), ' and '.join(p0(g['same']) for g in cool))) if x['tier'] == 'small' and cool else '', t['n'])))
+        if hot and flat: items.append(('強弱：看加了多少', 'The strength: how much is added', '這次最高 ' + p1(g1['peak']) if g1 else '看力道', 'Peak so far ' + p1(g1['peak']) if g1 else 'By size', 'neu',
+                  '放寬均線長度來看，%s 年金叉（短均線站上長均線）後，資產一年最多增加 %s，BTC 一年後中位數 %s，同期任何一天 %s。%s 年幾乎沒增加，BTC %s，和同期的 %s 差不多。' % ('、'.join(g['y'] for g in hot), '、'.join('%.0f%%' % g['peak'] for g in hot), '、'.join(p0(g['after']) for g in hot), '、'.join(p0(g['same']) for g in hot), '、'.join(g['y'] for g in flat), '、'.join(p0(g['after']) for g in flat), '、'.join(p0(g['same']) for g in flat)),
+                  'With a range of average lengths, after the %s crosses assets grew by up to %s in a year and BTC\'s 1-year median was %s, against %s for any day around then. In %s assets barely grew and BTC\'s %s was about the same as %s for any day.' % (' and '.join(g['y'] for g in hot), ' and '.join('%.0f%%' % g['peak'] for g in hot), ' and '.join(p0(g['after']) for g in hot), ' and '.join(p0(g['same']) for g in hot), ' and '.join(g['y'] for g in flat), ' and '.join(p0(g['after']) for g in flat), ' and '.join(p0(g['same']) for g in flat))))
+        if T.get('late'): items.append(('什麼時候失效', 'When it stops helping', '後段 %d%%' % T['late']['up'], '%d%% late on' % T['late']['up'], 'neu',
+                  '一年增加 10%% 以上、持續超過半年之後，一年後上漲的比例只剩 %d%%（%d 段）：錢還在增加，但價格早就反映了。' % (T['late']['up'], len(T['late']['seg'])),
+                  'Once growth has been above 10%% for more than half a year, BTC was higher a year later only %d%% of the time (%d stretches): money was still being added, but the price already reflected it.' % (T['late']['up'], len(T['late']['seg']))))
+        if lc.get('chg') is not None and lc['up'] and lc['r365'] is None:
+            gl = f.get('gliq') or {}; gz = ('美歐日中四家央行合計一年 %s，全球的錢%s。' % (p1(gl['yoy']), '還沒變多' if gl['yoy'] <= 0 else '也在變多')) if gl.get('yoy') is not None else ''; ge = (' The four big central banks together are %s over a year: %s.' % (p1(gl['yoy']), 'money has not grown globally yet' if gl['yoy'] <= 0 else 'money is growing globally too')) if gl.get('yoy') is not None else ''
+            items.append(('這次走到哪', 'So far this time', '%d 天 %s' % (lc['days'], p1(lc['chg'])), '%s in %d days' % (p1(lc['chg']), lc['days']), 'neu',
+                  '站上之後 %d 天，BTC %s，中途最低 %s。%s' % (lc['days'], p1(lc['chg']), p1(lc['low']), gz), '%d days after the cross BTC is %s, with a low of %s.%s' % (lc['days'], p1(lc['chg']), p1(lc['low']), ge)))
+        SZ = {'shrink': '聯準會還在收錢，過去這種時候一年後的上漲比例和平常差不多。', 'small': '聯準會從收錢轉成放錢，對一年後有利；但這次力道還小，過去也只有 %d 段可以參考。' % len(t['seg']) if t else '', 'early': '聯準會正在大量放錢，過去這是對一年後最有利的階段，但只有兩段。', 'late': '聯準會已經大量放錢超過半年，過去走到這裡，好處多半用完了。'}[x['tier']]
+        SE = {'shrink': 'The Fed is still draining money; in the past the odds a year out were about the same as usual.', 'small': 'The Fed has turned from draining to adding money, which helps a year out; but the push is still small and there are only %d past stretches to go by.' % len(t['seg']) if t else '', 'early': 'The Fed is adding money fast, historically the most helpful phase a year out, though there are only two.', 'late': 'The Fed has been adding money fast for over half a year; in the past most of the benefit was gone by then.'}[x['tier']]
+        src = dict(src='FRED · ' + md(x['date']), srce='FRED · ' + x['date'])
+        P0 = next((r[0] for r in x['rows'] if r[1]), 0)
+        mk = [dict(d=dn(c['d']), v=c['px'], on='p', col='up' if c['up'] else 'dn', up=1, zh='%s %s' % (c['d'][:7].replace('-', '/'), '轉放' if c['up'] else '轉收'), en='%s %s' % (c['d'][:7], 'adding' if c['up'] else 'draining')) for c in x['crosses'] if c.get('px') and dn(c['d']) >= P0]
+        m0 = dict(mz='收還是放', me='Adding or draining', hz='聯準會總資產（兆美元）', he='Fed total assets ($ trillion)', f='n2', p=1, rng=0, rows=x['rows'], refs=[],
+          ser=[ser(2, zh='總資產（兆美元）', en='Total assets ($T)', col='ink', w=1), ser(4, zh='100 週均線', en='100-week average', col='k2', w=1.4), ser(3, zh='50 週均線', en='50-week average', col='c4', w=2)],
+          bands=[dict(a=3, b=4, col='up', col2='dn', op=.3)], marks=mk,
+          leg=[['up', '50 週在上：在放錢', '50-week on top: adding money', 'box'], ['dn', '50 週在下：在收錢', '50-week below: draining money', 'box']], **src)
+        m1 = dict(mz='力道', me='How strong', hz='聯準會總資產一年增減', he='Fed total assets, 1-year change', f='pct1', p=1, rng=0, rows=x['rows'],
+          ser=[ser(5, zh='一年增減', en='1-year change', t='sign', base=0, hi='up', lo='dn', w=1.5)], refs=[dict(v=0, col='k2', solid=1), dict(v=10, col='c5', zh='10%', en='10%')],
+          leg=[['up', '比一年前多', 'More than a year ago', 'box'], ['dn', '比一年前少', 'Less than a year ago', 'box']], **src,
+          dz='這是什麼：聯準會總資產和一年前比多了或少了幾 %。怎麼看：綠色是在增加、紅色是在減少，離零越遠力道越大。要保留的地方：最有利的是剛開始增加的那段；已經大增超過半年，價格多半早就反映了。',
+          de='What it is: how much larger or smaller the Fed\'s total assets are than a year ago. How to read it: green is growing, red is shrinking, and the further from zero the stronger the push. Caveat: the start of the growth has helped most; once it has run above 10% for over half a year, the price has usually reflected it.')
+        lr = []
+        for k in ('shrink', 'small', 'early', 'late'):
+            s = T.get(k)
+            if not s: continue
+            on = k == x['tier']; yrs = '、'.join(g['a'][:4] for g in s['seg']); lr.append(row(NM[k][0] + ('（現在）' if on else ''), NM[k][1] + (' (now)' if on else ''), '%d%%' % s['up'], ve='%d%%' % s['up'], col='up' if s['up'] - B['up'] >= 10 else 'dn' if s['up'] - B['up'] <= -10 else 'k2', bar=s['up'], mk=B['up'],
+              nz='中位數 %s，最差 %s；%d 段（%s 年開始）' % (p0(s['med']), p0(s['worst']), len(s['seg']), yrs), ne='Median %s, worst %s; %d stretches (from %s)' % (p0(s['med']), p0(s['worst']), len(s['seg']), yrs.replace('、', ', '))))
+        lr.append(row('任何一週', 'Any week', '%d%%' % B['up'], ve='%d%%' % B['up'], col='k2', bar=B['up'], mk=B['up'], nz='對照用，2013 年起；中位數 %s，最差 %s' % (p0(B['med']), p0(B['worst'])), ne='For comparison, since 2013; median %s, worst %s' % (p0(B['med']), p0(B['worst']))))
+        m2 = dict(mz='上漲機率', me='Odds', hz='現在這個狀態，一年後上漲的比例', he='Higher a year later, from the current state', hs=dict(v=t['up'] if t else B['up'], f='p0'), notag=1, list=dict(rows=lr), src='FRED · CoinMetrics · ' + md(x['date']), srce='FRED · CoinMetrics · ' + x['date'],
+          dz='這是什麼：把每一週照聯準會資產的一年增減分成四種狀態，看之後一年 BTC 上漲的比例。直線是任何一週的比例，超過它越多，代表這個狀態把機率推高越多。要保留的地方：相鄰幾週的結果幾乎一樣，真正的樣本是段數，每種只有兩到五段。',
+          de='What it is: every week is sorted into four states by the Fed\'s 1-year asset change, with how often BTC was higher a year later. The line marks the share for any week: the further past it, the more that state raised the odds. Caveat: neighbouring weeks share almost the same outcome, so the real sample is the number of stretches, two to five per state.')
+        gr = []
+        for g in x['grid']:
+            if g['after'] is None:
+                gr.append(row('%s 年（現在）' % g['y'], '%s (now)' % g['y'], '還不到一年', ve='Under a year', col='k2', nz='到目前資產一年最多 %s' % p1(g['peak']), ne='Assets up by at most %s in a year so far' % p1(g['peak']))); continue
+            gr.append(row('%s 年' % g['y'], g['y'], p0(g['after']), ve=p0(g['after']), col='up' if g['after'] > 0 else 'dn', nz='同期任何一天 %s；之後資產一年最多 %s' % (p0(g['same']), p1(g['peak'])), ne='Any day around then %s; assets then grew by up to %s in a year' % (p0(g['same']), p1(g['peak']))))
+        m3 = dict(mz='歷次金叉', me='Past crosses', hz='金叉後一年 BTC 的中位數', he='BTC\'s median a year after the cross', notag=1, list=dict(rows=gr), src='FRED · CoinMetrics · ' + md(x['date']), srce='FRED · CoinMetrics · ' + x['date'],
+          dz='這是什麼：50／100 週的金叉只有 2020 年一次走完一年，太少，所以把均線長度放寬（短的 20–60 週、長的 50–130 週），同一年出現的收成一段，看一年後 BTC 的中位數，再和同一時期任何一天比。要保留的地方：同一段裡的各組均線幾乎同時交叉，不是獨立的樣本。',
+          de='What it is: only one 50/100-week cross, in 2020, has a full year behind it, so the averages are widened (short 20–60 weeks, long 50–130 weeks), crosses in the same year are grouped, and BTC\'s median a year later is set against any day around that time. Caveat: within a group the crosses come almost together, so they are not independent samples.')
+        return dict(k='fedx', zh=ZH, en=EN, modes=[m0, m1, m2, m3], say=own(items, SZ, SE), **src,
+          dz='這是什麼：聯準會買債、放款時總資產會變大，市場上的美元變多；縮表時相反。50 週均線在 100 週上面，等於最近一年的平均比前一年多，代表從收錢轉成放錢。錢變多會壓低利率、把資金推向股票、黃金和比特幣。'
+             '怎麼看：下格兩條均線之間，綠色是在放錢、紅色是在收錢，圓圈標出每次轉向。有用的前提是「剛從收轉成放」，強弱看增加多少；其他檢視是力道、四種狀態之後的上漲機率、歷次金叉。'
+             '要保留的地方：均線轉向比實際晚幾個月；只算美國；歷史上只有幾段，它提高的是機率，要和其他指標一起看。',
+          de='What it is: when the Fed buys bonds or lends, its total assets grow and there are more dollars in markets; when it shrinks them, the opposite. The 50-week average above the 100-week means the past year averaged more than the year before: the Fed has turned from draining to adding money. More money tends to push rates down and funds toward stocks, gold and bitcoin. '
+             'How to read it: between the two averages in the lower pane, green is adding and red is draining; circles mark each turn. The condition is a fresh turn from draining to adding, and the strength is how much is added; the other views show the pace, the odds after each of four states, and past crosses. '
+             'Caveats: the averages turn months after the fact; US only; history has just a few stretches. It shifts the odds and should be read with the other indicators.')
+
     def c_gliq():   # 2026-12-14 chart-ideas：全球央行資產負債（macro_more.gliq）。顏色：合計 ink、年增率 c3；Fed c3、ECB c4、日銀 c5、人行 ac
         from say_data import own
         x = f.get('gliq')
@@ -1469,6 +1535,9 @@ def build(L, N, E, dn, X):
     def c_dxy():   # 2026-12-19 chart-ideas：美元從 52 週高點回落 5% 之後（ideas_1219.dxy_ev、ideas1219.dxy_card）
         x = (f.get('i19') or {}).get('dxy_ev')
         if not has(x, 'rows', 500): return NA('dxyev', '美元從高點回落之後', 'After the dollar falls from its high', '美元指數（flows.i19.dxy_ev）', 'the dollar index (flows.i19.dxy_ev)')
+        bd = L['meta']['bar_date']
+        if x['date'] > bd:   # 2026-12-28 資料裡混進當天還沒收盤的一筆：只畫到收盤日（ideas_1219.dxy_ev 之後也會先裁掉）
+            rw = [r for r in x['rows'] if r[0] <= dn(bd)]; x = dict(x, rows=rw, date=day(rw[-1][0]).isoformat(), dxy=rw[-1][2], dd=rw[-1][3])
         import ideas1219; return ideas1219.dxy_card(x, dn, thin)
 
     def reuse(k, zh, en):   # 已經在鏈上那一頁做好的圖，直接拿來用
@@ -1486,5 +1555,5 @@ def build(L, N, E, dn, X):
             [c_whale(), c_whalet(), c_whcorr(), c_whstrip(), reuse('lthnet', '長期持有者 30 日淨部位變化', 'LTH 30-day net position change'), reuse('lsrchg', '長短期供給比 30 日變化', 'LTH/STH supply ratio, 30-day change'),
              reuse('sthd', '短期持有者供給 90 天變化', 'STH supply, 90-day change'), reuse('dorm', 'Dormancy', 'Dormancy'), c_supliq()]),
         grp('主動買賣', 'Taker flow', '誰在用市價主動買、誰在主動賣', 'Who is hitting the market to buy, and who to sell', [c_svd(), c_cvd(), c_tk()]),
-        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_gliq(), c_move(), c_dxy(), c_macro()]),
+        grp('大環境', 'Macro', '美股、黃金、流動性、景氣、利率和美元怎麼走', 'What stocks, gold, liquidity, the business cycle, rates and the dollar are doing', [c_stk(), c_fedx(), c_netliq(), c_pmi(), c_r2y(), c_fed(), c_crd(), c_jpy(), c_dvix(), c_gliq(), c_move(), c_dxy(), c_macro()]),
     ]

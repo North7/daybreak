@@ -1841,7 +1841,8 @@ try:
                    ('dvix', lambda: _mm2.dvix(globals()['_dvs'], _mm2.fred(get, 'VIXCLS'), _pxm, LAST)),
                    ('crd', lambda: _mm2.crd(_mm2.fred(get, 'BAA10Y'), _mm2.fred(get, 'BAMLH0A0HYM2'), _pxm, LAST)),
                    ('mnav', lambda: __import__('mstr_nav').build(__import__('mstr_nav').fetch(), _pxm, LAST)),   # Strategy 的 mNAV（mstr_nav.py）
-                   ('gliq', lambda: _mm2.gliq(_mm2.gliq_fetch(get), _pxm, LAST)), ('move', lambda: _mm2.move(_mm2.move_fetch(), _pxm, LAST))):   # 2026-12-14 全球央行資產負債、MOVE
+                   ('gliq', lambda: _mm2.gliq(_mm2.gliq_fetch(get), _pxm, LAST)), ('move', lambda: _mm2.move(_mm2.move_fetch(), _pxm, LAST)),   # 2026-12-14 全球央行資產負債、MOVE
+                   ('fedx', lambda: __import__('fed_turn').build(_mm2.fred(get, 'WALCL'), _pxm, LAST))):   # 2026-12-28 聯準會在收錢還是放錢（fed_turn.py）
         try: R[k_] = f_()
         except Exception as e: errors.append(f'{k_} {e}')
 except Exception as e: errors.append(f'macro_more {e}')

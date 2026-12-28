@@ -908,6 +908,14 @@ def gliq(L):   # 2026-12-14 全球央行資產負債（macro_more.gliq）：年�
     p, n = x['pos']['r90'], x['neg']['r90']
     return V('neu', '關係不穩', 'An unstable link', '四家合計一年 %s；年增率為正和為負時，BTC 之後 90 天上漲 %d%% 和 %d%%，近三年和 BTC 反著走（相關 %s），只作背景。' % (('%+.1f%%' % x['yoy']).replace('-', '−'), p['up'], n['up'], ('%.2f' % x['corr3']).replace('-', '−')),
              'The four combined are %s over a year; with growth positive vs negative, BTC rose over the next 90 days %d%% vs %d%% of the time, and it has run opposite to BTC for three years (r %s). Background only.' % (('%+.1f%%' % x['yoy']).replace('-', '−'), p['up'], n['up'], ('%.2f' % x['corr3']).replace('-', '−')))
+def fedx(L):   # 2026-12-28 聯準會在收錢還是放錢（fed_turn.py）。使用者：「任何可以提高判斷概率的數據指標都是有意義的」→ 照機率表態：這個狀態之後一年的上漲比例比任何一週高 10 個百分點以上偏多、低 10 以上偏空，段數照實寫。強度不分級（lean_str）：資產年增率在近 4 年排很高，但真正的力道很小，排名會誤導
+    x = F(L).get('fedx')
+    if not x or not (x.get('tiers') or {}).get(x.get('tier')): return None
+    k = x['tier']; t = x['tiers'][k]; b = x['base']; d = t['up'] - b['up']; tone = 'up' if d >= 10 else 'down' if d <= -10 else 'neu'
+    vz, ve = {'shrink': ('還在收錢', 'The Fed is still shrinking'), 'small': ('開始放錢，力道還小', 'Money is being added, slowly'), 'early': ('放錢力道很大', 'Money is being added fast'), 'late': ('放錢後段，早就反映了', 'Late in the expansion')}[k]
+    cz, ce = {'shrink': ('一年增減轉正', 'The yearly change turning positive'), 'small': ('一年增減轉負，或超過 10%', 'The yearly change turning negative, or above 10%'), 'early': ('增加超過 10% 滿半年', 'Growth above 10% lasting half a year'), 'late': ('一年增加降回 10% 以下', 'Yearly growth back under 10%')}[k]
+    return V(tone, vz, ve, '聯準會資產一年 %s。過去在這個狀態，之後一年 BTC 上漲的比例 %d%%，任何一週是 %d%%；只有 %d 段，樣本少。' % (pc(x['yoy']), t['up'], b['up'], len(t['seg'])),
+             'Fed assets are %s over a year. In this state BTC was higher a year later %d%% of the time, against %d%% for any week; only %d stretches, a small sample.' % (pc(x['yoy']), t['up'], b['up'], len(t['seg'])), cz, ce)
 def move(L):   # 2026-12-14 MOVE（macro_more.move）：分五等分之後 30 天差不多 → 中性
     x = F(L).get('move')
     if not x: return None
