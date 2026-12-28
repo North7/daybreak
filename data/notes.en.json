@@ -540,5 +540,36 @@
     "meaning": "Supply in profit is now 53.5% on our data and the 7-day spot taker total is still slightly net bought; the high-leverage item is higher than when it wrote. The next issue is probably due around Dec 28 and is not on the listing yet."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "The cheapest stretch of the cycle, a bottom zone: every past week here was higher a year later, though only three-odd cycles compare. The long trend is still down, and 23% of those weeks were lower six months on.",
+    "avgd": "A cheap zone, with no proof yet that the low is in: price is under most cost lines and averages, and unrealized losses slightly exceed profits. After entering it in October 2014, price fell another 46.6% within a year.",
+    "p20": "Far from a top: the market is much cooler than at the last two peaks, the warning line sits near $102.9K, and the three gauges that lit up at the 2025 top are quiet. That rules out a top; it does not confirm a bottom.",
+    "blist": "Not enough here looks like a past bear-market low: 6 or 7 of the eight readings were met around the last three, and today falls well short. Weekly RSI is close to its line, but long-term holders still show a small gain.",
+    "mvrvh": "Late by the clock, but not as cheap as past lows: the last three cycles had bottomed by now with MVRV (price versus average cost) at 0.56–0.75, while this one’s low is 0.83. Below 0.75 would put it in the same class.",
+    "simd": "The closest match is December 2018, late in that bear. All 5 nearest matches were higher a year later, but the December 2014 one first fell another 47%. In testing, the method did no better than always guessing up.",
+    "levels": "Price is stuck just under the market-wide average cost of $49.5K after two closes below it, so the average holder has a small loss. Recent buyers’ cost at $57.6K and the $68.2K bull-bear line are still well overhead.",
+    "urpd": "Price is standing on a thick cluster: 46K–48K is the first support, and the next large one above is not until 80K–82K. Some of the lower cluster looks like wallet moves, so real support may be thinner than it appears.",
+    "strike": "Price sits between two possible hurdles: for the March 26 expiry, calls are heaviest at $60,000 and puts at $40,000, in similar size. Nearby liquidation levels also lie on both sides, so there is no clear direction here.",
+    "legs": "The up-leg from the December 5 low is still alive but stuck under $50,000: price has poked above it intraday, then closed back below. A close over $50,430 would be a new rebound high; a close at $42,866 ends the leg.",
+    "bookimb": "More bids wait below than offers above, but mostly far from price; within 5%, offers slightly lead. Bids were ahead on 69 of 83 days, so this is the usual state. Orders can be pulled, so it is not eager buying.",
+    "pullback": "Pullback pressure is modest, but the weak spell is not over: the key conditions are not all met, and built-up selling pressure eased from the day before. Recent buyers’ average cost, near $57.6K, is still overhead.",
+    "profit": "Recent buyers are split about evenly between profit and loss: no panic, no comfort. Suspected wallet moves reset some coins’ cost to $44.0K–$47.6K, flattering the picture; a drop back there would shrink the winners.",
+    "sopr": "Recent buyers have been selling at a loss for over seven weeks, but the loss is now tiny and the worst has probably passed. Realized losses still exceed profits but nearly halved in a week. Above 1 would end it.",
+    "rpl": "In the bottom zone of past cycles, but loss-taking is not over: 7-day realized losses ran about 4 times profits, inflated by a suspected wallet move on December 23. A one-year ratio of 0.58 would suggest the low is past.",
+    "miners": "Miners are still squeezed: hashrate fell again this week as machines shut down, and older rigs like the S19j Pro cannot cover power costs. Income per unit of hashrate is just 39% of its level at the 2022 bear-market low.",
+    "oldpl": "Long-held coins are not rushing to cash in gains: the latest day was far below a typical day of the past year and nowhere near the December 20 peak. Such peaks are often one or two wallet moves, so no direction here.",
+    "etf": "Institutional money is not back yet: two days of inflows came before the holiday, but about $2.4B has left over 20 trading days, a net sale even without basis trades. Steady inflows from December 28 would change this.",
+    "pr-us": "US buyers are no keener than those offshore: the often-quoted negative premium is almost all USDT below $1, and without it prices match. Korea is not chasing and Asia is still cashing out, so nobody is rushing in.",
+    "ad": "New demand is hard to call: excluding wallet moves, the 30-day figure is the strongest since 2020, but the one-year figure is negative. Money has not followed: Realized Cap has shrunk for 45 days and stablecoins fell.",
+    "whale": "Large holders are down on the month; this week’s buying came only from the 1K–10K BTC tier while the 100–1K tier slipped. Long-term holders are shrinking too, partly wallet moves. A positive 30-day total marks a turn.",
+    "svd": "Buyers have only a slight edge this week, and it is shaky: sellers led OKX on the last two days and Binance was a small net seller, leaving Coinbase as the main buyer. Large orders have been net sellers over 30 days.",
+    "stk": "BTC is weaker than other markets: it trails stocks and gold over two months, catching 23% of Nasdaq’s gains but 118% of its losses. Markets also expect a Fed hike next. Catching up with stocks would mark a turn.",
+    "ssro": "Stablecoins look plentiful next to BTC, but it is not new money: BTC’s value shrank faster, while stablecoin supply fell $2.0B in 30 days. From this zone, price was higher 90 days later 58% of the time, like any day.",
+    "fh": "Longs pay little, so the trade does not look crowded, but leverage has not been flushed out: price fell 17.8% in 30 days while open contracts grew 12.5%. After that mix, only 42% of cases were higher 90 days later.",
+    "vol": "Markets expect smaller swings than lately, but are not relaxed: expected volatility is high for the past year and ticked up Sunday. Near and longer-dated options cost almost the same. It says how much, not which way.",
+    "oi": "Options money is on both sides: March 26 is the largest expiry, with January 29 close behind. Premiums paid lately lean toward calls, yet downside puts still cost more. Some bet on a rebound, others buy protection.",
+    "fng": "Still extreme fear; three weeks of rebound have not restored confidence. After past first drops into this zone, just 7 of 17 cases were higher 30 days later, so fear alone is no bottom. Above 25 would show relief.",
+    "basis3m": "Buying spot and selling futures earns about the same as Treasuries, so that institutional buying is weak. It gives no direction: price was higher 90 days later 47% of the time, versus 52% when it paid more."
+  }
 }
