@@ -154,11 +154,11 @@ def build(NX, PAGES, LEANS, N, E, AL, now):
                 seen.add(k); v = next((q for q in (c.get('say') or {}).get('items') or [] if q.get('view')), None) or {}; cur, was = reading(views(c)[0], date); sr = series(c)
                 if sr: files[k] = dict(sr, date=date, zh=c['zh'], en=c.get('en') or c['zh'], url=SITE + 'charts/%s/' % k)
                 charts.append(dict(k=k, zh=c['zh'], en=c.get('en') or c['zh'], page=ch['id'], section=two(g.get('zh'), g.get('en')), lab=bool(g.get('lab')), horizon=v.get('hr') or c.get('hr'),
-                                   lean=v.get('tone') if v.get('tone') in ('up', 'down', 'neu') else None, prev_lean=prev.get(k), flipped=bool(v.get('pt')), strength=v.get('lv'),
+                                   lean=v.get('tone') if v.get('tone') in ('up', 'down', 'neu') else None, prev_lean=prev.get(k), flipped=bool(v.get('pt')), strength=v.get('lv'), odds=(lambda o: dict(days=o['h'], up=o['up'], normal=o['b'], cases=o['s'], tested=o['st'] == 'ok') if 'up' in o else None)(v.get('od') or {}),
                                    view=two(v.get('vz'), v.get('ve')), why=two(v.get('dz'), v.get('de')), changes_if=two(v.get('cz'), v.get('ce')), now=cur, prev=was, also=also(c, date, cur),
                                    names=[x for x in dict.fromkeys([c['zh'], c.get('en'), c.get('hz'), c.get('he')]) if x],
                                    search=' '.join(x for x in (AL.get(k), c.get('al')) if x), src=two(c.get('src'), c.get('srce')), url=SITE + 'charts/%s/' % k, url_en=SITE + 'en/charts/%s/' % k, series=bool(sr)))
-    lean = {h: dict(dir=(rec.get(r) or {}).get('dir'), since=(rec.get(r) or {}).get('since'), counts={t: (cnt.get(h) or {}).get(t, 0) for t in ('up', 'down', 'neu')} if cnt.get(h) else None) for h, r in (('s', 'st'), ('m', 'mt'), ('l', 'lt'))}
+    lean = {h: dict(dir=(rec.get(r) or {}).get('dir'), since=(rec.get(r) or {}).get('since'), counts={t: (cnt.get(h) or {}).get(t, 0) for t in ('up', 'down', 'neu')} if cnt.get(h) else None, questions=(cnt.get(h) or {}).get('v')) for h, r in (('s', 'st'), ('m', 'mt'), ('l', 'lt'))}
     pair = lambda key: dict(zh=N.get(key) or [], en=E.get(key) or [])
     return dict(v=V, date=date, updated=now, edition=NX.get('issue'), close=close, chg=NX.get('chg'), complete=bool(N), prev_date=LEANS.get('prev_date') if prev else None,
                 headline=two(br.get('hz') or NX.get('headline'), br.get('he') if E else ''), summary=two(br.get('sz') or NX.get('summary'), br.get('se') if E else ''), stance=dict(label=two(st.get('label'), se.get('label'))),

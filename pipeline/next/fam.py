@@ -12,6 +12,70 @@ KS = set('dawn avgd hnupl rup mvrvb pl lthloss psx quant pnlb pcost tiercost flo
 ZH, EN = '價格有多便宜（比成本和長期趨勢低多少）', 'how cheap price is against cost and its long-term trend'
 
 
+# ── 2026-12-28 同一件事只算一票（使用者：「五項都改」）──
+# 每種期限先把問同一件事的圖收成一組，一組一票，再數幾件偏空、幾件偏多。沒列到的圖自己一組。
+# 分組要兩個條件都成立：問的是同一個問題，而且數字真的一起動（近 3 年每週讀數的四週變化，和同組最像的那張等級相關大約 0.4 以上；沒有長歷史的照問題分）。
+# 題目相近但不一起動的不合併：BTC 對美股的漲跌和跟漲跟跌（0.19）、現貨主動買賣和大單（0.01）、各種溢價（0.03）、大戶地址和長期持有者（0.18 以下）。
+# 同一組在不同期限各算各的（短線的 ETF 每日流量、中線的 20 日合計）。沒列到的圖自己一組。加新圖時想一下它是不是在問已經有的問題。
+G = [
+    ('under', '收盤在誰的成本上面還是下面', 'whose cost price is above or below', 'levels agecost tiercost etfcost cohort profit sthgap dd'),
+    ('cheap', '價格有多便宜', 'how cheap price is', KS - {'tiercost'} | set('cvdd mbars mrsi blist rrisk rupl'.split())),
+    ('loss', '賣出的人在賺還是在賠', 'whether sellers are taking profits or losses', 'npl rcliq rpl mom soprf sopr pnlr sthsig rloss rlossr lthrl lthpk lthvs spl npl365'),
+    ('etf', 'ETF 的錢在進還是在出', 'ETF money in or out', 'etf20 etfb etf cot'),
+    ('hold', '長期持有者在存還是在賣', 'whether long-term holders are saving or selling', 'lthnet lsrchg sthd capflow'),
+    ('whale', '大戶地址在買還是在賣', 'whether large addresses are buying or selling', 'whale whalet whstrip whcorr'),
+    ('old', '放很久的幣有沒有動', 'whether long-dormant coins are moving', 'oldc dorm oldpl vddm'),
+    ('trend', '大方向是漲勢還是跌勢', 'whether the broad trend is up or down', 'stage regime regc sx pullback wkst'),
+    ('stable', '場邊的穩定幣有多少', 'how much stablecoin cash is on the sidelines', 'stab staby ssro'),
+    ('usd', '美元和利率緊不緊', 'how tight the dollar and rates are', 'macro r2y fedmkt dxyev jpy'),
+    ('glob', '全球的錢多不多', 'how much money is around globally', 'netliq gliq'),
+    ('miner', '礦工的壓力', 'pressure on miners', 'miners hashr hashp'),
+    ('mstr', '上市公司還買不買得動', 'whether listed companies can keep buying', 'mnav strc treasury'),
+    ('exch', '幣在進還是出交易所', 'coins moving on or off exchanges', 'exch exflow'),
+    ('where', '籌碼集中在哪些價位', 'where coins last changed hands', 'urpd conc urpdchg'),
+    ('ussp', '美國現貨買盤', 'US spot demand', 'pr-us pr-neg'),
+    ('taker', '現貨是主動買的多還是主動賣的多', 'whether spot takers are buying or selling', 'svd tk'),
+    ('fund', '借錢做多貴不貴', 'how expensive leveraged longs are', 'fh basis basis3m pr-perp'),
+    ('crowd', '用槓桿的人擠在哪一邊', 'which side leveraged traders crowd', 'lsa lqv bfx hlw'),
+    ('oi', '合約部位在增加還是減少', 'whether futures positions are growing or shrinking', 'oih oiq oieth'),
+    ('opt', '選擇權市場怕不怕', 'how worried the options market is', 'pcr ivt vol orng'),
+    ('expiry', '選擇權部位堆在哪些價位', 'where option positions sit', 'oi gex strike'),
+    ('px', '眼前的價位和掛單', 'nearby levels and orders', 'k20 legs book bookimb'),
+    ('top', '離頂部訊號多遠', 'how far price is from top signals', 'p6 p6v radar radarv pi'),
+    ('clock', '這一輪走到哪裡', 'where in the cycle this is', 'mvrvh cyccmp path simd yrs wma'),
+]
+FAM = {k: g for g, _, _, ks in reversed(G) for k in (ks if isinstance(ks, set) else ks.split())}
+NAME = {g: (z, e) for g, z, e, _ in G}
+
+
+def votes(views):
+    """views：[(卡, 方向, 短中長)]，已經去掉研究庫和共用判讀。回傳 {期限: {up, down, neu, by: [[組, 方向, 給了方向的幾張, 全部幾張]]}}。
+    一組給了同一個方向的圖要佔三分之一以上、而且比另一個方向多，才算那個方向；不然算中性"""
+    T = {}
+    for k, v, h in views:
+        if h: T.setdefault(h, {}).setdefault(FAM.get(k, k), []).append(v)
+    out = {}
+    for h, M in T.items():
+        o = out[h] = dict(up=0, down=0, neu=0, by=[])
+        for g, vs in M.items():
+            u, d = vs.count('up'), vs.count('down'); t = 'up' if u > d and u * 3 >= len(vs) else 'down' if d > u and d * 3 >= len(vs) else 'neu'
+            o[t] += 1; o['by'].append([g, t, u if t == 'up' else d if t == 'down' else 0, len(vs)])
+    return out
+
+
+def vtext(o, h):
+    """一種期限的一句（中、英）：「中線看的 17 件事裡有 5 件偏空、1 件偏多」"""
+    n = o['up'] + o['down'] + o['neu']; z, e = {'s': ('短線', 'short-term'), 'm': ('中線', 'mid-term'), 'l': ('長線', 'long-term')}[h]
+    a = sorted([(o['down'], '偏空', 'bearish'), (o['up'], '偏多', 'bullish')], key=lambda q: -q[0])
+    return '%s看的 %d 件事裡有 %d 件%s、%d 件%s' % (z, n, a[0][0], a[0][1], a[1][0], a[1][1]), '%d of %d %s questions %s, %d %s' % (a[0][0], n, e, a[0][2], a[1][0], a[1][2])
+
+
+def vall(views):
+    """市場全景下面那一段（中、英）：三種期限各一句"""
+    V = votes(views); q = [vtext(V[h], h) for h in 'sml' if h in V]
+    return '把問同一件事的圖併成一件來數：' + '；'.join(z for z, _ in q) + '。一組裡給方向的圖不到三分之一，就算中性。', 'Counting charts that ask the same question once: ' + '; '.join(e for _, e in q) + '. A group counts as neutral when fewer than a third of its charts lean.'
+
+
 def note(views):
     """views：[(卡, 方向, 短中長)]，已經去掉研究庫和共用判讀。回傳長線偏多／偏空裡同一家佔幾張、算成一件之後剩幾件；不到 3 張就不提"""
     out = {}

@@ -44,7 +44,10 @@ def days(notes=None, close=None, repo=None):
         e.update(c=r['close'] or e.get('c'), st=r['st'], mt=r.get('mt'), lt=r['lt'], ed=r['edition'])
     try: H = J('data', 'leans.json').get('hist') or {}
     except Exception: H = {}
-    hd = sorted(H); seen = set(); out = []
+    import odds   # 2026-12-28 看法改照機率給的第一天，換方向的張數改用規則函式原本的方向數，不把規則調整算成行情變化
+    try: H1 = J('data', 'leans.json').get('raw') or {}
+    except Exception: H1 = {}
+    hd = sorted(H); seen = set(); out = []; W = lambda d, p: H1[d] if p < odds.START <= d and d in H1 else H[d]
     for d in sorted(D):
         e = D[d]; e.setdefault('c', px.get(d)); fu = None; an = None
         if notes and notes.get('date') == d: fu = notes.get('followups')
@@ -56,7 +59,7 @@ def days(notes=None, close=None, repo=None):
             e['st'] = e.get('st') or a_; e['lt'] = e.get('lt') or b_; e['mt'] = e.get('mt') or m_
         e['fu'] = [x for x in _closed(fu) if x[0] not in seen]; seen.update(x[0] for x in e['fu'])
         i = hd.index(d) if d in H else -1
-        e['nf'] = sum(1 for k, v in H[d].items() if k in H[hd[i - 1]] and H[hd[i - 1]][k] != v) if i > 0 and (dt.date.fromisoformat(d) - dt.date.fromisoformat(hd[i - 1])).days == 1 else None
+        e['nf'] = sum(1 for k, v in W(d, hd[i - 1]).items() if k in H[hd[i - 1]] and H[hd[i - 1]][k] != v) if i > 0 and (dt.date.fromisoformat(d) - dt.date.fromisoformat(hd[i - 1])).days == 1 else None
         if e.get('c'): out.append(e)
     return out
 

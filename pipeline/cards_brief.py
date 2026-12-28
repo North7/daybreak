@@ -15,7 +15,7 @@ def load(f):
     return json.loads(s[s.index('=[') + 1:s.rindex(']') + 1])
 def view(c):
     v = [q for q in (c.get('say') or {}).get('items') or [] if q.get('view')]
-    return dict(lean=v[0]['tone'], stance=v[0]['vz'], why=v[0]['dz'], change=v[0].get('cz') or '') if v else None
+    return dict(lean=v[0]['tone'], stance=v[0]['vz'], why=v[0]['dz'], change=v[0].get('cz') or '', **({'odds': v[0]['od']} if v[0].get('od') else {})) if v else None
 N = json.load(open(os.path.join(ROOT, 'data', 'notes.json'), encoding='utf-8'))
 L = json.load(open(os.path.join(ROOT, 'data', 'latest.json'), encoding='utf-8'))
 out = dict(bar_date=L['meta']['bar_date'], notes_date=N.get('date'), close=L['price']['bar']['c'],

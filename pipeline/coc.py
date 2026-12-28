@@ -22,7 +22,10 @@ def _trace(traces, name):
     y = t['y']
     if isinstance(y, dict):   # Plotly 的二進位格式：base64 的 float64
         b = base64.b64decode(y['bdata']); y = struct.unpack('<%dd' % (len(b) // 8), b)
-    return {x[:10]: v for x, v in zip(t['x'], y) if v is not None and v == v}
+    # 2026-12-28 全站檢查：白天重跑時 CheckOnChain 已經有「今天」那一點，但只有半天資料，會被當成最新一天（短期持有者 SOPR、獲利與虧損那天就這樣混進去）。只收到 UTC 昨天為止；
+    #   在這裡擋，存進快取的也不會有半天的值
+    end = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
+    return {x[:10]: v for x, v in zip(t['x'], y) if v is not None and v == v and x[:10] < end}
 
 
 def _traces(url):
@@ -49,6 +52,8 @@ def _cache(path):
     cj = json.load(open(path))
     age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(cj['fetched_utc'])).total_seconds() / 86400
     if age > CACHE_MAX_DAYS: raise RuntimeError(f'快取已 {age:.0f} 天沒更新（上限 {CACHE_MAX_DAYS} 天），不再沿用')
+    fd = cj['fetched_utc'][:10]   # 存的當天那一點只有半天，隔天拿來用會變成假的整天值
+    cj['rows'] = [r for r in cj['rows'] if not (isinstance(r, list) and r and isinstance(r[0], str) and r[0][:4].isdigit() and r[0][:10] >= fd)]
     return cj
 
 

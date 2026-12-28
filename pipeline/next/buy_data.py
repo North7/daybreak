@@ -986,7 +986,7 @@ def build(L, N, E, dn, X):
         s7 = roll([r[2] for r in rs], 7)
         modes = [dict(mz='每日', me='Daily', hz='7 天合計', he='7-day total', rows=[[r[0], r[1], r[2], s7[i]] for i, r in enumerate(rs)], p=1, hero=1,
                       ser=[ser(2, zh='每日主動買 − 賣', en='Daily taker buy − sell', t='bar'), ser(3, hide=1, t='bar', f='btc0')])]
-        hs = [h for h in x.get('hours') or [] if h[2]]
+        end = ((dt.date.fromisoformat(L['meta']['bar_date']) - dt.date(1970, 1, 1)).days + 1) * 24; hs = [h for h in x.get('hours') or [] if h[2] and h[0] < end]   # 2026-12-28 只收到收盤那天為止：白天重跑時多出來的幾小時，下一期才算
         if len(hs) >= 24:   # 橫軸是「日數」：每小時那一根放在它結束的時間，最後一小時對齊到當天日線收盤的位置
             last = hs[-1][0]; base = last // 24; s24 = roll([h[1] for h in hs], 24)
             modes.append(dict(mz='每小時', me='Hourly', hz='近 24 小時合計', he='Last 24 hours, total', rows=[[round(base - (last - h[0]) / 24.0, 4), h[2], h[1], s24[i]] for i, h in enumerate(hs)], p=1, hero=1,

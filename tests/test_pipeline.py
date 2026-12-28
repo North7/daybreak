@@ -276,7 +276,7 @@ eq('選擇器沒有多打引號（12/08–12/25「每張圖怎麼說」點了沒
 import cnt as _cn, re as _re2
 _v = lambda k, h, t, **a: dict(dict(k=k, say=dict(items=[dict(view=1, tone=t, hr=h)])), **a)
 _ch = [dict(id='today', groups=[dict(charts=[_v('x', 's', 'up')])]), dict(id='buy', groups=[dict(charts=[_v('a', 's', 'down'), _v('b', 's', 'down'), _v('c', 's', 'neu'), _v('d', 'l', 'up'), _v('a', 's', 'down'), _v('e', 's', 'up', na=1)]), dict(lab=1, charts=[_v('f', 's', 'up')])])]
-_C = _cn.counts(_ch); eq('張數：研究庫、沒資料、重複、今天頁不算', _C, dict(s=dict(up=0, down=2, neu=1), l=dict(up=1, down=0, neu=0)))
+_C = _cn.counts(_ch); eq('張數：研究庫、沒資料、重複、今天頁不算', {h_: {t_: o_[t_] for t_ in ('up', 'down', 'neu')} for h_, o_ in _C.items()}, dict(s=dict(up=0, down=2, neu=1), l=dict(up=1, down=0, neu=0)))
 eq('中文張數換掉，其他字不動', _cn.fix('短線偏空：短線指標 35 張有 11 張偏空，但…。長線指標 31 張有 14 張偏多，價格 35 張', _C), '短線偏空：短線指標 3 張有 2 張偏空，但…。長線指標 1 張有 1 張偏多，價格 35 張')
 eq('英文張數', _cn.fix('Short-term bearish: 11 of 35 short-term indicators are bearish, with 14 of 31 long-term indicators bullish and 5 of 9', _C), 'Short-term bearish: 2 of 3 short-term indicators are bearish, with 1 of 1 long-term indicators bullish and 5 of 9')
 eq('英文寫 charts、後面接第二個張數（12/26 那期漏換）', [_cn.fix('with 10 of 36 long-term charts bearish and 3 bullish, 10 of our 36 short-term charts bearish;', _C), _cn.fix('短線指標 36 張有 10 張偏空、5 張偏多，', _C)], ['with 0 of 1 long-term charts bearish and 1 bullish, 2 of our 3 short-term charts bearish;', '短線指標 3 張有 2 張偏空、0 張偏多，'])
@@ -402,6 +402,34 @@ _op = dict(ev='open', id='T01', on=_dy[0], start=_dy[1], rule=dict(t='st', f='vo
 eq('評分檔改過，進行中的試跑作廢', [x['res'] for x in _sh.closed_now([_op], _de, _pz, [], _dy[20])[0]], ['void'])
 _tr = _sh.rl(_sh.TRIALS); _id = [t_['id'] for t_ in _tr if t_['ev'] == 'open']
 eq('試跑記錄：編號不重複、規則都在固定清單裡、從登記隔天開始', (len(_id) == len(set(_id)), all(t_['rule'] in _sh.GRID and t_['start'] > t_['on'] for t_ in _tr if t_['ev'] == 'open')), (True, True))
+
+# ── 29. 看法照機率給（2026-12-28 使用者：「任何可以提高判斷概率的數據指標都是有意義的」「只是要了解前提，和影響的強弱」；odds.py）──
+import odds as _od, fam as _fm, cnt as _cn, coc as _cc
+def _M(a, b, c, base=55, s=6, near=8, same=-8, h=60, main='A'):   # 三種算法各自比平常多幾個百分點
+    f = lambda d, hh: dict(up=base + d, b=base, same=base + d + (same if d > 0 else -same), s=s)
+    return dict(main=main, y=2013, **{k: {h: f(d, h), 30: f(near if d > 0 else -near, 30), 90: f(near if d > 0 else -near, 90)} for k, d in zip('ABC', (a, b, c))})
+_J = lambda *a, prev=None, **k: (lambda e: (e['dir'], e['lv'], e['hard']))(_od.judge(_M(*a, **k), 'm', prev))
+eq('機率：三種算法同向、差 5 個百分點以上才有方向；5／15／25 三級', [_J(-6, -4, -3)[:2], _J(-16, -9, -12)[:2], _J(27, 18, 16)[:2], _J(27, 18, 9)[:2]], [('down', 1), ('down', 2), ('up', 3), ('up', 2)])
+eq('機率：算法互相矛盾、差太少、和同期其他週一樣，都不給方向', [_J(-9, 4, -6)[0], _J(4, 4, 4)[0], _J(9, 8, 8, same=2)[0]], ['flat'] * 3)
+eq('機率：昨天已經有同一個方向，3 個百分點就留著，免得來回跳', [_J(4, 3, 3, prev=x)[0] for x in (None, 'down', 'up')], ['flat', 'flat', 'up'])
+_V = lambda t: dict(tone=t, vz='z', ve='e', dz='理由。', de='Why.', cz='c', ce='c')
+_E = lambda d, dr, st='ok', s=6, hard=False, ag=True: dict(h=60, up=55 + d, b=55, s=s, u='段', y=2013, d=d, st=st, dir=dr, lv=2, hard=hard, against=ag)
+_S = lambda k, t, e: (lambda v: (v['tone'], v.get('lv'), v['rt'], (v.get('od') or {}).get('st')))(_od.settle(k, _V(t), e))
+eq('機率支持就留著並給強度；沒差別、或相反但不夠穩就中性', [_S('x', 'down', _E(-16, 'down')), _S('x', 'down', _E(1, 'flat')), _S('x', 'down', _E(16, 'up', hard=True))], [('down', 2, 'down', 'ok'), ('neu', None, 'down', 'ok'), ('neu', None, 'down', 'ok')])
+eq('相反又夠穩，而且說得出為什麼的才改方向', [_S('rcliq', 'down', _E(20, 'up', hard=h_))[0] for h_ in (True, False)], ['up', 'neu'])
+eq('測不出機率的照定義、不分強弱；例子太少只擋相反的', [_S('x', 'down', None), _S('x', 'down', _E(-9, 'flat', st='few')), _S('x', 'down', _E(28, 'flat', st='few'))], [('down', None, 'down', 'none'), ('down', None, 'down', 'few'), ('neu', None, 'down', 'few')])
+eq('中性的卡機率差很多時，寫明為什麼不給方向', [_od.settle('x', _V('neu'), _E(d_, 'up' if d_ > 5 else 'flat'))['od']['wz'] for d_ in (1, 20)], ['差不多', '差距還不夠穩'])
+_vt = _fm.votes([('levels', 'down', 'm'), ('cohort', 'down', 'm'), ('profit', 'neu', 'm'), ('regime', 'down', 'm'), ('sx', 'neu', 'm'), ('stk', 'down', 'm'), ('ssr', 'neu', 'm')])['m']
+eq('問同一件事的只算一票', ({t_: _vt[t_] for t_ in ('up', 'down', 'neu')}, _fm.vtext(_vt, 'm')[0]), ({'up': 0, 'down': 3, 'neu': 1}, '中線看的 4 件事裡有 3 件偏空、0 件偏多'))
+eq('分組沒有同一張圖放兩組', [k_ for k_ in _fm.FAM if sum(k_ in (x if isinstance(x, set) else x.split()) for _, _, _, x in _fm.G) > 1], [])
+import horizon as _hz29
+eq('分組代號不能和沒分組的圖同名（清算那張的 liq 曾經算進全球流動性）', [g_ for g_, *_ in _fm.G if g_ in _hz29.HR and g_ not in _fm.FAM], [])
+_C9 = {'m': dict(up=1, down=9, neu=44, v=dict(up=0, down=7, neu=19))}
+_zz, _ee = _fm.vtext(dict(up=1, down=6, neu=19), 'm')
+eq('摘要的件數照當天重算', (_cn.fix(_zz, _C9), _cn.fix(_ee, _C9)), ('中線看的 26 件事裡有 7 件偏空、0 件偏多', '7 of 26 mid-term questions bearish, 0 bullish'))
+import datetime as _dt29
+_td = _dt29.datetime.now(_dt29.timezone.utc).date(); _yd = str(_td - _dt29.timedelta(days=1))
+eq('CheckOnChain 今天那一點只有半天，不收', _cc._trace([dict(name='a', x=[_yd + ' 00:00', str(_td)], y=[1.0, 2.0])], 'a'), {_yd: 1.0})
 
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:

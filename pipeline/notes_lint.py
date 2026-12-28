@@ -100,7 +100,7 @@ JARGON_ZH = (('資金費率', '做多的人付給做空的人的費用'), ('吃�
 JARGON_SOFT = ('強平', '清算帶', '獲利供給', '已實現價格', '已實現虧損', '持有者成本')
 COND_ZH = re.compile(r'才算數?|才能確認|才是真的|才算是|要等到')   # 2026-12-08 條件句只放轉折點
 AHEAD_ZH = re.compile(r'會|大概|多半|可能|恐怕|很難|走不遠|撐不久|撐不住|守不住|守得住|還沒(走完|結束|到底|見底|出清|完)|見底|築底|見頂|離底|底部|再跌|再漲|續跌|續漲|止跌|止穩|偏多|偏空|看多|看空|轉強|轉弱|偏強|偏弱|延續|結束|沒變|不變|還在|仍在|依舊')   # 頭條第一段要往前看：方向、強弱或判斷沒變
-SURE_ZH = re.compile(r'很可能|多半|大概|可能|還說不準|說不準|幾乎|八成|不確定|把握|\d+ ?次裡|\d+ ?張(圖)?(裡|有|偏)|明顯|強烈')   # 短線、長線兩句要說有多確定
+SURE_ZH = re.compile(r'很可能|多半|大概|可能|還說不準|說不準|幾乎|八成|不確定|把握|\d+ ?次裡|\d+ ?張(圖)?(裡|有|偏)|\d+ ?件(事)?(裡|有|偏)|明顯|強烈')   # 短線、長線兩句要說有多確定
 SAME_ZH = re.compile(r'沒變|不變|還是|還在|仍|依舊|又|再|更|第一次|開始|鬆動|減弱|變小|變大|加強')   # 立場和上一期一樣：頭條第一段說判斷沒變或更強／更弱
 VAGUE_ZH = ('換手', '接手', '這一邊', '那一邊', '這層', '那層', '撐著', '牆', '後勁', '承接')   # 抽象的比喻：讀者要自己猜指的是誰、在做什麼；寫成具體的人和動作（「沒有新買家」「買的人用市價買了多少」）   # 只提醒：第一次出現要讓人看得懂（轉折點的價位名稱可以用正式說法，但要接著說站上／跌破代表什麼）
 JARGON_EN = re.compile(r"\b(funding( rate)?|takers?|open interest|perps?|basis|backwardation|contango|MVRV|Puell|SOPR|NUPL|URPD|AVIV|VDD|CVDD|gamma|Tidemark)\b", re.I)
@@ -275,7 +275,8 @@ def lint_plain(n, en):
         if len(sents) > i:
             t_ = sents[i]
             if COND_ZH.search(t_): warn.append(f'摘要{nm}那句有條件句「{COND_ZH.search(t_).group(0)}」：條件放轉折點，{nm}這句直接講判斷')
-            if not SURE_ZH.search(t_): warn.append(f'摘要{nm}那句沒說有多確定：用「很可能／多半／還說不準」，依據是 leans 的卡片統計、強度或 brief 的回測次數')
+            if not SURE_ZH.search(t_): warn.append(f'摘要{nm}那句沒說有多確定：用「很可能／多半／還說不準」，依據是 leans.votes 的件數或 brief 的回測次數')
+    if str(n.get('date') or '') >= '2026-12-28' and re.search(r'\d+ ?張(?:圖)?(?:裡)?(?:有|偏)', h + s): bad.append('摘要寫了圖表張數：2026-12-28 起問同一件事的圖只算一件，照抄 brief leans.votes 的 text（「中線看的 26 件事裡有 7 件偏空」）')
     if re.search(r'短線(?:的)?[三3]頁', h + s): bad.append('寫了「短線三頁」：賣壓、買盤、槓桿三頁裡也有中線、長線的指標。按頁數就寫「賣壓、買盤、槓桿三頁 N 張」（brief leans.pages），講短線就用 brief leans.hz.s 的張數（2026-12-12 Codex 檢視 04）')
     if re.search(r'short-term (?:three )?pages|three short-term pages', (en or {}).get('summary', '') + ' ' + (en or {}).get('headline', ''), re.I): bad.append('英文寫了 "short-term pages"：寫 "the selling, buying and leverage pages" 或用 leans.hz.s 的短線張數')
     vg = [w for w in VAGUE_ZH if w in h + s]

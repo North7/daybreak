@@ -1909,6 +1909,9 @@ try:
 except Exception as e: errors.append(f'ndx_dd {e}')
 R.pop('_sig5', None); R.pop('_sig1', None)
 R['bd_rotation'] = R_bd
+# 2026-12-28 全站檢查：鏈上讀數的資料日不能晚於最後一根收盤（白天重跑時來源會多給半天的「今天」）。擋在各來源讀取的地方（coc._trace）；這裡再看一次，有漏就寫進 errors
+for _m, _v in (R.get('onchain') or {}).items():
+    if isinstance(_v, dict) and str(_v.get('date') or '')[:10] > LAST: errors.append(f'onchain {_m}: 資料日 {_v["date"]} 還沒收盤')
 R['errors'] = errors
 # 2026-12-15 挖礦和算力帶還是抓不到（12/15 重跑一次 mempool.space 回錯誤，build 在 hashr 卡當掉）：沿用上一版 latest.json 的讀數，標 stale，不讓整站停在舊版。
 # 同日使用者「整體看看產品有什麼問題」→「全都做」：推廣到所有資料來源。這支程式裡 R['x'] = … 的每個 x，今天沒抓到（沒設或是 None）、
