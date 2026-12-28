@@ -171,6 +171,7 @@ def main():
                 if not acc.get('buddy') and not 1000 <= (a.get('followers') or 0) <= 10000: why.append('粉絲不在 1,000–1 萬')
             elif not must and (a.get('followers') or 0) < 2000: why.append('粉絲不到 2,000')
             if not must and SPAM.search(text): why.append('像廣告或導流')
+            if not must and (a.get('verification') or {}).get('verified') is False: why.append('非藍勾')   # 2026-12-28 使用者：非藍勾不主動回，只接話（RULES 第 2 節）；讀不到不算
             tps = topics(text + ' ' + q)
             # 2026-12-01：Murphy 11/30 20:17 那則（ATS 轉深色）只寫「鲸鱼」「交易所的余额」，主題對不上被濾掉，三輪都沒抓到。
             # 必看（must）帳號不看主題、也不要求本文寫出比特幣（他常省略），只擋語言和廣告；其他帳號照舊

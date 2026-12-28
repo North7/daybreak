@@ -31,7 +31,8 @@ if __name__ == '__main__':
         try: t = get(i)
         except Exception as e: print(f'#{n} {i}: 讀取失敗 {e}\n'); continue
         a = t.get('author') or {}
-        blue = '藍勾' if (a.get('verification') or {}).get('verified') else '非藍勾'
+        v = (a.get('verification') or {}).get('verified')   # 2026-12-28 使用者：非藍勾不主動回，只接話（RULES 第 2 節）
+        blue = '藍勾' if v else '非藍勾：只能接話，不主動回' if v is False else '藍勾讀不到，再讀一次'
         print(f'#{n} @{a.get("screen_name")}（{a.get("followers"):,} 粉，{blue}）{t.get("created_at")}  語言={t.get("lang")}  '
               f'讚 {t.get("likes")} / 回覆 {t.get("replies")} / 轉推 {t.get("retweets")} / 瀏覽 {t.get("views")}  {t.get("url")}')
         print(t.get('text', ''))

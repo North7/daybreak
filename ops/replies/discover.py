@@ -139,6 +139,7 @@ def main():
             h = (a.get('screen_name') or '').lower()
             f = a.get('followers') or 0
             if not h or h == HANDLE.lower() or h in wl or h in known or str(a.get('id')) in fol: continue
+            if (a.get('verification') or {}).get('verified') is False: continue   # 2026-12-28 使用者：非藍勾不主動回（RULES 第 2 節）；讀不到不算
             if not (o.min <= f <= o.max) or not zh(r) or SPAM.search(r.get('text') or '') : continue
             p = people.setdefault(h, {'a': a, 'under': set(), 'n': 0})
             p['under'].add(s['author']['screen_name']); p['n'] += 1
@@ -179,6 +180,7 @@ def main():
             why = []
             if not zh(s): why.append('不是中文')
             if SPAM.search(text): why.append('像廣告或導流')
+            if ((s.get('author') or {}).get('verification') or {}).get('verified') is False: why.append('非藍勾')
             tps = topics(text + ' ' + q)
             if not BTC.search(text + ' ' + q): why.append('沒講比特幣')
             elif not tps: why.append('沒有對得上的主題')
