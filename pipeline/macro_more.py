@@ -11,6 +11,7 @@ crd  信用利差：穆迪 BAA 公司債殖利率減 10 年期公債（FRED BAA1
      任何一天 55%、+2.1%；但最差 −44%（2022-05），樣本少、2022 年佔四次，只作讀值。
 失敗只是沒有那張卡。"""
 import datetime as dt
+import re
 import statistics as st
 
 FX = 'https://api.frankfurter.dev/v1/%s..?base=USD&symbols=JPY'
@@ -141,6 +142,25 @@ def crd(baa, hy, px, last, th=0.3):
 # Fed（FRED WALCL，每週三，百萬美元）、ECB（ECBASSETSW，每週五，百萬歐元）、日銀（JPNASSETS，月，億日圓）、人行（BIS WS_CBTA M.CN，月，十億人民幣，晚約 3 個月）。
 # 每週五取四家「到那天為止最新的一筆」，用當天匯率（FRED DEXUSEU、DEXJPUS、DEXCHUS）換成美元相加。匯率變動也會讓合計變動（業界常見的算法）。
 BIS_CN = 'https://stats.bis.org/api/v1/data/WS_CBTA/M.CN.B.XDC/all?format=csv'
+BIS_ZIP = 'https://data.bis.org/static/bulk/WS_CBTA_csv_col.zip'   # 2026-12-28 查詢介面（stats.bis.org）從 12/24 起一直 503，官方整包下載（同一份資料，約 1.6 MB，每月更新）照常：介面斷線時改讀這包
+
+
+def _bis_zip():
+    """官方整包 CSV（每列一個序列、每欄一期）→ [(月底, 十億人民幣)]。選月資料、人民幣、斷點已調整那一列。"""
+    import csv, io, subprocess, zipfile
+    z = zipfile.ZipFile(io.BytesIO(subprocess.run(['curl', '-sS', '-L', '--max-time', '60', BIS_ZIP], capture_output=True).stdout))
+    out = []
+    with z.open(next(n for n in z.namelist() if n.endswith('.csv'))) as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding='utf-8-sig')):
+            if (r.get('FREQ'), r.get('REF_AREA'), r.get('UNIT_MEASURE'), r.get('CURRENCY'), r.get('TRANSFORMATION')) != ('M', 'CN', 'XDC', 'CNY', 'B'): continue
+            for k, v in r.items():
+                if v and re.fullmatch(r'\d{4}-\d\d', k or ''): out.append((_mend(k), float(v)))
+    if len(out) < 100: raise RuntimeError('BIS 整包只有 %d 筆' % len(out))
+    return sorted(out)
+
+
+def _mend(ym):   # '2026-09' → 那個月最後一天
+    y, m = map(int, ym.split('-')); return (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
 
 
 def gliq_fetch(get):
@@ -162,14 +182,16 @@ def gliq_fetch(get):
     except Exception: raw = None
     cn = []
     if not isinstance(raw, str) or 'TIME_PERIOD' not in raw[:2000]:
+        try:
+            S['CN'] = rt(_bis_zip); json.dump(S['CN'], open(CF, 'w', encoding='utf-8'), separators=(',', ':')); return S
+        except Exception: pass
         try: S['CN'] = [tuple(x) for x in json.load(open(CF, encoding='utf-8'))]
         except Exception: raise RuntimeError('BIS 人行資產沒有回應')
         if (dt.date.today() - dt.date.fromisoformat(S['CN'][-1][0])).days > 200: raise RuntimeError('BIS 人行資產沒有回應，存檔也太舊')
         return S
     for r in csv.DictReader(io.StringIO(raw)):
         if r.get('CURRENCY') == 'CNY' and r.get('OBS_VALUE'):
-            y, m = map(int, r['TIME_PERIOD'].split('-')); e = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()   # 月底
-            cn.append((e, float(r['OBS_VALUE'])))
+            cn.append((_mend(r['TIME_PERIOD']), float(r['OBS_VALUE'])))
     S['CN'] = sorted(cn)
     if len(S['CN']) < 100: raise RuntimeError('BIS 人行資產只有 %d 筆' % len(S['CN']))
     json.dump(S['CN'], open(CF, 'w', encoding='utf-8'), separators=(',', ':'))

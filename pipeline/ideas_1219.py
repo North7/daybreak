@@ -66,7 +66,8 @@ def gold_dd(px, tops, gold=None, span=1500):
 
 # ---------- 美元從 52 週高點回落 5% ----------
 def dxy_ev(px, dxy=None, drop=5.0, gap=60):
-    dxy = dxy or yahoo('DX-Y.NYB', '2009-01-01')
+    dxy = dxy or yahoo('DX-Y.NYB', '2009-01-01'); end = max(px)
+    dxy = {d: v for d, v in dxy.items() if d <= end}   # 2026-12-28 Yahoo 會給當天還沒收盤的一筆（週一早上跑到 12/28），只留到最後一個 BTC 收盤日
     D = sorted(dxy); hi = []; ev = []; armed = True
     for i, d in enumerate(D):
         w = [dxy[x] for x in D[max(0, i - 251):i + 1]]; h = max(w); dd = (dxy[d] / h - 1) * 100

@@ -3110,7 +3110,7 @@ function initOC() {
   const NWC = c => { if (!c || !c.nw) return ''; const p = String(c.nw).split('-'), md = +p[1] + '/' + +p[2]; return `<span class="nwc" title="${esc(T(md + ' 新加的圖', 'New chart, added ' + md))}">${T('新', 'New')}</span>`; };   /* ㊺ 5 新圖：上線 7 天內 */
   const lvm = v => { const l = LVD(v); return l ? `<span class="lvm" data-l="${l}" aria-hidden="true"><i></i><i></i><i></i></span>` : ''; };
   const lvYr = y => y >= 1 ? [(Math.round(y * 10) / 10) + ' 年', (Math.round(y * 10) / 10) + ' years'] : [Math.max(1, Math.round(y * 12)) + ' 個月', Math.max(1, Math.round(y * 12)) + ' months'];
-  const lvTip = v => { if (!LVD(v)) return v && (v.tone === 'up' || v.tone === 'down') ? ` title="${esc(T('這張不分強度：讀數是快照、模型或規則，或歷史還不到 11 個月，沒辦法和自己的過去排名', 'Not graded: the reading is a snapshot, a model or a rule, or has under 11 months of history, so it cannot be ranked against its own past'))}"` : ''; const y = lvYr(v.ly || 4), al = v.la != null && v.lt > (v.ly || 4) + .5 ? lvYr(v.lt) : null; return ` title="${esc(T('決定這個看法的讀數，在近 ' + y[0] + '裡排第 ' + v.lp + ' 百分位' + (al ? '，在 ' + al[0] + '的全部歷史裡排第 ' + v.la + ' 百分位' : '') + '。兩個都在最極端 1% 才算強烈（至少要 4 年資料），近 4 年最極端 5% 算明顯，其他算略偏', 'The reading behind this view is at percentile ' + v.lp + ' of the past ' + y[1] + (al ? ' and percentile ' + v.la + ' of all ' + al[1] + ' on record' : '') + '. Both in the most extreme 1% = strong (needs 4 years of data), most extreme 5% of the past four years = clear, otherwise slight'))}"`; };
+  const lvTip = v => { if (!LVD(v)) return v && (v.tone === 'up' || v.tone === 'down') ? ` title="${esc(T('這張不分強度：讀數是快照、模型或規則，或歷史還不到 11 個月，或過去的例子太少，和自己的過去排名沒有意義', 'Not graded: the reading is a snapshot, a model or a rule, has under 11 months of history, or has too few past cases, so ranking it against its own past would not mean much'))}"` : ''; const y = lvYr(v.ly || 4), al = v.la != null && v.lt > (v.ly || 4) + .5 ? lvYr(v.lt) : null; return ` title="${esc(T('決定這個看法的讀數，在近 ' + y[0] + '裡排第 ' + v.lp + ' 百分位' + (al ? '，在 ' + al[0] + '的全部歷史裡排第 ' + v.la + ' 百分位' : '') + '。兩個都在最極端 1% 才算強烈（至少要 4 年資料），近 4 年最極端 5% 算明顯，其他算略偏', 'The reading behind this view is at percentile ' + v.lp + ' of the past ' + y[1] + (al ? ' and percentile ' + v.la + ' of all ' + al[1] + ' on record' : '') + '. Both in the most extreme 1% = strong (needs 4 years of data), most extreme 5% of the past four years = clear, otherwise slight'))}"`; };
   /* ㉟ 1 偏向翻牌：v.pt／v.pd 是 build.py 從 data/leans.json 比出來的昨天的偏向；row＝手機清單列（只翻，不留劃掉的舊偏向） */
   let MORPH = null; const FLS = new Set(), flipTag = (c, v, t2, cls, row, mx = '') => { const p = v.pt && TN[v.pt]; if (!p) return row ? `<i class="${cls}" style="color:var(--${t2[2]})"${lvTip(v)}>${T(t2[0], t2[1])}${mx}</i>` : `<span class="${cls}"${lvTip(v)}>${T(t2[0], t2[1])}${mx}</span>`;
     const dd = v.pd ? v.pd.slice(5).replace('-', '/') : '', tip = T((dd || '前一天') + ' 是' + p[0] + '，今天' + t2[0], 'Was ' + p[1].toLowerCase() + (dd ? ' on ' + dd : ' the day before') + ', now ' + t2[1].toLowerCase()), w = `<span class="fl-w"><b class="fl-o">${T(p[0], p[1])}</b><b class="fl-n">${T(t2[0], t2[1])}</b></span>`;
@@ -3901,8 +3901,9 @@ function initOC() {
    ['微策略 MSTR Saylor Strategy', 'mnav treasury strc'], ['優先股 特別股 STRC preferred 股息', 'strc'], ['貝萊德 IBIT BlackRock 放空 空單 做空 short interest', 'ibsi'], ['借貸 抵押 質押借款 DeFi 借款 LTV Morpho Aave loan', 'loan'],
    ['美股 那斯達克 納斯達克 Nasdaq 黃金 gold', 'stk stkc stkg ndd dvix'],
    ['美元 美元指數 DXY dollar', 'dxyev netliq r2y'],   /* 2026-12-19 */
-   ['降息 升息 聯準會 美聯儲 Fed FOMC 利率', 'fedmkt r2y macro netliq basis3m'],
-   ['流動性 放水 印鈔 liquidity', 'netliq gliq rlc rcliq supliq stab'],
+   ['縮表 擴表 QE QT 聯準會總資產 美聯儲總資產 金叉 WALCL balance sheet', 'fedx netliq gliq'],   /* 2026-12-28 */
+   ['降息 升息 聯準會 美聯儲 Fed FOMC 利率', 'fedmkt r2y macro fedx netliq basis3m'],
+   ['流動性 放水 印鈔 liquidity', 'fedx netliq gliq rlc rcliq supliq stab'],
    ['四年週期 減半 halving cycle', 'mvrvh cyccmp dawn capeff path pl'],
    ['槓桿 爆倉 清算 合約 leverage', 'lqv liq oih oiq fh lsa loan'],
    ['泡菜溢價 韓國 kimchi', 'kp'],
