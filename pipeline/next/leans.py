@@ -424,6 +424,14 @@ def wkst(L):   # 2026-12-13 週 K 連漲連跌（wk_viz.py）：斷連跌之後 
     return V('neu', '連跌 %d 週' % -r if r < 0 else '連漲 %d 週' % r if r > 0 else '週線持平', '%d weeks down' % -r if r < 0 else '%d weeks up' % r if r > 0 else 'Flat week',
              '過去連跌 %d 週以上的 %d 段，斷掉之後 12 週有 %d 段更低；連跌多久、斷不斷都不能拿來判斷見底。' % (w['min'], w['n12'], w['lower12']),
              'Of %d past streaks of %d+ weeks, %d were lower 12 weeks after breaking; neither the length nor the break says a bottom is in.' % (w['n12'], w['min'], w['lower12']))
+def ma50(L):   # 2026-12-29 50 日均線策略（ma50.py）。規則持有＝偏多、空手＝偏空先寫下來，給不給方向由 odds.own 的「之後 60 天上漲比例」決定（差不到 5 個百分點就中性）
+    x = (L.get('price') or {}).get('ma50')
+    if not x: return None
+    s = x['state']; on = s['on']; r, h = x['rule'], x['hold']; sg = '在上面' if x['gap'] > 0 else '在下面'
+    return V('up' if on else 'down', '規則現在%s' % ('持有' if on else '空手'), 'The rule is %s' % ('holding' if on else 'in cash'),
+             '收盤 %s，%s %s，%s。這條規則的好處是大跌時少賠（最深回撤 %s，一直持有 %s）。' % (usd(x['px']), '比 50 日均線高' if x['gap'] > 0 else '比 50 日均線低', pc(abs(x['gap'])).lstrip('+'), '連 %d 天%s' % (x['state']['run'], sg), pc(r['mdd'], 0), pc(h['mdd'], 0)),
+             'The close is %s, %s %s the 50-day average, %d days in a row. What the rule has done well is lose less in big falls (deepest drawdown %s against %s for holding).' % (usd(x['px']), pc(abs(x['gap'])).lstrip('+'), 'above' if x['gap'] > 0 else 'below', x['state']['run'], pc(r['mdd'], 0), pc(h['mdd'], 0)),
+             '收盤連兩天%s 50 日均線（現在 %s）' % ('跌破' if on else '站上', usd(x['ma'])), 'Two closes in a row %s the 50-day average (now %s)' % ('below' if on else 'above', usd(x['ma'])))
 def wma(L):   # 2026-12-13 週線 50／200 均線（wk_viz.py）：2014 年起只交叉兩次、都落後 → 中性
     w = (L.get('price') or {}).get('wma')
     if not w: return None

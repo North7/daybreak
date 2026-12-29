@@ -1239,6 +1239,8 @@ try:   # 2026-12-13 回覆 session 轉來的點子：週 K 連漲連跌、週線
         try: R[k_] = f_(globals().get('PXC') or {}, LAST)
         except Exception as e: errors.append(f'{k_} {e}')
 except Exception as e: errors.append(f'wk_viz {e}')
+try: import ma50; R['ma50'] = ma50.build(globals().get('PXC') or {}, LAST)   # 2026-12-29 50 日均線策略（均線、規則現在的倉位、回測）
+except Exception as e: errors.append(f'ma50 {e}')
 try:
     import opt_flow
     try: _dfc = opt_flow.update_trades(now, backfill_days=3, max_pages=300)   # 快取不見時只補 3 天（完整回補一年要在本機跑）

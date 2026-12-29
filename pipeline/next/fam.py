@@ -25,7 +25,7 @@ G = [
     ('hold', '長期持有者在存還是在賣', 'whether long-term holders are saving or selling', 'lthnet lsrchg sthd capflow'),
     ('whale', '大戶地址在買還是在賣', 'whether large addresses are buying or selling', 'whale whalet whstrip whcorr'),
     ('old', '放很久的幣有沒有動', 'whether long-dormant coins are moving', 'oldc dorm oldpl vddm'),
-    ('trend', '大方向是漲勢還是跌勢', 'whether the broad trend is up or down', 'stage regime regc sx pullback wkst'),
+    ('trend', '大方向是漲勢還是跌勢', 'whether the broad trend is up or down', 'stage regime regc ma50 sx pullback wkst'),
     ('stable', '場邊的穩定幣有多少', 'how much stablecoin cash is on the sidelines', 'stab staby ssro'),
     ('usd', '美元和利率緊不緊', 'how tight the dollar and rates are', 'macro r2y fedmkt dxyev jpy'),
     ('glob', '全球的錢多不多', 'how much money is around globally', 'netliq gliq'),
