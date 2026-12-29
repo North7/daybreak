@@ -2047,8 +2047,6 @@ html.cm-lock { overflow: hidden; }
 .cm-h h3 { margin: 0; font: 700 clamp(22px, 2.4vw, 32px)/1.2 "Inter Tight", "Noto Sans TC", sans-serif; color: var(--ink); }
 .cm-h p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--k2); }
 .cm-c { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 22px 0 14px; }
-.cm-c label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; min-width: 0; } .cm-c label span { font-size: 12px; color: var(--k2); }
-.cm-c select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--r-s, 6px); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--sheet); color: var(--ink); font: 500 14px "Inter Tight", "Noto Sans TC", sans-serif; }
 .cm-rg, .cm-d span { display: inline-flex; gap: 4px; }
 #oc-cmp .cm-rg button, #oc-cmp .cm-d button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); background: none; color: var(--k2); font: 500 13px "Inter Tight", "Noto Sans TC", sans-serif; cursor: pointer; }
 #oc-cmp .cm-rg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
@@ -2104,13 +2102,75 @@ html:not(.share) .oc-top .ib.fd:is(:hover, :focus-visible) { background: var(--a
 html:not(.share) .oc-top .ib.fd:active { box-shadow: var(--wn); }
 @media (max-width: 440px) { html:not(.share) .oc-top .ib.fd { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 86%, #fff), var(--ac)); } }
 /* 搜尋框、選單是凹的；新圖／異動開關同一套 */
-html:not(.share) #oc :is(.mp-q, .cm-c select) { border-color: transparent; background-color: var(--wl); box-shadow: var(--wn); }
-html:not(.share) #oc .mp-q:focus-within { box-shadow: var(--wn), 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+html:not(.share) #oc .mp-q { border-color: transparent; background-color: var(--wl); box-shadow: var(--wn); }
 html:not(.share) #oc .mp-h > .mp-fs { border-left: 0; padding-left: 4px; }
 html:not(.share) #oc .mp-fs::after { box-shadow: var(--wn); }
 /* 前後頁的兩塊和卡片同一種凸 */
 html:not(.share) .pn button { border-color: transparent; box-shadow: var(--lift); }
 html:not(.share) .pn button:active { box-shadow: var(--wn); }
+/* ㊿-10 軟浮雕的配套（2026-12-29 使用者：「找圖的搜索框是不是也不應該有一圈邊框線」「下拉列表如果用方的看起來就很奇怪」「其他的地方你也都看看」）。規則：
+     ① 元件不畫線框，邊緣只靠凹凸或淡底。留下的線只有三種：圖表的座標和參考線、列和列之間的分隔線、用鍵盤操作時的外框。
+     ② 圓角三級：按鈕、欄位、標籤全圓；小卡和展開面板 14–16；浮出來的選單 20。圖表裡的格子跟著縮小版，不留方角。
+     ③ 正在打字的搜尋框：凹得深一點、放大鏡變主色，不加外圈。
+     ④ 標籤（短線／中線／長線）用中性淡底，不描邊；偏多／偏空照舊用方向色淡底，兩種靠顏色分開。
+     ⑤ 今天有訊號：主色底的小勾、主色淡底的膠囊，不用橘色線圈。
+     ⑥ 不用瀏覽器內建的下拉和滑桿，自己畫（內建的改不了樣子）。 */
+html:not(.share) #oc .mp-q { transition: box-shadow .2s, color .2s; }
+html:not(.share) #oc .mp-q:focus-within { box-shadow: var(--wn), inset 0 0 10px var(--nl); } html:not(.share) #oc .mp-q .ic { transition: color .2s; } html:not(.share) #oc .mp-q:focus-within .ic { color: var(--at); } .mp-q input { caret-color: var(--ac); }
+html:not(.share) .oc-top .ib.fd kbd { border-color: transparent; border-radius: 999px; padding: 3px 7px; background: color-mix(in srgb, #000 24%, transparent); color: color-mix(in srgb, var(--ink) 78%, transparent); }
+html:not(.share) .oc[data-th="l"] .oc-top .ib.fd kbd { background: color-mix(in srgb, #fff 42%, transparent); color: var(--ink); }
+/* 標籤 */
+html:not(.share) #oc :is(.fs-g, .fs-hr, .mp-m, .sy-t, .sy-v, .fr-t, .pano-m) > .hrc { border-color: transparent; border-radius: 999px; padding: 2px 7px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+html:not(.share) #oc .mp-hv { border-radius: 999px; padding: 2px 8px; }
+/* 找圖的小卡 */
+html:not(.share) #oc .mp-g { gap: 14px; }
+html:not(.share) #oc .mp-t { border-color: transparent; border-radius: 14px; box-shadow: inset 1px 1px 0 var(--nh), -3px -3px 8px color-mix(in srgb, var(--nh) 55%, transparent), 4px 6px 14px var(--nq); transition: transform .35s var(--spring, ease), box-shadow .2s; }
+html:not(.share) #oc .mp-t:is(:hover, :focus-visible) { box-shadow: inset 1px 1px 0 var(--nh), -4px -4px 11px color-mix(in srgb, var(--nh) 75%, transparent), 7px 11px 22px var(--nl); }
+html:not(.share) #oc .mp-t:active { box-shadow: var(--wn); }
+html:not(.share) #oc .mp-sg:not(.on) { padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 16%, transparent); color: var(--at); }
+/* 展開、更多：和卡片上的鈕同一種凸 */
+html:not(.share) #oc :is(.rl-more, .lab-t, .sy-m > summary) { border-color: transparent; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+html:not(.share) #oc-secs .rl-more { border-radius: 999px; padding: 10px 18px; } html:not(.share) #oc .lab-t { border-radius: 16px; padding: 12px 20px; }
+html:not(.share) #oc :is(.rl-more:active, .lab-t:active, .lab-t[aria-expanded="true"], .sy-m > summary:active, .sy-m[open] > summary) { background: var(--wl); box-shadow: var(--wn); }
+/* 市場全景：說明面板凹下去，格子圓一點 */
+html:not(.share) #oc .pano-d { border-color: transparent; border-radius: 16px; background: var(--wl); box-shadow: var(--wn); }
+html:not(.share) #oc .pano-x { border-radius: 7px; }
+@media (max-width: 760px) { html:not(.share) #oc .pano-b { border-radius: 999px; } }
+/* 今天有訊號 */
+html:not(.share) #oc .ag-sgl { display: none; }
+html:not(.share) #oc .ag-pin { border-color: transparent; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+html:not(.share) #oc .fc.sg .ag-pin { background: var(--ac); color: var(--bg); }
+html:not(.share) .ag-note { border-color: transparent; border-radius: 16px 6px 16px 16px; box-shadow: var(--lift); }
+html:not(.share) .ag-dock { border-color: transparent; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+html:not(.share) .ag-dock.has { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 36%, var(--u1)), color-mix(in srgb, var(--ac) 24%, var(--u2))); }
+html:not(.share) .ag-dock.has:active { box-shadow: var(--wn); }
+/* 全螢幕下面那排：選中的那張凸起來，不用方格和底線 */
+html:not(.share) .oc-fx .or { gap: 10px; padding: 14px 12px 18px; margin: 0 -12px; border-top-color: transparent; }
+html:not(.share) .oc-fx .or-r { border-color: transparent; border-radius: 14px; }
+html:not(.share) .oc-fx .or-r[aria-pressed="true"] { border-color: transparent; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+/* 滑桿：凹的軌道、凸的圓鈕 */
+html:not(.share) #oc input[type="range"] { -webkit-appearance: none; appearance: none; height: 28px; background: none; }
+html:not(.share) #oc input[type="range"]::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; background: var(--wl); box-shadow: var(--wn); }
+html:not(.share) #oc input[type="range"]::-moz-range-track { height: 10px; border-radius: 999px; background: var(--wl); box-shadow: var(--wn); }
+html:not(.share) #oc input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ac) 0 4px, transparent 4.8px), linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+html:not(.share) #oc input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ac) 0 4px, transparent 4.8px), linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+/* 清單列：平常是直的分隔線，滑過或按住才變成一塊圓角 */
+html:not(.share) #oc .fr { border-radius: 0; } html:not(.share) #oc .fr:is(:hover, :active) { border-radius: 12px; border-bottom-color: transparent; }
+html:not(.share) #oc .fg.rw > .frl:not(.frl2) { border-top: 1px solid var(--rule); }
+.oc[data-th="l"] { --ink2: #57534B; --ink3: var(--k2); }   /* 淺色原本沿用深色的淡灰，「另外 N 條」「研究庫」幾乎看不見 */
+/* 對照的選圖：凸的膠囊，點開是一張可以搜尋的選單 */
+.cm-f { position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; min-width: 0; } .cm-f > span { font-size: 12px; color: var(--k2); }
+#oc .cm-sel { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 16px 0 18px; border: 0; border-radius: 999px; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); color: var(--ink); font: 500 14px "Inter Tight", "Noto Sans TC", sans-serif; text-align: left; cursor: pointer; }
+.cm-sel b { min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cm-sel .ic { flex: none; width: 15px; height: 15px; color: var(--k2); transition: transform .35s var(--spring, ease); }
+#oc .cm-sel:is(:active, [aria-expanded="true"]) { background: var(--wl); box-shadow: var(--wn); } .cm-sel[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.cm-mn { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 6; padding: 12px; border-radius: 20px; background: var(--sheet); box-shadow: var(--lift), 0 24px 60px var(--nq); transform-origin: 50% 0; } .cm-mn[hidden] { display: none; }
+#oc .cm-mn .mp-q { max-width: none; height: 40px; }
+.cm-ls { max-height: min(46vh, 380px); margin-top: 6px; padding: 12px 0 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; --mk: linear-gradient(transparent, #000 14px calc(100% - 28px), transparent); -webkit-mask-image: var(--mk); mask-image: var(--mk); } .cm-ls::-webkit-scrollbar { display: none; }
+.cm-ls h4 { margin: 12px 12px 4px; font: 500 11px var(--f-mono); letter-spacing: .06em; color: var(--k2); }
+#oc .cm-o { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; width: 100%; min-height: 38px; padding: 9px 12px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 500 14px/1.4 "Inter Tight", "Noto Sans TC", sans-serif; text-align: left; cursor: pointer; } .cm-o small { font-size: 12px; font-weight: 400; color: var(--k2); }
+#oc .cm-o.at { background: color-mix(in srgb, var(--ink) 7%, transparent); } #oc .cm-o[aria-selected="true"] { color: var(--at); font-weight: 600; } .cm-o[hidden], .cm-ls h4[hidden] { display: none; }
+.cm-0 { margin: 14px 12px; font-size: 13px; color: var(--k2); }
+@media (prefers-reduced-motion: no-preference) { .cm-mn:not([hidden]) { animation: cm-pop .32s var(--spring, ease); } } @keyframes cm-pop { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
 </style>
 <style>
 /* 正式頁的基本設定（提案頁原本由外框提供）；底色由程式跟著日夜寫在 body 上 */
@@ -3154,10 +3214,10 @@ function initOC() {
     sv.onpointerleave = () => { dh.setAttribute('visibility', 'hidden'); rd.innerHTML = say(last); }; }
   /* 模擬器：拖價格，看價格階梯賣掉多少。階梯圖的橫軸是價格（對數），縱軸是累計賣出 */
   function simCard(ol, c, key, head) {
-    const d = c.sim; ol.innerHTML = head + `<span class="ol-k">${T('這個價格會賣掉', 'Sold at this price')}</span><div class="ol-big"><span class="odo" id="oc-b${key}"></span><span class="ol-u" id="oc-u${key}"></span></div><p class="ol-d">${esc(T(c.dz, c.de))}</p><input class="sm-r" type="range" min="${d.lo}" max="${d.hi}" step="500" value="${d.close}" aria-label="${T('價格', 'Price')}"><p class="ol-pr" id="oc-pr${key}"></p><div class="ol-c" id="oc-c${key}"></div>`;
+    const d = Object.assign({}, c.sim, { lo: Math.min(c.sim.lo, Math.floor(c.sim.close * .9 / 500) * 500) }); ol.innerHTML = head + `<span class="ol-k">${T('這個價格會賣掉', 'Sold at this price')}</span><div class="ol-big"><span class="odo" id="oc-b${key}"></span><span class="ol-u" id="oc-u${key}"></span></div><p class="ol-d">${esc(T(c.dz, c.de))}</p><input class="sm-r" type="range" min="${d.lo}" max="${d.hi}" step="500" value="${d.close}" aria-label="${T('價格', 'Price')}"><p class="ol-pr" id="oc-pr${key}"></p><div class="ol-c" id="oc-c${key}"></div>`;
     const box = $('#oc-c' + key), inp = ol.querySelector('.sm-r'), pr = $('#oc-pr' + key), la = Math.log(d.lo), lb = Math.log(d.hi);
-    const draw = () => { const pv = +inp.value, hit = d.ladder.filter(x => x <= pv).length, sold = hit * d.per, w = box.clientWidth || 480, h = box.clientHeight || 240, ML = 6, MR = 44, MB = 18, pw = w - ML - MR, X = v => ML + (Math.log(v) - la) / (lb - la) * pw, Y = q => h - MB - q / 100 * (h - MB - 14); let g = '', st = `M${F1(X(d.lo))},${F1(Y(0))}`, ar = '';
-      d.ladder.forEach((x, i) => { st += `L${F1(X(x))},${F1(Y(i * d.per))}L${F1(X(x))},${F1(Y((i + 1) * d.per))}`; const on = x <= pv; g += `<rect x="${F1(X(x))}" y="${F1(Y((i + 1) * d.per))}" width="${F1(X(d.hi) - X(x))}" height="${F1(Y(i * d.per) - Y((i + 1) * d.per))}" fill="var(--ac)" fill-opacity="${on ? .5 : .08}"/><text x="${F1(X(x))}" y="${h - 3}" text-anchor="middle"${on ? ' style="fill:var(--ac)"' : ''}>${Math.round(x / 1000)}K</text>`; }); st += `L${F1(X(d.hi))},${F1(Y(100))}`;
+    const draw = () => { const pv = +inp.value, hit = d.ladder.filter(x => x <= pv).length, sold = hit * d.per, w = box.clientWidth || 480, h = box.clientHeight || 240, ML = 6, MR = 44, MB = 18, pw = w - ML - MR, X = v => ML + (Math.log(v) - la) / (lb - la) * pw, Y = q => h - MB - q / 100 * (h - MB - 14), xn = X(d.ladder[d.ladder.length - 1]); let xl = -99, g = '', st = `M${F1(X(d.lo))},${F1(Y(0))}`, ar = '';
+      d.ladder.forEach((x, i) => { st += `L${F1(X(x))},${F1(Y(i * d.per))}L${F1(X(x))},${F1(Y((i + 1) * d.per))}`; const on = x <= pv; g += `<rect x="${F1(X(x))}" y="${F1(Y((i + 1) * d.per))}" width="${F1(X(d.hi) - X(x))}" height="${F1(Y(i * d.per) - Y((i + 1) * d.per))}" fill="var(--ac)" fill-opacity="${on ? .5 : .08}"/>`; if (i === d.ladder.length - 1 || (X(x) - xl >= 34 && xn - X(x) >= 34)) { xl = X(x); g += `<text x="${F1(xl)}" y="${h - 3}" text-anchor="middle"${on ? ' style="fill:var(--ac)"' : ''}>${Math.round(x / 1000)}K</text>`; } }); st += `L${F1(X(d.hi))},${F1(Y(100))}`;
       [0, 50, 100].forEach(q => { g += `<line x1="${ML}" x2="${F1(ML + pw)}" y1="${F1(Y(q))}" y2="${F1(Y(q))}" stroke="var(--ink)" stroke-opacity=".07"/><text x="${F1(ML + pw + 8)}" y="${F1(Y(q) + 3.5)}">${q}%</text>`; });
       g += `<path d="${st}" fill="none" stroke="var(--ac)" stroke-width="1.6"/><line x1="${F1(X(d.close))}" x2="${F1(X(d.close))}" y1="8" y2="${h - MB}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="${F1(X(d.close) + 5)}" y="14">${T('收盤', 'Close')}</text><line x1="${F1(X(pv))}" x2="${F1(X(pv))}" y1="8" y2="${h - MB}" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${F1(X(pv))}" cy="${F1(Y(sold))}" r="4.5" fill="var(--ac)" stroke="var(--sheet)" stroke-width="1.5"/>`;
       box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(T(c.zh, c.en))}">${g}</svg>`; odo($('#oc-b' + key), sold.toFixed(1) + '%'); $('#oc-u' + key).textContent = '';
@@ -4039,18 +4099,32 @@ function initOC() {
     while (pick.length < 2 && L[pick.length]) pick.push(L.find(q => pick.indexOf(q.k) < 0).k);
     const PXS = { k: '_px', zh: 'BTC / USD', en: 'BTC / USD', hz: T('收盤', 'Close'), he: 'Close', f: 'usd0', rows: PX, ch: 'lv' };
     CMP = { L, sel: [PXS, byK(pick[0]), byK(pick[1])], rg: 90, d: tE, prev: document.activeElement };
-    const opt = cur => { let h = '', last = ''; L.forEach(q => { if (q.ch !== last) { if (last) h += '</optgroup>'; const ch = CH[q.ci]; h += `<optgroup label="${esc(T(ch.zh, ch.en))}">`; last = q.ch; } h += `<option value="${esc(q.k)}"${q.k === cur ? ' selected' : ''}>${esc(T(q.zh, q.en) + (q.hz && q.hz !== q.zh ? ' · ' + T(q.hz, q.he) : ''))}</option>`; }); return h + '</optgroup>'; };
+    const nmH = q => q ? esc(T(q.zh, q.en) + (q.hz && q.hz !== q.zh ? ' · ' + T(q.hz, q.he) : '')) : '';
+    const fld = i => `<div class="cm-f"><span id="cm-l${i}">${i === 1 ? T('第二張', 'Second') : T('第三張', 'Third')}</span><button type="button" class="cm-sel" id="cm-b${i}" data-s="${i}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cm-l${i} cm-b${i}"><b>${nmH(CMP.sel[i])}</b>${IC('chev')}</button></div>`;
     box.innerHTML = `<div class="cm-in"><div class="cm-h"><div class="cm-t"><h3>${T('圖表對照', 'Compare charts')}</h3><p>${T('三張圖對齊同一段日期。滑任何一張，三張一起看同一天；鍵盤 ← → 一天一天走。', 'Three charts on the same dates. Move across any of them to read the same day on all three; ← → step a day at a time.')}</p></div><button type="button" class="fx-x cm-x" aria-label="${T('關閉（Esc）', 'Close (Esc)')}">${IC('close')}</button></div>
-      <div class="cm-c"><label><span>${T('第二張', 'Second')}</span><select data-s="1">${opt(CMP.sel[1] && CMP.sel[1].k)}</select></label><label><span>${T('第三張', 'Third')}</span><select data-s="2">${opt(CMP.sel[2] && CMP.sel[2].k)}</select></label><span class="cm-rg" role="group" aria-label="${T('時間範圍', 'Time range')}">${[[30, '30 天', '30d'], [90, '90 天', '90d'], [365, '1 年', '1y'], [1460, '4 年', '4y']].map(r => `<button type="button" data-rg="${r[0]}" aria-pressed="${r[0] === CMP.rg}">${T(r[1], r[2])}</button>`).join('')}</span></div>
+      <div class="cm-c">${fld(1)}${fld(2)}<span class="cm-rg" role="group" aria-label="${T('時間範圍', 'Time range')}">${[[30, '30 天', '30d'], [90, '90 天', '90d'], [365, '1 年', '1y'], [1460, '4 年', '4y']].map(r => `<button type="button" data-rg="${r[0]}" aria-pressed="${r[0] === CMP.rg}">${T(r[1], r[2])}</button>`).join('')}</span></div>
       <div class="cm-d"><b id="cm-day"></b><span><button type="button" data-st="-1" aria-label="${T('前一天', 'Previous day')}">←</button><button type="button" data-st="1" aria-label="${T('後一天', 'Next day')}">→</button><button type="button" data-st="0">${T('回到收盤日', 'Back to latest')}</button></span></div>
       <div class="cm-ps">${[0, 1, 2].map(i => `<section class="cm-p" data-i="${i}"><div class="cm-ph"><span class="cm-n"></span><b class="cm-v"></b></div><div class="cm-g"><svg aria-hidden="true"></svg></div><p class="cm-s"></p></section>`).join('')}</div></div>`;
     box.hidden = false; void box.offsetWidth; box.classList.add('on'); document.documentElement.classList.add('cm-lock'); HS.open('cmp');
     box.querySelector('.cm-x').onclick = closeCmp; box.onclick = e => { if (e.target === box) closeCmp(); };
-    box.querySelectorAll('select').forEach(sl => sl.onchange = () => { CMP.sel[+sl.dataset.s] = byK(sl.value); cmpDraw(); });
+    /* 選圖的選單（㊿-10 ⑥）：一張選單兩個欄位共用；上面可以打字找，和「找圖」同一套比對；↑↓ 移動、Enter 選、Esc 只收選單 */
+    const mn = document.createElement('div'); mn.className = 'cm-mn'; mn.hidden = true; let mb = null, cu = null;
+    { let h = '', last = ''; L.forEach(q => { if (q.ch !== last) { last = q.ch; const ch = CH[q.ci]; h += `<h4>${esc(T(ch.zh, ch.en))}</h4>`; } h += `<button type="button" class="cm-o" role="option" tabindex="-1" id="cm-o-${esc(q.k)}" data-k="${esc(q.k)}">${esc(T(q.zh, q.en))}${q.hz && q.hz !== q.zh ? `<small>${esc(T(q.hz, q.he))}</small>` : ''}</button>`; });
+      mn.innerHTML = `<label class="mp-q"><span>${IC('find')}</span><input type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cm-ls" placeholder="${T('輸入圖名', 'Type a name')}" aria-label="${T('搜尋圖名', 'Search charts')}"></label><div class="cm-ls" id="cm-ls" role="listbox">${h}<p class="cm-0" hidden>${T('找不到這個名字的圖', 'No chart with that name')}</p></div>`; }
+    const mi = mn.querySelector('input'), ls = mn.querySelector('.cm-ls'), os = Array.from(ls.querySelectorAll('.cm-o')), vis = () => os.filter(o => !o.hidden);
+    const mAt = (o, sc) => { if (cu) cu.classList.remove('at'); cu = o || null; if (cu) { cu.classList.add('at'); mi.setAttribute('aria-activedescendant', cu.id); if (sc) { const a = cu.offsetTop - ls.offsetTop, b = a + cu.offsetHeight; if (a < ls.scrollTop + 30) ls.scrollTop = a - 30; else if (b > ls.scrollTop + ls.clientHeight - 30) ls.scrollTop = b - ls.clientHeight + 30; } } else mi.removeAttribute('aria-activedescendant'); };
+    const mFil = () => { const v = mi.value.trim().toLowerCase(); os.forEach(o => { const q = byK(o.dataset.k), key = [q.zh, q.en, q.hz, q.he, q.k, MALS[q.k] || ''].join(' '); o.hidden = !(mMatch(key, v) || (hz && window.DaybreakHans && mMatch(window.DaybreakHans.conv(key), v))); }); let hd = null, n = 0; Array.from(ls.children).forEach(e => { if (e.tagName === 'H4') { if (hd) hd.hidden = !n; hd = e; n = 0; } else if (e.classList.contains('cm-o') && !e.hidden) n++; }); if (hd) hd.hidden = !n; ls.querySelector('.cm-0').hidden = vis().length > 0; ls.scrollTop = 0; mAt(v ? vis()[0] : null); };
+    const mShut = back => { if (!mb) return; const b = mb; mb = null; b.setAttribute('aria-expanded', 'false'); mn.hidden = true; if (back) b.focus({ preventScroll: true }); };
+    const mOpen = b => { mShut(); mb = b; b.setAttribute('aria-expanded', 'true'); b.parentNode.appendChild(mn); mn.hidden = false; mi.value = ''; mFil(); const k = (CMP.sel[+b.dataset.s] || {}).k; os.forEach(o => o.setAttribute('aria-selected', String(o.dataset.k === k))); const c0 = os.find(o => o.dataset.k === k); if (c0) { ls.scrollTop = c0.offsetTop - ls.offsetTop - 90; mAt(c0); } if (window.innerWidth >= 701) mi.focus({ preventScroll: true }); };
+    const mPick = (o, kb) => { if (!mb || !o) return; CMP.sel[+mb.dataset.s] = byK(o.dataset.k); mb.querySelector('b').innerHTML = nmH(byK(o.dataset.k)); mShut(kb); if (!kb) box.focus({ preventScroll: true }); cmpDraw(); };
+    box.querySelectorAll('.cm-sel').forEach(b => { b.onclick = () => mb === b ? mShut(true) : mOpen(b); b.onkeydown = e => { if (e.key === 'ArrowDown' && !mb) { e.preventDefault(); mOpen(b); } }; });
+    mi.oninput = mFil; ls.onclick = e => mPick(e.target.closest('.cm-o')); ls.onpointermove = e => { const o = e.pointerType === 'mouse' && e.target.closest('.cm-o'); if (o && o !== cu) mAt(o); };
+    mn.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); mShut(true); } else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mPick(cu, true); } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.isComposing) { e.preventDefault(); const v = vis(), i = v.indexOf(cu); if (v.length) mAt(v[Math.max(0, Math.min(v.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))], true); } else if (e.key === 'Tab') mShut(true); };
+    box.onpointerdown = e => { if (mb && !e.target.closest('.cm-mn') && !e.target.closest('.cm-sel')) mShut(); };
     box.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { CMP.rg = +b.dataset.rg; box.querySelectorAll('[data-rg]').forEach(o => o.setAttribute('aria-pressed', String(o === b))); if (CMP.d < tE - CMP.rg) CMP.d = tE; cmpDraw(); });
     box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => cmpStep(+b.dataset.st));
     box.querySelectorAll('.cm-g').forEach(g => { g.onpointermove = e => { const r = g.getBoundingClientRect(), t0 = tE - CMP.rg, u = Math.max(0, Math.min(1, (e.clientX - r.left - 4) / (r.width - 64))); CMP.d = Math.round(t0 + u * CMP.rg); cmpAt(); }; });
-    cmpDraw(); setTimeout(() => { const s1 = box.querySelector('select'); if (s1 && window.innerWidth >= 701) s1.focus(); }, 80); }
+    cmpDraw(); box.tabIndex = -1; box.style.outline = 'none'; setTimeout(() => { if (!box.contains(document.activeElement)) box.focus({ preventScroll: true }); }, 80); }
   function closeCmp() { const box = $('#oc-cmp'); if (!box || box.hidden) return; HS.shut('cmp'); box.classList.remove('on'); document.documentElement.classList.remove('cm-lock'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, reduce ? 0 : 200); if (CMP && CMP.prev && CMP.prev.focus) try { CMP.prev.focus(); } catch (e) {} }
   const cmpStep = st => { if (!CMP) return; CMP.d = st === 0 ? tE : Math.max(tE - CMP.rg, Math.min(tE, CMP.d + st)); cmpAt(); };
   const cmpRow = (rows, d) => { let lo = 0, hi = rows.length - 1, b = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (rows[m][0] <= d) { b = m; lo = m + 1; } else hi = m - 1; } return b; };
@@ -4074,7 +4148,7 @@ function initOC() {
     box.querySelectorAll('.cm-p').forEach(pn => { const G2 = pn._G, q = pn._q, v = pn.querySelector('.cm-v'); if (!G2 || !q) { v.textContent = ''; return; } const j = cmpRow(G2.R, d), r = j >= 0 ? G2.R[j] : null, ok = r && d - r[0] <= (q.rows.length > 1 && q.rows[q.rows.length - 1][0] - q.rows[q.rows.length - 2][0] > 3 ? 7 : 1);
       const vx = pn.querySelector('.cm-vx'), dt = pn.querySelector('.cm-dt'), x = G2.X(d); vx.setAttribute('x1', F1(x)); vx.setAttribute('x2', F1(x));
       if (ok) { dt.setAttribute('cx', F1(G2.X(r[0]))); dt.setAttribute('cy', F1(G2.Y(r[1]))); dt.setAttribute('visibility', 'visible'); v.textContent = fm(q.f, r[1]); v.classList.remove('na'); } else { dt.setAttribute('visibility', 'hidden'); v.textContent = T('這天沒有資料', 'No data this day'); v.classList.add('na'); } }); }
-  document.addEventListener('keydown', e => { const box = $('#oc-cmp'); if (!box || box.hidden) return; if (e.key === 'Escape') { e.preventDefault(); closeCmp(); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !/^(SELECT)$/.test(e.target.tagName || '')) { e.preventDefault(); cmpStep(e.key === 'ArrowLeft' ? -1 : 1); } });
+  document.addEventListener('keydown', e => { const box = $('#oc-cmp'); if (!box || box.hidden) return; if (e.key === 'Escape') { e.preventDefault(); if (box.querySelector('.cm-mn:not([hidden])')) { box.querySelector('.cm-sel[aria-expanded="true"]').click(); return; } closeCmp(); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !/^(SELECT)$/.test(e.target.tagName || '')) { e.preventDefault(); cmpStep(e.key === 'ArrowLeft' ? -1 : 1); } });
   document.addEventListener('click', e => { const j = e.target.closest && e.target.closest('[data-cmj]'); if (j) { e.preventDefault(); closeCmp(); sgGo(j.dataset.cmj, j.dataset.sgk); return; } const o = e.target.closest && e.target.closest('[data-cmo]'); if (o) { e.preventDefault(); if (!$('#oc-map').hidden) closeMap(); openCmp(o.dataset.cmo || null); } });
   window.addEventListener('resize', () => { const box = $('#oc-cmp'); if (box && !box.hidden) cmpDraw(); });
   function openMap() {
