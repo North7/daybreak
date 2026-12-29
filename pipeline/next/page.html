@@ -2066,6 +2066,51 @@ html.cm-lock { overflow: hidden; }
 #oc .pano-cm { margin-top: 14px; }
 #oc .mp-cm .ic, #oc .pano-cm .ic { width: 14px; height: 14px; }
 @media (max-width: 700px) { .cm-g { height: 120px; } .cm-in { padding-top: 18px; } }
+/* ㊿-9 軟浮雕（2026-12-29，使用者傳一支日曆影片問全站用這種風格好不好，看了一張卡的樣稿選「套用到全站」）。規則：
+     ① 只用在「可以按的東西」和卡片外框；底色、文字、圖表不動，圖表裡面不加凹凸。
+     ② 兩種狀態就夠：凸（--rs，等著被按：圓鈕、膠囊鈕、選中的那格）和凹（--wn，容器和按住的時候：切換的軌道、搜尋框、按下去的鈕）。
+     ③ 選中的字用主色加深（--at，小字對比 4.5 以上）；篩選「偏多／偏空」那幾排例外，用墨色，因為橘紅在那裡代表偏空。
+     ④ 找圖要一直最顯眼（12/08 的規則），所以保留橘底，只加立體感。
+     ⑤ 清單列、文字連結、訊號提示、導覽的液態線維持原樣，不是每個東西都要凸起來。分享截圖（html.share）不受影響。 */
+html:not(.share) .oc { --nh: color-mix(in srgb, #FFF7E8 9%, transparent); --nl: rgba(0, 0, 0, .58); --nq: rgba(0, 0, 0, .46);
+  --u1: color-mix(in srgb, var(--ink) 10%, var(--sheet)); --u2: color-mix(in srgb, var(--ink) 4%, var(--sheet)); --wl: color-mix(in srgb, #000 42%, var(--sheet)); --at: color-mix(in srgb, var(--ac) 84%, #fff);
+  --rs: -2px -2px 5px var(--nh), 3px 4px 9px var(--nl), inset 0 1px 0 var(--nh); --wn: inset 2px 3px 6px var(--nl), inset -1px -1px 2px var(--nh);
+  --lift: inset 1px 1px 0 var(--nh), -8px -8px 22px color-mix(in srgb, var(--nh) 55%, transparent), 12px 16px 34px var(--nq); }
+html:not(.share) .oc[data-th="l"] { --nh: rgba(255, 255, 255, .95); --nl: rgba(92, 80, 58, .25); --nq: rgba(92, 80, 58, .13);
+  --u1: color-mix(in srgb, #fff 70%, var(--sheet)); --u2: color-mix(in srgb, #5C503A 7%, var(--sheet)); --wl: color-mix(in srgb, #5C503A 8%, var(--sheet)); --at: color-mix(in srgb, var(--ac) 80%, #000); }
+html:not(.share) .fc { border-color: transparent; }
+/* 凸：圓鈕和膠囊鈕 */
+html:not(.share) #oc :is(.ol-xb, .fx-b, .fx-x, .ol-how > summary, .mp-cm, .pano-cm, .cm-d button) { border-color: transparent; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); color: var(--ink); }
+html:not(.share) #oc :is(.ol-xb, .fx-b) { width: 36px; height: 36px; }
+html:not(.share) #oc-secs .ol-xb + .fx-b { margin-left: 8px; }
+html:not(.share) #oc :is(.ol-xb, .fx-b, .fx-x, .ol-how > summary, .mp-cm, .pano-cm, .cm-d button):is(:hover, :focus-visible) { color: var(--at); }
+html:not(.share) #oc :is(.ol-xb[aria-expanded="true"], .ol-how[open] > summary, .ol-xb:active, .fx-b:active, .fx-x:active, .ol-how > summary:active, .mp-cm:active, .pano-cm:active, .cm-d button:active) { background: var(--wl); box-shadow: var(--wn); color: var(--at); }
+html:not(.share) #oc-cmp .fx-x { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+/* 凹：切換的軌道，選中的那格凸起來 */
+html:not(.share) #oc :is(.md, span.rg:has(button), .pm-g, .pano-f, .cm-rg) { gap: 2px; padding: 4px; border: 0; border-radius: 20px; background: var(--wl); box-shadow: var(--wn); }
+html:not(.share) #oc :is(.md + .md, .mp-h > .mp-fh) { margin-left: 0; }
+html:not(.share) #oc .md:not(:has(button:not([hidden]))) { display: none; }
+html:not(.share) #oc :is(.md, .rg, .pm-g, .pano-f, .cm-rg) button { min-height: 28px; border-color: transparent; background: none; }
+html:not(.share) #oc .ol-ctl .md button { padding: 0 12px; }
+html:not(.share) #oc :is(.md, .rg, .pm-g, .cm-rg) button[aria-pressed="true"] { color: var(--at); font-weight: 600; }
+html:not(.share) #oc :is(.mp-f button, .pano-f button)[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+html:not(.share) #oc :is(.md, .rg).pl > .sp, html:not(.share) #oc :is(.md, .rg, .pm-g, .pano-f, .cm-rg):not(.pl) button[aria-pressed="true"] { background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+/* 頂部：語言、日夜、找圖 */
+html:not(.share) .oc-top :is(.tgl, .dn) { border-color: transparent; background: var(--wl); box-shadow: var(--wn); }
+html:not(.share) .oc-top .tgl::before, html:not(.share) .oc-top .dn-k { background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+html:not(.share) .oc-top .tgl button[aria-pressed="true"] { color: var(--at); }
+html:not(.share) .oc-top .ib.fd { border-color: transparent; background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 36%, var(--u1)), color-mix(in srgb, var(--ac) 24%, var(--u2))); box-shadow: var(--rs); }
+html:not(.share) .oc-top .ib.fd:is(:hover, :focus-visible) { background: var(--ac); }
+html:not(.share) .oc-top .ib.fd:active { box-shadow: var(--wn); }
+@media (max-width: 440px) { html:not(.share) .oc-top .ib.fd { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 86%, #fff), var(--ac)); } }
+/* 搜尋框、選單是凹的；新圖／異動開關同一套 */
+html:not(.share) #oc :is(.mp-q, .cm-c select) { border-color: transparent; background-color: var(--wl); box-shadow: var(--wn); }
+html:not(.share) #oc .mp-q:focus-within { box-shadow: var(--wn), 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+html:not(.share) #oc .mp-h > .mp-fs { border-left: 0; padding-left: 4px; }
+html:not(.share) #oc .mp-fs::after { box-shadow: var(--wn); }
+/* 前後頁的兩塊和卡片同一種凸 */
+html:not(.share) .pn button { border-color: transparent; box-shadow: var(--lift); }
+html:not(.share) .pn button:active { box-shadow: var(--wn); }
 </style>
 <style>
 /* 正式頁的基本設定（提案頁原本由外框提供）；底色由程式跟著日夜寫在 body 上 */
@@ -3883,7 +3928,7 @@ function initOC() {
   let icRaf = 0;
   function aim(to, kick) { const sh = SHP[to]; PT.forEach((p, i) => { const q = sh[i % sh.length]; p.tx = q[0]; p.ty = q[1]; p.ta = i < sh.length ? 1 : 0; if (kick) { const an = Math.random() * 6.283, sp = 1 + Math.random() * 1.6; p.vx += Math.cos(an) * sp; p.vy += Math.sin(an) * sp; } }); if (reduce) { PT.forEach(p => { p.x = p.tx; p.y = p.ty; p.a = p.ta; p.vx = p.vy = 0; }); icDraw(); } else if (!icRaf) icRaf = requestAnimationFrame(icTick); }
   function icBg() { if (!bgc) return; const u = 36 / 11.6; bgc.clearRect(0, 0, bgv.width, bgv.height); bgc.fillStyle = PBASE[th].k2; bgc.globalAlpha = .75; [['d', 30], ['l', 90]].forEach(a => { SHP[a[0]].forEach(q => { bgc.beginPath(); bgc.arc(a[1] - 18 + (q[0] + .8) * u, 6 + (q[1] + .8) * u, u * .36, 0, 6.2832); bgc.fill(); }); }); bgc.globalAlpha = 1; }
-  function icDraw() { if (bgTh !== th) { bgTh = th; icBg(); } const u = icv.width / 11.6; ic.clearRect(0, 0, icv.width, icv.height); ic.fillStyle = PBASE[th].bg; PT.forEach(p => { if (p.a < .03) return; ic.globalAlpha = Math.min(1, p.a); ic.beginPath(); ic.arc((p.x + .8) * u, (p.y + .8) * u, u * .36, 0, 6.2832); ic.fill(); }); ic.globalAlpha = 1; }
+  function icDraw() { if (bgTh !== th) { bgTh = th; icBg(); } const u = icv.width / 11.6; ic.clearRect(0, 0, icv.width, icv.height); ic.fillStyle = document.documentElement.classList.contains('share') ? PBASE[th].bg : PBASE[th].ink; PT.forEach(p => { if (p.a < .03) return; ic.globalAlpha = Math.min(1, p.a); ic.beginPath(); ic.arc((p.x + .8) * u, (p.y + .8) * u, u * .36, 0, 6.2832); ic.fill(); }); ic.globalAlpha = 1; }
   function icTick() { icRaf = 0; let mv = 0; PT.forEach(p => { p.vx = (p.vx + (p.tx - p.x) * .075) * .8; p.vy = (p.vy + (p.ty - p.y) * .075) * .8; p.x += p.vx; p.y += p.vy; p.a += (p.ta - p.a) * .12; mv += Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.ta - p.a); }); icDraw(); if (mv > .02) icRaf = requestAnimationFrame(icTick); else { PT.forEach(p => { p.x = p.tx; p.y = p.ty; p.a = p.ta; }); icDraw(); } }
   let la = 180; const setLa = (deg, ms) => { la = deg; thb.style.setProperty('--lt', ms + 'ms'); thb.style.setProperty('--la', deg.toFixed(1) + 'deg'); };
   el.addEventListener('pointermove', e => { const r = thb.getBoundingClientRect(), dx = e.clientX - (r.left + 3 + kn.offsetWidth / 2 + thV() * thTR()), dy = e.clientY - (r.top + r.height / 2), dist = Math.hypot(dx, dy), near = dist < 280, a = near ? Math.atan2(dx, -dy) * 180 / Math.PI : 180; setLa(la + (((a - la) % 360) + 540) % 360 - 180, 320); thb.style.setProperty('--lo', near ? (.6 + .4 * (1 - dist / 280)).toFixed(2) : '.6'); });

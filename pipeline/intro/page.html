@@ -125,10 +125,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter 
 }
 @media (prefers-reduced-motion: reduce) { .pc, .log div { transition: none; } }
 /* 中英切換：和首頁 .tgl 同一套，墨色藥丸滑過去（.45s），字從左到右變成點字再解回另一種語言 */
-.pill .lgs { box-sizing: border-box; width: 102px; height: 30px; padding: 2px; gap: 0; position: relative; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.pill .lgs { box-sizing: border-box; width: 102px; height: 30px; padding: 2px; gap: 0; position: relative; border: 1px solid transparent; background: #0F0F0E; box-shadow: inset 2px 3px 6px rgba(0, 0, 0, .58), inset -1px -1px 2px rgba(255, 247, 232, .09); }   /* 2026-12-29 軟浮雕：軌道凹、選中的那格凸，和主站 ㊿-9 同一套 */
 .pill .lgs button { flex: 1; height: 100%; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--k2); font: 500 11px var(--mono); letter-spacing: .06em; cursor: pointer; position: relative; z-index: 1; transition: color .3s; }
-.pill .lgs button[aria-pressed="true"] { color: var(--bg); }
-.pill .lgs::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: 999px; background: var(--ink); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.pill .lgs button[aria-pressed="true"] { color: #FF6A40; }
+.pill .lgs::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: 999px; background: linear-gradient(145deg, #343432, #232322); box-shadow: -2px -2px 5px rgba(255, 247, 232, .09), 3px 4px 9px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 247, 232, .09); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 /* 2026-11-25 三段：data-i 是第幾段（繁 0、简 1、EN 2） */
 .pill .lgs[data-i="1"]::before { transform: translateX(100%); }
 .pill .lgs[data-i="2"]::before { transform: translateX(200%); }
