@@ -53,7 +53,7 @@ runs:
           --exclude='/pipeline' --exclude='/docs' --exclude='/tests' --exclude='/README.md' --exclude='/CLAUDE.local.md' --exclude='/ops/**.py' --exclude='/ops/**.md' "$SRC/" "$SITE/"
         test -s "$SITE/app/index.html" && test -s "$SITE/ops/post/index.html" && test -s "$SITE/ops/app/app.js" && test ! -e "$SITE/README.md" && test ! -e "$SITE/pipeline"
         # 2026-11-30 回應標頭：運營小幫手和原始資料不收錄（不擋讀取，數據頁要讀 data/）；公開頁附上 llms.txt 的位置給 AI 爬蟲
-        printf '%s\n' '/ops/*' '  X-Robots-Tag: noindex, nofollow' '/data/*' '  X-Robots-Tag: noindex' \
+        printf '%s\n' '/ops/*' '  X-Robots-Tag: noindex, nofollow' '/data/*' '  X-Robots-Tag: noindex' '/data/next-*' '  Cache-Control: public, max-age=86400' \
           '/' '  Link: <https://daybreak.aronlab.dev/llms.txt>; rel="alternate"; type="text/markdown"' \
           '/app/*' '  Link: <https://daybreak.aronlab.dev/llms.txt>; rel="alternate"; type="text/markdown"' >> "$SITE/_headers"
         # 舊網址是 north7.github.io/daybreak/…；有人在新網域打了 /daybreak/… 也導回正確位置
