@@ -74,10 +74,12 @@ const ROOT = process.env.ROOT || 'http://localhost:8765/app/';   // 2026-11-20 �
           console.log(`找圖 42 組：零結果 ${zero.length}，OI ${oi} 張`); } }
       // 2026-12-22 圖表對照：換圖、換時間範圍後線和刻度要重畫（12/15 上線後一直抓到標題旁的圖示，圖沒換）；合併後清單排第一的卡也要能選
       { const r = await p.evaluate(async () => { const w = t => new Promise(f => setTimeout(f, t)), T = i => document.querySelectorAll('#oc-cmp .cm-g svg')[i].textContent;
-          document.getElementById('oc-mapcm').click(); for (let i = 0; i < 40 && !document.querySelector('#oc-cmp.on select'); i++) await w(250);
-          const s0 = document.querySelector('#oc-cmp select'); if (!s0) return null; const a = T(1); s0.value = 'p6'; const has = s0.value === 'p6'; s0.dispatchEvent(new Event('change', { bubbles: true })); await w(200); const b = T(1);
-          document.querySelector('#oc-cmp [data-rg="365"]').click(); await w(200); return { has, pick: a !== b, range: b !== T(1) }; });
-        if (!r) bad('圖表對照：打不開'); else { if (!r.has) bad('圖表對照：選單裡沒有頂部三指標'); if (!r.pick) bad('圖表對照：換圖後線沒有重畫'); if (!r.range) bad('圖表對照：換時間範圍後線沒有重畫'); console.log('圖表對照：' + JSON.stringify(r)); } }
+          document.getElementById('oc-mapcm').click(); for (let i = 0; i < 40 && !document.querySelector('#oc-cmp.on .cm-sel'); i++) await w(250);
+          // 2026-12-29 下拉改成自己的選單（㊿-10）：點開、打字篩選、點選
+          const s0 = document.querySelector('#oc-cmp .cm-sel'); if (!s0) return null; const a = T(1), n = () => document.querySelectorAll('#oc-cmp .cm-o:not([hidden])').length; s0.click(); const all = n(), q = document.querySelector('#oc-cmp .cm-mn input'); q.value = '溢價'; q.dispatchEvent(new Event('input', { bubbles: true })); const find = n() > 0 && n() < all; q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true }));
+          const o = document.querySelector('#oc-cmp .cm-o[data-k="p6"]'), has = !!o; if (o) o.click(); const shut = !document.querySelector('#oc-cmp .cm-mn:not([hidden])'); await w(200); const b = T(1);
+          document.querySelector('#oc-cmp [data-rg="365"]').click(); await w(200); return { has, find, shut, pick: a !== b, range: b !== T(1) }; });
+        if (!r) bad('圖表對照：打不開'); else { if (!r.has) bad('圖表對照：選單裡沒有頂部三指標'); if (!r.find) bad('圖表對照：選單打字篩選沒有作用'); if (!r.shut) bad('圖表對照：選完選單沒有收起來'); if (!r.pick) bad('圖表對照：換圖後線沒有重畫'); if (!r.range) bad('圖表對照：換時間範圍後線沒有重畫'); console.log('圖表對照：' + JSON.stringify(r)); } }
       // 2026-12-22 併掉的卡、搬走的檢視：舊網址要打開現在那張卡的對應檢視
       for (const [q, k, m] of [['k=p6v&m=1', 'p6', 2], ['k=whstrip', 'whale', 4], ['k=cvdd&m=4', 'mbars', 0], ['k=floors&m=3', 'awloss', 1]]) {
         await p.goto(ROOT + '?' + q);
