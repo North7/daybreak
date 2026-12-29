@@ -47,6 +47,12 @@ def take_notes(items):
     return [f'回別人貼文的 {len(R)} 則裡有 {len(no)} 則看不到看法（沒寫 take，或角度是補數據）：{no}。先有看法、數字才有意義；純補一個數字的可以有，但不能是大部分，逐則看內容決定要不要補上']
 
 
+def quote_retells(it):
+    """引用第一行是不是「XX 說…」「XX: …」這種轉述。"""
+    l = (it.get('quote') or '').strip().split('\n')[0]
+    return bool(re.match(r'@?[\w .\-]{2,30}?\s*(說|提到|整理|拆了|指出|認為|算了|:|：|says|said|points|notes|shows|argues)', l, re.I | re.A))
+
+
 HASH = re.compile(r'(^|\s)#[^\s#]+')   # hashtag：原創貼文（引用、快訊）要帶，回覆不帶
 # 太機械的寫法（README「要有人味」）：報告式開頭、自稱本站
 ROBOT = re.compile(r'^(補一個|補一組|補兩個|Daily data|Our .{0,40}estimate|Data shows)|本站', re.I)
@@ -624,6 +630,9 @@ def tone_notes(items):
     if len(rr) >= 5 and len(en) / len(rr) > 0.3: out.append(f'英文回覆 {len(en)}/{len(rr)} 則，超過三成：英文只回 2 小時內、網站有圖能回應的，其餘改找中文')
     qn = [it['n'] for it in live if it.get('mode') == 'quote']
     if len(qn) > 2: out.append(f'引用 {len(qn)} 則：{qn}，一天最多 2 則')
+    # 2026-12-29 使用者：「觀點才是別人看你的核心，而不是新聞分發器」：引用第一句寫判斷，不重講原帖（提醒，不擋）
+    rq = [it['n'] for it in live if it.get('mode') == 'quote' and quote_retells(it)]
+    if rq: out.append(f'引用第一行在重講對方說了什麼：{rq}，改成第一句就是我們的判斷（RULES.md 第 2 節「引用」，12/29）')
     # 2026-11-19 使用者：「不設定上限」，每日則數不再提醒
     im = sum(1 for it in R if it.get('image')) / n
     if im > 0.5: out.append(f'配圖 {im:.0%}：只有圖本身就是重點時才配')
