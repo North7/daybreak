@@ -3907,10 +3907,10 @@ function initOC() {
   function headBody() { const f = stg.querySelector('.os[data-k="' + ci + '"] .os-in'); if (f) f.insertAdjacentHTML('beforeend', `<div class="os-b"><div class="${O.brief ? 'ov br' : O.map || O.dial || O.flow || O.crowd ? 'ov mp' : 'ov gn'}"><div class="ov-l" id="oc-ol0"></div><div class="ov-m" id="oc-or0"></div></div></div>`); }
   /* ㊹ 2026-12-04 使用者選「處理切分頁停頓」：換頁時一次畫完整頁的圖，手機（CPU 降 4 倍）卡 150–290ms。換頁（prog）改成先畫到蓋過畫面的那幾段，
      其餘一段一段在之後的工作裡補上，每段之間瀏覽器可以先畫一格、處理手指。整頁畫完才設 dataset.ci 和放上一頁／下一頁（找圖靠 dataset.ci 等新頁畫好）。
-     換語言、首次載入、分享模式照舊一次畫完（keep 要量整頁高度、分享截圖要一次到位）。又換頁或重畫時 secTk 變了，舊的補畫就停 */
+     首次載入、分享模式照舊一次畫完（分享截圖要一次到位）；換語言 2026-12-29 起也分段畫。又換頁或重畫時 secTk 變了，舊的補畫就停 */
   let secTk = 0;
   function renderSecs(prog) {
-    const tk = ++secTk, sc0 = $('#oc-secs');
+    const tk = ++secTk, sc0 = $('#oc-secs'); if (prog) sc0.style.minHeight = prog === 2 ? sc0.offsetHeight + 'px' : '';   /* 2＝換語言：人在頁面中間，畫完之前撐住原本的高度，捲動位置才不會跳 */
     SEC = {}; sc0.innerHTML = G.map((x, j) => `<section class="fs" id="oc-s${j + 1}"><div class="fs-h"><span class="k">${p2(j + 1)} / ${p2(G.length)}</span><h3>${esc(T(x.zh, x.en))}</h3>${x.lab ? '' : (nc => nc ? `<span class="fs-chg">${T('今天變 ' + nc, nc + ' changed today')}</span>` : '')(x.charts.filter(chgOf).length)}<span class="n" role="img" aria-label="${x.charts.length} ${T('張圖', 'charts')}">${ICS('chart')}${x.charts.length}</span>${x.lab ? '' : secHtml(x)}</div><div class="fg" id="oc-g${j + 1}"></div></section>`).join('');   /* 2026-12-15 研究庫那段不出「這一段的答案」和偏向統計 */
     if (!prog || SHARE) { G.forEach((x, i) => renderFlat(i + 1)); secsDone(); return; }
     let j = 0; const lim = innerHeight * 1.15;
@@ -3919,7 +3919,7 @@ function initOC() {
     setTimeout(step, 0);
   }
   function secsDone() {
-    $('#oc-secs').dataset.ci = ci;   /* 找圖要等新的一頁畫好才找目標（舊頁的 id 一樣） */
+    $('#oc-secs').style.minHeight = ''; $('#oc-secs').dataset.ci = ci;   /* 找圖要等新的一頁畫好才找目標（舊頁的 id 一樣） */
     const av = CH.map((c, i) => i).filter(i => !CH[i].todo), at = av.indexOf(ci), pv = at > 0 ? av[at - 1] : null, nx = at < av.length - 1 ? av[at + 1] : null, pb = (i, cls, lab) => i == null ? '<span></span>' : `<button type="button" class="${cls}" data-ch="${i}"><small>${lab}</small><b>${esc(T(CH[i].zh, CH[i].en))}</b><span>${esc(T(CH[i].qz, CH[i].qe))}</span></button>`;
     $('#oc-secs').insertAdjacentHTML('beforeend', `<nav class="pn" aria-label="${T('上一頁和下一頁', 'Previous and next page')}">${pb(pv, 'pv', IC('back'))}${pb(nx, 'nx', IC('go'))}</nav>`); spy();
   }
@@ -3960,11 +3960,11 @@ function initOC() {
   /* 2026-11-19：寫死在 HTML 裡的說明（aria-label）跟著語言換；英文版原本念出中文 */
   const A11Y = { '#oc-th': ['日夜（可以拖曳，停在中間是黃昏或清晨）', 'Day and night (drag it; the middle is dusk or dawn)'], '#oc-ctl': ['畫法和時間範圍', 'Chart style and time range'], '#oc-crumb': ['今天和六個問題', 'Today and the six questions'], '#oc-tab': ['今天和六個問題', 'Today and the six questions'], '#oc-side': ['這一頁的小問題', 'Questions on this page'], '#oc-lg': ['語言', 'Language'] };
   const a11y = () => { Object.entries(A11Y).forEach(([q, t]) => { const n = $(q); if (n) n.setAttribute('aria-label', T(t[0], t[1])); }); };
-  function renderAll() { a11y();
+  function renderAll(prog) { a11y();
     $('#oc-date').textContent = D.date.replace(/-/g, '.') + T(' 收盤', ' close');
     $('#oc-ft1').textContent = T('在任何一張圖上移動游標，同一段的圖會一起跟著。每張圖右上角可以放大。', 'Move across any chart and the others in the same section follow. Each chart can be expanded from its top-right corner.'); $('#oc-ft2').innerHTML = `<a href="../?intro${lang === 'en' ? '&lang=en' : hz ? '&lang=hans' : ''}">${T('Daybreak 是什麼', 'What is Daybreak')} →</a>`;   /* 2026-11-19 介紹頁入口 */ $('#oc-srcs').innerHTML = srcsHtml();
     stg.innerHTML = CH.map((c, i) => c.todo ? '' : `<article class="os" data-k="${i}" tabindex="0" style="--dl:${(-i * 1.7).toFixed(1)}s"><div class="os-in"><div class="os-h"><span class="k">${p2(i)}</span><h3>${esc(T(c.zh, c.en))}</h3><span class="sub">${esc(T(c.qz, c.qe))}</span></div><div class="os-pw"><span class="pw-k">${esc(hv(c)[0])}</span><div class="pw-n">${esc(hv(c)[1])}</div><p class="pw-l">${esc(T(c.lead_zh, c.lead_en) || T(c.qz, c.qe))}</p><div class="pw-c"></div></div></div></article>`).join('');
-    ord = order(); headBody(); renderBar(); renderOv(); poster(); hx(); keep(renderSecs); place(); renderCmp(); if (fx) openFx(fx.k + '_' + fx.i);
+    ord = order(); headBody(); renderBar(); renderOv(); poster(); hx(); if (prog) renderSecs(2); else keep(renderSecs); place(); renderCmp(); if (fx) openFx(fx.k + '_' + fx.i);
   }
   function openFx(key) { const p = String(key).split('_'); fx = { k: +p[0], i: +p[1] }; const x = G[fx.k - 1]; $('#oc-fxk').textContent = p2(fx.k) + ' / ' + p2(G.length); $('#oc-fxt').textContent = T(x.zh, x.en); $('#oc-fxq').textContent = T(x.sz, x.se); $('#oc-fxc').innerHTML = ctl(); fxBtns(); $('#oc-fx').hidden = false; renderLead('F'); fxAnim(true, key); if (agFxHook) agFxHook(key); HS.open('fx'); }
   const fxBtns = () => { [['#oc-fxl', 'link', T('複製這張圖的連結', 'Copy a link to this chart')], ['#oc-fxd', 'down', T('下載這張圖（16:9 圖片）', 'Download this chart (16:9 image)')]].forEach(q => { const e2 = $(q[0]); if (!e2) return; e2.innerHTML = IC(q[1]); e2.setAttribute('aria-label', q[2]); e2.dataset.tip = q[2]; }); const mx = $('#oc-fx').classList.contains('max'), a = $('#oc-fxm'), b = $('#oc-fxx'), ta = mx ? T('顯示數字和結論', 'Show figures and read') : T('只看圖', 'Chart only'), tb = T('收回', 'Close'); a.innerHTML = IC(mx ? 'text' : 'chart'); a.setAttribute('aria-label', ta); a.dataset.tip = ta; b.innerHTML = IC('close'); b.setAttribute('aria-label', tb); b.dataset.tip = tb; };
@@ -3994,10 +3994,13 @@ function initOC() {
   function closeFx(from) { const box = $('#oc-fx'), os = box.querySelector('.os'); if (!fx) { box.hidden = true; box.classList.remove('on'); return; } const key = fx.k + '_' + fx.i; fx = null; delete REG.F; HS.shut('fx'); fxAnim(false, key, () => { if (!fx) { box.hidden = true; os.getAnimations && os.getAnimations().forEach(a2 => a2.cancel()); os.style.opacity = ''; } }, from && typeof from.s === 'number' ? from : null); }
   /* 2026-11-15 瘦身：卡片多的頁另外放在 data/next-<頁>.js（build.py），點到才載；首頁閒下來後在背景依序先載（省流量模式不先載） */
   const LZ = {}; let lzWant = -1;
+  const lzUrl = c => '../data/next-' + c.id + '.js?v=' + c.lz;
   const loadCh = i => { const c = CH[i]; if (!c || !c.lz) return Promise.resolve(); if (LZ[c.id]) return LZ[c.id];
-    return (LZ[c.id] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '../data/next-' + c.id + '.js?v=' + c.lz; s.async = true;
+    return (LZ[c.id] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = lzUrl(c); s.async = true;
       s.onload = () => { const g = (window.DAYBREAK_CH || {})[c.id]; if (g) { c.groups = g; delete c.lz; ok(); } else { delete LZ[c.id]; no(new Error('no data ' + c.id)); } };
       s.onerror = () => { delete LZ[c.id]; s.remove(); no(new Error('load ' + c.id)); }; document.head.appendChild(s); })); };
+  /* 2026-12-29 手機原本只先載左右兩頁，點其他頁要等下載。其餘的一個一個先抓進瀏覽器快取（只抓、不執行，不佔記憶體也不卡手指），點的時候直接從快取讀。部署時 /data/next-* 設了一天的快取（deploy-cf） */
+  const warm = () => CH.reduce((q, c) => q.then(() => c.lz && !LZ[c.id] ? fetch(lzUrl(c), { priority: 'low' }).then(r => r.blob()).catch(() => {}) : 0), Promise.resolve());
   const loadAll = () => Promise.all(CH.map((c, i) => loadCh(i)));
   /* 2026-12-20 產品檢視：瀏覽器的「上一頁」。原本換頁、開全螢幕圖都不留瀏覽紀錄：手機按返回直接離開網站、網址看不出在哪一頁、重新整理跳回今天頁。
      現在換頁記一筆、網址帶 ?p=<頁>（今天頁不帶；k、m 等開圖用的參數拿掉），所以可以直接分享某一頁、重新整理留在原頁；
@@ -4013,10 +4016,14 @@ function initOC() {
     if (HS.busy()) { HS.wait = 0; const n = HS.nx, o = HS.nov; HS.nx = HS.nov = null; try { if (n != null) history.pushState({ p: n }, '', HS.url(n)); if (o) history.pushState({ ov: o, p: ci }, '', location.href); } catch (e) {} return; }
     HS.wait = 0; HS.pop = true; try { const ov = history.state && history.state.ov; if (ov !== 'fx' && fx) closeFx(); if (ov !== 'map') closeMap(); if (ov !== 'cmp') closeCmp();
       const id = new URLSearchParams(location.search).get('p') || 'today', j = CH.findIndex(c => c.id === id); if (j >= 0 && j !== ci) { HS.quiet = j; goCh(j); } } catch (e) {} HS.pop = false; });
-  function goCh(i) { if (i !== ci && LITE) setTimeout(() => nbr(i), 1500); if (i !== ci && CH[i] && !CH[i].todo && CH[i].lz) { lzWant = i; el.classList.add('lzw'); loadCh(i).then(() => { el.classList.remove('lzw'); if (lzWant === i) goCh(i); }, () => el.classList.remove('lzw')); return; } lzWant = i; SEEN.clear();
+  /* 2026-12-29 使用者：「為什麼感覺按鈕反應慢很多，比如手機 view 的底部菜單，語言切換之類的」。量出來（手機寬、CPU 降 4 倍、4G）：點還沒載的那一頁，選單要等約 800 KB 載完（近 1 秒）才動；切語言 1.4 秒才換完。
+     規則：按下去的下一格畫面一定要有反應，重的事（換頁、重畫、載資料）排在那一格之後。navMark＝先把選單的標記移過去；afterPaint＝等這一格畫出來再做 */
+  const navMark = i => { ['#oc-tab', '#oc-crumb'].forEach(q => $$(q + ' [data-ch]').forEach(b => b.setAttribute('aria-current', +b.dataset.ch === i))); LQ.sync(); };
+  const afterPaint = fn => { if (document.hidden) { fn(); return; } requestAnimationFrame(() => setTimeout(fn, 0)); };
+  function goCh(i) { if (i !== ci && LITE) setTimeout(() => nbr(i), 1500); if (i !== ci && CH[i] && !CH[i].todo && CH[i].lz) { lzWant = i; navMark(i); el.classList.add('lzw'); loadCh(i).then(() => { if (lzWant !== i) return; el.classList.remove('lzw'); goCh(i); }, () => { if (lzWant !== i) return; lzWant = ci; el.classList.remove('lzw'); navMark(ci); }); return; } lzWant = i; el.classList.remove('lzw'); SEEN.clear();
     if (i === ci || !CH[i] || CH[i].todo) return; const mf0 = agMorphHook ? agMorphHook(i) : null; const old = stg.querySelector('.os[data-k="' + ci + '"] .os-b'); if (old) old.remove(); closeFx();
     ci = i; HS.page(i); O = CH[ci]; G = O.groups; REG = {}; ord = order(); place(); headBody(); renderBar(); renderOv(); poster(); hx(); place(); if (mf0) mf0(); if (HDA) hdaIn();
-    const sc = $('#oc-secs'); sc.classList.add('sw'); setTimeout(() => { renderSecs(1); sc.classList.remove('sw'); }, reduce ? 0 : 170);
+    const sc = $('#oc-secs'); sc.classList.add('sw'); setTimeout(() => { renderSecs(1); sc.classList.remove('sw'); }, reduce ? 0 : 100);
   }
   function renderCmp() { const a = $('#oc-cmp1'), b = $('#oc-cmp2'), cy = [].concat.apply([], CH.map(x => [].concat.apply([], x.groups.map(q => q.charts)))).find(x => x.k === 'aviv' && !x.stub); if (!a || !b || !cy) return; const c = cy, keep = lay, t0 = T0(SP(c), c); lay = 'sp'; leadChart(a, c, 91, t0); lay = 'ov'; leadChart(b, c, 92, t0); lay = keep; $('#oc-cmpn').textContent = T(c.zh, c.en); }
   var tv = null;   /* 日夜鍵的位置：0＝深夜，1＝白天，中間是黃昏／清晨；null＝還沒拖過，照 th */
@@ -4054,27 +4061,28 @@ function initOC() {
     if (th === 'd' && tv > .54) thFlip('l'); else if (th === 'l' && tv < .46) thFlip('d'); else if (!thRaf) thRaf = requestAnimationFrame(() => { thRaf = 0; paint(); }); });
   const thUp = () => { if (!thD) return; const d = thD; thD = null; thb.classList.remove('drag'); if (!d.mv) return; thSkip = performance.now(); if (tv < .07) tv = 0; else if (tv > .93) tv = 1; else if (th === 'd' && tv > .46) tv = .44; else if (th === 'l' && tv < .54) tv = .56; thPos(); paint(); if (agTermHook) agTermHook(0); };
   thb.addEventListener('pointerup', thUp); thb.addEventListener('pointercancel', thUp);
-  thb.addEventListener('click', () => { if (performance.now() - thSkip < 400) return; const to = thV() < .5 ? 'l' : 'd'; setLa(la + (to === 'l' ? 360 : -360), 950); tv = to === 'l' ? 1 : 0; thPos(); if (to === th) { paint(); return; } sweep(() => { th = to; paint(); place(); field(0); }); aim(to, true); });
+  thb.addEventListener('click', () => { if (performance.now() - thSkip < 400) return; const to = thV() < .5 ? 'l' : 'd'; setLa(la + (to === 'l' ? 360 : -360), 950); tv = to === 'l' ? 1 : 0; thPos(); if (to === th) { paint(); return; } afterPaint(() => sweep(() => { th = to; paint(); place(); field(0); })); aim(to, true); });
   thb.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); tv = Math.max(0, Math.min(1, thV() + (e.key === 'ArrowRight' ? .1 : -.1))); thPos(); const to = tv > .5 ? 'l' : 'd'; if (to !== th) thFlip(to); else paint(); });
   thPos(); redraw.push(thPos);
   /* 語言：字先從左到右變成點字（和全站的網點是同一種東西），再從左到右解回另一種語言 */
   const GL = '⠁⠃⠇⠧⠷⠿⠾⠼⠸⠰⠒⠶⠭⠛⠫⠽⠯⠟', rgl = () => GL[(Math.random() * GL.length) | 0];
   const mixg = (s, k, out) => { let o = ''; for (let i = 0; i < s.length; i++) { const ch = s[i]; o += (out ? i >= k : i < k) || ch === ' ' || ch === '　' ? ch : ch.charCodeAt(0) > 0x2E7F ? rgl() + rgl() : rgl(); } return o; };
-  let busy = false;
+  let busy = false, lgQ = null, lgGo = () => {};
   function scramble(fn) {
     if (reduce) { fn(); return; } if (busy) return; busy = true;
-    const prep = () => { const er = el.getBoundingClientRect(), out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const pe = n.parentElement; if (!n.nodeValue.trim() || !pe || pe.closest('.odo, .tgl, .dn, .or-s, .ov-s, script, style')) continue; const r = pe.getBoundingClientRect(); out.push({ n, raw: n.nodeValue, s: hz && window.DaybreakHans ? window.DaybreakHans.conv(n.nodeValue) : n.nodeValue, d: Math.max(0, Math.min(1, (r.left - er.left) / (er.width || 1))) }); } return out; };
+    const prep = () => { const er = el.getBoundingClientRect(), out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const pe = n.parentElement; if (!n.nodeValue.trim() || !pe || pe.closest('.odo, .tgl, .dn, .or-s, .ov-s, script, style')) continue; const r = pe.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) continue;   /* 2026-12-29 只動看得到的字：整頁的字每 40ms 改一次，手機要重排整頁 */ out.push({ n, raw: n.nodeValue, s: hz && window.DaybreakHans ? window.DaybreakHans.conv(n.nodeValue) : n.nodeValue, d: Math.max(0, Math.min(1, (r.left - er.left) / (er.width || 1))) }); } return out; };
     const run = (list, dur, wave, out, done) => { const t0 = performance.now(); let last = -99; const step = now => { const t = now - t0, end = t >= dur + wave; if (now - last > 40 || end) { last = now; list.forEach(o => { const p = Math.max(0, Math.min(1, (t - o.d * wave) / dur)); o.n.nodeValue = mixg(o.s, Math.round(p * o.s.length), out); }); } if (end) done(); else requestAnimationFrame(step); }; requestAnimationFrame(step); };
-    const l0 = prep(); run(l0, 200, 200, true, () => { l0.forEach(o => { if (o.n.isConnected) o.n.nodeValue = o.raw; }); fn(); const list = prep(); list.forEach(o => { o.n.nodeValue = mixg(o.s, 0, false); }); run(list, 380, 340, false, () => { list.forEach(o => { o.n.nodeValue = o.s; }); busy = false; }); });
+    const l0 = prep(); run(l0, 90, 90, true, () => { l0.forEach(o => { if (o.n.isConnected) o.n.nodeValue = o.raw; }); fn(); const list = prep(); list.forEach(o => { o.n.nodeValue = mixg(o.s, 0, false); }); run(list, 220, 200, false, () => { list.forEach(o => { o.n.nodeValue = o.s; }); busy = false; const q = lgQ; lgQ = null; if (q) lgGo(q); }); });
   }
   /* 2026-11-25 三種語言：繁、简、EN。简＝繁體畫好再由 assets/hans.js 轉（hz），所以 lang 仍是 'zh'；切到简時轉換器還沒載就先載（約 27 KB） */
   const LGX = { zh: 0, hans: 1, en: 2 }, lgSync = to => { const l = $('#oc-lg'); l.dataset.i = LGX[to] || 0; $$('button', l).forEach(x => x.setAttribute('aria-pressed', x.dataset.l === to)); };
   const hansLoad = () => window.DaybreakHans ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = window.DAYBREAK_HANS; sc.onload = () => window.DaybreakHans ? ok() : no(); sc.onerror = no; document.head.appendChild(sc); });
-  $('#oc-lg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; const to = b.dataset.l; if (to === (hz ? 'hans' : lang)) return;
+  $('#oc-lg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) lgGo(b.dataset.l); });
+  lgGo = to => { const b = $('#oc-lg [data-l="' + to + '"]'); if (busy) { lgQ = to; lgSync(to); return; } if (to === (hz ? 'hans' : lang)) { lgSync(to); return; }   /* 動畫還在跑時又點：記下來，跑完接著換 */
     const go = () => { lgSync(to); try { localStorage.setItem('daybreak.lang', to); } catch (e0) {} window.DAYBREAK_LANG = to; document.documentElement.lang = { en: 'en', hans: 'zh-Hans' }[to] || 'zh-Hant';
       if (/[?&]lang=/.test(location.search)) try { const q = new URLSearchParams(location.search); q.set('lang', to); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e1) {}   /* 網址帶了 ?lang= 就跟著換，複製網址給別人時是現在的語言 */
-      scramble(() => { const HZ = window.DaybreakHans; hz = to === 'hans'; if (HZ) { if (hz) HZ.on(); else HZ.off(); } lang = to === 'en' ? 'en' : 'zh'; paint(); renderAll(); }); };
-    if (to === 'hans' && !window.DaybreakHans) { b.classList.add('busy'); hansLoad().then(() => { b.classList.toggle('busy', false); go(); }, () => { b.classList.toggle('busy', false); lgSync(hz ? 'hans' : lang); toast('简体没有载入，请再试一次'); }); } else go(); });
+      afterPaint(() => scramble(() => { const HZ = window.DaybreakHans; hz = to === 'hans'; if (HZ) { if (hz) HZ.on(); else HZ.off(); } lang = to === 'en' ? 'en' : 'zh'; paint(); renderAll(1); })); };
+    if (to === 'hans' && !window.DaybreakHans) { b.classList.add('busy'); hansLoad().then(() => { b.classList.toggle('busy', false); go(); }, () => { b.classList.toggle('busy', false); lgSync(hz ? 'hans' : lang); toast('简体没有载入，请再试一次'); }); } else go(); };
   aim(th, false); PT.forEach(p => { p.x = p.tx; p.y = p.ty; p.a = p.ta; }); icDraw();
   /* 點擊：換頁、跳到某一段、放大、切換畫法和範圍 */
   const keyR = key => key === 'F' ? REG.F : (SEC[+key.split('_')[0]] || [])[+key.split('_')[1]], keyC = key => key === 'F' ? (fx ? G[fx.k - 1].charts[fx.i] : null) : (G[+String(key).split('_')[0] - 1] || { charts: [] }).charts[+String(key).split('_')[1]];
@@ -4302,7 +4310,8 @@ function initOC() {
     if ((b = t.closest('.or-r')) && fx) { fxGo(+b.dataset.i); return; }
   });
   /* 換頁（分頁、麵包屑、左右滑共用）：離頁首遠就回到頁首 */
-  const navCh = i => { if (i === ci || !CH[i] || CH[i].todo) return; const far = el.getBoundingClientRect().top < -40; goCh(i); if (far) el.scrollIntoView({ behavior: 'instant', block: 'start' }); spyK = -1; setTimeout(spy, 260); };
+  let nvN = 0; const navCh = i => { if (!CH[i] || CH[i].todo) return; const n = ++nvN; navMark(i); if (i === ci) { lzWant = ci; el.classList.remove('lzw'); return; }   /* 還在載別頁時點回現在這頁＝取消 */
+    afterPaint(() => { if (n !== nvN) return; const far = el.getBoundingClientRect().top < -40; goCh(i); if (far) el.scrollIntoView({ behavior: 'instant', block: 'start' }); spyK = -1; setTimeout(spy, 260); }); };
   /* 放大檢視換到同一段的第 i 張（點下面的小圖、左右滑共用） */
   const fxGo = i => { if (!fx || i === fx.i || !G[fx.k - 1].charts[i]) return; const ol = $('#oc-olF'), orx = $('#oc-orF') || document.querySelector('#oc-fx .or'); ol.classList.add('sw'); fx.i = i; if (orx) Array.prototype.forEach.call(orx.querySelectorAll('.or-r'), b2 => { const on = +b2.dataset.i === i; b2.setAttribute('aria-pressed', on); if (on && b2.scrollIntoView) b2.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); setTimeout(() => { renderLead('F'); ol.classList.remove('sw'); }, reduce ? 0 : 160); };
   /* ㉒ 手機左右滑（2026-11-11，使用者：「手機上左右滑能不能加功能」，兩個都做）。整套規則：
@@ -4477,7 +4486,7 @@ function initOC() {
   };
   /* 背景預載（2026-11-16 改）：電腦照舊開頁 1.8 秒後把每一頁的資料依序抓下來；手機、省流量或慢網路只抓目前這一頁的前後兩頁（左右滑就是到這兩頁），
      換頁時再抓新的前後兩頁，手指按到分頁鈕時先抓那一頁。原本手機只看「今天」也會在背景下載約 1.1 MB、解析時畫面會卡。省流量模式完全不預載 */
-  if (!SHARE) addEventListener('load', () => setTimeout(() => { const cn = navigator.connection; if (cn && cn.saveData) return; if (LITE) { nbr(ci); return; } let q = Promise.resolve(); CH.forEach((c, i) => { if (c.lz) q = q.then(() => loadCh(i)).catch(() => {}); }); }, 1800), { once: true });
+  if (!SHARE) addEventListener('load', () => setTimeout(() => { const cn = navigator.connection; if (cn && cn.saveData) return; if (LITE) { nbr(ci); if (!(cn && /(^|-)(2g|3g)$/.test(cn.effectiveType || ''))) setTimeout(warm, 2500); return; } let q = Promise.resolve(); CH.forEach((c, i) => { if (c.lz) q = q.then(() => loadCh(i)).catch(() => {}); }); }, 1800), { once: true });
   if (!SHARE) document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#oc-tab [data-ch], #oc-crumb [data-ch]'); if (b && CH[+b.dataset.ch] && CH[+b.dataset.ch].lz) loadCh(+b.dataset.ch).catch(() => {}); }, { passive: true, capture: true });
   /* 2026-11-16 直接打開某張圖的網址（運營回覆別人時附連結用）：?k=<代號> 會切到那一頁、打開那張圖的放大檢視；可以加 &lang=en、&m=<第幾個檢視> */
   /* ㉝ 舊版網址（2026-11-16 舊版對外下線）：#頁 或 #頁/代號。代號對得到新版的圖（D.old，build.py 從舊版面板和讀數對照表產生）就換成 ?k=那張圖 重新開；
