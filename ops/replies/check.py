@@ -302,10 +302,10 @@ def check():
         if it.get('mode') not in (None, 'reply', 'quote'): err.append(f'{tag} mode 只能是 reply／quote')
         if it.get('mode') == 'quote' and not q: err.append(f'{tag} mode 是 quote 但沒有 quote 文字')
         # 2026-11-20 使用者：英文「只引用」（Gemini 看歷史：英文回覆和英文自說自話的短文 31–115 瀏覽，只有回大帳號的引用有量）。
-        # 英文只做引用（mode quote）；別人回我們的英文接話（kind followup）照常回。2026-12-29 使用者：「引用不用卡條件」→ 拿掉 5 萬粉門檻
+        # 2026-12-29 起引用一律中文；別人回我們的英文接話（kind followup）照常回。2026-12-29 使用者：「引用不用卡條件」→ 拿掉 5 萬粉門檻
         # 2026-12-03 使用者：點名要回的英文帖可以用回覆（note 寫「使用者點名」）
         if (R.get('date') or '') >= '2026-11-20' and it.get('lang') == 'en' and it.get('kind') != 'followup' and it.get('status') != 'skip' and not (it.get('mode') != 'quote' and '使用者點名' in (it.get('note') or '')):
-            if it.get('mode') != 'quote' or not q: err.append(f'{tag} 英文只做引用（2026-11-20 使用者：「只引用」）：改成 mode "quote"，或不回')
+            err.append(f'{tag} 英文只剩接話；英文帖要引用就用中文寫（mode "quote"、lang "zh"，2026-12-29 使用者：「用中文寫引用」），或不回')
         if it.get('image') and not os.path.exists(os.path.join(ROOT, 'data', 'replies', f'{it["n"]}.png')):
             err.append(f'{tag} 有 image 但 data/replies/{it["n"]}.png 不存在（先跑 cards.py）')
     err += repeat_errors(R.get('items', []))

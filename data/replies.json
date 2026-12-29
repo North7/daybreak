@@ -2460,7 +2460,7 @@
    "order": 96
   },
   {
-   "lang": "en",
+   "lang": "zh",
    "style": "口語版",
    "quote_own": null,
    "tone": null,
@@ -2481,13 +2481,13 @@
    "angle": "難度下調只是喘口氣，需要靠它撐下去的礦工才該擔心",
    "take": "難度下調只是喘口氣，需要靠它撐下去的礦工才該擔心",
    "sources": "mempool.space 12/29：下次調整預估 +9.7%（約 1/9，週期才走 16%，預估會變）；他列的 145.09T、126.67T：現在 24×(1−126.67÷145.09)=3.0 小時，上調約 9% 後剩約 1.1 小時",
-   "note": "引用（Grok 精選）；2.1 千粉，藍勾；發文 12/28 18:35；今天引用 1/2；英文；不配圖；難度預估每天會變，隔天才發要先重看",
-   "quote": "I'd call this a short break for miners, nothing more.\nMachines that went dark seem to be coming back already. If blocks keep running this fast, the next adjustment eats most of those 3 hours. I'd worry about any miner who needs them to last.\n#Bitcoin #BTC",
+   "note": "引用（Grok 精選）；2.1 千粉，藍勾；發文 12/28 18:35；今天引用 1/2；原帖英文，引用寫中文；不配圖；難度預估每天會變，隔天才發要先重看",
+   "quote": "礦工這口氣喘不了太久\n難度連降兩次，等於每天白送他們 3 小時，可是關掉的機器看起來已經在開回來了。照現在的出塊速度，下次調整就會收回一大半\n要靠這 3 小時才撐得下去的礦工，我比較擔心\n#BTC #比特幣",
    "n": 99,
    "order": 99
   },
   {
-   "lang": "en",
+   "lang": "zh",
    "style": "口語版",
    "quote_own": null,
    "tone": null,
@@ -2508,8 +2508,8 @@
    "angle": "這波反彈還沒有真正的買盤，多半是空單在離場",
    "take": "這波反彈還沒有真正的買盤，多半是空單在離場",
    "sources": "latest.json deriv.taker.perp.d7 = 33,385 顆（到 12/28）；deriv.oi_hist.ch7_btc = −2,799 顆（−0.8%）",
-   "note": "引用（Grok 精選）；61.5 萬粉，機構金勾；發文 12/29 01:42；今天引用 2/2；英文；不配圖；不用順便關注",
-   "quote": "I can see why the whales aren't in a hurry. I don't think this bounce has real buyers yet.\nPerps saw 33K BTC of net buying in a week and open interest still slipped, so I read it as shorts getting out. After them, someone new has to show up.\n#Bitcoin #BTC",
+   "note": "引用（Grok 精選）；61.5 萬粉，機構金勾；發文 12/29 01:42；今天引用 2/2；原帖英文，引用寫中文；不配圖；不用順便關注",
+   "quote": "我懂這些巨鯨為什麼不急著平空單，這波反彈我還看不到真的有人想買\n永續合約一週淨買了 3.3 萬顆 BTC，未平倉反而少了一點，我看比較像其他空單在離場。等他們走完，得有新的人進來接才行\n#BTC #比特幣",
    "n": 100,
    "order": 100
   }
