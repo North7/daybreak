@@ -9,6 +9,9 @@
 (function () {
   'use strict';
   var ROOT = '../../', T = Date.now(), MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  // 2026-12-29：手機 Chrome 開「電腦版網站」時 MOBILE 是 false，但 x.com/intent/post 還是會跳到 X App，App 會把 text 再編碼一次，
+  // 內文變成一堆 %20（使用者截圖）。TOUCH 認得出這種手機：文字一律用複製＋貼上，不放進網址
+  var TOUCH = MOBILE || navigator.maxTouchPoints > 1;
   var URL_RE = /https?:\/\/\S+/g;
   var FILES = {}, TEXT = {}, CARDS = {};   // FILES／TEXT 的鍵是「卡片鍵|語言或模式」
 
@@ -322,7 +325,8 @@
       var tx = m === 'reply' ? t : q, kk = k + '|' + m, lim = m === 'quote' && x.long ? 25000 : (m === 'reply' && (x.followers || 0) >= 30000 ? 420 : 280),   // 2026-11-30 使用者：大帳號回覆字數提高（3 萬粉以上 420）
            w = weight(tx) + (m === 'quote' ? 23 : 0);
       var cnt = '<div class="count"><span>' + (m === 'quote' ? '引用發文 · 算原創、計入首頁曝光' + (x.long ? ' · 長文，X 先顯示前 280 字左右' : '') : '回覆') + '</span><span class="' + (w > lim ? 'over' : '') + '">' + w + ' / ' + (lim === 25000 ? '25,000' : lim) + '</span></div>';
-      var prim = MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X' + (m === 'quote' ? '（轉推 → 引用）' : '') + '</a>'
+      var prim = TOUCH && m === 'quote' ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">複製並打開引用框</a>'
+        : MOBILE ? '<a class="btn primary" data-act="open" data-k="' + kk + '" href="' + esc(x.url) + '">複製並打開 X</a>'
         : m === 'reply' ? '<a class="btn primary" data-act="openfull" data-k="' + kk + '" href="' + esc(x.url) + '" target="_blank" rel="noopener">複製並打開全文</a>'   // 2026-12-27 使用者「開全文」：電腦版也先進貼文頁看完再貼，不直接開回覆框
         : '<a class="btn primary" data-act="intent" data-k="' + kk + '" href="' + esc('https://x.com/intent/post?text=' + encodeURIComponent(tx) + '&url=' + encodeURIComponent(x.url)) + '" target="_blank" rel="noopener">引用發文</a>';
       return '<div class="lp" data-lang="' + m + '"' + (m === first ? '' : ' hidden') + '>' + (x.angle ? '<p class="angle">' + esc(x.angle) + '</p>' : '') + cnt + textBlock(tx, x.long) +
@@ -388,9 +392,9 @@
       navigator.share(canF ? { files: f, text: t } : { text: t }).catch(function () {});
       return;
     }
-    var u = 'https://x.com/intent/post?text=' + encodeURIComponent(t), fit = u.length <= 4900;   // X 的 intent 網址上限約 5,000 字元
+    var u = 'https://x.com/intent/post?text=' + encodeURIComponent(t), fit = !TOUCH && u.length <= 4900;   // X 的 intent 網址上限約 5,000 字元；手機帶文字會變亂碼（見 TOUCH）
     window.open(fit ? u : 'https://x.com/compose/post', '_blank', 'noopener');
-    toast(fit ? (f ? '文字已帶入；圖片按「複製圖片」再貼到發文框' : '已打開發文框') : '全文太長帶不進去，已複製，打開後直接貼上');
+    toast(fit ? (f ? '文字已帶入；圖片按「複製圖片」再貼到發文框' : '已打開發文框') : '文字已複製，打開後直接貼上');
   }
   function mark(card, which) {   // which：done（已發／已回）或 skip（不發／不回），兩者互斥
     var k = card.dataset.key, S = which === 'skip' ? SKIP : DONE, other = which === 'skip' ? DONE : SKIP, on = !S[k];
@@ -421,7 +425,7 @@
     if (act === 'unclamp') { b.previousElementSibling.classList.remove('clamp2'); b.remove(); return; }
     if (act === 'copy') { copy(TEXT[b.dataset.k] || '').then(function () { toast('已複製'); }, function () { toast('複製失敗'); }); return; }
     if (act === 'post') { postX(b.dataset.k, b); nudge(card); return; }
-    if (act === 'open') { copy(TEXT[b.dataset.k] || '').catch(function () {}); nudge(card); return; }   // 不擋預設：連結照常打開（手機會跳到 X App）
+    if (act === 'open') { copy(TEXT[b.dataset.k] || '').then(function () { toast('文字已複製，打開後長按貼上'); }, function () { toast('沒複製到，回來按「複製文字」'); }); nudge(card); return; }   // 不擋預設：連結照常打開（手機會跳到 X App）
     if (act === 'openfull') {   // 不擋預設：新分頁打開貼文全文頁
       if (copySync(TEXT[b.dataset.k] || '')) toast('文字已複製，到貼文底下貼上');
       else copy(TEXT[b.dataset.k] || '').catch(function () { toast('沒複製到，回來按「複製文字」'); });
