@@ -10,6 +10,81 @@
    "tone": null,
    "name": "",
    "image": null,
+   "known": true,
+   "posted": "",
+   "kind": "new",
+   "status": "send",
+   "thread": null,
+   "author": "Amingking1",
+   "id": "2137754443323932943",
+   "followers": 2031,
+   "reply": "實體幣拆開就沒有收藏價值了吧，還一口氣拆一百多枚，這個人應該是真的要用這些幣\n停在同一個地址那五百多顆，我也想看它往哪走",
+   "summary": "分析數據：103 枚 Casascius 實體幣 16 天內被拆，1,012 顆 BTC，還沒進交易所",
+   "angle": "接他寫的拆封節奏和約 574 顆停在一個地址",
+   "note": "第二次接觸（上次看得到）；2 千粉；發文 1.7 小時",
+   "sources": "103 枚、約 574 枚都是他帖內數字",
+   "take": "接他寫的拆封節奏和約 574 顆停在一個地址",
+   "url": "https://x.com/Amingking1/status/2137754443323932943",
+   "n": 77,
+   "order": 13
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "posted": "",
+   "kind": "new",
+   "status": "send",
+   "thread": null,
+   "author": "btc139",
+   "id": "2137721524065038636",
+   "followers": 6222,
+   "reply": "渣打自己一年就砍掉一半，我現在看到目標價，會先看它改過幾次",
+   "summary": "觀點：2027 目標價從 6 萬到 15 萬都有，猜最高點意義有限，先看聯準會、地緣和資金回流",
+   "angle": "同意目標價意義有限，接他寫的渣打從 20 萬砍到 10 萬",
+   "note": "第二次接觸（上次看得到）；6.2 千粉；發文 3.9 小時",
+   "sources": "渣打 20 萬到 10 萬是他帖內數字",
+   "take": "同意目標價意義有限，接他寫的渣打從 20 萬砍到 10 萬",
+   "url": "https://x.com/btc139/status/2137721524065038636",
+   "n": 78,
+   "order": 14
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": true,
+   "posted": "",
+   "kind": "new",
+   "status": "send",
+   "thread": null,
+   "author": "ynz321122351457",
+   "id": "2137762322211070213",
+   "followers": 4554,
+   "reply": "昨天跌下去那波他都沒跑，我在旁邊看都替他急😂",
+   "summary": "吐槽：別人的 BTC 空單成本 49,700，利潤快回吐完了還不平",
+   "angle": "接他替別人著急的情緒，不評那張單該怎麼做",
+   "note": "第二次接觸（上次看得到）；4.6 千粉；發文 1.2 小時",
+   "sources": "notes.json 12/28：盤中最低 47,647（沒寫進回覆）",
+   "take": "接他替別人著急的情緒，不評那張單該怎麼做",
+   "url": "https://x.com/ynz321122351457/status/2137762322211070213",
+   "n": 79,
+   "order": 15
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
    "known": null,
    "posted": "",
    "kind": "new",
@@ -176,7 +251,7 @@
    "take": "同意機構有影響，講自己還不確定的地方",
    "url": "https://x.com/K1ng_Rocky/status/2137767035824169040",
    "n": 67,
-   "order": 64
+   "order": 67
   },
   {
    "lang": "zh",
@@ -201,7 +276,7 @@
    "take": "同意他，用他原帖寫的五萬關接",
    "url": "https://x.com/aH9uupb648O3hr3/status/2137760852967293165",
    "n": 68,
-   "order": 65
+   "order": 68
   },
   {
    "lang": "zh",
@@ -226,7 +301,7 @@
    "take": "按讚就好",
    "url": "https://x.com/BTCZZ1017/status/2137754412743639152",
    "n": 69,
-   "order": 75
+   "order": 78
   },
   {
    "lang": "zh",
@@ -251,7 +326,7 @@
    "take": "按讚就好",
    "url": "https://x.com/BTCrpSats/status/2137762898646904961",
    "n": 70,
-   "order": 76
+   "order": 79
   },
   {
    "lang": "zh",
@@ -276,7 +351,7 @@
    "take": "直接答他問的解套，再用他列的流出和累計淨流入比",
    "url": "https://x.com/Minggwedd/status/2137752813115678947",
    "n": 64,
-   "order": 17
+   "order": 20
   },
   {
    "lang": "zh",
@@ -301,7 +376,7 @@
    "take": "直接答不是，接他寫的 94 枚",
    "url": "https://x.com/Hwqpixk/status/2137755622925873535",
    "n": 65,
-   "order": 18
+   "order": 21
   },
   {
    "lang": "zh",
@@ -326,7 +401,7 @@
    "take": "接他說的別裝",
    "url": "https://x.com/1688facaizhou/status/2137735884242128932",
    "n": 66,
-   "order": 19
+   "order": 22
   },
   {
    "lang": "zh",
@@ -351,7 +426,7 @@
    "take": "先答他問的 46,000：上面還有一道近月成本，昨天沒碰到",
    "url": "https://x.com/Btc520666/status/2137736378079437236",
    "n": 63,
-   "order": 15
+   "order": 18
   },
   {
    "lang": "zh",
@@ -376,7 +451,7 @@
    "take": "只接第 4 點波動率：為什麼還這麼高、什麼時候會降",
    "url": "https://x.com/big_hunter11/status/2137757414992867559",
    "n": 62,
-   "order": 16
+   "order": 19
   },
   {
    "lang": "zh",
@@ -432,7 +507,7 @@
    "take": "淨空收斂拆成多單和空單：多單在加，空單沒退",
    "url": "https://x.com/Murphychen888/status/2137739645912043526",
    "n": 60,
-   "order": 13
+   "order": 16
   },
   {
    "lang": "zh",
@@ -457,7 +532,7 @@
    "take": "接他自己寫的資金還沒完全進場，補昨天是誰在買",
    "url": "https://x.com/terryharmonic/status/2137742105707725056",
    "n": 61,
-   "order": 14
+   "order": 17
   },
   {
    "lang": "zh",
@@ -607,7 +682,7 @@
    "take": "接她兩個框的對照，左邊那框待了多久",
    "url": "https://x.com/Nicole_yang88/status/2137715476981747910",
    "n": 15,
-   "order": 20
+   "order": 23
   },
   {
    "lang": "zh",
@@ -632,7 +707,7 @@
    "take": "直接答他最後那句誰來接盤",
    "url": "https://x.com/10_years_wings/status/2137589094116888686",
    "n": 39,
-   "order": 21
+   "order": 24
   },
   {
    "lang": "zh",
@@ -657,7 +732,7 @@
    "take": "接他寫的黃金跌 1%",
    "url": "https://x.com/Fy6275/status/2137623268815405495",
    "n": 40,
-   "order": 22
+   "order": 25
   },
   {
    "lang": "zh",
@@ -682,7 +757,7 @@
    "take": "把他寫的整週和單日兩個數字拆開",
    "url": "https://x.com/HTX_Research/status/2137557104517161215",
    "n": 41,
-   "order": 23
+   "order": 26
   },
   {
    "lang": "zh",
@@ -707,7 +782,7 @@
    "take": "補他沒寫的強平金額",
    "url": "https://x.com/aH9uupb648O3hr3/status/2137507133864485072",
    "n": 42,
-   "order": 24
+   "order": 27
   },
   {
    "lang": "zh",
@@ -732,7 +807,7 @@
    "take": "接他睡午覺的梗",
    "url": "https://x.com/Ourbitzh/status/2137494586805063901",
    "n": 43,
-   "order": 25
+   "order": 28
   },
   {
    "lang": "zh",
@@ -757,7 +832,7 @@
    "take": "接他的鐘擺，補跌幅的對照",
    "url": "https://x.com/K1ng_Rocky/status/2137731811065336302",
    "n": 44,
-   "order": 26
+   "order": 29
   },
   {
    "lang": "zh",
@@ -782,7 +857,7 @@
    "take": "接他的「哦」",
    "url": "https://x.com/BTCrpSats/status/2137724576394252490",
    "n": 45,
-   "order": 27
+   "order": 30
   },
   {
    "lang": "zh",
@@ -807,7 +882,7 @@
    "take": "直接答他的問題，接他寫的電簽給 AI",
    "url": "https://x.com/DSXZkkz/status/2137539099175391549",
    "n": 46,
-   "order": 28
+   "order": 31
   },
   {
    "lang": "zh",
@@ -832,7 +907,7 @@
    "take": "接他特別提醒的那行計算口徑",
    "url": "https://x.com/darkkingii/status/2137623511598576057",
    "n": 47,
-   "order": 29
+   "order": 32
   },
   {
    "lang": "zh",
@@ -857,7 +932,7 @@
    "take": "接他沒低接到，講昨天下午那一根",
    "url": "https://x.com/BTC100000015252/status/2137735571607015778",
    "n": 48,
-   "order": 30
+   "order": 33
   },
   {
    "lang": "zh",
@@ -882,7 +957,7 @@
    "take": "從他的清單裡挑一條講自己的想法",
    "url": "https://x.com/btc_vee/status/2137729098936176945",
    "n": 49,
-   "order": 31
+   "order": 34
   },
   {
    "lang": "zh",
@@ -907,7 +982,7 @@
    "take": "接卡被凍這件事，順手問一句後來怎樣",
    "url": "https://x.com/jkcming/status/2137692575523819738",
    "n": 57,
-   "order": 32
+   "order": 35
   },
   {
    "lang": "zh",
@@ -932,7 +1007,7 @@
    "take": "直接答他，接他寫的避險資金去買美元",
    "url": "https://x.com/TerryLu57667760/status/2137735958275748042",
    "n": 58,
-   "order": 33
+   "order": 36
   },
   {
    "lang": "zh",
@@ -957,7 +1032,7 @@
    "take": "接他說的 ETF 連兩天在進，昨天那張表還沒出齊",
    "url": "https://x.com/creascy1/status/2137721396646277415",
    "n": 34,
-   "order": 34
+   "order": 37
   },
   {
    "lang": "zh",
@@ -982,7 +1057,7 @@
    "take": "直接答他的二選一",
    "url": "https://x.com/yabuliskiclub/status/2137717507893108919",
    "n": 35,
-   "order": 35
+   "order": 38
   },
   {
    "lang": "zh",
@@ -1007,7 +1082,7 @@
    "take": "這條線幾天前才站上去一天",
    "url": "https://x.com/wushuangashe/status/2137706082059571302",
    "n": 36,
-   "order": 36
+   "order": 39
   },
   {
    "lang": "zh",
@@ -1032,7 +1107,7 @@
    "take": "飛輪換轉法的原因：股票已經比手上的幣便宜",
    "url": "https://x.com/HunDanBro/status/2137717528151437427",
    "n": 16,
-   "order": 37
+   "order": 40
   },
   {
    "lang": "zh",
@@ -1057,7 +1132,7 @@
    "take": "接他整理的四次累計",
    "url": "https://x.com/AndrewSignalZ/status/2137716333727068511",
    "n": 17,
-   "order": 38
+   "order": 41
   },
   {
    "lang": "zh",
@@ -1082,7 +1157,7 @@
    "take": "接他最後那句沒反應",
    "url": "https://x.com/biwangtw/status/2137545717250142455",
    "n": 18,
-   "order": 39
+   "order": 42
   },
   {
    "lang": "zh",
@@ -1107,7 +1182,7 @@
    "take": "把被引用那筆單日流入換成要補幾天",
    "url": "https://x.com/surveywork0/status/2137718919641350154",
    "n": 19,
-   "order": 40
+   "order": 43
   },
   {
    "lang": "zh",
@@ -1132,7 +1207,7 @@
    "take": "他拆的逐月進出配上當時的價格",
    "url": "https://x.com/CryptoDanielR/status/2137718577067425832",
    "n": 20,
-   "order": 41
+   "order": 44
   },
   {
    "lang": "zh",
@@ -1157,7 +1232,7 @@
    "take": "他列的機構預測沒有一家低於現價",
    "url": "https://x.com/ttkswap/status/2137718222996545643",
    "n": 21,
-   "order": 42
+   "order": 45
   },
   {
    "lang": "zh",
@@ -1182,7 +1257,7 @@
    "take": "拿昨天當他那套看法的例子",
    "url": "https://x.com/jinchen2025/status/2137714521548394950",
    "n": 22,
-   "order": 43
+   "order": 46
   },
   {
    "lang": "zh",
@@ -1207,7 +1282,7 @@
    "take": "接他最後提的假期清淡",
    "url": "https://x.com/chenborui141319/status/2137689201017802759",
    "n": 23,
-   "order": 44
+   "order": 47
   },
   {
    "lang": "zh",
@@ -1232,7 +1307,7 @@
    "take": "直接答他盯的那件事：目前到哪了",
    "url": "https://x.com/Yyybzc/status/2137717164631330898",
    "n": 24,
-   "order": 45
+   "order": 48
   },
   {
    "lang": "zh",
@@ -1257,7 +1332,7 @@
    "take": "他問的兩個價位，先到的是上面那個",
    "url": "https://x.com/0xlagaya/status/2137547346015662413",
    "n": 25,
-   "order": 46
+   "order": 49
   },
   {
    "lang": "zh",
@@ -1282,7 +1357,7 @@
    "take": "接他最後的裝死",
    "url": "https://x.com/maotai1994/status/2137708333251653663",
    "n": 26,
-   "order": 47
+   "order": 50
   },
   {
    "lang": "zh",
@@ -1307,7 +1382,7 @@
    "take": "接他中午看盤和手癢",
    "url": "https://x.com/zhouwu6789/status/2137508268419203437",
    "n": 27,
-   "order": 48
+   "order": 51
   },
   {
    "lang": "zh",
@@ -1332,7 +1407,7 @@
    "take": "接第三條，請教他 2022 年的經驗",
    "url": "https://x.com/stensen7/status/2137719792538992718",
    "n": 28,
-   "order": 49
+   "order": 52
   },
   {
    "lang": "zh",
@@ -1357,7 +1432,7 @@
    "take": "接他賣的關子和半夜看盤",
    "url": "https://x.com/ChiBinhSuHuynh/status/2137716480037060644",
    "n": 29,
-   "order": 50
+   "order": 53
   },
   {
    "lang": "zh",
@@ -1382,7 +1457,7 @@
    "take": "他看天數，補一個深度",
    "url": "https://x.com/serlo123/status/2137722975650803756",
    "n": 30,
-   "order": 51
+   "order": 54
   },
   {
    "lang": "zh",
@@ -1407,7 +1482,7 @@
    "take": "直接答他最後那題",
    "url": "https://x.com/Yxnh8023/status/2137722546405666919",
    "n": 31,
-   "order": 52
+   "order": 55
   },
   {
    "lang": "zh",
@@ -1432,7 +1507,7 @@
    "take": "接他說的被 AI 拿走",
    "url": "https://x.com/HHY0310/status/2137657843058647369",
    "n": 32,
-   "order": 53
+   "order": 56
   },
   {
    "lang": "zh",
@@ -1457,7 +1532,7 @@
    "take": "順著紅包的梗接一次",
    "url": "https://x.com/yff5188/status/2137716834099142894",
    "n": 33,
-   "order": 54
+   "order": 57
   },
   {
    "lang": "zh",
@@ -1482,7 +1557,7 @@
    "take": "搬庫房在鏈上留下的痕跡，再接他等的那 9 家基金",
    "url": "https://x.com/huangmi12916508/status/2137715568149164305",
    "n": 9,
-   "order": 55
+   "order": 58
   },
   {
    "lang": "zh",
@@ -1507,7 +1582,7 @@
    "take": "照他的兩階段走，第二階段還沒看到人",
    "url": "https://x.com/yonghao131419/status/2137687433823264800",
    "n": 2,
-   "order": 56
+   "order": 59
   },
   {
    "lang": "zh",
@@ -1532,7 +1607,7 @@
    "take": "沒跟上不只昨晚，問題就老實答不敢猜",
    "url": "https://x.com/BtcDoma/status/2137685911823626659",
    "n": 7,
-   "order": 57
+   "order": 60
   },
   {
    "lang": "zh",
@@ -1557,7 +1632,7 @@
    "take": "接他三件事清單裡還沒答案的 ETF 那件",
    "url": "https://x.com/CyberMonk0x/status/2137684776542978319",
    "n": 6,
-   "order": 58
+   "order": 61
   },
   {
    "lang": "zh",
@@ -1582,7 +1657,7 @@
    "take": "輕鬆接，元旦那天美股沒開",
    "url": "https://x.com/jingxi66/status/2137654903543902566",
    "n": 10,
-   "order": 59
+   "order": 62
   },
   {
    "lang": "zh",
@@ -1607,7 +1682,7 @@
    "take": "接他講的買回特別股，說自己的猜測",
    "url": "https://x.com/Yxnh8023/status/2137697169767546980",
    "n": 3,
-   "order": 60
+   "order": 63
   },
   {
    "lang": "zh",
@@ -1632,7 +1707,7 @@
    "take": "他沒提到的差別：這次綠塊晚一年才出現，自己也還沒想通",
    "url": "https://x.com/paulxue1979/status/2137699308279578902",
    "n": 4,
-   "order": 61
+   "order": 64
   },
   {
    "lang": "zh",
@@ -1657,7 +1732,7 @@
    "take": "順著他的梗接一次",
    "url": "https://x.com/present5599/status/2137700131445076133",
    "n": 5,
-   "order": 62
+   "order": 65
   },
   {
    "lang": "zh",
@@ -1682,7 +1757,7 @@
    "take": "笑他最後那句裝死",
    "url": "https://x.com/dagoufa/status/2137626924872769993",
    "n": 8,
-   "order": 63
+   "order": 66
   },
   {
    "lang": "zh",
@@ -1707,7 +1782,7 @@
    "take": "接他自己列的每輪天數",
    "url": "https://x.com/serlo123/status/2137728391394800118",
    "n": 50,
-   "order": 66
+   "order": 69
   },
   {
    "lang": "zh",
@@ -1732,7 +1807,7 @@
    "take": "接觀望那句；定投買入不接",
    "url": "https://x.com/ttkswap/status/2137729338862870638",
    "n": 51,
-   "order": 67
+   "order": 70
   },
   {
    "lang": "zh",
@@ -1757,7 +1832,7 @@
    "take": "接一句感受",
    "url": "https://x.com/Yxnh8023/status/2137730021720789241",
    "n": 52,
-   "order": 68
+   "order": 71
   },
   {
    "lang": "zh",
@@ -1782,7 +1857,7 @@
    "take": "接觀望，講昨天下午",
    "url": "https://x.com/chenborui141319/status/2137730552690299183",
    "n": 53,
-   "order": 69
+   "order": 72
   },
   {
    "lang": "zh",
@@ -1807,7 +1882,7 @@
    "take": "接他的情緒，不放數據",
    "url": "https://x.com/maotai1994/status/2137733834246619530",
    "n": 54,
-   "order": 70
+   "order": 73
   },
   {
    "lang": "zh",
@@ -1832,7 +1907,7 @@
    "take": "ETF 表還沒出齊",
    "url": "https://x.com/CyberMonk0x/status/2137723482549137821",
    "n": 13,
-   "order": 71
+   "order": 74
   },
   {
    "lang": "zh",
@@ -1857,7 +1932,7 @@
    "take": "按讚就好",
    "url": "https://x.com/xiexieyixin/status/2137731693700325485",
    "n": 55,
-   "order": 72
+   "order": 75
   },
   {
    "lang": "zh",
@@ -1882,7 +1957,7 @@
    "take": "按讚就好",
    "url": "https://x.com/ChiBinhSuHuynh/status/2137738756291747876",
    "n": 56,
-   "order": 73
+   "order": 76
   },
   {
    "lang": "zh",
@@ -1907,7 +1982,7 @@
    "take": "按讚就好",
    "url": "https://x.com/0xMaxiOracle/status/2137718268391805387",
    "n": 14,
-   "order": 74
+   "order": 77
   }
  ]
 }
