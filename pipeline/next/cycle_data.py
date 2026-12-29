@@ -933,6 +933,65 @@ def build(L, N, E, dn, X):
           de='What it is: the 50-week and 200-week simple averages of weekly closes (about one and four years). The 50-week dropping under the 200-week is called a "death cross" and gets quoted as both a cycle turn and a bottom call. '
              'How to read it: the lower panel is how far the 50-week sits above the 200-week, green above and red below; zero is a cross. Yellow circles mark past crosses. "Weeks to a cross" assumes every week closes at the latest weekly close. '
              'Caveats: the 200-week needs four years of data, so it starts in %s, and there have only been %d crosses since; both are slow averages, so by the time they cross most of the move is done. A reading only.' % (wm['since'][:4], len(cx)))
+    m5 = p.get('ma50')
+    if m5 and len(m5.get('rows') or []) > 400:   # 2026-12-29 50 日均線策略（ma50.py）。顏色：均線和照規則的淨值 c4、一直持有 k2、規則持有時價格線 up、空手時 k2；進出時點那個檢視另外鋪 up 底色，進場 c4 圈、出場照那一趟賺賠 up／dn 圈
+        S5, ru, ho, od = m5['state'], m5['rule'], m5['hold'], m5['odds']; on5 = S5['on']; XM = lambda v: ('%.1f 倍' % v) if v < 100 else format(int(round(v)), ',') + ' 倍'; XE = lambda v: ('%.1f×' % v) if v < 100 else format(int(round(v)), ',') + '×'
+        T5 = m5['trades']; d9 = m5['rows'][-1][0]; ab = lambda v: '%.1f%%' % abs(v)
+        posz, pose = ('持有', 'holding') if on5 else ('空手', 'in cash'); nowz = '規則現在%s，已經 %d 天' % (posz, S5['days']); nowe = 'the rule has been %s for %d days' % (pose, S5['days'])
+        sp5 = [dict(a=dn(t[0]), b=dn(t[1]) if t[1] else d9, col='up', op=.13) for t in T5]
+        mk5 = []
+        for t in T5:
+            if dn(t[0]) >= d9 - 365: mk5.append(dict(d=dn(t[0]), v=t[2], on='p', col='c4', up=0))
+            if t[1] and dn(t[1]) >= d9 - 365: mk5.append(dict(d=dn(t[1]), v=t[3], on='p', col='up' if t[4] > 0 else 'dn', up=1, zh=_P(t[4]), en=_P(t[4])))
+        PR = lambda v: ('%+d%%' % v if abs(v) < 1000 else '%s%s%%' % ('+' if v > 0 else '-', format(abs(v), ','))).replace('-', '−'); xb = ru['x'] / (1 + m5['best'] / 100); bear = [q for q in m5['ph'] if q['hold'] < 0]; bull = [q for q in m5['ph'] if q['hold'] >= 0]
+        fz = lambda Q: '；'.join('%s %s 對 %s' % (q['zh'], PR(q['x']), PR(q['hold'])) for q in Q); fe = lambda Q: '; '.join('%s %s vs %s' % (q['en'], PR(q['x']), PR(q['hold'])) for q in Q)
+        ro = m5['roll']; l0 = min(m5['lens'], key=lambda q: q['x']); l1 = max(m5['lens'], key=lambda q: q['x']); nb = 1 + sum(1 for q in m5['lens'] if q['x'] > ru['x']); fl = sum(1 for q in ro['late'] if not q[1])
+        items = [('規則現在', 'The rule now', posz, pose.capitalize(), 'neu',
+                  '%s 收盤 %s %s，%s。50 日均線在 %s，收盤比它%s %s；連兩天收在均線%s，規則才會改成%s。這是規則的狀態，不是建議。' % (_M(S5['since']), _U(S5['px']), '進場' if on5 else '出場', '到現在價格 %s' % _P(S5['chg']), _U(m5['ma']), '高' if m5['gap'] > 0 else '低', ab(m5['gap']), '下面' if on5 else '上面', '空手' if on5 else '持有'),
+                  'It went %s at the %s close (%s); price is %s since. The 50-day average is at %s and the close sits %s %s it; two closes in a row %s it would switch the rule to %s. This is the rule\'s state, not advice.' % ('in' if on5 else 'out', S5['since'], _U(S5['px']), _P(S5['chg']), _U(m5['ma']), ab(m5['gap']), 'above' if m5['gap'] > 0 else 'below', 'below' if on5 else 'above', 'cash' if on5 else 'holding')),
+                 ('從 2018 年到現在', 'Since 2018', XM(ru['x']), XE(ru['x']), 'neu',
+                  '%s 投入 1，照規則變成 %s，一直持有是 %s。最深回撤 %s，一直持有是 %s。' % (_Y(m5['start']), XM(ru['x']), XM(ho['x']), _P0(ru['mdd']), _P0(ho['mdd'])),
+                  '1 invested on %s became %s under the rule and %s by holding. Deepest drawdown %s against %s.' % (m5['start'], XE(ru['x']), XE(ho['x']), _P0(ru['mdd']), _P0(ho['mdd']))),
+                 ('熊市少賠、牛市跑輸', 'Loses less in bears, lags in bulls', '%d/%d 熊市少賠' % (sum(q['x'] > q['hold'] for q in bear), len(bear)), '%d of %d bears' % (sum(q['x'] > q['hold'] for q in bear), len(bear)), 'neu',
+                  '下跌段（規則對一直持有）：%s。上漲段：%s。' % (fz(bear), fz(bull)), 'Falling stretches (rule vs holding): %s. Rising stretches: %s.' % (fe(bear), fe(bull))),
+                 ('多數進出是小賠', 'Most trades lose a little', '%d/%d 次賺' % (m5['win'], m5['nt']), '%d of %d won' % (m5['win'], m5['nt']), 'neu',
+                  '走完的 %d 次進出，%d 次賺、平均 %s；其他平均 %s，最差 %s。結果靠少數幾次大漲撐起來：拿掉最好的那一次（%s），%s就只剩 %s。' % (m5['nt'], m5['win'], _P0(m5['avgw']), _P(m5['avgl']), _P(m5['worst']), _P0(m5['best']), XM(ru['x']), XM(xb)),
+                  'Of %d finished trades, %d made money (average %s); the rest averaged %s, the worst %s. A few big runs carry the result: without the single best trade (%s), %s would be %s.' % (m5['nt'], m5['win'], _P0(m5['avgw']), _P(m5['avgl']), _P(m5['worst']), _P0(m5['best']), XE(ru['x']), XE(xb))),
+                 ('換條件還成立嗎', 'Does it hold up', '%d/%d 段勝出' % (ro['win'], ro['n']), '%d of %d windows' % (ro['win'], ro['n']), 'neu',
+                  '2012 年 6 月起每個月初起算、各走 %d 年，%d 段裡 %d 段贏過一直持有，回撤%s；最近 6 段輸了 %d 段。均線換成 %d 到 %d 天，結果從 %s到 %s都有，50 天在 %d 種裡排第 %d，不能當成固定的優勢。' % (ro['yrs'], ro['n'], ro['win'], '每一段都比較小' if ro['dd'] == ro['n'] else '有 %d 段比較小' % ro['dd'], fl, m5['lens'][0]['k'], m5['lens'][-1]['k'], XM(l0['x']), XM(l1['x']), len(m5['lens']), nb),
+                  'Starting on the first of every month from June 2012 for %d years each, it beat holding in %d of %d windows, with a smaller drawdown in %s; it lost %d of the latest 6. With averages of %d to %d days the result ranges from %s to %s, and 50 days ranks no. %d of %d, so do not treat it as a fixed edge.' % (ro['yrs'], ro['win'], ro['n'], 'every one' if ro['dd'] == ro['n'] else str(ro['dd']), fl, m5['lens'][0]['k'], m5['lens'][-1]['k'], XE(l0['x']), XE(l1['x']), nb, len(m5['lens'])))]
+        hz_ = '50 日均線規則現在%s：收盤 %s，均線 %s。從 2018 年起照規則是 %s、一直持有 %s，差別主要來自大跌時不在場。' % (posz, _U(m5['px']), _U(m5['ma']), XM(ru['x']), XM(ho['x']))
+        he_ = 'The 50-day rule is %s: close %s, average %s. Since 2018 it turned 1 into %s against %s for holding, mostly by being out during the big falls.' % (pose, _U(m5['px']), _U(m5['ma']), XE(ru['x']), XE(ho['x']))
+        t5 = [dict(c=2, zh='50 日均線', en='50-day average', col='c4')]; lg5 = [['up', '規則持有的期間', 'Rule holding', 'box']]; lp5 = [['up', '規則持有時的價格', 'Price while the rule holds', 'line'], ['k2', '空手時的價格', 'Price while in cash', 'line']]; st5 = dict(pcc=8, pcols={'1': 'up', '0': 'k2'})   # 價格那格照規則持有／空手分色（page.html 的 stc）
+        s5 = dict(src='Kraken · CoinMetrics', srce='Kraken · CoinMetrics')
+        yrow5 = lambda z, e, x, xh, md, **k: row(z, e, XM(x), ve=XE(x), col='up' if x > xh else 'dn', bar=min(abs(md), 100), bc='k2', **k)
+        X['ma50'] = dict(k='ma50', zh='50 日均線策略：倉位和回測', en='50-day average rule: position and back-test', say=_own(items, hz_, he_), **s5,
+          modes=[
+            dict(mz='資金曲線', me='Equity curve', hz='照規則進出的淨值（%s投入 1）；%s' % (_Y(m5['start']) + ' ', nowz), he='Value of following the rule (1 invested on %s); %s' % (m5['start'], nowe), hs=dict(v=ru['x'], f='x2'), f='x2', log=1, rng=0, p=1, ph=.46, hero=1, rows=m5['rows'], top=t5, leg=lp5,
+                 ser=[ser(4, zh='一直持有', en='Buy and hold', col='k2', w=1.4), ser(3, zh='照 50 日均線進出', en='50-day rule', col='c4', w=2, **st5)], refs=[dict(v=1, col='k2', zh='本金', en='Starting value')], **s5),
+            dict(mz='進出時點', me='When it trades', hz='收盤離 50 日均線；%s' % nowz, he='Close vs the 50-day average; %s' % nowe, hs=dict(v=m5['gap'], f='pct1'), f='pct1', rng=365, p=1, ph=.56, rows=m5['rows'], top=t5, spans=sp5, marks=mk5,
+                 ser=[ser(7, zh='收盤比均線高或低多少', en='Close above or below the average', t='sign', base=0, hi='up', lo='dn', w=1.6)], refs=[dict(v=0, col='k2', solid=1)],
+                 leg=lg5 + [['c4', '進場', 'In', 'ring'], ['dn', '出場，標這一趟賺或賠', 'Out, with that trade\'s result', 'ring']],
+                 dz='這是什麼：規則每次進場和出場的位置。上格是價格和 50 日均線，綠底是規則持有的期間；下格是收盤比均線高（綠）或低（紅）多少。怎麼看：下格連兩天換邊，隔天收盤就換倉位，所以進出都比轉折晚；最近一年每次出場標了那一趟賺或賠多少（扣掉成本）。要保留的地方：價格貼著均線來回時會連續小賠。這是回測規則的狀態，不是進出建議。',
+                 de='What it is: where the rule went in and out. The upper panel shows price and the 50-day average, with green shading while the rule holds; the lower panel shows how far the close is above (green) or below (red) the average. How to read it: two closes on the other side switch the position at the next close, so it always acts after the turn; each exit in the past year shows that trade\'s result after costs. Caveat: when price hovers around the average, small losses add up. This is the state of a back-tested rule, not trading advice.', **s5),
+            dict(mz='回撤', me='Drawdown', hz='照規則現在離淨值高點', he='The rule\'s value below its peak', hs=dict(v=ru['dd'], f='pct1'), f='pct1', rng=0, p=1, hero=1, rows=m5['rows'], leg=lp5,
+                 ser=[ser(6, zh='一直持有', en='Buy and hold', col='k2', w=1.3), ser(5, zh='照 50 日均線進出', en='50-day rule', col='c4', w=1.9, **st5)], refs=[dict(v=0, col='k2', solid=1)],
+                 dz='這是什麼：照規則和一直持有，各自從淨值最高點跌下來多少。怎麼看：越靠近 0 越好；上格價格線綠色是規則持有的時候，灰色是空手，空手時規則的淨值不動。最深時照規則是 %s，一直持有是 %s。要保留的地方：規則也跌過一半以上，不是不會賠。' % (_P0(ru['mdd']), _P0(ho['mdd'])),
+                 de='What it is: how far the rule and buy-and-hold have each fallen from their own peak value. How to read it: closer to 0 is better; the price line is green while the rule holds and grey while it is in cash, when its value does not move. At the deepest the rule was down %s and holding %s. Caveat: the rule has also lost more than half; it is not loss-proof.' % (_P0(ru['mdd']), _P0(ho['mdd'])), **s5),
+            dict(mz='換起點', me='Other start years', hz='從 2018 年起，照規則的倍數', he='The rule\'s multiple since 2018', hs=dict(v=ru['x'], f='x2'), notag=1,
+                 list=dict(rows=[yrow5('%d 年初起' % q['y'], 'From Jan %d' % q['y'], q['x'], q['hold'], q['mdd'], mk=abs(q['hmdd']), nz='一直持有 %s；最深回撤 %s 對 %s' % (XM(q['hold']), _P0(q['mdd']), _P0(q['hmdd'])), ne='Holding %s; deepest drawdown %s vs %s' % (XE(q['hold']), _P0(q['mdd']), _P0(q['hmdd']))) for q in m5['years']]),
+                 dz='這是什麼：同一條規則，從不同年份的年初起算，到現在變成幾倍。怎麼看：綠字是贏過一直持有；灰色長條是規則最深跌了多少，細線是一直持有最深跌多少。要保留的地方：每一列都走到現在，現在正好在大跌之後，對一直持有不利；早年價格很低、成交很少，倍數只能參考。',
+                 de='What it is: the same rule started at the beginning of different years and run to today. How to read it: green means it beat holding; the grey bar is the rule\'s deepest drawdown and the thin mark is holding\'s. Caveat: every row ends today, right after a big fall, which flatters the rule; early prices were tiny and thinly traded, so those multiples are only indicative.', **s5),
+            dict(mz='換天數', me='Other lengths', hz='50 天均線，從 2018 年起的倍數', he='50-day average, multiple since 2018', hs=dict(v=ru['x'], f='x2'), notag=1,
+                 list=dict(rows=[yrow5('%d 日均線' % q['k'] + ('（這張圖）' if q['k'] == m5['k'] else ''), '%d-day average' % q['k'] + (' (this chart)' if q['k'] == m5['k'] else ''), q['x'], ho['x'], q['mdd'], mk=abs(ho['mdd']), nz='最深回撤 %s；換手 %d 次' % (_P0(q['mdd']), q['tr']), ne='Deepest drawdown %s; %d switches' % (_P0(q['mdd']), q['tr'])) for q in m5['lens']]),
+                 dz='這是什麼：規則不變，只把均線長度換掉，從 %s 到現在變成幾倍（一直持有是 %s）。怎麼看：綠字是贏過一直持有；灰色長條是最深回撤，細線是一直持有的。要保留的地方：差幾天結果就差很多，代表倍數有運氣成分；比較可靠的是回撤：%d 種長度裡 %d 種跌得比一直持有淺。' % (_Y(m5['start']), XM(ho['x']), len(m5['lens']), sum(q['mdd'] > ho['mdd'] for q in m5['lens'])),
+                 de='What it is: the same rule with a different average length, from %s to today (holding made %s). How to read it: green means it beat holding; the grey bar is the deepest drawdown and the thin mark is holding\'s. Caveat: a few days\' difference changes the result a lot, so part of the multiple is luck; the drawdown holds up better: %d of %d lengths fell less than holding.' % (m5['start'], XE(ho['x']), sum(q['mdd'] > ho['mdd'] for q in m5['lens']), len(m5['lens'])), **s5)],
+          dz='這是什麼：一條很簡單的規則。收盤連兩天在 50 日均線（最近 50 天收盤的平均）上面就持有，連兩天在下面就空手，隔天收盤換手。'
+             '怎麼看：上格是價格和 50 日均線，價格線綠色是規則持有的時候、灰色是空手；下格是 %s投入 1 之後的淨值，對照一直持有，用對數座標。其他檢視是進出時點、回撤、換起點和換天數。'
+             '要保留的地方：每次換手扣 %.2f%%，沒算稅和空手時的利息；起點剛好在 2017 年高點之後，對規則有利；牛市會跑輸。這是歷史回測，不代表以後，也不是進出建議。' % (_Y(m5['start']) + ' ', m5['fee']),
+          de='What it is: a very simple rule. Hold after two closes in a row above the 50-day average (the mean of the last 50 closes), step into cash after two closes below it, and switch at the next close. '
+             'How to read it: the upper panel shows price and the 50-day average, with the price line green while the rule holds and grey while in cash; the lower panel is the value of 1 invested on %s against buy-and-hold, on a log scale. The other views show when it trades, drawdowns, other start years and other lengths. '
+             'Caveats: %.2f%% is charged per switch; taxes and interest on cash are left out. The start falls just after the 2017 top, which favours the rule, and it lags in bull markets. This is a back-test, not a forecast or trading advice.' % (m5['start'], m5['fee']))
     ys = p.get('yrs')
     if ys and len(ys.get('years') or []) >= 10:   # 逐年表。清單：數字＝年漲跌（正綠負紅）、長條＝年內最深回撤
         Y_ = ys['years']; cur = Y_[-1]; n2 = [y for y in Y_ if y['n'] == 2 and not y['open']]; neg = [y for y in Y_ if y['ret'] < 0 and not y['open']]
@@ -997,7 +1056,7 @@ def build(L, N, E, dn, X):
              'How to read it: in Checklist each row is one reading, green if met now and grey if not; the small print gives the line, since when it has been met, and whether it was met within 30 days of the 2015, 2018 and 2022 cycle lows. How many each day shows, from November 2014, how many were met on each day, with price above. '
              'Caveats: many met on one day has always come around cycle lows, but not on the lowest day: price still fell %s after the first such day. Several of the eight are all "price below some cost basis", so they are not independent. Only three cycles; a reading, not a buy signal.' % (ddz or '—'))
     grp = lambda zh, en, sz, se, keys: dict(zh=zh, en=en, sz=sz, se=se, charts=[X[k_] for k_ in keys if k_ in X])
-    G = [grp('現在的階段', 'Where we are', '熊市、轉換期還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'wkst', 'wma']),
+    G = [grp('現在的階段', 'Where we are', '熊市、轉換期還是牛市，偏多還是偏空', 'Bear, transition or bull; leaning long or short', ['dawn', 'dawnc', 'stage', 'regime', 'regc', 'ma50', 'wkst', 'wma']),
          grp('估值冷熱', 'Valuation heat', '和過去比，現在算貴還是便宜', 'Rich or cheap against history', ['avgd', 'avgdc', 'hnupl', 'rup', 'rupl', 'aviv', 'mvrvb', 'rrisk', 'pl', 'p6', 'p6v']),
          grp('頂部訊號', 'Top signals', '離頂部有多近；Tidemark 那張頂部和底部都看', 'How close to a top; the Tidemark card covers bottoms too', ['p20', 'radar', 'radarv', 'pi', 'tm', 'tmh']),
          grp('底部訊號', 'Bottom signals', '過去的底部長什麼樣，現在像不像', 'What past bottoms looked like, and whether this resembles one', [k_ for k_ in ['blist', 'lthloss', 'npl365', 'psx', 'cvdd', 'vddm', 'agecost', 'hashr'] if k_ not in ('psx', 'cvdd', 'vddm') or k_ in X]),

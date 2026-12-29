@@ -134,6 +134,7 @@ def own(k, L, tone, P):
     if k == 'psx' and tone == 'up': w = [c for c in O['bvx']['psx']['cross45'] if c['y1'] is not None]; return (365, 100.0 * sum(c['y1'] > 0 for c in w) / len(w), anyw(365), len(w), '次') if w else None
     if k == 'pcost' and O['pcost']['below']: s = O['pcost']['s90']; return (90, 100.0 * s['up'] / s['n'], anyw(90), s['n'], '次')
     if k == 'fedx' and F.get('fedx'): x = F['fedx']; t = x['tiers'][x['tier']]; return (365, t['up'], x['base']['up'], len(t['seg']), '段')
+    if k == 'ma50' and L['price'].get('ma50'): x = L['price']['ma50']; q = x['odds']; t = q['on' if x['state']['on'] else 'off']; return (q['h'], t['up'], q['any']['up'], t['seg'], '段')
     if k == 'stkc' and (F.get('ndx_cap') or {}).get('on'): b, s = F['ndx_cap']['back'], F['ndx_cap']['base']; return (60, 100.0 * (b['n'] - b['lower']) / b['n'], 100 - s['lower'], b['n'], '次')
     if k == 'oiq' and D.get('oiq'): q = D['oiq']['quads'][D['oiq']['q']]; return (90, q['upp'], D['oiq']['base']['upp'], None, '段')
     if k == 'sthsig' and tone != 'neu':

@@ -433,6 +433,17 @@ import datetime as _dt29
 _td = _dt29.datetime.now(_dt29.timezone.utc).date(); _yd = str(_td - _dt29.timedelta(days=1))
 eq('CheckOnChain 今天那一點只有半天，不收', _cc._trace([dict(name='a', x=[_yd + ' 00:00', str(_td)], y=[1.0, 2.0])], 'a'), {_yd: 1.0})
 
+# ── 30. 50 日均線策略那張圖（2026-12-29）：和「賣壓累積」卡裡的均線對照組是同一條規則，倍數、回撤、換手、各段行情、滾動四年都要一樣 ──
+import ma50 as _m50, stage_viz as _sv30, random as _rd30
+_rd30.seed(7); _d30 = _dt29.date(2011, 6, 1); _p30 = 10.0; _px30 = {}
+while _d30 <= _dt29.date(2026, 12, 28): _p30 *= 1 + _rd30.gauss(.0018, .035); _px30[_d30.isoformat()] = _p30; _d30 += _dt29.timedelta(days=1)
+_o30 = _m50.build(_px30, '2026-12-28'); _k30 = sorted(_px30); _t30 = _sv30._sx_trend(_k30, [_px30[d] for d in _k30], [50.0] * len(_k30), _m50.dn)
+eq('50 日均線：規則和持有的倍數、最深回撤、換手次數', [_o30['rule']['x'], _o30['rule']['mdd'], _o30['ntr'], _o30['state']['on'], _o30['hold']['x'], _o30['hold']['mdd']], [_t30['mab']['x'], _t30['mab']['mdd'], _t30['mab']['tr'], _t30['mab']['pos'], _t30['hold']['x'], _t30['hold']['mdd']])
+eq('50 日均線：各段行情、滾動四年', [[(q['x'], q['hold']) for q in _o30['ph']], _o30['roll']['n'], _o30['roll']['win'], _o30['roll']['dd']], [[(q['ma'], q['hold']) for q in _t30['ph']], _t30['roll']['n'], _t30['roll']['m_win'], _t30['roll']['m_dd']])
+_e30 = 1.0
+for _q in _o30['trades']: _e30 *= 1 + _q[4] / 100
+eq('50 日均線：每一趟連乘起來就是淨值；最後一列的倉位和現在的狀態一致', [abs(_e30 / _o30['rule']['x'] - 1) < .03, _o30['rows'][-1][8] == int(_o30['state']['on']), (_o30['trades'][-1][1] is None) == _o30['state']['on']], [True, True, True])
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
