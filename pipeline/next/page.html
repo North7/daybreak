@@ -2158,6 +2158,41 @@ html:not(.share) #oc input[type="range"]::-moz-range-thumb { width: 24px; height
 html:not(.share) #oc .fr { border-radius: 0; } html:not(.share) #oc .fr:is(:hover, :active) { border-radius: 12px; border-bottom-color: transparent; }
 html:not(.share) #oc .fg.rw > .frl:not(.frl2) { border-top: 1px solid var(--rule); }
 .oc[data-th="l"] { --ink2: #57534B; --ink3: var(--k2); }   /* 淺色原本沿用深色的淡灰，「另外 N 條」「研究庫」幾乎看不見 */
+/* ㊿-11 刻線、凹槽、浮起來的導覽（2026-12-29 使用者：「還有其他細節可以加這個效果嗎？比如導航欄，分割線，進度條等等」，看對照圖選「一起上線」）。規則：
+   ① 分隔線是刻線：一條暗、一條亮（--gd、--gl），各 1px；圖表裡的軸和格線不改。
+   ② 進度條是凹槽裡躺一條色。槽底要比頁面亮一點，沒填滿的那段也是資料。
+   ③ 導覽浮在內容上面：上下兩條只加柔影；側邊的圓環是凹的，現在這段凸。改寫 ㊿-9 ⑤ 裡「導覽的線維持平的」，清單列和文字連結照舊是平的。
+   ④ 導覽的凸起和左右的線是同一條，底下不能再有第二條線。 */
+html:not(.share) .oc { --gd: rgba(0, 0, 0, .4); --gl: color-mix(in srgb, #FFF7E8 9%, transparent); }
+html:not(.share) .oc[data-th="l"] { --gd: rgba(92, 80, 58, .2); --gl: rgba(255, 255, 255, .95); }
+/* 刻線：上面一條暗、下面一條亮 */
+html:not(.share) #oc :is(.rl-r, .fs-r, .ov-r, .pano-r, .pano-cg, .frl, .bp-bar, .bp-bot, .sy-view, .cm-d, .cm-p):not(.frl2) { border-top-color: var(--gd); box-shadow: inset 0 1px 0 var(--gl); }
+html:not(.share) #oc :is(.fr:not(:hover, :active), .pp-h, .ft-fo) { border-bottom-color: var(--gd); box-shadow: 0 1px 0 var(--gl); }
+html:not(.share) #oc .fg.rw > .frl:not(.frl2) { border-top-color: var(--gd); }
+html:not(.share) #oc .fs-h::after, html:not(.share) #oc .bp-top > i { background: var(--gd); box-shadow: 0 1px 0 var(--gl); opacity: 1; }
+html:not(.share) #oc .bp-k:not(.on) { border-left-color: var(--gd); box-shadow: inset 1px 0 0 var(--gl); }
+@media (min-width: 701px) { html:not(.share) #oc .ov-m { border-left-color: var(--gd); box-shadow: inset 1px 0 0 var(--gl); } }   /* 手機這塊沒有左框線，不能只多出亮的那條 */
+/* 進度條：凹槽裡一條色 */
+html:not(.share) #oc .rl-b { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 13%, var(--bg)); box-shadow: inset 1px 2px 3px var(--nl), 0 1px 0 var(--gl); }   /* 槽底要比頁面亮一點：沒填滿的那段也是資料（還差多少、中性多少），不能融進背景 */
+html:not(.share) #oc .rl-b i { top: 2px; bottom: 2px; border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); }
+html:not(.share) #oc .rl-b u { top: -2px; bottom: -2px; }
+html:not(.share) #oc .fs-bar { box-sizing: border-box; height: 10px; padding: 2px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 13%, var(--bg)); box-shadow: inset 1px 2px 3px var(--nl), 0 1px 0 var(--gl); }
+html:not(.share) #oc .fs-bar i { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); } html:not(.share) #oc .fs-bar i:first-child { border-radius: 999px 0 0 999px; } html:not(.share) #oc .fs-bar i:last-child { border-radius: 0 999px 999px 0; }
+html:not(.share) #oc .sx-b { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 13%, var(--bg)); box-shadow: inset 1px 1px 2px var(--nl), 0 1px 0 var(--gl); }
+html:not(.share) #oc .sx-b u { top: -2px; height: 10px; }
+html:not(.share) #oc .sy-o .ot { stroke: color-mix(in srgb, var(--ink) 13%, var(--bg)); stroke-opacity: 1; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 1px 0 var(--nh)); }
+/* 導覽：上下兩條浮在內容上面，側邊那塊凸起來、圓環是凹的 */
+html:not(.share) .oc-bar { border-bottom-color: var(--gd); box-shadow: 0 1px 0 var(--gl), 0 10px 24px -10px var(--nq); }
+/* 電腦的頂部導覽：下緣、凸起、往下的柔影是同一條線（使用者 2026-12-29：「弧形下面可以不要有線嗎？讓紅色凸起和左右延伸出去的線連為一體」）。
+   整條由 LQ 的 drawB 畫在導覽列自己的 SVG 上，凸起底下填頁面底色（不透出捲過去的字和線，不然又像底下有一條線）；橘色兩端收到 1px 接回細線。捲動進度線走同一條路徑 */
+html:not(.share) .oc-bar.lqb { border-bottom: 0; padding-bottom: 1px; box-shadow: none; }
+.oc-bar.lqb > .oc-prog, .oc-bar.lqb .oc-ch > svg.lq { display: none; }
+.oc-bar > svg.lqb-s { top: 0; z-index: -1; } .oc-bar:not(.lqb) > svg.lqb-s { display: none; }
+.oc-bar.lqb .oc-l { align-self: flex-end; } .oc-bar.lqb .oc-ch button:hover:not(:disabled) { background: none; } .lqb-s path { fill: none; stroke-width: 1; } .lqb-s .b-f { fill: var(--bg); } .lqb-s .b-e { stroke: var(--gd); } .lqb-s .b-h { stroke: var(--gl); } .lqb-s .b-p { stroke: color-mix(in srgb, var(--ink) 42%, transparent); stroke-dasharray: var(--pg, 0) 2; }
+html:not(.share) .oc-side > svg.lq { filter: drop-shadow(4px 6px 10px var(--nl)); }
+html:not(.share) .oc-side button > b { border-radius: 50%; background: var(--wl); box-shadow: var(--wn); } html:not(.share) .oc-side .rg .tr { stroke: transparent; }
+html:not(.share) .oc-side button[aria-current="true"] > b { background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); }
+@media (max-width: 700px) { html:not(.share) .oc-tab { box-shadow: 0 -10px 24px -10px var(--nq); } html:not(.share) .oc-tab .lq-f { fill: color-mix(in srgb, var(--sheet) 76%, var(--bg)); } html:not(.share) .oc-side > svg.lq { filter: drop-shadow(-3px 5px 8px var(--nl)); } }
 /* 對照的選圖：凸的膠囊，點開是一張可以搜尋的選單 */
 .cm-f { position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; min-width: 0; } .cm-f > span { font-size: 12px; color: var(--k2); }
 #oc .cm-sel { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 16px 0 18px; border: 0; border-radius: 999px; background: linear-gradient(145deg, var(--u1), var(--u2)); box-shadow: var(--rs); color: var(--ink); font: 500 14px "Inter Tight", "Noto Sans TC", sans-serif; text-align: left; cursor: pointer; }
@@ -3265,7 +3300,7 @@ function initOC() {
   const odHtml = v => { const o = v && v.od, was = v && v.rc && TN[v.rc] ? ` <em>${T('規則調整，原本' + TN[v.rc][0], 'rule change, was ' + TN[v.rc][1].toLowerCase())}</em>` : ''; if (!o) return was ? `<p class="sy-o">${was}</p>` : '';
     if (o.st === 'none') return `<p class="sy-o"><span>${T('歷史不夠長，測不出機率；看法照指標定義', 'Not enough history to test the odds; the view follows the indicator\'s definition')}</span>${was}</p>`;
     const x = p => 3 + p * .7, h = odH(o), on = v.tone !== 'neu' && o.st === 'ok';
-    return `<p class="sy-o${on ? ' on' : ''}" title="${esc(odHow(o))}"><svg viewBox="0 0 76 12" aria-hidden="true"><line x1="3" x2="73" y1="6" y2="6" stroke="var(--ink)" stroke-opacity=".18"/><line x1="${F1(x(o.b))}" x2="${F1(x(o.up))}" y1="6" y2="6" stroke="var(--oc2)" stroke-width="2.4"/><line x1="${F1(x(o.b))}" x2="${F1(x(o.b))}" y1="1.5" y2="10.5" stroke="var(--k2)" stroke-width="1.6"/><circle cx="${F1(x(o.up))}" cy="6" r="3.6" fill="var(--oc2)"/></svg><span>${T('過去像現在這樣，' + h[0] + ' <b>' + o.up + '%</b> 上漲，平常 ' + o.b + '%', 'After readings like this, up <b>' + o.up + '%</b> of the time ' + h[1] + '; normally ' + o.b + '%')}</span><em>${T('共 ' + o.s + ' ' + o.uz, o.s + ' ' + o.ue)}${o.wz ? T('，' + o.wz, ', ' + o.we) : ''}<i class="od-lit">${T('，圖上亮起來', ', lit on the chart')}</i></em>${was}</p>`; };
+    return `<p class="sy-o${on ? ' on' : ''}" title="${esc(odHow(o))}"><svg viewBox="0 0 76 12" aria-hidden="true"><line class="ot" x1="3" x2="73" y1="6" y2="6" stroke="var(--ink)" stroke-opacity=".18"/><line x1="${F1(x(o.b))}" x2="${F1(x(o.up))}" y1="6" y2="6" stroke="var(--oc2)" stroke-width="2.4"/><line x1="${F1(x(o.b))}" x2="${F1(x(o.b))}" y1="1.5" y2="10.5" stroke="var(--k2)" stroke-width="1.6"/><circle cx="${F1(x(o.up))}" cy="6" r="3.6" fill="var(--oc2)"/></svg><span>${T('過去像現在這樣，' + h[0] + ' <b>' + o.up + '%</b> 上漲，平常 ' + o.b + '%', 'After readings like this, up <b>' + o.up + '%</b> of the time ' + h[1] + '; normally ' + o.b + '%')}</span><em>${T('共 ' + o.s + ' ' + o.uz, o.s + ' ' + o.ue)}${o.wz ? T('，' + o.wz, ', ' + o.we) : ''}<i class="od-lit">${T('，圖上亮起來', ', lit on the chart')}</i></em>${was}</p>`; };
   /* ㉟ 1 偏向翻牌：v.pt／v.pd 是 build.py 從 data/leans.json 比出來的昨天的偏向；row＝手機清單列（只翻，不留劃掉的舊偏向） */
   let MORPH = null; const FLS = new Set(), flipTag = (c, v, t2, cls, row, mx = '') => { const p = v.pt && TN[v.pt]; if (!p) return row ? `<i class="${cls}" style="color:var(--${t2[2]})"${lvTip(v)}>${T(t2[0], t2[1])}${mx}</i>` : `<span class="${cls}"${lvTip(v)}>${T(t2[0], t2[1])}${mx}</span>`;
     const dd = v.pd ? v.pd.slice(5).replace('-', '/') : '', tip = T((dd || '前一天') + ' 是' + p[0] + '，今天' + t2[0], 'Was ' + p[1].toLowerCase() + (dd ? ' on ' + dd : ' the day before') + ', now ' + t2[1].toLowerCase()), w = `<span class="fl-w"><b class="fl-o">${T(p[0], p[1])}</b><b class="fl-n">${T(t2[0], t2[1])}</b></span>`;
@@ -3716,7 +3751,7 @@ function initOC() {
     if ('IntersectionObserver' in window) { const BIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { BIO.disconnect(); boot(); } }, { rootMargin: '0px 0px -30% 0px' }); BIO.observe(hd); }
     const scan = () => { scanQ = 0; $$('.fs-h:not([data-mo]), .fc:not([data-mo]), .frl:not([data-mo])', secs).forEach(x => { x.dataset.mo = '1'; if (PIO) PIO.observe(x); if (x.classList.contains('fc')) agMark(x); if (SEEN.has(seenK(x))) { x.classList.add(x.classList.contains('fs-h') ? 'm-in' : 'in'); return; } MIO.observe(x); }); agDock(); };   /* 畫過的不再畫（⑱） */
     new MutationObserver(() => { if (!scanQ) scanQ = requestAnimationFrame(scan); }).observe(secs, { childList: true, subtree: true }); scan();
-    let pq = 0; const progF = () => { pq = 0; const r = el.getBoundingClientRect(); if (prog) prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))).toFixed(4) + ')'; };
+    let pq = 0; const progF = () => { pq = 0; const r = el.getBoundingClientRect(); const pv = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))).toFixed(4); if (prog) prog.style.transform = 'scaleX(' + pv + ')'; if (bar) bar.style.setProperty('--pg', pv); };
     window.addEventListener('scroll', () => { if (!pq) pq = requestAnimationFrame(progF); }, { passive: true }); progF();
     /* 導航：兩層的線都由 LQ 畫（㉘）；這裡只剩磁吸，每個項目各有自己的彈簧 */
     const act = new Map(); let bpx = -1e4, bpy = -1e4;
@@ -3806,7 +3841,19 @@ function initOC() {
       if (q.o.vert) { q.cx = bs.map(b => b.offsetTop + b.offsetHeight / 2); q.bw = bs.map(b => b.offsetHeight); q.W = nav.offsetHeight; q.PW = nav.offsetWidth; const w = 12 + q.PW + 40, h = q.W + 32; sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h); return true; }   /* ㉚ 直向：軸是上下，包往左鼓 */
       q.cx = bs.map(b => b.offsetLeft + b.offsetWidth / 2); q.bw = bs.map(b => b.offsetWidth); q.W = Math.max(nav.scrollWidth, nav.clientWidth);
       q.Y = q.o.top ? 22 : nav.offsetHeight - (q.o.dy || 1.5);
+      if (q.o.bar) measB(q);
       const hh = q.o.top ? 23 : nav.offsetHeight; sv.setAttribute('width', q.W); sv.setAttribute('height', hh); sv.setAttribute('viewBox', '0 0 ' + q.W + ' ' + hh); return true; }
+    /* ㊿-11 電腦頂部：下緣和凸起是同一條線。兩層座標：曲線用按鈕那排的 x，畫的時候加 ox 換成整條導覽列的 x（窄一點的螢幕那排可以左右捲，捲出去就收平） */
+    function measB(q) { const bar = q.o.bar; if (!q.bs2) { bar.insertAdjacentHTML('beforeend', `<svg class="lq lqb-s" aria-hidden="true" focusable="false"><defs><linearGradient id="lqg-b" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop offset="0" style="stop-color:var(--ac)" stop-opacity="0"/><stop offset=".22" style="stop-color:var(--ac)"/><stop offset=".78" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity="0"/></linearGradient><linearGradient id="lqg-bs" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" style="stop-color:var(--nq)"/><stop offset="1" style="stop-color:var(--nq)" stop-opacity="0"/></linearGradient></defs><path class="b-f"/><path class="b-s" style="fill:url(#lqg-bs)"/><path class="b-h" transform="translate(0 1)"/><path class="b-e"/><path class="b-p" pathLength="1"/><path class="b-c" style="fill:url(#lqg-b)"/></svg>`); const v = q.bs2 = bar.lastElementChild; q.b = {}; ['f', 's', 'h', 'e', 'p', 'c'].forEach(k => q.b[k] = v.querySelector('.b-' + k)); q.b.g = v.querySelector('#lqg-b'); q.b.gs = v.querySelector('#lqg-bs'); q.nav.addEventListener('scroll', () => { if (q.ok) draw(q); }, { passive: true }); }
+      bar.classList.add('lqb'); const br = bar.getBoundingClientRect(), nr = q.nav.getBoundingClientRect(); q.BW = bar.offsetWidth; q.BY = bar.offsetHeight - .5; q.nl = nr.left - br.left; q.nr = nr.right - br.left;
+      q.bs2.setAttribute('width', q.BW); q.bs2.setAttribute('height', q.BY + 1); q.b.gs.setAttribute('y1', q.BY); q.b.gs.setAttribute('y2', q.BY + 20); }
+    function drawB(q) {
+      const L = q.L.x, Rr = q.R.x, W = q.BW, Y = q.BY, ox = q.nl - q.nav.scrollLeft, vis = x => Math.max(0, Math.min(1, Math.min(x + ox - q.nl + 12, q.nr + 12 - x - ox) / 24)), vb = vis(q.P.x), vs = vis(q.s.x), sw = q.s.h >= .05;
+      let a = L, b = Rr, m = '', up = '', dn = ''; if (sw) { a = Math.min(a, q.s.x - 26); b = Math.max(b, q.s.x + 26); }
+      for (let x = a; ; x = Math.min(b, x + 2)) { const h = bump(q, x) * vb, y = Y - h - (sw ? swell(q, x) * vs : 0), xs = (x + ox).toFixed(1); m += 'L' + xs + ' ' + y.toFixed(2); if (x >= L && x <= Rr) { const t = .5 + Math.min(1, h / (q.o.H * .5)); up += (up ? 'L' : 'M') + xs + ' ' + (y - t).toFixed(2); dn = 'L' + xs + ' ' + (y + t).toFixed(2) + dn; } if (x >= b) break; }
+      const e = 'M0 ' + Y + m + 'L' + W + ' ' + Y; q.b.e.setAttribute('d', e); q.b.h.setAttribute('d', e); q.b.p.setAttribute('d', e); q.b.s.setAttribute('d', e + 'V' + (Y + 20) + 'H0Z'); q.b.c.setAttribute('d', up ? up + dn + 'Z' : 'M0 0'); q.b.g.setAttribute('x1', (L + ox).toFixed(1)); q.b.g.setAttribute('x2', (Rr + ox).toFixed(1));
+      q.b.c.style.opacity = (vb * Math.max(.5, Math.min(1, q.h.x / (q.o.H * .7)))).toFixed(2); q.b.f.setAttribute('d', 'M' + m.slice(1) + 'V' + (Y + .5) + 'H' + (a + ox).toFixed(1) + 'Z'); lift(q); }
+    const lift = q => { for (let i = 0; i < q.mv.length; i++) { const el = q.mv[i]; if (!el) continue; const t = (bump(q, q.cx[i]) * q.o.k).toFixed(2); if (q.lt[i] !== t) { q.lt[i] = t; el.style.transform = +t ? 'translateY(-' + t + 'px)' : ''; } } };
     function drawV(q) {   /* ㉚ 面板外框：右緣 → 內凹圓角 → 上邊 → 左上圓角 → 左緣（帶鼓包）→ 左下圓角 → 下邊 → 內凹圓角 → 右緣 */
       const X0 = 12, XR = X0 + q.PW, R = 16, r = 18, H = q.W, a = Math.max(r, q.L.x), b = Math.min(H - r, q.R.x); let e = `M${XR} 0A${R} ${R} 0 0 1 ${XR - R} ${R}L${X0 + r} ${R}A${r} ${r} 0 0 0 ${X0} ${R + r}`, c = '';
       const flat = q.o.flat && q.o.flat(); if (b > a && !flat) for (let y = a; ; y = Math.min(b, y + 2)) { const p = (X0 - bump(q, y)).toFixed(2) + ' ' + (R + y).toFixed(1); e += 'L' + p; c += (c ? 'L' : 'M') + p; if (y >= b) break; }
@@ -3815,13 +3862,13 @@ function initOC() {
       q.pc.style.opacity = Math.max(.5, Math.min(1, q.h.x / (q.o.H * .7))).toFixed(2);
       for (let i = 0; i < q.mv.length; i++) { const el = q.mv[i]; if (!el) continue; const t = flat ? '0.00' : (bump(q, q.cx[i]) * q.o.k).toFixed(2); if (q.lt[i] !== t) { q.lt[i] = t; el.style.transform = +t ? 'translateX(' + (q.o.neg && q.o.neg() ? '-' : '') + t + 'px)' : ''; } } }
     function draw(q) {
-      if (q.o.vert) return drawV(q);
+      if (q.o.vert) return drawV(q); if (q.o.bar) return drawB(q);
       const L = q.L.x, R = q.R.x, W = q.W, Y = q.Y, ye = q.o.top ? Y - .5 : Y, sw = q.s.h >= .05; let a = Math.max(0, L), b = Math.min(W, R); if (sw) { a = Math.max(0, Math.min(a, q.s.x - 26)); b = Math.min(W, Math.max(b, q.s.x + 26)); }
       let e = q.o.seg ? '' : 'M0 ' + ye, f = 'M' + a.toFixed(1) + ' ' + Y, c = '';
       for (let x = a; ; x = Math.min(b, x + 2)) { const m = bump(q, x), y = ye - m - (sw ? swell(q, x) : 0), xs = x.toFixed(1); e += (e ? 'L' : 'M') + xs + ' ' + y.toFixed(2); f += 'L' + xs + ' ' + (Y - m).toFixed(2); if (x >= L && x <= R) c += (c ? 'L' : 'M') + xs + ' ' + y.toFixed(2); if (x >= b) break; }
       q.pe.setAttribute('d', q.o.seg ? e : e + 'L' + W + ' ' + ye); if (q.o.top) q.pf.setAttribute('d', f + 'L' + b.toFixed(1) + ' ' + Y + 'Z'); q.pc.setAttribute('d', c || 'M0 0'); q.gr.setAttribute('x1', L.toFixed(1)); q.gr.setAttribute('x2', R.toFixed(1));
       q.pc.style.opacity = Math.max(.5, Math.min(1, q.h.x / (q.o.H * .7))).toFixed(2);
-      for (let i = 0; i < q.mv.length; i++) { const el = q.mv[i]; if (!el) continue; const t = (bump(q, q.cx[i]) * q.o.k).toFixed(2); if (q.lt[i] !== t) { q.lt[i] = t; el.style.transform = +t ? 'translateY(-' + t + 'px)' : ''; } } }
+      lift(q); }
     function snap(q) { const t = tgt(q); q.L.x = t.L; q.P.x = t.P; q.R.x = t.R; q.h.x = q.o.H; q.L.v = q.P.v = q.R.v = q.h.v = 0; q.s.h = q.s.hv = q.s.v = 0; q.s.x = t.P; draw(q); }
     function step(q, dt) {
       const t = tgt(q); sp(q.L, t.L, q.dir > 0 ? K.trail : K.lead, dt); sp(q.R, t.R, q.dir > 0 ? K.lead : K.trail, dt); sp(q.P, t.P, K.peak, dt);
@@ -3837,7 +3884,7 @@ function initOC() {
       raf = busy ? requestAnimationFrame(tick) : 0; }
     const kick = q => { q.live = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     function sync(hard) {
-      NS.forEach(q => { const was = q.ok; q.ok = measure(q); if (!q.ok) { q.live = false; return; }
+      NS.forEach(q => { const was = q.ok; q.ok = measure(q); if (!q.ok) { q.live = false; if (q.o.bar) q.o.bar.classList.remove('lqb'); return; }
         const i = Math.max(0, q.bs.findIndex(b => b.getAttribute('aria-current') === 'true')), sig = lang + '|' + q.bs.length + (q.o.sig ? '|' + q.o.sig() : ''), same = sig === q.sig; q.sig = sig;
         if (!was || hard || reduce || !same || q.cur < 0) { q.cur = i; q.live = false; snap(q); return; }
         if (i !== q.cur) { q.dir = q.cx[i] >= q.P.x ? 1 : -1; q.cur = i; q.h.v -= 55 * q.o.H / 13; q.bs[i].classList.add('lq-tap'); kick(q); }     /* 先往下沉一下 */
@@ -3846,7 +3893,7 @@ function initOC() {
       if (!nav) return; const q = { nav, id, o, L: { x: 0, v: 0 }, P: { x: 0, v: 0 }, R: { x: 0, v: 0 }, h: { x: o.H, v: 0 }, s: { x: 0, v: 0, h: 0, hv: 0 }, dir: 1, cur: -1, hov: -1, sig: '', ok: false, live: false }; NS.push(q);
       if (o.sw && !reduce) { nav.addEventListener('pointermove', e => { if (e.pointerType && e.pointerType !== 'mouse') return; const b = e.target.closest ? e.target.closest('button') : null, i = b && !b.disabled && q.bs ? q.bs.indexOf(b) : -1; if (i !== q.hov) { q.hov = i; if (q.ok) kick(q); } }); nav.addEventListener('pointerleave', () => { if (q.hov >= 0) { q.hov = -1; if (q.ok) kick(q); } }); } }
     add($('#oc-tab'), 't', { top: 1, H: 13, k: .92, sw: 0, w: b => Math.min(b * .96, 62), lift: b => b.querySelector('.ic') });
-    add($('#oc-crumb'), 'c', { top: 0, seg: 1, dy: .5, H: 8, k: .4, sw: 3, w: b => Math.max(40, Math.min(72, b * .78)), lift: b => b.querySelector('span') });
+    add($('#oc-crumb'), 'c', { bar: SHARE ? null : $('#oc-bar'), top: 0, seg: 1, dy: .5, H: 8, k: .4, sw: 3, w: b => Math.max(40, Math.min(72, b * .78)), lift: b => b.querySelector('span') });
     add($('#oc-side'), 'v', { vert: 1, H: 6, k: .55, sw: 0, sig: () => ci, w: () => 36, lift: b => b.querySelector('b'), flat: () => SIDE.phone() && !SIDE.open(), neg: () => SIDE.phone() });   /* ㉚ 側邊段落導航 */
     let rz = 0; window.addEventListener('resize', () => { if (!rz) rz = requestAnimationFrame(() => { rz = 0; sync(true); }); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sync(true));
     return { svg, sync, state: NS, moving: () => !!raf };
