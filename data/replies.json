@@ -14,6 +14,56 @@
    "posted": "",
    "status": "send",
    "kind": "followup",
+   "author": "OnchainDex_",
+   "id": "2138091134153093305",
+   "followers": 781,
+   "reply": "是啊，我在等今天公布的 ETF 數字，跌了一天還有沒有人買，看這個比較準",
+   "summary": "分析數據：連買七天轉淨賣，ETF 回流也托不住，現貨承接弱",
+   "angle": "等今天公布的 ETF 數字",
+   "note": "原創底下（12/29 日報）；781 粉",
+   "sources": "notes.json 12/29 actions：12/29 的 ETF 數字今天出",
+   "take": "等今天公布的 ETF 數字",
+   "url": "https://x.com/OnchainDex_/status/2138091134153093305",
+   "n": 22,
+   "thread": "ours",
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "followup",
+   "author": "deepUniverse999",
+   "id": "2138095454814675126",
+   "followers": 15093,
+   "reply": "對啊，小的出一次事可能就直接關門了，連談賠的機會都沒有",
+   "summary": "觀點：賠不起的小交易所風險最集中",
+   "angle": "接他說的賠不起",
+   "note": "原創底下（引用 thankUcrypto 那則）；1.5 萬粉",
+   "sources": "原帖",
+   "take": "接他說的賠不起",
+   "url": "https://x.com/deepUniverse999/status/2138095454814675126",
+   "n": 23,
+   "thread": "ours",
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "followup",
    "author": "0xGummyBear",
    "id": "2138077973404385730",
    "followers": 4516,
@@ -26,7 +76,7 @@
    "url": "https://x.com/0xGummyBear/status/2138077973404385730",
    "thread": "ours",
    "n": 21,
-   "order": 1
+   "order": 3
   },
   {
    "lang": "zh",
@@ -50,7 +100,176 @@
    "take": "接他說的穩定幣，價格回去了但用的人還在",
    "url": "https://x.com/Murphychen888/status/2137935559976984688",
    "n": 20,
-   "order": 2
+   "order": 4
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "AricChenJournal",
+   "id": "2138082810069995768",
+   "followers": 13742,
+   "reply": "兩次找到她都躺在床上，這細節編都編不出來\n這批幣照現在的價格算大概剩 29 億美元，等官司打完不知道還有多少",
+   "summary": "講故事：錢志敏案，6.1 萬枚 BTC 查扣，漲出來的部分可能留在英國政府手裡",
+   "angle": "接「又躺在床上」，補現在的市值",
+   "note": "Grok 表一；★ 2 小時內，截止 11:20；1.4 萬粉；發文 1.5 小時",
+   "sources": "notes.json 12/29 收盤 48,023 × 原帖 6.1 萬枚 ≈ 29.3 億美元",
+   "take": "接「又躺在床上」，補現在的市值",
+   "url": "https://x.com/AricChenJournal/status/2138082810069995768",
+   "n": 24,
+   "order": 5
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "ryuu_restart",
+   "id": "2138090761111699646",
+   "followers": 1251,
+   "reply": "偷銀行的錢還有機會追回來，幣轉走就沒了，我覺得駭客會先挑交易所",
+   "summary": "觀點：駭客真要攻擊，最先危險的是銀行，不是比特幣",
+   "angle": "不太一樣的看法：會先挑交易所",
+   "note": "Grok 表一；★ 2 小時內，截止 11:52；1.3 千粉；發文 1 小時",
+   "sources": "原帖，看法",
+   "take": "不太一樣的看法：會先挑交易所",
+   "url": "https://x.com/ryuu_restart/status/2138090761111699646",
+   "n": 25,
+   "order": 6
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "huangmi12916508",
+   "id": "2138097883576676654",
+   "followers": 5148,
+   "reply": "場邊的錢也在變少，穩定幣這一個月少了 20 億美元，看起來是整個離開，不是在旁邊等",
+   "summary": "分析數據：美債給 5%，錢沒往 BTC 留，三天 ETF 流入不夠填整月流出",
+   "angle": "補穩定幣也在縮",
+   "note": "固定名單；5.1 千粉；發文 0.5 小時",
+   "sources": "notes.json 12/29 flows：穩定幣供給 30 天少 20 億美元（DefiLlama）",
+   "take": "補穩定幣也在縮",
+   "url": "https://x.com/huangmi12916508/status/2138097883576676654",
+   "n": 26,
+   "order": 7
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "DaixiXha",
+   "id": "2138048430325067846",
+   "followers": 4372,
+   "reply": "古巴這件事我覺得是短期的，油價都連跌兩天了\n昨天那一跌，美債殖利率同時在漲，我比較擔心這個",
+   "summary": "問問題：打擊古巴後 BTC 跌破 48,000，是短期恐慌還是要變天",
+   "angle": "先答短期，真正在意的是殖利率",
+   "note": "Grok 表一；4.4 千粉；發文 3.5 小時",
+   "sources": "notes.json 12/29 news：WTI 連兩天跌、10 年期殖利率連九天走高到 5.06%",
+   "take": "先答短期，真正在意的是殖利率",
+   "url": "https://x.com/DaixiXha/status/2138048430325067846",
+   "n": 27,
+   "order": 8
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "NuomiPrime",
+   "id": "2137940096561418485",
+   "followers": 1957,
+   "reply": "賠不賠得起平常還真看不出來，儲備證明只講那天有幣，沒講出事後拿什麼賠",
+   "summary": "觀點：AI 讓攻擊交易所變容易，該擔心的是被盜後賠不賠得起",
+   "angle": "接「賠不賠得起」，儲備證明答不了",
+   "note": "Grok 表一；2 千粉；發文 11 小時",
+   "sources": "原帖，看法",
+   "take": "接「賠不賠得起」，儲備證明答不了",
+   "url": "https://x.com/NuomiPrime/status/2137940096561418485",
+   "n": 28,
+   "order": 9
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "BlockVoyager404",
+   "id": "2137931881106780495",
+   "followers": 2268,
+   "reply": "哈哈我看到利空也是先滑過去，滑完才想起來剛剛那則好像很嚴重",
+   "summary": "自嘲：熊市跌到對壞消息免疫，利空來了先喝口水",
+   "angle": "接他的麻木",
+   "note": "Grok 表一；2.3 千粉；發文 11.5 小時",
+   "sources": "原帖",
+   "take": "接他的麻木",
+   "url": "https://x.com/BlockVoyager404/status/2137931881106780495",
+   "n": 29,
+   "order": 10
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "followup",
+   "author": "Yxnh8023",
+   "id": "2138092620287295979",
+   "followers": 7117,
+   "reply": "這個我倒沒那麼怕，ETF 這一個月加起來是流出的，價格也還在四萬多",
+   "summary": "擔心：有人接盤都跌成這樣，哪天 ETF 不買了更慘",
+   "angle": "這一個月其實是流出，已經遇過了",
+   "note": "接話第 2 輪；7.1 千粉",
+   "sources": "notes.json 12/29 flows：ETF 近 20 個交易日 −18.77 億美元；收盤 48,023",
+   "take": "這一個月其實是流出，已經遇過了",
+   "url": "https://x.com/Yxnh8023/status/2138092620287295979",
+   "n": 30,
+   "thread": "chain",
+   "order": 11
   },
   {
    "lang": "zh",
@@ -75,7 +294,7 @@
    "take": "順著他說的標記更新",
    "url": "https://x.com/0xGummyBear/status/2137936164548125070",
    "n": 19,
-   "order": 3
+   "order": 12
   },
   {
    "lang": "zh",
@@ -100,7 +319,7 @@
    "take": "接他的玩笑",
    "url": "https://x.com/Thelostrlove/status/2137940815968432433",
    "n": 18,
-   "order": 4
+   "order": 13
   },
   {
    "lang": "zh",
@@ -124,7 +343,7 @@
    "take": "他列的幾樣裡，BTC 轉帳其實很冷清，穩定幣才真的有人用",
    "url": "https://x.com/Lu202409Lu/status/2138077539428135226",
    "n": 17,
-   "order": 5
+   "order": 14
   },
   {
    "lang": "zh",
@@ -148,7 +367,7 @@
    "take": "直接答：現貨和合約用市價賣的人",
    "url": "https://x.com/yff5188/status/2138075220661653572",
    "n": 16,
-   "order": 6
+   "order": 15
   },
   {
    "lang": "zh",
@@ -172,7 +391,7 @@
    "take": "答他逼空那一問：不太像，買的主要是 ETF",
    "url": "https://x.com/HHY0310/status/2138072120093794650",
    "n": 15,
-   "order": 7
+   "order": 16
   },
   {
    "lang": "zh",
@@ -196,7 +415,7 @@
    "take": "接補款後還在被轉走，問官方出聲了沒",
    "url": "https://x.com/twkaiwei/status/2137934952557601195",
    "n": 14,
-   "order": 8
+   "order": 17
   },
   {
    "lang": "zh",
@@ -220,7 +439,7 @@
    "take": "接他講的「保管鑰匙的人」",
    "url": "https://x.com/ccccssssa/status/2138006893104611768",
    "n": 13,
-   "order": 9
+   "order": 18
   },
   {
    "lang": "zh",
@@ -244,7 +463,7 @@
    "take": "凍結能力的另一面：凍錯人怎麼辦",
    "url": "https://x.com/wulin179820/status/2137983198168764808",
    "n": 12,
-   "order": 10
+   "order": 19
   },
   {
    "lang": "zh",
@@ -268,7 +487,7 @@
    "take": "答他最後一問，補搬完隔天的賣出量",
    "url": "https://x.com/redleaf2008/status/2137913882564047174",
    "n": 11,
-   "order": 11
+   "order": 20
   },
   {
    "lang": "zh",
@@ -292,7 +511,7 @@
    "url": "https://x.com/thankUcrypto/status/2137859866509156799",
    "mode": "quote",
    "n": 10,
-   "order": 12,
+   "order": 21,
    "quote": "AI 越會攻擊，我覺得幣會越往少數幾家大的集中\n防守很燒錢，小交易所養不起，出過一次事，客人就往大的搬\n搬到最後，一家出事就是整個市場的事。比起哪一家先被偷，我更擔心這個\n#BTC #比特幣",
    "reply": ""
   },
@@ -318,7 +537,7 @@
    "take": "成交量縮、合約整天算是淨賣",
    "url": "https://x.com/yonghao131419/status/2138070806924247313",
    "n": 1,
-   "order": 13
+   "order": 22
   },
   {
    "lang": "zh",
@@ -342,7 +561,7 @@
    "take": "差距縮小幾乎全是短期成本線下移",
    "url": "https://x.com/paulxue1979/status/2138047749795020805",
    "n": 2,
-   "order": 14
+   "order": 23
   },
   {
    "lang": "zh",
@@ -366,7 +585,7 @@
    "take": "接他的失望",
    "url": "https://x.com/Yxnh8023/status/2138061841914036668",
    "n": 3,
-   "order": 15
+   "order": 24
   },
   {
    "lang": "zh",
@@ -390,7 +609,7 @@
    "take": "正面回答不敢講，年底盤薄",
    "url": "https://x.com/jingxi66/status/2138028727196144013",
    "n": 4,
-   "order": 16
+   "order": 25
   },
   {
    "lang": "zh",
@@ -414,7 +633,7 @@
    "take": "加了一倍的量、均價沒變",
    "url": "https://x.com/Im_YoursJinnie/status/2137963624710934900",
    "n": 6,
-   "order": 17
+   "order": 26
   },
   {
    "lang": "zh",
@@ -438,7 +657,7 @@
    "take": "正面回答先看 48,000，下面短期持有者最密",
    "url": "https://x.com/yabuliskiclub/status/2138057623790596342",
    "n": 7,
-   "order": 18
+   "order": 27
   },
   {
    "lang": "zh",
@@ -462,7 +681,7 @@
    "take": "補拍賣之後的結果",
    "url": "https://x.com/Minggwedd/status/2137942694332887537",
    "n": 8,
-   "order": 19
+   "order": 28
   },
   {
    "lang": "zh",
@@ -486,7 +705,7 @@
    "take": "國家只抽成、成本在礦企身上",
    "url": "https://x.com/Xcan99/status/2137971917579534618",
    "n": 9,
-   "order": 20
+   "order": 29
   },
   {
    "lang": "zh",
@@ -513,7 +732,7 @@
    "take": "留下來的錢有一大部分是套著，不等於信心",
    "url": "https://x.com/david_eng_mba/status/2137762735265878107",
    "n": 5,
-   "order": 21
+   "order": 30
   }
  ]
 }
