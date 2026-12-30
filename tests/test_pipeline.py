@@ -444,6 +444,22 @@ _e30 = 1.0
 for _q in _o30['trades']: _e30 *= 1 + _q[4] / 100
 eq('50 日均線：每一趟連乘起來就是淨值；最後一列的倉位和現在的狀態一致', [abs(_e30 / _o30['rule']['x'] - 1) < .03, _o30['rows'][-1][8] == int(_o30['state']['on']), (_o30['trades'][-1][1] is None) == _o30['state']['on']], [True, True, True])
 
+# ── 31. 漲跌 Beta 差（2026-12-30）：滾動算的要和照定義直接算的一樣；知道答案的假資料要算得回來；沒走完、沒確認的不算進回測 ──
+import ndx_capture as _nc31
+_rd30.seed(11); _d31 = _dt29.date(2013, 1, 2); _p31 = _n31 = 100.0; _px31 = {}; _nd31 = {}; _i31 = 0
+while _d31 <= _dt29.date(2020, 12, 30):
+    if _d31.weekday() < 5:
+        _x31 = _rd30.gauss(.0004, .012); _i31 += 1; _b31 = (1.5, .5) if (_i31 // 300) % 2 else (.5, 1.5)   # 每 300 個交易日換一次：漲時跟得多／跌時跟得多
+        _n31 *= 1 + _x31; _p31 *= 1 + _x31 * _b31[0 if _x31 > 0 else 1]; _nd31[_d31.isoformat()] = _n31
+    _px31[_d31.isoformat()] = _p31; _d31 += _dt29.timedelta(days=1)
+_o31 = _nc31.beta(_px31, _nd31, '2020-12-30'); _k31 = sorted(_nd31)
+_w31 = [(_px31[b] / _px31[a] - 1, _nd31[b] / _nd31[a] - 1) for a, b in zip(_k31, _k31[1:])][-120:]
+_f31 = lambda q: sum(y * x for y, x in q) / sum(x * x for _, x in q)
+eq('Beta 差：滾動算的和照定義直接算的一樣', [_o31['up'], _o31['dn']], [round(_f31([q for q in _w31 if q[1] > 0]), 2), round(_f31([q for q in _w31 if q[1] < 0]), 2)])
+eq('Beta 差：假資料的兩種狀態都算得回來（低於 0＝跌的時候跟得多）', [min(r[4] for r in _o31['rows']), max(r[4] for r in _o31['rows'])], [-1.0, 1.0])
+eq('Beta 差：由紅翻綠的次數；還沒走完的不算進回測', [len(_o31['turns']) > 1, _o31['bt']['r180']['n'] == sum(t['r180'] is not None for t in _o31['turns'])], [True, True])
+eq('Beta 差：只看到當天為止，之後的資料不會改到前面', [r for r in _nc31.beta(_px31, _nd31, '2019-06-28', step=1)['rows']][-1], next(r for r in _nc31.beta(_px31, _nd31, '2020-12-30', step=1)['rows'] if r[0] == _nc31.dn('2019-06-28')))
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

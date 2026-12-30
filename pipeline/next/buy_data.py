@@ -1055,6 +1055,39 @@ def build(L, N, E, dn, X):
               de='Over the last 60 US sessions: how much of the Nasdaq 100\'s gain BTC kept on up days, and how much of its fall BTC took on down days. Under 100%% on up days and over 100%% on down days is "rises less, falls more", shaded on the chart. %s: %.1f%% on up days, %.1f%% on down days (stock data to %s). '
                  'Since %s it entered %d times (re-entries within 45 days not counted); of the %d that have run 60 days, %d ended lower, median %s; from any day over the same years, %d%% ended lower 60 days later, median %s. BTC uses the daily close, stocks the New York close, about 3 hours apart. A reading, not a signal.' % (
                    st_e, nc['uc'], nc['dc'], nc['date'], nc['eps'][0]['start'][:4], len(nc['eps']), bk['n'], bk['lower'], pz(bk['med']), bs['lower'], pz(bs['med']))))
+        bt = nc.get('beta') or {}
+        if has(bt):   # 2026-12-30 使用者看了一則貼文說「加這個檢視」：漲跌 Beta 差（ndx_capture.beta）。和上一個檢視問同一件事，看法共用、不多算一票
+            from say_data import own
+            n2 = lambda v: ('%.2f' % v).replace('-', '−'); s2_ = lambda v: ('%+.2f' % v).replace('-', '−'); pz = lambda v: ('%+.1f%%' % v).replace('-', '−')
+            red = bt['gap'] < 0; g0, g1 = bt['gap20'], bt['gap']; ch = abs(g1) - abs(g0)
+            tz, te = (('從漲時跟得多，變成跌時跟得多', 'It went from following gains more to following falls more') if red else ('從跌時跟得多，變成漲時跟得多', 'It went from following falls more to following gains more')) if (g0 < 0) != red else \
+                     ('兩邊的差距和 20 個交易日前差不多', 'The gap is about the same as 20 sessions ago') if abs(ch) < .05 else ('兩邊的差距比 20 個交易日前大', 'The gap is wider than 20 sessions ago') if ch > 0 else ('兩邊的差距比 20 個交易日前小', 'The gap is narrower than 20 sessions ago')
+            uz, ue = ('漲 ' if bt['up'] >= 0 else '跌 ') + '%.2f%%' % abs(bt['up']), ('rises' if bt['up'] >= 0 else 'falls') + ' about %.2f%%' % abs(bt['up'])
+            wz_, we_ = ('跌 ' if bt['dn'] >= 0 else '漲 ') + '%.2f%%' % abs(bt['dn']), ('falls' if bt['dn'] >= 0 else 'rises') + ' about %.2f%%' % abs(bt['dn'])
+            a9, a18 = bt['bt']['r90'], bt['bt']['r180']; tl = bt['turns'][-1] if bt['turns'] else None
+            wz = '跌的時候跟得比較多' if red else '漲的時候跟得比較多'; we = 'it follows falls more' if red else 'it follows gains more'
+            hist_z = '%s 年起由紅翻綠 %d 次：90 天後 %d 次裡 %d 次上漲（任何一天 %d%%），180 天後 %d 次裡 %d 次上漲（任何一天 %d%%）。' % (bt['y0'], len(bt['turns']), a9['n'], a9['up'], a9['any'], a18['n'], a18['up'], a18['any'])
+            hist_e = 'Since %s it has turned from red to green %d times: %d of %d were up after 90 days (any day: %d%%) and %d of %d after 180 days (any day: %d%%).' % (bt['y0'], len(bt['turns']), a9['up'], a9['n'], a9['any'], a18['up'], a18['n'], a18['any'])
+            last_z = '最近一次是 %s 的 $%s，90 天%s。' % (ymd(tl['d']), format(tl['px'], ','), '還沒走完' if tl['r90'] is None else '後的漲跌是 ' + pz(tl['r90'])) if tl else ''
+            last_e = ' The latest was at $%s on %s, %s.' % (format(tl['px'], ','), tl['d'], '90 days not yet up' if tl['r90'] is None else pz(tl['r90']) + ' after 90 days') if tl else ''
+            mb_ = dict(mz='漲跌 Beta 差', me='Up vs down beta', hz='上漲 Beta − 下跌 Beta（近 120 個交易日）', he='Upside beta minus downside beta (last 120 sessions)', f='s2', rows=bt['rows'], p=1, rng=0, hero=0, dom=[-1.5, 1.5],
+              src='FRED NASDAQ100 · Kraken · {d}', srce='FRED NASDAQ100 · Kraken · {d}',
+              ser=[ser(4, zh='綠：漲時跟得多　紅：跌時跟得多', en='Green: follows gains more. Red: follows falls more', t='bar'), ser(2, hide=1, zh='上漲 Beta', en='Upside beta', f='n2'), ser(3, hide=1, zh='下跌 Beta', en='Downside beta', f='n2')],
+              refs=[dict(v=0, col='k2', solid=1)],
+              dz='這是什麼：近 120 個美股交易日，把那斯達克 100 上漲和下跌的日子分開，各算一次 BTC 的 Beta，也就是那斯達克動 1%% 時 BTC 大約跟著動幾 %%。柱子是上漲 Beta 減下跌 Beta。'
+                 '怎麼看：柱子在 0 以下（紅）是跌的時候跟得比較多，在 0 以上（綠）是漲的時候跟得比較多；紅柱變短，代表兩邊的差距在縮小。'
+                 '要保留的地方：這個差距和 BTC 自己近 120 個交易日的漲跌幅相關係數 %s，大半是在反映 BTC 本身的趨勢，不是領先訊號。%s%s例子很少，而且要等翻過來才知道。BTC 用每日收盤、美股用紐約收盤，差約 3 小時；超出 ±1.5 的部分截掉。' % (s2_(bt['corr']), hist_z, last_z),
+              de='What it is: over the last 120 US sessions, days when the Nasdaq 100 rose and days when it fell are split, and BTC\'s beta is worked out for each: roughly how many percent BTC moves when the Nasdaq moves 1%%. The bar is upside beta minus downside beta. '
+                 'How to read it: below 0 (red) BTC follows falls more; above 0 (green) it follows gains more; shorter red bars mean the gap is closing. '
+                 'Caveats: the gap has a %s correlation with BTC\'s own change over the same 120 sessions, so it mostly reflects BTC\'s own trend and does not lead it. %s%s There are few cases, and each is only known after the turn. BTC uses the daily close, stocks the New York close, about 3 hours apart; values beyond ±1.5 are cut off.' % (s2_(bt['corr']), hist_e, last_e))
+            mb_['say'] = own([
+                ('上漲／下跌 Beta', 'Upside / downside beta', '%s／%s' % (n2(bt['up']), n2(bt['dn'])), '%s / %s' % (n2(bt['up']), n2(bt['dn'])), 'down' if red else 'up',
+                 '那斯達克漲 1%% 時 BTC 大約%s，跌 1%% 時大約%s；美股資料到 %s。' % (uz, wz_, md(bt['date'])), 'BTC %s when the Nasdaq rises 1%% and %s when it falls 1%%; stock data to %s.' % (ue, we_, bt['date'])),
+                ('和 20 個交易日前比', 'Versus 20 sessions ago', '%s → %s' % (s2_(bt['gap20']), s2_(bt['gap'])), '%s → %s' % (s2_(bt['gap20']), s2_(bt['gap'])), 'neu', tz + '。', te + '.'),
+                ('過去由紅翻綠之後', 'After past turns to green', '180 天 %d／%d 上漲' % (a18['up'], a18['n']), '%d of %d up at 180 days' % (a18['up'], a18['n']), 'neu', hist_z + last_z, hist_e + last_e)],
+                '近 120 個美股交易日，那斯達克漲 1%% 時 BTC 大約%s，跌 1%% 時大約%s：%s（%s 起）。' % (uz, wz_, wz, md(bt['since'])),
+                'Over the last 120 US sessions BTC %s when the Nasdaq rises 1%% and %s when it falls 1%%: %s (since %s).' % (ue, we_, we, bt['since']))
+            modes.append(mb_)
         nd = f.get('ndx_dd') or {}
         if has(nd, 'years'):   # 2026-11-26 使用者看了 Murphy 一則貼文說「都加」（pipeline/ndx_dd.py）：那斯達克歷年回撤、那斯達克再跌時 BTC 同期最深跌多少
             from say_data import own
