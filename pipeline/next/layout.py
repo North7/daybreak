@@ -19,7 +19,7 @@ import copy
 
 SPLITS = [
     # 美股：「跟漲少、跟跌多」有自己的回測和看法；那斯達克回撤是另一組資料、只當背景
-    dict(src='stk', mz=['跟漲少、跟跌多'], k='stkc', zh='BTC 跟那斯達克：跟漲少、跟跌多', en='BTC vs the Nasdaq 100: rising less, falling more'),
+    dict(src='stk', mz=['跟漲少、跟跌多', '漲跌 Beta 差'], names=[('跟到多少（60 日）', 'Capture (60 sessions)'), ('漲跌 Beta 差（120 日）', 'Beta gap (120 sessions)')], k='stkc', zh='BTC 跟那斯達克：跟漲少、跟跌多', en='BTC vs the Nasdaq 100: rising less, falling more'),
     dict(src='stk', mz=['那斯達克歷年回撤', 'BTC 跟著跌多少'], k='ndd', zh='那斯達克回撤和 BTC 跟跌', en='Nasdaq drawdowns and how far BTC follows', nosay=1,
          dz='兩個視圖：那斯達克每一年從高點最深跌了多少；那斯達克再跌時，BTC 同一段時間通常跟著跌多少。只當背景，不指方向。',
          de='Two views: how far the Nasdaq fell from each year\'s high, and how far BTC usually fell over the same stretch when the Nasdaq fell further. Background only; no direction.'),
