@@ -1,16 +1,16 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "captions": true,
  "picks": [
   {
-   "id": "flows/rcliq",
-   "chart": "data/picks/flows-rcliq.png",
-   "chart_en": "data/picks/flows-rcliq-en.png",
+   "id": "onchain/cohort",
+   "chart": "data/picks/onchain-cohort.png",
+   "chart_en": "data/picks/onchain-cohort-en.png",
    "name": {
-    "zh": "資金流入：已實現市值 30 日變化",
-    "en": "Capital inflow: realized cap 30-day change"
+    "zh": "長短期持有者供給",
+    "en": "Short- and long-term holder supply"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=rcliq"
+   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
   }
  ]
 }

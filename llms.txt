@@ -4,11 +4,11 @@
 
 Daybreak（daybreak.aronlab.dev）是 Aron 做的免費比特幣數據分析網站，每天出一份比特幣行情分析。每天台北時間早上 08:30 前更新，用 156 張自建與公開的指標，從鏈上、價格結構、衍生品、資金流、宏觀情緒拆開比特幣，回答六個問題：現在在週期的哪裡？價格站在哪些成本和關卡上？賣壓出清了沒？誰在買、錢從哪裡來？槓桿和情緒擠不擠？那我該怎麼做？每張圖都表態偏多、偏空或中性，並寫出理由。數字由程式計算，AI 只負責解釋，不計算也不做決定；不給交易建議。
 
-Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 28, 2026 close, No.84.
+Built and maintained by Aron (Aron Lab, https://aronlab.dev/). Trilingual: Traditional Chinese, Simplified Chinese and English. Latest edition: Dec 29, 2026 close, No.85.
 
 ## Latest reading
 
-$50K probably holds as a ceiling and the near-term lean is down: leveraged traders net bought 6,003 BTC in a day, yet price closed lower. — Short-term bearish: low conviction, with 7 of 24 short-term questions bearish, 2 bullish; people buying spot at market turned net sellers Monday, and price closed under the market's average cost a third day. Mid-term bearish: probably not finished, with 6 of 26 mid-term questions bearish, 1 bullish; ETFs shed $2.4B in 20 sessions. Long-term bullish: probably in the bottom zone, with 5 of 9 long-term questions bullish, 1 bearish; price sits at the market's average cost, and from this cheap it was usually higher a year on. Turning point: a close above $50,430 is a new bounce high; below $46,934, last month's buyers are in loss.
+This bounce still looks unlikely to go far, and today even the buying left: leveraged traders net sold 4,147 BTC after seven days of buying. — Short-term bearish: probably more downside testing, with 8 of 24 short-term questions bearish, 2 bullish; spot market buyers and leveraged traders were both net sellers on Tuesday. Mid-term bearish: probably not finished, with 5 of 26 mid-term questions bearish, 1 bullish; ETFs are still down $1.9B over 20 sessions. Long-term bullish: probably in the bottom zone, with 5 of 9 long-term questions bullish, 1 bearish; price is under the market's average cost (MVRV 0.97); from this cheap it was usually higher a year on. Turning point: a close above $50,430 is a new bounce high; below $46,854, last month's buyers are in loss as a group.
 
 - [Full latest reading, English (Markdown)](https://daybreak.aronlab.dev/latest.en.md): headline, six questions, every chart with its lean, reason and source
 - [完整最新判讀，中文（Markdown）](https://daybreak.aronlab.dev/latest.md)
