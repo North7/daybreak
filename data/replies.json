@@ -14,6 +14,30 @@
    "posted": "",
    "status": "send",
    "kind": "new",
+   "author": "Im_YoursJinnie",
+   "id": "2137963624710934900",
+   "followers": 1658,
+   "reply": "倉位多了快一倍，均價卻幾乎沒動，他是真的很認這個價位啊",
+   "summary": "分析數據：追蹤一頭巨鯨的 BTC 多單，又加了 23.6 枚、均價 48,248",
+   "angle": "加了一倍的量、均價沒變",
+   "note": "discover.py 自己找；在 @dmdm8358 留言區（種子不一定是固定名單）；1.7 千粉；發文 7.1 小時",
+   "sources": "原帖：23.93 → 47.57 枚，加倉均價 48,248.49、持倉均價 48,248.6",
+   "take": "加了一倍的量、均價沒變",
+   "url": "https://x.com/Im_YoursJinnie/status/2137963624710934900",
+   "n": 6,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
    "author": "yonghao131419",
    "id": "2138070806924247313",
    "followers": 11198,
@@ -25,7 +49,7 @@
    "take": "成交量縮、合約整天算是淨賣",
    "url": "https://x.com/yonghao131419/status/2138070806924247313",
    "n": 1,
-   "order": 1
+   "order": 2
   },
   {
    "lang": "zh",
@@ -49,7 +73,7 @@
    "take": "差距縮小幾乎全是短期成本線下移",
    "url": "https://x.com/paulxue1979/status/2138047749795020805",
    "n": 2,
-   "order": 2
+   "order": 3
   },
   {
    "lang": "zh",
@@ -65,7 +89,7 @@
    "author": "Yxnh8023",
    "id": "2138061841914036668",
    "followers": 7119,
-   "reply": "錢連進三天，價格還往下掉，換誰看都悶吧\n聖誕那段漲得快，吐得也快",
+   "reply": "錢連進三天，價格還往下掉，換誰看都悶吧",
    "summary": "感慨：ETF 連三天流入，價格卻從五萬跌回來，有點失望",
    "angle": "接他的失望",
    "note": "固定名單；7.1 千粉；發文 1 小時；不評他的接多計畫",
@@ -73,7 +97,7 @@
    "take": "接他的失望",
    "url": "https://x.com/Yxnh8023/status/2138061841914036668",
    "n": 3,
-   "order": 3
+   "order": 4
   },
   {
    "lang": "zh",
@@ -89,15 +113,15 @@
    "author": "jingxi66",
    "id": "2138028727196144013",
    "followers": 10273,
-   "reply": "站不站得上五萬我真的不敢講，這兩天盤太薄了\n紀要那邊，升息都押到 85% 了，要再嚇到人應該不容易",
+   "reply": "站不站得上五萬我真的不敢講，這兩天盤太薄了",
    "summary": "問問題：會議紀要和初領失業金之後，元旦能不能站上五萬",
-   "angle": "正面回答不敢講，紀要的升息預期已經押很滿",
+   "angle": "正面回答不敢講，年底盤薄",
    "note": "固定名單；1 萬粉；發文 3 小時",
-   "sources": "notes.json：Polymarket 1 月升息 88.2%；成交量 0.55 倍均量；原帖寫 85%",
-   "take": "正面回答不敢講，紀要的升息預期已經押很滿",
+   "sources": "notes.json 12/29：成交量是 20 日均量的 0.55 倍",
+   "take": "正面回答不敢講，年底盤薄",
    "url": "https://x.com/jingxi66/status/2138028727196144013",
    "n": 4,
-   "order": 4
+   "order": 5
   },
   {
    "lang": "zh",
@@ -124,7 +148,7 @@
    "take": "留下來的錢有一大部分是套著，不等於信心",
    "url": "https://x.com/david_eng_mba/status/2137762735265878107",
    "n": 5,
-   "order": 5
+   "order": 6
   }
  ]
 }
