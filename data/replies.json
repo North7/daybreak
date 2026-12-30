@@ -8,6 +8,85 @@
    "style": "口語版",
    "quote_own": null,
    "tone": null,
+   "name": "Murphy",
+   "image": {
+    "site": {
+     "k": "stkc"
+    },
+    "title": "Nasdaq 跌的日子，BTC 跌得比它還兇"
+   },
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "Murphychen888",
+   "followers": 81889,
+   "id": "2138111476233908334",
+   "reply": "跟 Glassnode 要到算法再自己復刻，這個有耐心😂\n只看最近 60 天的話，Nasdaq 漲的日子 BTC 只跟到 20%，離你說的上行 Beta 應該還早",
+   "summary": "分析數據：拿到 BTC 和 NDX 非對稱性的算法並復刻，紅柱轉綠柱時可能迎來趨勢行情",
+   "angle": "用 60 天版本看，離翻綠還遠",
+   "note": "★ 必看帳號；★ 2 小時內，截止 13:14；8.2 萬粉；發文 0.5 小時；不用順便關注",
+   "sources": "latest.json flows.ndx_cap 12/28：跟漲 20.0%、跟跌 118.0%（近 60 個美股交易日）",
+   "n": 32,
+   "take": "用 60 天版本看，離翻綠還遠",
+   "url": "https://x.com/Murphychen888/status/2138111476233908334",
+   "order": 4
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "followup",
+   "thread": "chain",
+   "author": "airbtcbtc",
+   "followers": 3181,
+   "id": "2138109899393376550",
+   "reply": "第三次最傷，前兩次還能說是盤的問題😂",
+   "summary": "聊天：中間段費力不討好，寧可慢半拍，不想再猜第三次",
+   "angle": "接他說的第三次",
+   "note": "接話第 3 輪；3.2 千粉",
+   "sources": "原帖",
+   "n": 33,
+   "take": "接他說的第三次",
+   "url": "https://x.com/airbtcbtc/status/2138109899393376550",
+   "order": 30
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "followup",
+   "thread": "chain",
+   "author": "wulin179820",
+   "followers": 936,
+   "id": "2138114694212948115",
+   "reply": "對，而且要有人真的回，不是填完表單就石沉大海",
+   "summary": "擔心：凍錯了普通用戶得有地方申訴",
+   "angle": "申訴要有人回",
+   "note": "接話第 2 輪；936 粉",
+   "sources": "原帖",
+   "n": 34,
+   "take": "申訴要有人回",
+   "url": "https://x.com/wulin179820/status/2138114694212948115",
+   "order": 31
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
    "name": "",
    "image": null,
    "known": null,
@@ -100,7 +179,7 @@
    "take": "接他說的穩定幣，價格回去了但用的人還在",
    "url": "https://x.com/Murphychen888/status/2137935559976984688",
    "n": 20,
-   "order": 4
+   "order": 5
   },
   {
    "lang": "zh",
@@ -124,7 +203,7 @@
    "take": "接「又躺在床上」，補現在的市值",
    "url": "https://x.com/AricChenJournal/status/2138082810069995768",
    "n": 24,
-   "order": 5
+   "order": 6
   },
   {
    "lang": "zh",
@@ -148,7 +227,7 @@
    "take": "不太一樣的看法：會先挑交易所",
    "url": "https://x.com/ryuu_restart/status/2138090761111699646",
    "n": 25,
-   "order": 6
+   "order": 7
   },
   {
    "lang": "zh",
@@ -172,7 +251,7 @@
    "take": "補穩定幣也在縮",
    "url": "https://x.com/huangmi12916508/status/2138097883576676654",
    "n": 26,
-   "order": 7
+   "order": 8
   },
   {
    "lang": "zh",
@@ -196,7 +275,7 @@
    "take": "先答短期，真正在意的是殖利率",
    "url": "https://x.com/DaixiXha/status/2138048430325067846",
    "n": 27,
-   "order": 8
+   "order": 9
   },
   {
    "lang": "zh",
@@ -220,7 +299,7 @@
    "take": "接「賠不賠得起」，儲備證明答不了",
    "url": "https://x.com/NuomiPrime/status/2137940096561418485",
    "n": 28,
-   "order": 9
+   "order": 10
   },
   {
    "lang": "zh",
@@ -244,7 +323,7 @@
    "take": "接他早起看盤的習慣",
    "url": "https://x.com/wocaishi333/status/2138066098201432185",
    "n": 31,
-   "order": 10
+   "order": 11
   },
   {
    "lang": "zh",
@@ -268,7 +347,7 @@
    "take": "接他的麻木",
    "url": "https://x.com/BlockVoyager404/status/2137931881106780495",
    "n": 29,
-   "order": 11
+   "order": 12
   },
   {
    "lang": "zh",
@@ -293,7 +372,7 @@
    "url": "https://x.com/Yxnh8023/status/2138092620287295979",
    "n": 30,
    "thread": "chain",
-   "order": 12
+   "order": 32
   },
   {
    "lang": "zh",
@@ -318,7 +397,7 @@
    "take": "順著他說的標記更新",
    "url": "https://x.com/0xGummyBear/status/2137936164548125070",
    "n": 19,
-   "order": 13
+   "order": 33
   },
   {
    "lang": "zh",
@@ -343,7 +422,7 @@
    "take": "接他的玩笑",
    "url": "https://x.com/Thelostrlove/status/2137940815968432433",
    "n": 18,
-   "order": 14
+   "order": 34
   },
   {
    "lang": "zh",
@@ -367,7 +446,7 @@
    "take": "他列的幾樣裡，BTC 轉帳其實很冷清，穩定幣才真的有人用",
    "url": "https://x.com/Lu202409Lu/status/2138077539428135226",
    "n": 17,
-   "order": 15
+   "order": 13
   },
   {
    "lang": "zh",
@@ -391,7 +470,7 @@
    "take": "直接答：現貨和合約用市價賣的人",
    "url": "https://x.com/yff5188/status/2138075220661653572",
    "n": 16,
-   "order": 16
+   "order": 14
   },
   {
    "lang": "zh",
@@ -415,7 +494,7 @@
    "take": "答他逼空那一問：不太像，買的主要是 ETF",
    "url": "https://x.com/HHY0310/status/2138072120093794650",
    "n": 15,
-   "order": 17
+   "order": 15
   },
   {
    "lang": "zh",
@@ -439,7 +518,7 @@
    "take": "接補款後還在被轉走，問官方出聲了沒",
    "url": "https://x.com/twkaiwei/status/2137934952557601195",
    "n": 14,
-   "order": 18
+   "order": 16
   },
   {
    "lang": "zh",
@@ -463,7 +542,7 @@
    "take": "接他講的「保管鑰匙的人」",
    "url": "https://x.com/ccccssssa/status/2138006893104611768",
    "n": 13,
-   "order": 19
+   "order": 17
   },
   {
    "lang": "zh",
@@ -487,7 +566,7 @@
    "take": "凍結能力的另一面：凍錯人怎麼辦",
    "url": "https://x.com/wulin179820/status/2137983198168764808",
    "n": 12,
-   "order": 20
+   "order": 18
   },
   {
    "lang": "zh",
@@ -511,7 +590,7 @@
    "take": "答他最後一問，補搬完隔天的賣出量",
    "url": "https://x.com/redleaf2008/status/2137913882564047174",
    "n": 11,
-   "order": 21
+   "order": 19
   },
   {
    "lang": "zh",
@@ -535,7 +614,7 @@
    "url": "https://x.com/thankUcrypto/status/2137859866509156799",
    "mode": "quote",
    "n": 10,
-   "order": 22,
+   "order": 20,
    "quote": "AI 越會攻擊，我覺得幣會越往少數幾家大的集中\n防守很燒錢，小交易所養不起，出過一次事，客人就往大的搬\n搬到最後，一家出事就是整個市場的事。比起哪一家先被偷，我更擔心這個\n#BTC #比特幣",
    "reply": ""
   },
@@ -561,7 +640,7 @@
    "take": "成交量縮、合約整天算是淨賣",
    "url": "https://x.com/yonghao131419/status/2138070806924247313",
    "n": 1,
-   "order": 23
+   "order": 21
   },
   {
    "lang": "zh",
@@ -585,7 +664,7 @@
    "take": "差距縮小幾乎全是短期成本線下移",
    "url": "https://x.com/paulxue1979/status/2138047749795020805",
    "n": 2,
-   "order": 24
+   "order": 22
   },
   {
    "lang": "zh",
@@ -609,7 +688,7 @@
    "take": "接他的失望",
    "url": "https://x.com/Yxnh8023/status/2138061841914036668",
    "n": 3,
-   "order": 25
+   "order": 23
   },
   {
    "lang": "zh",
@@ -633,7 +712,7 @@
    "take": "正面回答不敢講，年底盤薄",
    "url": "https://x.com/jingxi66/status/2138028727196144013",
    "n": 4,
-   "order": 26
+   "order": 24
   },
   {
    "lang": "zh",
@@ -657,7 +736,7 @@
    "take": "加了一倍的量、均價沒變",
    "url": "https://x.com/Im_YoursJinnie/status/2137963624710934900",
    "n": 6,
-   "order": 27
+   "order": 25
   },
   {
    "lang": "zh",
@@ -681,7 +760,7 @@
    "take": "正面回答先看 48,000，下面短期持有者最密",
    "url": "https://x.com/yabuliskiclub/status/2138057623790596342",
    "n": 7,
-   "order": 28
+   "order": 26
   },
   {
    "lang": "zh",
@@ -705,7 +784,7 @@
    "take": "補拍賣之後的結果",
    "url": "https://x.com/Minggwedd/status/2137942694332887537",
    "n": 8,
-   "order": 29
+   "order": 27
   },
   {
    "lang": "zh",
@@ -729,7 +808,7 @@
    "take": "國家只抽成、成本在礦企身上",
    "url": "https://x.com/Xcan99/status/2137971917579534618",
    "n": 9,
-   "order": 30
+   "order": 28
   },
   {
    "lang": "zh",
@@ -756,7 +835,7 @@
    "take": "留下來的錢有一大部分是套著，不等於信心",
    "url": "https://x.com/david_eng_mba/status/2137762735265878107",
    "n": 5,
-   "order": 31
+   "order": 29
   }
  ]
 }
