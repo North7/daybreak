@@ -460,6 +460,33 @@ eq('Beta 差：假資料的兩種狀態都算得回來（低於 0＝跌的時候
 eq('Beta 差：由紅翻綠的次數；還沒走完的不算進回測', [len(_o31['turns']) > 1, _o31['bt']['r180']['n'] == sum(t['r180'] is not None for t in _o31['turns'])], [True, True])
 eq('Beta 差：只看到當天為止，之後的資料不會改到前面', [r for r in _nc31.beta(_px31, _nd31, '2019-06-28', step=1)['rows']][-1], next(r for r in _nc31.beta(_px31, _nd31, '2020-12-30', step=1)['rows'] if r[0] == _nc31.dn('2019-06-28')))
 
+# ── 32. 運營點子 12/31 那批（ideas_1231.py）：各項照定義直接算一遍要一樣；搬錢包那天要扣掉；資料缺了頁面照樣出得來 ──
+import ideas_1231 as _i32
+_A32 = _i32.A; _l32 = '2026-12-28'
+_w32 = _i32.wkbuy(_px30, _l32); _c32 = [_px30[_A32(_l32, -7 * i)] for i in range(1, 209)]; _v32 = _px30[_l32]
+eq('每週買一次：賠錢比例、平均成本照 208 筆直接算', [_w32['v'], _w32['cost']], [round(100 * sum(c > _v32 for c in _c32) / 208, 1), round(208 / sum(1 / c for c in _c32))])
+eq('每週買一次：之前的資料拿掉後面的重算，過去那天不會變', next(r for r in _i32.wkbuy(_px30, '2024-06-30')['rows'] if r[0] == _i32.dn('2024-06-30'))[2], round(100 * sum(_px30[_A32('2024-06-30', -7 * i)] > _px30['2024-06-30'] for i in range(1, 209)) / 208, 1))
+_t32 = [('2013-12-04', 1), ('2017-12-16', 1), ('2021-11-08', 1), ('2025-10-06', 1)]; _b32 = {k: {} for k in ('rloss', 'sths', 'lths', 'sth', 'lth')}
+for _q in _px30: _b32['rloss'][_q] = 1e8; _b32['sths'][_q] = 3e6; _b32['lths'][_q] = 15e6; _b32['sth'][_q] = 120.0 if _q < '2026-06-01' else 90.0; _b32['lth'][_q] = 100.0
+_u32 = _i32.cumloss(_b32, _px30, _l32, _t32, [dict(date='2026-03-01', ex_m=20)])['cycles'][-1]; _n32 = _i32.dn(_l32) - _i32.dn('2025-10-06') + 1
+eq('高點以來累計虧損：每天 1 億、其中一天扣到剩 2,000 萬；沒扣的另外記', [_u32['now'], _u32['usd'], _u32['raw'], _u32['v']], [True, round(_n32 * .1 - .08, 1), round(_n32 * .1, 1), round((_n32 * 1e8 - 8e7) / (_px30['2025-10-06'] * 18e6) * 100, 2)])
+_g32 = _i32.costgap(_b32, _px30, _l32, _t32)
+eq('短期比長期成本：差幅、第一次翻負那天', [_g32['cycles'][-1]['v'], _g32['cycles'][-1]['neg']['d'], _g32['cycles'][0]['neg']], [-10.0, '2026-06-01', None])
+_z32 = _i32.dn('2026-06-01'); _r32 = [[_z32 + i, 80 if 20 <= i < 50 or 60 <= i < 70 else 130, 100, 110, 120] for i in range(150)]
+_e32 = _i32.tierdeep(_r32, _i32.A('2026-06-01', 149))
+eq('跌破三層成本：隔 21 天以內算同一段；最深跌幅；現在在不在下面', [len(_e32['eps']), _e32['eps'][0]['days'], _e32['eps'][0]['deep'], _e32['eps'][0]['now'], _e32['under']], [1, 50, round((80 / 110 - 1) * 100, 1), False, False])
+_o32 = [dict(instrument_name='BTC-26MAR27-%d-%s' % (k, c), mark_iv=50, open_interest=n, underlying_price=50000) for k, c, n in ((40000, 'C', 1000), (60000, 'C', 2000), (60000, 'P', 500), (30000, 'P', 1500))]
+eq('選擇權價內金額：只算照現價有價值的', _i32.itm(_o32, 50000, _l32), [dict(d='2027-03-26', usd=250, itm=15, zero=70, put=33)])
+_y32 = [dict(instrument_name='BTC-%s-%d-%s' % (e, k, c), mark_iv=(60 if c == 'P' else 50), open_interest=100, underlying_price=50000) for e in ('1JAN27', '29JAN27', '26MAR27', '25JUN27', '24DEC27') for k in range(20000, 120001, 1000) for c in 'CP']
+_h32 = _i32.rr_ten(_y32, _dt29.datetime(2026, 12, 28, 9, tzinfo=_dt29.timezone.utc))
+eq('四個期限的風險逆轉：賣權波動一律高 10 點，四個期限都是 −10', [round(_h32[t], 1) for t in _i32.TEN], [-10.0] * 4)
+_s32 = [dict(date=_A32('2025-01-01', i) + 'T00:00:00', satsPerShare=100 + i * .1, btcHoldings=1000 + i) for i in range(727)]
+_f32 = _i32.sats(_s32, _px30, _l32); eq('每股含幣量：近一年的變化，不受跨年影響', [_f32['ytd'], _f32['hytd'], _f32['date']], [round((172.6 / 136.1 - 1) * 100, 1), round((1726 / 1361 - 1) * 100, 1), '2026-12-28'])
+import ideas1231 as _pg32
+_ch32 = [dict(groups=[dict(charts=[dict(k=k, modes=[]) for k in ('sthgap', 'rloss', 'etf', 'fedx', 'wkst', 'blist')])])]
+_pg32.apply({}, lambda d: 0, _ch32); _pg32.apply(dict(flows=dict(i31=dict(etfyear=None, wkbuy=None))), lambda d: 0, _ch32)
+eq('資料整份沒有、或某幾項是空的：頁面不加檢視、也不會壞', [(c['k'], len(c['modes'])) for c in _ch32[0]['groups'][0]['charts']], [(k, 0) for k in ('sthgap', 'rloss', 'etf', 'fedx', 'wkst', 'blist')])
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)

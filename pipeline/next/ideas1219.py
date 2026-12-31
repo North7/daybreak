@@ -199,7 +199,7 @@ def _sopr(L, I, dn, c):
 
 
 # ── dd：熊底之後多久站回前高 ──
-CC = ['c5', 'c4', 'c2', 'c3']
+CC = ['c5', 'c4', 'ink', 'c3']   # 2026-12-31 2021 那輪原本寫 c2，頁面沒有這個顏色、畫成黑線看不見
 
 
 def _dd(L, I, dn, c):
@@ -289,7 +289,7 @@ def _stk(L, I, dn, c):
     x = I.get('gold_dd')
     if not x: return False
     cy = x['cycles']; past = [y for y in cy if not y['now']]; now = next((y for y in cy if y['now']), None)
-    CG = ['k2', 'c5', 'c4', 'c2', 'c3']
+    CG = ['k2', 'c5', 'c4', 'ink', 'c3']
     sers = [dict(zh='%s 高點' % YM(y['top']) + ('（這一輪）' if y['now'] else ''), en='%s peak' % y['top'][:7] + (' (now)' if y['now'] else ''), col=CG[(i + 5 - len(cy)) % 5],
                  w=2.4 if y['now'] else 1.3, op=1 if y['now'] else .8, rows=_cut(y)) for i, y in enumerate(cy)]
     md = c['modes'] if c.get('modes') else _modes(c, '近兩個月漲跌', 'Last two months')

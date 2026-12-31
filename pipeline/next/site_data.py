@@ -379,4 +379,5 @@ def build(L, N, E, dn):
                         for m_ in s_.get(k_) or []:
                             tot_ += 1; hid_ += 1 if m_.get('b', m_.get('d', tE)) < t0_ else 0
                 if tot_ >= 2 and hid_ * 2 >= tot_: c_['rng'] = 0
+    import ideas1231; print('ideas1231', ideas1231.apply(L, dn, CH))   # 2026-12-31 運營 chart-ideas 12/20–12/31 那批（flows.i31）
     return dict(px=oc['px'], kw=oc['kw'], close=close, chapters=CH)
