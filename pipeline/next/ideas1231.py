@@ -140,7 +140,7 @@ def _etffund(L, x, dn, c):
                 ne='Close is %s %s · about %s BTC held, from flows' % (S1(abs(f['gap'])).lstrip('+'), 'above' if f['gap'] > 0 else 'below', KB(f['held']))) for f in fu]
     _modes(c, '合計', 'All funds').append(dict(mz='各檔成本', me='By fund', hz='IBIT 買家的平均成本（推算）', he='Average cost of IBIT buyers (estimated)', hs=dict(v=next(f['cost'] for f in x['funds'] if f['k'] == 'IBIT'), f='usd0'), list=dict(rows=rows), src='CoinMarketCap · ' + MD(x['date']), srce='CoinMarketCap · ' + x['date'],
       say=own([('各檔比較', 'Across funds', '%s–%s' % (U(lo), format(hi, ',')), '%s–%s' % (U(lo), format(hi, ',')), 'neu',
-                '最大的 %d 檔裡有 %d 檔的買家平均在賠。成本差在什麼時候吸到錢：高點附近流入多的，成本就高。GBTC 轉換前就持有約 62 萬顆，算不出來，不列。' % (len(fu), below),
+                '最大的 %d 檔%s買家平均%s在賠。成本差在什麼時候吸到錢：高點附近流入多的，成本就高。GBTC 轉換前就持有約 62 萬顆，算不出來，不列。' % (len(fu), '，' if below == len(fu) else '裡有 %d 檔的' % below, '都' if below == len(fu) else ''),
                 'Buyers of %d of the %d largest funds are at a loss on average. The gap comes from when money arrived: more inflow near the top means a higher cost. GBTC held about 620K BTC before converting, so its cost cannot be derived and it is left out.' % (below, len(fu)))],
               '各檔 ETF 買家的平均成本在 %s–%s 之間，收盤 %s，%d 檔裡 %d 檔在賠。' % (U(lo), format(hi, ','), U(x['px']), len(fu), below), 'Average costs by fund range from %s to %s against a close of %s; %d of %d are at a loss.' % (U(lo), format(hi, ','), U(x['px']), below, len(fu))),
       dz='這是什麼：和「合計」同一種算法，每一檔分開算：每天淨流入照當天收盤買進，流出照當時的平均成本移出。怎麼看：橫條是推算的持有量，數字是平均成本，紅色代表收盤比成本低。要保留的地方：這是用流量和收盤推算的，不是發行商公布的成本；持有量也會和公布的有小差距。只作讀值。',
@@ -188,8 +188,8 @@ def _ethbtc(L, x, dn, c):
     _modes(c, '未平倉占比', 'Share of open interest').append(dict(mz='ETH／BTC', me='ETH/BTC', hz='1 顆 ETH 換多少 BTC', he='BTC per ETH', hs=dict(v=x['v'], f='n5'), f='n5', p=1, rng=0, hero=0, rows=x['rows'], src='Kraken（週線）· ' + MD(x['date']), srce='Kraken (weekly) · ' + x['date'],
       ser=[ser(2, zh='ETH／BTC', en='ETH/BTC', col='c4', w=1.7), ser(3, zh='128 週均線', en='128-week average', col='c5', w=1.4)],
       say=own([('離 128 週均線', 'Against the 128-week average', '在%s' % ('上面' if up else '下面'), 'Above' if up else 'Below', 'neu',
-                '最近一週 %.5f，128 週均線 %.5f，%s 那週%s；只差 %s。這一週還沒走完，可能再換邊。' % (x['wk'][1], x['ma'], YMD(cx['d']), '站上' if cx['up'] else '跌破', S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+')),
-                'This week %.5f against a 128-week average of %.5f; it moved %s in the week of %s and the gap is only %s. The week is not finished, so it can still flip.' % (x['wk'][1], x['ma'], 'above' if cx['up'] else 'below', cx['d'], S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+'))),
+                '最近走完的一週 %.5f，128 週均線 %.5f，%s 那週%s；只差 %s。每週算一次，差距小的時候下週就可能換邊。' % (x['wk'][1], x['ma'], YMD(cx['d']), '站上' if cx['up'] else '跌破', S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+')),
+                'The last full week closed at %.5f against a 128-week average of %.5f; it moved %s in the week of %s and the gap is only %s. It is updated weekly, and with a gap this small it can flip the next week.' % (x['wk'][1], x['ma'], 'above' if cx['up'] else 'below', cx['d'], S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+'))),
                ('對 BTC 的意思', 'What it says about BTC', '沒有幫助', 'Not much', 'neu',
                 'ETH 比較強的時候，BTC 90 天後 %d%% 上漲；比較弱的時候 %d%%。差別主要來自 2020–2023 那一段，看不出領先關係。' % (a['up'], b['up']), 'With ETH/BTC above the line, BTC was higher 90 days later %d%% of the time; below it, %d%%. Most of that comes from one stretch in 2020–2023; there is no lead to speak of.' % (a['up'], b['up']))]
               + ([('近 30 天', 'Last 30 days', 'BTC %s · ETH %s' % (S0(x['btc30']), S0(x['eth30'])), 'BTC %s · ETH %s' % (S0(x['btc30']), S0(x['eth30'])), 'neu', 'ETH %s BTC。' % ('跌得比較少或漲得比較多，贏過' if lead else '輸給'), 'ETH did %s than BTC.' % ('better' if lead else 'worse'))] if x.get('eth30') is not None and x.get('btc30') is not None else []),
