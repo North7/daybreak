@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import fxtl                        # noqa: E402  個人頁時間線（和 scan.py 共用存檔）
 import scan                        # noqa: E402  同一套 BTC／廣告／主題／打分
 from scan import fetch, topics, BTC, SPAM, opsprivate, ROOT   # noqa: E402
 
@@ -78,6 +79,7 @@ def main():
                     help='種子：固定名單的貼文／今天主動回過的帖子／兩種都要')
     ap.add_argument('--likers', help='按讚我們的人（一行一個帳號或 JSON 陣列），給了就不讀種子')
     ap.add_argument('--likes-js', action='store_true', help='印出在 /likes 頁收帳號的 JavaScript')
+    ap.add_argument('--wait', type=float, default=16, help='候選帳號的個人頁讀不到時，最多等幾分鐘到下一個好讀的時段')
     o = ap.parse_args()
     if o.likes_js:
         print(LIKES_JS); return
@@ -94,13 +96,12 @@ def main():
 
     # 1. 種子：名單最近有人留言的貼文，中文帳號優先、留言多的優先
     seeds = []
-    for acc in (W if o.seed_from in ('watchlist', 'all') and not o.likers else []):
-        try:
-            d = fetch(f'https://api.fxtwitter.com/2/profile/{acc["handle"]}/statuses')
-        except Exception:
-            continue
-        time.sleep(0.3)
-        for s in d.get('results') or []:
+    use = W if o.seed_from in ('watchlist', 'all') and not o.likers else []
+    TL, miss_w = fxtl.get([a['handle'] for a in use])
+    for acc in use:
+        d = TL.get(acc['handle'].lower())
+        if not d: continue
+        for s in d['results']:
             a = s.get('author') or {}
             if a.get('screen_name', '').lower() != acc['handle'].lower() or s.get('replying_to'): continue
             if (now - (s.get('created_timestamp') or 0)) / 3600 > o.seed_hours or (s.get('replies') or 0) < 2: continue
@@ -158,13 +159,12 @@ def main():
 
     # 3. 他們自己最近的原創貼文
     rows, quiet = [], 0
+    TP, miss_p = fxtl.get([p['a']['screen_name'] for p in order], wait=o.wait)
+    now = time.time()
     for p in order:
         h = p['a']['screen_name']
-        try:
-            d = fetch(f'https://api.fxtwitter.com/2/profile/{h}/statuses')
-        except Exception:
-            continue
-        time.sleep(0.3)
+        d = TP.get(h.lower())
+        if not d: continue
         own = [s for s in d.get('results') or [] if (s.get('author') or {}).get('screen_name', '').lower() == h.lower() and not s.get('replying_to')]
         if p.get('lazy'):                                       # 按讚名單只有帳號名，粉絲數、有沒有關注我們到這裡才知道
             a = next((s.get('author') for s in d.get('results') or [] if (s.get('author') or {}).get('screen_name', '').lower() == h.lower()), None)
@@ -201,7 +201,9 @@ def main():
     ok = kept[:o.top]
     src = '按讚名單' if o.likers else {'watchlist': '名單', 'replies': '回過的帖子', 'all': '名單＋回過的帖子'}[o.seed_from]
     print(f'種子：{src} {len(seeds)} 則貼文的留言區 → {len(people)} 個沒關注我們、沒回過的中文帳號（{o.min:,}–{o.max:,} 粉）'
-          f'→ 讀了 {len(order)} 個，{quiet} 個最近 {o.hours:g} 小時沒發原創；列出 {len(ok)} 則')
+          f'→ 讀到 {len(TP)}／{len(order)} 個，{quiet} 個最近 {o.hours:g} 小時沒發原創；列出 {len(ok)} 則')
+    nr = [len([m for m in x if '存的' not in m]) for x in (miss_w, miss_p)]
+    if any(nr): print(f'⚠ 個人頁讀不到：種子帳號 {nr[0]} 個、候選帳號 {nr[1]} 個，候選有漏')
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 平常瀏覽 | 在誰底下留言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')
     print('|---|---|---|---|---|---|---|---|---|---|---|')
     for n, r in enumerate(ok, 1):

@@ -9,7 +9,7 @@ fxtwitter 不能搜尋，所以分兩段：
   2. 篩選：
        python3 ops/replies/xsearch.py --hours 8 <存連結的檔>
      逐則用 fxtwitter 讀原文，留下：中文、原創、N 小時內、講比特幣、對得上 Daybreak 的主題、
-     作者 500–30 萬粉（12/18 前是 1,000）、沒關注我們、不在固定名單、以前沒回過、平常瀏覽 50 以上；
+     作者 300–30 萬粉（12/18 前是 1,000、12/31 前是 500）、沒關注我們、不在固定名單、以前沒回過、平常瀏覽 50 以上；
      用 scan.py 同一套 12 分制排序，一個作者只列 1 則。輸出格式跟 discover.py 一樣。
 
 「有沒有關注我們」讀 log.py 的粉絲快取，太舊會提醒。
@@ -138,14 +138,14 @@ def main():
     ap.add_argument('files', nargs='*', help='存了 "/帳號/status/ID" 連結的檔')
     ap.add_argument('--urls', action='store_true', help='印出搜尋網址和抓連結的 JS')
     ap.add_argument('--hours', type=float, default=8, help='貼文要多新')
-    ap.add_argument('--min', type=int, default=500)       # 12/18 從 1,000 降到 RULES「新帳號」寫的 500
+    ap.add_argument('--min', type=int, default=300)       # 照 RULES「新帳號」：12/18 1,000→500、12/31 500→300
     ap.add_argument('--max', type=int, default=300_000)
     ap.add_argument('--top', type=int, default=30)
     ap.add_argument('--all', action='store_true', help='低於 7 分的也列')
     ap.add_argument('--big', action='store_true', help='找固定名單以外的大帳號（熱門分頁、讚 30 以上、預設 3 萬粉以上），列帳號給人挑進固定名單')
     ap.add_argument('--list', choices=['xbangdan'], help='改用 from: 搜名單裡的帳號（xbangdan＝X榜單財經 1千-1万漲粉榜）')
     o = ap.parse_args()
-    if o.big and o.min == 500:
+    if o.big and o.min == 300:
         o.min, o.max = 30_000, 5_000_000
 
     if o.urls or not o.files:

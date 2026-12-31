@@ -10,6 +10,7 @@
   python3 ops/replies/scan.py --second --hours 12  不掃固定名單，改掃「第二、第三次」候選（見 second_accounts()）
 
 讀自 api.fxtwitter.com 的個人頁貼文（第三方、公開、不需登入）；只有原創貼文和引用，沒有他們回覆別人的貼文。
+2026-12-31 起經 fxtl.py 讀：25 分鐘內讀過的直接用，讀不到的用 3.5 小時內存過的（會寫是幾分鐘前的）；每輪先跑 fxtl.py 最省事。
 已經在 data/replies.json、或 ops/log/（私人倉庫）裡回覆過的貼文會略過。watchlist.json 也在私人倉庫（2026-11-08 起）。"""
 import argparse, csv, glob, json, os, re, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -18,6 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'ops'))
 import opsprivate   # noqa: E402  watchlist.json、ops/log/ 2026-11-08 起在私人倉庫
+sys.path.insert(0, HERE)
+import fxtl         # noqa: E402  個人頁時間線（共用存檔、停手、等時段）
 UA = {'User-Agent': 'daybreak-ops-scan'}
 
 BTC = re.compile(r'btc|bitcoin|比特币|比特幣|大饼|大餅', re.I)
@@ -134,10 +137,13 @@ def main():
     ap.add_argument('--top', type=int, default=15, help='最多列幾則（0＝不限）')
     ap.add_argument('--second', action='store_true', help='掃「第二、第三次」候選，不掃固定名單')
     ap.add_argument('--buddies', action='store_true', help='只掃搭子（約 15 個帳號，1 分鐘內；--second 要掃一百多個帳號）')
+    ap.add_argument('--wait', type=float, default=0, help='讀不到時最多等幾分鐘到下一個好讀的時段（預設不等，用存的）')
     o = ap.parse_args()
     if o.buddies: o.second = True
     W = [a for a in second_accounts() if a.get('buddy')] if o.buddies else second_accounts() if o.second else json.load(open(opsprivate.path('replies', 'watchlist.json'), encoding='utf-8'))['accounts']
-    skip, now, rows, miss = done_ids(), time.time(), [], []
+    off = fxtl.off_turn(W) if o.second else []
+    TL, miss = fxtl.get([a['handle'] for a in sorted(W, key=lambda a: not a.get('must'))], wait=o.wait, cached_only=off, must=[a['handle'] for a in W if a.get('must')])
+    skip, now, rows = done_ids(), time.time(), []
     # 2026-12-20 使用者：watchlist 帳號可以設 daily_max（一天最多主動回幾則；接話不算），量多回報少的降頻
     try: RJ = json.load(open(os.path.join(ROOT, 'data', 'replies.json'), encoding='utf-8'))
     except Exception: RJ = {}
@@ -146,12 +152,9 @@ def main():
         if it.get('kind') != 'followup' and it.get('status') != 'skip':
             today_n[(it.get('author') or '').lower()] = today_n.get((it.get('author') or '').lower(), 0) + 1
     for acc in W:
-        try:
-            d = fetch(f'https://api.fxtwitter.com/2/profile/{acc["handle"]}/statuses')
-        except Exception as e:
-            miss.append(f'{acc["handle"]}（{e}）'); continue
-        time.sleep(0.4)
-        for s in d.get('results') or []:
+        d = TL.get(acc['handle'].lower())
+        if not d: continue
+        for s in d['results']:
             a = s.get('author') or {}
             if a.get('screen_name', '').lower() != acc['handle'].lower() or s.get('replying_to'):
                 continue                                         # 轉推別人、或回覆別人
@@ -197,7 +200,10 @@ def main():
         print('搭子（最近 10 天至少 3 天在我們原創底下留言；粉絲數不限，note 開頭寫「搭子」）：' + ('、'.join(f"{a['handle']}（{a['buddy']} 天）" for a in W if a.get('buddy')) or '無'))
         print('第二、第三次候選（最近 4 天回過、至少一則看得到）：' + '、'.join(f"{a['handle']}（{'/'.join(a['seen'])}）" for a in W if a['seen']))
     print(f'掃描 {len(W)} 個帳號、最近 {o.hours:g} 小時：{len(rows)} 則原創，列出 {len(ok)} 則' + ('' if o.all else '（7 分以上＋必看＋搭子，每個帳號最多 2 則、搭子 3 則）'))
-    if miss: print('讀不到：' + '、'.join(miss))
+    if off: print(f'第二次的帳號分 3 組輪流讀：這輪沒輪到的 {len(off)} 個，其中 {sum(h.lower() in TL for h in off)} 個用存的')
+    if miss: print(f'讀不到 {len(miss)} 個：' + '、'.join(miss))
+    lost = [a['handle'] for a in W if a.get('must') and a['handle'].lower() not in TL]
+    if lost: print('⚠ 必看帳號沒讀到，回報要寫：' + '、'.join(lost))
     print('\n| # | 帳號（粉絲） | 藍勾 | 幾小時前 | 語言 | 主題 → 配圖 | 讚／回覆／瀏覽 | 分數 | 開頭 | 連結 |')
     print('|---|---|---|---|---|---|---|---|---|---|')
     for n, r in enumerate(ok, 1):

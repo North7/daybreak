@@ -168,7 +168,7 @@ def main():
     a = ap.parse_args()
     if a.relabel: return relabel()
 
-    d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?with_replies=true&count=40')
+    d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?with_replies=true&count=40', tries=6)   # 12/31：個人頁時好時壞，多試幾次
     mine = [t for t in d.get('results') or []
             if (t.get('author') or {}).get('screen_name', '').lower() == HANDLE.lower()
             and parent_of(t) and parent_author(t).lower() != HANDLE.lower()]   # 回自己的串不算

@@ -76,7 +76,10 @@ def main():
     for _ in range(12):   # 翻頁
         q = 'with_replies=true' + (f'&cursor={urllib.parse.quote(cur)}' if cur else '')
         try:
-            d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?{q}')
+            try: d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses?{q}')
+            except Exception:      # 2026-12-31：兩種讀法常常只壞一種，第 1 頁換另一種再試（只有原創，回覆靠下面的 replies.json 補）
+                if cur: raise
+                d = fetch(f'https://api.fxtwitter.com/2/profile/{HANDLE}/statuses', tries=1); d['cursor'] = {}
         except Exception as e:     # 2026-12-06：第 2 頁起 404 會讓整支掛掉；翻不下去就停，後面靠 replies.json 補
             # 2026-12-13：profile 端點 12/11 起整個 404，第 1 頁就讀不到；不再整支掛掉，靠 replies.json 補我們的回覆，原創底下改看通知頁
             print(f'（我們的時間線讀不到：{e}；原創底下的留言請對照 https://x.com/notifications/mentions）', file=sys.stderr); break
@@ -153,6 +156,9 @@ def main():
                 if i in got: continue
                 t = status(i)
                 if t: olds.append(t)
+            # 2026-12-31：這份存檔裡沒有的新原創，上面 with_replies 那頁讀得到的已經在 ours 裡；一起存回去，下一輪也讀不到時才不會漏
+            new = [t['id'] for t in ours if not parent_of(t) and t['id'] not in (c.get('ids') or [])]
+            if new: json.dump({**c, 'ids': new + (c.get('ids') or [])}, open(oc, 'w'))
             olds_fail += f'；已改用 {time.strftime("%m/%d %H:%M", time.localtime(c.get("saved") or now))} 存的原創清單（{len(c.get("ids") or [])} 則＋置頂），之後新發的原創還是要看通知頁'
         except Exception as e: print('讀存檔的原創清單失敗', e, file=sys.stderr)
     if pinned: print('置頂：', ', '.join(sorted(pinned)), file=sys.stderr)
