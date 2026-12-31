@@ -3,10 +3,6 @@
  "items": [
   {
    "date": "2026-11-05",
-   "id": "market/levels"
-  },
-  {
-   "date": "2026-11-05",
    "id": "onchain/sthband"
   },
   {
@@ -240,6 +236,10 @@
   {
    "date": "2026-12-29",
    "id": "onchain/cohort"
+  },
+  {
+   "date": "2026-12-30",
+   "id": "flows/etf"
   }
  ]
 }

@@ -1,16 +1,16 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/cohort",
-   "chart": "data/picks/onchain-cohort.png",
-   "chart_en": "data/picks/onchain-cohort-en.png",
+   "id": "flows/etf",
+   "chart": "data/picks/flows-etf.png",
+   "chart_en": "data/picks/flows-etf-en.png",
    "name": {
-    "zh": "長短期持有者供給",
-    "en": "Short- and long-term holder supply"
+    "zh": "現貨 ETF 每日淨流量",
+    "en": "Spot ETF daily net flows"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=cohort"
+   "link": "https://daybreak.aronlab.dev/app/?k=etf"
   }
  ]
 }
