@@ -14,6 +14,78 @@
    "posted": "",
    "status": "send",
    "kind": "new",
+   "author": "monicaZ_notes",
+   "followers": 1470,
+   "id": "2138435687196262681",
+   "reply": "離警報就差 100 點，醒來已經飛過去了，這種最悶",
+   "summary": "吐槽：昨晚差 100 點到警報就拉盤，一覺醒來止損了",
+   "angle": "接她差 100 點和醒來止損，不放數據",
+   "note": "第二次接觸；1.5 千粉；發文 0.4 小時",
+   "sources": "無數據，閒聊；100 點是對方原文",
+   "take": "接她差 100 點和醒來止損，不放數據",
+   "url": "https://x.com/monicaZ_notes/status/2138435687196262681",
+   "n": 12,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "wushuangashe",
+   "followers": 8655,
+   "id": "2138427284503892302",
+   "reply": "我偏向利空早就反映完了，美股連跌三天都沒把它拖下去\n算不算站穩，等今天收盤再看",
+   "summary": "問問題：紀要偏鷹卻衝上 5 萬，是利空出盡還是年尾假突破",
+   "angle": "直接選一邊，補美股連三天跌",
+   "note": "第二次接觸；8.7 千粉；發文 1 小時",
+   "sources": "notes.json 12/30 新聞：美股連三天下跌（Investrade）",
+   "take": "直接選一邊，補美股連三天跌",
+   "url": "https://x.com/wushuangashe/status/2138427284503892302",
+   "n": 13,
+   "order": 2
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
+   "author": "Lu202409Lu",
+   "followers": 4315,
+   "id": "2138418875347947606",
+   "reply": "跟我看的差不多，賣的人是變少了，ETF 近 20 個交易日加起來卻還流出十幾億美元",
+   "summary": "觀點：更像賣壓緩了，增量買家還沒進場，不是新牛市",
+   "angle": "同意他的判斷，補 ETF 近 20 個交易日",
+   "note": "第二次接觸；4.3 千粉；發文 1.6 小時",
+   "sources": "notes.json 12/30：近 20 個交易日合計 −14.55 億美元（CoinMarketCap）",
+   "take": "同意他的判斷，補 ETF 近 20 個交易日",
+   "url": "https://x.com/Lu202409Lu/status/2138418875347947606",
+   "n": 14,
+   "order": 3
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
+   "kind": "new",
    "author": "ekaknight",
    "followers": 10085,
    "id": "2138435328579129831",
@@ -25,7 +97,7 @@
    "take": "直接答他二選一的問題，今早的部分說不知道",
    "url": "https://x.com/ekaknight/status/2138435328579129831",
    "n": 11,
-   "order": 1
+   "order": 4
   },
   {
    "lang": "zh",
@@ -50,7 +122,7 @@
    "take": "同意他怕的那種跌法，講昨天是往上離開",
    "url": "https://x.com/yabuliskiclub/status/2138428657970639158",
    "n": 1,
-   "order": 2
+   "order": 5
   },
   {
    "lang": "zh",
@@ -75,7 +147,7 @@
    "take": "認他猜對，接他原帖「紀要潑冷水」",
    "url": "https://x.com/sanxun08/status/2138425411650654360",
    "n": 2,
-   "order": 3
+   "order": 6
   },
   {
    "lang": "zh",
@@ -100,7 +172,7 @@
    "take": "接他「回來之後就算還想做」那句",
    "url": "https://x.com/airbtcbtc/status/2138318141331575235",
    "n": 3,
-   "order": 4
+   "order": 7
   },
   {
    "lang": "zh",
@@ -124,7 +196,7 @@
    "take": "接他「買盤一樣、漲幅縮水」，補五萬那格的掛單",
    "url": "https://x.com/yonghao131419/status/2138423061980578059",
    "n": 4,
-   "order": 5
+   "order": 8
   },
   {
    "lang": "zh",
@@ -148,7 +220,7 @@
    "take": "直接答他文末的問題，不評他的部位和目標",
    "url": "https://x.com/dmdm8358/status/2138416191362494785",
    "n": 5,
-   "order": 6
+   "order": 9
   },
   {
    "lang": "zh",
@@ -172,7 +244,7 @@
    "take": "拿昨天 BTC 的漲法對他講的空頭回補",
    "url": "https://x.com/Xingge888668/status/2138419765760627070",
    "n": 6,
-   "order": 7
+   "order": 10
   },
   {
    "lang": "zh",
@@ -196,7 +268,7 @@
    "take": "接他那兩句話，不放數據",
    "url": "https://x.com/btc_vee/status/2138419825617817848",
    "n": 7,
-   "order": 8
+   "order": 11
   },
   {
    "lang": "zh",
@@ -220,7 +292,7 @@
    "take": "答他先碰哪一邊，補砸不動的一個原因",
    "url": "https://x.com/jingxi66/status/2138359098072850735",
    "n": 8,
-   "order": 9
+   "order": 12
   },
   {
    "lang": "zh",
@@ -244,7 +316,7 @@
    "take": "答他的問題：情緒最差的那段應該過了，價格另外看",
    "url": "https://x.com/paulxue1979/status/2138275829314650354",
    "n": 9,
-   "order": 10
+   "order": 13
   },
   {
    "lang": "zh",
@@ -270,7 +342,7 @@
    "take": "賣的人累了，買的人還沒來，底還不能說",
    "url": "https://x.com/JoeConsorti/status/2138429335207854298",
    "n": 10,
-   "order": 11
+   "order": 14
   }
  ]
 }
