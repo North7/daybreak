@@ -602,5 +602,36 @@
     "meaning": "The yearly candle closes today, and our year-to-date figure is −42.9%. The 200-week average is $68,839 with the close about 27% below; getting back there first means clearing the short-term holder cost of $57,243."
    }
   ]
- }
+ },
+  "cards": {
+    "dawn": "Valuation is in the cheapest part of the cycle, a bottom zone. Past stretches here were all higher a year later, but only about three cycles compare. The trend still points down, so this could last months.",
+    "avgd": "Price is in the cheap zone, not a confirmed bottom. From levels this low, 93% of days were higher a year later. Paper profits are as thin as in late bear markets, which often still had one more drop.",
+    "p20": "Still far from a top: price would need about $102.6K to reach the warning line, and the three signals that lit up at the 2025 top are cold. Only two tops compare, and none of this says the bottom is in.",
+    "blist": "Not yet the full picture of past bear lows, which met 6 to 7 of these eight conditions; today it is fewer than half. Many long-term holders are underwater, but over half of all coins are still in profit.",
+    "mvrvh": "By the calendar a low is due; by valuation it is not there yet. The last three cycles bottomed at 0.56–0.75 times the market's average cost, while this one has only reached 0.83. Three cycles is a thin guide.",
+    "simd": "Today looks most like November 2022, near the last bear market low. All five closest matches were higher a year later, but the 2014 one first fell another 45%. The method has not beaten guessing up every day.",
+    "levels": "Price is still below most cost lines. Overhead sit short-term holders at $57.2K and active investors at $67.9K, both groups at a loss. Past cases like this did about as well as usual 60 days later.",
+    "urpd": "Support is close and the next big block overhead is far: 46K–48K sits just below, 80K–82K well above. Part of the lower block looks like wallet moves, not new buyers, so support may be thinner than it appears.",
+    "strike": "Price sits between two crowded strikes for the March 26 expiry: calls peak at $65,000 and puts at $40,000. Max pain is above the market, but evidence that it pulls price is thin, so there is no direction here.",
+    "legs": "The rise from the December 5 low is still going, though smaller than most past ones. Price also holds above $45,750, the busiest level of the last 20 days. A close at $42,866 would end this leg.",
+    "bookimb": "Resting bids and asks are close to even, less bid-heavy than the past week's average, and within 5% of price there are more asks. Bids led on 72 of 86 days, but orders can be pulled, so this gives no direction.",
+    "pullback": "Pullback pressure is moderate: fewer than half the conditions are met, though a companion chart shows selling still building. When the first three all held, only 6 of 14 cases were higher 30 days later.",
+    "profit": "Somewhat more recent buyers are in profit than at a loss, a middle zone with neither panic nor comfort. Suspected wallet moves booked at $44.0K–$47.6K flatter the profit share, so it gives no direction.",
+    "sopr": "Recent buyers have been selling at a loss for over seven weeks, though the worst day is probably past: losses still far exceed gains, by less than a week ago. Sellers back at break-even would end this phase.",
+    "rpl": "In the bottom zone of past cycles, but unconfirmed. Loss-taking still far outweighs profit-taking; the last 7 days are milder than the last 30, yet the one-year ratio has not turned up. That turn usually comes late.",
+    "miners": "Miners are still losing money on power. Hashrate rose this week but its monthly average is low, and rigs like the S19j Pro run at a loss. Difficulty is set to rise about 7.7%, squeezing income further.",
+    "oldpl": "Long-held coins are not rushing to cash in gains: the latest day is close to a normal one this past year and far below the December 20 peak. Spikes are often one or two wallet moves, so this gives no direction.",
+    "etf": "Fund demand has improved in the short run: the last 5 sessions total an inflow, though the last 20 still show about $1.5B out. Past cases like this rose 62% of the time in 30 days versus 41%, from only 5 stretches.",
+    "pr-us": "US buyers are neither keener nor weaker than those overseas: the negative premium usually quoted is almost all USDT trading under $1. Korea is not chasing, and some in Asia are cashing out. No region is rushing in.",
+    "ad": "Demand has no clear direction. Excluding wallet moves, the 30-day reading is at the strong end since 2020, but the one-year figure is negative. Money is not following: realized cap has shrunk for 48 days.",
+    "whale": "Large holders added slightly this month, but only the 1K–10K BTC tier is behind it; the 100–1K tier's drop nearly cancels it out. Long-term holders are still reducing. A negative 30-day total would undo this.",
+    "svd": "Buyers had the upper hand this week: on OKX sellers led on only 2 of 7 days. Over 30 days, though, large orders were still selling while small and mid-size ones bought. A negative 7-day total would end the edge.",
+    "stk": "BTC is weaker than the markets around it: it trails stocks and gold over two months, and follows Nasdaq less on up days than on down days. Past cases like this rose only 28% of the time in 60 days, versus 50%.",
+    "ssro": "Stablecoins look plentiful next to BTC mostly because BTC got cheaper, not because new money came in: supply fell $1.7B in 30 days. Past days in this zone were higher 58% of the time after 90 days, about normal.",
+    "fh": "Longs pay a modest fee, so leverage is not crowded, but it has not been flushed out either: open positions grew 5.9% in 30 days while price fell. Past readings like this led to about normal results 30 days on.",
+    "vol": "Options price in smaller swings than the recent actual ones, yet expectations remain high for the past year. The 7-day figure is slightly above the 90-day, so worry is near-term. This is about size, not direction.",
+    "oi": "Options positions are heaviest at the March 26 expiry, with January 29 close behind. Recent premium spending favors upside bets, but downside protection still costs more. Both sides are active, with no clear direction.",
+    "fng": "The market is still in extreme fear, only a little calmer than a week ago. Fear is not a bottom signal: after first entering this zone, price rose in 7 of 17 cases 30 days later. Later weeks did about as usual.",
+    "basis3m": "Demand for leveraged longs is cool: buying spot and selling futures earns only slightly more than 2-year Treasuries, and less than 30 days ago. Past results change with the method, so this gives no direction."
+  }
 }
