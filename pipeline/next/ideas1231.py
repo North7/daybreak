@@ -99,13 +99,15 @@ def _sthz(L, x, dn, c):
 
 # ── rloss：高點以來累計的已實現虧損 ÷ 高點市值 ──
 def _cumloss(L, x, dn, c):
-    cy = x['cycles']; now = cy[-1]; past = cy[:-1]; rg = '%.1f%%–%.1f%%' % (min(y['low_v'] for y in past), max(y['low_v'] for y in past)); ex = now['raw'] - now['usd']
+    cy = x['cycles']; now = cy[-1]; past = cy[:-1]; rg = '%.1f%%–%.1f%%' % (min(y['low_v'] for y in past), max(y['low_v'] for y in past)); ex = now['raw'] - now['usd']   # 第一則的最後一句會放成大字，結論寫在最後（_ethbtc、_depth 也是）
+    lo, hi = min(y['low_v'] for y in past), max(y['low_v'] for y in past); w = 0 if now['v'] < lo else 2 if now['v'] > hi else 1
+    end = ('比過去%s輪走到最低點時都少' % '零一二三四五六七八'[len(past)], '落在過去走到最低點時的範圍裡', '已經超過過去每一輪走到最低點時')[w]; ende = ('That is less than any past cycle had reached by its low.', 'That is within the range past cycles had reached by their lows.', 'That is more than any past cycle had reached by its low.')[w]
     _modes(c, '每日', 'Daily').append(dict(mz='高點以來累計', me='Cumulative since the peak', hz='高點以來的已實現虧損，佔高點市值', he='Realized loss since the peak, as a share of peak market cap', hs=dict(v=now['v'], f='p1'), src='Bitview · ' + MD(x['date']), srce='Bitview · ' + x['date'],
       xy=dict(xk='days', f='p1', z0=['高點', 'Peak', 'peak'], series=_cyc(cy), vl=[dict(x=now['day'], col='k2', zh='今天', en='Today')],
               marks=[dict(x=y['low_day'], y=y['low_v'], col=CG[i + 5 - len(cy)], zh='', en='') for i, y in enumerate(cy)], leg=[['k2', '圓圈：那一輪最低收盤那天', 'Circle: the day of that cycle\'s lowest close', 'ring']]),
       say=own([('這一輪', 'This cycle', '%.1f%%' % now['v'], '%.1f%%' % now['v'], 'neu',
-                '%s 高點以來 %d 天，累計賣出虧掉 %s，等於高點市值的 %.1f%%。%s' % (YM(now['top']), now['day'], YI(now['usd']), now['v'], '已經扣掉疑似搬錢包的 %s。' % YI(ex) if ex >= 1 else ''),
-                'In %d days since the %s peak, sellers have realized $%.0fB of losses, %.1f%% of the peak market cap.%s' % (now['day'], now['top'][:7], now['usd'], now['v'], ' Suspected wallet moves ($%.0fB) are taken out.' % ex if ex >= 1 else '')),
+                '%s 高點以來 %d 天，累計賣出虧掉 %s%s，等於高點市值的 %.1f%%。%s。' % (YM(now['top']), now['day'], YI(now['usd']), '（已扣掉疑似搬錢包的 %s）' % YI(ex) if ex >= 1 else '', now['v'], end),
+                'In %d days since the %s peak, sellers have realized $%.0fB of losses%s, %.1f%% of the peak market cap. %s' % (now['day'], now['top'][:7], now['usd'], ' (suspected wallet moves of $%.0fB taken out)' % ex if ex >= 1 else '', now['v'], ende)),
                ('過去到最低點時', 'At past cycle lows', rg, rg, 'neu',
                 '過去 %d 輪走到最低收盤那天，累計是 %s；這一輪到 %s 的最低收盤（目前）是 %.1f%%。美元金額是 %s，上一輪 %s；除以市值才能跨輪比。' % (len(past), '、'.join('%.1f%%' % y['low_v'] for y in past), MD(now['low']), now['low_v'], YI(now['low_usd']), YI(past[-1]['low_usd'])),
                 'By the day of the lowest close, the past %d cycles had reached %s; this one was at %.1f%% on %s, its lowest close so far. In dollars that is $%.0fB against $%.0fB last time; only the share of market cap compares across cycles.' % (len(past), ', '.join('%.1f%%' % y['low_v'] for y in past), now['low_v'], now['low'], now['low_usd'], past[-1]['low_usd']))],
@@ -184,12 +186,14 @@ def _tier(L, x, dn, c):
 
 # ── oieth：ETH／BTC、BTC 市值占比（研究庫） ──
 def _ethbtc(L, x, dn, c):
-    a, b = x['up90'], x['dn90']; cx = x['cx'][-1]; up = x['above']; lead = (x['eth30'] or 0) > (x['btc30'] or 0)
+    a, b = x['up90'], x['dn90']; cx = x['cx'][-1]; up = x['above']; lead = (x['eth30'] or 0) > (x['btc30'] or 0); g = abs(x['wk'][1] / x['ma'] - 1) * 100; gs = S1(g).lstrip('+')
+    end = '只%s長期均線 %s，下週就可能換邊' % ('高於' if up else '低於', gs) if g < 3 else 'ETH 比長期平均%s，差 %s' % ('強' if up else '弱', gs)
+    ende = 'Only %s %s its long-run average, so it can flip next week.' % (gs, 'above' if up else 'below') if g < 3 else 'ETH is %s than its long-run average by %s.' % ('stronger' if up else 'weaker', gs)
     _modes(c, '未平倉占比', 'Share of open interest').append(dict(mz='ETH／BTC', me='ETH/BTC', hz='1 顆 ETH 換多少 BTC', he='BTC per ETH', hs=dict(v=x['v'], f='n5'), f='n5', p=1, rng=0, hero=0, rows=x['rows'], src='Kraken（週線）· ' + MD(x['date']), srce='Kraken (weekly) · ' + x['date'],
       ser=[ser(2, zh='ETH／BTC', en='ETH/BTC', col='c4', w=1.7), ser(3, zh='128 週均線', en='128-week average', col='c5', w=1.4)],
       say=own([('離 128 週均線', 'Against the 128-week average', '在%s' % ('上面' if up else '下面'), 'Above' if up else 'Below', 'neu',
-                '最近走完的一週 %.5f，128 週均線 %.5f，%s 那週%s；只差 %s。每週算一次，差距小的時候下週就可能換邊。' % (x['wk'][1], x['ma'], YMD(cx['d']), '站上' if cx['up'] else '跌破', S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+')),
-                'The last full week closed at %.5f against a 128-week average of %.5f; it moved %s in the week of %s and the gap is only %s. It is updated weekly, and with a gap this small it can flip the next week.' % (x['wk'][1], x['ma'], 'above' if cx['up'] else 'below', cx['d'], S1(abs(x['wk'][1] / x['ma'] - 1) * 100).lstrip('+'))),
+                '最近走完的一週 %.5f，128 週均線 %.5f，%s 那週%s。%s。' % (x['wk'][1], x['ma'], YMD(cx['d']), '站上' if cx['up'] else '跌破', end),
+                'The last full week closed at %.5f against a 128-week average of %.5f; it moved %s in the week of %s. %s' % (x['wk'][1], x['ma'], 'above' if cx['up'] else 'below', cx['d'], ende)),
                ('對 BTC 的意思', 'What it says about BTC', '沒有幫助', 'Not much', 'neu',
                 'ETH 比較強的時候，BTC 90 天後 %d%% 上漲；比較弱的時候 %d%%。差別主要來自 2020–2023 那一段，看不出領先關係。' % (a['up'], b['up']), 'With ETH/BTC above the line, BTC was higher 90 days later %d%% of the time; below it, %d%%. Most of that comes from one stretch in 2020–2023; there is no lead to speak of.' % (a['up'], b['up']))]
               + ([('近 30 天', 'Last 30 days', 'BTC %s · ETH %s' % (S0(x['btc30']), S0(x['eth30'])), 'BTC %s · ETH %s' % (S0(x['btc30']), S0(x['eth30'])), 'neu', 'ETH %s BTC。' % ('跌得比較少或漲得比較多，贏過' if lead else '輸給'), 'ETH did %s than BTC.' % ('better' if lead else 'worse'))] if x.get('eth30') is not None and x.get('btc30') is not None else []),
@@ -298,11 +302,12 @@ def _depth(L, x, dn, c):
     F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'coc_cache', 'ob_hist.json'); H = json.load(open(F, encoding='utf-8')); C = H['cols']; i, j, m = C.index('spot_bid15'), C.index('spot_ask15'), C.index('mid')
     R = [r for r in H['rows'] if r[0] <= L['meta']['bar_date'] and r[i] and r[j] and r[m]]
     if len(R) < 30: return False
-    k = lambda r: (r[i] + r[j]) * 1e6 / r[m]; S = [k(r) for r in R]; a7 = lambda n: sum(S[max(0, n - 6):n + 1]) / len(S[max(0, n - 6):n + 1]); n = len(R) - 1; now, first = a7(n), a7(6); ch = (now / first - 1) * 100; lo = min(range(6, n + 1), key=a7)
+    k = lambda r: (r[i] + r[j]) * 1e6 / r[m]; S = [k(r) for r in R]; a7 = lambda n: sum(S[max(0, n - 6):n + 1]) / len(S[max(0, n - 6):n + 1]); n = len(R) - 1; now, first = a7(n), a7(6); ch = (now / first - 1) * 100; lo = min(range(6, n + 1), key=a7); w = 0 if ch < -10 else 2 if ch > 10 else 1
+    end = ('掛單變薄，大單更容易推動價格', '掛單厚度和 2026 年 10 月初差不多', '掛單變厚，大單比較推不動價格')[w]; ende = ('The book has thinned, so large orders move price more.', 'Depth is about the same as in early October 2026.', 'The book has thickened, so large orders move price less.')[w]
     c['modes'].append(dict(mz='掛單有多厚', me='Depth', hz='四家現貨 ±15% 掛單合計（7 日平均）', he='Spot orders within ±15%, four venues (7-day average)', hs=dict(v=round(now), f='btc0'), f='btc0', p=1, rng=0, hero=1, kw=None, dom=None, zones=[], marks=[], refs=[], leg=[],
       rows=[[dn(r[0]), r[m], round(S[q]), round(a7(q)) if q >= 6 else None] for q, r in enumerate(R)], ser=[ser(2, zh='當天', en='That day', col='k2', w=1), ser(3, zh='7 日平均', en='7-day average', col='c4', w=2)],
-      say=own([('比十月初', 'Against early October', S0(ch), S0(ch), 'neu', '四家現貨掛在現價上下 15%% 內的單合計約 %s顆，%s 時是 %s顆；最薄是 %s 前後的 %s顆。越薄，同樣一筆大單會把價格推得越遠。' % (WAN(now), MD(R[6][0]), WAN(first), MD(R[lo][0]), WAN(a7(lo))),
-                'Resting orders within 15%% of price on four spot venues total about %s BTC, against %s around %s; the thinnest was %s near %s. The thinner the book, the further one large order moves price.' % (KB(now), KB(first), R[6][0], KB(a7(lo)), R[lo][0]))],
+      say=own([('比 2026/10 初', 'Against early Oct 2026', S0(ch), S0(ch), 'neu', '四家現貨掛在現價上下 15%% 內的單合計約 %s顆，%s 時是 %s顆；最薄是 %s 前後的 %s顆。%s。' % (WAN(now), MD(R[6][0]), WAN(first), MD(R[lo][0]), WAN(a7(lo)), end),
+                'Resting orders within 15%% of price on four spot venues total about %s BTC, against %s around %s; the thinnest was %s near %s. %s' % (KB(now), KB(first), R[6][0], KB(a7(lo)), R[lo][0], ende))],
               '現貨掛單（±15%%）合計約 %s顆，比 %s 時%s %s。' % (WAN(now), MD(R[6][0]), '多' if ch > 0 else '少', S0(abs(ch)).lstrip('+')), 'Spot orders within ±15%% total about %s BTC, %s %s than around %s.' % (KB(now), S0(abs(ch)).lstrip('+'), 'more' if ch > 0 else 'fewer', R[6][0])),
       dz='這是什麼：Coinbase、Bitstamp、Gemini、Bitfinex 四家現貨，掛在現價上下 15% 內的買單加賣單，換成顆數。怎麼看：線往下代表掛單變薄，大單比較容易推動價格，漲跌都一樣。要保留的地方：每天只拍一次（00:05 UTC），看不到哪個時段最薄；沒有 Binance；資料從 2026 年 10 月開始。只作讀值。',
       de='What it is: bids plus asks within 15% of price on four spot venues (Coinbase, Bitstamp, Gemini, Bitfinex), in BTC. How to read it: a falling line means a thinner book, so large orders move price more, up or down. Caveats: one snapshot a day (00:05 UTC), so it cannot show which hours are thinnest; Binance is not included; data starts in October 2026. A reading only.'))
