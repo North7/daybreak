@@ -13,6 +13,30 @@
    "known": null,
    "posted": "",
    "status": "send",
+   "kind": "new",
+   "author": "ekaknight",
+   "followers": 10085,
+   "id": "2138435328579129831",
+   "reply": "空頭擠爆的成分應該多一點，昨天大多是合約在買，現貨很少\n今早這段我還不敢講，要等數據出來",
+   "summary": "問問題：BTC 衝破 51,000，是空頭擠爆還是大錢進場",
+   "angle": "直接答他二選一的問題，今早的部分說不知道",
+   "note": "discover.py 自己找；在 @zhoujinyuanfafa 留言區；1 萬粉；發文 0.3 小時",
+   "sources": "notes.json 12/30 第一則發現：永續吃單淨買 10,879 顆、現貨淨買 1,514 顆、未平倉少 1.2%",
+   "take": "直接答他二選一的問題，今早的部分說不知道",
+   "url": "https://x.com/ekaknight/status/2138435328579129831",
+   "n": 11,
+   "order": 1
+  },
+  {
+   "lang": "zh",
+   "style": "口語版",
+   "quote_own": null,
+   "tone": null,
+   "name": "",
+   "image": null,
+   "known": null,
+   "posted": "",
+   "status": "send",
    "kind": "followup",
    "thread": "ours",
    "author": "yabuliskiclub",
@@ -26,7 +50,7 @@
    "take": "同意他怕的那種跌法，講昨天是往上離開",
    "url": "https://x.com/yabuliskiclub/status/2138428657970639158",
    "n": 1,
-   "order": 1
+   "order": 2
   },
   {
    "lang": "zh",
@@ -51,7 +75,7 @@
    "take": "認他猜對，接他原帖「紀要潑冷水」",
    "url": "https://x.com/sanxun08/status/2138425411650654360",
    "n": 2,
-   "order": 2
+   "order": 3
   },
   {
    "lang": "zh",
@@ -76,7 +100,7 @@
    "take": "接他「回來之後就算還想做」那句",
    "url": "https://x.com/airbtcbtc/status/2138318141331575235",
    "n": 3,
-   "order": 3
+   "order": 4
   },
   {
    "lang": "zh",
@@ -92,15 +116,15 @@
    "author": "yonghao131419",
    "followers": 11239,
    "id": "2138423061980578059",
-   "reply": "五萬那一格早上掛了 2.5 億美元賣單，難怪後面一樣的買量推不太動",
+   "reply": "五萬那一格早上掛了 2.5 億美元賣單，難怪那時候一樣的買量推不太動\n剛剛還是硬吃過去了",
    "summary": "分析數據：Binance 主動買入差不多，BTC 漲幅卻縮小，五萬附近拋壓明顯",
    "angle": "接他「買盤一樣、漲幅縮水」，補五萬那格的掛單",
    "note": "固定名單；1.1 萬粉；發文 0.7 小時",
-   "sources": "latest.json orderbook 12/31 00:08 UTC：50,000 賣單合計 2.52 億美元",
+   "sources": "latest.json orderbook 12/31 00:08 UTC：50,000 賣單合計 2.52 億美元；Coinbase 現價 08:58 約 50,967",
    "take": "接他「買盤一樣、漲幅縮水」，補五萬那格的掛單",
    "url": "https://x.com/yonghao131419/status/2138423061980578059",
    "n": 4,
-   "order": 4
+   "order": 5
   },
   {
    "lang": "zh",
@@ -124,7 +148,7 @@
    "take": "直接答他文末的問題，不評他的部位和目標",
    "url": "https://x.com/dmdm8358/status/2138416191362494785",
    "n": 5,
-   "order": 5
+   "order": 6
   },
   {
    "lang": "zh",
@@ -148,7 +172,7 @@
    "take": "拿昨天 BTC 的漲法對他講的空頭回補",
    "url": "https://x.com/Xingge888668/status/2138419765760627070",
    "n": 6,
-   "order": 6
+   "order": 7
   },
   {
    "lang": "zh",
@@ -172,7 +196,7 @@
    "take": "接他那兩句話，不放數據",
    "url": "https://x.com/btc_vee/status/2138419825617817848",
    "n": 7,
-   "order": 7
+   "order": 8
   },
   {
    "lang": "zh",
@@ -196,7 +220,7 @@
    "take": "答他先碰哪一邊，補砸不動的一個原因",
    "url": "https://x.com/jingxi66/status/2138359098072850735",
    "n": 8,
-   "order": 8
+   "order": 9
   },
   {
    "lang": "zh",
@@ -220,7 +244,7 @@
    "take": "答他的問題：情緒最差的那段應該過了，價格另外看",
    "url": "https://x.com/paulxue1979/status/2138275829314650354",
    "n": 9,
-   "order": 9
+   "order": 10
   },
   {
    "lang": "zh",
@@ -246,7 +270,7 @@
    "take": "賣的人累了，買的人還沒來，底還不能說",
    "url": "https://x.com/JoeConsorti/status/2138429335207854298",
    "n": 10,
-   "order": 10
+   "order": 11
   }
  ]
 }
