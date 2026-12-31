@@ -8,6 +8,8 @@
 4. 只描述位置或波動、不指方向的（集中度、Gamma、期限結構以外的波動率、維基瀏覽量）就寫中性，理由寫「為什麼不指方向」。
 5. 只有三種：偏多 up、偏空 down、中性 neu；不用「留意」。
 每個函式回傳 (語氣, 立場中, 立場英, 理由中, 理由英, 會改變中, 會改變英)；資料不夠回 None（卡片就不顯示看法）。"""
+import datetime as dt   # 2026-12-31 補上：lthpk、npl365 這幾個函式用到，少了這行 lthpk 的看法一直出不來
+
 
 def V(t, vz, ve, dz, de, cz='', ce=''): return (t, vz, ve, dz, de, cz, ce)
 def pc(v, d=1):
@@ -746,7 +748,7 @@ def floors(L):
     return V('neu', '還在地板上方', 'Above the floors', '五層都沒破；這張在破地板時才有方向。', 'None of the five is broken; it only gives direction when one breaks.', '跌破第一層', 'A break of the first floor')
 def tiercost(L):
     t = O(L)['bvx']['tiers']; px = L['price']['bar']['c']; c = t['cur'][1]
-    return V('up', '在大戶成本之上', 'Above whale cost', '收盤在 1K–10K 顆那一層的成本 %s 上方；今年跌破都很短。' % usd(c), 'The close is above the 1K–10K tier\'s cost of %s; breaks this year were brief.' % usd(c), '跌破 %s' % usd(c), 'A close below %s' % usd(c)) if px > c else \
+    return V('up', '在大戶成本之上', 'Above whale cost', '收盤在 1K–10K 顆那一層的成本 %s 上方。' % usd(c), 'The close is above the 1K–10K tier\'s cost of %s.' % usd(c), '跌破 %s' % usd(c), 'A close below %s' % usd(c)) if px > c else \
            V('down', '跌破大戶成本', 'Below whale cost', '收盤在 1K–10K 顆那一層的成本 %s 下方。' % usd(c), 'The close is below the 1K–10K tier\'s cost of %s.' % usd(c), '站回 %s' % usd(c), 'A close above %s' % usd(c))
 def etfcost(L):
     e = F(L)['etfcost']
@@ -924,6 +926,15 @@ def fedx(L):   # 2026-12-28 聯準會在收錢還是放錢（fed_turn.py）。�
     cz, ce = {'shrink': ('一年增減轉正', 'The yearly change turning positive'), 'small': ('一年增減轉負，或超過 10%', 'The yearly change turning negative, or above 10%'), 'early': ('增加超過 10% 滿半年', 'Growth above 10% lasting half a year'), 'late': ('一年增加降回 10% 以下', 'Yearly growth back under 10%')}[k]
     return V(tone, vz, ve, '聯準會資產一年 %s。過去在這個狀態，之後一年 BTC 上漲的比例 %d%%，任何一週是 %d%%；只有 %d 段，樣本少。' % (pc(x['yoy']), t['up'], b['up'], len(t['seg'])),
              'Fed assets are %s over a year. In this state BTC was higher a year later %d%% of the time, against %d%% for any week; only %d stretches, a small sample.' % (pc(x['yoy']), t['up'], b['up'], len(t['seg'])), cz, ce)
+def wkbuy(L):   # 2026-12-31 近四年每週買一次有多少在賠（ideas_1231.wkbuy）。超過 45% 之後一年都比較高（走完的只有 4 段）→ 偏多，給不給、多強由 odds.own 決定
+    x = (F(L).get('i31') or {}).get('wkbuy')
+    if not x: return None
+    if x['on'] and x.get('r365') and x.get('b365'):
+        s, b = x['r365'], x['b365']; n = sum(q['r365'] is not None for q in x['segs']); pv = x['prev']
+        return V('up', '近四年的買進多半在賠', 'Most buys of the past four years are at a loss', '近四年每週買一次，%.0f%% 現在在賠。過去超過 %d%% 之後，一年後 %d%% 上漲（平常 %d%%），但走完的只有 %d 段%s；中間可能再跌，90 天後最差是 %s。' % (x['v'], x['line'], s['up'], b['up'], n, '，而且 2015 到 2025 年最高只到 %.0f%%' % pv[0] if x['v'] > pv[0] else '', pc(x['r90']['lo'], 0)),
+                 '%.0f%% of weekly buys over the past four years are at a loss. After readings above %d%%, price was higher a year later %d%% of the time (usually %d%%), but only %d such stretches have run their course%s; it can fall further first: the worst 90 days was %s.' % (x['v'], x['line'], s['up'], b['up'], n, ', and from 2015 to 2025 it never passed %.0f%%' % pv[0] if x['v'] > pv[0] else '', pc(x['r90']['lo'], 0)),
+                 '在賠的比例降到 %d%% 以下' % x['line'], 'The share at a loss falling below %d%%' % x['line'])
+    return V('neu', '不在低檔區', 'Not in the low zone', '近四年每週買一次，%.0f%% 現在在賠，不到 %d%% 的門檻。' % (x['v'], x['line']), '%.0f%% of weekly buys over the past four years are at a loss, below the %d%% line.' % (x['v'], x['line']), '在賠的比例超過 %d%%' % x['line'], 'The share at a loss rising above %d%%' % x['line'])
 def move(L):   # 2026-12-14 MOVE（macro_more.move）：分五等分之後 30 天差不多 → 中性
     x = F(L).get('move')
     if not x: return None

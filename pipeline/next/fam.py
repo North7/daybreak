@@ -8,7 +8,7 @@
 加新圖時：看的是價格對成本或長期趨勢（未實現損益、成本線、賺賠供給）就加進 KS。tests/test_pipeline.py 第 19 節會用圖上的數列重算，掉到 0.5 以下就報錯。
 趨勢類（週線多空分數、離高點的回撤）和它也很像，但問的是另一個問題，不放進來。"""
 
-KS = set('dawn avgd hnupl rup mvrvb pl lthloss psx quant pnlb pcost tiercost floors awloss p20 aviv'.split())
+KS = set('dawn avgd hnupl rup mvrvb pl lthloss psx quant pnlb pcost tiercost floors awloss p20 aviv wkbuy'.split())
 ZH, EN = '價格有多便宜（比成本和長期趨勢低多少）', 'how cheap price is against cost and its long-term trend'
 
 

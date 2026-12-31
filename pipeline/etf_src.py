@@ -27,6 +27,7 @@ def _get(path, tries=3):
             time.sleep(3 * (k + 1))
 
 
+PART = {}   # 還沒報齊、先不收的日子：{日期: 幾檔、合計百萬美元}
 _MEMO = []   # 2026-11-29 同一次執行裡 etf.py、ETF 持有者成本、各層地址相關都要用，只抓一次
 
 
@@ -52,6 +53,7 @@ def fetch():
     #   完整的日子每一檔都有欄位（沒流量也是 0），所以最後幾天只要 IBIT 沒有欄位就先不收，等它補齊
     for d in sorted(out, reverse=True):
         if 'IBIT' in out[d]: break
+        PART[d] = dict(n=len(out[d]), usd=round(sum(out[d].values()) / 1e6, 1), funds=sorted(out[d]))   # 2026-12-31 記下來：頁面寫「已回報幾檔」
         del out[d]
     _MEMO.append((out, sorted(funds)))
     return out, sorted(funds)

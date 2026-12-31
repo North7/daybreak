@@ -1864,6 +1864,13 @@ try:
         try: R['i19'][k_] = f_()
         except Exception as e: errors.append(f'i19 {k_} {e}')
 except Exception as e: errors.append(f'ideas_1219 {e}')
+# G9g-5b. 2026-12-31 運營 chart-ideas.md 12/20–12/31 那批（使用者：「處理」，ideas_1231.py）。每一項各自 try，失敗只是少一個檢視；build.py 沿用最多 4 天前的
+try:
+    import macro_more as _mm31
+    R['i31'] = __import__('ideas_1231').run(BV or {}, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST,
+        json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_tops'], (R.get('moves') or {}).get('days'), ((R.get('bvx') or {}).get('tiers') or {}).get('rows') or [],
+        errors, lambda s_: _mm31.fred(get, s_), (opt or {}).get('result'), now, bars[-1]['c'])
+except Exception as e: errors.append(f'ideas_1231 {e}')
 # G9g-6. 2026-12-24 現貨成交量加上 ETF（vol_etf.py，svol 卡的第二個檢視）：Coinbase 約 11 次、Bitstamp 4 次、Bitfinex 1 次、Yahoo 11 次。失敗只是沒有這個檢視（build.py 沿用最多 4 天前的）
 try:
     R['vol_etf'] = __import__('vol_etf').run(LAST, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_bottoms'])

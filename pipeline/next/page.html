@@ -2333,7 +2333,7 @@ function initOC() {
   const QS = new URLSearchParams(location.search);
   const MV = { lthrl: { 1: ['lthpk', 0], 2: ['lthpk', 1], 3: ['lthpk', 2], 4: ['lthvs', 1], 5: ['lthvs', 0], 6: ['lthrl', 1], 7: ['lthrl', 2] },   /* 2026-12-09 分散版是 lthrl 的第 3 個檢視，但 m=2 已經給舊網址轉去 lthpk，所以用 m=7 打開 */
       /* ㊻ 2026-12-07 拆卡（layout.py）：只對已經不存在的檢視編號；agecost 的 0、1 現在是新的檢視，不轉（舊的交叉檢視在 agex） */
-      stk: { 2: ['stkc', 0], 3: ['ndd', 0], 4: ['ndd', 1] }, stab: { 3: ['staby', 0] }, rloss: { 2: ['rlossr', 0], 3: ['rloss', 2] },   /* 2026-12-14 投降疊圖是 rloss 第 3 個檢視，m=2 已給舊網址，用 m=3 打開 */ vol: { 2: ['volspk', 0] }, agepl: { 2: ['oldpl', 0] }, agecost: { 2: ['agecost', 1] },
+      stk: { 2: ['stkc', 0], 3: ['ndd', 0], 4: ['ndd', 1], 5: ['stk', 2] }, stab: { 3: ['staby', 0] }, rloss: { 2: ['rlossr', 0], 3: ['rloss', 2], 4: ['rloss', 3] },   /* 2026-12-14 投降疊圖是 rloss 第 3 個檢視，m=2 已給舊網址，用 m=3 打開 */ vol: { 2: ['volspk', 0] }, agepl: { 2: ['oldpl', 0] }, agecost: { 2: ['agecost', 1] },
       /* 2026-12-17 whale 的近一年、全部歷史、小戶三個檢視併成「各層 30 日」一張圖（圖例開關各層）：舊的 m=1、m=3 開那張圖、照原本的線和範圍；頂前後、歷次對照照舊用 m=2、m=4 打開 */
       whale: { 1: ['whale', 0, { on: 't1,t100,g1k', rg: '0' }], 2: ['whale', 1], 3: ['whale', 0, { on: 'lt1,t1', rg: '0' }], 4: ['whale', 2],
         /* 2026-12-22 併進來的「各層現在」「7 天熱力條」是第 4、5 個檢視，編號 3、4 已給舊網址，用 m=5、6 打開 */ 5: ['whale', 3], 6: ['whale', 4] },
@@ -4121,6 +4121,8 @@ function initOC() {
    ['四年週期 減半 halving cycle', 'mvrvh cyccmp dawn capeff path pl'],
    ['槓桿 爆倉 清算 合約 leverage', 'lqv liq oih oiq fh lsa loan'],
    ['泡菜溢價 韓國 kimchi', 'kp'],
+   ['定投 定期定額 每週買 DCA dollar cost averaging 平均成本', 'wkbuy'], ['符文 Runes 銘文 ordinals 鏈上活躍', 'txu'], ['市佔率 市占率 BTC.D dominance 山寨 山寨季 altseason 匯率', 'oieth'],   /* 2026-12-31 */
+   ['季節性 耶誕行情 聖誕行情 開年 一月 seasonality Santa rally', 'mon'], ['每股含幣量 BTC per share sats per share BTC yield 稀釋', 'mnav'], ['掛單深度 流動性深度 order book depth', 'bookimb'], ['短債 國庫券 T-bill 買債 RMP', 'fedx'],
    ['套息 日銀 日本央行 carry trade', 'jpy']].forEach(([w, ks]) => ks.split(' ').forEach(k => { MALS[k] = (MALS[k] || '') + ' ' + w; }));
   let MAP = [], MLN = '', MLV = '', MHR = '', MSG = false, MNW = false;   /* MNW＝只看新圖（㊺ 5，獨立開關） */   /* MSG＝只看有異動（獨立開關，可以和偏向、管多久一起用，㊺） */   /* MHR＝看法管多久的篩選（2026-12-06） */
     /* MLN＝找圖的偏向篩選（2026-12-02 使用者：「我需要知道今天什麼指標偏多，或者偏空」）；同一次瀏覽內記住 */
