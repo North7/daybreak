@@ -1,1 +1,20 @@
-{}
+{
+ "exch_moves": {
+  "days": 1,
+  "last": "2026-12-31",
+  "msg": "exch_moves 鏈上資料沒抓到（用快取）binance-2026-12b: Expecting value: line 1 column 1 (char 0)",
+  "since": "2026-12-31"
+ },
+ "hash_ribbons": {
+  "days": 1,
+  "last": "2026-12-31",
+  "msg": "hash_ribbons name 'hs' is not defined",
+  "since": "2026-12-31"
+ },
+ "mining": {
+  "days": 1,
+  "last": "2026-12-31",
+  "msg": "mining https://mempool.space/api/v1/mining/hashrate/1y: ",
+  "since": "2026-12-31"
+ }
+}

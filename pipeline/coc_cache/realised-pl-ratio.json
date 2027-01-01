@@ -1,4 +1,4 @@
-{"fetched_utc": "2027-01-01T00:07:00+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/realisedpnl_ratio_all/realisedpnl_ratio_all_light.html", "rows": [
+{"fetched_utc": "2027-01-01T05:28:31+00:00", "source": "https://charts.checkonchain.com/btconchain/realised/realisedpnl_ratio_all/realisedpnl_ratio_all_light.html", "rows": [
 ["2010-07-17", 1.0, 0.05],
 ["2010-07-18", 1.0, 0.09],
 ["2010-07-19", 1.0, 0.08],
@@ -6010,5 +6010,5 @@
 ["2026-12-28", 0.2333, 48964.55],
 ["2026-12-29", 0.27, 48029.25],
 ["2026-12-30", 0.3456, 49947.93],
-["2026-12-31", 0.4444, 49446.67]
+["2026-12-31", 0.4384, 49315.76]
 ]}
