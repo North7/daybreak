@@ -1,185 +1,185 @@
 {
- "date": "2026-12-30",
- "written_utc": "2026-12-31T00:25:53Z",
- "edition": 86,
+ "date": "2026-12-31",
+ "written_utc": "2027-01-01T00:25:47Z",
+ "edition": 87,
  "stance": {
-  "label": "Short-term neutral · Mid-term bearish · Long-term bullish",
-  "tone": "neutral",
-  "short": "ST neutral · MT bearish · LT bullish"
+  "label": "Short-term bearish · Mid-term bearish · Long-term bullish",
+  "tone": "cold",
+  "short": "ST bearish · MT bearish · LT bullish"
  },
- "headline": "Wednesday's jump likely has little behind it, mostly shorts covering: futures buyers took a net 10,879 BTC, spot buyers just 1,514.",
- "summary": "Short-term neutral: unclear, with 6 of 24 short-term questions bearish, 4 bullish; Wednesday's rise came from shorts forced to cover, and spot buyers took just a net 1,514 BTC. Mid-term bearish: likely not finished, with 6 of 26 mid-term questions bearish, 1 bullish; the close has been under the 200-day average 49 days. Long-term bullish: probably in the bottom zone, with 5 of 9 long-term questions bullish, 1 bearish; price sits on the market's average cost (MVRV 1.01), and from here it was usually higher a year on. Turning point: a close above $50,430 is a new bounce high; below $46,800, last month's buyers are in loss as a group.",
+ "headline": "Price failed above $50K and this bounce probably won't go far: $124M of forced short covering pushed it through, then it fell right back.",
+ "summary": "Short-term bearish: low conviction, with 8 of 24 short-term questions bearish, 3 bullish; the push through $50K was forced short covering, and spot buyers did not follow. Mid-term bearish: likely not finished, with 5 of 26 mid-term questions bearish, 1 bullish; the close has been under the 200-day average 50 days. Long-term bullish: probably in the bottom zone, with 5 of 9 long-term questions bullish, 1 bearish; price sits on the market's average cost (MVRV 1.00), and from here it was usually higher a year on. Turning point: a close above $50,430 is a new bounce high; below $46,710, last month's buyers are in loss as a group.",
  "watch": [
   {
    "label": "Bounce closing high",
    "value": 50430,
-   "note": "A close above is a new high for the bounce that began Dec 5, with another batch of shorts above it still to cover; Wednesday's high was $50,146 and the close did not get there"
+   "note": "A close above is a new high for the bounce that began Dec 5; Thursday spent more than ten hours above it intraday, peaking at $51,674, and the close did not hold"
   },
   {
    "label": "Realized price",
-   "value": 49321,
-   "note": "A close that holds above means the average holder is not in loss; Wednesday was the first close back above since Christmas Day, and that one lasted a single day"
+   "value": 49303,
+   "note": "A close that holds above means the average holder is not in loss; Thursday closed right on this line, the second day without a break below"
   },
   {
    "label": "1-month holder cost",
-   "value": 46800,
-   "note": "A close below puts everyone who bought in the last month in loss as a group; Wednesday's intraday low of $47,626 did not reach it"
+   "value": 46710,
+   "note": "A close below puts everyone who bought in the last month in loss as a group; the estimated long-liquidation band sits just under it"
   }
  ],
  "modules": {
   "overview": {
-   "lead": "Yesterday's line was 'probably more downside testing', and it was knocked back in a day: the Fed minutes were hawkish and stocks fell a third day, yet short covering pulled BTC back to the edge of $50K in the last three hours of the session.",
+   "lead": "Yesterday's note called Wednesday's jump thin, and Thursday tested it: price sat near $51K for half a day, fell back as soon as US stocks opened, and 2026 closed on the market's average cost.",
    "points": [
-    "The close was $49,944, up 4.0% and in the top tenth of the day's range; volume was 1.7 times the previous day's and about level with the 20-day average (Kraken).",
-    "The stance moved one notch today: short-term goes from bearish to neutral. Bearish questions fell from 8 to 6 and bullish ones rose from 2 to 4, which is roughly even; mid-term and long-term are unchanged.",
-    "A correction to yesterday's headline, which said 'even the buying left': on Wednesday market buy orders in futures netted 10,879 BTC, one of the largest days of this bounce. What left was Tuesday's new shorts, and the buying stayed.",
-    "Two of nine follow-ups closed today, both confirmed: the close got back above $49,477, and the share of short-term holders in profit got back above 55%."
+    "The close was $49,331, down 1.2% and in the bottom fifth of the day's range; the high was $51,674 and volume ran 1.6x the 20-day average (Kraken).",
+    "The stance moves one notch again: short-term goes from neutral back to bearish. Bearish questions rose from 6 to 8 and bullish fell from 4 to 3; the flip line written yesterday was a close back under $49,321, and the close missed it by $10, so the change rests on the tally and today's first finding.",
+    "2026 closed down 43.6% after a 6.3% fall in 2025: the first back-to-back losing years for BTC. December fell 17.1%.",
+    "One of nine follow-ups closes today: short-term holders' daily realized loss fell under 15,000 BTC, confirming the first Dec 27 finding."
    ]
   },
   "cycle": {
-   "lead": "The long-term position has not moved and is still in the cheap zone seen only at past bear-market lows; a 4% day pushed two bear-bottom readings off their thresholds, and nothing on the trend side has improved.",
+   "lead": "The yearly and monthly candles closed together and the long-term position did not move, still in the cheap zone only seen at past bear bottoms; the monthly weakness, though, is deeper than at any of the last three.",
    "points": [
-    "The market stage is Bear (since Dec 18), with 1 of 2 conditions for a transition met: capitulation has been seen, and the close is not yet above a rising 200-day average.",
-    "Only one of six evidence lights is on (exchange balances); the Dawn Index is still in Deep Night, and the weekly bull-bear score is −2.97, a sixth week on the bear side.",
-    "The bear-bottom checklist fell from 3 of 8 to 2 of 8: MVRV is back at 1.01, which takes it out of the 'price below the average cost' item; fear and greed and the 200-week average are the two still on (CoinMetrics, Dec 30).",
-    "Day 450 after the top, with the close 60.0% below it; the three prior cycles stood at −77.5%, −80.4% and −64.9% on the same day, and three cycles is all there is to compare. The latest Tidemark file is Dec 13, 18 days old."
+    "The market stage is bear (since Dec 18), with 1 of 2 conditions for transition met: capitulation has been seen, and the close is not yet above a rising 200-day average. Only one of six evidence lights is on, exchange balances.",
+    "The monthly RSI closed at 39.1, under the 40.5 of December 2022 and lower than any of the 2015, 2019 and 2022 bottom months; it measures how fast the year fell, and the three earlier lows came near cycle lows, which is not yet known this time.",
+    "The bear-bottom checklist stays at 2 of 8 (200-week average, Fear & Greed); MVRV is 1.00, price exactly on the network's average cost, so that item is a hair from lighting again (CoinMetrics, Dec 31).",
+    "The long-term path had its monthly review: the 'base-case double bottom' weight rose from 33 to 55, 'delayed new low' fell from 40 to 30 and 'shallow pullback' from 27 to 15. It is day 451 after the top with the close 60.5% below it, against −77.5%, −80.4% and −65.2% on the same day of the last three cycles; the latest Tidemark file is Dec 13, 19 days old."
    ]
   },
   "market": {
-   "lead": "Price bounced in a day from the top of its densest trading band to just under the round number, the biggest resting orders on both sides moved up by one to two thousand dollars, and it now sits between $49,000 and $50,000.",
+   "lead": "Price is back in the $49,000 bucket, also the densest level of the volume profile; most of the sell wall overhead was eaten, and in its place a batch of long liquidation prices now sits underfoot.",
    "points": [
-    "The order book shows $252M of asks at the $50,000 level and $208M of bids at $49,000, with Hyperliquid perps the largest venue on both sides, and those can be pulled at any time (snapshot, Dec 31 00:08 UTC).",
-    "The leg that began Dec 5 is +16.1% and only 1.0% under the Dec 9 closing high of $50,430; the line that would end the leg is $42,866. The Sell Pressure Index fell from 63 to 58.",
-    "Short-term holder cost is $57,243, 14.6% above; the 1-week to 1-month holder cost is $46,800, with the close 6.7% above it for a seventh day (Bitview).",
-    "Coins last moved within ±5% of the close are 8.8% of supply, against 13.2% a day earlier: price left the thickest $46,000-48,000 band, and a third fewer coins are crowded near spot."
+    "The leg that began Dec 5 is +14.6% and 2.2% below its $50,430 closing high; the leg's end line is $42,866. The Sell Pressure Index eased from 58 to 55.",
+    "In the order book the $49,000 bucket is the thickest on both sides: $210M of asks and $174M of bids, led by Hyperliquid perps on each and pullable at any time (snapshot, Jan 1 00:08 UTC).",
+    "Short-term holder cost is $57,210, 16.0% above; the 1-week to 1-month holder cost is $46,710, with the close 5.6% above it for an 8th day (Bitview).",
+    "Coins within ±5% of the close are 10.2% of supply, up from 8.8%: price slipped back toward the thickest $46,000-48,000 bucket."
    ]
   },
   "deriv": {
-   "lead": "The shorts that came in on Tuesday were squeezed out in a day, the liquidation prices of the shorts that remain sit just above $50K, and the options side keeps paying up for near-dated protection.",
+   "lead": "Once the shorts above $50K were swept, the liquidation map flipped: what waits to be force-closed near price is now longs, no longer shorts.",
    "points": [
-    "How this ties to today's first finding: perp takers net bought 10,879 BTC after net selling 4,147 the day before; market-wide open interest is 363K BTC, down 1.2% on the day, and buying alongside shrinking positions is shorts buying back (Coinalyze).",
-    "Forced liquidations were $56M of shorts and $14M of longs, the most shorts in any day this week (Coinalyze, excluding Hyperliquid). The five-venue weighted funding rate rose to +9.8% and its 7-day average is +5.9%, mid-range historically.",
-    "The estimated short-liquidation band is $50,700-52,600 (3.3% above the close, about 44K BTC), and within 5% of the close there are 47K BTC above and 9K below. A rise into it would trigger short liquidations, which are market buys and can speed up a rally (Coinalyze estimate; these are modelled positions).",
-    "DVOL is 61.1 and 30-day realized volatility 91.5%, so options are priced 30.4 points under it, a third day in the lowest 2% of the past year; 7-day implied volatility is 1.3 points over 90-day, so the front end is the expensive part. Max pain for the Jan 1 weekly expiry is $48,000 (Deribit)."
+    "How this ties to today's first finding: forced liquidations were $124M of shorts and $40M of longs (Coinalyze, excluding Hyperliquid); perp takers net bought 4,040 BTC and market-wide open interest is 364K BTC, up 0.5% on the day, so new positions came in after the shorts were cleared.",
+    "Estimated liquidations within 5% of the close are 9K BTC above and 23K below, against 47K above and 4K below a day earlier. The brightest band below is $46,400-47,600; a fall into it would trigger long liquidations, which are market sells and could speed up a decline (Coinalyze estimate, not actual positions).",
+    "The five-venue weighted funding rate is +9.9% now and +5.9% on a 7-day average, mid-range historically: longs are paying a bit more, still far from crowded.",
+    "DVOL is 60.5 against 91.5% 30-day realized volatility, so options price 31.0 points under it, still in the lowest 2% of the past year; 7-day implied volatility is back to 1.8 points under 90-day, so the front end is no longer the expensive part (Deribit)."
    ]
   },
   "flows": {
-   "lead": "ETF money paused for a day without turning back to outflows; there were buyers in spot, in small size, and they are not what produced the day's gain.",
+   "lead": "On the day price rose 4% the ETFs took in only about $50M, and spot turned to small selling on Thursday; money did not turn back out, and it did not chase either.",
    "points": [
-    "ETFs had a net outflow of $0.6M on Dec 29, which is flat, and the three-session run of inflows stopped (CoinMarketCap; SoSoValue's count is −$12.6M). The Dec 30 figure is not out yet and no provisional value is added today.",
-    "The 20-session total is −$1.455B, back above the −$1.5B line: the outflow stretch that began Nov 9 ended on Dec 28 after 34 sessions, with a trough of −$6.05B. The 30 days after the five earlier stretches ended went both ways.",
-    "Exchange spot takers net bought 1,514 BTC after two days of net selling; the 7-day total is a net 6,134 BTC bought, nearly all of it on Coinbase (Coinalyze). The Coinbase premium net of USDT was +0.007% on the day and its 7-day average is near zero.",
-    "Realized cap is down 6.77% in 30 days and has shrunk for 48 days; stablecoin supply is $1.7B lower over 30 days. Polymarket prices a January hike at 89.0%, barely higher after the minutes."
+    "ETFs took in a net $51M on Dec 30 (CoinMarketCap; SoSoValue has $53M), with IBIT still a small outflow and nearly all of it going to FBTC. The Dec 31 figure is not out, so no provisional row today.",
+    "The 20-session total is −$1.084B, from −$1.455B; most of the improvement is a large outflow day from a month ago leaving the window. For all of 2026 the funds lost a net $7.38B, the first outflow year since they launched in 2024.",
+    "Exchange spot takers net sold 159 BTC on the day and the 7-day total shrank from 6,134 net bought to 1,367 (Coinalyze). The Coinbase premium net of USDT was +0.002% on the day, close to zero.",
+    "Macro tightened another notch: the 10-year Treasury yield is 5.197% (Investrade, Dec 31) and Polymarket's odds of a January hike rose from 89.1% to 91.6%. Realized cap is −6.69% over 30 days, shrinking for 49 days."
    ]
   },
   "onchain": {
-   "lead": "Half as many coins are being sold at a loss as a week ago and more than half of short-term holders are back in profit; the averages on the long-term holder side are still held down by last week's two large transfers.",
+   "lead": "Loss-sellers keep thinning out and the pullback did not force them back; the long-term holder side threw one new alert today, which comes from last week's two large transfers entering the comparison window.",
    "points": [
-    "How this ties to today's second finding: short-term holders realized 15,599 BTC of losses on the day, against 31,415 a week earlier, and their share in profit went from 45.0% back to 58.6% (CheckOnChain, Bitview, Dec 30).",
-    "STH-SOPR is 0.9858, a 55th day under 1: the short-term holders who do sell are still losing on average, only by less than last week.",
-    "The 7-day average of LTH-SOPR is 0.73, still in the lowest 2% of the past year and held down by the two large batches of Dec 23 and Dec 28; net of batches, 7-day realized losses by long-term holders are $1.00B against $1.05B a day earlier (Bitview).",
-    "The Puell Multiple is 0.77, up from 0.51 a week ago: the price bounce plus faster blocks after the difficulty cut. Hash Ribbons are still in miner capitulation for a 36th day (data to Dec 29), and price is 19.4% under the estimated production cost; the next difficulty adjustment is around Jan 9, estimated at +7.7% (mempool.space)."
+    "Short-term holders realized 14,457 BTC of losses on the day against 27,185 a week ago; 55.5% of them are in profit, and a 1.2% price drop took only 3 points off that (CheckOnChain, Bitview, Dec 31).",
+    "STH-SOPR is 0.9948, below 1 for 56 days and only 0.005 short of it: short-term holders who sell are close to breaking even on average.",
+    "The 7-day average of LTH-SOPR is 0.73, one of the sharpest drops of the past year against 1.11 seven days ago; seven days ago the Dec 23 and Dec 28 batches were not yet in it. The 7-day realized loss net of batches is $1.03B against $1.00B a day earlier, so it has not grown (Bitview).",
+    "Hash Ribbons are in miner capitulation for a 38th day and price is 20.3% under the estimated production cost; 7-day hashrate is up 14.3% on the prior week and the next difficulty adjustment, around Jan 9, is estimated at +8.3% (mempool.space)."
    ]
   },
   "exit": {
-   "lead": "The 200-day average and the price steps are both far from spot, and the framework does nothing today.",
+   "lead": "The 200-day average and the price ladder are both far from price, and the framework does nothing today.",
    "points": [
-    "The 200-day average is $68,099 and the close is 26.7% below it for a 49th day; the average fell $3,402 in 30 days and is still declining.",
-    "MVRV over the prior-cycle peak is 0.365, with the 0.75 line at $102,613; the first price step is $125,000."
+    "The 200-day average is $68,017 with the close 27.5% below it for a 50th day; the average fell $3,386 in 30 days and is still heading down.",
+    "MVRV ÷ the prior-cycle peak is 0.361, the 0.75 line is at $102,596 and the first ladder step is $125,000."
    ]
   }
  },
  "news": [
   {
-   "time": "2026-12-30",
+   "time": "2026-12-31",
    "cat": "Macro",
    "impact": "bear",
    "weight": 2,
-   "title": "Fed December minutes: every participant backed the 25bp hike to 4%-4.25% and two weighed 50bp; almost all saw further hikes as likely, and CME FedWatch puts a January hike at 85%",
-   "source": "Cointelegraph, 2026-12-30",
-   "url": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls",
-   "read": "The minutes were a touch more hawkish than what was priced: most officials said disinflation has stalled, with November PCE at 3.8% year over year, and of 18 officials 9 projected two more hikes in 2027 and 8 projected three. Our readings point the same way: the 2-year yield is 0.58 points above the Fed's upper bound and Polymarket prices a January hike at 89.0%. This is the 'rates are tight' part of the mid-term bearish case, confirmed once more. What changes is the price reaction: BTC did not fall on the release and rose afterwards, which raises the odds that the bad news is already in the price. It does not change the cycle view.",
+   "title": "US stocks fell a fourth straight day into year-end: S&P 500 −0.90%, Nasdaq −0.96%; the 10-year Treasury yield rose 14.1bp to 5.197%, WTI jumped 5.9% to $80.87 and the dollar sits at a 22-month high",
+   "source": "Investrade, 2026-12-31",
+   "url": "https://investrade.com/market-review-december-31-2026/",
+   "read": "The two hours in which BTC slid from $51K back to $49K were the stretch right after the US open: OKX spot hourly closes went from $50,734 to $49,168 between 15:00 and 17:00 UTC. Oil rose on reports that the US is weighing new strikes on Iran, and yields followed rate-hike expectations higher. Our readings point the same way: Polymarket has a January hike at 91.6% and the dollar index at 107.45 is a 52-week high. These are the 'rates are tight' and 'follows stocks down more than up' parts of the mid-term bearish case; on Wednesday BTC rose against stocks, on Thursday it fell back in line. No effect on the cycle call.",
    "module": "flows"
   },
   {
-   "time": "2026-12-30",
+   "time": "2026-12-31",
    "cat": "Macro",
-   "impact": "bear",
+   "impact": "neutral",
    "weight": 1,
-   "title": "US stocks fell a third day: S&P 500 −0.84%, Nasdaq −0.83%; the 10-year yield was 5.055%, the dollar sat at a 22-month high, gold hit its lowest since Nov 25 and WTI lost 3.3% to $76.36",
-   "source": "Investrade, 2026-12-30",
-   "url": "https://investrade.com/market-review-december-30-2026/",
-   "read": "Stocks, gold and oil down together with the dollar at a high is a textbook tightening day, and BTC rose 4.0% through it. Over the past 60 US sessions BTC has fallen 120% as much as the Nasdaq on its down days and risen only 21% as much on its up days (data to Dec 29), so Wednesday was a rare day in the other direction. One day is not a decoupling: the gain came in the three hours after the US close and was driven by short covering. The mid-term 'BTC versus Nasdaq' question stays bearish. It does not change the cycle view.",
+   "title": "US initial jobless claims came in at 188K, against 182K the week before and a 190K consensus; the 4-week average is 186K",
+   "source": "Investrade, 2026-12-31",
+   "url": "https://investrade.com/market-review-december-31-2026/",
+   "read": "No sign of the labor market weakening, which removes one reason for the Fed to pause. For BTC this is background: the 2-year Treasury yield sits 0.73 points above the top of the Fed's target range, so the bond market already prices the next hikes. The next number that can move it is payrolls on Jan 8. No effect on the cycle call.",
    "module": "flows"
   },
   {
-   "time": "2026-12-30",
+   "time": "2026-12-31",
    "cat": "Derivatives",
    "impact": "neutral",
    "weight": 2,
-   "title": "After the minutes BTC first sat at $48,300-48,500 and was quoted at $48,349, up 0.66% on the day, shortly after 5 p.m. ET; it then ran to $49,944 by the UTC close",
-   "source": "The Motley Fool, 2026-12-30",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/30/crypto-market-today-dec-30-bitcoin-holds-above-usd48-000-as-the-fed-signals-more-pain-ahead/",
-   "read": "Nearly all of the day's 4.0% came in the last three hours: the OKX spot hourly line went from $48,279 to $49,998. That is the window after the US close and before Asia opens, when books are thinnest. Our data identifies the buyers: perp takers net bought 10,879 BTC, open interest fell 1.2%, $56M of shorts were liquidated, and spot takers bought only a net 1,514 BTC. A price pushed up by short covering in thin hours gets its test when US stocks and ETFs open.",
+   "title": "BTC reclaimed $50K after the US close: about $42.61M of shorts were liquidated on Binance, Bybit and OKX within an hour, over 98% of liquidations in that window; price cleared the Christmas high of $50,700 and was near $51,500 at publication",
+   "source": "KuCoin Daily Market Report, 2026-12-31",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-31-2026",
+   "read": "This covers the first half of Thursday, written while price was still near $51K, with the caution that 'thin year-end liquidity means spot volume and ETF inflows are still needed to confirm'. Our data fills in the second half: $124M of shorts liquidated over the full day, spot takers net sold 159 BTC, the ETFs took in only $51M the session before, the confirmation never came and the close was back at $49,331. What changes is that a batch of shorts overhead is gone, so the next push up has one fewer source of forced buying.",
    "module": "deriv"
   },
   {
-   "time": "2026-12-30",
+   "time": "2026-12-31",
    "cat": "Flows",
    "impact": "neutral",
    "weight": 1,
-   "title": "US spot BTC ETFs had a net outflow of $12.6M on Dec 29, ending three sessions of inflows: IBIT −$14.1M, FBTC +$13.5M, TBIT −$12.1M (SoSoValue)",
-   "source": "TFTC, 2026-12-30",
+   "title": "US spot BTC ETFs took in a net $53.1M on Dec 30: FBTC +$56.7M, IBIT −$8.7M; December through Dec 30 is a net outflow of about $1.5B (SoSoValue)",
+   "source": "TFTC, 2026-12-31",
    "url": "https://www.tftc.io/bitcoin-etf-flows/december-2026",
-   "read": "Price fell 1.9% on Dec 29 and ETFs gave back very little, with no wave of redemptions, which is a pass. Our CoinMarketCap series shows −$0.6M; the two counts differ by about $12M and both say flat. What changes is the 20-session total, now −$1.455B, which ends the outflow stretch that began Nov 9; what does not change is the scale, with December still more than a billion dollars net negative through Dec 29. The figure for Dec 30, the day price rose 4%, arrives later today.",
+   "read": "On the day price rose 4% the largest fund, IBIT, saw an outflow and the total was barely $50M. Our CoinMarketCap figure is +$51M; the two sources differ by under 5%. That answers the question left open yesterday: there were subscriptions on the big up day, in small size, not enough to count as buyers returning. The last 7 sessions total +$261M, a positive direction; the full year is still a net outflow of $7.38B.",
    "module": "flows"
   },
   {
    "time": "2026-12-30",
-   "cat": "Flows",
-   "impact": "neutral",
-   "weight": 1,
-   "title": "KuCoin daily report: the Coinbase Premium Index has been negative for 98 straight days, the longest run on record",
-   "source": "KuCoin Daily Market Report, 2026-12-30",
-   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-30-2026",
-   "read": "On X this figure has been passed around for two days as 'Americans have sold for 98 days'. We split it in two: the premium before the USDT adjustment has been negative for 21 days in our series at an average of −0.095%, of which −0.096% is USDT itself trading under $1; what remains is +0.0005%, which is zero. The negative reading comes from people turning stablecoins back into dollars, and US and offshore bids are about level. The different day counts are a matter of method; Coinbase spot takers net bought 5,981 BTC in the past 7 days, the opposite of 'the US is selling'.",
-   "module": "flows"
-  },
-  {
-   "time": "2026-12-29",
-   "cat": "Geopolitics",
-   "impact": "neutral",
-   "weight": 1,
-   "title": "The US president said the US and Iran were 'one step away' from a deal on the same day Houthi forces struck several Saudi energy sites and a tanker was attacked near the Strait of Hormuz; he also called the Cuba strikes a first phase",
-   "source": "KuCoin Daily Market Report, 2026-12-30",
-   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-30-2026",
-   "read": "The headlines cut both ways and oil chose the calmer side: WTI fell another 3.3% to $76.36 on Wednesday (Investrade). Cheaper oil helps inflation, but the same day's minutes said disinflation has stalled, and one day of oil does not alter the hiking path. Our fear and greed reading rose from 10 to 19, still extreme fear. Geopolitics added no new pressure on BTC today. It does not change the cycle view.",
-   "module": "market"
-  },
-  {
-   "time": "2026-12-29",
    "cat": "Industry",
    "impact": "neutral",
    "weight": 1,
-   "title": "Kazakhstan launched its first strategic mining project, with the BTC mined going straight into the national crypto reserve",
-   "source": "KuCoin Daily Market Report, 2026-12-30",
-   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-30-2026",
-   "read": "The report gives no hashrate or coin count, so the size is unknown. The point is the direction: a state that mines for itself and does not sell is one more source of hashrate that ignores price. Our miner readings describe a different world: price is 19.4% under the estimated production cost for a 30th day and Hash Ribbons are in capitulation for a 36th. With a state coming in while private miners switch off, difficulty falls by less than price alone would imply. No direct effect on price.",
+   "title": "Bittensor was exploited for about 229,000 TAO (roughly $37M); crypto security losses for 2026 have reached $9.047B, 3.33 times last year's total",
+   "source": "KuCoin Daily Market Report, 2026-12-31",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-31-2026",
+   "read": "The incident itself has nothing to do with BTC; TAO fell nearly 12% in a day. The full-year figure is the part worth reading alongside it: a record loss, about 70% of it from the Binance incident in October. Besides rate hikes, what weighed on BTC this year was doubt about where assets are safe, and December's post-quantum signature debate runs along the same line. No direct effect on our readings.",
+   "module": "market"
+  },
+  {
+   "time": "2026-12-30",
+   "cat": "Regulation",
+   "impact": "neutral",
+   "weight": 1,
+   "title": "South Korea's Fair Trade Commission blocked Naver Financial's roughly $11B acquisition of Dunamu, parent of Upbit; Upbit handles about 70% of Korean crypto trading",
+   "source": "KuCoin Daily Market Report, 2026-12-31",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-31-2026",
+   "read": "This is the main gateway for Korean retail, and a blocked merger does not change trading itself. Our Korea premium averages +1.17% over 7 days, mid-range over four years, so Korean demand is neither overheated nor leaving. No direct effect on price.",
+   "module": "flows"
+  },
+  {
+   "time": "2026-12-30",
+   "cat": "On-chain",
+   "impact": "neutral",
+   "weight": 1,
+   "title": "HashKey completed the first phase of a cold-wallet migration covering 8,000 BTC and 80,000 ETH",
+   "source": "KuCoin Daily Market Report, 2026-12-31",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-31-2026",
+   "read": "Another exchange moving cold wallets at year-end. In per-transaction on-chain data such moves count as old coins sold and rebought; in December several from Binance and Mt. Gox already inflated long-term holders' realized losses and apparent demand. 8,000 BTC is small, and our suspected wallet-move flag needs 100,000 BTC in a day, so this one will not be marked, but it is worth remembering when reading long-term holder numbers for these days.",
    "module": "onchain"
   }
  ],
  "events": [
   {
-   "date": "2026-12-31",
-   "label": "Monthly and yearly close; monthly review of the long-term path; US initial jobless claims (13:30 UTC); follow-ups for the second Dec 24 finding and the second Dec 27 finding expire"
-  },
-  {
    "date": "2027-01-01",
-   "label": "Deribit weekly options expiry (5.4% of open interest); US markets closed; the first Dec 25 finding follow-up expires"
+   "label": "Deribit weekly options expiry (5.5% of open interest); US markets closed; Dec 31 ETF figure due; the first Dec 25 finding follow-up expires"
   },
   {
    "date": "2027-01-03",
-   "label": "Follow-ups for the first Dec 27 finding, the first Dec 29 finding and today's first finding expire; weekly close"
+   "label": "Weekly close; follow-ups for the first Dec 29 finding and the first Dec 30 finding expire"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "First US trading day of the year; today's first finding follow-up expires"
   },
   {
    "date": "2027-01-05",
@@ -187,15 +187,15 @@
   },
   {
    "date": "2027-01-06",
-   "label": "Today's second finding follow-up expires"
+   "label": "The second Dec 30 finding follow-up expires"
   },
   {
    "date": "2027-01-08",
-   "label": "US December nonfarm payrolls (BLS, 13:30 UTC); the second Dec 25 finding follow-up expires"
+   "label": "US December nonfarm payrolls (BLS, 13:30 UTC); Deribit weekly options expiry (3.1% of open interest); the second Dec 25 finding follow-up expires"
   },
   {
    "date": "2027-01-09",
-   "label": "Difficulty adjustment (estimated +7.7%, mempool.space)"
+   "label": "Difficulty adjustment (estimated +8.3%, mempool.space)"
   },
   {
    "date": "2027-01-13",
@@ -203,15 +203,15 @@
   },
   {
    "date": "2027-01-18",
-   "label": "GENIUS Act and FDIC stablecoin rules take effect"
+   "label": "GENIUS Act and FDIC stablecoin rules take effect; New York's stablecoin rules take effect the same day"
   },
   {
    "date": "2027-01-19",
-   "label": "Coinbase expected to finish migrating custodied BTC addresses (Galaxy Research, The Block Research)"
+   "label": "Coinbase expects to finish migrating custodied BTC addresses (Galaxy Research, The Block Research)"
   },
   {
    "date": "2027-01-21",
-   "label": "Comment period closes on the NDRC proposal to widen China's mining ban (media reports, pending official confirmation)"
+   "label": "Comment period closes on the China NDRC proposal to widen the mining ban (media reports, pending official confirmation)"
   },
   {
    "date": "2027-01-27",
@@ -219,91 +219,124 @@
   },
   {
    "date": "2027-01-29",
-   "label": "Deribit monthly options expiry (26.3% of open interest)"
+   "label": "Deribit monthly options expiry (25.8% of open interest)"
   },
   {
    "date": "2027-01-31",
-   "label": "Target date for Bitcoin developers' post-quantum signature draft"
+   "label": "Monthly close; monthly review of the long-term path; target deadline for the Bitcoin developers' post-quantum signature draft"
   },
   {
    "date": "2027-02-26",
-   "label": "Deribit monthly options expiry (9.0% of open interest)"
+   "label": "Deribit monthly options expiry (9.1% of open interest)"
   }
  ],
  "actions": [
   {
    "kind": "watch",
-   "head": "The Dec 30 ETF figure is due today.",
-   "text": "This is the most direct test: whether anyone subscribed on the day price rose 4%. The previous four sessions were +$28M, +$282M, +$148M and −$0.6M (CoinMarketCap), and the number usually lands during Asian hours. Today is also the monthly and yearly close; US stocks trade as normal and are shut on Jan 1, and US initial jobless claims are at 13:30 UTC."
+   "head": "The Dec 31 ETF figure is due today.",
+   "text": "On the last session of the year price slid from $51K back to $49K, and the question is whether ETF holders redeemed along with it. The previous five sessions were +$28M, +$282M, +$148M, −$0.6M and +$51M (CoinMarketCap). US markets are closed today and reopen Jan 4, so there is no new ETF trading before the weekend."
   },
   {
    "kind": "watch",
-   "head": "$50,000 asks and the shorts above them.",
-   "text": "There are $252M of asks at the $50,000 level, $143M of them on Hyperliquid perps, and they can be pulled at any time (snapshot, Dec 31 00:08 UTC). Above that, $50,700-52,600 holds the liquidation prices of an estimated 44K BTC of shorts; a rise into it would trigger short liquidations, which are market buys and can speed up a rally (Coinalyze estimate; these are modelled positions). Below, there are $208M of bids at $49,000."
+   "head": "Long liquidations at $46,400-47,600.",
+   "text": "An estimated 22K BTC of long liquidation prices cluster in this band, 4.8% under the close; a fall into it would trigger long liquidations, which are market sells and could speed up a decline (Coinalyze estimate, not actual positions). Above, the estimated short band has retreated to $51,700-53,400. In the order book the $49,000 bucket holds $174M of bids and $210M of asks, mostly on Hyperliquid perps (snapshot, Jan 1 00:08 UTC)."
   },
   {
    "kind": "watch",
-   "head": "Jan 1 weekly expiry, max pain $48,000.",
-   "text": "It expires at 08:00 UTC on Jan 1 with 5.4% of open interest, and the largest single line is 2,185 BTC of $46,000 puts (Deribit). Spot is two thousand dollars above max pain, and dealer hedging into expiry will chase price: estimated gamma exposure is negative, so dealers buy as price rises and sell as it falls, which widens moves in either direction."
+   "head": "Weekly options expire today.",
+   "text": "Expiry is 08:00 UTC on Jan 1, 5.5% of open interest, max pain $48,500, and the largest line is the $46,000 put at 2,102 BTC (Deribit). Estimated gamma exposure is still negative: dealers have to buy rallies and sell dips, which amplifies moves in either direction. With US markets shut and a weekend ahead, order books will be thinner than usual."
   },
   {
    "kind": "dont",
-   "head": "Don't read a 4% day as buyers returning.",
-   "text": "The buyers were forced: 10,879 BTC of market buying in futures while positions shrank 1.2% and $56M of shorts were liquidated. Spot bought only a net 1,514 BTC and ETFs were flat the session before. Since August 2021, spot and futures have both been net buyers over 7 days 61 times, and price was higher 7 days later in 46% of them, about the same as the 50% for any day."
+   "head": "An intraday move above $50K is no breakout.",
+   "text": "Price spent more than ten hours above $50,430 and closed back at $49,331, so the close made no new high for this bounce. What pushed it up was $124M of forced short covering, while spot takers net sold 159 BTC over the day. Since August 2021 there have been 61 times when spot and futures both net bought over 7 days; price was higher 7 days later in 46% of them, about the same as the 50% for any day."
   },
   {
    "kind": "dont",
-   "head": "Don't read the end of ETF outflows as a low.",
-   "text": "Much of the move back above −$1.5B in the 20-session total is large outflow days from a month ago leaving the window, with little new money behind it. Stretches like this have ended five times since 2025 and the 30 days after went both ways. The thing to watch is whether the daily figures stay positive from here."
+   "head": "The LTH-SOPR drop is not a new wave of selling.",
+   "text": "Top of today's alert list is the 7-day average of LTH-SOPR falling from 1.11 to 0.73. That compares with seven days ago, when the window did not yet hold the Dec 23 and Dec 28 batches; both are in it now. The 7-day realized loss net of batches is $1.03B, about the same as a day earlier. The Dec 28 batch leaves the window on Jan 4."
   },
   {
    "kind": "flip",
-   "head": "A close above $50,430 turns short-term bullish.",
-   "text": "Through Jan 3. A close above $50,430 together with ETF inflows after Dec 30 would mean more than short covering is lifting price, and short-term becomes bullish. A close back under $49,321 would mean the covering ran out with nobody behind it, and short-term goes back to bearish. For the mid-term view to change, the first thing needed is a close above the short-term holder cost of $57,243."
+   "head": "A close above $50,430 ends the bearish view.",
+   "text": "Watch through Jan 4. A close above $50,430 with ETF inflows after Dec 31 would mean buyers beyond short covering, and short-term turns bullish. A close below $48,000 puts the long-liquidation band right underfoot and firms up the bearish view. For the mid-term view to change, first watch for a close above the short-term holder cost at $57,210."
   }
  ],
  "changes": [
   {
-   "dir": "up",
-   "title": "The ETF outflow stretch ended after 34 sessions",
-   "fig": "20-session total −$1.877B → −$1.455B, back above the −$1.5B line; Dec 29 alone was −$0.6M (CoinMarketCap)",
-   "say": "Yesterday's note said the mid-term reason would need replacing once that line was crossed, and today it was: the mid-term sentence now rests on the market stage and the 200-day average. The stretch began Nov 9 and bottomed at −$6.05B on Dec 4, deeper than the May-July one. Ending is different from inflows returning; the last 7 sessions add up to only +$223M."
+   "dir": "down",
+   "title": "2026 closed down 43.6%, the first back-to-back losing years for BTC",
+   "fig": "Yearly: 2025 −6.3% → 2026 −43.6%; December −17.1%; monthly RSI 42.7 → 39.1, below the 40.5 of December 2022",
+   "say": "A year is a calendar cut and changes no call, but it will headline every review for the next week. Of the 13 years from 2013 to 2025, 9 rose, and every down year was followed by an up year until this one. The record-low monthly RSI says the year fell fast; the three earlier monthly RSI lows all came near bear-market lows."
   },
   {
    "dir": "up",
-   "title": "Price closed back above the market's average cost",
-   "fig": "MVRV 0.97 → 1.01; close $48,023 → $49,944, realized price $49,321 (CoinMetrics)",
-   "say": "The Christmas Day attempt lasted one day. If this one holds, the average holder is not in loss and that item leaves the bear-bottom checklist, which went from 3 to 2 today; if it fails, it is one more false break. The long-term sentence is unaffected, since anywhere within 3% of the average cost is the same cheap zone."
+   "title": "The ETF 20-session total narrows again",
+   "fig": "20-session total −$1.455B → −$1.084B; Dec 30 alone +$51M (CoinMarketCap)",
+   "say": "Only $51M came in on the day; most of the $370M improvement is the large Dec 1 outflow leaving the window. What changes is that the mid-term ETF question moves a step closer to turning positive; what does not is the year: a net $7.38B left in 2026, after inflows of $35.5B in 2024 and $21.7B in 2025."
   },
   {
-   "dir": "up",
-   "title": "Fear and greed rose from 10 to 19",
-   "fig": "Fear and Greed Index 10 → 19, against 13 a week ago; 30-day average 10.0 (alternative.me)",
-   "say": "Still extreme fear, only lifted off this month's floor. This item on the bear-bottom checklist stays on. A little less fear points nowhere: when the index was already inside extreme fear, what followed looked like any other period."
+   "dir": "flat",
+   "title": "Monthly review of the long-term path lifts 'base-case double bottom' past half",
+   "fig": "Weights: base-case double bottom 33 → 55, delayed new low 40 → 30, shallow pullback 27 → 15 (December close $49,331)",
+   "say": "This is a mechanical re-weighting on the monthly close: December closed at $49,331, nearest the 'base-case double bottom' path. In plain terms the model now thinks the $43,028 of Dec 5 is more likely the low area of this cycle, with one more retest later; the weight on a further new low is still 30%, so it is not ruled out."
   },
   {
-   "dir": "up",
-   "title": "The big resting orders on both sides moved up",
-   "fig": "Thickest ask level $48,000 ($242M) → $50,000 ($252M); thickest bid level $47,000 ($227M) → $49,000 ($208M) (snapshots, Dec 30 → Dec 31 00:08 UTC)",
-   "say": "Yesterday's asks at $48,000 were either filled or pulled, and a new block went up at the round number; bids followed two thousand dollars higher. Most of these orders are on Hyperliquid perps and can be pulled at any time, so they show where someone is willing to trade today."
+   "dir": "down",
+   "title": "Most of the $50K sell wall was eaten",
+   "fig": "Asks in the $50,000 bucket $252M → $79M; the thickest asks moved to the $49,000 bucket at $210M (snapshot, Dec 31 → Jan 1 00:08 UTC)",
+   "say": "The $252M wall described yesterday was filled or pulled as price went through it on Thursday. The wall is gone and price still did not stay above, so sellers moved down with price and now sit in the current bucket."
+  },
+  {
+   "dir": "flat",
+   "title": "Options stop paying up for the very near term",
+   "fig": "7-day minus 90-day implied volatility: +1.3 points → −1.8 points; DVOL 61.1 → 60.5 (Deribit)",
+   "say": "Yesterday the front end was dearer than the back and worry was concentrated in the near term; with the minutes and year-end past, the curve is back to its normal shape. The 30-day 25-delta risk reversal is still −7.4 points, so downside puts remain the dearer side, just without the urgency."
   }
  ],
  "findings": [
   {
-   "id": "2026-12-30-1",
-   "title": "Tuesday's new shorts were squeezed out in a day, and covering drove the 4%",
+   "id": "2026-12-31-1",
+   "title": "The shorts above $50K were swept and price did not stay",
    "module": "deriv",
-   "chart": "taker",
+   "chart": "liq",
    "signals": [],
    "confidence": "medium",
-   "lean": "neutral",
-   "lean_why": "Forced short covering is one-off buying that ends when it is done; but the liquidation prices of even more shorts sit just above $50K, and a further rise would force another batch. The two roughly cancel.",
-   "what": "Wednesday's rise was driven by shorts buying back, with little new buying behind it: perp takers net bought 10,879 BTC while market-wide open interest fell 1.2% on the same day (Coinalyze, Dec 30).",
-   "why": "The pipeline did not flag this as a signal today; the basis is Coinalyze's daily taker, open-interest and liquidation series plus the OKX spot hourly line. Start with which side moved. Market buys in futures exceeded market sells by ten thousand BTC while positions shrank; new longs would have added to positions, so the buyers were people closing shorts. Forced liquidations were $56M of shorts against $14M of longs, which fits. The shorts that yesterday's first finding described as opened on Tuesday were out within a day. The spot side was small: exchange spot takers bought a net 1,514 BTC, a seventh of the futures figure, and ETFs were flat at −$0.6M the session before. The timing fits too: after the Fed minutes price sat at $48,300-48,500 and was still $48,349 shortly after 5 p.m. ET (The Motley Fool); the gain came in the last three hours before the UTC close, when the OKX spot hourly line went from $48,279 to $49,998, the thinnest hours after the US close. Two things cut against 'only covering'. OKX spot taker buying minus selling totalled +299 BTC in the last two hours, the largest two hours of the week, so someone did follow in spot (OKX only). And the five-venue weighted funding rate rose from +6.9% to +9.8%; if covering had finished with nobody going long, funding would drop, and it went up.",
-   "alt": "The other reading is that this was more than covering and directional buyers used the thin hours: price not falling on bad news (hawkish minutes, a third down day for stocks) is what it looks like when sellers have finished. If it was covering, the buying is done, and once US stocks and ETFs open price slips back under $49,321. If it was new buying, the Dec 30 ETF figure is an inflow, spot takers keep buying, and a close above $50,430 forces out another batch from the estimated 44K BTC of shorts with liquidation prices at $50,700-52,600. Data limits: takers cover USDT perps on Binance, Bybit and OKX only, while open interest covers seven venues; liquidations exclude Hyperliquid, which is where open interest grew most in this bounce; and all of this is one day of data.",
-   "history": "Rallies that start with short covering have not done better or worse than usual afterwards. Spot and perps are both still net buyers over 7 days, a combination seen 61 times since August 2021, with price higher 7 days later in 46% of them against 50% for any day. The 30-day changes in open interest and price are still in the 'positions up, price down' quadrant, where price was higher 30 days later on 42% of 530 days, against 51% normally.",
-   "so": "What changed is the short-term view: yesterday's main bearish reason was that futures buying had turned to selling and the new positions were shorts, and those shorts were forced to buy back within a day, so the reason is gone and short-term moves to neutral. What did not change is the quality of the buying: this bounce has been futures-led since Dec 22 and spot and ETFs have yet to take over, and the close is still under $50,430. The bear stage and the long-term cheap zone are the same as yesterday.",
-   "next": "Through Jan 3: a close above $50,430 means someone is buying beyond the covering and the 'only covering' reading is refuted; a close back under $49,321 means nothing followed the buying and the reading is confirmed.",
+   "lean": "bear",
+   "lean_why": "Shorts forced to buy were the fuel for this rise, and 80% of those within 5% above price are now used up; underfoot there is instead a batch of long liquidation prices, and spot buyers have not taken over.",
+   "what": "Thursday's move through $50K was pushed by short liquidations, and price fell back once they were done: $124M of shorts were force-closed, the most in a day since Dec 22, yet the close was 1.2% lower than the day before (Coinalyze, Kraken, Dec 31).",
+   "why": "The pipeline did not flag this today; the basis is Coinalyze's daily liquidation, taker and open-interest series, OKX spot hourly data and the estimated liquidation map. Start with which side moved. Price jumped from $49,998 to $51,037 in the hour around 00:00 UTC, and KuCoin's report recorded about $42.61M of shorts liquidated on three exchanges in that hour, over 98% of liquidations; for the full day it was $124M of shorts against $40M of longs. Futures takers bought 4,040 BTC more than they sold, well under half of Wednesday's 10,879. Spot did not follow: exchange spot takers net sold 159 BTC over the day, and OKX spot net sold 352 BTC in the two highest-priced hours, 05:00-07:00 UTC, so someone sold into the high (OKX only). Price held near $51K until 15:00 UTC and dropped to $49,168 in the two hours after the US open, on a day when US stocks fell a fourth session and the 10-year Treasury yield rose 14bp (Investrade). The liquidation map fits the idea that the fuel was used up: estimated liquidations within 5% above the close fell from 47K BTC to 9K, and those below rose from 4K to 23K. Two things cut against this reading: market-wide open interest rose 0.5% on the day, so positions were opened after the shorts were cleared; and the five-venue weighted funding rate is +9.9%, above its 7-day average, so part of what was opened is long and the appetite to be long has not faded.",
+   "alt": "Another reading is that this was an ordinary retest: price cleared the prior high, came back to the market's average cost, and still closed above $49,303, a second day without a break, with a sharp US stock decline on the last session of the year adding a push. If it is a retest, price holds above $48,000 around the US open on Jan 4, ETF flows are positive and a close takes back $50,430; if the fuel is spent, there are no forced short buyers, no one takes over in spot, and price slides toward the long liquidation prices at $46,400-47,600. Data limits: liquidations exclude Hyperliquid, one of the venues where open interest grew most in this bounce; the liquidation map is estimated from open interest and assumed leverage; taker data covers three exchanges; and all of it is a single day.",
+   "history": "Days with heavy short liquidations have not been followed by better or worse returns than usual; what matters is who buys afterward. Spot and futures takers have both been net buyers over 7 days, a combination still in place today; it has occurred 61 times since August 2021, and price was higher 7 days later in 46% of them, against 50% for any day. The 30-day change in open interest and price has sat in the 'positions up, price down' quadrant for 19 days; across 530 such days, price was higher 30 days later in 42%, against 51% normally.",
+   "so": "What changes is the short-term view: it went to neutral yesterday because a batch of shorts still sat above $50K and another rise would force more buying; that batch was used today and price did not stay, so short-term goes back to bearish with low conviction. The second Dec 27 finding read 'futures buying cannot push through $50K, with sellers waiting above'; intraday it did push through, and the close still did not. What does not change is below: short-term holders' loss-selling keeps fading, and the block of last month's buyers at $46,000-48,000 is still in profit; the bear stage and the long-term cheap zone are the same as yesterday.",
+   "next": "Through Jan 4: a close below $48,000 means no one took over after the move through $50K and price is heading for the long-liquidation band, confirming the call; a close above $50,430 means buyers beyond short covering, refuting it.",
+   "check": [
+    {
+     "path": "price.bar.c",
+     "op": "<",
+     "value": 48000,
+     "by": "2027-01-04",
+     "means": "confirm",
+     "label": "Close below $48,000"
+    },
+    {
+     "path": "price.bar.c",
+     "op": ">",
+     "value": 50430,
+     "by": "2027-01-04",
+     "means": "refute",
+     "label": "Close above $50,430"
+    }
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "2026-12-30-1",
+   "title": "Tuesday's new shorts were squeezed out in a day, and covering drove the 4%",
+   "since": "2026-12-30",
+   "status": "open",
+   "say": "Still open and $10 from confirming: the close is $49,331, the confirm line is back below $49,321 and the refute line is above $50,430. Price reached $51,674 intraday and the close did not keep it; today's first finding picks it up. Deadline Jan 3.",
    "check": [
     {
      "path": "price.bar.c",
@@ -311,7 +344,7 @@
      "value": 49321,
      "by": "2027-01-03",
      "means": "confirm",
-     "label": "Close back under $49,321"
+     "label": "Close back below $49,321"
     },
     {
      "path": "price.bar.c",
@@ -326,22 +359,9 @@
   {
    "id": "2026-12-30-2",
    "title": "Half as many coins are being sold at a loss as a week ago",
-   "module": "onchain",
-   "chart": "sthpnl",
-   "signals": [
-    "jump:sth-loss:down",
-    "streak:sopr-below",
-    "combo:cluster:holders"
-   ],
-   "confidence": "medium",
-   "lean": "bull",
-   "lean_why": "The supply that sells even at a loss has halved, so there is less selling overhead on a bounce; past retreats in loss-selling were followed by both outcomes, so it does not say the low is in.",
-   "what": "The wave of loss-selling by short-term holders has receded: they realized 15,599 BTC of losses on the day against 31,415 a week ago, half as much (CheckOnChain, Dec 30). It is the largest 7-day drop of the past year.",
-   "why": "Start with which side moved. Realized profit by short-term holders fell only 6.5% in a week, from 3,654 to 3,418 BTC, which is nearly unchanged; the loss side is what moved, so this is fewer people selling at a loss, and profit-takers have yet to show up. Three separate sources agree. On Bitview's measure short-term holders realized $408M of losses on the day and the intensity z-score is −0.39, under the norm of the past three months; concentrated loss-selling ended on Dec 18 and has not returned in 12 days. CoinMetrics' network-wide net realized P/L sums to −$3.2B over the past 7 days against −$17.2B over the 7 before. On the price side, the share of short-term holders in profit has gone from 1% on Dec 4 back to 58.6%, and people who are not under water have no loss to take. Against it stands STH-SOPR at 0.9858, a 55th day under 1: the short-term holders who are still selling lose on average, so loss-selling is lower but has not stopped.",
-   "alt": "The other reading is that losses fell only because price bounced: the close was near $47,000 a week ago and is $49,944 now, so the same people sell at a higher price and book smaller losses whatever their urge to sell. If losses stay small when price goes back under $46,800, sellers really have thinned out; if they grow again with the drop, the fall was just price. Data limits: CheckOnChain's series is smoothed; it is per-UTXO with no entity clustering, and five days between Dec 10 and Dec 23 are flagged as suspected wallet moves, with the week-ago figure of 31,415 BTC falling on the last of them (Dec 23), so the base may be inflated.",
-   "history": "A weekly drop this large in short-term holder realized losses has happened only 3 times in the past year: price fell 25.0% in the 30 days after May 6, 2026, and rose 6.2% and 3.6% after Jul 20 and Aug 21. The sample for the end of concentrated loss-selling is larger: for the cases since 2012 with the close under the 200-day average, what followed was about the same as for any day.",
-   "so": "What changed is the supply side: the 30,000 to 40,000 BTC a day of loss-selling seen in the first half of December is down by half, and for price to go lower a new group has to be willing to sell at a loss. The block of short-term holders at $46,000-48,000 in yesterday's second finding is back in profit as a whole today, so the support reading holds for now. What did not change is the buying: fewer sellers is not the same as buyers arriving, and realized cap is still shrinking 6.77% over 30 days. This moved the short-term sentence a step from bearish toward neutral; mid-term and long-term stay put.",
-   "next": "Through Jan 6: STH-SOPR back at 1 or above means short-term sellers as a group are no longer losing and the wave is over, which confirms it; realized losses by short-term holders back above 25,000 BTC in a day means loss-selling is growing again, which refutes it.",
+   "since": "2026-12-30",
+   "status": "open",
+   "say": "Still open and moving toward confirmation: STH-SOPR is 0.9948 against a confirm line of 1; short-term holders realized 14,457 BTC of losses on the day, less than yesterday and far from the 25,000 refute line. Price gave back 1.2% and losses did not grow with it. Deadline Jan 6.",
    "check": [
     {
      "path": "onchain.metrics.sth-sopr.value",
@@ -357,18 +377,16 @@
      "value": 25000,
      "by": "2027-01-06",
      "means": "refute",
-     "label": "Short-term holder realized losses back above 25,000 BTC in a day"
+     "label": "Short-term holders' daily realized loss back above 25,000 BTC"
     }
    ]
-  }
- ],
- "followups": [
+  },
   {
    "id": "2026-12-29-1",
    "title": "Futures buying that drove the bounce has left, and the new positions are mostly shorts",
    "since": "2026-12-29",
    "status": "open",
-   "say": "Still open and heading toward refuted: perp takers are a net 22,401 BTC bought over 7 days, where the confirm line is a drop below zero; the close of $49,944 is $486 from the refute line of $50,430. Tuesday's new shorts were forced to buy back on Wednesday, which today's first finding picks up. Deadline Jan 3.",
+   "say": "Still open with neither line touched: the 7-day perp taker total is 20,168 BTC net bought against a confirm line of below zero; the close is $49,331 against a refute line of $50,430. Thursday's futures buying was still 4,040 BTC, well under half of Wednesday's. Deadline Jan 3.",
    "check": [
     {
      "path": "deriv.taker.perp.d7",
@@ -376,7 +394,7 @@
      "value": 0,
      "by": "2027-01-03",
      "means": "confirm",
-     "label": "Perp taker 7-day total back below zero"
+     "label": "7-day perp taker total back below zero"
     },
     {
      "path": "price.bar.c",
@@ -389,18 +407,11 @@
    ]
   },
   {
-   "id": "2026-12-29-2",
-   "title": "A quarter of short-term holders sit in the $2,000 below; only a drop into it shows whether it holds",
-   "since": "2026-12-29",
-   "status": "confirmed",
-   "say": "Confirmed within a day: 58.6% of short-term holders are in profit, past the 55% confirm line. Price never fell into the $46,000-48,000 band, and the intraday low of $47,626 was bought; short-term holders realized 15,599 BTC of losses, far from the 30,000 refute line. The block held this time."
-  },
-  {
    "id": "2026-12-28-1",
    "title": "Long-term holders' $1.85B one-day loss was mostly Mt. Gox moving wallets",
    "since": "2026-12-28",
    "status": "open",
-   "say": "Still open and heading toward confirmed: 7-day realized losses net of large batches are $1.00B, lower for a second day, against a refute line of $2B; the 7-day average of LTH-SOPR is 0.73 against a confirm line of 0.9, and that transfer only leaves the window on Jan 4. Deadline Jan 5.",
+   "say": "Still open: the 7-day realized loss net of large batches is $1.03B against $1.00B a day earlier, far from the $2B refute line; the LTH-SOPR 7-day average is 0.73 against a confirm line of 0.9, and that batch only leaves the window on Jan 4. Long-term holders realized $0.51B of losses today. Deadline Jan 5.",
    "check": [
     {
      "path": "onchain.metrics.lth-sopr.ma7",
@@ -416,7 +427,7 @@
      "value": 2000,
      "by": "2027-01-05",
      "means": "refute",
-     "label": "Long-term holder 7-day realized losses (net of large batches) above $2B"
+     "label": "Long-term holders' 7-day realized loss (net of large batches) above $2B"
     }
    ]
   },
@@ -424,33 +435,15 @@
    "id": "2026-12-27-1",
    "title": "New buyers are packed into $44,000-48,000, which is both support and supply",
    "since": "2026-12-27",
-   "status": "open",
-   "say": "Still open and close: short-term holders realized 15,599 BTC of losses against a confirm line of 15,000; the close of $49,944 is further from the $46,000 refute line. Deadline Jan 3.",
-   "check": [
-    {
-     "path": "onchain.sth_pnl.loss",
-     "op": "<",
-     "value": 15000,
-     "by": "2027-01-03",
-     "means": "confirm",
-     "label": "Short-term holder realized losses below 15,000 BTC in a day"
-    },
-    {
-     "path": "price.bar.c",
-     "op": "<",
-     "value": 46000,
-     "by": "2027-01-03",
-     "means": "refute",
-     "label": "Close below $46,000"
-    }
-   ]
+   "status": "confirmed",
+   "say": "Confirmed: short-term holders' daily realized loss is 14,457 BTC, under the 15,000 confirm line; the close of $49,331 never touched the $46,000 refute line. The block of last month's buyers was not forced to sell this week, so it counts as support for now. Whether it turns into supply is what today's first finding tracks with $48,000."
   },
   {
    "id": "2026-12-27-2",
    "title": "Futures buying cannot get through $50K with sell orders resting above",
    "since": "2026-12-27",
    "status": "open",
-   "say": "Still open with one day left and neither line touched: the close is $49,944, with confirmation at a close under $48,000 and refutation at a close above $50,430. Two days ago it was $23 from confirmed and today it is $486 from refuted; the $50,000 asks are still there at $252M. Deadline Dec 31.",
+   "say": "Today is the last day and neither line was touched: the close is $49,331, the confirm line is a close below $48,000 and the refute line a close above $50,430. Price pushed through to $51,674 intraday and closed back under; on a closing basis the title held to the final day. It will be marked expired tomorrow.",
    "check": [
     {
      "path": "price.bar.c",
@@ -471,18 +464,11 @@
    ]
   },
   {
-   "id": "2026-12-26-1",
-   "title": "On the day price fell back under the average cost, the sellers were in futures",
-   "since": "2026-12-26",
-   "status": "confirmed",
-   "say": "Confirmed on the last day of the window: the close of $49,944 is back above the $49,477 confirm line. Yesterday's note said this would probably expire, and that call missed. The original reading was that the selling was in futures, spot had not followed, and price would come back; it came back through futures as well, with shorts forced to buy. Short-term holders realized 15,599 BTC of losses, nowhere near the refute line."
-  },
-  {
    "id": "2026-12-25-1",
    "title": "Buying arrived from two places for two days and price got back above the market's average cost",
    "since": "2026-12-25",
    "status": "open",
-   "say": "Still open and back on the confirming side: the close is $49,944 against a confirm line of $50,430; the 7-day exchange spot taker total recovered from a net 2,667 BTC bought to 6,134, with the refute line at zero. Price closed back above the market's average cost today. Deadline Jan 1.",
+   "say": "Still open with one day left: the close is $49,331 against a confirm line of $50,430; the 7-day exchange spot taker total is 1,367 BTC net bought, down from 6,134 yesterday and much nearer the refute line of zero. Deadline Jan 1.",
    "check": [
     {
      "path": "price.bar.c",
@@ -498,7 +484,7 @@
      "value": 0,
      "by": "2027-01-01",
      "means": "refute",
-     "label": "Exchange spot taker 7-day total back below zero"
+     "label": "7-day exchange spot taker total back below zero"
     }
    ]
   },
@@ -507,7 +493,7 @@
    "title": "Options price volatility thirty points under realized, and protection got 13% cheaper in a week",
    "since": "2026-12-25",
    "status": "open",
-   "say": "Still open: 30-day realized volatility is 91.5% against a confirm line of 75%; DVOL is 61.1 against a refute line of 65. The gap between priced and realized is 30.4 points, a third day in the lowest 2% of the past year, and a 4% day pushed realized a little higher. Deadline Jan 8.",
+   "say": "Still open: 30-day realized volatility is 91.5% against a confirm line of 75%; DVOL is 60.5 against a refute line of 65. The gap between priced and realized is 31.0 points; the big down days of early December only start leaving the 30-day window in early January. Deadline Jan 8.",
    "check": [
     {
      "path": "price.vol.rv30",
@@ -532,7 +518,7 @@
    "title": "More than half of short-term holders are back in profit and loss-selling is at the low of this move",
    "since": "2026-12-24",
    "status": "open",
-   "say": "Still open with one day left: both halves of the title are true again today, with 58.6% of short-term holders in profit and 15,599 BTC of realized losses, the lowest of this move. STH-SOPR is 0.9858 against a confirm line of 1, and making up 0.014 in a day is a stretch. Deadline Dec 31.",
+   "say": "Today is the last day and it did not get there: STH-SOPR is 0.9948 against a confirm line of 1, 0.005 short; short-term holders' daily realized loss of 14,457 BTC is again the lowest of this wave and far from the 40,000 refute line. The direction was right throughout, SOPR just has not crossed 1; it will be marked expired tomorrow, and the second Dec 30 finding keeps tracking the same line through Jan 6.",
    "check": [
     {
      "path": "onchain.metrics.sth-sopr.value",
@@ -548,31 +534,31 @@
      "value": 40000,
      "by": "2026-12-31",
      "means": "refute",
-     "label": "Short-term holder realized losses back above 40,000 BTC in a day"
+     "label": "Short-term holders' daily realized loss back above 40,000 BTC"
     }
    ]
   }
  ],
  "research": {
-  "summary": "No new Glassnode issue; the latest is still The Week On-chain 'Range High' of Dec 29. CryptoQuant has two new Dec 30 notes: futures-side demand is still negative, and on-chain readings are as cold as at past bear lows, both in line with our read of a futures-led short term and a long-term bottom zone. No issue after Dec 29 was found from K33, Bitfinex Alpha or CoinShares' weekly flows; Coinbase Institutional's latest is Dec 17.",
+  "summary": "No new Glassnode issue; the latest is still The Week On-chain 'Range High' of Dec 29. CryptoQuant has two new notes dated Dec 31: one calls Thursday a breakout that fell short, the other counts the most coins sent to Binance at a loss in three years during December, both in line with our read that the move through $50K did not hold and that sellers are mostly realizing losses but thinning out. K33, Coinbase Institutional and CoinShares have nothing newer than Dec 29.",
   "items": [
    {
     "source": "CryptoQuant",
-    "title": "Bitcoin futures demand remains in negative territory",
-    "date": "2026-12-30",
-    "url": "https://cryptoquant.com/insights/quicktake/6b35133b2d2f5d219025d461-Bitcoin-futures-demand-remains-in-negative-territory",
+    "title": "Bitcoin Breakout Falls Short at $51,670: Triangle Intact",
+    "date": "2026-12-31",
+    "url": "https://cryptoquant.com/insights/quicktake/6b3685dcf9c4a13dccf24189-Bitcoin-Breakout-Falls-Short-at-51670-Triangle-Intact",
     "access": "full",
-    "points": "New. Its futures demand gauge read −233K the day before, 5K better than the prior day and slowly recovering; spot demand is positive but includes whale wallet migrations. Conclusion: the trend does not reverse until the downward pressure from futures fades, and a full rally waits for futures demand to turn positive.",
-    "meaning": "Same direction as today's first finding: the futures side has not turned net long, and Wednesday's buying was short covering. Its warning that spot demand is inflated by wallet moves applies to our apparent demand as well, which is why it was not used as evidence of buying today. The methods differ, so the numbers are not compared in size."
+    "points": "New. Price cleared $50,600 and reached about $51,670, but the breakout was 'not convincing' and price is back inside the ascending triangle drawn on Dec 28. Next to watch is rising support at $46,600-47,700; a daily close above $53,000 is needed for a valid breakout, and a break and hold below $44,400 invalidates the pattern. Its stance is neutral with a bullish lean.",
+    "meaning": "Its description of the facts matches today's first finding: through, and not held. Its $46,600-47,700 support zone is the same area as our 1-month holder cost at $46,710 and the estimated long-liquidation band at $46,400-47,600. The difference is the lean: it reads the pattern and tilts bullish; we look at who is buying, and with shorts done covering and spot not taking over, short-term is bearish."
    },
    {
     "source": "CryptoQuant",
-    "title": "Bitcoin's Coldest On-Chain Readings May Be Telling Us Something About 2027",
-    "date": "2026-12-30",
-    "url": "https://cryptoquant.com/insights/quicktake/6b353bc6a8f4053213c35f71-Bitcoins-Coldest-On-Chain-Readings-May-Be-Telling-Us-Something-About-2027",
+    "title": "Bitcoin inflows to Binance at a loss hit a 3-year high amid a 67% drawdown",
+    "date": "2026-12-31",
+    "url": "https://cryptoquant.com/insights/quicktake/6b36289ca8f4053213c36e52-Bitcoin-inflows-to-Binance-at-a-loss-hit-a-3-year-high-amid-a-67-drawdown",
     "access": "full",
-    "points": "New. Most of twelve on-chain indicators sit at weak readings seen in late bear markets; about 61.4% of circulating supply was at a loss in mid-December, above the levels at the 2018 and 2022 lows; sellers have shifted from profit-takers to holders willing to take large losses. Conclusion: long-term risk-reward is entering one of the better phases of this cycle, though past bottoming took months and often included further declines.",
-    "meaning": "The same case as our long-term bullish view, caveat included: inside the cheap zone price can still fall further. Its 61.4% is a mid-December figure; our share of supply in profit is back at 55.3% today, so under half is at a loss and that extreme has passed (different methods)."
+    "points": "New. About 211K BTC were sent to Binance at a loss in December against about 30K in profit, 87.6% at a loss and the most in any month for three years; the 2018 peak was 282K and the FTX month in 2022 was 464K. Its conclusion: this is the bear-market phase that shakes out the weakest holders, which in the past helped later recoveries stand on firmer ground.",
+    "meaning": "Same direction as our sell-pressure page: December's selling was mostly at a loss, and 30-day net realized P/L is −7.23% of market cap, in the lowest 2% of four years. Its figure is a full-month total; our daily series shows the peak in mid-month, with short-term holders' daily realized loss down from 50K BTC to 14K. Different methods, so the numbers are not compared in size."
    },
    {
     "source": "Glassnode",
@@ -580,8 +566,8 @@
     "date": "2026-12-29",
     "url": "https://research.glassnode.com/the-week-onchain-week-52-2026/",
     "access": "full",
-    "points": "No new issue, already cited: price tested the top of December's range near $51K and fell back to $48K; 4-hour resistance is $48.7K-51K and the support band is $41K-42.5K. The pre-Christmas rise was led by perps. Conclusion: neutral inside $41K-51K with a constructive lean near the top; a break needs acceptance above $51K plus sustained spot and ETF inflows.",
-    "meaning": "Price is back at the top it describes. Its breakout condition matches today's 'changes the view' item: clearing the level has to come with spot and ETF money. Its $51K is intraday and our $50,430 is a close, and they are the same barrier."
+    "points": "No new issue, cited before: price tested the top of the December range near $51K and fell back to $48K; 4-hour resistance is $48.7K-51K and the support band is $41K-42.5K. Conclusion: neutral between $41K and $51K; a hold above $51K with sustained spot and ETF inflows would count as a breakout.",
+    "meaning": "Thursday tested that upper edge again, cleared $51K intraday, did not hold it, and neither spot nor ETFs followed. By its conditions this is not a breakout and the range is still $41K-51K."
    },
    {
     "source": "Glassnode",
@@ -589,8 +575,8 @@
     "date": "2026-12-28",
     "url": "https://research.glassnode.com/btc-market-pulse-week-53-2026/",
     "access": "full",
-    "points": "No new issue, already cited: spot and perp buying produced a recovery and futures open interest is the highest since October 2025; realized cap is down 6.6% on the month and active addresses are the lowest since 2020. Conclusion: buying produced a recovery, and the base underneath has not been rebuilt.",
-    "meaning": "Still the picture today: price is back at the edge of $50K while realized cap is down 6.77% in 30 days and has shrunk for 48 days. The 'base' it means is, for us, ETF and spot money, and neither moved much today."
+    "points": "No new issue, cited before: spot and perp buying produced a recovery, and futures open interest is the highest since October 2025; realized cap is −6.6% on the month and active addresses are the lowest since 2020. Its conclusion is that buying produced a recovery while the base underneath has not been rebuilt.",
+    "meaning": "Still the picture today: realized cap is −6.69% over 30 days and has shrunk for 49 days, while market-wide open interest of 364K BTC is in the top 1% since 2021. With that many positions and no money coming in, price backs off at the first touch above $50K."
    },
    {
     "source": "K33 Research",
@@ -598,40 +584,9 @@
     "date": "2026-12-28",
     "url": "https://k33.com/research/articles/2026-year-in-review",
     "access": "full",
-    "points": "No new issue, already cited: BTC fell 47% this year and exchange-traded products saw net outflows of more than 157K BTC; it thinks BTC has bottomed and expects a return above the 200-week average relatively early in 2027.",
-    "meaning": "The yearly candle closes today, and our year-to-date figure is −42.9%. The 200-week average is $68,839 with the close about 27% below; getting back there first means clearing the short-term holder cost of $57,243."
+    "points": "No new issue, cited before: BTC fell 47% this year and exchange-traded products saw net outflows of more than 157K BTC; it thinks BTC has bottomed and expects it back above the 200-week average fairly early in 2027.",
+    "meaning": "The year is now closed and our figure is −43.6%; US spot ETFs lost a net $7.38B over the year. The 200-week average is $68,839, with the close about 28% below it; getting back there means first clearing the short-term holder cost at $57,210."
    }
   ]
- },
-  "cards": {
-    "dawn": "Valuation is in the cheapest part of the cycle, a bottom zone. Past stretches here were all higher a year later, but only about three cycles compare. The trend still points down, so this could last months.",
-    "avgd": "Price is in the cheap zone, not a confirmed bottom. From levels this low, 93% of days were higher a year later. Paper profits are as thin as in late bear markets, which often still had one more drop.",
-    "p20": "Still far from a top: price would need about $102.6K to reach the warning line, and the three signals that lit up at the 2025 top are cold. Only two tops compare, and none of this says the bottom is in.",
-    "blist": "Not yet the full picture of past bear lows, which met 6 to 7 of these eight conditions; today it is fewer than half. Many long-term holders are underwater, but over half of all coins are still in profit.",
-    "mvrvh": "By the calendar a low is due; by valuation it is not there yet. The last three cycles bottomed at 0.56–0.75 times the market's average cost, while this one has only reached 0.83. Three cycles is a thin guide.",
-    "simd": "Today looks most like November 2022, near the last bear market low. All five closest matches were higher a year later, but the 2014 one first fell another 45%. The method has not beaten guessing up every day.",
-    "levels": "Price is still below most cost lines. Overhead sit short-term holders at $57.2K and active investors at $67.9K, both groups at a loss. Past cases like this did about as well as usual 60 days later.",
-    "urpd": "Support is close and the next big block overhead is far: 46K–48K sits just below, 80K–82K well above. Part of the lower block looks like wallet moves, not new buyers, so support may be thinner than it appears.",
-    "strike": "Price sits between two crowded strikes for the March 26 expiry: calls peak at $65,000 and puts at $40,000. Max pain is above the market, but evidence that it pulls price is thin, so there is no direction here.",
-    "legs": "The rise from the December 5 low is still going, though smaller than most past ones. Price also holds above $45,750, the busiest level of the last 20 days. A close at $42,866 would end this leg.",
-    "bookimb": "Resting bids and asks are close to even, less bid-heavy than the past week's average, and within 5% of price there are more asks. Bids led on 72 of 86 days, but orders can be pulled, so this gives no direction.",
-    "pullback": "Pullback pressure is moderate: fewer than half the conditions are met, though a companion chart shows selling still building. When the first three all held, only 6 of 14 cases were higher 30 days later.",
-    "profit": "Somewhat more recent buyers are in profit than at a loss, a middle zone with neither panic nor comfort. Suspected wallet moves booked at $44.0K–$47.6K flatter the profit share, so it gives no direction.",
-    "sopr": "Recent buyers have been selling at a loss for over seven weeks, though the worst day is probably past: losses still far exceed gains, by less than a week ago. Sellers back at break-even would end this phase.",
-    "rpl": "In the bottom zone of past cycles, but unconfirmed. Loss-taking still far outweighs profit-taking; the last 7 days are milder than the last 30, yet the one-year ratio has not turned up. That turn usually comes late.",
-    "miners": "Miners are still losing money on power. Hashrate rose this week but its monthly average is low, and rigs like the S19j Pro run at a loss. Difficulty is set to rise about 7.7%, squeezing income further.",
-    "oldpl": "Long-held coins are not rushing to cash in gains: the latest day is close to a normal one this past year and far below the December 20 peak. Spikes are often one or two wallet moves, so this gives no direction.",
-    "etf": "Fund demand has improved in the short run: the last 5 sessions total an inflow, though the last 20 still show about $1.5B out. Past cases like this rose 62% of the time in 30 days versus 41%, from only 5 stretches.",
-    "pr-us": "US buyers are neither keener nor weaker than those overseas: the negative premium usually quoted is almost all USDT trading under $1. Korea is not chasing, and some in Asia are cashing out. No region is rushing in.",
-    "ad": "Demand has no clear direction. Excluding wallet moves, the 30-day reading is at the strong end since 2020, but the one-year figure is negative. Money is not following: realized cap has shrunk for 48 days.",
-    "whale": "Large holders added slightly this month, but only the 1K–10K BTC tier is behind it; the 100–1K tier's drop nearly cancels it out. Long-term holders are still reducing. A negative 30-day total would undo this.",
-    "svd": "Buyers had the upper hand this week: on OKX sellers led on only 2 of 7 days. Over 30 days, though, large orders were still selling while small and mid-size ones bought. A negative 7-day total would end the edge.",
-    "stk": "BTC is weaker than the markets around it: it trails stocks and gold over two months, and follows Nasdaq less on up days than on down days. Past cases like this rose only 28% of the time in 60 days, versus 50%.",
-    "ssro": "Stablecoins look plentiful next to BTC mostly because BTC got cheaper, not because new money came in: supply fell $1.7B in 30 days. Past days in this zone were higher 58% of the time after 90 days, about normal.",
-    "fh": "Longs pay a modest fee, so leverage is not crowded, but it has not been flushed out either: open positions grew 5.9% in 30 days while price fell. Past readings like this led to about normal results 30 days on.",
-    "vol": "Options price in smaller swings than the recent actual ones, yet expectations remain high for the past year. The 7-day figure is slightly above the 90-day, so worry is near-term. This is about size, not direction.",
-    "oi": "Options positions are heaviest at the March 26 expiry, with January 29 close behind. Recent premium spending favors upside bets, but downside protection still costs more. Both sides are active, with no clear direction.",
-    "fng": "The market is still in extreme fear, only a little calmer than a week ago. Fear is not a bottom signal: after first entering this zone, price rose in 7 of 17 cases 30 days later. Later weeks did about as usual.",
-    "basis3m": "Demand for leveraged longs is cool: buying spot and selling futures earns only slightly more than 2-year Treasuries, and less than 30 days ago. Past results change with the method, so this gives no direction."
-  }
+ }
 }
