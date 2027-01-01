@@ -1871,6 +1871,9 @@ try:
         json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_tops'], (R.get('moves') or {}).get('days'), ((R.get('bvx') or {}).get('tiers') or {}).get('rows') or [],
         errors, lambda s_: _mm31.fred(get, s_), (opt or {}).get('result'), now, bars[-1]['c'])
 except Exception as e: errors.append(f'ideas_1231 {e}')
+# G9g-5c. 2027-01-01 運營 chart-ideas.md 12/31–01/01 那批（ideas_0101.py）：各家成交量、主動買賣失衡率、100 個月均線。各自失敗只是少一個檢視或讀數
+try: R['i01'] = __import__('ideas_0101').run(globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, LAST, errors)
+except Exception as e: errors.append(f'ideas_0101 {e}')
 # G9g-6. 2026-12-24 現貨成交量加上 ETF（vol_etf.py，svol 卡的第二個檢視）：Coinbase 約 11 次、Bitstamp 4 次、Bitfinex 1 次、Yahoo 11 次。失敗只是沒有這個檢視（build.py 沿用最多 4 天前的）
 try:
     R['vol_etf'] = __import__('vol_etf').run(LAST, globals().get('PXC') or {b_['d']: b_['c'] for b_ in bars}, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'model.json')))['cycle_bottoms'])
