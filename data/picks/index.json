@@ -1,16 +1,16 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "captions": true,
  "picks": [
   {
-   "id": "flows/etf",
-   "chart": "data/picks/flows-etf.png",
-   "chart_en": "data/picks/flows-etf-en.png",
+   "id": "onchain/sopr",
+   "chart": "data/picks/onchain-sopr.png",
+   "chart_en": "data/picks/onchain-sopr-en.png",
    "name": {
-    "zh": "現貨 ETF 每日淨流量",
-    "en": "Spot ETF daily net flows"
+    "zh": "短期持有者 SOPR（已花費產出利潤率）",
+    "en": "Short-Term Holder SOPR"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=etf"
+   "link": "https://daybreak.aronlab.dev/app/?k=sopr"
   }
  ]
 }
