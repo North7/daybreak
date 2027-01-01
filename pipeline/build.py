@@ -146,6 +146,9 @@ for _k, _n in (('strc', 7), ('loan', 5), ('ibsi', 35)):   # 2026-12-25 new_1225.
 out['flows']['i31'] = dict(td.get('i31') or {})   # 2026-12-31 ideas_1231.py：今天沒抓到的那幾項各自沿用上一份的（最多晚 4 天；一週一次的 fedten、worst 放寬到 12、11 天，圖上的日期照實寫）
 for _k, _o in ((_ol.get('flows') or {}).get('i31') or {}).items():
     if _o and not out['flows']['i31'].get(_k) and (dt.date.fromisoformat(td['bar_date']) - dt.date.fromisoformat(_o['date'])).days <= {'fedten': 12, 'worst': 11}.get(_k, 4): out['flows']['i31'][_k] = dict(_o, stale=True)
+out['flows']['i01'] = dict(td.get('i01') or {})   # 2027-01-01 ideas_0101.py：成交量和失衡率講的是當天，只沿用 2 天；100 個月均線一個月才變一次
+for _k, _o in ((_ol.get('flows') or {}).get('i01') or {}).items():
+    if _o and not out['flows']['i01'].get(_k) and (dt.date.fromisoformat(td['bar_date']) - dt.date.fromisoformat(_o['date'])).days <= {'ma100': 31}.get(_k, 2): out['flows']['i01'][_k] = dict(_o, stale=True)
 out['onchain']['moves'] = td.get('moves')   # 2026-12-18 疑似搬錢包日（move_days.py）：rloss、lthrl、agepl 的讀數和每日寫稿用
 if td.get('stress'): out['chips']['stress'] = td['stress']   # 2026-11-07 賣壓累積與動能品質（本站自製，取代 11/05 的短期壓力分數）
 if out['flows'].get('premium3') is not None: out['flows']['premium3']['usdt_hist'] = [[dn(x['date']), x['usdt_prem']] for x in idx if x.get('usdt_prem') is not None]

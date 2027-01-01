@@ -487,6 +487,24 @@ _ch32 = [dict(groups=[dict(charts=[dict(k=k, modes=[]) for k in ('sthgap', 'rlos
 _pg32.apply({}, lambda d: 0, _ch32); _pg32.apply(dict(flows=dict(i31=dict(etfyear=None, wkbuy=None))), lambda d: 0, _ch32)
 eq('資料整份沒有、或某幾項是空的：頁面不加檢視、也不會壞', [(c['k'], len(c['modes'])) for c in _ch32[0]['groups'][0]['charts']], [(k, 0) for k in ('sthgap', 'rloss', 'etf', 'fedx', 'wkst', 'blist')])
 
+# ── 33. 運營點子 01/01 那批（ideas_0101.py）：合計和一家分得開；失衡率照定義；集中在一小時認得出來；均線兩種算法；資料缺了頁面照樣出得來 ──
+import ideas_0101 as _i33
+_D33 = [_i33.A('2025-09-01', i) for i in range(480)]; _l33 = _D33[-1]; _p33 = {d: 100.0 + i for i, d in enumerate(_D33)}
+_v33 = {k: {d: n for d in _D33} for k, n in (('Binance', 800.0), ('Coinbase', 100.0), ('Bybit', 50.0), ('Kraken', 50.0))}; _v33['Kraken'][_l33] = 100.0
+_o33 = _i33.volx(_v33, _p33, _l33)
+eq('各家成交量：Kraken 一家 2 倍、合計只有 1.05 倍；這天算「Kraken 說放量、合計沒有」', [_o33['kx'], _o33['x'], _o33['nk'], _o33['miss'], _o33['nt']], [2.0, 1.05, 1, 1, 0])
+_s33 = [{d: (100.0, 52.0) for d in _D33}, {d: (300.0, 150.0) for d in _D33}]; _q33 = [{d: (1000.0, 480.0) for d in _D33}]
+_h33 = lambda big: [{i * 3600: (100.0, 50.0 + (big if i == 5 else 1.0)) for i in range(24)}]
+_m33 = _i33.imb(_s33, _q33, _p33, _l33, _h33(40.0), _h33(1.0))
+eq('失衡率＝（主動買 − 主動賣）÷ 成交量，合計後再除', [_m33['spot']['r7'], _m33['perp']['r7']], [1.0, -4.0])
+eq('集中在一小時：拿掉最大的一小時剩不到一半才算', [_m33['spot']['day']['one'], _m33['spot']['day']['hour'], _m33['spot']['day']['net'], _m33['spot']['day']['left'], _m33['perp']['day']['one']], [True, 5, 126, 46, False])
+_y33 = {_i33.A('2010-01-01', i): 100.0 for i in range(6200)}; _e33 = max(d for d in _y33 if _i33.A(d, 1)[8:] == '01'); _y33 = {d: v for d, v in _y33.items() if d <= _e33}; _y33[_e33] = 50.0
+_a33 = _i33.ma100(_y33, _e33); eq('100 個月均線：簡單平均、指數平均、第一次跌破的月份', [_a33['ma'], _a33['ema'], _a33['under'], _a33['eunder']], [round(99.5), round(100 - 50 * 2 / 101), [_e33[:7]], [_e33[:7]]])
+eq('100 個月均線：這個月還沒收就不算進去', _i33.ma100(_y33, _i33.A(_e33, -1))['under'], [])
+import ideas0101 as _pg33
+_ch33 = [dict(groups=[dict(charts=[dict(k=k, modes=[]) for k in ('svol', 'tk', 'wma')])])]
+eq('資料整份沒有、或某幾項是空的：頁面不加檢視、也不會壞', [_pg33.apply({}, lambda d: 0, _ch33), _pg33.apply(dict(flows=dict(i01=dict(volx=None))), lambda d: 0, _ch33), [len(c['modes']) for c in _ch33[0]['groups'][0]['charts']]], [[], [], [0, 0, 0]])
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
