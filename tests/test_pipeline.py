@@ -505,6 +505,24 @@ import ideas0101 as _pg33
 _ch33 = [dict(groups=[dict(charts=[dict(k=k, modes=[]) for k in ('svol', 'tk', 'wma')])])]
 eq('資料整份沒有、或某幾項是空的：頁面不加檢視、也不會壞', [_pg33.apply({}, lambda d: 0, _ch33), _pg33.apply(dict(flows=dict(i01=dict(volx=None))), lambda d: 0, _ch33), [len(c['modes']) for c in _ch33[0]['groups'][0]['charts']]], [[], [], [0, 0, 0]])
 
+# ── 34. 運營點子 01/02 那批（ideas_0102.py）：三組相加等於全部；連續流入中斷認得對；集中度和波動照定義；手續費跨年重新累計；資料缺了頁面照樣出得來 ──
+import ideas_0102 as _i34
+eq('連續流入 5 天以上、第一個流出日才算；0 不打斷也不累計', [_i34.breaks([1, 1, 1, 1, 1, -1, 1, 1, -1, 1, 1, 0, 1, 1, 1, -1]), _i34._run([1, -1, 0, -2]), _i34._run([-1, 3, 2])], [[5, 15], -2, 2])
+_D34 = [_i34.A('2025-01-01', i) for i in range(400)]; _l34 = _D34[-1]; _p34 = {d: 100.0 * (1.01 if i % 2 else 1.0) for i, d in enumerate(_D34)}; _p34[_i34.A(_l34, 1)] = 100.0
+_F34 = {d: {'IBIT': (1e8 if i % 2 == 0 else -1e8), 'FBTC': (1e8 if i % 2 else -1e8), 'GBTC': -1e7, 'ARKB': 2e7} for i, d in enumerate(_D34)}
+_e34 = _i34.efund(_F34, _p34, _l34)
+eq('ETF 各檔：其他＝全部減 IBIT、FBTC；和前一天、當天的同步程度分得開', [_e34['o']['s20'], _e34['nf'], _e34['f']['c'][1], _e34['i']['c'][0], _e34['f']['c'][0]], [0.2, 4, 1.0, 1.0, -1.0])
+_K34 = [_i34.A('2018-01-01', i) for i in range(1000)]; _q34 = {d: 100.0 if i < 920 else 100.0 * (1 + .15 * (i % 2)) for i, d in enumerate(_K34)}
+_h34 = _i34.sthden({d: 20.0 if i < 900 else 60.0 for i, d in enumerate(_K34)}, {d: 10.0 for d in _K34}, {d: 5e6 for d in _K34}, _q34, _K34[-1])
+eq('短期持有者集中度：7 日平均、顆數、前 10% 之後超過 10% 的比例比任何一天高', [_h34['v'], _h34['btc'], _h34['all'], _h34['on'], _h34['hi']['g10'] > _h34['base']['g10'], _h34['seg']], [60.0, 3000000, 10.0, True, True, 1])
+_f34 = {_i34.A('2019-01-01', i): 1e6 * (1 + (i >= 365)) for i in range(2233)}
+_y34 = _i34.feeyr(_f34, '2025-02-10')
+eq('手續費：每年從 0 重新累計、最近 365 天、同一段天數', [_y34['years'][-1]['v'], _y34['years'][-1]['n'], _y34['r365'], _y34['same'][0], _y34['top'][0]], [82.0, 41, 730.0, ['2020', 82.0], '2020'])
+import ideas0102 as _pg34
+_ch34 = [dict(groups=[dict(charts=[dict(k=k, modes=[]) for k in ('etf', 'conc', 'txu')])])]
+eq('資料整份沒有、或某幾項是空的：頁面不加檢視、也不會壞', [_pg34.apply({}, lambda d: 0, _ch34), _pg34.apply(dict(flows=dict(i02=dict(efund=None))), lambda d: 0, _ch34), [len(c['modes']) for c in _ch34[0]['groups'][0]['charts']]], [[], [], [0, 0, 0]])
+eq('三項都有：各加一個檢視在最後', [_pg34.apply(dict(flows=dict(i02=dict(efund=_e34, sthden=_h34, feeyr=_y34))), lambda d: 0, _ch34), [c['modes'][-1]['mz'] for c in _ch34[0]['groups'][0]['charts']]], [['etf', 'conc', 'txu'], ['各檔分開看', '只看短期持有者', '每年累計手續費']])
+
 # 新的測試節加在這一行上面：下面這兩行要留在最後（2026-12-25 #462–#464 加在後面，錯了也不會擋）
 if FAIL:
     print('\n'.join('✗ ' + f for f in FAIL)); print('共 %d 個問題' % len(FAIL)); sys.exit(1)
