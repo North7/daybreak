@@ -381,4 +381,5 @@ def build(L, N, E, dn):
                 if tot_ >= 2 and hid_ * 2 >= tot_: c_['rng'] = 0
     import ideas1231; print('ideas1231', ideas1231.apply(L, dn, CH))   # 2026-12-31 運營 chart-ideas 12/20–12/31 那批（flows.i31）
     import ideas0101; print('ideas0101', ideas0101.apply(L, dn, CH))   # 2027-01-01 運營 chart-ideas 12/31–01/01 那批（flows.i01）
+    import ideas0102; print('ideas0102', ideas0102.apply(L, dn, CH))   # 2027-01-02 運營 chart-ideas 01/01–01/02 那批（flows.i02）
     return dict(px=oc['px'], kw=oc['kw'], close=close, chapters=CH)
