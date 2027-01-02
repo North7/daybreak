@@ -1,16 +1,16 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "captions": true,
  "picks": [
   {
-   "id": "onchain/sopr",
-   "chart": "data/picks/onchain-sopr.png",
-   "chart_en": "data/picks/onchain-sopr-en.png",
+   "id": "cycle/mvrvh",
+   "chart": "data/picks/cycle-mvrvh.png",
+   "chart_en": "data/picks/cycle-mvrvh-en.png",
    "name": {
-    "zh": "短期持有者 SOPR（已花費產出利潤率）",
-    "en": "Short-Term Holder SOPR"
+    "zh": "減半後的 MVRV：四輪對齊",
+    "en": "MVRV Since Each Halving"
    },
-   "link": "https://daybreak.aronlab.dev/app/?k=sopr"
+   "link": "https://daybreak.aronlab.dev/app/?k=mvrvh"
   }
  ]
 }
