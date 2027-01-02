@@ -300,6 +300,12 @@
    "d": "2026-12-30",
    "musd": 51.0,
    "partial": false
+  },
+  {
+   "d": "2026-12-31",
+   "musd": -32.4,
+   "partial": true,
+   "src": "暫定：Farside（Cointelegraph 轉述）−32.4；SoSoValue（Odaily／KuCoin 轉述）−32.34"
   }
  ],
  "source": "CoinMarketCap",
